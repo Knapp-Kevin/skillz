@@ -37,6 +37,7 @@ def summarize_run(data, allow_missing_billing=False):
             'cache_class', 'protected_status', 'jobs'}:
         raise EvidenceError('run must include source/runner/observed job evidence')
     if (not isinstance(data['run_id'], str) or not data['run_id'].strip()
+            or data['run_id'] != data['run_id'].strip()
             or type(data['attempt']) is not int or data['attempt'] < 1
             or not isinstance(data['head'], str) or len(data['head']) not in (40, 64)
             or not isinstance(data['jobs'], list) or not data['jobs']
@@ -103,6 +104,18 @@ def summarize_run(data, allow_missing_billing=False):
             'qualification_elapsed_seconds': round((latest-earliest).total_seconds(), 3)}
 
 
+def claim_independent_run(run, seen_runs):
+    """Claim a validated run in a single provider/repository observation set.
+
+    Retries can carry previous executions; repeated controls are not independent
+    samples. Callers must authenticate provider identities separately.
+    """
+    run_id = run['run_id']
+    if run_id in seen_runs:
+        raise EvidenceError('comparison requires independent, non-reused runs')
+    seen_runs.add(run_id)
+
+
 def compare(data):
     if not isinstance(data, dict) or set(data) != {'schema_version', 'pairs'}:
         raise EvidenceError('unexpected comparison schema')
@@ -118,11 +131,8 @@ def compare(data):
         for name in ('head', 'scenario', 'runner_profile', 'cache_class'):
             if b.get(name) != o.get(name):
                 raise EvidenceError('noncomparable ' + name)
-        # Retries may carry prior executions; shared controls are not additive.
         for run in (b, o):
-            if run['run_id'] in seen_runs:
-                raise EvidenceError('comparison requires independent, non-reused runs')
-            seen_runs.add(run['run_id'])
+            claim_independent_run(run, seen_runs)
         pairs.append({'scenario': b['scenario'], 'head': b['head'],
                       'baseline':old, 'optimized':new,
                       'saved_runner_minutes': round(old['billed_runner_minutes']-new['billed_runner_minutes'],4),
