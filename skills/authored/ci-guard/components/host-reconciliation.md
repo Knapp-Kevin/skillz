@@ -193,3 +193,71 @@ optimized, safely cut over or produced real cost savings. Feed authorized,
 provider-verifiable receipts into the [Results Proof](results-proof.md)
 method after independently verifying obligations, provider run lineage,
 ruleset controls and actual before/after comparability.
+
+## Complete historical allocation and pricing (optional offline lens)
+
+Use `scripts/ci_cost_model.py --observations <normalized-evidence.json>` only
+when the question is historical compute allocation or a policy-derived price
+model, not scenario qualification. It is a downstream economic lens for the
+host-observation toolkit, not a replacement for `ci_host_reconcile.py`, a live
+collector, or the strict measured comparator.
+
+The version-1 normalized input is a JSON object with exactly these fields:
+
+- `schema_version`: integer 1; `provider` and `repository`: nonblank identifiers
+  defining one provider/repository scope.
+- `inventory`: frozen independent list of `{run_id, head, attempt_count}`
+  (positive numeric provider IDs, exact full lowercase Git hashes).
+- `attempts`: one envelope per enumerated attempt, including zero-job attempts:
+  `{run_id, attempt, head, total_count, per_page, pages}`. Each page is
+  `{page, total_count, jobs}`. Pages must start at 1, be complete and consecutive,
+  and agree on the declared total; an empty attempt requires an explicit empty
+  first page.
+- Each normalized job contains exactly `id, run_id, head, name, labels,
+  runner_id, sku, started_at, completed_at, status, conclusion`. Use a stable,
+  lane-qualified job identity for `name` when displayed names repeat; do not
+  guess or invent identities. Bind raw provider labels and explicit SKU
+  classification to the original receipts outside this tool. `runner_id` is
+  a positive integer for allocated work, zero or null for no assignment;
+  unallocated jobs have null SKU. Timestamps must include a timezone. This
+  schema supports completed success, failure, cancelled, skipped and timed_out
+  conclusions; unsupported semantics HOLD.
+- `pricing`: null for allocation-only accounting, otherwise
+  `{source, retrieved_on, currency, rates_micros_per_minute}`. Rates are
+  nonnegative integer millionths of one currency unit per minute, explicitly
+  supplied by the caller. An explicitly zero rate is not missing evidence.
+  The dated rate source is a caller declaration, not authenticated by this
+  tool; verify policy, visibility, SKU, hardware, allowance and period separately.
+
+The lens validates supplied inventory and page consistency, exact run/head,
+terminal status, positive numeric identities, and complete SKU coverage when
+pricing is requested. Stable execution windows, runner/SKU and canonical label
+sets identify retained successes. A retained execution may occur at most once
+in each attempt; changed outcome/runner/SKU/labels, conflicting row IDs and
+overlapping work for the same normalized job identity HOLD. Distinct
+nonoverlapping executions remain charged even when their job names recur.
+Unallocated cancelled intervals are reported as a **proxy**, not proven
+runner queue time; negative placeholder intervals are counted but not timed.
+
+Output includes exact allocated microseconds, per-SKU counts, modeled
+ceiling-per-execution minutes, and optional integer modeled compute
+millionths. Convert millionths to currency by dividing by 1,000,000.
+Different dated rate scenarios can be evaluated separately on identical
+receipts, but modeled prices never become invoices. No actual billed minutes,
+invoice, infrastructure TCO, verified queue time or qualification authority
+is implied. Pricing excludes allowances, credits, storage and operational
+costs unless separately evidenced; do not label it total lifecycle cost.
+No network or file writes occur; invalid input exits 2 without an aggregate.
+
+Limits: input file 16 MiB; up to 500 runs, 1,000 attempt envelopes, 20
+attempts per run, 2,000 jobs per attempt and 100 jobs per page. The v1
+schema is a normalized numeric-ID, minute-ceiling model, not universal
+provider billing. The caller must authenticate original pages, independently
+freeze inventory and normalize provider-specific identity and rate semantics.
+A consistent supplied page inventory does not prove actual collection.
+
+Local synthetic contract tests:
+
+```sh
+python3 -B -m unittest discover -s examples -p 'test_ci_cost_model.py' -v
+```
