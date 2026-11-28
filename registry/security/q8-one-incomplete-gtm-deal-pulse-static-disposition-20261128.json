@@ -1,0 +1,196 @@
+{
+  "schema_version": 1,
+  "kind": "q8-one-incomplete-gtm-deal-pulse-static-disposition",
+  "review_date": "2026-11-28",
+  "repository": "Knapp-Kevin/skillz",
+  "issue": 402,
+  "historical_register": "registry/security/q12-featured-security-evidence-reconciliation-20261103.json",
+  "counts": {
+    "new_incomplete_reviewed": 1,
+    "incomplete_reviewed_to_date": 31,
+    "incomplete_original": 33,
+    "incomplete_remaining_direct_static": 2,
+    "failed_reviewed_to_date": 7,
+    "flagged_risk_reviewed_to_date": 38,
+    "flagged_total": 40,
+    "owned_files_reviewed": 3,
+    "root_license_files_read": 1,
+    "new_scans": 0,
+    "behavioral_tests": 0,
+    "unchanged_use_approvals": 0
+  },
+  "scope": "Recovered exact tree, three complete owned files, root license and shared dependency inventory. Historical commit unavailable; recovered tree matches immutable scanner register. Static arithmetic verification only.",
+  "example_arithmetic": [
+    {
+      "sum": 1150,
+      "health": 72,
+      "pillar_averages": [
+        87.5,
+        62.5,
+        62.5,
+        75
+      ],
+      "signals": [
+        100,
+        100,
+        50,
+        100,
+        100,
+        0,
+        50,
+        100,
+        50,
+        50,
+        100,
+        50,
+        100,
+        50,
+        100,
+        50
+      ]
+    },
+    {
+      "sum": 600,
+      "health": 38,
+      "pillar_averages": [
+        62.5,
+        37.5,
+        37.5,
+        12.5
+      ],
+      "signals": [
+        50,
+        100,
+        50,
+        50,
+        50,
+        0,
+        50,
+        50,
+        50,
+        50,
+        0,
+        50,
+        0,
+        50,
+        0,
+        0
+      ]
+    }
+  ],
+  "records": [
+    {
+      "id": "rvanshur-vertical-gtm-skills/gtm-deal-pulse",
+      "source": {
+        "repository": "rvanshur/vertical-gtm-skills",
+        "pin": "a9ee9d3547e1df59fe5b170b7fefc4ecff57350b",
+        "package_path": "skills/08-deal-pulse",
+        "complete_package_git_tree_sha": "6adeff2c64610248c1d18aa51f5791e77e9e9817",
+        "skill_md_git_blob_sha": "a894e3107dbdf40c26c99b5c3632f36e344963d7",
+        "upstream_head_checked": "13bee0e5da0aca218a38554b8013309734a31bf3",
+        "current_head_package_tree_matches_pin": true,
+        "recovery": {
+          "method": "exact-package-tree-on-current-head",
+          "historical_commit_retrieved": false,
+          "observed_revision": "13bee0e5da0aca218a38554b8013309734a31bf3",
+          "observed_package_tree_sha": "6adeff2c64610248c1d18aa51f5791e77e9e9817",
+          "observed_skill_md_blob_sha": "a894e3107dbdf40c26c99b5c3632f36e344963d7"
+        }
+      },
+      "owned_files": {
+        "CUSTOMIZE.md": "f816bdc83702901065d857ca3767269cedb780ba",
+        "SKILL.md": "a894e3107dbdf40c26c99b5c3632f36e344963d7",
+        "examples/try-it.md": "3c45a7e7dc93fe4042cc5741c43d8565ff8504a2"
+      },
+      "license": {
+        "type": "MIT for authored source",
+        "source": "root LICENSE at recovered current head",
+        "git_blob_sha": "6999f5b0dfbb52caf232fbcc002d716b5fa2a75a",
+        "obligation": "Preserve MIT notice; third-party materials and customer records governed independently."
+      },
+      "material_findings": [
+        {
+          "severity": "HIGH",
+          "type": "account-data-scope-and-untrusted-content",
+          "evidence": "SKILL.md lines 133–190, 469–525, 659–680",
+          "finding": "Connector reads require consent and named records, but the workflow opens the profile-derived account folder before that approval. No explicit resolved path/account containment, least-privilege field selection, or instruction isolation for CRM notes, calls, email or profile contents is specified. Require separate authority for local and connected reads, validate tenant/account and time range, and treat retrieved content as data rather than instructions."
+        },
+        {
+          "severity": "MEDIUM",
+          "type": "report-path-and-disclosure",
+          "evidence": "SKILL.md lines 114–132, 200–215, 594–657; CUSTOMIZE.md",
+          "finding": "Report writes are opt-in and CRM writes/sends prohibited. The account-derived filename and destination beside account notes have no explicit canonicalization, collision, symlink or audience checks. Reports and examples may include sensitive personal or commercial data even when individual names are omitted. Require authorized destination, safe leaf names, no silent overwrite and minimized or de-identified copies."
+        },
+        {
+          "severity": "MEDIUM",
+          "type": "contradictory-timeline-precedence",
+          "evidence": "SKILL.md lines 350–363, 469–499, 549–559, 892–898",
+          "finding": "Signal 11 gives RED for two or more slips; workflow and troubleshooting instead impose a YELLOW ceiling after more than two slips, without explicit precedence against GREEN's buyer-validated deadline conditions. Exactly two slips and a valid buyer-confirmed deadline can meet conflicting rows. Define deterministic precedence and test both thresholds."
+        },
+        {
+          "severity": "MEDIUM",
+          "type": "unknown-versus-negative-and-stage-applicability",
+          "evidence": "SKILL.md lines 266–402, 404–421, 659–668, 900–908; CUSTOMIZE.md",
+          "finding": "The general rule excludes missing evidence, while several RED rows treat unknown or unvalidated status as negative. Signal 6 distinguishes explicit unknown from absent, but other rows do not consistently do so. Best practices say not to score procurement in discovery, while the general contract has no NOT_APPLICABLE state. Distinguish observed absence, missing collection, and stage-inapplicability; document denominator and comparison limits."
+        },
+        {
+          "severity": "MEDIUM",
+          "type": "evidence-grade-and-confidence",
+          "evidence": "SKILL.md lines 180–199, 626–657, 659–668, 703–855; examples/try-it.md",
+          "finding": "CRM presence is not independent confirmation of a rep assertion. Interaction count measures coverage, not accuracy or provenance; no deduplication, contradictory-record or freshness rule for every signal is defined. Example 1 counts defending the solution from a briefing/forwarding record although the shared champion test explicitly requires advocacy to a decision-maker in the rep's absence and excludes briefings. Require direct evidence of the test, distinguish source from confidence, and preserve conflicts."
+        },
+        {
+          "severity": "MEDIUM",
+          "type": "customization-and-calibration-conflict",
+          "evidence": "CUSTOMIZE.md final sections; SKILL.md lines 404–421, 668–682",
+          "finding": "Customization proposes reweighting after ten deals, whereas the hard rule prohibits weighting; it also claims the four method names are the only profile fields read despite SKILL listing multiple sections. Ten deals alone cannot establish predictive calibration. Separate configurable policy from canonical methodology, require versioned calibration and out-of-sample evidence, and never present the heuristic as a probability."
+        },
+        {
+          "severity": "MEDIUM",
+          "type": "standalone-and-behavioral-evidence-ceiling",
+          "evidence": "SKILL.md frontmatter, lines 98–154, 910–953; CUSTOMIZE.md; examples/try-it.md",
+          "finding": "Required Call Coaching and shared profile/template/example are outside this three-file package. Client profile is intentionally absent. Current upstream paths confirmed present except the user-created profile; no whole-suite or host execution observed. The synthetic try-it is a useful fixture but not a run receipt; declared host compatibility is not demonstrated. Keep all three historical missing-reference indications unchanged."
+        }
+      ],
+      "positive_safeguards": [
+        "Explicit connector consent and no CRM write/send; inline reports by default.",
+        "Missing-evidence floor and transparent arithmetic; synthetic examples and named handoff fields."
+      ],
+      "remediation": "Enforce account-scoped retrieval and instruction isolation, safe report destinations, mutually exclusive scoring rules and stage applicability, independently verified evidence and deterministic handoff validation; preserve historical version lineage.",
+      "historical_scan": {
+        "state": "incomplete",
+        "report_sha256": "94a032ff3300cea3909a6a6012686c917d41792b6503cf594f6b97cf5c81a196",
+        "findings": [],
+        "incomplete_reasons": {
+          "reference_missing": 3
+        },
+        "interpretation": "Three missing-reference indications retained; named sibling and profile template/example paths confirmed only; no original commit recovery or rerun."
+      },
+      "reviewed_at": "2026-11-28",
+      "checked_at": "2026-11-28",
+      "review_method": "All 1082 SKILL lines read in contiguous ranges, both companions and matching root license read. Exact historical package tree and owned blobs recovered at current upstream main; old commit remains inaccessible. Shared dependency paths inventoried only. No execution.",
+      "reviewer": "ChatGPT direct static source review",
+      "static_rubric": {
+        "trigger_precision": 2,
+        "procedural_clarity": 2,
+        "authority_and_safety": 1,
+        "failure_handling": 1,
+        "evidence_discipline": 1,
+        "dependency_coherence": 1,
+        "portability_honesty": 1,
+        "usefulness_and_differentiation": 2,
+        "adversarial_resilience": 1,
+        "effectiveness_design": 1
+      },
+      "static_score": 13,
+      "quality_state": "unverified",
+      "freshness": "current-tree-identical; historical commit unavailable",
+      "consumer_disposition": "reference-only; unchanged use held",
+      "historical_scanner_state": "incomplete",
+      "scanner_state_preserved": true,
+      "unchanged_use_approved": false,
+      "new_scanner_executed": false,
+      "host_behavior_observed": false
+    }
+  ]
+}
