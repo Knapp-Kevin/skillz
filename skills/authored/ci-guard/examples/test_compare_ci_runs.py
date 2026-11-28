@@ -69,3 +69,100 @@ class CriticalPathIntegrityTests(unittest.TestCase):
         baseline['jobs'][0]['needs']=['required-gate']
         with self.assertRaises(m.EvidenceError):
             m.summarize_run(baseline)
+
+
+def receipt(run_id, attempt=1):
+    return {'run_id': str(run_id), 'attempt': attempt, 'head': '1'*40,
+            'scenario': 'synthetic', 'runner_profile': 'fictional', 'cache_class': 'cold',
+            'protected_status': 'success', 'jobs': [{'name': 'gate', 'needs': [],
+                'started_at': '2026-01-01T00:00:00Z', 'completed_at': '2026-01-01T00:00:30Z',
+                'billed_runner_minutes': 1, 'result': 'success'}]}
+
+
+def pair(a, b):
+    return {'baseline': a, 'optimized': b}
+
+
+def compare(*pairs):
+    return m.compare({'schema_version': 1, 'pairs': list(pairs)})
+
+
+class ReceiptIntegrity(unittest.TestCase):
+    def test_independent_pairs(self):
+        self.assertEqual(compare(pair(receipt(1), receipt(2)), pair(receipt(3), receipt(4)))['count'], 2)
+
+    def test_exact_duplicate(self):
+        p = pair(receipt(1), receipt(2))
+        with self.assertRaises(m.EvidenceError):
+            compare(p, copy.deepcopy(p))
+
+    def test_shared_baseline(self):
+        with self.assertRaises(m.EvidenceError):
+            compare(pair(receipt(1), receipt(2)), pair(receipt(1), receipt(3)))
+
+    def test_shared_optimized(self):
+        with self.assertRaises(m.EvidenceError):
+            compare(pair(receipt(1), receipt(2)), pair(receipt(3), receipt(2)))
+
+    def test_cross_role_reuse(self):
+        with self.assertRaises(m.EvidenceError):
+            compare(pair(receipt(1), receipt(2)), pair(receipt(2), receipt(3)))
+
+    def test_same_run_alternate_attempt(self):
+        with self.assertRaises(m.EvidenceError):
+            compare(pair(receipt(1), receipt(1, 2)))
+
+    def test_same_run_alternate_attempt_across_pairs(self):
+        with self.assertRaises(m.EvidenceError):
+            compare(pair(receipt(1), receipt(2)), pair(receipt(1, 2), receipt(3)))
+
+    def test_attempt_exact_type(self):
+        for a in (0, -1, True, 1.0, '1', None):
+            with self.subTest(attempt=a), self.assertRaises(m.EvidenceError):
+                m.summarize_run(receipt(1, a))
+
+    def test_nonempty_run_identity(self):
+        with self.assertRaises(m.EvidenceError):
+            m.summarize_run(receipt(' '))
+
+    def test_unqualified_billing_stays_unknown(self):
+        r = receipt(1)
+        r['jobs'][0]['billed_runner_minutes'] = None
+        with self.assertRaises(m.EvidenceError):
+            compare(pair(r, receipt(2)))
+        self.assertIsNone(m.summarize_run(r, allow_missing_billing=True)['billed_runner_minutes'])
+
+
+class ChronologyIntegrity(unittest.TestCase):
+    def graph(self, child_start):
+        r = receipt(1)
+        child = copy.deepcopy(r['jobs'][0])
+        child.update(name='child', needs=['gate'], started_at=child_start, completed_at='2026-01-01T00:00:50Z')
+        r['jobs'].append(child)
+        return r
+
+    def test_valid_blocking_edge(self):
+        result = m.summarize_run(self.graph('2026-01-01T00:00:30Z'))
+        self.assertEqual(result['critical_path_seconds'], 50)
+        self.assertEqual(result['qualification_elapsed_seconds'], 50)
+
+    def test_queue_gap_is_not_executed_path(self):
+        result = m.summarize_run(self.graph('2026-01-01T00:00:40Z'))
+        self.assertEqual(result['critical_path_seconds'], 40)
+        self.assertEqual(result['qualification_elapsed_seconds'], 50)
+
+    def test_impossible_edge(self):
+        with self.assertRaises(m.EvidenceError):
+            m.summarize_run(self.graph('2026-01-01T00:00:00Z'))
+
+    def test_parallel_overlap_allowed(self):
+        r = self.graph('2026-01-01T00:00:00Z')
+        r['jobs'][1]['needs'] = []
+        self.assertEqual(m.summarize_run(r)['critical_path_seconds'], 50)
+
+    def test_missing_and_cycle_refused(self):
+        for needs in (['absent'], ['child']):
+            r = self.graph('2026-01-01T00:00:30Z')
+            r['jobs'][1]['needs'] = needs
+            with self.subTest(needs=needs), self.assertRaises(m.EvidenceError):
+                m.summarize_run(r)
