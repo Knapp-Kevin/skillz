@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "kind": "q8-bounded-security-inspection",
+  "review_date": "2026-11-28",
+  "issue": 402,
+  "id": "openai-plugins/boltz-api-cli/boltz-protein-design",
+  "review_scope": "bounded-security-inspection",
+  "source": {
+    "repository": "openai/plugins",
+    "pin": "0722921d5542fc593105c27bd52630babd8b8c2a",
+    "package_path": "plugins/boltz-api-cli/skills/boltz-protein-design",
+    "package_tree_sha": "112d62fe98fa15e925322b5a8eb6e561a751c25d",
+    "skill_md_blob_sha": "48694b2a053d66a763e122e1e9173f6071a2c3e4",
+    "upstream_head_checked": "981b02c0c44058b595f3b4180002c3ae3c806d40",
+    "current_head_package_tree_matches_pin": true
+  },
+  "owned_file_inventory": {
+    "SKILL.md": "48694b2a053d66a763e122e1e9173f6071a2c3e4",
+    "agents/openai.yaml": "4b03b26d624747a8c7eaf811e6db9f7f0baca2f1",
+    "references/api.md": "3d1e4abd9b6edaae41ea1141d726f8deee63d045",
+    "references/results.md": "25747c22e85d17e2e552a115f74cace7123db483",
+    "references/target-exploration.md": "e57a695ec82fa9349f0df5d304d5cb29e9489ec9",
+    "scripts/_common.py": "1b51125be3b7fb4f6d172877304eae96de0ea199",
+    "scripts/analyze_results.py": "5d854833b627fa56c42bb54a179fc2ebe7740c3d",
+    "scripts/crop_radius.py": "14463087ab5f958743f4c80cdcfb3c8db5a6b76f",
+    "scripts/detect_disorder.py": "64821ec1c9bdbf2290d51eb49252532d59fdcf02",
+    "scripts/requirements.txt": "a3ac3e5666df9f4f5ea5d78317b4c36f42cf342e",
+    "scripts/scan_sites.py": "4970d6a97d428ae884744be90177dcb8edbe0f1d",
+    "scripts/terminus.py": "b1a4ab402e6b9e1682984a929c9e24cfe9dbbc12"
+  },
+  "owned_file_count": 12,
+  "inspection_method": "All 12 file blobs fetched and identities matched the untruncated historical tree. Security-relevant instruction, dependency and filesystem excerpts inspected; no exhaustive line-by-line material source review, scientific functionality assessment, or execution. Plugin license and descriptor inspected separately.",
+  "license": {
+    "type": "MIT for bundled authored source",
+    "source": "plugins/boltz-api-cli/LICENSE",
+    "git_blob_sha": "369d5e4e7964dca538f6be1703ff00c1f27f7a55",
+    "plugin_manifest_sha": "c0f36c4052a775827a844983ba3c7ab4cb392eef"
+  },
+  "historical_scan": {
+    "state": "incomplete",
+    "report_sha256": "e01bd6be50484d9da6552dc33665df51a451fe92494945b6faa3e4ddde17131b",
+    "findings": [
+      {
+        "id": "RA2",
+        "pattern": "Session Persistence",
+        "severity": "MEDIUM",
+        "file": "SKILL.md",
+        "line": 67,
+        "host_disposition": null,
+        "accepted_by_maintainer": false
+      },
+      {
+        "id": "E1",
+        "pattern": "External Transmission",
+        "severity": "MEDIUM",
+        "file": "SKILL.md",
+        "line": 99,
+        "host_disposition": null,
+        "accepted_by_maintainer": false
+      },
+      {
+        "id": "E1",
+        "pattern": "External Transmission",
+        "severity": "MEDIUM",
+        "file": "references/api.md",
+        "line": 294,
+        "host_disposition": null,
+        "accepted_by_maintainer": false
+      },
+      {
+        "id": "SC4",
+        "pattern": "🟡 SC4: OSV.dev unreachable, using static fallback (15 packages). Results may be incomplete. Set SKILLSPECTOR_OSV_TIMEOUT to increase timeout or check network connectivity to api.osv.dev.",
+        "severity": "LOW",
+        "file": "scripts/requirements.txt",
+        "line": 1,
+        "host_disposition": null,
+        "accepted_by_maintainer": false
+      }
+    ],
+    "incomplete_reasons": {
+      "reference_missing": 5,
+      "analyzer_runtime_error": 1,
+      "static_parse_limit": 1
+    }
+  },
+  "material_findings": [
+    {
+      "severity": "HIGH",
+      "type": "authorization-and-sandbox-boundary",
+      "evidence": "SKILL.md lines 8–10, 80, 89",
+      "finding": "The skill explicitly says not to ask permission before authentication and recommends host sandbox escalation for installation, browser login, credential storage and API access. The spending gate is a positive safeguard but does not independently authorize these actions. Respect the host's actual approval and execution boundary; do not request broad standing grants."
+    },
+    {
+      "severity": "HIGH",
+      "type": "external-data-and-dual-use-review-boundary",
+      "evidence": "SKILL.md workflow and spending gate; plugin descriptor",
+      "finding": "The paid-action approval is not a consent or safety determination for external transmission of user-supplied scientific data. The reviewed authority passages do not establish an independent domain-safety review or a user-data disclosure decision. Keep installation, authentication, external disclosure, spend and safety authorization separate. No scientific operational guidance, service invocation or safety-control testing was performed."
+    },
+    {
+      "severity": "HIGH",
+      "type": "untrusted-result-path-containment",
+      "evidence": "scripts/scan_sites.py lines 168–178; scripts/analyze_results.py lines 20–38",
+      "finding": "A result-derived path is joined to a run directory without an explicit canonical containment check in the inspected lines. A downloaded result manifest must be treated as untrusted. Require approved local directory boundaries, no symlink escape and schema/size validation before file reads."
+    },
+    {
+      "severity": "MEDIUM",
+      "type": "background-state-and-retention",
+      "evidence": "SKILL.md lines 86–94",
+      "finding": "The instructions describe background download sessions and scheduled status checks. They distinguish unsupported host automation, but the reviewed lines do not establish a separate authorization for persistent monitoring, data retention, or cancellation ownership. Do not infer ongoing task permission from a one-time request."
+    },
+    {
+      "severity": "MEDIUM",
+      "type": "dependency-evidence-ceiling",
+      "evidence": "scripts/requirements.txt; references/target-exploration.md lines 64–79; historical SC4",
+      "finding": "Version pins and explicit approval before network installation are positive, but no dependency hashes are provided in the reviewed requirements. Historical OSV unavailability means the fallback was incomplete; no new dependency scan or install occurred. Keep dependency security and execution qualification unverified."
+    }
+  ],
+  "completion_credit": false,
+  "unchanged_use_approved": false,
+  "new_scanner_executed": false,
+  "host_behavior_observed": false,
+  "scientific_functionality_qualified": false,
+  "consumer_disposition": "reference-only; unchanged use held",
+  "next_gate": "Independent appropriately scoped complete material source and domain-safety assessment, scanner-coverage resolution and authorized behavior qualification before any gate change."
+}
