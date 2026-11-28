@@ -390,7 +390,7 @@
     "tests/validators/test_jd_analyzer.py": "7c7e7744699a63ceca243e5e2f12da247b3cc496"
   },
   "owned_file_count": 373,
-  "inspection_method": "16 additional full file reads, four previously reviewed dependency excerpts rechecked; all 373 historical blob paths, hashes and sizes independently reconciled. Current tree comparison: 372 identical blobs, README only changed, no additions or removals. No full material review or execution.",
+  "inspection_method": "16 additional full file reads, four previously reviewed dependency excerpts rechecked; all 373 historical blob paths, hashes and sizes independently reconciled. Current tree comparison: 372 identical blobs, README only changed, no additions or removals. No full material review or execution. Second batch: 20 additional full file reads (16 runtime/package modules, 4 tests), prior db.py reread; historical inventory reverified; upstream head unchanged. Cumulative 72/373; no execution.",
   "historical_scan": {
     "state": "incomplete",
     "report_sha256": "3bc3e14fe678bc8451fdfcc43ebf19287883b49b7c9946700b609361e8ba767c",
@@ -416,11 +416,31 @@
       "tests/test_smoke_two_candidate_session.py": "09ba1685906bd3859e865e68973a59e4d7b00230",
       "tests/test_smoke_track_workflow.py": "37760055fb941b0c7d8bc6cc1e31c47a8ceab6b0",
       "tests/tracker/test_candidates.py": "305a2fa58631b18e3ac4fe7ad1109dcf61f343d7",
-      "tests/tracker/test_profile.py": "ab5cf662238b7cf541da5e1b8aa70ec14617c31d"
+      "tests/tracker/test_profile.py": "ab5cf662238b7cf541da5e1b8aa70ec14617c31d",
+      "scripts/tracker/_post_migration.py": "1d50a95b8c2f44747f95bc9fb58bc02573869e45",
+      "scripts/tracker/migrations/0001_initial_schema.py": "cbd6023efb6c68b7a0cbb10b944b0c23d5d74205",
+      "scripts/tracker/migrations/0002_artifact_uids.py": "681f6873b2c84a665cd5d5642673403d62eadd3c",
+      "scripts/tracker/migrations/0003_for_candidate.py": "4cd3b77e16d0f8230aa1a537eef42ce65f4e9505",
+      "scripts/tracker/migrations/0004_drift_analytics.py": "37ae06b7c27fff1df73120ebbfd07bc8a46d53e5",
+      "scripts/tracker/migrations/0005_candidates_table.py": "0073c2b4ece1d2343d93031f681d6f034a2663e7",
+      "scripts/tracker/migrations/0006_dashboard_orchestration.py": "de638733693b551e1837aeed395ddbdc2e471e9b",
+      "scripts/tracker/migrations/0007_candidate_intent.py": "17bfd989fc726043b17f7b0831e94ff0dde63e2a",
+      "scripts/tracker/migrations/__init__.py": "2a8bce6ffc53b39863549cbed4cac463b52dd82c",
+      "scripts/tracker/__init__.py": "9661fae08a179b3fd1b5d94177842a0bf8eae1e7",
+      "scripts/playbooks/runs.py": "085760fe4f53ebca1d8648f6241db69d523763bb",
+      "scripts/playbooks/runner.py": "24d745890cb269e065ebcc877bf2294f5901b69b",
+      "scripts/playbooks/predicates.py": "fa4de8e0e0846da7a6fdb386b731d02d07335900",
+      "scripts/playbooks/models.py": "418fd6b1f0a047cabdd11f3c2fb8d9bc719cb801",
+      "scripts/playbooks/definitions.py": "ba9787f13121d4fbf8772aeb8fc4d7ac9f11b2f5",
+      "scripts/playbooks/__init__.py": "64b4b7c0fae5d1434fcfe3fca662d9e3fc27ba2a",
+      "tests/tracker/test_post_migration.py": "bbc1d73d25c327a92a1e5ccd4e9568f9dcf59db3",
+      "tests/tracker/test_db.py": "c9244b25652a1ca930490a4d277065f1f2ed79f9",
+      "tests/tracker/migrations/test_0005_candidates_table.py": "ac26bc7c0b16c0c267aba29394c915679e886147",
+      "tests/tracker/migrations/test_0006_dashboard_orchestration.py": "0a4fc2d3d1854131952aa0f388a1978203058067"
     },
-    "new_content_read_count": 16,
-    "cumulative_content_read": 52,
-    "indexed_only_remaining": 321,
+    "new_content_read_count": 36,
+    "cumulative_content_read": 72,
+    "indexed_only_remaining": 301,
     "upstream_delta": {
       "changed": 1,
       "added": 0,
@@ -429,7 +449,57 @@
       "historical_blob": "afef81303828cacd918897c42f14f0d4108524dd",
       "current_blob": "cc06939023cef78f11d9fca955a3407ac83e54b8",
       "disposition": "organization link migration; README change examined separately, not current-tree qualification"
-    }
+    },
+    "batches": [
+      {
+        "id": "candidate-isolation",
+        "paths": [
+          "install/install.cmd",
+          ".streamlit/config.toml",
+          "scripts/dashboard/app.py",
+          "scripts/dashboard/sidebar.py",
+          "scripts/dashboard/tabs/applications.py",
+          "scripts/dashboard/tabs/analytics.py",
+          "scripts/dashboard/tabs/pacing.py",
+          "scripts/dashboard/workflows/track.py",
+          "scripts/tracker/profile.py",
+          "scripts/tracker/models.py",
+          "tests/dashboard/test_sidebar_candidate_picker.py",
+          "tests/test_smoke_multi_candidate.py",
+          "tests/test_smoke_two_candidate_session.py",
+          "tests/test_smoke_track_workflow.py",
+          "tests/tracker/test_candidates.py",
+          "tests/tracker/test_profile.py"
+        ],
+        "count": 16
+      },
+      {
+        "id": "migration-playbooks",
+        "paths": [
+          "scripts/tracker/_post_migration.py",
+          "scripts/tracker/migrations/0001_initial_schema.py",
+          "scripts/tracker/migrations/0002_artifact_uids.py",
+          "scripts/tracker/migrations/0003_for_candidate.py",
+          "scripts/tracker/migrations/0004_drift_analytics.py",
+          "scripts/tracker/migrations/0005_candidates_table.py",
+          "scripts/tracker/migrations/0006_dashboard_orchestration.py",
+          "scripts/tracker/migrations/0007_candidate_intent.py",
+          "scripts/tracker/migrations/__init__.py",
+          "scripts/tracker/__init__.py",
+          "scripts/playbooks/runs.py",
+          "scripts/playbooks/runner.py",
+          "scripts/playbooks/predicates.py",
+          "scripts/playbooks/models.py",
+          "scripts/playbooks/definitions.py",
+          "scripts/playbooks/__init__.py",
+          "tests/tracker/test_post_migration.py",
+          "tests/tracker/test_db.py",
+          "tests/tracker/migrations/test_0005_candidates_table.py",
+          "tests/tracker/migrations/test_0006_dashboard_orchestration.py"
+        ],
+        "count": 20
+      }
+    ]
   },
   "material_findings": [
     {
@@ -467,6 +537,36 @@
       "type": "test-evidence-scope",
       "evidence": "six reviewed test modules",
       "finding": "Tests use temporary databases/profiles and cover candidate selection, sequential switching, distinct artifacts and normal tracker lifecycle. They do not establish concurrent session separation, duplicate-name handling, cache-key isolation, corrupt preference privacy, or unauthorized writes. Source inspection only; no tests executed."
+    },
+    {
+      "severity": "HIGH",
+      "type": "migration-cross-resource-atomicity",
+      "evidence": "scripts/tracker/_post_migration.py:42–79, 155–209; scripts/tracker/db.py:29–38",
+      "finding": "The hook rewrites the legacy profile before its database transaction commits. Database rollback does not restore the original profile or the candidate fields removed from it. A subsequent failure can leave the active-candidate pointer and database inconsistent. Use durable migration recovery with a profile backup, staged commit/reconciliation and failure-injection tests; no failure was executed."
+    },
+    {
+      "severity": "HIGH",
+      "type": "orphan-ownership-backfill",
+      "evidence": "scripts/tracker/_post_migration.py:82–109, 155–236; scripts/tracker/db.py:40–44; migration 0005",
+      "finding": "The backfill runs on every database open and uses the current profile pointer as seed for unlinked rows, including JDs. A changed active candidate can acquire previously unlinked records without evidence of ownership. Name-based matching may conflate distinct people. Quarantine unresolved ownership and require explicit stable-ID reconciliation rather than treating selection as authorization."
+    },
+    {
+      "severity": "HIGH",
+      "type": "playbook-ownership-and-completion-evidence",
+      "evidence": "scripts/playbooks/runs.py; scripts/playbooks/predicates.py; scripts/playbooks/runner.py; migration 0006",
+      "finding": "Run lookup and mutation use run ID without an explicit candidate-owner predicate; a linked JD need not share candidate ownership. JD-based auto-completion tests look for an existing record without binding to candidate, run or creation time; the application predicate also omits archived status. A stale or wrong-candidate artifact can advance a workflow. Require exact ownership and run-bound evidence before transitions."
+    },
+    {
+      "severity": "MEDIUM",
+      "type": "migration-journal-and-baseline-integrity",
+      "evidence": "scripts/tracker/db.py:58–88; migrations 0001–0007; scripts/tracker/_post_migration.py:112–152",
+      "finding": "Schema scripts use executescript and migration receipts are inserted afterward; some hooks commit separately, leaving a potential interruption gap between schema and journal. Baseline demotion does not record a new audit event. The unique index ensures at most one baseline for a non-null candidate, not exactly one; null ownership is not constrained. Require transactional migration receipts, deterministic recovery and explicit audit for demotion."
+    },
+    {
+      "severity": "MEDIUM",
+      "type": "playbook-concurrent-transition-and-test-scope",
+      "evidence": "scripts/playbooks/runs.py; scripts/playbooks/runner.py; tests/tracker/test_post_migration.py; tests/tracker/test_db.py; tests/tracker/migrations/test_0005_candidates_table.py; tests/tracker/migrations/test_0006_dashboard_orchestration.py",
+      "finding": "Read/modify/write transitions use separate connections without compare-and-set or an explicit terminal-state guard on manual updates. Concurrent advances or stale UI actions can lose progress or reopen terminal runs. The four reviewed test modules cover normal migration/backfill and schema constraints, not failure between profile and database commits, ambiguous ownership, or concurrent advancement. No tests executed."
     }
   ],
   "completion_credit": false,
@@ -475,5 +575,5 @@
   "host_behavior_observed": false,
   "scientific_functionality_qualified": false,
   "consumer_disposition": "reference-only; unchanged use held",
-  "next_gate": "Continue remaining material source reads, then separately qualify authorized synthetic isolation tests. Preserve historical and current tree distinction."
+  "next_gate": "Continue remaining material source reads, prioritize drift, generators, parsers and workflow ownership. Later separately qualify authorized synthetic isolation and migration failure tests. Preserve historical/current identity distinction."
 }

@@ -88,6 +88,17 @@ function verifyBounded(history,ledgers,bounded) {
       if(p.baseline_path!=="registry/security/brains-resume-373-file-fingerprint-inventory-and-risk-triage-20261105.json")throw Error("Unapproved incremental baseline: "+r.id);
       const base=FILE("registry/security/brains-resume-373-file-fingerprint-inventory-and-risk-triage-20261105.json"),inventory=new Map(base.files.map(f=>[f.path,f])),prior=base.files.filter(f=>f.inspection==="risk-content-read").length,reads=Object.entries(p.new_content_reads||{});
       if(base.q8_id!==r.id||base.source.pin!==s.pin||base.source.complete_root_package_tree_sha!==s.package_tree_sha||inventory.size!==r.owned_file_count||base.files.length!==inventory.size||!base.files.every(f=>files[f.path]===f.blob_sha)||prior!==p.baseline_content_read||reads.length!==p.new_content_read_count||!reads.every(([path,sha])=>inventory.get(path)?.inspection==="git-object-index-only"&&inventory.get(path)?.blob_sha===sha)||p.cumulative_content_read!==prior+reads.length||p.indexed_only_remaining!==r.owned_file_count-p.cumulative_content_read)throw Error("Incremental inspection coverage mismatch: "+r.id);
+      if(!Array.isArray(p.batches)||p.batches.length===0)throw Error("Missing incremental review batches: "+r.id);
+      const batchIds=new Set(),batchPaths=new Set();
+      for(const batch of p.batches) {
+        if(typeof batch.id!=="string"||!batch.id||batchIds.has(batch.id)||!Array.isArray(batch.paths)||!Number.isInteger(batch.count)||batch.count<1||batch.count!==batch.paths.length)throw Error("Invalid incremental batch: "+r.id);
+        batchIds.add(batch.id);
+        for(const path of batch.paths) {
+          if(batchPaths.has(path)||!Object.hasOwn(p.new_content_reads,path))throw Error("Duplicate or unknown incremental batch path: "+r.id);
+          batchPaths.add(path);
+        }
+      }
+      if(batchPaths.size!==reads.length)throw Error("Incomplete incremental batch coverage: "+r.id);
     }
     seen.add(r.id);
   }
@@ -126,6 +137,11 @@ if(process.argv.includes("--self-test")) {
   const inc=bounded.findIndex(r=>r.incremental_review);
   if(inc>=0) {
     for(const [label,mutate] of [["unapproved baseline path",r=>r.incremental_review.baseline_path="../unapproved.json"],["inflated cumulative reads",r=>r.incremental_review.cumulative_content_read++],["duplicate baseline read",r=>r.incremental_review.new_content_reads["SKILL.md"]=r.owned_file_inventory["SKILL.md"]],["wrong new read blob",r=>r.incremental_review.new_content_reads[Object.keys(r.incremental_review.new_content_reads)[0]]="0".repeat(40)]]) {
+      const bad=structuredClone(bounded);mutate(bad[inc]);rejectsBounded(bad,reviewed,label);
+    }
+  }
+  if(inc>=0) {
+    for(const [label,mutate] of [["missing batch",r=>r.incremental_review.batches.pop()],["duplicate batch path",r=>r.incremental_review.batches[1].paths[0]=r.incremental_review.batches[0].paths[0]],["inflated batch count",r=>r.incremental_review.batches[0].count++]]) {
       const bad=structuredClone(bounded);mutate(bad[inc]);rejectsBounded(bad,reviewed,label);
     }
   }
