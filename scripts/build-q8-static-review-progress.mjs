@@ -84,8 +84,10 @@ function verifyBounded(history,ledgers,bounded) {
     if(s.repository!==o.source.repository||s.pin!==o.source.revision||s.package_tree_sha!==o.source.package_tree_sha||s.skill_md_blob_sha!==o.source.skill_md_blob_sha||scan.state!==o.gate_state||scan.report_sha256!==o.evidence.report_sha256||JSON.stringify(scan.findings)!==JSON.stringify(o.findings)||JSON.stringify(scan.incomplete_reasons)!==JSON.stringify(o.incomplete_reasons))throw Error("Bounded review identity mismatch: "+r.id);
     if(!files||!Number.isInteger(r.owned_file_count)||r.owned_file_count<1||Object.keys(files).length!==r.owned_file_count||files["SKILL.md"]!==s.skill_md_blob_sha||!Object.values(files).every(v=>/^[a-f0-9]{40}$/.test(v)))throw Error("Bounded review inventory mismatch: "+r.id);
     if(r.incremental_review) {
-      const p=r.incremental_review,base=FILE(p.baseline_path),inventory=new Map(base.files.map(f=>[f.path,f])),prior=base.files.filter(f=>f.inspection==="risk-content-read").length,reads=Object.entries(p.new_content_reads||{});
-      if(p.baseline_path!=="registry/security/brains-resume-373-file-fingerprint-inventory-and-risk-triage-20261105.json"||base.q8_id!==r.id||base.source.pin!==s.pin||base.source.complete_root_package_tree_sha!==s.package_tree_sha||inventory.size!==r.owned_file_count||base.files.length!==inventory.size||!base.files.every(f=>files[f.path]===f.blob_sha)||prior!==p.baseline_content_read||reads.length!==p.new_content_read_count||!reads.every(([path,sha])=>inventory.get(path)?.inspection==="git-object-index-only"&&inventory.get(path)?.blob_sha===sha)||p.cumulative_content_read!==prior+reads.length||p.indexed_only_remaining!==r.owned_file_count-p.cumulative_content_read)throw Error("Incremental inspection coverage mismatch: "+r.id);
+      const p=r.incremental_review;
+      if(p.baseline_path!=="registry/security/brains-resume-373-file-fingerprint-inventory-and-risk-triage-20261105.json")throw Error("Unapproved incremental baseline: "+r.id);
+      const base=FILE("registry/security/brains-resume-373-file-fingerprint-inventory-and-risk-triage-20261105.json"),inventory=new Map(base.files.map(f=>[f.path,f])),prior=base.files.filter(f=>f.inspection==="risk-content-read").length,reads=Object.entries(p.new_content_reads||{});
+      if(base.q8_id!==r.id||base.source.pin!==s.pin||base.source.complete_root_package_tree_sha!==s.package_tree_sha||inventory.size!==r.owned_file_count||base.files.length!==inventory.size||!base.files.every(f=>files[f.path]===f.blob_sha)||prior!==p.baseline_content_read||reads.length!==p.new_content_read_count||!reads.every(([path,sha])=>inventory.get(path)?.inspection==="git-object-index-only"&&inventory.get(path)?.blob_sha===sha)||p.cumulative_content_read!==prior+reads.length||p.indexed_only_remaining!==r.owned_file_count-p.cumulative_content_read)throw Error("Incremental inspection coverage mismatch: "+r.id);
     }
     seen.add(r.id);
   }
@@ -123,7 +125,7 @@ if(process.argv.includes("--self-test")) {
   }
   const inc=bounded.findIndex(r=>r.incremental_review);
   if(inc>=0) {
-    for(const [label,mutate] of [["inflated cumulative reads",r=>r.incremental_review.cumulative_content_read++],["duplicate baseline read",r=>r.incremental_review.new_content_reads["SKILL.md"]=r.owned_file_inventory["SKILL.md"]],["wrong new read blob",r=>r.incremental_review.new_content_reads[Object.keys(r.incremental_review.new_content_reads)[0]]="0".repeat(40)]]) {
+    for(const [label,mutate] of [["unapproved baseline path",r=>r.incremental_review.baseline_path="../unapproved.json"],["inflated cumulative reads",r=>r.incremental_review.cumulative_content_read++],["duplicate baseline read",r=>r.incremental_review.new_content_reads["SKILL.md"]=r.owned_file_inventory["SKILL.md"]],["wrong new read blob",r=>r.incremental_review.new_content_reads[Object.keys(r.incremental_review.new_content_reads)[0]]="0".repeat(40)]]) {
       const bad=structuredClone(bounded);mutate(bad[inc]);rejectsBounded(bad,reviewed,label);
     }
   }
