@@ -41,7 +41,9 @@ optional separate capability for persistent agent-owned workspace inventory;
 neither skill grants cleanup authority. The CI Guard component works alone
 with manual evidence. Use phase-bound sampled pressure reconciliation
 after a separately authorized run; retain every reserve breach and label
-unsampled peaks unknown. Phase timing alone cannot justify reclaim or
+unsampled peaks unknown. An optional one-shot POSIX sampler provides raw
+filesystem metadata without starting workloads; quota and trace binding
+remain independent host duties. Phase timing alone cannot justify reclaim or
 overlap discounts. Artifact retention/cache billing stays a separate
 economic lens; never infer it from local disk measurements.
 
