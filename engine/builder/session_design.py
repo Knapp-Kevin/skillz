@@ -51,7 +51,7 @@ def intake(session, dossier, authorization):
     need(authorization["session_sha256"] == sha(session) and
          authorization["dossier_sha256"] == sha(dossier), "REVIEW_INPUT_DIGEST_MISMATCH")
     need(keys(session, "schema_version format complete session_id environment_id discovery requirements observations excluded") and
-         type(session["schema_version"]) is int and session["schema_version"] == 1 and
+         type(session["schema_version"]) is int and session["schema_version"] in (1, 2) and
          type(session["format"]) is str and session["format"] in FORMATS and
          session["complete"] is True and ident(session["session_id"]) and ident(session["environment_id"]),
          "UNSUPPORTED_OR_INCOMPLETE_NORMALIZED_SESSION")
@@ -65,7 +65,14 @@ def intake(session, dossier, authorization):
     # Validate the existing authoring contract, not another blueprint format.
     gate = design.validate(dossier)
     need(dossier["decision"] == discovery["decision"], "BOOTSTRAP_DECISION_MISMATCH")
-    targets = {row["target"] for row in dossier["obligations"]}
+    # Version 1 keyed history by broad target, which is unambiguous only
+    # when each target has one obligation. Version 2 binds each requirement
+    # to the exact existing obligation ID, allowing independent evidence.
+    by_id = session["schema_version"] == 2
+    binding = "obligation_id" if by_id else "target"
+    dossier_key = "id" if by_id else "target"
+    targets = {row[dossier_key] for row in dossier["obligations"]}
+    need(len(targets) == len(dossier["obligations"]), "AMBIGUOUS_LEGACY_TARGET")
     excluded = session["excluded"]
     need(type(excluded) is list and len(excluded) <= MAX_ROWS and
          all(type(x) is str and x in {"raw-transcript", "private-preference", "task-answer",
@@ -78,10 +85,10 @@ def intake(session, dossier, authorization):
     need(type(reqs) is list and 0 < len(reqs) <= MAX_ROWS, "INVALID_REQUIREMENT_INVENTORY")
     active, known = {}, {}
     for row in reqs:
-        need(keys(row, "id target supersedes") and ident(row["id"]) and
-             row["id"] not in known and type(row["target"]) is str and row["target"] in targets,
+        need(keys(row, f"id {binding} supersedes") and ident(row["id"]) and
+             row["id"] not in known and type(row[binding]) is str and row[binding] in targets,
              "INVALID_OR_FOREIGN_REQUIREMENT")
-        target = row["target"]
+        target = row[binding]
         need(row["supersedes"] == active.get(target), "CORRECTION_CHAIN_MISMATCH")
         known[row["id"]] = target
         active[target] = row["id"]
@@ -106,8 +113,9 @@ def intake(session, dossier, authorization):
             need(row["oracle_id"] is None, "UNOBSERVED_ORACLE_CLAIM")
         observed[row["id"]] = row
     need(not oracles & (set(known) | set(observed)), "EVIDENCE_IDENTITY_COLLISION")
-    need(not ({session["session_id"], session["environment_id"], discovery["review_id"]} &
-              (set(known) | set(observed) | oracles)), "CONTEXT_IDENTITY_COLLISION")
+    context_ids = {session["session_id"], session["environment_id"], discovery["review_id"]}
+    need(len(context_ids) == 3 and not (context_ids & (set(known) | set(observed) | oracles)),
+         "CONTEXT_IDENTITY_COLLISION")
     current = set(active.values())
     for req in current:
         statuses = {row["status"] for row in observed.values() if row["requirement_id"] == req}
@@ -118,15 +126,17 @@ def intake(session, dossier, authorization):
     need(evidence_ids <= set(known) | set(observed), "UNBOUND_DESIGN_EVIDENCE")
     for obligation in dossier["obligations"]:
         refs = set(obligation["evidence_ids"])
-        req = active[obligation["target"]]
+        req = active[obligation[dossier_key]]
         need(req in refs, "CURRENT_CORRECTION_NOT_MAPPED")
         need(any(ident in refs and row["requirement_id"] == req and row["status"] == "PASS_CLAIMED"
                  for ident, row in observed.items()), "CURRENT_OBSERVATION_NOT_MAPPED")
         need(not any((known.get(ref) if ref in known else known[observed[ref]["requirement_id"]])
-                     != obligation["target"] for ref in refs), "CROSS_TARGET_EVIDENCE_MAPPING")
+                     != obligation[dossier_key] for ref in refs), "CROSS_TARGET_EVIDENCE_MAPPING")
     need(set(known) <= evidence_ids and set(observed) <= evidence_ids and
          not gate["unlinked_evidence_ids"], "OMITTED_SESSION_HISTORY")
     return {"status": "NORMALIZED_EVIDENCE_LINKED_REVIEW_REQUIRED",
+            "session_schema_version": session["schema_version"],
+            "requirement_binding": "OBLIGATION_ID" if by_id else "UNIQUE_TARGET",
             "requirements": len(reqs), "current_requirements": len(current),
             "corrections": len(reqs) - len(current), "observations": len(observed),
             "historical_failures": sum(row["status"] == "FAIL_CLAIMED" for row in observed.values()),

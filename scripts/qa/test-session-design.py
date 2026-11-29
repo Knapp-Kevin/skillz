@@ -169,6 +169,54 @@ class SessionDesignTests(unittest.TestCase):
         self.d["evidence"].append(e)
         self.reject("UNBOUND_DESIGN_EVIDENCE")
 
+    def use_obligation_bindings(self):
+        self.s["schema_version"] = 2
+        ids = {row["target"]: row["id"] for row in self.d["obligations"]}
+        for row in self.s["requirements"]:
+            row["obligation_id"] = ids[row.pop("target")]
+
+    def add_second_outcome_obligation(self):
+        original = next(x for x in self.d["obligations"] if x["target"] == "outcome")
+        other = copy.deepcopy(original)
+        other["id"] = "second-outcome"
+        other["statement"] = "Independently verify that the note ledger preserves the intended order."
+        self.d["obligations"].append(other)
+        positive = next(x for x in self.d["probes"] if x["kind"] == "positive")
+        positive["obligation_ids"].append(other["id"])
+        return other
+
+    def test_legacy_duplicate_target_is_not_independent_evidence(self):
+        self.add_second_outcome_obligation()
+        self.reject("AMBIGUOUS_LEGACY_TARGET")
+
+    def test_v2_requires_independent_evidence_for_same_target_obligations(self):
+        self.use_obligation_bindings()
+        other = self.add_second_outcome_obligation()
+        self.reject("MISSING_CURRENT_REQUIREMENT")
+        self.s["requirements"].append({"id": "req-second", "obligation_id": other["id"],
+                                       "supersedes": None})
+        self.s["observations"].append({"id": "obs-second", "requirement_id": "req-second",
+                                       "oracle_id": "oracle-second", "status": "PASS_CLAIMED"})
+        for ident in ("req-second", "obs-second"):
+            evidence = copy.deepcopy(self.d["evidence"][0])
+            evidence["id"] = ident
+            self.d["evidence"].append(evidence)
+        self.reject("CURRENT_CORRECTION_NOT_MAPPED")
+        other["evidence_ids"] = ["req-second", "obs-second"]
+        self.assertEqual(self.check()["session_intake"]["requirement_binding"], "OBLIGATION_ID")
+        other["evidence_ids"].append(self.d["obligations"][0]["evidence_ids"][0])
+        self.reject("CROSS_TARGET_EVIDENCE_MAPPING")
+
+    def test_v2_keeps_corrections_and_rejects_foreign_obligation(self):
+        self.use_obligation_bindings()
+        self.assertEqual(self.check()["session_intake"]["corrections"], 1)
+        self.s["requirements"][0]["obligation_id"] = "foreign-obligation"
+        self.reject("INVALID_OR_FOREIGN_REQUIREMENT")
+
+    def test_context_identities_cannot_alias_each_other(self):
+        self.s["environment_id"] = self.s["session_id"]
+        self.reject("CONTEXT_IDENTITY_COLLISION")
+
     def test_missing_exclusion_and_custody_refused(self):
         a = approval(self.s, self.d)
         a["custody"] = "PRIVATE_LOCAL"
