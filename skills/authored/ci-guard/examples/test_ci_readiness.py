@@ -423,6 +423,13 @@ class LocalSourceBindingTests(unittest.TestCase):
         with self.assertRaisesRegex(ci_readiness.Hold,"LOCAL_GIT_HEAD_MISMATCH"):
             ci_readiness.verify_local_source(source.root,scenario,mapping)
 
+    @unittest.skipUnless(shutil.which("git"),"local Git executable required")
+    def test_ambient_git_overrides_cannot_redirect_source_binding(self):
+        from unittest.mock import patch
+        source,scenario,mapping,sha=self.make_source()
+        with patch.dict("os.environ",{"GIT_DIR":"/fictional-missing-git-dir","GIT_WORK_TREE":"/fictional-other-root"}):
+            self.assertEqual(ci_readiness.verify_local_source(source.root,scenario,mapping)["local_head"],sha)
+
     def test_copy_pasted_static_source_receipt_drift_is_hold(self):
         case=fixture()
         local={"binding":"LOCAL_GIT_HEAD_AND_TRACKED_SOURCE_BYTES_MATCHED",
@@ -675,6 +682,12 @@ class CompletionContractTests(unittest.TestCase):
         obs["attempts"][1]["total_count"]-=1
         from test_ci_cost_model import BoundEconomicReplayTests
         c["lanes"]=BoundEconomicReplayTests().lanes(obs)
+        # Native lane IDs are the canonical accounting lanes, not aliases.
+        for binding in c["lanes"]["rows"]:
+            binding["lane"]={"gate":"first","native":"second"}.get(binding["lane"],binding["lane"])
+        for binding in b["lanes"]["rows"]:
+            binding["lane"]={"gate":"first","native":"second"}.get(binding["lane"],binding["lane"])
+        b["accounting_sha256"]=cost.receipt_digest(cost.evaluate(b["observations"],b["lanes"]))
         c["attribution"]["executions"][-1]["attempt"]=1
         c["accounting_sha256"]=cost.receipt_digest(cost.evaluate(obs,c["lanes"]))
         account=dict(observations=obs,lanes=c["lanes"])
@@ -696,7 +709,7 @@ class CompletionContractTests(unittest.TestCase):
         for role,bundle in (("baseline",b),("optimized",c)):
             v=outcome["pairs"][0][role];v["head"]=SHA
             source=bundle["observations"]["attempts"][v["attempt"]-1]["pages"][0]["jobs"]
-            v["jobs"]=[dict(name=j["name"],needs=[],started_at=j["started_at"],
+            v["jobs"]=[dict(name={"gate":"first","native":"second"}.get(j["name"],j["name"]),needs=[],started_at=j["started_at"],
                             completed_at=j["completed_at"],billed_runner_minutes=None,result="success")
                        for j in source if j["runner_id"] and j["conclusion"]=="success"]
         outcome["assurance"]["known_optimization_obligations"]=[
@@ -714,7 +727,8 @@ class CompletionContractTests(unittest.TestCase):
         contract=dict(schema_version=1,profile="full-empirical-transfer",source_revision=SHA,
                       objective_sha256=ci_readiness.canonical_digest(inputs["readiness"]["objective"]),
                       provider=obs["provider"],repository=obs["repository"],
-                      known_obligations=["docs-recurrence"],controls=specs)
+                      known_obligations=["docs-recurrence"],
+                      outcome_graph_sha256=ci_readiness.completion_digest(ci_readiness.outcome_graph(outcome)),controls=specs)
         return dict(schema_version=1,controls={k:copy.deepcopy(v) for k,v in inputs.items()}),contract
 
     def rebind(self,d,c,k):
@@ -761,6 +775,41 @@ class CompletionContractTests(unittest.TestCase):
         d["controls"]["health"]["observations"][0]["outcome"]="oom"
         self.rebind(d,c,"health")
         self.assertIn("health:CANONICAL_CONTROL_HOLD",ci_readiness.completion(d,c)["issues"])
+
+    def test_health_lane_relabel_and_foreign_origin_hold(self):
+        d,c=self.fixture()
+        health=d["controls"]["health"]
+        health["expected"][0]["job_id"]=999
+        health["observations"][0]["job_id"]=999
+        self.rebind(d,c,"health")
+        r=ci_readiness.completion(d,c)
+        self.assertIn("HEALTH_ORIGIN_NOT_IN_ACCOUNTING",r["issues"])
+        self.assertIn("NATIVE_HEALTH_NOT_IN_SCOPE",r["issues"])
+
+    def test_dependency_graph_pin_is_independent_of_report_pin(self):
+        d,c=self.fixture()
+        c["outcome_graph_sha256"]="0"*64
+        r=ci_readiness.completion(d,c)
+        self.assertIn("OUTCOME_DEPENDENCY_GRAPH_DRIFT",r["issues"])
+        self.assertEqual(r["status"],"HOLD")
+
+    def test_completion_cli_accepts_exact_pins_and_refuses_tamper(self):
+        import hashlib
+        d,c=self.fixture()
+        with tempfile.TemporaryDirectory() as tmp:
+            a,b=Path(tmp)/"input.json",Path(tmp)/"contract.json"
+            for path,value in ((a,d),(b,c)):path.write_text(json.dumps(value),encoding="utf8")
+            pin=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+            cmd=[sys.executable,str(ROOT/"scripts"/"ci_readiness.py"),"--input",str(a),
+                 "--completion-input-sha256",pin(a),"--completion-contract",str(b),
+                 "--completion-contract-sha256",pin(b)]
+            result=subprocess.run(cmd,capture_output=True,text=True,timeout=20)
+            self.assertEqual(result.returncode,0,result.stderr)
+            self.assertFalse(json.loads(result.stdout)["actual_completion_established"])
+            b.write_bytes(b.read_bytes()+b" ")
+            result=subprocess.run(cmd,capture_output=True,text=True,timeout=20)
+            self.assertEqual(result.returncode,2,result.stderr)
+            self.assertFalse(result.stdout)
 
     def test_fixed_control_roster_and_raw_tamper(self):
         d,c=self.fixture();del c["controls"]["elapsed"]

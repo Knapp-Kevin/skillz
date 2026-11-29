@@ -133,3 +133,6 @@ provider-specific facts and dated assumptions explicit.
 
 
 The [full empirical transfer completion replay](outcome-readiness.md#full-empirical-transfer-completion-replay) now recomputes the fixed FR/AS control roster and checks independent contract pins, cross-control source/scope/identity and known obligation consistency. It is a declared-evidence reconciliation gate, never actual completion. Do not skip independent external acceptance or confuse a synthetic acceptance case with a native consumer outcome.
+
+
+Release scope freeze: land the existing 18 requirements and 23 acceptance scenarios plus the P0 recurrence controls. Only correctness, evidence-integrity, packaging or usability defects in this scope block source release. New telemetry collectors, additional optimization modes and generalized orchestration are follow-on work, not moving acceptance targets. Independent consumer outcome and provider claims remain unqualified until real evidence is available.

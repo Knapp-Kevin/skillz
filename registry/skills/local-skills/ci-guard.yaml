@@ -1,4 +1,4 @@
-current_change_note: "Full-transfer completion replay: fixed control roster, independently pinned raw inputs/expected reports, cross-control identity, actual supplied objective thresholds and external acceptance holds; exact-head qualification pending."
+current_change_note: "Release scope freeze and completion correctness: canonical lane joins, independently pinned dependency graph, bounded local source read and CLI binding; exact-head qualification pending."
 schema_version: 1
 skill_name: ci-guard
 display_name: "CI Guard"
@@ -21,7 +21,7 @@ review_status: needs-re-review
 dependency_status: standalone-optional-python-stdlib-git-and-trusted-consumer-checks
 dependencies: "60-file first-party MIT CI Guard package; optional stdlib source/scenario, overlap, self-repair and strategy-fit diagnostics and advisory prequalification readiness. Unverified semantics HOLD."
 content_blob_sha: a2ed3fd82aa373f762909662d5cca75e8367a800
-complete_package_tree_sha: 39b5260ad2cb62114c67c02ab91176ac3cbb1744
+complete_package_tree_sha: 2af091c91524da5203d60432737bd5df6e5839d5
 historical_origin_status: "Independently authored original first-party method; no historical external skill imported"
 rights_resolution: "MIT for original material only; no other source rights claimed"
 import_eligibility: review-required
