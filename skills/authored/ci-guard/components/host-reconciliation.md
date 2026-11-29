@@ -571,3 +571,51 @@ bridge; other platforms use a separately validated manual trace. No
 native quota provenance, causal failure, allocation release, billing,
 dispatch or cleanup authority is established. HOLD exits 3; malformed
 input exits 2. Do not substitute this result for a workload's exit status.
+
+
+### Conditional allocation lifetime forecasting
+
+```sh
+python3 scripts/ci_cost_model.py --disk-lifetimes lifetime-plan.json
+```
+
+Schema v1: schema_version, capacity (complete capacity v1), capacity_sha256
+(canonical compact sorted-key ASCII JSON SHA-256), horizon_ms, writers_complete,
+phases, expected_allocations, allocations. All times are relative integer
+milliseconds on a declared forecast horizon, not actual trace timestamps.
+Phase rows: phase, domain, earliest_start_ms, latest_end_ms. Freeze the
+complete phase/domain roster and include background/concurrent writers;
+unknown coverage HOLD. Independently inventory allocation IDs before
+bounds: id, phase (producer), domain, consumers (list of every same-domain
+phase that may still need the bytes), retention (through_job or
+release_candidate). Cross-domain transfers require separate allocations
+on both domains, including staging and extraction amplification. Each
+allocation row: id, bytes_upper_bound, inodes_upper_bound,
+release_latest_ms, release_evidence. Bytes and applicable inodes are
+nonnegative integer incremental upper bounds; inapplicable inodes null.
+Allocation bounds must sum exactly to each independent phase demand.
+No discount for unmodeled allocation classes or same-count substitutions.
+At most 4,096 phases/allocations, subject to the existing input byte limit.
+
+Charge each allocation at its producer's earliest possible start. Keep
+through_job and unknown-release objects to the end of the horizon.
+A release candidate may end earlier only with a paired latest release
+time and evidence reference, not before producer and all consumers finish.
+Host must separately establish that the release is enforced, applicable,
+safe and includes physical reclaim (open handles, hard links, shared
+backing, snapshots, leases); an opaque reference alone is not proof.
+If uncertain use null for both fields. Same-tick additions precede
+releases: no assumption that deletion frees space before allocation.
+Compute independent byte and inode maxima per domain; subtract protected
+reserve. No credit for deleting baseline data. A structural preflight
+HOLD cannot be waived; preserve the original conservative forecast and
+numerical reserve violations alongside the conditional result. Incomplete
+model evidence nulls conditional headroom. A numerical conservative HOLD
+may yield CONDITIONAL_LIFETIME_ENVELOPE_FITS_AS_SUPPLIED only as an
+alternative design estimate, not permission to bypass existing readiness,
+execute a cleanup or dispatch. The existing conservative preflight and
+trace gates remain unchanged. Do not present the difference as measured
+reclaim, actual peak or savings. Verify independently controlled release
+and actual phase behavior in a separately authorized trial. Manual
+fallback applies the same lifetime, consumer and overlap rules. HOLD exits
+3; malformed input exits 2.

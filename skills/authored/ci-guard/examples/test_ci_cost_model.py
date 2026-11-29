@@ -594,3 +594,98 @@ class DiskWindowTraceTests(unittest.TestCase):
                                capture_output=True,text=True,timeout=10)
             self.assertEqual(run.returncode,3,run.stderr)
             self.assertEqual(json.loads(run.stdout)['status'],'HOLD')
+
+
+class DiskLifetimeTests(unittest.TestCase):
+    def fixture(self):
+        cap=dict(schema_version=1,source_revision='a'*40,run_id=1,attempt=1,job_id=2,
+                 topology_complete=True,domains=[dict(id='work',backing_id='volume-a',
+                 effective_free_bytes=100,reserve_bytes=10,inode_state='known',
+                 effective_free_inodes=100,reserve_inodes=10,quota_known=True)],
+                 expected_demands=[dict(phase=p,domain='work') for p in ('compile','test')],
+                 demands=[dict(phase=p,domain='work',additional_bytes=60,additional_inodes=60,
+                               evidence='bounded_estimate') for p in ('compile','test')])
+        return dict(schema_version=1,capacity=cap,capacity_sha256=m.receipt_digest(cap),
+                    horizon_ms=40,writers_complete=True,
+                    phases=[dict(phase=p,domain='work',earliest_start_ms=lo,latest_end_ms=hi)
+                            for p,lo,hi in [('compile',0,10),('test',20,30)]],
+                    expected_allocations=[dict(id='scratch',phase='compile',domain='work',
+                        consumers=[],retention='release_candidate'),dict(id='test-out',phase='test',
+                        domain='work',consumers=[],retention='through_job')],
+                    allocations=[dict(id='scratch',bytes_upper_bound=60,inodes_upper_bound=60,
+                        release_latest_ms=15,release_evidence='declared-enforced-release'),
+                        dict(id='test-out',bytes_upper_bound=60,inodes_upper_bound=60,
+                        release_latest_ms=None,release_evidence=None)])
+
+    def test_conditional_fit_preserves_conservative_hold(self):
+        r=m.disk_lifetimes(self.fixture())
+        self.assertEqual(r['status'],'CONDITIONAL_LIFETIME_ENVELOPE_FITS_AS_SUPPLIED')
+        self.assertEqual(r['conservative_status'],'HOLD')
+        self.assertEqual(r['domains'][0]['conditional_peak_bytes'],60)
+        self.assertEqual(r['domains'][0]['byte_headroom_after_reserve'],30)
+        self.assertFalse(r['actual_reclamation_verified'])
+        self.assertFalse(r['qualification_authorized'])
+
+    def test_missing_release_retains_allocation(self):
+        d=self.fixture();d['allocations'][0].update(release_latest_ms=None,release_evidence=None)
+        r=m.disk_lifetimes(d)
+        self.assertEqual(r['domains'][0]['conditional_peak_bytes'],120)
+        self.assertIn('LIFETIME_BYTE_RESERVE_BREACH:work',r['issues'])
+        self.assertIn('scratch',r['retained_allocations'])
+
+    def test_same_tick_addition_before_release(self):
+        d=self.fixture();d['allocations'][0]['release_latest_ms']=20
+        r=m.disk_lifetimes(d)
+        self.assertEqual(r['domains'][0]['conditional_peak_bytes'],120)
+        self.assertIn('LIFETIME_INODE_RESERVE_BREACH:work',r['issues'])
+
+    def test_later_consumer_protects_output(self):
+        d=self.fixture();d['expected_allocations'][0]['consumers']=['test']
+        r=m.disk_lifetimes(d)
+        self.assertIn('LIFETIME_UNSAFE_RELEASE:scratch',r['issues'])
+        self.assertIsNone(r['domains'][0]['conditional_peak_bytes'])
+
+    def test_retained_output_cannot_be_released(self):
+        d=self.fixture();d['expected_allocations'][0]['retention']='through_job'
+        self.assertIn('LIFETIME_UNSAFE_RELEASE:scratch',m.disk_lifetimes(d)['issues'])
+
+    def test_concurrent_producer_windows_overlap(self):
+        d=self.fixture();d['phases'][1]['earliest_start_ms']=5
+        r=m.disk_lifetimes(d)
+        self.assertEqual(r['domains'][0]['conditional_peak_bytes'],120)
+        self.assertEqual(r['status'],'HOLD')
+
+    def test_missing_roster_and_amount_mismatch_hold(self):
+        d=self.fixture();d['allocations'].pop()
+        r=m.disk_lifetimes(d)
+        self.assertIn('LIFETIME_ALLOCATION_COVERAGE_MISMATCH',r['issues'])
+        d=self.fixture();d['allocations'][0]['bytes_upper_bound']=1
+        self.assertIn('LIFETIME_DEMAND_TOTAL_MISMATCH:compile:work',m.disk_lifetimes(d)['issues'])
+
+    def test_unknown_writers_and_stale_capacity_hold(self):
+        d=self.fixture();d['writers_complete']=False;d['capacity']['domains'][0]['quota_known']=False
+        r=m.disk_lifetimes(d)
+        self.assertIn('LIFETIME_WRITER_COVERAGE_INCOMPLETE',r['issues'])
+        self.assertIn('LIFETIME_CAPACITY_DIGEST_MISMATCH',r['issues'])
+        self.assertIn('LIFETIME_PREFLIGHT:EFFECTIVE_DISK_CAPACITY_UNKNOWN:work',r['issues'])
+        self.assertIsNone(r['domains'][0]['byte_headroom_after_reserve'])
+
+    def test_unknown_consumer_and_missing_release_evidence(self):
+        d=self.fixture();d['expected_allocations'][0]['consumers']=['missing']
+        self.assertIn('LIFETIME_UNKNOWN_PRODUCER_OR_CONSUMER',m.disk_lifetimes(d)['issues'])
+        d=self.fixture();d['allocations'][0]['release_evidence']=None
+        with self.assertRaises(m.Hold):m.disk_lifetimes(d)
+
+    def test_independent_inode_peak_and_cli_hold(self):
+        import tempfile,json,subprocess,sys
+        d=self.fixture();d['capacity']['domains'][0]['effective_free_inodes']=50
+        d['capacity_sha256']=m.receipt_digest(d['capacity'])
+        r=m.disk_lifetimes(d)
+        self.assertIn('LIFETIME_INODE_RESERVE_BREACH:work',r['issues'])
+        self.assertEqual(r['domains'][0]['byte_headroom_after_reserve'],30)
+        with tempfile.TemporaryDirectory() as tmp:
+            p=Path(tmp)/'life.json';p.write_text(json.dumps(d))
+            run=subprocess.run([sys.executable,str(PATH),'--disk-lifetimes',str(p)],
+                               capture_output=True,text=True,timeout=10)
+            self.assertEqual(run.returncode,3,run.stderr)
+            self.assertEqual(json.loads(run.stdout)['status'],'HOLD')

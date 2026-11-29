@@ -715,6 +715,138 @@ def disk_window_trace(data):
                 qualification_authorized=False,actual_storage_billing=None)
 
 
+def disk_lifetimes(data):
+    """Conditional upper-bound model, not observed release or dispatch permission."""
+    fields(data,'schema_version capacity capacity_sha256 horizon_ms writers_complete phases expected_allocations allocations')
+    require(type(data['schema_version']) is int and data['schema_version']==1,'unsupported lifetime schema')
+    cap=data['capacity']
+    pre=disk_capacity(cap)
+    require(isinstance(data['capacity_sha256'],str) and re.fullmatch('[0-9a-f]{64}',data['capacity_sha256']),
+            'capacity digest required')
+    def q(x):
+        return type(x) is int and 0<=x<=2**63-1
+    horizon=data['horizon_ms']
+    require(q(horizon) and horizon>0 and type(data['writers_complete']) is bool,'invalid horizon/writer coverage')
+    issues=[]
+    if receipt_digest(cap)!=data['capacity_sha256']:issues.append('LIFETIME_CAPACITY_DIGEST_MISMATCH')
+    if not data['writers_complete']:issues.append('LIFETIME_WRITER_COVERAGE_INCOMPLETE')
+    # Only numerical demand failures may be reconsidered by a smaller
+    # conditional envelope. Never waive topology, quota or roster errors.
+    for issue in pre['issues']:
+        if not issue.startswith(('DISK_BYTE_RESERVE_BREACH:','DISK_INODE_RESERVE_BREACH:')):
+            issues.append('LIFETIME_PREFLIGHT:'+issue)
+    domains={d['id']:d for d in cap['domains']}
+    expected={(x['phase'],x['domain']) for x in cap['expected_demands']}
+    demands={(x['phase'],x['domain']):x for x in cap['demands']}
+    def rows(items,limit,label):
+        require(isinstance(items,list) and 0<len(items)<=limit,'invalid '+label)
+        return items
+    phases={}
+    for x in rows(data['phases'],4096,'phase windows'):
+        fields(x,'phase domain earliest_start_ms latest_end_ms')
+        require(identifier(x['phase']) and identifier(x['domain']),'invalid phase identity')
+        key=(x['phase'],x['domain'])
+        require(key not in phases,'duplicate lifetime phase')
+        require(q(x['earliest_start_ms']) and q(x['latest_end_ms']) and
+                x['earliest_start_ms']<x['latest_end_ms']<=horizon,'invalid phase window')
+        phases[key]=(x['earliest_start_ms'],x['latest_end_ms'])
+    if set(phases)!=expected:issues.append('LIFETIME_PHASE_COVERAGE_MISMATCH')
+    roster={}
+    for x in rows(data['expected_allocations'],4096,'independent allocation roster'):
+        fields(x,'id phase domain consumers retention')
+        require(all(identifier(x[k]) for k in ('id','phase','domain')) and x['id'] not in roster,
+                'invalid or duplicate allocation identity')
+        require(isinstance(x['consumers'],list) and len(x['consumers'])<=4096 and
+                all(identifier(k) for k in x['consumers']) and len(set(x['consumers']))==len(x['consumers']),
+                'invalid consumer roster')
+        require(x['retention'] in ('through_job','release_candidate'),'invalid retention')
+        roster[x['id']]=x
+        if (x['phase'],x['domain']) not in expected or any((c,x['domain']) not in expected for c in x['consumers']):
+            issues.append('LIFETIME_UNKNOWN_PRODUCER_OR_CONSUMER')
+    actual=set()
+    totals={k:[0,0] for k in expected}
+    events={k:{} for k in domains}
+    retained=[]
+    for x in rows(data['allocations'],4096,'allocation bounds'):
+        fields(x,'id bytes_upper_bound inodes_upper_bound release_latest_ms release_evidence')
+        require(identifier(x['id']) and x['id'] not in actual,'invalid or duplicate allocation bound')
+        actual.add(x['id'])
+        require(q(x['bytes_upper_bound']) and
+                (x['inodes_upper_bound'] is None or q(x['inodes_upper_bound'])),'invalid allocation bounds')
+        require(x['release_latest_ms'] is None or q(x['release_latest_ms']),'invalid release bound')
+        require(x['release_evidence'] is None or identifier(x['release_evidence']),'invalid release evidence reference')
+        require((x['release_latest_ms'] is None)==(x['release_evidence'] is None),'release bound/evidence must be paired')
+        if x['id'] not in roster:
+            issues.append('LIFETIME_FOREIGN_ALLOCATION')
+            continue
+        r=roster[x['id']];k=(r['phase'],r['domain']);d=domains.get(r['domain'])
+        if k not in phases or k not in totals or d is None:continue
+        b,i=x['bytes_upper_bound'],x['inodes_upper_bound']
+        if d['inode_state']=='known' and i is None:
+            issues.append('LIFETIME_INODE_BOUND_UNKNOWN:'+r['domain'])
+        if d['inode_state']=='not_applicable':
+            require(i is None,'inapplicable inode allocation must be null')
+        totals[k][0]+=b
+        totals[k][1]+=i or 0
+        begin,producer_end=phases[k]
+        consumers=[phases.get((c,r['domain'])) for c in r['consumers']]
+        if any(c is None for c in consumers):
+            issues.append('LIFETIME_CONSUMER_WINDOW_MISSING')
+            release=horizon
+        else:
+            last_use=max([producer_end]+[c[1] for c in consumers])
+            release=x['release_latest_ms']
+            if release is None:
+                release=horizon
+            elif r['retention']=='through_job' or not last_use<=release<=horizon:
+                issues.append('LIFETIME_UNSAFE_RELEASE:'+x['id'])
+                release=horizon
+        if release==horizon:retained.append(x['id'])
+        ev=events[r['domain']]
+        # Add before subtract at ties: simultaneous transitions are not
+        # assumed to free capacity before the next allocation.
+        for t,index in ((begin,0),(release,2)):
+            e=ev.setdefault(t,[0,0,0,0])
+            e[index]+=b;e[index+1]+=i or 0
+    if set(roster)!=actual:issues.append('LIFETIME_ALLOCATION_COVERAGE_MISMATCH')
+    for k in expected:
+        d=demands.get(k)
+        if d is None or d['additional_bytes']!=totals[k][0] or (
+                domains.get(k[1],{}).get('inode_state')=='known' and d['additional_inodes']!=totals[k][1]):
+            issues.append('LIFETIME_DEMAND_TOTAL_MISMATCH:'+k[0]+':'+k[1])
+    reports=[]
+    # Do not expose usable conditional headroom from incomplete evidence.
+    complete=not issues
+    for k,d in sorted(domains.items()):
+        cur_b=cur_i=peak_b=peak_i=0
+        peak_b_at=peak_i_at=0
+        for t,(add_b,add_i,release_b,release_i) in sorted(events[k].items()):
+            cur_b+=add_b;cur_i+=add_i
+            if cur_b>peak_b:peak_b,peak_b_at=cur_b,t
+            if cur_i>peak_i:peak_i,peak_i_at=cur_i,t
+            cur_b-=release_b;cur_i-=release_i
+        prior=next(x for x in pre['domains'] if x['domain']==k)
+        bh=d['effective_free_bytes']-peak_b-d['reserve_bytes'] if complete else None
+        ih=d['effective_free_inodes']-peak_i-d['reserve_inodes'] if complete and d['inode_state']=='known' else None
+        if bh is not None and bh<0:issues.append('LIFETIME_BYTE_RESERVE_BREACH:'+k)
+        if ih is not None and ih<0:issues.append('LIFETIME_INODE_RESERVE_BREACH:'+k)
+        reports.append(dict(domain=k,conditional_peak_bytes=peak_b if complete else None,
+            conditional_peak_inodes=peak_i if complete and d['inode_state']=='known' else None,
+            byte_peak_at_ms=peak_b_at if complete else None,
+            inode_peak_at_ms=peak_i_at if complete and d['inode_state']=='known' else None,
+            byte_headroom_after_reserve=bh,inode_headroom_after_reserve=ih,
+            conservative_byte_headroom=prior['byte_headroom_after_reserve'],
+            conservative_inode_headroom=prior['inode_headroom_after_reserve']))
+    return dict(schema_version=1,status='HOLD' if issues else 'CONDITIONAL_LIFETIME_ENVELOPE_FITS_AS_SUPPLIED',
+                issues=sorted(set(issues)),source_revision=cap['source_revision'],run_id=cap['run_id'],
+                attempt=cap['attempt'],job_id=cap['job_id'],capacity_sha256=receipt_digest(cap),
+                conservative_status=pre['status'],conservative_issues=pre['issues'],domains=reports,
+                retained_allocations=sorted(retained),model='EARLIEST_ALLOCATE_LATEST_RELEASE_ADDITIONS_FIRST',
+                release_evidence_authenticated=False,actual_reclamation_verified=False,
+                actual_peak_measured=False,cleanup_authorized=False,qualification_authorized=False,
+                actual_storage_billing=None)
+
+
 def unique(pairs):
     result = {}
     for k,v in pairs:
@@ -732,13 +864,15 @@ def main():
     modes.add_argument('--disk-sample', type=Path)
     modes.add_argument('--disk-effective', type=Path)
     modes.add_argument('--disk-window-trace', type=Path)
+    modes.add_argument('--disk-lifetimes', type=Path)
     args = parser.parse_args()
     p = (args.observations or args.disk_capacity or args.disk_trace or args.disk_sample or
-         args.disk_effective or args.disk_window_trace).absolute()
+         args.disk_effective or args.disk_window_trace or args.disk_lifetimes).absolute()
     require(not any(x.is_symlink() for x in (p,*p.parents)) and p.is_file() and p.stat().st_size <= 16*1024*1024, 'unsafe or oversized input')
     with p.open(encoding='utf-8') as f:
         data = json.load(f, object_pairs_hook=unique, parse_constant=lambda _: (_ for _ in ()).throw(Hold('nonfinite JSON')))
-    report = (disk_window_trace(data) if args.disk_window_trace else
+    report = (disk_lifetimes(data) if args.disk_lifetimes else
+              disk_window_trace(data) if args.disk_window_trace else
               disk_effective(data) if args.disk_effective else
               disk_sample(data) if args.disk_sample else
               disk_trace(data) if args.disk_trace else
