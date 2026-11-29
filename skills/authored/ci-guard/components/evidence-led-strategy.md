@@ -136,3 +136,6 @@ The [full empirical transfer completion replay](outcome-readiness.md#full-empiri
 
 
 Release scope freeze: land the existing 18 requirements and 23 acceptance scenarios plus the P0 recurrence controls. Only correctness, evidence-integrity, packaging or usability defects in this scope block source release. New telemetry collectors, additional optimization modes and generalized orchestration are follow-on work, not moving acceptance targets. Independent consumer outcome and provider claims remain unqualified until real evidence is available.
+
+
+**Additional case-study transfer (FR-DOC-1 through FR-DOC-4):** The [documentation delivery procedure](change-classification-and-budget.md#case-study-transfer-low-latency-documentation-delivery-fr-doc-1-through-fr-doc-4) records the later acceptance addenda, including full producer success/framing, audited non-README paths and assets, minimum sufficient real obligations, cumulative qualified anchor lineage/renewal and actual full-lifecycle delivery speed. This is within the existing P0 release scope. The planner's optional scripts and consumer conformance checklist support it; actual host evidence remains NOT_RUN until observed. No application or additional orchestration is required.

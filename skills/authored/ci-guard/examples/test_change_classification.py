@@ -297,5 +297,15 @@ class PortableClassification(unittest.TestCase):
         self.assertIn("independent required security", d["mandatory_floor"])
 
 
+    def test_partial_diff_failure_and_invalid_raw_framing_refused(self):
+        from unittest import mock
+        base="1"*40;head="2"*40
+        row=b":100644 100644 "+b"1"*40+b" "+b"2"*40+b" M\0README.md\0"
+        for result in (subprocess.CalledProcessError(1,["git"],output=row),row[:-1],b"",row+row):
+            with mock.patch.object(impact.subprocess,"check_output",side_effect=[base.encode(),head.encode(),result]):
+                with self.assertRaises(impact.ClassificationError):
+                    impact.changed_paths(Path("."),base,head)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

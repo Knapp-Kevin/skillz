@@ -230,10 +230,14 @@ def make_plan(policy, paths, base, head, merge_base, stage="candidate", executor
 
 def git(repo, *args):
     try:
-        return subprocess.check_output(
-            ["git", "-C", str(repo), "-c", "core.hooksPath=/dev/null",
+        env={k:v for k,v in os.environ.items() if not k.startswith("GIT_")}
+        env.update({"GIT_CONFIG_NOSYSTEM":"1","GIT_CONFIG_GLOBAL":os.devnull,
+                    "GIT_OPTIONAL_LOCKS":"0","GIT_TERMINAL_PROMPT":"0"})
+        output=subprocess.check_output(
+            ["git", "--no-replace-objects", "-C", str(repo), "-c", "core.hooksPath=/dev/null",
              "-c", "core.fsmonitor=false", *args],
-            stderr=subprocess.DEVNULL, timeout=15).strip()
+            stderr=subprocess.DEVNULL, timeout=15, env=env)
+        return output if "-z" in args else output.strip()
     except (OSError, subprocess.CalledProcessError, subprocess.TimeoutExpired) as exc:
         raise PlanError("exact Git revision or diff unavailable") from exc
 
@@ -247,10 +251,10 @@ def git_plan(policy, repo, base, head, stage, executor=None):
     mb = git(repo, "merge-base", base, head).decode()
     # Both additions and deletions must participate. Renames -> delete + add.
     raw = git(repo, "diff", "--no-ext-diff", "--no-renames",
-              "--raw", "-z", mb, head)
-    chunks = raw.split(b"\0")
-    if chunks and chunks[-1] == b"":
-        chunks.pop()
+              "--no-abbrev", "--raw", "-z", mb, head)
+    if not raw or not raw.endswith(b"\0") or len(raw)>16*1024*1024:
+        raise PlanError("empty, oversized or truncated NUL-delimited raw diff")
+    chunks = raw.split(b"\0")[:-1]
     if len(chunks) % 2:
         raise PlanError("malformed NUL-delimited raw diff")
     paths = []
@@ -258,11 +262,23 @@ def git_plan(policy, repo, base, head, stage, executor=None):
     for i in range(0, len(chunks), 2):
         header, path = chunks[i], chunks[i+1]
         cols = header.decode("ascii", errors="strict").split()
-        if len(cols) != 5 or cols[4] not in ("A", "M", "D", "T"):
-            raise PlanError("unsupported Git raw diff status")
-        if cols[0][1:] not in ("100644", "000000") or cols[1] not in ("100644", "000000"):
-            nonregular = True
-        paths.append(path.decode("utf-8", errors="strict"))
+        if (len(cols)!=5 or not re.fullmatch(r":[0-7]{6}",cols[0]) or
+                not re.fullmatch(r"[0-7]{6}",cols[1]) or
+                not all(SHA.fullmatch(x) and len(x)==len(head) for x in cols[2:4]) or
+                cols[4] not in ("A","M","D","T")):
+            raise PlanError("malformed or unsupported Git raw diff record")
+        before,after,status=cols[0][1:],cols[1],cols[4]
+        if ((before=="000000")!=(cols[2]=="0"*len(head)) or
+                (after=="000000")!=(cols[3]=="0"*len(head)) or
+                (before=="000000")!=(status=="A") or (after=="000000")!=(status=="D") or
+                (before==after and cols[2]==cols[3])):
+            raise PlanError("inconsistent Git raw diff record")
+        if before not in ("100644","000000") or after not in ("100644","000000") or status=="T":
+            nonregular=True
+        name=path.decode("utf-8",errors="strict")
+        if not safe_path(name) or name in paths:
+            raise PlanError("unsafe or duplicate Git diff path")
+        paths.append(name)
     if nonregular:
         paths.append("__NONREGULAR_GIT_CHANGE__")  # Full, not silence.
     return make_plan(policy, paths, base, head, mb, stage, executor)

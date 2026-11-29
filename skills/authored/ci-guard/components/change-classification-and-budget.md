@@ -238,3 +238,72 @@ the old unconditional expensive bootstrap stopped, and measure actual
 runner-minutes and critical-path change before claiming optimization achieved.
 Do not confuse YAML parsing, a simulated plan or local unit tests with an
 independently observed consumer CI execution.
+
+
+## Case-study transfer: low-latency documentation delivery (FR-DOC-1 through FR-DOC-4)
+
+This is a skill procedure, not an installed application or universal SLA.
+The bundled planner and classifier are optional reference helpers. Use
+the existing dependency graph and consumer's trusted verifier commands
+(or equivalent native tools). Before permitting a reduced route:
+
+1. Freeze the independently qualified exact baseline/tree and prospective
+   candidate/tree, audited path/type/mode and consumer inventory, real
+   required contexts, and unaffected obligation rationale. Compare the
+   complete trusted diff. Require producer exit zero and complete NUL
+   framing, including both sides of additions, deletions and renames;
+   refuse failed/empty/truncated/duplicate/unsafe inventories. Never use
+   shell process substitution that hides producer failure. Do not trust
+   candidate-edited classification or verifier policy.
+2. Distinguish ordinary descriptive docs, packaged README, linked assets,
+   normative specifications, generated projections, release/changelog
+   inputs, site/config/generator/dependency inputs and mixed changes.
+   Independently audit consumers, links and both old/new references.
+   Exact audited doc/asset additions/deletions/renames may use the graph
+   planner with required link/asset checks. The narrow known-README
+   readiness probe remains deliberately conservative for these changes;
+   it does not establish general coverage. Mixed paths require the union;
+   unknown/ambiguous input requires full or HOLD.
+3. Map applicable checks to actual deterministic verifier commands:
+   structure, relative links/assets (including a planted broken link),
+   claims/contracts, package/attribution and generated freshness where
+   applicable. Parallelize independent work. Suppress unrelated native,
+   compiler, proof or regeneration only after qualified baseline and
+   audited impact establish unaffected obligations. Selected skipped,
+   absent, stale, canceled or forged receipts cannot qualify. Independently
+   verify effective provider protection and final verdict.
+4. Revalidate the cumulative exact diff from the independently retained
+   qualified anchor for consecutive doc landings. Do not select an older
+   receipt merely by bounded ancestor search or trust an unqualified
+   intermediate docs receipt as full. Keep anchor lineage (full receipt,
+   exact tree, verified ancestry, selective receipt chain, audited impact
+   and expiry/renewal criteria) in the private evidence record. If the
+   anchor is unavailable, ambiguous, expired or the cumulative obligations
+   changed, HOLD/full and obtain a new qualified anchor. No fixed count
+   of doc landings proves or invalidates a baseline. The bundled helper
+   accepts explicit refs; lineage authentication/renewal is a host action,
+   not a new scheduler.
+5. Replay real PR, independent reproducibility, postmerge, forward,
+   dispatch and cut/release paths with the existing readiness/closure
+   procedure. Keep normative full release gates and exact-tree custody.
+   Verify actual dispatch and provider cancellations. Record observed
+   scheduled/executed/skipped jobs and unique obligations/verdict, queue
+   wait (or explicitly unavailable proxy), critical-path elapsed time,
+   allocated runner minutes, retries and downstream lifecycle cost.
+   Compare matched scope and assurance; target useful docs verdict in
+   single-digit minutes when capacity permits, not an observed universal
+   guarantee. One README probe is not general documentation acceptance.
+
+Required host conformance controls before claiming consumer coverage:
+ordinary docs, packaged README, linked asset update/broken reference,
+added/deleted/renamed docs with audited consumers, symlink/mode/type and
+adversarial paths, generated/source divergence, normative spec, mixed
+code/config/dependency/CI, unavailable baseline/provider, self-modifying
+classifier, skipped/forged final receipt, missing branch protection,
+downstream regeneration leak, full release cut, partial/nonzero diff,
+truncated/empty inventory and a long consecutive-doc lineage. Assert
+expected selected obligations as well as route. Bundled synthetic tests
+exercise the parser and planner; actual claim oracles, exact receipt
+lineage, provider semantics and before/after speed require consumer
+evidence. Record NOT_RUN/HOLD where unavailable. Do not invent a new
+application to compensate for missing host authority.

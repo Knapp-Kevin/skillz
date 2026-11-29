@@ -1032,8 +1032,8 @@
       "license_verified_at": "2026-11-19",
       "provenance_path": "registry/skills/local-skills/ci-guard.yaml",
       "verification_path": "registry/verification/local-skills/ci-guard.yaml",
-      "skill_blob_sha": "a2ed3fd82aa373f762909662d5cca75e8367a800",
-      "package_tree_sha": "2af091c91524da5203d60432737bd5df6e5839d5",
+      "skill_blob_sha": "6785ce57b68fda3eaaa3b92a5ea068c4de214248",
+      "package_tree_sha": "07d0adbe3a52aefb4f72324da1cad2a704b22ffa",
       "package_file_count": 60,
       "review_status": "needs-re-review",
       "review_score": "NOT_ASSESSED_UPDATED_SOURCE",
@@ -1041,13 +1041,13 @@
       "host_authority": "read-only",
       "publication_status": "reference-only-not-production-qualified",
       "rights_note": "Original CI classification and budget-aware verification procedures, synthetic cases and optional read-only stdlib classifier. No external skill text imported.",
-      "package_version": "1.6.5",
+      "package_version": "1.7.0",
       "capability_paths": [
         "cloud-devops/ci-cd",
         "software-engineering/maintenance"
       ],
       "capability_mapping_ref": "docs/reviews/2026-11-20-ci-guard-v1-3-classification-budget-review.md",
-      "review_note": "Release scope freeze and completion correctness: canonical lane joins, independently pinned dependency graph, bounded local source read and CLI binding; exact-head qualification pending.",
+      "review_note": "v1.7.0 frozen skill package candidate: incorporate FR-DOC-1..4 and producer/lineage refinements using existing optional helpers; exact-head qualification pending.",
       "previous_reviewed_skill_blob_sha": "a98f04ad42fedec08d316605ba7d390c7de3b5f1",
       "previous_reviewed_package_tree_sha": "950bf5db6b9740bdd3fa92721ffb5a8a0fb9c258",
       "source_pr": "https://github.com/Knapp-Kevin/skillz/pull/854"
