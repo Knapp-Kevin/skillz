@@ -7,6 +7,7 @@ import re
 from pathlib import Path
 import subprocess
 import tempfile
+import time
 import unittest
 
 
@@ -64,7 +65,7 @@ def release_assets(gh, repo, rid):
     return [asset for page in pages for asset in page]
 
 
-def prepare_snapshot(directory, repo, tag, commit, gh=gh_command):
+def prepare_snapshot(directory, repo, tag, commit, gh=gh_command, *, sleep=time.sleep):
     """Create or resume only the exact source-bound release, never clobber assets."""
     if not re.fullmatch(r"[0-9a-f]{40}", commit) or tag != "authored-" + commit:
         raise ValueError("invalid source-bound release tag")
@@ -77,7 +78,16 @@ def prepare_snapshot(directory, repo, tag, commit, gh=gh_command):
         gh("release", "create", tag, "--repo", repo, "--target", commit,
            "--draft", "--title", f"Authored skill downloads ({commit})",
            "--notes", "Original MIT skill packages, source-pinned manifest and SHA-256 hashes. Static packaging only; no host installation or behavior claim.")
+        # A successful create may precede list-API visibility. Retry only a
+        # missing readback, never the write, and reject conflicting identity
+        # or state immediately. Leave an unobserved draft unpublished.
         release = find_release(gh, repo, tag, commit)
+        for delay in (2, 4, 8, 16, 30):
+            if release is not None:
+                break
+            print(f"Draft not yet visible; retrying readback in {delay}s")
+            sleep(delay)
+            release = find_release(gh, repo, tag, commit)
         if release is None or release["draft"] is not True:
             raise ValueError("new draft release not observed")
     rid = release["id"]
@@ -212,6 +222,53 @@ class ResumeTests(unittest.TestCase):
         self.assertTrue(self.prepare())
         self.assertEqual([call[1] for call in self.writes()], ["create", "upload"])
         self.assertEqual({a["name"] for a in self.assets}, {"a.zip", "manifest.json"})
+
+    def test_created_draft_delayed_visibility_recovers_without_second_create(self):
+        self.releases.clear()
+        self.assets.clear()
+        self.remote.clear()
+        delays = []
+        remaining = 3
+
+        def gh(*args, timeout=60):
+            nonlocal remaining
+            if (args[:3] == ("api", "--paginate", "--slurp") and
+                    args[3].endswith("/releases?per_page=100") and
+                    self.releases and remaining):
+                remaining -= 1
+                return b"[[]]"
+            return self.gh(*args, timeout=timeout)
+
+        self.assertTrue(prepare_snapshot(self.directory, self.repo, self.tag,
+                                         self.commit, gh, sleep=delays.append))
+        self.assertEqual(delays, [2, 4, 8])
+        self.assertEqual([call[1] for call in self.writes()], ["create", "upload"])
+
+    def test_created_draft_never_visible_fails_closed(self):
+        self.releases.clear()
+        delays = []
+
+        def gh(*args, timeout=60):
+            if (args[:3] == ("api", "--paginate", "--slurp") and
+                    args[3].endswith("/releases?per_page=100")):
+                return b"[[]]"
+            return self.gh(*args, timeout=timeout)
+
+        with self.assertRaisesRegex(ValueError, "new draft release not observed"):
+            prepare_snapshot(self.directory, self.repo, self.tag, self.commit,
+                             gh, sleep=delays.append)
+        self.assertEqual(delays, [2, 4, 8, 16, 30])
+        self.assertEqual([call[1] for call in self.writes()], ["create"])
+
+    def test_created_draft_conflicting_state_fails_without_retry(self):
+        self.releases.clear()
+        self.release["draft"] = False
+        delays = []
+        with self.assertRaisesRegex(ValueError, "new draft release not observed"):
+            prepare_snapshot(self.directory, self.repo, self.tag, self.commit,
+                             self.gh, sleep=delays.append)
+        self.assertEqual(delays, [])
+        self.assertEqual([call[1] for call in self.writes()], ["create"])
 
     def test_partial_draft_resumes_only_missing_asset(self):
         self.assets.pop()
