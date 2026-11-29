@@ -330,3 +330,70 @@ are needed, explicitly declare empty dependency lists and no artifacts; omit
 the artifact root. HOLD returns 3 with --require-pass; malformed/unsafe input
 returns 2. Manual fallback preserves every acceptance predicate and does not
 claim a byte rehash without an actual trusted hashing mechanism.
+
+
+
+## Runner disk capacity preflight
+
+Use this optional disk-first capacity component when a runner has ENOSPC,
+quota/inode errors, or a large build, archive extraction, restore or test
+fan-out. First classify actual failure evidence: disk blocks, inode limit,
+quota, container writable layer, permission, memory or unrelated error.
+Do not infer disk exhaustion from a generic build failure.
+
+Obtain authorized read-only volume, workspace, temp, container/overlay,
+cache and output mappings from the actual runner, using native filesystem
+and quota tools when available. Resolve shared backing and mount aliases,
+effective per-user/container quotas, and inode applicability; do not sum
+free bytes across independent filesystems or count aliased backing twice.
+Record source, run, attempt, job, collection instant and provenance privately.
+A runner label or advertised SSD capacity is not current allocatable space.
+Include existing baseline use, sparse/shared files, open-but-deleted files,
+extraction amplification, concurrent writers and protected evidence.
+Use actual filesystem available space (not apparent file length); apply the
+most restrictive known quota. Unknown topology, quota, inode applicability
+or peak growth is a HOLD on capacity confidence, not permission to clean.
+
+The existing offline cost helper has a distinct capacity mode:
+
+```sh
+python3 scripts/ci_cost_model.py --disk-capacity disk-evidence.json
+```
+
+Schema v1: schema_version, source_revision (full SHA), run_id, attempt,
+job_id (positive integers), topology_complete (actual boolean), domains,
+expected_demands, demands. The host independently freezes the topology and
+phase/domain roster before demand estimates. Domain: id, backing_id,
+effective_free_bytes (integer or null), reserve_bytes (positive integer),
+inode_state (known/not_applicable/unknown), effective_free_inodes and
+reserve_inodes (integers when known, otherwise null), quota_known (boolean).
+Demand roster: phase, domain. Demand rows: phase, domain, additional_bytes,
+additional_inodes (nonnegative integer or null), evidence
+(bounded_estimate/observed_upper_bound/unknown). An observed upper bound
+requires independent justification; sampled peak alone is not a bound.
+Use additional growth from the same baseline, including simultaneous
+intermediates and unpacking, not total size already present. No negative
+reclaim, time-based overlap discount, or reuse credit is accepted. Shared
+backing IDs HOLD until the host resolves them into one effective domain;
+multiple quotas sharing a backing pool need a richer independent model.
+Inodes not applicable must be explicitly justified. Null is unknown, not zero.
+Each phase/domain demand must match the independent roster exactly.
+
+The conservative model adds all incremental upper bounds per domain and
+subtracts a positive owner-selected reserve from effective available capacity.
+A positive result is CAPACITY_ENVELOPE_FITS_AS_SUPPLIED, not peak measurement,
+provider authentication or dispatch permission; HOLD returns 3, invalid
+input returns 2. The model may overstate demand when phases do not overlap;
+do not silently relax it. Compare a separately authorized partition,
+serialized build, artifact streaming, larger runner or scoped cleanup plan
+against preserved obligations and lifecycle cost. Protect toolchains,
+active jobs, source, signing material, logs, required artifacts and caches
+with unknown rebuild cost; no blanket deletion, cache purge, elevated
+permission, process killing or vendor image modification. Revalidate exact
+identity and ownership before any separately approved host mutation; use
+observed pre/post available bytes and inodes, not promised reclaim.
+No collector, cleanup, scheduling, provider call or filesystem scan is
+implemented by this helper. Manual fallback uses the same ledger and HOLD
+conditions without claiming execution. Actual peak, failure avoidance,
+artifact retention charges, cache charges and compute savings remain separate
+unmeasured outcomes until independently evidenced.

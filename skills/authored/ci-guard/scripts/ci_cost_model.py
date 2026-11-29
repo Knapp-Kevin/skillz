@@ -146,6 +146,112 @@ def evaluate(data):
     return dict(status='ACCOUNTED_AS_SUPPLIED', provenance='NOT_PROVIDER_AUTHENTICATED', provider=data['provider'], repository=data['repository'], runs=len(expected), attempts=len(envelopes), totals=totals, by_sku=by_sku, pricing=data['pricing'], modeled_compute_micros=cost, modeled_rounding='CEILING_PER_EXECUTION_MINUTE', actual_billed_minutes=None, actual_invoice=None, infrastructure_tco=None, queue_time_verified=False, qualification_authorized=False)
 
 
+def disk_capacity(data):
+    """Conservative additional-demand envelope for one declared runner job.
+
+    No filesystem inspection, deletion, billing, authorization or claim of
+    peak observation. Independent topology and demand evidence are host duties.
+    Summing all incremental upper bounds assumes no reclamation or reuse.
+    """
+    fields(data, 'schema_version source_revision run_id attempt job_id topology_complete domains expected_demands demands')
+    require(type(data['schema_version']) is int and data['schema_version'] == 1,
+            'unsupported disk capacity schema')
+    require(isinstance(data['source_revision'], str) and re.fullmatch(
+            '[0-9a-f]{40}|[0-9a-f]{64}', data['source_revision']), 'exact source required')
+    require(all(positive(data[k]) for k in ('run_id','attempt','job_id')), 'invalid execution identity')
+    require(type(data['topology_complete']) is bool, 'topology completeness must be boolean')
+    issues = [] if data['topology_complete'] else ['DISK_TOPOLOGY_INCOMPLETE']
+
+    def quantity(value):
+        return type(value) is int and 0 <= value <= 2**63-1
+
+    def rows(value, limit, label):
+        require(isinstance(value, list) and 0 < len(value) <= limit, 'invalid '+label)
+        return value
+
+    domains, backing = {}, set()
+    for d in rows(data['domains'], 128, 'disk domains'):
+        fields(d, 'id backing_id effective_free_bytes reserve_bytes inode_state effective_free_inodes reserve_inodes quota_known')
+        require(identifier(d['id']) and identifier(d['backing_id']) and d['id'] not in domains,
+                'invalid or duplicate disk domain')
+        if d['backing_id'] in backing:
+            issues.append('SHARED_BACKING_UNRESOLVED')
+        backing.add(d['backing_id'])
+        require(type(d['quota_known']) is bool and d['inode_state'] in ('known','not_applicable','unknown'),
+                'invalid quota/inode evidence')
+        require(d['effective_free_bytes'] is None or quantity(d['effective_free_bytes']),
+                'invalid free byte count')
+        require(quantity(d['reserve_bytes']) and d['reserve_bytes'] > 0, 'positive byte reserve required')
+        if d['effective_free_bytes'] is None or not d['quota_known']:
+            issues.append('EFFECTIVE_DISK_CAPACITY_UNKNOWN:'+d['id'])
+        if d['inode_state'] == 'known':
+            require(quantity(d['effective_free_inodes']) and quantity(d['reserve_inodes'])
+                    and d['reserve_inodes'] > 0, 'invalid inode capacity/reserve')
+        else:
+            require(d['effective_free_inodes'] is None and d['reserve_inodes'] is None,
+                    'unknown or inapplicable inodes must be null')
+            if d['inode_state'] == 'unknown':
+                issues.append('INODE_CAPACITY_UNKNOWN:'+d['id'])
+        domains[d['id']] = d
+    expected = set()
+    for x in rows(data['expected_demands'], 4096, 'independent demand roster'):
+        fields(x, 'phase domain')
+        require(identifier(x['phase']) and identifier(x['domain']), 'invalid demand identity')
+        k = (x['phase'], x['domain'])
+        require(k not in expected, 'duplicate expected demand')
+        expected.add(k)
+        if k[1] not in domains:
+            issues.append('EXPECTED_DISK_DOMAIN_MISSING')
+    actual, totals = set(), {k: [0,0] for k in domains}
+    unknown = set()
+    for x in rows(data['demands'], 4096, 'disk demands'):
+        fields(x, 'phase domain additional_bytes additional_inodes evidence')
+        require(identifier(x['phase']) and identifier(x['domain']), 'invalid demand identity')
+        k = (x['phase'], x['domain'])
+        require(k not in actual, 'duplicate disk demand')
+        actual.add(k)
+        require(x['evidence'] in ('bounded_estimate','observed_upper_bound','unknown'), 'invalid demand evidence')
+        require(x['additional_bytes'] is None or quantity(x['additional_bytes']), 'invalid byte demand')
+        require(x['additional_inodes'] is None or quantity(x['additional_inodes']), 'invalid inode demand')
+        if k not in expected or k[1] not in domains:
+            issues.append('FOREIGN_DISK_DEMAND')
+            continue
+        d = domains[k[1]]
+        if (x['evidence'] == 'unknown' or x['additional_bytes'] is None or
+                (d['inode_state'] == 'known' and x['additional_inodes'] is None)):
+            unknown.add(k[1])
+            issues.append('DISK_DEMAND_UNKNOWN:'+k[1])
+        else:
+            totals[k[1]][0] += x['additional_bytes']
+            if d['inode_state'] == 'known':
+                totals[k[1]][1] += x['additional_inodes']
+        if d['inode_state'] == 'not_applicable':
+            require(x['additional_inodes'] is None, 'inapplicable inode demand must be null')
+    if expected - actual:
+        issues.append('MISSING_DISK_DEMAND')
+        unknown.update(k[1] for k in expected-actual)
+    reports = []
+    for key,d in sorted(domains.items()):
+        b,i = totals[key]
+        available = d['effective_free_bytes']
+        byte_headroom = None if available is None or key in unknown or not d['quota_known'] else available-b-d['reserve_bytes']
+        inode_headroom = None if d['inode_state'] != 'known' or key in unknown else d['effective_free_inodes']-i-d['reserve_inodes']
+        if byte_headroom is not None and byte_headroom < 0:
+            issues.append('DISK_BYTE_RESERVE_BREACH:'+key)
+        if inode_headroom is not None and inode_headroom < 0:
+            issues.append('DISK_INODE_RESERVE_BREACH:'+key)
+        reports.append(dict(domain=key, additional_bytes_upper_bound=None if key in unknown else b,
+                            byte_headroom_after_reserve=byte_headroom,
+                            inode_headroom_after_reserve=inode_headroom))
+    return dict(schema_version=1,status='HOLD' if issues else 'CAPACITY_ENVELOPE_FITS_AS_SUPPLIED',
+                issues=sorted(set(issues)), source_revision=data['source_revision'],
+                run_id=data['run_id'],attempt=data['attempt'],job_id=data['job_id'],
+                domains=reports, model='SUM_INCREMENTAL_UPPER_BOUNDS_NO_RECLAIM_CREDIT',
+                topology_authenticated=False, actual_peak_measured=False,
+                actual_storage_billing=None, cleanup_authorized=False,
+                qualification_authorized=False)
+
+
 def unique(pairs):
     result = {}
     for k,v in pairs:
@@ -156,13 +262,18 @@ def unique(pairs):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--observations', required=True, type=Path)
+    modes = parser.add_mutually_exclusive_group(required=True)
+    modes.add_argument('--observations', type=Path)
+    modes.add_argument('--disk-capacity', type=Path)
     args = parser.parse_args()
-    p = args.observations.absolute()
+    p = (args.observations or args.disk_capacity).absolute()
     require(not any(x.is_symlink() for x in (p,*p.parents)) and p.is_file() and p.stat().st_size <= 16*1024*1024, 'unsafe or oversized input')
     with p.open(encoding='utf-8') as f:
         data = json.load(f, object_pairs_hook=unique, parse_constant=lambda _: (_ for _ in ()).throw(Hold('nonfinite JSON')))
-    print(json.dumps(evaluate(data),sort_keys=True,allow_nan=False))
+    report = disk_capacity(data) if args.disk_capacity else evaluate(data)
+    print(json.dumps(report,sort_keys=True,allow_nan=False))
+    if args.disk_capacity and report['status'] == 'HOLD':
+        sys.exit(3)
 
 
 if __name__ == '__main__':

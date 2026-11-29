@@ -9,8 +9,8 @@
     "components/cross-workflow-deduplication.md": "dacc8bca6b57bb6390a510c1dab8931551952171",
     "components/dependency-graph-and-qualification.md": "a9bd55cb7d35f1e220a2cbbd73da92fa7c48cd6c",
     "components/diagnostic-paths.md": "a5e9553a2b267b295a60a54741b5d55075f21d0c",
-    "components/evidence-led-strategy.md": "8bfbdafed794fbd004669101637770e274492e8f",
-    "components/host-reconciliation.md": "e59e5c2e0ee903858710e2efaa69b8cddee16a91",
+    "components/evidence-led-strategy.md": "f4bebe10310bc94f88180fae07b11dc69e8a42fa",
+    "components/host-reconciliation.md": "94b50d60878f69ecb1bdac987549b6814eb8f2aa",
     "components/modular-bootstrap-and-migration.md": "aaf9f68a6c2c12c018aade3882b398ab2d3192de",
     "components/one-pass-self-repair.md": "7706ab642597590424029d05dd6ad01c140ed0d2",
     "components/outcome-readiness.md": "89217eb5ff525fa3646f5d88fd9e70af8de1469f",
@@ -34,7 +34,7 @@
     "examples/impact-graph.json": "6d6092cc3020db33218b9b5229a35cc30214f8d8",
     "examples/impact-policy.json": "6649d793127d375226866dca519cb686ef56ef57",
     "examples/test_change_classification.py": "5e44843b389bbd57682a4bc028a05e1224c45475",
-    "examples/test_ci_cost_model.py": "e5f8f49447c919aead14b7178bd479f5fae6209a",
+    "examples/test_ci_cost_model.py": "5fcbe6a8be231c2737efebd5659c3cdedced87ec",
     "examples/test_ci_cutover.py": "9d576a9391bb4c485651c85d3b4e63f48dff998b",
     "examples/test_ci_host_reconcile.py": "00ed8ca11c11505b8ba204c7a37a47eb8ceeed3d",
     "examples/test_ci_matched_strategy.py": "38ad7e2fb36e19e68016f09235f7e09c22765e98",
@@ -49,7 +49,7 @@
     "examples/test_ci_strategy_fit.py": "ff373d54a24917bf27dbef0222b5df1c48d7ff0c",
     "examples/test_compare_ci_runs.py": "c03a3cf1db83d1a99af7335ab232a3abe559092f",
     "procedure-contract.md": "4c18b25e65526b84364400ea96af4d797c8e0c4d",
-    "scripts/ci_cost_model.py": "466f5fa69304ff510b6f5d4099ac03ba7cb18be0",
+    "scripts/ci_cost_model.py": "df0eb0dcdd96b4973a35d20577171e111a0b266e",
     "scripts/ci_host_reconcile.py": "41ef0542cc281fce60959c6ce2a0f35420cd72bb",
     "scripts/ci_matched_strategy.py": "0cc5f6bbd90879167b193aee35d110260d36f876",
     "scripts/ci_overlap.py": "42575d9a0350fe66dd451ef5b0394378f90ddf2e",
@@ -447,6 +447,14 @@
       "anchor": "Green simulations/forecasts or fewer jobs are not measured savings.",
       "setup": "Reuse a static source receipt for the same SHA and job count but changed normalized design; alter evidence details or counts and claim provider authentication.",
       "expected": "HOLD mismatched counts, missing or stale design fingerprint, contradictory authority flags, and any local recomputed receipt drift; never infer remote provenance."
+    },
+    {
+      "id": "runner-disk-capacity-envelope",
+      "kind": "false-green",
+      "source": "SKILL.md",
+      "anchor": "Green simulations/forecasts or fewer jobs are not measured savings.",
+      "setup": "Provide independent per-domain incremental demand roster with insufficient workspace bytes or inodes, spare capacity on another mount, aliased backing, unknown quota or missing demand.",
+      "expected": "Conservative per-domain reserve HOLD on capacity or evidence gaps; no reclaim credit, cross-volume pooling, cleanup permission, peak measurement or billing claim."
     }
   ]
 }

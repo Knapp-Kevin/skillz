@@ -110,3 +110,88 @@ class EconomicReceiptTests(unittest.TestCase):
         d=case();d['pricing']['rates_micros_per_minute']={k:0 for k in d['pricing']['rates_micros_per_minute']}
         self.assertEqual(m.evaluate(d)['modeled_compute_micros'],0)
         self.assertIsNone(m.evaluate(d)['actual_invoice'])
+
+
+
+class DiskCapacityTests(unittest.TestCase):
+    def fixture(self):
+        return dict(schema_version=1,source_revision='a'*40,run_id=1,attempt=1,job_id=2,
+                    topology_complete=True,domains=[
+                        dict(id='workspace',backing_id='volume-a',effective_free_bytes=100,
+                             reserve_bytes=10,inode_state='known',effective_free_inodes=100,
+                             reserve_inodes=10,quota_known=True),
+                        dict(id='temp',backing_id='volume-b',effective_free_bytes=1000,
+                             reserve_bytes=10,inode_state='not_applicable',effective_free_inodes=None,
+                             reserve_inodes=None,quota_known=True)],
+                    expected_demands=[dict(phase='compile',domain='workspace'),
+                                      dict(phase='extract',domain='workspace'),
+                                      dict(phase='archive',domain='temp')],
+                    demands=[dict(phase='compile',domain='workspace',additional_bytes=40,
+                                  additional_inodes=20,evidence='bounded_estimate'),
+                             dict(phase='extract',domain='workspace',additional_bytes=30,
+                                  additional_inodes=20,evidence='observed_upper_bound'),
+                             dict(phase='archive',domain='temp',additional_bytes=50,
+                                  additional_inodes=None,evidence='bounded_estimate')])
+
+    def test_fit_is_conservative_and_never_authorizes(self):
+        r=m.disk_capacity(self.fixture())
+        self.assertEqual(r['status'],'CAPACITY_ENVELOPE_FITS_AS_SUPPLIED')
+        w=next(x for x in r['domains'] if x['domain']=='workspace')
+        self.assertEqual(w['byte_headroom_after_reserve'],20)
+        self.assertEqual(w['inode_headroom_after_reserve'],50)
+        self.assertFalse(r['actual_peak_measured'])
+        self.assertFalse(r['cleanup_authorized'])
+        self.assertIsNone(r['actual_storage_billing'])
+
+    def test_free_space_elsewhere_cannot_rescue_workspace(self):
+        d=self.fixture();d['demands'][0]['additional_bytes']=80
+        self.assertIn('DISK_BYTE_RESERVE_BREACH:workspace',m.disk_capacity(d)['issues'])
+
+    def test_inode_exhaustion_with_free_bytes(self):
+        d=self.fixture();d['demands'][0]['additional_inodes']=80
+        self.assertIn('DISK_INODE_RESERVE_BREACH:workspace',m.disk_capacity(d)['issues'])
+
+    def test_unknown_quota_or_topology_holds(self):
+        d=self.fixture();d['domains'][0]['quota_known']=False;d['topology_complete']=False
+        r=m.disk_capacity(d)
+        self.assertIn('DISK_TOPOLOGY_INCOMPLETE',r['issues'])
+        self.assertIn('EFFECTIVE_DISK_CAPACITY_UNKNOWN:workspace',r['issues'])
+
+    def test_same_backing_cannot_be_counted_twice(self):
+        d=self.fixture();d['domains'][1]['backing_id']='volume-a'
+        self.assertIn('SHARED_BACKING_UNRESOLVED',m.disk_capacity(d)['issues'])
+
+    def test_missing_and_foreign_demand_hold(self):
+        d=self.fixture();d['demands'][0]['phase']='wrong'
+        r=m.disk_capacity(d)
+        self.assertIn('MISSING_DISK_DEMAND',r['issues'])
+        self.assertIn('FOREIGN_DISK_DEMAND',r['issues'])
+        self.assertIsNone(next(x for x in r['domains'] if x['domain']=='workspace')['byte_headroom_after_reserve'])
+
+    def test_unknown_demand_is_not_zero(self):
+        d=self.fixture();d['demands'][0]['additional_bytes']=None
+        self.assertIn('DISK_DEMAND_UNKNOWN:workspace',m.disk_capacity(d)['issues'])
+
+    def test_negative_reclaim_and_duplicate_refused(self):
+        d=self.fixture();d['demands'][0]['additional_bytes']=-100
+        with self.assertRaises(m.Hold):m.disk_capacity(d)
+        d=self.fixture();d['demands'].append(copy.deepcopy(d['demands'][0]))
+        with self.assertRaises(m.Hold):m.disk_capacity(d)
+
+    def test_unknown_inode_capacity_and_boolean_values(self):
+        d=self.fixture();d['domains'][0].update(inode_state='unknown',effective_free_inodes=None,reserve_inodes=None)
+        self.assertIn('INODE_CAPACITY_UNKNOWN:workspace',m.disk_capacity(d)['issues'])
+        d=self.fixture();d['domains'][0]['effective_free_bytes']=True
+        with self.assertRaises(m.Hold):m.disk_capacity(d)
+
+    def test_cli_hold_and_fit(self):
+        import json, subprocess, sys, tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            p=Path(tmp)/'disk.json';d=self.fixture()
+            cmd=[sys.executable,str(PATH),'--disk-capacity',str(p)]
+            p.write_text(json.dumps(d))
+            self.assertEqual(subprocess.run(cmd,capture_output=True).returncode,0)
+            d['demands'].pop();p.write_text(json.dumps(d))
+            run=subprocess.run(cmd,capture_output=True,text=True)
+            self.assertEqual(run.returncode,3,run.stderr)
+            self.assertEqual(json.loads(run.stdout)['status'],'HOLD')
