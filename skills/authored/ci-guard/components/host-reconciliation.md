@@ -527,8 +527,47 @@ authenticated quota provenance or measured continuous peak. Preserve
 actual monotonic nanosecond read windows and both receipt digests; no
 at_ms or simultaneous boundary timestamp is manufactured. Current bridge
 requires known raw inode counters; unsupported/inapplicable inode cases
-use independent manual evidence, not a fabricated value. A later
-window-aware trace adapter is needed to bind these receipts to phase
-boundaries; do not round them into the strict instant trace. No native
+use independent manual evidence, not a fabricated value. Use the separate window-aware trace adapter below to bind these receipts
+near phase boundaries; do not round them into the strict instant trace. No native
 quota collector, host verification, dispatch or cleanup authority is
 provided. HOLD exits 3; malformed input exits 2.
+
+
+### Window-aware phase trace reconciliation
+
+```sh
+python3 scripts/ci_cost_model.py --disk-window-trace window-trace.json
+```
+
+Schema v1: schema_version, capacity (full capacity v1 input), scope
+(independently frozen effective scope), job_start_ns, job_end_ns,
+max_gap_ns, boundary_slack_ns, phases, bundles. Times are nonnegative
+integer nanoseconds on the same declared monotonic clock. Slack is positive
+and no greater than max_gap_ns; select both independently before observing
+results. Phase rows: phase, domain, start_ns, end_ns, matching the complete
+capacity demand roster. Bundles are complete raw-to-effective inputs, not
+precomputed passes; up to 512 bundles and 1,024 phases. Existing 16 MiB
+CLI input limit applies. Recompute each bundle, require identical frozen
+scope including devices and constraint IDs, reject duplicate raw digests
+and overlapping domain read windows. Do not sum samples across domains.
+
+For each domain require a full read before workload start and after
+workload end, both within boundary slack, and the latest baseline must
+equal preflight capacity. For each phase require wholly contained reads
+near both edges: the start-side read must end within slack of phase start,
+the end-side read must start within slack of phase end. A read crossing a
+phase boundary does not establish which phase caused the pressure. Require
+every consecutive pair of read windows to have worst-case spacing
+(next end minus previous start) within max_gap_ns, not midpoint spacing.
+One short phase may have one read satisfying both edges. Do not imply
+simultaneous sampling across filesystems, exact instant coverage or
+continuous peak measurement. Preserve each read window and raw/quota
+digest. Low conservative quota-adjusted bounds indicate reserve not
+established, not proof of actual exhaustion; later recovery cannot erase
+that signal. Missing coverage, scope drift or a HOLD bundle prevents
+qualification. A retrospective trace cannot waive preflight HOLD.
+The adapter supports known inode counters only, matching the effective
+bridge; other platforms use a separately validated manual trace. No
+native quota provenance, causal failure, allocation release, billing,
+dispatch or cleanup authority is established. HOLD exits 3; malformed
+input exits 2. Do not substitute this result for a workload's exit status.
