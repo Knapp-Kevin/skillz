@@ -46,8 +46,9 @@ def plan_body(envelope):
          p.get("host_member_manifest_sha256") == digest(manifest), "INVALID_PACKAGE_IDENTITY")
     cases = p.get("cases")
     need(type(cases) is list and 0 < len(cases) <= 256 and
-         all(type(c) is dict and ident(c.get("id")) and c.get("status") == "NOT_RUN"
-             for c in cases), "INVALID_ACCEPTANCE_CASES")
+         all(type(c) is dict and ident(c.get("id")) and ident(c.get("kind")) and
+             type(c.get("receipt_stage")) is str and bool(c["receipt_stage"]) and
+             c.get("status") == "NOT_RUN" for c in cases), "INVALID_ACCEPTANCE_CASES")
     need(len({c["id"] for c in cases}) == len(cases), "DUPLICATE_ACCEPTANCE_CASE")
     return p
 
