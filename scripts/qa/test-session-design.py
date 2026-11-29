@@ -1,5 +1,6 @@
 """Original fictional normalized session cases; no captured user conversations."""
 import copy
+import hashlib
 import json
 from pathlib import Path
 import sys
@@ -10,6 +11,8 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "engine/builder"))
 import session_design as m
 import acceptance_plan
+import release_handoff
+import trial_matrix
 
 
 def fixture():
@@ -88,6 +91,78 @@ class SessionDesignTests(unittest.TestCase):
             plan = acceptance_plan.plan(self.d, folder, "github-copilot")
             self.assertEqual(plan["plan"]["status"], "DESIGNED_NOT_RUN")
             self.assertFalse(plan["plan"]["host_execution_observed"])
+
+    def release_pair(self):
+        # Build a fictional ordinary authored baseline and normalized-session
+        # candidate through the existing design route; only procedure differs.
+        self.check()
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        root = Path(tmp.name)
+        host = "gemini-apps"
+        specs = []
+        for i, arm in enumerate(("baseline", "candidate")):
+            dossier = copy.deepcopy(self.d)
+            if arm == "baseline":
+                dossier["blueprint"]["steps"][0]["instructions"] += (
+                    " Review the supplied identifiers once before returning.")
+            folder = root / arm / dossier["blueprint"]["name"]
+            folder.parent.mkdir()
+            m.design.design_build(dossier, str(folder), write=True)
+            archive = folder.parent / (folder.name + "-gemini.zip")
+            compat = acceptance_plan.compat
+            compat.write_zip(folder, host, str(archive), compat.inspect(folder, host))
+            manifest = {"schema_version": 1, "source_commit": str(i + 1) * 40,
+                        "skills": [{"id": folder.name, "package_tree_sha": str(i + 3) * 40,
+                                    "hosts": {host: {"status": "PACKAGE_READY", "blockers": [],
+                                                     "asset": archive.name,
+                                                     "sha256": hashlib.sha256(archive.read_bytes()).hexdigest()}}}]}
+            manifest_path = folder.parent / "manifest.json"
+            manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+            specs.append({"design": dossier, "folder": folder, "manifest_path": manifest_path,
+                          "archive": archive, "host": host})
+        config = {"schema_version": 1, "experiment_id": "fictional-session-comparison",
+                  "runtime_sha256": trial_matrix.digest("fictional-runtime"),
+                  "budget_unit": "tool-calls", "budget_per_trial": 10, "repetitions": 2,
+                  "fixtures": [{"case_id": case, "family": case, "partition": partition,
+                                "fixture_sha256": trial_matrix.digest(case),
+                                "oracle_sha256": trial_matrix.digest(case + "-oracle")}
+                               for case, partition in (("positive-outcome", "development"),
+                                                       ("probe-false-green", "held-out"))]}
+        return specs, config
+
+    def test_session_generated_release_pair_is_bound_not_run(self):
+        specs, config = self.release_pair()
+        p = trial_matrix.prepare_release_trial(*specs, config)
+        self.assertTrue(p["local_release_bytes_bound"])
+        self.assertFalse(p["trial_execution_authorized"])
+        self.assertEqual(len(p["frozen"]["experiment"]["runs"]), 12)
+        for arm, spec in zip(("baseline", "candidate"), specs):
+            plan = p["plans"][arm]["plan"]
+            self.assertEqual(plan["dossier_sha256"], acceptance_plan.canonical_sha(spec["design"]))
+            self.assertEqual({c["status"] for c in plan["cases"]}, {"NOT_RUN"})
+            self.assertEqual(p["config"]["release_bindings"][arm]["archive_sha256"],
+                             hashlib.sha256(spec["archive"].read_bytes()).hexdigest())
+            h = release_handoff.prepare_design(**spec)
+            self.assertEqual(h["validation"]["case_claim_counts"]["NOT_RUN"], len(plan["cases"]))
+            self.assertFalse(h["validation"]["host_execution_observed"])
+        ledger = {"experiment_sha256": p["frozen"]["experiment_sha256"], "rows": [
+            {"run_id": run["run_id"], "status": "NOT_RUN", "evidence_sha256": None}
+            for run in p["frozen"]["experiment"]["runs"]]}
+        r = trial_matrix.reconcile_release_trial(*specs, config, ledger, {}, {})
+        self.assertEqual(r["status"], "HOLD_INCOMPLETE_TRIALS")
+        self.assertTrue(r["local_release_bytes_bound"])
+        self.assertFalse(r["promotion_authorized"])
+        self.assertNotIn("old-failure", json.dumps(p))
+
+    def test_design_drift_and_ambiguous_release_route_refused(self):
+        specs, config = self.release_pair()
+        specs[1]["design"]["blueprint"]["verification"] += " Extra required evidence."
+        with self.assertRaisesRegex(ValueError, "PACKAGE_BYTES_DIFFER_FROM_DESIGN"):
+            trial_matrix.prepare_release_trial(*specs, config)
+        specs[1]["contract"] = {}
+        with self.assertRaisesRegex(ValueError, "INVALID_RELEASE_TRIAL_INPUT"):
+            trial_matrix.prepare_release_trial(*specs, config)
 
     def test_scope_and_exact_review_binding(self):
         a = approval(self.s, self.d)
