@@ -632,5 +632,142 @@ class KnownImpactTests(unittest.TestCase):
                 ci_readiness.read_exact_change(root,change)
 
 
+class CompletionContractTests(unittest.TestCase):
+    def fixture(self):
+        from test_ci_cost_model import (TemporalScopeTests, DatedEconomicTests,
+            AccountingRestatementTests, CorrectionLedgerTests)
+        from test_ci_matched_strategy import GovernedBatchingTests, ElapsedInvalidationTests
+        from test_ci_scenario import NativeEvidenceTests, LaneHealthTests
+        from test_ci_results_proof import case as outcome_case
+        import ci_cost_model as cost
+        sc=TemporalScopeTests().comparison()
+        sc["baseline_scope"]=sc["candidate_scope"]="full-lifecycle"
+        # Synthetic independent run identities. The baseline has one
+        # additional execution, so the full lifecycle really differs.
+        b=sc["baseline"];c=sc["candidate"]
+        for at in b["observations"]["attempts"]:
+            at["pages"][0]["jobs"][0]["completed_at"]="2026-01-01T00:02:00Z"
+        b["accounting_sha256"]=cost.receipt_digest(cost.evaluate(b["observations"],b["lanes"]))
+        account=dict(observations=c["observations"],lanes=c["lanes"])
+        econ=DatedEconomicTests().fixture()
+        econ.update(account,accounting_sha256=c["accounting_sha256"])
+        correction,cpin=AccountingRestatementTests().fixture()
+        allocation,apin=CorrectionLedgerTests().fixture()
+        batch=GovernedBatchingTests().fixture(True)
+        elapsed=ElapsedInvalidationTests().fixture()
+        ne=NativeEvidenceTests()
+        native=dict(partition=ne.fixture(),inventory=ne.inventory(),resources=ne.resources())
+        health=LaneHealthTests().fixture()
+        # Bind native receipt identities to actual origin executions.
+        p=native["partition"];r=native["resources"]
+        p["run"]["run_id"]=11
+        for i,row in enumerate(p["receipts"]):
+            row.update(run_id=11,attempt=1 if i==0 else 2,job_id=1 if i==0 else 4)
+        # Resource reconciliation requires one native attempt; use the
+        # same-attempt fixture below for the successful chain.
+        obs=c["observations"]
+        retry=obs["attempts"][1]["pages"][0]["jobs"][1]
+        first=obs["attempts"][0]["pages"][0]
+        first["jobs"].append(retry);first["total_count"]+=1
+        obs["attempts"][0]["total_count"]+=1
+        obs["attempts"][1]["pages"][0]["jobs"].pop()
+        obs["attempts"][1]["pages"][0]["total_count"]-=1
+        obs["attempts"][1]["total_count"]-=1
+        from test_ci_cost_model import BoundEconomicReplayTests
+        c["lanes"]=BoundEconomicReplayTests().lanes(obs)
+        c["attribution"]["executions"][-1]["attempt"]=1
+        c["accounting_sha256"]=cost.receipt_digest(cost.evaluate(obs,c["lanes"]))
+        account=dict(observations=obs,lanes=c["lanes"])
+        econ.update(account,accounting_sha256=c["accounting_sha256"])
+        p["receipts"][1]["attempt"]=1
+        r["run_id"]=11
+        for i,o in enumerate(r["observations"]):o["job_id"]=p["receipts"][i]["job_id"]
+        health["policies"]=[];health["expected"]=[];health["observations"]=[]
+        for n in p["receipts"]:
+            h=LaneHealthTests().fixture()
+            h["policies"][0]["lane"]=n["lane"]
+            e=h["expected"][0];e.update(lane=n["lane"],run_id=11,attempt=1,job_id=n["job_id"])
+            o=h["observations"][0];o.update(e,duration_ms=10)
+            health["policies"]+=h["policies"];health["expected"].append(e);health["observations"].append(o)
+        outcome=outcome_case()
+        outcome["pairs"][0]["optimized"]["run_id"]="11"
+        outcome["pairs"][0]["baseline"]["attempt"]=2
+        outcome["failure_feedback"]=dict(baseline_seconds=120,optimized_seconds=100)
+        for role,bundle in (("baseline",b),("optimized",c)):
+            v=outcome["pairs"][0][role];v["head"]=SHA
+            source=bundle["observations"]["attempts"][v["attempt"]-1]["pages"][0]["jobs"]
+            v["jobs"]=[dict(name=j["name"],needs=[],started_at=j["started_at"],
+                            completed_at=j["completed_at"],billed_runner_minutes=None,result="success")
+                       for j in source if j["runner_id"] and j["conclusion"]=="success"]
+        outcome["assurance"]["known_optimization_obligations"]=[
+            dict(id="docs-recurrence",status="resolved",provider_inventory_compared=True,allocated_minutes_compared=True)]
+        inputs=dict(accounting=account,economics=econ,batching=batch,elapsed=elapsed,
+                    health=health,native=native,scopes=sc,readiness=fixture(),outcome=outcome)
+        inputs.update({"accounting-correction":correction,"allocation-correction":allocation})
+        specs={}
+        for k,v in inputs.items():
+            pin=cpin if k=="accounting-correction" else apin if k=="allocation-correction" else None
+            report,status=ci_readiness.completion_control(k,v,pin)
+            self.assertEqual(report["status"],status,(k,report))
+            specs[k]=dict(input_sha256=ci_readiness.completion_digest(v),
+                          report_sha256=ci_readiness.completion_digest(report),frozen_sha256=pin)
+        contract=dict(schema_version=1,profile="full-empirical-transfer",source_revision=SHA,
+                      objective_sha256=ci_readiness.canonical_digest(inputs["readiness"]["objective"]),
+                      provider=obs["provider"],repository=obs["repository"],
+                      known_obligations=["docs-recurrence"],controls=specs)
+        return dict(schema_version=1,controls={k:copy.deepcopy(v) for k,v in inputs.items()}),contract
+
+    def rebind(self,d,c,k):
+        raw=d["controls"][k];s=c["controls"][k]
+        report,_=ci_readiness.completion_control(k,raw,s["frozen_sha256"])
+        s.update(input_sha256=ci_readiness.completion_digest(raw),
+                 report_sha256=ci_readiness.completion_digest(report))
+
+    def test_full_chain_recomputes_but_never_authorizes_completion(self):
+        d,c=self.fixture();r=ci_readiness.completion(d,c)
+        self.assertEqual(r["status"],"DECLARED_COMPLETION_EVIDENCE_RECONCILED",r["issues"])
+        self.assertEqual(set(r["requirements_recomputed"]),{f"FR-{i}" for i in range(1,19)}|{"P0-known-change","P0-closure"})
+        self.assertFalse(r["actual_completion_established"])
+        self.assertFalse(r["acceptance_scenarios_executed_by_bridge"])
+        self.assertTrue(r["outstanding_external_gates"])
+
+    def test_missing_input_and_forged_report_hash_hold(self):
+        d,c=self.fixture();del d["controls"]["health"]
+        r=ci_readiness.completion(d,c)
+        self.assertEqual(r["next_control"],"health")
+        self.assertIn("health:MISSING_RAW_INPUT",r["issues"])
+        d,c=self.fixture();c["controls"]["health"]["report_sha256"]="0"*64
+        self.assertIn("health:REPORT_DIGEST_MISMATCH",ci_readiness.completion(d,c)["issues"])
+
+    def test_green_unrelated_accounting_and_objective_drift(self):
+        d,c=self.fixture();d["controls"]["economics"]["observations"]["repository"]="other/repo"
+        d["controls"]["economics"]["lanes"]["repository"]="other/repo"
+        import ci_cost_model as cost
+        e=d["controls"]["economics"]
+        e["accounting_sha256"]=cost.receipt_digest(cost.evaluate(e["observations"],e["lanes"]))
+        self.rebind(d,c,"economics")
+        c["objective_sha256"]="0"*64
+        r=ci_readiness.completion(d,c)
+        self.assertIn("ACCOUNTING_INPUT_DRIFT:economics",r["issues"])
+        self.assertIn("OBJECTIVE_OR_SOURCE_DRIFT",r["issues"])
+
+    def test_known_ledger_cannot_be_emptied(self):
+        d,c=self.fixture();d["controls"]["outcome"]["assurance"]["known_optimization_obligations"]=[]
+        self.rebind(d,c,"outcome")
+        self.assertIn("KNOWN_OPTIMIZATION_ROSTER_DRIFT",ci_readiness.completion(d,c)["issues"])
+
+    def test_canonical_hold_cannot_be_pinned_green(self):
+        d,c=self.fixture()
+        d["controls"]["health"]["observations"][0]["outcome"]="oom"
+        self.rebind(d,c,"health")
+        self.assertIn("health:CANONICAL_CONTROL_HOLD",ci_readiness.completion(d,c)["issues"])
+
+    def test_fixed_control_roster_and_raw_tamper(self):
+        d,c=self.fixture();del c["controls"]["elapsed"]
+        with self.assertRaisesRegex(ci_readiness.Hold,"contract incomplete"):ci_readiness.completion(d,c)
+        d,c=self.fixture();d["controls"]["health"]["observations"][0]["duration_ms"]=11
+        self.assertIn("health:INPUT_DIGEST_MISMATCH",ci_readiness.completion(d,c)["issues"])
+
+
 if __name__ == "__main__":
     unittest.main()

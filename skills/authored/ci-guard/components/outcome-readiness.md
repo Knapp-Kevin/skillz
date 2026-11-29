@@ -251,3 +251,64 @@ alone. For real recurrence closure, compare before/after provider job
 inventories and allocated runner minutes across the full matched lifecycle,
 including independent reproducibility and forward/dispatch. Confirm
 superseded-run cancellation by provider, never cancel unrelated work.
+
+
+## Full empirical transfer completion replay
+
+The full-transfer profile joins the canonical deterministic diagnostics;
+it is a private evidence-reconciliation tool, NOT a consumer acceptance
+or authority engine. Use after source implementation and actual outcome
+collection. It is deliberately stricter than an individual diagnostic.
+Do not manufacture a correction if none occurred: correction controls in
+this full transfer profile are separate historical qualification replays.
+For a smaller consumer applicability scope use the individual tools and
+explicitly report NOT_ASSESSED for this full profile.
+
+```sh
+python3 scripts/ci_readiness.py --input full-evidence.json \
+  --completion-input-sha256 "$INPUT_PIN" \
+  --completion-contract full-contract.json \
+  --completion-contract-sha256 "$INDEPENDENT_CONTRACT_PIN"
+```
+
+Contract schema v1: schema_version, profile=full-empirical-transfer,
+source_revision, objective_sha256 (canonical objective digest), provider,
+repository, known_obligations (nonempty independently frozen known missed
+objective IDs), controls. Controls is an exact keyed object:
+accounting, accounting-correction, allocation-correction, economics,
+batching, health, native, elapsed, scopes, readiness, outcome.
+Each spec: input_sha256, report_sha256 (canonical sorted compact ASCII
+JSON, no NaN), frozen_sha256 (independent original report pin for the
+two correction controls, null otherwise). Pin the entire contract outside
+the input bundle. Expected reports must be independently established,
+not generated from the untrusted candidate merely to pass replay.
+Input schema v1: schema_version, controls, keyed raw documents matching
+those specs. Missing controls HOLD; no arbitrary commands or pass labels.
+Accounting wraps observations and lanes; native wraps partition, inventory
+and resources; other raw docs are the corresponding canonical schemas.
+Scopes must compare full-lifecycle. Outcome uses strict same-source
+results proof with declared improvement, preserved assurance and known
+closure ledger. Other scopes or directional outcomes remain informative
+but do not pass this full profile.
+
+Recompute all controls even if one holds. Check input and report digests,
+actual canonical status, source and objective bindings, common matched
+scenario/direct comparator, shared candidate accounting for economics and
+scope comparison, provider/repository and candidate final head. Join
+native origin jobs and health observations and bind outcome pair run IDs,
+heads, and exact successful allocated lane windows in each supplied attempt
+to corresponding scope inventories; these joins do not prove that a subset
+of outcome pairs exhausts lifecycle evidence. Preserve known objective roster
+exactly. Require actual supplied full-lifecycle allocation and critical-path
+gains to meet the applicable owner thresholds, and first-failure feedback
+within its separate bound. Report the first unmet control,
+cross-control mismatch or independent external review as next action.
+
+DECLARED_COMPLETION_EVIDENCE_RECONCILED is NOT completion or qualification.
+Every result retains external gates: authenticate acquisition and exact
+tree, execute real accept/refuse oracles, verify effective provider rules
+and lifecycle, reconcile actual outcomes and owner thresholds, obtain
+independent acceptance. Acceptance scenario references are mappings, not
+a claim that this bridge ran all positive/negative tests. No external
+authority flags become true. Exit 3 on HOLD, 2 on invalid/pin mismatch.
+The complete component must still undergo actual native/consumer trials.
