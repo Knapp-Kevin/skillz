@@ -1136,3 +1136,90 @@ class CorrectionLedgerTests(unittest.TestCase):
             bad=subprocess.run(cmd,capture_output=True,text=True,timeout=10)
             self.assertEqual(bad.returncode,2)
             self.assertEqual(bad.stdout,'')
+
+
+class DatedEconomicTests(unittest.TestCase):
+    def fixture(self):
+        d=case();lanes=BoundEconomicReplayTests().lanes(d);pin=m.receipt_digest(m.evaluate(d,lanes))
+        models=[]
+        for kind,rate in [('public-standard',0),('private-standard',100),('nominal-larger',200),('self-hosted',50)]:
+            models.append(dict(kind=kind,pricing=dict(source='fictional',retrieved_on='2026-02-01',currency='USD',
+                rates_micros_per_minute={'target-x64':rate,'target-native':rate*3}),
+                effective_from='2026-02-01',effective_through='2026-02-28',
+                mapping=[dict(observed_sku='fictional-x64',modeled_sku='target-x64'),
+                         dict(observed_sku='fictional-native',modeled_sku='target-native')],
+                eligibility_evidence='fictional-policy',infrastructure_tco=None))
+        return dict(schema_version=1,observations=d,lanes=lanes,accounting_sha256=pin,models=models)
+
+    def test_four_separate_cost_models_and_dated_sensitivity(self):
+        r=m.economic_scenarios(self.fixture())
+        self.assertEqual(r['allocated_micros'],141000000)
+        self.assertEqual(r['modeled_billable_equivalent_minutes'],4)
+        self.assertEqual([x['provider_platform_compute_equivalent_micros'] for x in r['models']],[0,600,1200,300])
+        self.assertTrue(all(x['cross_period_rate_sensitivity'] for x in r['models']))
+        self.assertTrue(r['models'][2]['nominal_hardware_mapping'])
+        self.assertIsNone(r['models'][3]['infrastructure_tco_micros'])
+        self.assertIsNone(r['models'][3]['platform_plus_infrastructure_micros'])
+        self.assertEqual(r['actual_billed_usage'],'UNAVAILABLE')
+
+    def test_tco_separate_scope_and_currency(self):
+        d=self.fixture();x=d['models'][3]
+        x['infrastructure_tco']=dict(amount_micros=99,currency='USD',accounting_sha256=d['accounting_sha256'],
+            evidence_sha256='b'*64,basis='measured-as-supplied')
+        r=m.economic_scenarios(d)['models'][3]
+        self.assertEqual(r['infrastructure_tco_micros'],99)
+        self.assertEqual(r['platform_plus_infrastructure_micros'],399)
+        x['infrastructure_tco']['accounting_sha256']='0'*64
+        with self.assertRaisesRegex(m.Hold,'TCO scope'):m.economic_scenarios(d)
+
+    def test_missing_sku_or_public_nonzero_or_currency_drift_refused(self):
+        d=self.fixture();d['models'][1]['mapping'].pop()
+        with self.assertRaisesRegex(m.Hold,'SKU mapping'):m.economic_scenarios(d)
+        d=self.fixture();d['models'][0]['pricing']['rates_micros_per_minute']['target-x64']=1
+        with self.assertRaisesRegex(m.Hold,'zero rate'):m.economic_scenarios(d)
+        d=self.fixture();d['models'][1]['pricing']['currency']='EUR'
+        with self.assertRaisesRegex(m.Hold,'currency mismatch'):m.economic_scenarios(d)
+
+    def test_rate_period_in_scope_and_frozen_digest(self):
+        d=self.fixture();d['models'][0].update(effective_from='2026-01-01',effective_through='2026-01-31')
+        self.assertFalse(m.economic_scenarios(d)['models'][0]['cross_period_rate_sensitivity'])
+        d['accounting_sha256']='0'*64
+        with self.assertRaisesRegex(m.Hold,'frozen accounting'):m.economic_scenarios(d)
+
+
+class AccountingRestatementTests(unittest.TestCase):
+    def fixture(self):
+        d=case();l=BoundEconomicReplayTests().lanes(d);b=dict(observations=d,lanes=l)
+        c=copy.deepcopy(b);c['observations']['attempts'][0]['pages'][0]['jobs'][1]['completed_at']='2026-01-01T00:00:25Z'
+        rows=[dict(metric=k,frozen=v,corrected=v+5000000,delta=5000000,cause='timestamp fix',evidence_sha256='c'*64)
+              for k,v in [(['totals','allocated_micros'],141000000),(['sku','fictional-x64','allocated_micros'],81000000)]]
+        return dict(schema_version=1,frozen=b,corrected=c,mode='same-context',context_changes=[],corrections=rows),m.receipt_digest(m.evaluate(d,l))
+
+    def test_same_context_all_figures_recomputed(self):
+        d,pin=self.fixture();r=m.accounting_corrections(d,pin)
+        self.assertEqual(r['frozen_report']['totals']['allocated_micros'],141000000)
+        self.assertEqual(r['corrected_report']['totals']['allocated_micros'],146000000)
+        self.assertTrue(r['comparable_deltas']);self.assertFalse(r['overwrite_authorized'])
+        d['corrections'].pop()
+        with self.assertRaisesRegex(m.Hold,'missing changed figure'):m.accounting_corrections(d,pin)
+
+    def test_rate_restatement_never_comparably_subtracts(self):
+        d,pin=self.fixture();d['corrected']=copy.deepcopy(d['frozen'])
+        old=d['frozen']['observations']['pricing'];new=d['corrected']['observations']['pricing']
+        new['rates_micros_per_minute']['fictional-native']=11000
+        d.update(mode='changed-context-restatement',context_changes=[dict(field='pricing',
+            frozen_sha256=m.receipt_digest(old),corrected_sha256=m.receipt_digest(new),
+            cause='rate correction',evidence_sha256='a'*64)],corrections=[dict(metric=['modeled_compute_micros'],
+            frozen=28000,corrected=29000,delta=None,cause='rate correction',evidence_sha256='a'*64)])
+        r=m.accounting_corrections(d,pin);self.assertFalse(r['comparable_deltas'])
+        d['corrections'][0]['delta']=1000
+        with self.assertRaisesRegex(m.Hold,'figure/delta'):m.accounting_corrections(d,pin)
+
+    def test_unknown_price_never_zero_and_original_pin_required(self):
+        d,pin=self.fixture();d['corrected']=copy.deepcopy(d['frozen']);d['corrected']['observations']['pricing']=None
+        d.update(mode='changed-context-restatement',context_changes=[dict(field='pricing',
+            frozen_sha256=m.receipt_digest(d['frozen']['observations']['pricing']),corrected_sha256=m.receipt_digest(None),
+            cause='unavailable policy',evidence_sha256='a'*64)],corrections=[dict(metric=['modeled_compute_micros'],
+            frozen=28000,corrected=None,delta=None,cause='unavailable policy',evidence_sha256='a'*64)])
+        self.assertIsNone(m.accounting_corrections(d,pin)['corrected_report']['modeled_compute_micros'])
+        with self.assertRaisesRegex(m.Hold,'frozen report drift'):m.accounting_corrections(d,'0'*64)

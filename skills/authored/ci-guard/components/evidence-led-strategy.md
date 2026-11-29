@@ -99,10 +99,10 @@ explicit rationale and authority, never because evidence is missing.
 | FR-3 allocation | cost model runner assignment, unallocated wait proxy and negative interval count | AS-3, AS-4 |
 | FR-4 carried executions | fixed-corpus independent stable lane binding, UTC, per-attempt uniqueness, metadata | AS-5, AS-6, AS-13, AS-16, AS-17, AS-21 |
 | FR-5 attempt reporting | separate enumerated, represented and empty-run counts | additional empty-run control |
-| FR-6 corrections | pinned same-context allocation correction ledger; exact per-PR changed figures and delta/cause references, other metrics need separate restatement contract | additional delta/control |
-| FR-7 terms | cost model allocation, rounded equivalents, modeled prices, null billing; separate pricing scenarios pending | AS-7 |
-| FR-8 rates | dated SKU rate card; period mismatch disclosure automation pending | additional cross-period control |
-| FR-9 self-hosted | unknown TCO retained; explicit platform/TCO model pending | AS-8 |
+| FR-6 corrections | pinned temporal allocation and complete accounting restatement ledgers; changed context explicitly separated, original preserved | additional delta/control |
+| FR-7 terms | four explicit dated equal-duration pricing models, allocation/rounded equivalents/compute equivalents separated from unavailable billing | AS-7 |
+| FR-8 rates | dated SKU cards, policy periods and cross-period/retrieval-date sensitivity flags | additional cross-period control |
+| FR-9 self-hosted | separate platform compute equivalent and scoped TCO, unknown retained, security review required | AS-8 |
 | FR-10 matched batching | governed matched v4 finite spread, win/tie/loss, both ratios and all/batched staging tails; v3 speculative sensitivity separate | AS-14 |
 | FR-11 attributed inputs | v4 explicit attributed/proxy/synthetic basis, common cause and incident rosters, direct default until validation | AS-9 |
 | FR-12 composite custody | v4 declared exact composite tree/obligation receipt, split or complete retry and postmerge policies; actual custody independently verified | additional composite control |

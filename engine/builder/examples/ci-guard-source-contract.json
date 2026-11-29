@@ -9,8 +9,8 @@
     "components/cross-workflow-deduplication.md": "dacc8bca6b57bb6390a510c1dab8931551952171",
     "components/dependency-graph-and-qualification.md": "a9bd55cb7d35f1e220a2cbbd73da92fa7c48cd6c",
     "components/diagnostic-paths.md": "a5e9553a2b267b295a60a54741b5d55075f21d0c",
-    "components/evidence-led-strategy.md": "a0b04afa73fe982fd1f729e1ee8940d01f62dbb4",
-    "components/host-reconciliation.md": "3592b1e64a79715c8b0208aa0da91dd839b7c6cf",
+    "components/evidence-led-strategy.md": "137520d303113e00566f988e47755f6a673519b9",
+    "components/host-reconciliation.md": "554db935e5616a0fb6d270d3d31706c632abbdaf",
     "components/modular-bootstrap-and-migration.md": "aaf9f68a6c2c12c018aade3882b398ab2d3192de",
     "components/one-pass-self-repair.md": "7706ab642597590424029d05dd6ad01c140ed0d2",
     "components/outcome-readiness.md": "a3d0011766b852ebf5b44d56b372f1c3877a1174",
@@ -34,7 +34,7 @@
     "examples/impact-graph.json": "6d6092cc3020db33218b9b5229a35cc30214f8d8",
     "examples/impact-policy.json": "6649d793127d375226866dca519cb686ef56ef57",
     "examples/test_change_classification.py": "5e44843b389bbd57682a4bc028a05e1224c45475",
-    "examples/test_ci_cost_model.py": "ecf0c5cf878b10b6d563df2813b80774af7cbd81",
+    "examples/test_ci_cost_model.py": "c1628e959441b9224befbf9d1d4af2dbbcd8e9f9",
     "examples/test_ci_cutover.py": "9d576a9391bb4c485651c85d3b4e63f48dff998b",
     "examples/test_ci_host_reconcile.py": "00ed8ca11c11505b8ba204c7a37a47eb8ceeed3d",
     "examples/test_ci_matched_strategy.py": "28269d7bf57931c9172ec3aad3668427f2142486",
@@ -49,7 +49,7 @@
     "examples/test_ci_strategy_fit.py": "ff373d54a24917bf27dbef0222b5df1c48d7ff0c",
     "examples/test_compare_ci_runs.py": "c03a3cf1db83d1a99af7335ab232a3abe559092f",
     "procedure-contract.md": "7e91d1b5d7263681704a21ee8d4190c43e068cf6",
-    "scripts/ci_cost_model.py": "2b126486cab576478901a5e279cfcf0b791a7991",
+    "scripts/ci_cost_model.py": "15431d3ebb961ff052dadcb07269c3b8c7c06254",
     "scripts/ci_host_reconcile.py": "41ef0542cc281fce60959c6ce2a0f35420cd72bb",
     "scripts/ci_matched_strategy.py": "2b6eab3631d047ec616dcd2b4b126024b796664f",
     "scripts/ci_overlap.py": "42575d9a0350fe66dd451ef5b0394378f90ddf2e",
@@ -567,6 +567,14 @@
       "anchor": "Green simulations/forecasts or fewer jobs are not measured savings.",
       "setup": "Evaluate independently pinned comparable lane observations against owner timeout/memory/swap warnings; challenge reruns counted twice, missing telemetry, incorrect phase basis and hard failures.",
       "expected": "Single warning profiles; two distinct comparable runs or correctness/timeout/OOM failure recommend reopening; HOLD incomplete or incomparable observations; retain inferred timing labels, no automatic limit change or qualification."
+    },
+    {
+      "id": "dated-four-model-economics-and-accounting-restatement",
+      "kind": "false-green",
+      "source": "SKILL.md",
+      "anchor": "Green simulations/forecasts or fewer jobs are not measured savings.",
+      "setup": "Apply four explicit dated SKU models to the same frozen allocated execution corpus, challenge missing rate, currency drift, unknown TCO and historical period mismatch; restate all changed accounting figures beside pinned original.",
+      "expected": "Separate allocated/rounded/model costs and unavailable billing; unknown TCO not zero; no hardware parity; exact correction membership and cause evidence, changed context not comparable savings."
     }
   ]
 }

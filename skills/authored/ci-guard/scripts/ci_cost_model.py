@@ -1392,6 +1392,149 @@ def correction_ledger(doc, expected_frozen_sha256):
                 overwrite_authorized=False,qualification_authorized=False)
 
 
+def economic_scenarios(doc):
+    """Four dated equal-duration pricing sensitivities; not invoice estimates."""
+    fields(doc,'schema_version observations lanes accounting_sha256 models')
+    require(type(doc['schema_version']) is int and doc['schema_version']==1,'economics: invalid schema')
+    executions=[]
+    report=evaluate(doc['observations'],doc['lanes'],execution_rows=executions)
+    require(receipt_digest(report)==doc['accounting_sha256'],'economics: frozen accounting mismatch')
+    require(executions,'economics: nonempty allocated corpus required')
+    observed_from=min(x['start'].date() for x in executions)
+    observed_to=max(x['end'].date() for x in executions)
+    expected={'public-standard','private-standard','nominal-larger','self-hosted'}
+    require(isinstance(doc['models'],list) and len(doc['models'])==4,'economics: four distinct models required')
+    seen=set();results=[];currencies=set()
+    def day(v):
+        require(isinstance(v,str) and date.fromisoformat(v).isoformat()==v,'economics: ISO date required')
+        return date.fromisoformat(v)
+    for model in doc['models']:
+        fields(model,'kind pricing effective_from effective_through mapping eligibility_evidence infrastructure_tco')
+        kind=model['kind']
+        require(kind in expected and kind not in seen,'economics: duplicate or unknown model')
+        seen.add(kind)
+        require(identifier(model['eligibility_evidence']),'economics: policy eligibility evidence required')
+        rates=rate_table(model['pricing'])
+        require(rates is not None,'economics: explicit dated rate table required')
+        currency=model['pricing']['currency'];currencies.add(currency)
+        lo,hi=day(model['effective_from']),day(model['effective_through'])
+        require(lo<=hi,'economics: invalid policy period')
+        require(isinstance(model['mapping'],list) and len(model['mapping'])<=512,'economics: invalid SKU mapping')
+        mapping={}
+        for row in model['mapping']:
+            fields(row,'observed_sku modeled_sku')
+            k,v=row['observed_sku'],row['modeled_sku']
+            require(identifier(k) and identifier(v) and k not in mapping and v in rates,
+                    'economics: invalid SKU mapping or unknown rate')
+            mapping[k]=v
+        require(set(mapping)==set(report['by_sku']),'economics: incomplete or foreign observed SKU mapping')
+        by_sku={}
+        for sku,g in sorted(report['by_sku'].items()):
+            target=mapping[sku];rate=rates[target]
+            require(kind!='public-standard' or rate==0,'economics: free standard policy requires explicit zero rate')
+            by_sku[sku]=dict(modeled_sku=target,allocated_micros=g['allocated_micros'],
+                             modeled_billable_equivalent_minutes=g['rounded_minutes'],
+                             policy_derived_compute_equivalent_micros=g['rounded_minutes']*rate)
+        platform=sum(x['policy_derived_compute_equivalent_micros'] for x in by_sku.values())
+        tco=model['infrastructure_tco']
+        require(kind=='self-hosted' or tco is None,'economics: infrastructure TCO only in self-hosted model')
+        if tco is not None:
+            fields(tco,'amount_micros currency accounting_sha256 evidence_sha256 basis')
+            require(type(tco['amount_micros']) is int and 0<=tco['amount_micros']<=10**18 and
+                    tco['currency']==currency and tco['accounting_sha256']==doc['accounting_sha256'] and
+                    isinstance(tco['evidence_sha256'],str) and re.fullmatch('[0-9a-f]{64}',tco['evidence_sha256']) and
+                    tco['basis']=='measured-as-supplied','economics: TCO scope or evidence mismatch')
+        results.append(dict(kind=kind,currency=currency,pricing=model['pricing'],
+                            effective_from=model['effective_from'],effective_through=model['effective_through'],
+                            cross_period_rate_sensitivity=observed_from<lo or observed_to>hi,
+                            rate_retrieved_outside_observation_period=not observed_from<=day(model['pricing']['retrieved_on'])<=observed_to,
+                            by_observed_sku=by_sku,
+                            provider_platform_compute_equivalent_micros=platform,
+                            infrastructure_tco_micros=tco['amount_micros'] if tco is not None else None,
+                            platform_plus_infrastructure_micros=(platform+tco['amount_micros'] if tco is not None else None),
+                            nominal_hardware_mapping=kind=='nominal-larger',
+                            hardware_performance_equivalence_verified=False,
+                            actual_billed_usage='UNAVAILABLE',actual_invoice=None))
+    require(seen==expected and len(currencies)==1,'economics: incomplete model set or currency mismatch')
+    return dict(status='DATED_EQUAL_DURATION_ECONOMICS_AS_SUPPLIED',
+                accounting_sha256=doc['accounting_sha256'],observed_from=observed_from.isoformat(),
+                observed_through=observed_to.isoformat(),allocated_micros=report['totals']['allocated_micros'],
+                modeled_billable_equivalent_minutes=report['totals']['rounded_minutes'],
+                models=results,actual_billed_usage='UNAVAILABLE',actual_invoice=None,
+                rate_policy_authenticated=False,security_review_required_for_self_hosting=True,
+                actual_savings=None,qualification_authorized=False)
+
+
+def accounting_corrections(doc, expected_frozen_sha256):
+    """Restate complete replay metrics with an independently pinned original."""
+    fields(doc,'schema_version frozen corrected mode context_changes corrections')
+    require(type(doc['schema_version']) is int and doc['schema_version']==1,'restatement: invalid schema')
+    require(isinstance(expected_frozen_sha256,str) and re.fullmatch('[0-9a-f]{64}',expected_frozen_sha256),
+            'restatement: frozen report pin required')
+    require(doc['mode'] in ('same-context','changed-context-restatement'),'restatement: invalid mode')
+    reports=[]
+    for name in ('frozen','corrected'):
+        b=doc[name];fields(b,'observations lanes')
+        reports.append(evaluate(b['observations'],b['lanes']))
+    old,new=reports
+    require(receipt_digest(old)==expected_frozen_sha256,'restatement: frozen report drift')
+    require((old['provider'],old['repository'])==(new['provider'],new['repository']),
+            'restatement: provider/repository drift')
+    def context(bundle):
+        return dict(inventory=receipt_digest(sorted(bundle['observations']['inventory'],key=lambda x:x['run_id'])),
+                    pricing=receipt_digest(bundle['observations']['pricing']))
+    aa,bb=(context(doc[k]) for k in ('frozen','corrected'))
+    changed_context={k:(aa[k],bb[k]) for k in aa if aa[k]!=bb[k]}
+    require(bool(changed_context)==(doc['mode']=='changed-context-restatement'),'restatement: context change/mode mismatch')
+    def evidence(x):
+        require(identifier(x['cause']) and isinstance(x['evidence_sha256'],str) and
+                re.fullmatch('[0-9a-f]{64}',x['evidence_sha256']),'restatement: cause and evidence required')
+    seen=set()
+    require(isinstance(doc['context_changes'],list) and len(doc['context_changes'])<=2,'restatement: context ledger invalid')
+    for x in doc['context_changes']:
+        fields(x,'field frozen_sha256 corrected_sha256 cause evidence_sha256')
+        k=x['field']
+        require(k in changed_context and k not in seen and
+                (x['frozen_sha256'],x['corrected_sha256'])==changed_context[k],
+                'restatement: context ledger mismatch')
+        evidence(x);seen.add(k)
+    require(seen==set(changed_context),'restatement: missing context change')
+    def figures(report):
+        result={('counts',k):report[k] for k in ('runs','attempts','attempts_with_job_rows','runs_without_job_rows')}
+        result.update({('totals',k):v for k,v in report['totals'].items()})
+        result.update({('sku',sku,k):v for sku,g in report['by_sku'].items() for k,v in g.items()})
+        result[('modeled_compute_micros',)]=report['modeled_compute_micros']
+        return result
+    a,b=figures(old),figures(new)
+    changes={}
+    for k in set(a)|set(b):
+        # Absence of a SKU in a complete accounting is zero for its counts;
+        # null modeled price remains unknown, not zero.
+        av,bv=a.get(k,0),b.get(k,0)
+        if av!=bv:
+            delta=(bv-av if av is not None and bv is not None and not changed_context else None)
+            changes[k]=(av,bv,delta)
+    require(isinstance(doc['corrections'],list) and len(doc['corrections'])<=8192,'restatement: invalid correction ledger')
+    seen=set()
+    for x in doc['corrections']:
+        fields(x,'metric frozen corrected delta cause evidence_sha256')
+        require(isinstance(x['metric'],list) and 1<=len(x['metric'])<=3 and
+                all(identifier(v) for v in x['metric']),'restatement: invalid metric key')
+        k=tuple(x['metric'])
+        require(k in changes and k not in seen,'restatement: duplicate or foreign figure')
+        require(all(x[n] is None or type(x[n]) is int for n in ('frozen','corrected','delta')) and
+                (x['frozen'],x['corrected'],x['delta'])==changes[k],'restatement: figure/delta mismatch')
+        evidence(x);seen.add(k)
+    require(seen==set(changes),'restatement: missing changed figure')
+    require(changes or changed_context,'restatement: no changed figures or context')
+    return dict(status='ACCOUNTING_RESTATEMENT_AS_SUPPLIED',mode=doc['mode'],
+                frozen_report_sha256=expected_frozen_sha256,corrected_report_sha256=receipt_digest(new),
+                frozen_report=old,corrected_report=new,context_changes=doc['context_changes'],
+                corrections=doc['corrections'],comparable_deltas=not bool(changed_context),
+                cause_evidence_authenticated=False,actual_savings=None,overwrite_authorized=False,
+                qualification_authorized=False)
+
+
 def unique(pairs):
     result = {}
     for k,v in pairs:
@@ -1408,6 +1551,8 @@ def main():
     modes.add_argument('--temporal-scopes', type=Path)
     modes.add_argument('--scope-compare', type=Path)
     modes.add_argument('--correction-ledger', type=Path)
+    modes.add_argument('--accounting-corrections', type=Path)
+    modes.add_argument('--economic-scenarios', type=Path)
     parser.add_argument('--frozen-sha256')
     parser.add_argument('--lanes', type=Path)
     parser.add_argument('--expect', type=Path)
@@ -1421,18 +1566,24 @@ def main():
     modes.add_argument('--storage-usage', type=Path)
     modes.add_argument('--cache-tradeoff', type=Path)
     args = parser.parse_args()
-    if args.correction_ledger:
+    if args.correction_ledger or args.accounting_corrections:
         require(args.expect_sha256 and args.frozen_sha256 and not (args.lanes or args.expect),
                 'correction: pinned envelope and frozen report required')
-        doc=read_bound_json(args.correction_ledger,args.expect_sha256)
-        report=correction_ledger(doc,args.frozen_sha256)
+        doc=read_bound_json(args.correction_ledger or args.accounting_corrections,args.expect_sha256)
+        report=(correction_ledger(doc,args.frozen_sha256) if args.correction_ledger else
+                accounting_corrections(doc,args.frozen_sha256))
         print(json.dumps(dict(report,input_sha256=args.expect_sha256),sort_keys=True,allow_nan=False))
         return
-    require(not args.frozen_sha256,'frozen pin requires --correction-ledger')
+    require(not args.frozen_sha256,'frozen pin requires a correction mode')
     if args.replay:
         require(args.lanes and args.expect and args.expect_sha256,'binding: lanes and pinned expectation required')
         report=replay(args.replay,args.lanes,args.expect,args.expect_sha256)
         print(json.dumps(report,sort_keys=True,allow_nan=False))
+        return
+    if args.economic_scenarios:
+        require(args.expect_sha256 and not (args.lanes or args.expect),'economics: pinned input required')
+        report=economic_scenarios(read_bound_json(args.economic_scenarios,args.expect_sha256))
+        print(json.dumps(dict(report,input_sha256=args.expect_sha256),sort_keys=True,allow_nan=False))
         return
     if args.temporal_scopes or args.scope_compare:
         require(args.expect_sha256 and not (args.lanes or args.expect),'scope: pinned input required')

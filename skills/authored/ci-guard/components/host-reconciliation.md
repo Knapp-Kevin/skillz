@@ -865,3 +865,50 @@ cause is true. This mode corrects allocated time only; other accounting
 metrics require their own restatement contract. An invalid or no-change
 ledger exits 2 without totals. A correction is not causal savings,
 provider authentication, qualification or permission to change evidence.
+
+
+## Four dated compute economics models and accounting restatement
+
+Use --economic-scenarios with --expect-sha256 pinned to the complete
+input bytes. Schema v1: schema_version, observations, lanes,
+accounting_sha256 (canonical full stable-lane accounting report digest),
+models. Exactly four model rows: kind (public-standard, private-standard,
+nominal-larger, self-hosted), pricing (existing dated per-SKU rate card),
+effective_from/effective_through (inclusive ISO dates), mapping
+(observed_sku, modeled_sku), eligibility_evidence, infrastructure_tco.
+Require explicit complete mapping and rates for every observed SKU and
+same currency across models. Public standard zero rates require independent
+current policy/eligibility evidence; no policy or price is hardcoded.
+Use the same per-execution rounded minutes, not newly rounded aggregate
+hours. Report allocated time, modeled billable-equivalent minutes and
+policy-derived compute equivalents separately. Compare observed UTC date
+range with the supplied policy period and retrieval date; cross-period
+application is explicitly a sensitivity, not historical billing.
+Nominal larger-runner mapping is equal-duration only, never hardware
+parity or performance forecast. Keep provider platform compute and
+self-hosted infrastructure TCO separate. TCO is null unless supplied
+as amount_micros, currency, accounting_sha256, evidence_sha256 and
+basis=measured-as-supplied for the same scope; platform plus TCO stays
+null when TCO is unknown. Independently verify infrastructure cost,
+public-runner security/isolation and policy before considering self-hosting.
+Actual billed usage remains UNAVAILABLE without a separate billing receipt.
+No spend, migration or qualification authority.
+
+Use --accounting-corrections with --expect-sha256 and --frozen-sha256
+(original canonical accounting report digest). Schema v1: schema_version,
+frozen, corrected (each observations and lanes), mode (same-context or
+changed-context-restatement), context_changes, corrections.
+Recompute both complete accounting reports and preserve them side by side.
+Same provider/repository required. Context is frozen run roster and
+pricing; changed context requires an exact change ledger (field inventory
+or pricing, frozen_sha256, corrected_sha256, cause, evidence_sha256).
+For every changed count, total, per-SKU figure or modeled compute
+equivalent, provide metric (list of path segments, e.g. ["totals",
+"allocated_micros"]), frozen, corrected, delta (corrected minus frozen
+for same-context, null for changed context or unknown price), cause and
+evidence_sha256. Explicit absent SKU counts are zero only within complete
+replays; unavailable pricing is null. Changed context is a restatement,
+not comparable savings. Temporal scopes use the separate allocation
+correction ledger above. Preserve original published evidence; this
+helper does not overwrite or authenticate the cause references.
+Malformed, inconsistent or incomplete input exits 2 without totals.
