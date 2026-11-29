@@ -14,7 +14,7 @@ are test-format labels, not native log parsers. Unknown/truncated formats
 hold. No tool can guarantee semantic privacy by validating field names.
 
 Inputs:
-- Session schema_version 1; format manual-minimized-v1, or fictional-claude-normalized-v1 /
+- Session schema_version 1 or 2; format manual-minimized-v1, or fictional-claude-normalized-v1 /
   fictional-codex-normalized-v1 for cleared synthetic input; complete true;
   locally assigned opaque session_id and environment_id; discovery with
   decision CREATE_ORIGINAL or COMPOSE_ORIGINAL, coverage CALLER_REVIEWED,
@@ -23,7 +23,12 @@ Inputs:
   host-setup, secret, third-party-content.
 - Chronological requirements (id, target, supersedes): each target is an
   existing design obligation target; initial supersedes null, later corrections
-  point to its current ID. Observations (id, requirement_id, oracle_id, status)
+  point to its current ID. Version 1 is accepted only when each dossier
+  target has exactly one obligation. Version 2 replaces the target field
+  with obligation_id, referencing the exact existing dossier obligation ID;
+  separate obligations sharing a target need separate requirement chains and
+  current observation mappings. Session, environment and discovery review
+  IDs must be distinct. Observations (id, requirement_id, oracle_id, status)
   bind the exact revision; claimed pass/fail requires a distinct opaque oracle
   ID, NOT_RUN/UNKNOWN requires null. Current requirements must have only
   PASS_CLAIMED observations; earlier failures remain visible in history.
@@ -31,7 +36,7 @@ Inputs:
 - Independently authored existing design dossier. Its evidence IDs must come
   from the normalized requirements/observations. Each obligation links its
   current requirement and a current passing observation, with no cross-target
-  reference or omitted historical IDs. Evidence prose must be written anew
+  (v1) or cross-obligation (v2) reference or omitted historical IDs. Evidence prose must be written anew
   by an authorized author, not copied from the trace. Existing blueprint,
   obligation, probe and host-admission checks remain in force.
 - Scope declaration (schema_version 1, scope REVIEWED_MINIMIZED_DESIGN_PREFLIGHT_ONLY,
