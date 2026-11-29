@@ -126,6 +126,9 @@ function verifyClaimCautions(index,bounded) {
     }
     seen.add(key);
   }
+  for(const receipt of bounded) {
+    if(receipt.claim_caution_required===true&&!seen.has(receipt.id+"@"+receipt.source.package_tree_sha))throw Error("Required claim caution missing: "+receipt.id);
+  }
   return seen.size;
 }
 const bounded=BOUNDED_LEDGERS.map(FILE);
@@ -168,6 +171,11 @@ if(process.argv.includes("--self-test")) {
     for(const [label,mutate] of [["unbound source",r=>r.source.package_tree_sha="0".repeat(40)],["automatic capability rejection",r=>r.capability_value="rejected"],["unsupported intent",r=>r.intent="deliberate"],["missing escalation",r=>r.review_priority="normal"],["warning as approval",r=>r.unchanged_use="approved"],["missing evidence",r=>r.claims[0].evidence_locations=[]]]) {
       const bad=structuredClone(claimCautions);mutate(bad.records[0]);let rejected=false;try{verifyClaimCautions(bad,bounded)}catch{rejected=true;}if(!rejected)throw Error("Claim caution invariant accepted: "+label);
     }
+  }
+  const missingCaution=structuredClone(claimCautions);missingCaution.records=[];
+  if(bounded.some(r=>r.claim_caution_required===true)) {
+    let rejected=false;try{verifyClaimCautions(missingCaution,bounded)}catch{rejected=true;}
+    if(!rejected)throw Error("Required caution silently removed");
   }
   console.log("SELF-TEST PASS",JSON.stringify(model));
 }else if(process.argv.includes("--check")) {

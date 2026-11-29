@@ -30,3 +30,7 @@ Claim sources: [SKILL.md privacy contract](https://github.com/BRAINS-Certified/B
 Potential value: résumé coaching, accessibility-aware review, and tailoring techniques remain relevant. Current evidence: partial static review, no witnessed external transmission, no breach or intent determination. Existing material findings and incomplete review hold unchanged use; an independently designed or licensed adaptation may be considered under ordinary qualification. The review is not a new score or scanner result.
 
 The [bounded receipt](../registry/security/q8-brains-candidate-isolation-bounded-inspection-20261128.json) records the exact source and ongoing coverage. No upstream changes or communication are authorized by this policy.
+
+## Maintainer validation scope
+
+The existing Q8 progress generator validates the initial bounded-review caution records against their exact bounded receipts, rejects unsupported states and missing required cautions, and does not change review counts. This first implementation is not a universal claim classifier. Extend the receipt resolver and tests when adding other review types, including completed or remediated packages; do not force those into a bounded-review disposition. Removing the required caution marker or changing a warning's status needs a documented exact-source closure decision; absence from the index never proves clearance.
