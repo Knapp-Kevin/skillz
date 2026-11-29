@@ -33,6 +33,11 @@ class Hold(ValueError):
     pass
 
 
+class TransientRead(Hold):
+    """Only transient transport/provider errors permit a whole-read restart."""
+    pass
+
+
 def require(ok, explanation):
     if not ok:
         raise Hold(explanation)
@@ -162,51 +167,64 @@ def observe_live(mapping, token=None, getter=None):
                 run.get("conclusion") in CONCLUSIONS,
                 "HOST_RUN_NOT_COMPLETED_OR_CONCLUSION_UNKNOWN")
 
-        jobs=[]; count=None; ids=set()
-        for page in (1,2,3):
-            url=prefix+"/attempts/"+str(attempt)+"/jobs?per_page=100&page="+str(page)
-            payload=getter(url,token)
-            require(isinstance(payload,dict) and
-                    isinstance(payload.get("jobs"),list),
-                    "GitHub jobs response malformed")
-            total=payload.get("total_count")
-            require(type(total) is int and 0 <= total <= MAX_JOBS_PER_RUN,
-                    "missing/invalid/too many jobs in provider total_count")
-            require(count is None or total==count,
-                    "provider job total_count changed between pages")
-            count=total
-            batch=payload["jobs"]
-            require(len(batch) <= 100 and len(jobs)+len(batch)<=count,
-                    "provider job page exceeds declared total_count")
-            for job in batch:
-                require(isinstance(job,dict) and
-                        type(job.get("id")) is int and job["id"]>0,
-                        "invalid provider job row")
-                require(job["id"] not in ids,
-                        "duplicate provider job ID across pages")
-                ids.add(job["id"])
-                if job.get("run_id") is not None:
-                    require(job["run_id"]==rid, "job attached to other run")
-                if job.get("head_sha") is not None:
-                    require(job["head_sha"]==mapping["source_revision"],
-                            "HOST_JOB_SOURCE_REVISION_MISMATCH")
-                # A previously successful carried row may report its earlier
-                # attempt. Do not require job attempt == selected run attempt.
-                if job.get("run_attempt") is not None:
-                    require(type(job["run_attempt"]) is int and
-                            1 <= job["run_attempt"] <= attempt,
-                            "job attached to a future/invalid attempt")
-            jobs.extend(batch)
-            if len(jobs)==count:
+        # A failed page invalidates the entire listing; restart at page 1.
+        # Smaller pages can recover size-dependent gateway failures.
+        for per_page in (100, 50, 25):
+            try:
+                jobs=_read_job_pages(prefix, rid, attempt, mapping, token, getter, per_page)
                 break
-            require(len(batch)==100,
-                    "incomplete provider pagination despite short job page")
-        else:
-            raise Hold("job pagination exceeds supported bounded read")
-        require(len(jobs)==count,"incomplete provider job pagination")
+            except TransientRead:
+                if per_page==25:
+                    raise Hold("provider job read exhausted bounded whole-list retries")
         collected.append({"run":run,"jobs":jobs,"attempt":attempt})
     return {"schema_version":1, "repository":mapping["repository"],
             "workflow_runs":collected}
+
+
+def _read_job_pages(prefix, rid, attempt, mapping, token, getter, per_page):
+    jobs=[]; count=None; ids=set()
+    for page in range(1, (MAX_JOBS_PER_RUN + per_page - 1)//per_page + 1):
+        url=prefix+"/attempts/"+str(attempt)+"/jobs?per_page="+str(per_page)+"&page="+str(page)
+        payload=getter(url,token)
+        require(isinstance(payload,dict) and
+                isinstance(payload.get("jobs"),list),
+                "GitHub jobs response malformed")
+        total=payload.get("total_count")
+        require(type(total) is int and 0 <= total <= MAX_JOBS_PER_RUN,
+                "missing/invalid/too many jobs in provider total_count")
+        require(count is None or total==count,
+                "provider job total_count changed between pages")
+        count=total
+        batch=payload["jobs"]
+        require(len(batch) <= per_page and len(jobs)+len(batch)<=count,
+                "provider job page exceeds declared total_count")
+        for job in batch:
+            require(isinstance(job,dict) and
+                    type(job.get("id")) is int and job["id"]>0,
+                    "invalid provider job row")
+            require(job["id"] not in ids,
+                    "duplicate provider job ID across pages")
+            ids.add(job["id"])
+            if job.get("run_id") is not None:
+                require(job["run_id"]==rid, "job attached to other run")
+            if job.get("head_sha") is not None:
+                require(job["head_sha"]==mapping["source_revision"],
+                        "HOST_JOB_SOURCE_REVISION_MISMATCH")
+            # A previously successful carried row may report its earlier
+            # attempt. Do not require job attempt == selected run attempt.
+            if job.get("run_attempt") is not None:
+                require(type(job["run_attempt"]) is int and
+                        1 <= job["run_attempt"] <= attempt,
+                        "job attached to a future/invalid attempt")
+        jobs.extend(batch)
+        if len(jobs)==count:
+            break
+        require(len(batch)==per_page,
+                "incomplete provider pagination despite short job page")
+    else:
+        raise Hold("job pagination exceeds supported bounded read")
+    require(len(jobs)==count,"incomplete provider job pagination")
+    return jobs
 
 
 def _github_get(url,token):
@@ -227,8 +245,12 @@ def _github_get(url,token):
             size=response.headers.get("Content-Length")
             if size is not None: require(int(size) <= MAX_BYTES,"oversized API response")
             raw=response.read(MAX_BYTES+1)
-    except (urllib.error.HTTPError,urllib.error.URLError) as exc:
+    except urllib.error.HTTPError as exc:
+        if exc.code in (502,503,504):
+            raise TransientRead("transient provider gateway failure") from exc
         raise Hold("GitHub API read failed; verify actions:read permission and run ID") from exc
+    except (urllib.error.URLError, TimeoutError, ConnectionError) as exc:
+        raise TransientRead("transient provider transport failure") from exc
     require(len(raw) <= MAX_BYTES,"oversized API response")
     try:
         return json.loads(raw.decode("utf-8"),object_pairs_hook=no_duplicate_keys,
@@ -426,11 +448,11 @@ def reconcile_targeted_retry(sim, mapping, previous, current):
                 "retry requires one complete workflow envelope per attempt")
         row = rows[0]
         shape(row, ("run", "jobs", "attempt"), label="retry attempt")
-        require(row["attempt"] == attempt, "retry envelope attempt mismatch")
+        require(integer(row["attempt"], "retry envelope attempt") == attempt, "retry envelope attempt mismatch")
         run = row["run"]
         require(isinstance(run, dict), "invalid retry run record")
-        require(run.get("id") == w["run_id"] and
-                run.get("run_attempt") == attempt,
+        require(integer(run.get("id"),"retry run ID") == w["run_id"] and
+                integer(run.get("run_attempt"),"retry run attempt") == attempt,
                 "retry run ID/attempt mismatch")
         require(run.get("head_sha") == mapping["source_revision"],
                 "retry source revision mismatch")
@@ -460,9 +482,19 @@ def reconcile_targeted_retry(sim, mapping, previous, current):
             if "run_id" in job:
                 require(job["run_id"] == w["run_id"],
                         "retry job attached to another run")
+            if "head_sha" in job:
+                require(job["head_sha"] == mapping["source_revision"],
+                        "retry job source revision mismatch")
             if "run_attempt" in job:
-                require(job["run_attempt"] == attempt,
+                require(integer(job["run_attempt"],"retry job attempt") <= attempt,
                         "retry job attached to another attempt")
+            if "runner_id" in job:
+                integer(job["runner_id"],"retry runner ID")
+            if "labels" in job:
+                require(isinstance(job["labels"],list) and
+                        all(isinstance(x,str) and x and x==x.strip() for x in job["labels"]) and
+                        len(set(job["labels"]))==len(job["labels"]),
+                        "invalid retry runner labels")
             require(job.get("status") == "completed" and
                     job.get("conclusion") in {"success", "failure"},
                     "incomplete, skipped or unsupported retry job")
@@ -479,19 +511,32 @@ def reconcile_targeted_retry(sim, mapping, previous, current):
     executed = []
     prior_seconds = 0
     new_seconds = 0
+    old_ids = {row[0]["id"]: name for name,row in before.items()}
+    prior_end = max(row[2] for row in before.values())
     for name in sorted(wanted):
         old, start0, end0 = before[name]
         new, start1, end1 = after[name]
         prior_seconds += (end0 - start0).total_seconds()
         require(new["conclusion"] == "success",
                 "retry has incomplete required success")
+        require(new["id"] not in old_ids or old_ids[new["id"]]==name,
+                "retry provider row ID reassigned to another job")
         if old["conclusion"] == "success":
             require(start0 == start1 and end0 == end1,
                     "claimed carried-forward success changed execution window")
+            for field in ("runner_id","labels"):
+                require((field in old)==(field in new),"incomplete retained runner metadata")
+                if field in old:
+                    require((sorted(old[field])==sorted(new[field]) if field=="labels" else
+                             old[field]==new[field]),"retained runner metadata changed")
+            if "run_attempt" in old and "run_attempt" in new:
+                require(new["run_attempt"] in (old["run_attempt"],w["attempt"]),
+                        "retained job attempt lineage changed")
             carried.append(name)
         else:
             require(old["conclusion"] == "failure" and
-                    new["id"] != old["id"] and start1 >= end0 and
+                    new["id"] != old["id"] and start1 >= prior_end and
+                    ("run_attempt" not in new or new["run_attempt"]==w["attempt"]) and
                     (start0, end0) != (start1, end1),
                     "failed job did not show a distinct later retry execution")
             executed.append(name)
