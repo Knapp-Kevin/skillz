@@ -210,3 +210,41 @@ pools must remain distinct. Compare alternative capacity settings in
 separate labeled sensitivity runs, not as measured equivalent hardware.
 MODELED_MATCHED_CAPACITY is not observed throughput, bill, provider
 semantics, approval or qualification. No execution or network access.
+
+
+## Matched elapsed-window invalidation sensitivity (FR-17)
+
+The same ci_matched_strategy.py --input accepts schema v3:
+schema_version=3, matched (complete v1 matched document), windows.
+Require exactly one direct and one speculative strategy, singleton
+admissions and zero speculative group extra_seconds: invalidation is
+computed rather than double-charged. Each window row: scenario, basis
+(arrival-plus-span-proxy or historical-half-open), ancestry_complete
+(true only for independent complete speculative ancestry), members.
+Member rows: id, arrival_seconds, span_seconds, start_seconds,
+end_seconds, predecessors. Every member appears once; predecessor IDs
+must be earlier in the independently supplied queue order. List ALL
+speculative ancestors, not just immediate dependencies. Urgent bypasses
+are outside this speculative ancestry. A model of other dependency
+semantics needs a separate explicit contract.
+
+For proxy windows use arrival plus supplied staging wait and positive
+elapsed span; historical start/end must be null. For historical windows
+use actual supplied half-open elapsed start/end on a shared scenario
+clock, with null span and start no earlier than arrival plus staging
+wait. Do not infer queue delay or use aggregate compute as span.
+Overlap requires max(start)<min(end) AND declared ancestry. Failed
+predecessor overlap edges are potential invalidations in this limited
+model, not authenticated invalidation events. Keep compute independent:
+charge a full successor gate plus its fixed gate overhead per failed
+edge, or once per affected successor under coalescing. Both use the
+same matched exogenous outcomes, ancestry and elapsed intervals.
+The original direct accounting includes repairs and postmerge work;
+no additional postmerge cost or cancellation credit is assumed.
+A successful trace has identical direct/speculative compute. Do not
+interpret the two assumptions as proven bounds on cascading retries,
+future invalidations, or actual provider costs. No rerun scheduling,
+capacity or throughput prediction. If a real provider uses different
+invalidation semantics, explicitly model and validate them before
+adoption. Invalid coverage or mixed units exits 2 without totals.
+Direct gating remains the default absent independent outcome evidence.

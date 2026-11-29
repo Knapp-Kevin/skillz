@@ -192,3 +192,102 @@ class CapacityTests(unittest.TestCase):
         self.assertIsNone(r['observed_savings'])
         d=capacity_case();d['matched']['strategies'][1]=copy.deepcopy(d['matched']['strategies'][0]);d['matched']['strategies'][1]['id']='other'
         with self.assertRaisesRegex(m.Hold,'one direct'):m.capacity_evaluate(d)
+
+
+class ElapsedInvalidationTests(unittest.TestCase):
+    def fixture(self):
+        d=case(True)
+        d['strategies'][1].update(kind='speculative',traces=[dict(scenario='s',groups=[group('a'),group('b')])])
+        return dict(schema_version=3,matched=d,windows=[dict(scenario='s',
+            basis='arrival-plus-span-proxy',ancestry_complete=True,members=[
+            dict(id='a',arrival_seconds=0,span_seconds=600,start_seconds=None,end_seconds=None,predecessors=[]),
+            dict(id='b',arrival_seconds=300,span_seconds=600,start_seconds=None,end_seconds=None,predecessors=['a'])])])
+
+    def result(self,d):
+        return m.elapsed_invalidation(d)['traces'][0]
+
+    def test_compute_does_not_determine_elapsed_edges(self):
+        d=self.fixture();d['windows'][0]['members'][1]['arrival_seconds']=1200
+        d['matched']['scenarios'][0]['members'][0]['gate_seconds']=60000
+        self.assertEqual(self.result(d)['overlap_edges'],[])
+        d['matched']['scenarios'][0]['members'][0]['gate_seconds']=100
+        self.assertEqual(self.result(d)['overlap_edges'],[])
+
+    def test_half_open_touching_windows_are_not_overlap(self):
+        d=self.fixture();d['windows'][0]['members'][1]['arrival_seconds']=600
+        self.assertEqual(self.result(d)['overlap_edges'],[])
+        d['windows'][0]['members'][1]['arrival_seconds']=599
+        self.assertEqual(len(self.result(d)['overlap_edges']),1)
+
+    def test_per_edge_and_coalesced_distinct_on_two_failures(self):
+        d=self.fixture();d['matched']['scenarios'][0]['members'][1]=member('b',True)
+        d['matched']['scenarios'][0]['members'].append(member('c'))
+        for s in d['matched']['strategies']:s['traces'][0]['groups'].append(group('c'))
+        d['windows'][0]['members'].append(dict(id='c',arrival_seconds=400,span_seconds=600,
+            start_seconds=None,end_seconds=None,predecessors=['a','b']))
+        r=self.result(d)
+        self.assertEqual(len(r['failed_predecessor_edges']),3)
+        self.assertEqual(r['per_edge']['additional_full_gates'],3)
+        self.assertEqual(r['coalesced']['additional_full_gates'],2)
+        self.assertEqual(r['per_edge']['additional_runner_seconds'],330)
+        self.assertEqual(r['coalesced']['additional_runner_seconds'],220)
+        # Isolate two failed predecessors of a single successor.
+        d['windows'][0]['members'][1]['predecessors']=[]
+        r=self.result(d)
+        self.assertEqual(r['per_edge']['additional_full_gates'],2)
+        self.assertEqual(r['coalesced']['additional_full_gates'],1)
+
+    def test_no_failures_is_compute_identity(self):
+        d=self.fixture();d['matched']['scenarios'][0]['members'][0]=member('a')
+        r=self.result(d)
+        self.assertEqual(len(r['overlap_edges']),1)
+        self.assertEqual(r['failed_predecessor_edges'],[])
+        for k in ('per_edge','coalesced'):
+            self.assertEqual(r[k]['modeled_runner_seconds'],r['direct_runner_seconds'])
+
+    def test_historical_intervals_distinct_from_proxy(self):
+        d=self.fixture();w=d['windows'][0];w['basis']='historical-half-open'
+        for t,a,b in zip(w['members'],[0,600],[600,1200]):
+            t.update(span_seconds=None,start_seconds=a,end_seconds=b)
+        self.assertEqual(self.result(d)['overlap_edges'],[])
+        w['members'][1]['start_seconds']=599
+        self.assertEqual(len(self.result(d)['overlap_edges']),1)
+        w['members'][1]['span_seconds']=600
+        with self.assertRaisesRegex(m.Hold,'mix proxy'):self.result(d)
+
+    def test_missing_dependency_or_member_coverage_refused(self):
+        d=self.fixture();d['windows'][0]['ancestry_complete']=False
+        with self.assertRaisesRegex(m.Hold,'ancestry coverage'):self.result(d)
+        d=self.fixture();d['windows'][0]['members'].pop()
+        with self.assertRaisesRegex(m.Hold,'member coverage'):self.result(d)
+        d=self.fixture();d['windows'][0]['members'][0]['predecessors']=['b']
+        with self.assertRaisesRegex(m.Hold,'predecessor inventory'):self.result(d)
+
+    def test_missing_transitive_dependency_refused(self):
+        d=self.fixture();d['matched']['scenarios'][0]['members'].append(member('c'))
+        for s in d['matched']['strategies']:s['traces'][0]['groups'].append(group('c'))
+        d['windows'][0]['members'].append(dict(id='c',arrival_seconds=400,span_seconds=600,
+            start_seconds=None,end_seconds=None,predecessors=['b']))
+        with self.assertRaisesRegex(m.Hold,'transitive'):self.result(d)
+
+    def test_urgent_and_double_charged_extra_refused(self):
+        d=self.fixture();d['matched']['scenarios'][0]['members'][1]['urgent']=True
+        with self.assertRaisesRegex(m.Hold,'urgent bypass'):self.result(d)
+        d=self.fixture();d['matched']['strategies'][1]['traces'][0]['groups'][1]['extra_seconds']=20
+        with self.assertRaisesRegex(m.Hold,'double-count'):self.result(d)
+
+    def test_cli_and_no_observed_claim(self):
+        import json,tempfile,subprocess,sys
+        d=self.fixture();r=m.elapsed_invalidation(d)
+        self.assertIsNone(r['observed_savings'])
+        self.assertFalse(r['actual_invalidation_verified'])
+        with tempfile.TemporaryDirectory() as tmp:
+            p=Path(tmp)/'elapsed.json';p.write_text(json.dumps(d))
+            script=Path(__file__).resolve().parents[1]/'scripts'/'ci_matched_strategy.py'
+            cmd=[sys.executable,str(script),'--input',str(p)]
+            good=subprocess.run(cmd,capture_output=True,text=True,timeout=10)
+            self.assertEqual(good.returncode,0,good.stderr)
+            self.assertEqual(json.loads(good.stdout)['status'],'MODELED_MATCHED_ELAPSED_INVALIDATION')
+            d['windows'][0]['members'][1]['span_seconds']=True;p.write_text(json.dumps(d))
+            bad=subprocess.run(cmd,capture_output=True,text=True,timeout=10)
+            self.assertEqual(bad.returncode,2);self.assertEqual(bad.stdout,'')
