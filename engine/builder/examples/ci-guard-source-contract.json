@@ -9,14 +9,14 @@
     "components/cross-workflow-deduplication.md": "dacc8bca6b57bb6390a510c1dab8931551952171",
     "components/dependency-graph-and-qualification.md": "a9bd55cb7d35f1e220a2cbbd73da92fa7c48cd6c",
     "components/diagnostic-paths.md": "a5e9553a2b267b295a60a54741b5d55075f21d0c",
-    "components/evidence-led-strategy.md": "7374fbcf9cef9b96e2b5cefe8a2a0952e7c77d64",
+    "components/evidence-led-strategy.md": "a0b04afa73fe982fd1f729e1ee8940d01f62dbb4",
     "components/host-reconciliation.md": "3592b1e64a79715c8b0208aa0da91dd839b7c6cf",
     "components/modular-bootstrap-and-migration.md": "aaf9f68a6c2c12c018aade3882b398ab2d3192de",
     "components/one-pass-self-repair.md": "7706ab642597590424029d05dd6ad01c140ed0d2",
     "components/outcome-readiness.md": "a3d0011766b852ebf5b44d56b372f1c3877a1174",
     "components/placement-and-experiment.md": "9f9edf0cc035156d6ac965f5bede8c4787d2e87b",
     "components/results-proof.md": "03121bf3ec430ada5ce7aa8f31ca413ff22b0aef",
-    "components/scenario-simulation.md": "5a6bc97036799e152869a7c3bf8c9ae5413045e1",
+    "components/scenario-simulation.md": "46131c38252884ee59742011d7bd031f5ceb4971",
     "components/source-reconciliation.md": "d7fc6624beb215a06440465290a4c9d36cbccbf4",
     "components/strategy-fit.md": "7ca076d00c93b721ae225ac6f1fa8abeeaf551bf",
     "examples/acceptance.md": "ffbed9d9ed4d3f7e5bae557738a2df0b68865b83",
@@ -43,7 +43,7 @@
     "examples/test_ci_procedure_contract.py": "a226762487157d3cd7198818b69db1ff9ce4e48b",
     "examples/test_ci_readiness.py": "20c3adcb314cebac224fb8fcc52409b14a6aff38",
     "examples/test_ci_results_proof.py": "4860ff96ea415d91d357823ebb392f344a32cbc1",
-    "examples/test_ci_scenario.py": "c5b3bee6319fff3f8f5ceab0586cbeaabc069671",
+    "examples/test_ci_scenario.py": "46d47b711a0f20a5313d7a43042f0c2f2b4c8901",
     "examples/test_ci_self_repair.py": "a0a7c2cfe92099d725b3d586742e5509a790d83d",
     "examples/test_ci_source_reconcile.py": "4e7397224e0c7373b087ab8546bc358d259766d7",
     "examples/test_ci_strategy_fit.py": "ff373d54a24917bf27dbef0222b5df1c48d7ff0c",
@@ -56,7 +56,7 @@
     "scripts/ci_plan.py": "8690a4324aaa2d29905281afdbf6bbaa80ef7c71",
     "scripts/ci_readiness.py": "974ad3abd083ecf8f03b18f16c60584bbd9c156f",
     "scripts/ci_results_proof.py": "c94a729f80b8f89d62203ca2433b78f1034c7a4e",
-    "scripts/ci_scenario.py": "26f93c1a2f9b1623aec90144370c74098d69a217",
+    "scripts/ci_scenario.py": "ca7fc86ad52e1a9c06d0bc47813b22a0beee9f07",
     "scripts/ci_self_repair.py": "4cdce9b0eced1763bf956dd0e86788b3fd224543",
     "scripts/ci_source_reconcile.py": "ba56a98965bf8ead2b27181d9c3f93721c42a3bc",
     "scripts/ci_strategy_fit.py": "a71297705494dece838c7d14aa235a3c899c144a",
@@ -559,6 +559,14 @@
       "anchor": "Green simulations/forecasts or fewer jobs are not measured savings.",
       "setup": "Price identical matched member outcomes and incident rosters across direct/batch strategies; require explicit attribution basis and complete composite gate, resolution and postmerge obligation maps; challenge scope drift and missing costs.",
       "expected": "Report finite matched distributions, both ratios, staging tails, explicit proxy caveat and direct default; refuse incomplete custody or accounting; no actual savings or authority."
+    },
+    {
+      "id": "lane-health-reopen-and-typed-phase-evidence",
+      "kind": "false-green",
+      "source": "SKILL.md",
+      "anchor": "Green simulations/forecasts or fewer jobs are not measured savings.",
+      "setup": "Evaluate independently pinned comparable lane observations against owner timeout/memory/swap warnings; challenge reruns counted twice, missing telemetry, incorrect phase basis and hard failures.",
+      "expected": "Single warning profiles; two distinct comparable runs or correctness/timeout/OOM failure recommend reopening; HOLD incomplete or incomparable observations; retain inferred timing labels, no automatic limit change or qualification."
     }
   ]
 }

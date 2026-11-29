@@ -8,13 +8,13 @@ copyright_holder: Kevin Knapp
 local_path: skills/authored/ci-guard/SKILL.md
 fingerprint_algorithm: git-blob-sha1
 content_blob_sha: a2ed3fd82aa373f762909662d5cca75e8367a800
-complete_package_tree_sha: a5b7ff9c64f856dcf77c66fd781d7ebb623d2c89
+complete_package_tree_sha: 3b724db1e74531c666eadcf6bcb74dea607b1d54
 characterized_at: "2026-11-20"
 reviewed_at: "2026-11-22"
 verification_status: needs-re-review
-verification_basis: governed-matched-batching-qualification-pending
+verification_basis: lane-health-phase-evidence-qualification-pending
 validation_status: not-run
-validation_note: "Seven synthetic governed batching regression methods authored; exact-head qualification pending. Native consumer behavior, outcomes and provider evidence NOT_RUN."
+validation_note: "Seven synthetic lane health regression methods authored; exact-head qualification pending. Native consumer behavior, outcomes and provider evidence NOT_RUN."
 rubric: docs/skill-verification.md
 rubric_score: "NOT_ASSESSED_UPDATED_SOURCE"
 tags:

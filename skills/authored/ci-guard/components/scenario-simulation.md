@@ -335,3 +335,43 @@ is not proof of actual runtime isolation, measured memory/swap pressure, host
 execution or qualification. Plant real cross-process contention, cache/lock
 scope and monitor-exit controls in a separately authorized consumer host.
 No shell, test discovery or runtime commands are executed by this adapter.
+
+
+## Lane health and phase evidence (FR-13/15)
+
+Run the separately pinned multi-run diagnostic:
+
+```sh
+python3 scripts/ci_scenario.py --lane-health health.json \
+  --health-sha256 "$PINNED_HEALTH_SHA256" --require-pass
+```
+
+Schema v1: schema_version, policy_origin, policies, expected,
+observations. Owner policy rows: lane, comparison_sha256 (independently
+established comparable workload, host, toolchain, cache, limits and
+measurement scope), timeout_ms, timeout_warning_bps (1..9999),
+min_available_memory_bytes, max_swap_bytes. Compare integer duration
+against timeout fraction in basis points; memory at/below floor and
+swap at/above ceiling warn. Freeze the independent expected roster:
+lane, run_id, attempt, job_id, source_revision, comparison_sha256.
+Each observation repeats those fields and adds outcome (success,
+correctness-failure, timeout, oom, other-failure, cancelled, skipped,
+held), duration_ms, min_available_memory_bytes, peak_swap_bytes
+(nonnegative integers or null), telemetry_complete, phases.
+Incomplete telemetry or incomparable identity HOLD; no unknown zero.
+A single warning recommends profiling the dominant case, not raising
+limits. Two distinct comparable warning run IDs (not rerun attempts)
+or correctness/timeout/OOM failures recommend design reopening; a
+non-success outcome never qualifies. No automatic resource changes.
+
+Phase rows: id, basis, method, duration_ms, evidence_sha256. Direct
+measured: direct-monotonic or direct-instrumentation; inferred:
+completion-interval or serialization-inference. Unknown: unavailable
+method and null duration/digest. Label every result without promoting
+inferred timing to measured. Do not add phase durations or select a
+critical path without independent phase coverage, clock and overlap
+evidence; this diagnostic is not a profiler. It does not authenticate
+telemetry, causality or comparison basis. Preserve and independently
+review raw observations; no automatic timeout, memory, swap or
+concurrency changes. Reopen is a recommendation, not a mutation.
+Pinned input failure exits 2; --require-pass returns 3 for HOLD.
