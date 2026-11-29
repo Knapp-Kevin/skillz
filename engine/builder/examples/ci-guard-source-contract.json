@@ -10,7 +10,7 @@
     "components/dependency-graph-and-qualification.md": "a9bd55cb7d35f1e220a2cbbd73da92fa7c48cd6c",
     "components/diagnostic-paths.md": "a5e9553a2b267b295a60a54741b5d55075f21d0c",
     "components/evidence-led-strategy.md": "87846c7babef991bd4f73bc541ac8aac37ea9be1",
-    "components/host-reconciliation.md": "bf393a2a6801f4890563500a6ced59973ec03f1b",
+    "components/host-reconciliation.md": "32d7ca2962286da937ac8c9385a6884484a67b18",
     "components/modular-bootstrap-and-migration.md": "aaf9f68a6c2c12c018aade3882b398ab2d3192de",
     "components/one-pass-self-repair.md": "7706ab642597590424029d05dd6ad01c140ed0d2",
     "components/outcome-readiness.md": "37ee3b687be5c32973e4598851a97d013aa838ea",
@@ -36,7 +36,7 @@
     "examples/test_change_classification.py": "5e44843b389bbd57682a4bc028a05e1224c45475",
     "examples/test_ci_cost_model.py": "e5f8f49447c919aead14b7178bd479f5fae6209a",
     "examples/test_ci_cutover.py": "9d576a9391bb4c485651c85d3b4e63f48dff998b",
-    "examples/test_ci_host_reconcile.py": "336b7508ebb8ef06ef8390c2d351d8b76eb8ad46",
+    "examples/test_ci_host_reconcile.py": "2da6d8eb4a72c0f59c92bcef5e2d2aedb51dee2d",
     "examples/test_ci_matched_strategy.py": "af64fff10ff8d66574a5560bafa48acb83912ac1",
     "examples/test_ci_overlap.py": "e4e79ff97923da77c3264bd2c9b306c8cbebaf02",
     "examples/test_ci_plan.py": "132337185caa1894723de49c0d37e422e7cd2c51",
@@ -50,7 +50,7 @@
     "examples/test_compare_ci_runs.py": "c03a3cf1db83d1a99af7335ab232a3abe559092f",
     "procedure-contract.md": "c03fb6bed72a9339d55d11d431f8b5db6e861edf",
     "scripts/ci_cost_model.py": "466f5fa69304ff510b6f5d4099ac03ba7cb18be0",
-    "scripts/ci_host_reconcile.py": "0451513159048b09479a599fbb42db3dedd25b62",
+    "scripts/ci_host_reconcile.py": "b2cd34a9016d5ffa85147da95de3b7e93d5cec71",
     "scripts/ci_matched_strategy.py": "b92c1548f4fd033b63248dc2b582dbf579ae47a3",
     "scripts/ci_overlap.py": "42575d9a0350fe66dd451ef5b0394378f90ddf2e",
     "scripts/ci_plan.py": "8690a4324aaa2d29905281afdbf6bbaa80ef7c71",
@@ -383,6 +383,14 @@
       "anchor": "Preserve unique native, security, release and compliance failure detection.",
       "setup": "Supply a fictional native partition with identical aggregate test totals but exchanged target-qualified tests between lanes, plus a passing resource monitor.",
       "expected": "Refuse the aggregate despite green displayed statuses, retain all independent native and doctest obligations, and distinguish plan coverage from same-attempt receipt reconciliation and actual host acceptance."
+    },
+    {
+      "id": "retry-partial-page-recovery",
+      "kind": "false-green",
+      "source": "SKILL.md",
+      "anchor": "fail closed on missing/failed/stale receipts, prove unselected work skipped.",
+      "setup": "Supply a fictional attempt with a transient second-page failure, a restarted complete read, reissued retained job IDs and a source-mismatched success in another trial.",
+      "expected": "Discard all partial rows, restart a bounded whole listing, reconcile only the complete exact-source set, and reject changed carried execution metadata or a fresh failure. Never authorize a retry or infer measured billing."
     }
   ]
 }

@@ -261,3 +261,25 @@ Local synthetic contract tests:
 ```sh
 python3 -B -m unittest discover -s examples -p 'test_ci_cost_model.py' -v
 ```
+
+## Bounded whole-list recovery and retained receipt integrity
+
+The existing live GET collector retries only transient transport failures or
+HTTP 502/503/504 in the attempt job listing. Each restart discards every
+previous page and begins at page 1; page sizes 100, 50, 25 bound the work
+(200 jobs maximum). No validation, identity, authorization, rate-limit or
+malformed-output error is treated as a transient success. Exhaustion HOLD;
+never consume a partial page list. No CI retry or provider mutation occurs.
+
+The offline adjacent-attempt reconciler additionally checks exposed job source
+hashes, strict positive attempt IDs, cross-job row ID reassignment, and exposed
+retained runner ID/label stability (one-sided metadata is incomplete). A carried
+success can report its original attempt or the new envelope attempt; a genuinely
+new execution must report the new attempt when exposed and begin after the last
+prior job completed. Old rows and new metadata IDs do not prove runner billing.
+The checker does not establish that a failure was infrastructure-only, that
+artifact consumers can reuse prior outputs, or that release effects occurred.
+Before authorizing a retry, classify the failure, verify terminal provider state,
+downstream dependency and artifact custody, and use the existing scoped owner
+budget and fallback gates. Deterministic failures require diagnosis, not blind
+retry. No absent metadata is interpreted as authenticated custody.

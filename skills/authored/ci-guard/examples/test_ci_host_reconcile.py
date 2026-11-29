@@ -286,6 +286,40 @@ class HostEvidenceTests(unittest.TestCase):
         self.assertEqual(len(result["workflow_runs"][0]["jobs"]),101)
         self.assertEqual(len(seen),3)
 
+    def test_transient_second_page_discards_all_partial_rows(self):
+        old=observed(); calls=[]
+        def fake(url,token):
+            calls.append(url)
+            if "/jobs?" not in url:return old["workflow_runs"][0]["run"]
+            if "per_page=100" in url:
+                if "&page=1" in url:return {"total_count":101,"jobs":[{"id":i+1000} for i in range(100)]}
+                raise audit.TransientRead("gateway")
+            if "&page=1" in url:return {"total_count":51,"jobs":[{"id":i+1} for i in range(50)]}
+            return {"total_count":51,"jobs":[{"id":51}]}
+        result=audit.observe_live(mapping(),getter=fake)
+        self.assertEqual([j["id"] for j in result["workflow_runs"][0]["jobs"]],list(range(1,52)))
+        self.assertIn("per_page=50&page=1",calls[3])
+
+    def test_persistent_transient_errors_exhaust_bounded_whole_reads(self):
+        old=observed(); calls=[]
+        def fake(url,token):
+            if "/jobs?" not in url:return old["workflow_runs"][0]["run"]
+            calls.append(url)
+            raise audit.TransientRead("gateway")
+        with self.assertRaisesRegex(audit.Hold,"exhausted bounded"):
+            audit.observe_live(mapping(),getter=fake)
+        self.assertEqual([x.split("?")[1] for x in calls],
+                         ["per_page=100&page=1","per_page=50&page=1","per_page=25&page=1"])
+
+    def test_invalid_partial_page_does_not_retry_as_transport(self):
+        old=observed(); calls=[]
+        def fake(url,token):
+            if "/jobs?" not in url:return old["workflow_runs"][0]["run"]
+            calls.append(url)
+            return {"total_count":2,"jobs":[{"id":1}]}
+        with self.assertRaises(audit.Hold):audit.observe_live(mapping(),getter=fake)
+        self.assertEqual(len(calls),1)
+
     def test_live_run_identity_refused_before_job_pages(self):
         old=observed()
         for field,value in (("head_sha","b"*40),("event","release"),
@@ -558,6 +592,41 @@ class RetryReceiptTests(unittest.TestCase):
         scenario["host_execution_proven"]=True
         with self.assertRaisesRegex(audit.Hold,"self-authentication"):
             self.report(m=m,scenario=scenario)
+
+    def test_retry_job_head_and_strict_attempt_types(self):
+        for defect in ({"head_sha":"b"*40},{"run_attempt":True},{"run_attempt":0}):
+            with self.subTest(defect=defect):
+                old,new=retry_pair();new["workflow_runs"][0]["jobs"][1].update(defect)
+                with self.assertRaises(audit.Hold):self.report(old,new)
+
+    def test_carried_original_attempt_allowed_but_fresh_attempt_must_match(self):
+        old,new=retry_pair();new["workflow_runs"][0]["jobs"][1]["run_attempt"]=1
+        self.assertEqual(self.report(old,new)["status"],"RETRY_ACCOUNTING_RECONCILED")
+        new["workflow_runs"][0]["jobs"][0]["run_attempt"]=1
+        with self.assertRaisesRegex(audit.Hold,"distinct later retry"):self.report(old,new)
+
+    def test_retained_runner_identity_and_label_drift(self):
+        for defect in ("runner_id","labels","missing"):
+            with self.subTest(defect=defect):
+                old,new=retry_pair()
+                a=old["workflow_runs"][0]["jobs"][1];b=new["workflow_runs"][0]["jobs"][1]
+                a.update(runner_id=7,labels=["linux","x64"]);b.update(runner_id=7,labels=["x64","linux"])
+                self.assertEqual(self.report(old,new)["status"],"RETRY_ACCOUNTING_RECONCILED")
+                if defect=="runner_id":b["runner_id"]=8
+                elif defect=="labels":b["labels"]=["linux","arm64"]
+                else:b.pop("runner_id")
+                with self.assertRaises(audit.Hold):self.report(old,new)
+
+    def test_reassigned_provider_id_rejected(self):
+        old,new=retry_pair()
+        new["workflow_runs"][0]["jobs"][1]["id"]=old["workflow_runs"][0]["jobs"][2]["id"]
+        with self.assertRaisesRegex(audit.Hold,"reassigned"):self.report(old,new)
+
+    def test_new_execution_cannot_precede_last_prior_job_completion(self):
+        old,new=retry_pair()
+        old["workflow_runs"][0]["jobs"][2]["completed_at"]="2026-11-22T12:02:00Z"
+        new["workflow_runs"][0]["jobs"][2]["completed_at"]="2026-11-22T12:02:00Z"
+        with self.assertRaisesRegex(audit.Hold,"distinct later retry"):self.report(old,new)
 
     def test_retry_and_live_conflict_refused_before_network_read(self):
         scenario,m=retry_story_and_mapping()
