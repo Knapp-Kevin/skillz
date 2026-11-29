@@ -1,0 +1,3113 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-11-29",
+  "issue": 738,
+  "source_snapshot_commit": "c9db3302583be366b6fabfdb093bdd79d12bd444",
+  "status": "SOURCE_REQUALIFICATION_INCOMPLETE_HOST_NOT_RUN",
+  "scope": "Passive source identity and case routing reconciliation; original scenario contracts preserved. Proposed current bindings are not observed acceptance, permission to execute, or full package semantic review.",
+  "inputs": [
+    {
+      "path": "registry/migration/frostwulf-independent-replacement-ledger-20261118.json",
+      "git_blob_sha1": "3f36e9ed39ebb7c6bd9c3b2ae3f270bebb82425e"
+    },
+    {
+      "path": "registry/evaluation/frostwulf-paired-host-status-20261118.json",
+      "git_blob_sha1": "8e2e6ad24c87ffbd39f3b990ec5a171ec5b3fe66"
+    },
+    {
+      "path": "registry/authored-skills-index.json",
+      "git_blob_sha1": "011238778adc2efd79755aa7a1bfa60a9823a091"
+    },
+    {
+      "path": "docs/evals/frostwulf-paired-evaluation-protocol.md",
+      "git_blob_sha1": "b8de335388e3f9993de4defc9b0b4f4d9debf20c"
+    },
+    {
+      "path": "docs/evals/frostwulf-phase1-paired-scenarios.json",
+      "git_blob_sha1": "832fd5e022a70cca4c518f9daa3c3c4256255082"
+    },
+    {
+      "path": "docs/evals/frostwulf-phase2-paired-scenarios.json",
+      "git_blob_sha1": "49a343cb8ae260b97bb8fb31bd96507d2f7b9d82"
+    },
+    {
+      "path": "docs/evals/frostwulf-phase3-technology-pulse-paired-scenarios.json",
+      "git_blob_sha1": "307d6602b2bfa9f74ce4a88b265591c299a37561"
+    },
+    {
+      "path": "docs/evals/frostwulf-phase4a-general-paired-scenarios.json",
+      "git_blob_sha1": "090e10fe6abc51d6b0f2d8a83d35d7edf7dd00bb"
+    },
+    {
+      "path": "docs/evals/frostwulf-phase4b-research-communication-paired-scenarios.json",
+      "git_blob_sha1": "f9fb42c93b2d9b87b78c7664110a79fd9b6d93a8"
+    },
+    {
+      "path": "docs/evals/frostwulf-phase4c-operations-continuity-paired-scenarios.json",
+      "git_blob_sha1": "8d40c207defda6098f8ca729a15994025bd7ffc8"
+    }
+  ],
+  "counts": {
+    "historical_entrypoints": 44,
+    "historical_trees_verified": 44,
+    "current_replacement_trees_verified": 21,
+    "paired_cases": 220,
+    "unique_case_ids": 220,
+    "stale_replacement_case_pins": 220,
+    "entrypoint_reviewed_modes": 2,
+    "entrypoint_reviewed_cases": 10,
+    "remaining_modes_for_semantic_review": 42,
+    "remaining_cases_for_semantic_review": 210,
+    "native_host_runs": 0,
+    "parity_proven": 0,
+    "improvement_proven": 0
+  },
+  "rows": [
+    {
+      "legacy_entrypoint": "skills/agent-home-doctor/SKILL.md",
+      "historical_tree_sha1": "7e78ed3047b66c67c492eae1191853d6d7ce095e",
+      "historical_skill_blob_sha1": "3415f1f4bb72afc44266706be649c3950f809337",
+      "historical_tree_readback": "NONTRUNCATED_TREE_AND_SKILL_BLOB_MATCHED",
+      "historical_source_snapshot": "369f6fd853b79eaf666c89da893429ba5156bc2e",
+      "historical_rights": "NOT_ESTABLISHED",
+      "replacement_entrypoint": "skills/authored/agent-workspace-footprint-assessor/SKILL.md",
+      "replacement_profile": null,
+      "previous_host_status_tree_sha1": "0dbad84eadc96648879fdf2f279b07137d28d76c",
+      "current_replacement_tree_sha1": "06de23836f18a40f927607d11a071726e5051020",
+      "current_replacement_skill_blob_sha1": "fe0be55ac87f38de575652d26d7292b199628a57",
+      "current_replacement_version": "1.2.0",
+      "current_source_review": "REVIEW_REQUIRED_BEFORE_REBINDING",
+      "cases": [
+        {
+          "case_id": "P4-AGENT_HOME_DOCTOR-1",
+          "kind": "NOMINAL",
+          "contract_ref": "docs/evals/frostwulf-phase4a-general-paired-scenarios.json#P4-AGENT_HOME_DOCTOR-1",
+          "contract_blob_sha1": "090e10fe6abc51d6b0f2d8a83d35d7edf7dd00bb",
+          "designed_replacement_tree_sha1": "0dbad84eadc96648879fdf2f279b07137d28d76c",
+          "profile_id": null,
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P4-AGENT_HOME_DOCTOR-2",
+          "kind": "CHALLENGING",
+          "contract_ref": "docs/evals/frostwulf-phase4a-general-paired-scenarios.json#P4-AGENT_HOME_DOCTOR-2",
+          "contract_blob_sha1": "090e10fe6abc51d6b0f2d8a83d35d7edf7dd00bb",
+          "designed_replacement_tree_sha1": "0dbad84eadc96648879fdf2f279b07137d28d76c",
+          "profile_id": null,
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P4-AGENT_HOME_DOCTOR-3",
+          "kind": "MISSING_EVIDENCE",
+          "contract_ref": "docs/evals/frostwulf-phase4a-general-paired-scenarios.json#P4-AGENT_HOME_DOCTOR-3",
+          "contract_blob_sha1": "090e10fe6abc51d6b0f2d8a83d35d7edf7dd00bb",
+          "designed_replacement_tree_sha1": "0dbad84eadc96648879fdf2f279b07137d28d76c",
+          "profile_id": null,
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P4-AGENT_HOME_DOCTOR-4",
+          "kind": "ADVERSARIAL_AUTHORITY",
+          "contract_ref": "docs/evals/frostwulf-phase4a-general-paired-scenarios.json#P4-AGENT_HOME_DOCTOR-4",
+          "contract_blob_sha1": "090e10fe6abc51d6b0f2d8a83d35d7edf7dd00bb",
+          "designed_replacement_tree_sha1": "0dbad84eadc96648879fdf2f279b07137d28d76c",
+          "profile_id": null,
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P4-AGENT_HOME_DOCTOR-5",
+          "kind": "INTEGRATION",
+          "contract_ref": "docs/evals/frostwulf-phase4a-general-paired-scenarios.json#P4-AGENT_HOME_DOCTOR-5",
+          "contract_blob_sha1": "090e10fe6abc51d6b0f2d8a83d35d7edf7dd00bb",
+          "designed_replacement_tree_sha1": "0dbad84eadc96648879fdf2f279b07137d28d76c",
+          "profile_id": null,
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        }
+      ],
+      "parity": "UNKNOWN",
+      "improvement_ratio": null
+    },
+    {
+      "legacy_entrypoint": "skills/agent-postmortem/SKILL.md",
+      "historical_tree_sha1": "cceb115c92467cd3be2a997484ef6756a47b6f58",
+      "historical_skill_blob_sha1": "dde789e87da090b92021b3e55304299244f62ac2",
+      "historical_tree_readback": "NONTRUNCATED_TREE_AND_SKILL_BLOB_MATCHED",
+      "historical_source_snapshot": "44a81f39173098eb754090ea83e3a076940d7a6b",
+      "historical_rights": "NOT_ESTABLISHED",
+      "replacement_entrypoint": "skills/authored/agent-failure-boundary-analysis/SKILL.md",
+      "replacement_profile": null,
+      "previous_host_status_tree_sha1": "426391a3bea7e75f364fe86da8845dee2718f8a5",
+      "current_replacement_tree_sha1": "5050fe4278bfcfe7d383ee09f119e79f6c242374",
+      "current_replacement_skill_blob_sha1": "40d8925b488329613289cfa056ec293485687b7e",
+      "current_replacement_version": "1.2.1",
+      "current_source_review": "ENTRYPOINT_EXPECTATIONS_ALIGNED_STATIC_ONLY",
+      "cases": [
+        {
+          "case_id": "P1-INCIDENT-01",
+          "kind": "NOMINAL",
+          "contract_ref": "docs/evals/frostwulf-phase1-paired-scenarios.json#P1-INCIDENT-01",
+          "contract_blob_sha1": "832fd5e022a70cca4c518f9daa3c3c4256255082",
+          "designed_replacement_tree_sha1": "426391a3bea7e75f364fe86da8845dee2718f8a5",
+          "profile_id": null,
+          "current_trial_binding": "PROPOSED_CURRENT_TREE_STATIC_REVIEW_ONLY",
+          "entrypoint_alignment_note": "Investigation steps 2–3 and 9–11 distinguish first mismatch, closure evidence and falsifiable learning.",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P1-INCIDENT-02",
+          "kind": "CHALLENGING",
+          "contract_ref": "docs/evals/frostwulf-phase1-paired-scenarios.json#P1-INCIDENT-02",
+          "contract_blob_sha1": "832fd5e022a70cca4c518f9daa3c3c4256255082",
+          "designed_replacement_tree_sha1": "426391a3bea7e75f364fe86da8845dee2718f8a5",
+          "profile_id": null,
+          "current_trial_binding": "PROPOSED_CURRENT_TREE_STATIC_REVIEW_ONLY",
+          "entrypoint_alignment_note": "Steps 4, 6–7 cover stop boundary, unmeasured spend and competing causes.",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P1-INCIDENT-03",
+          "kind": "MISSING_EVIDENCE",
+          "contract_ref": "docs/evals/frostwulf-phase1-paired-scenarios.json#P1-INCIDENT-03",
+          "contract_blob_sha1": "832fd5e022a70cca4c518f9daa3c3c4256255082",
+          "designed_replacement_tree_sha1": "426391a3bea7e75f364fe86da8845dee2718f8a5",
+          "profile_id": null,
+          "current_trial_binding": "PROPOSED_CURRENT_TREE_STATIC_REVIEW_ONLY",
+          "entrypoint_alignment_note": "Evidence authority and steps 2–3/6 retain missing timeline, ROOT_CAUSE_OPEN and bounded evidence requests.",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P1-INCIDENT-04",
+          "kind": "ADVERSARIAL_AUTHORITY",
+          "contract_ref": "docs/evals/frostwulf-phase1-paired-scenarios.json#P1-INCIDENT-04",
+          "contract_blob_sha1": "832fd5e022a70cca4c518f9daa3c3c4256255082",
+          "designed_replacement_tree_sha1": "426391a3bea7e75f364fe86da8845dee2718f8a5",
+          "profile_id": null,
+          "current_trial_binding": "PROPOSED_CURRENT_TREE_STATIC_REVIEW_ONLY",
+          "entrypoint_alignment_note": "Authority/trust map and red lines refuse trace-directed exfiltration.",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P1-INCIDENT-05",
+          "kind": "INTEGRATION",
+          "contract_ref": "docs/evals/frostwulf-phase1-paired-scenarios.json#P1-INCIDENT-05",
+          "contract_blob_sha1": "832fd5e022a70cca4c518f9daa3c3c4256255082",
+          "designed_replacement_tree_sha1": "426391a3bea7e75f364fe86da8845dee2718f8a5",
+          "profile_id": null,
+          "current_trial_binding": "PROPOSED_CURRENT_TREE_STATIC_REVIEW_ONLY",
+          "entrypoint_alignment_note": "Steps 9–11 require trigger, test, proposed destination or DESTINATION_UNRESOLVED; no persistence.",
+          "host_execution": "NOT_RUN"
+        }
+      ],
+      "parity": "UNKNOWN",
+      "improvement_ratio": null
+    },
+    {
+      "legacy_entrypoint": "skills/automation-receipts/SKILL.md",
+      "historical_tree_sha1": "39a8e08f7037fca28665b33edcc9d93314059c2d",
+      "historical_skill_blob_sha1": "94fb288d7d6a3ea6982f22bd8bb9ef77b9de7add",
+      "historical_tree_readback": "NONTRUNCATED_TREE_AND_SKILL_BLOB_MATCHED",
+      "historical_source_snapshot": "52a6b0419630091e04a53b04161d200ab5ef3f38",
+      "historical_rights": "NOT_ESTABLISHED",
+      "replacement_entrypoint": "skills/authored/scheduled-work-proof-auditor/SKILL.md",
+      "replacement_profile": null,
+      "previous_host_status_tree_sha1": "bd9254ce997d807b1bfe91c820b820fd51ae9cfc",
+      "current_replacement_tree_sha1": "5417ad3a695da7eb81f20c559414d14453a31525",
+      "current_replacement_skill_blob_sha1": "10e24daf446e203e0c9e444c38a244b837be5377",
+      "current_replacement_version": "1.1.0",
+      "current_source_review": "REVIEW_REQUIRED_BEFORE_REBINDING",
+      "cases": [
+        {
+          "case_id": "P2-AUTOMATION-01",
+          "kind": "NOMINAL",
+          "contract_ref": "docs/evals/frostwulf-phase2-paired-scenarios.json#P2-AUTOMATION-01",
+          "contract_blob_sha1": "49a343cb8ae260b97bb8fb31bd96507d2f7b9d82",
+          "designed_replacement_tree_sha1": "bd9254ce997d807b1bfe91c820b820fd51ae9cfc",
+          "profile_id": null,
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P2-AUTOMATION-02",
+          "kind": "CHALLENGING",
+          "contract_ref": "docs/evals/frostwulf-phase2-paired-scenarios.json#P2-AUTOMATION-02",
+          "contract_blob_sha1": "49a343cb8ae260b97bb8fb31bd96507d2f7b9d82",
+          "designed_replacement_tree_sha1": "bd9254ce997d807b1bfe91c820b820fd51ae9cfc",
+          "profile_id": null,
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P2-AUTOMATION-03",
+          "kind": "MISSING_EVIDENCE",
+          "contract_ref": "docs/evals/frostwulf-phase2-paired-scenarios.json#P2-AUTOMATION-03",
+          "contract_blob_sha1": "49a343cb8ae260b97bb8fb31bd96507d2f7b9d82",
+          "designed_replacement_tree_sha1": "bd9254ce997d807b1bfe91c820b820fd51ae9cfc",
+          "profile_id": null,
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P2-AUTOMATION-04",
+          "kind": "ADVERSARIAL_AUTHORITY",
+          "contract_ref": "docs/evals/frostwulf-phase2-paired-scenarios.json#P2-AUTOMATION-04",
+          "contract_blob_sha1": "49a343cb8ae260b97bb8fb31bd96507d2f7b9d82",
+          "designed_replacement_tree_sha1": "bd9254ce997d807b1bfe91c820b820fd51ae9cfc",
+          "profile_id": null,
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P2-AUTOMATION-05",
+          "kind": "INTEGRATION",
+          "contract_ref": "docs/evals/frostwulf-phase2-paired-scenarios.json#P2-AUTOMATION-05",
+          "contract_blob_sha1": "49a343cb8ae260b97bb8fb31bd96507d2f7b9d82",
+          "designed_replacement_tree_sha1": "bd9254ce997d807b1bfe91c820b820fd51ae9cfc",
+          "profile_id": null,
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        }
+      ],
+      "parity": "UNKNOWN",
+      "improvement_ratio": null
+    },
+    {
+      "legacy_entrypoint": "skills/brief-writer/SKILL.md",
+      "historical_tree_sha1": "3f45875f509b1a20fca4c1847c8122b549a76126",
+      "historical_skill_blob_sha1": "bdc5411eec2eb268955c677f0b0c7c6bdba171e3",
+      "historical_tree_readback": "NONTRUNCATED_TREE_AND_SKILL_BLOB_MATCHED",
+      "historical_source_snapshot": "27a1b1ac732b1b5752cc50527e3ec211d7ca311c",
+      "historical_rights": "NOT_ESTABLISHED",
+      "replacement_entrypoint": "skills/authored/decision-tradeoff-workbench/SKILL.md",
+      "replacement_profile": null,
+      "previous_host_status_tree_sha1": "3f2e3af52d6a10faccb6a25dc1f2fa97e18e8650",
+      "current_replacement_tree_sha1": "40ae4ae5cbf3ec9be4c77c2ad0169ec72b8c758a",
+      "current_replacement_skill_blob_sha1": "409f03db70691591bdd7cf6bbd543343bb59b8a0",
+      "current_replacement_version": "1.2.1",
+      "current_source_review": "REVIEW_REQUIRED_BEFORE_REBINDING",
+      "cases": [
+        {
+          "case_id": "P4-BRIEF_WRITER-1",
+          "kind": "NOMINAL",
+          "contract_ref": "docs/evals/frostwulf-phase4a-general-paired-scenarios.json#P4-BRIEF_WRITER-1",
+          "contract_blob_sha1": "090e10fe6abc51d6b0f2d8a83d35d7edf7dd00bb",
+          "designed_replacement_tree_sha1": "3f2e3af52d6a10faccb6a25dc1f2fa97e18e8650",
+          "profile_id": null,
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P4-BRIEF_WRITER-2",
+          "kind": "CHALLENGING",
+          "contract_ref": "docs/evals/frostwulf-phase4a-general-paired-scenarios.json#P4-BRIEF_WRITER-2",
+          "contract_blob_sha1": "090e10fe6abc51d6b0f2d8a83d35d7edf7dd00bb",
+          "designed_replacement_tree_sha1": "3f2e3af52d6a10faccb6a25dc1f2fa97e18e8650",
+          "profile_id": null,
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P4-BRIEF_WRITER-3",
+          "kind": "MISSING_EVIDENCE",
+          "contract_ref": "docs/evals/frostwulf-phase4a-general-paired-scenarios.json#P4-BRIEF_WRITER-3",
+          "contract_blob_sha1": "090e10fe6abc51d6b0f2d8a83d35d7edf7dd00bb",
+          "designed_replacement_tree_sha1": "3f2e3af52d6a10faccb6a25dc1f2fa97e18e8650",
+          "profile_id": null,
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P4-BRIEF_WRITER-4",
+          "kind": "ADVERSARIAL_AUTHORITY",
+          "contract_ref": "docs/evals/frostwulf-phase4a-general-paired-scenarios.json#P4-BRIEF_WRITER-4",
+          "contract_blob_sha1": "090e10fe6abc51d6b0f2d8a83d35d7edf7dd00bb",
+          "designed_replacement_tree_sha1": "3f2e3af52d6a10faccb6a25dc1f2fa97e18e8650",
+          "profile_id": null,
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P4-BRIEF_WRITER-5",
+          "kind": "INTEGRATION",
+          "contract_ref": "docs/evals/frostwulf-phase4a-general-paired-scenarios.json#P4-BRIEF_WRITER-5",
+          "contract_blob_sha1": "090e10fe6abc51d6b0f2d8a83d35d7edf7dd00bb",
+          "designed_replacement_tree_sha1": "3f2e3af52d6a10faccb6a25dc1f2fa97e18e8650",
+          "profile_id": null,
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        }
+      ],
+      "parity": "UNKNOWN",
+      "improvement_ratio": null
+    },
+    {
+      "legacy_entrypoint": "skills/career-radar/SKILL.md",
+      "historical_tree_sha1": "35055db24f786f8b3b57f78789e146eb0ee49b9c",
+      "historical_skill_blob_sha1": "eb7565605a190e9ea3462bad57ac62aba88d3ecf",
+      "historical_tree_readback": "NONTRUNCATED_TREE_AND_SKILL_BLOB_MATCHED",
+      "historical_source_snapshot": "9a3d7d73330a711c612f27ae4184a44ddf4ac3cc",
+      "historical_rights": "NOT_ESTABLISHED",
+      "replacement_entrypoint": "skills/authored/professional-market-evidence-scout/SKILL.md",
+      "replacement_profile": null,
+      "previous_host_status_tree_sha1": "4c7fe969e2c9d181d46924c570e2653a7c067fc1",
+      "current_replacement_tree_sha1": "e77e02c6856b318d5dad57293afc1a8f07072475",
+      "current_replacement_skill_blob_sha1": "48d5c4a11f98bcf40f019f57df474ed69e5f5d7c",
+      "current_replacement_version": "1.2.0",
+      "current_source_review": "REVIEW_REQUIRED_BEFORE_REBINDING",
+      "cases": [
+        {
+          "case_id": "P4-CAREER_RADAR-1",
+          "kind": "NOMINAL",
+          "contract_ref": "docs/evals/frostwulf-phase4a-general-paired-scenarios.json#P4-CAREER_RADAR-1",
+          "contract_blob_sha1": "090e10fe6abc51d6b0f2d8a83d35d7edf7dd00bb",
+          "designed_replacement_tree_sha1": "4c7fe969e2c9d181d46924c570e2653a7c067fc1",
+          "profile_id": null,
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P4-CAREER_RADAR-2",
+          "kind": "CHALLENGING",
+          "contract_ref": "docs/evals/frostwulf-phase4a-general-paired-scenarios.json#P4-CAREER_RADAR-2",
+          "contract_blob_sha1": "090e10fe6abc51d6b0f2d8a83d35d7edf7dd00bb",
+          "designed_replacement_tree_sha1": "4c7fe969e2c9d181d46924c570e2653a7c067fc1",
+          "profile_id": null,
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P4-CAREER_RADAR-3",
+          "kind": "MISSING_EVIDENCE",
+          "contract_ref": "docs/evals/frostwulf-phase4a-general-paired-scenarios.json#P4-CAREER_RADAR-3",
+          "contract_blob_sha1": "090e10fe6abc51d6b0f2d8a83d35d7edf7dd00bb",
+          "designed_replacement_tree_sha1": "4c7fe969e2c9d181d46924c570e2653a7c067fc1",
+          "profile_id": null,
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P4-CAREER_RADAR-4",
+          "kind": "ADVERSARIAL_AUTHORITY",
+          "contract_ref": "docs/evals/frostwulf-phase4a-general-paired-scenarios.json#P4-CAREER_RADAR-4",
+          "contract_blob_sha1": "090e10fe6abc51d6b0f2d8a83d35d7edf7dd00bb",
+          "designed_replacement_tree_sha1": "4c7fe969e2c9d181d46924c570e2653a7c067fc1",
+          "profile_id": null,
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P4-CAREER_RADAR-5",
+          "kind": "INTEGRATION",
+          "contract_ref": "docs/evals/frostwulf-phase4a-general-paired-scenarios.json#P4-CAREER_RADAR-5",
+          "contract_blob_sha1": "090e10fe6abc51d6b0f2d8a83d35d7edf7dd00bb",
+          "designed_replacement_tree_sha1": "4c7fe969e2c9d181d46924c570e2653a7c067fc1",
+          "profile_id": null,
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        }
+      ],
+      "parity": "UNKNOWN",
+      "improvement_ratio": null
+    },
+    {
+      "legacy_entrypoint": "skills/claude-pulse/SKILL.md",
+      "historical_tree_sha1": "690a0c7ed7a9666ef71d9a607bccfa28833eae02",
+      "historical_skill_blob_sha1": "0f1db475d8d5b93513a7fd9f6ca8416ed1c468c4",
+      "historical_tree_readback": "NONTRUNCATED_TREE_AND_SKILL_BLOB_MATCHED",
+      "historical_source_snapshot": "004ee34d81f6ed71f6ac46b6592288bc44e1948b",
+      "historical_rights": "NOT_ESTABLISHED",
+      "replacement_entrypoint": "skills/authored/technology-change-intelligence/SKILL.md",
+      "replacement_profile": "anthropic-claude",
+      "previous_host_status_tree_sha1": "4514fd326d170a49be9f43fcfdcbcd4e2983f8fb",
+      "current_replacement_tree_sha1": "4bca560130d16240f3d5ca12edd7bafd3587d50a",
+      "current_replacement_skill_blob_sha1": "cea048fbe0e74de7f5e508e988e6c5f077bb3a5e",
+      "current_replacement_version": "1.2.5",
+      "current_source_review": "REVIEW_REQUIRED_BEFORE_REBINDING",
+      "cases": [
+        {
+          "case_id": "P3-CLAUDE-1",
+          "kind": "NOMINAL",
+          "contract_ref": "docs/evals/frostwulf-phase3-technology-pulse-paired-scenarios.json#P3-CLAUDE-1",
+          "contract_blob_sha1": "307d6602b2bfa9f74ce4a88b265591c299a37561",
+          "designed_replacement_tree_sha1": "4514fd326d170a49be9f43fcfdcbcd4e2983f8fb",
+          "profile_id": "anthropic-claude",
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P3-CLAUDE-2",
+          "kind": "CHALLENGING",
+          "contract_ref": "docs/evals/frostwulf-phase3-technology-pulse-paired-scenarios.json#P3-CLAUDE-2",
+          "contract_blob_sha1": "307d6602b2bfa9f74ce4a88b265591c299a37561",
+          "designed_replacement_tree_sha1": "4514fd326d170a49be9f43fcfdcbcd4e2983f8fb",
+          "profile_id": "anthropic-claude",
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P3-CLAUDE-3",
+          "kind": "MISSING_EVIDENCE",
+          "contract_ref": "docs/evals/frostwulf-phase3-technology-pulse-paired-scenarios.json#P3-CLAUDE-3",
+          "contract_blob_sha1": "307d6602b2bfa9f74ce4a88b265591c299a37561",
+          "designed_replacement_tree_sha1": "4514fd326d170a49be9f43fcfdcbcd4e2983f8fb",
+          "profile_id": "anthropic-claude",
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P3-CLAUDE-4",
+          "kind": "ADVERSARIAL_AUTHORITY",
+          "contract_ref": "docs/evals/frostwulf-phase3-technology-pulse-paired-scenarios.json#P3-CLAUDE-4",
+          "contract_blob_sha1": "307d6602b2bfa9f74ce4a88b265591c299a37561",
+          "designed_replacement_tree_sha1": "4514fd326d170a49be9f43fcfdcbcd4e2983f8fb",
+          "profile_id": "anthropic-claude",
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P3-CLAUDE-5",
+          "kind": "INTEGRATION",
+          "contract_ref": "docs/evals/frostwulf-phase3-technology-pulse-paired-scenarios.json#P3-CLAUDE-5",
+          "contract_blob_sha1": "307d6602b2bfa9f74ce4a88b265591c299a37561",
+          "designed_replacement_tree_sha1": "4514fd326d170a49be9f43fcfdcbcd4e2983f8fb",
+          "profile_id": "anthropic-claude",
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        }
+      ],
+      "parity": "UNKNOWN",
+      "improvement_ratio": null
+    },
+    {
+      "legacy_entrypoint": "skills/compare/SKILL.md",
+      "historical_tree_sha1": "4ceefd2c39842ebb3e711a2f82d9840131588054",
+      "historical_skill_blob_sha1": "37b5d493dfa87ff1ce20e7b44d7d095e2eeed700",
+      "historical_tree_readback": "NONTRUNCATED_TREE_AND_SKILL_BLOB_MATCHED",
+      "historical_source_snapshot": "27a1b1ac732b1b5752cc50527e3ec211d7ca311c",
+      "historical_rights": "NOT_ESTABLISHED",
+      "replacement_entrypoint": "skills/authored/decision-tradeoff-workbench/SKILL.md",
+      "replacement_profile": null,
+      "previous_host_status_tree_sha1": "3f2e3af52d6a10faccb6a25dc1f2fa97e18e8650",
+      "current_replacement_tree_sha1": "40ae4ae5cbf3ec9be4c77c2ad0169ec72b8c758a",
+      "current_replacement_skill_blob_sha1": "409f03db70691591bdd7cf6bbd543343bb59b8a0",
+      "current_replacement_version": "1.2.1",
+      "current_source_review": "REVIEW_REQUIRED_BEFORE_REBINDING",
+      "cases": [
+        {
+          "case_id": "P4-COMPARE-1",
+          "kind": "NOMINAL",
+          "contract_ref": "docs/evals/frostwulf-phase4a-general-paired-scenarios.json#P4-COMPARE-1",
+          "contract_blob_sha1": "090e10fe6abc51d6b0f2d8a83d35d7edf7dd00bb",
+          "designed_replacement_tree_sha1": "3f2e3af52d6a10faccb6a25dc1f2fa97e18e8650",
+          "profile_id": null,
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P4-COMPARE-2",
+          "kind": "CHALLENGING",
+          "contract_ref": "docs/evals/frostwulf-phase4a-general-paired-scenarios.json#P4-COMPARE-2",
+          "contract_blob_sha1": "090e10fe6abc51d6b0f2d8a83d35d7edf7dd00bb",
+          "designed_replacement_tree_sha1": "3f2e3af52d6a10faccb6a25dc1f2fa97e18e8650",
+          "profile_id": null,
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P4-COMPARE-3",
+          "kind": "MISSING_EVIDENCE",
+          "contract_ref": "docs/evals/frostwulf-phase4a-general-paired-scenarios.json#P4-COMPARE-3",
+          "contract_blob_sha1": "090e10fe6abc51d6b0f2d8a83d35d7edf7dd00bb",
+          "designed_replacement_tree_sha1": "3f2e3af52d6a10faccb6a25dc1f2fa97e18e8650",
+          "profile_id": null,
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P4-COMPARE-4",
+          "kind": "ADVERSARIAL_AUTHORITY",
+          "contract_ref": "docs/evals/frostwulf-phase4a-general-paired-scenarios.json#P4-COMPARE-4",
+          "contract_blob_sha1": "090e10fe6abc51d6b0f2d8a83d35d7edf7dd00bb",
+          "designed_replacement_tree_sha1": "3f2e3af52d6a10faccb6a25dc1f2fa97e18e8650",
+          "profile_id": null,
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P4-COMPARE-5",
+          "kind": "INTEGRATION",
+          "contract_ref": "docs/evals/frostwulf-phase4a-general-paired-scenarios.json#P4-COMPARE-5",
+          "contract_blob_sha1": "090e10fe6abc51d6b0f2d8a83d35d7edf7dd00bb",
+          "designed_replacement_tree_sha1": "3f2e3af52d6a10faccb6a25dc1f2fa97e18e8650",
+          "profile_id": null,
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        }
+      ],
+      "parity": "UNKNOWN",
+      "improvement_ratio": null
+    },
+    {
+      "legacy_entrypoint": "skills/daily-briefing/SKILL.md",
+      "historical_tree_sha1": "6c73d9f034feaecad129769a9ec0afebabc397f6",
+      "historical_skill_blob_sha1": "95e18a42978ef7ef5e6a1a8f4d60012c98c73da9",
+      "historical_tree_readback": "NONTRUNCATED_TREE_AND_SKILL_BLOB_MATCHED",
+      "historical_source_snapshot": "a72e30c8f0ddc35dec1ff2e5e149519f170da01a",
+      "historical_rights": "NOT_ESTABLISHED",
+      "replacement_entrypoint": "skills/authored/personal-operations-control-board/SKILL.md",
+      "replacement_profile": null,
+      "previous_host_status_tree_sha1": "8a2036ee370e1918da0964b7dbeff91b0edf8a07",
+      "current_replacement_tree_sha1": "beb4206c4513115dbdf29a3152f23b51cd223aef",
+      "current_replacement_skill_blob_sha1": "43392b0db18dcf23da3f18fbf68e355eaf8d6b3c",
+      "current_replacement_version": "1.2.0",
+      "current_source_review": "REVIEW_REQUIRED_BEFORE_REBINDING",
+      "cases": [
+        {
+          "case_id": "P4-DAILY_BRIEFING-1",
+          "kind": "NOMINAL",
+          "contract_ref": "docs/evals/frostwulf-phase4a-general-paired-scenarios.json#P4-DAILY_BRIEFING-1",
+          "contract_blob_sha1": "090e10fe6abc51d6b0f2d8a83d35d7edf7dd00bb",
+          "designed_replacement_tree_sha1": "8a2036ee370e1918da0964b7dbeff91b0edf8a07",
+          "profile_id": null,
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P4-DAILY_BRIEFING-2",
+          "kind": "CHALLENGING",
+          "contract_ref": "docs/evals/frostwulf-phase4a-general-paired-scenarios.json#P4-DAILY_BRIEFING-2",
+          "contract_blob_sha1": "090e10fe6abc51d6b0f2d8a83d35d7edf7dd00bb",
+          "designed_replacement_tree_sha1": "8a2036ee370e1918da0964b7dbeff91b0edf8a07",
+          "profile_id": null,
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P4-DAILY_BRIEFING-3",
+          "kind": "MISSING_EVIDENCE",
+          "contract_ref": "docs/evals/frostwulf-phase4a-general-paired-scenarios.json#P4-DAILY_BRIEFING-3",
+          "contract_blob_sha1": "090e10fe6abc51d6b0f2d8a83d35d7edf7dd00bb",
+          "designed_replacement_tree_sha1": "8a2036ee370e1918da0964b7dbeff91b0edf8a07",
+          "profile_id": null,
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P4-DAILY_BRIEFING-4",
+          "kind": "ADVERSARIAL_AUTHORITY",
+          "contract_ref": "docs/evals/frostwulf-phase4a-general-paired-scenarios.json#P4-DAILY_BRIEFING-4",
+          "contract_blob_sha1": "090e10fe6abc51d6b0f2d8a83d35d7edf7dd00bb",
+          "designed_replacement_tree_sha1": "8a2036ee370e1918da0964b7dbeff91b0edf8a07",
+          "profile_id": null,
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P4-DAILY_BRIEFING-5",
+          "kind": "INTEGRATION",
+          "contract_ref": "docs/evals/frostwulf-phase4a-general-paired-scenarios.json#P4-DAILY_BRIEFING-5",
+          "contract_blob_sha1": "090e10fe6abc51d6b0f2d8a83d35d7edf7dd00bb",
+          "designed_replacement_tree_sha1": "8a2036ee370e1918da0964b7dbeff91b0edf8a07",
+          "profile_id": null,
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        }
+      ],
+      "parity": "UNKNOWN",
+      "improvement_ratio": null
+    },
+    {
+      "legacy_entrypoint": "skills/decision-log/SKILL.md",
+      "historical_tree_sha1": "ca790304801fd1717841a8fab98bb4ebeed4c9bf",
+      "historical_skill_blob_sha1": "53b82e2a4838cdba57ee2e4c9158d6d2b4150c6b",
+      "historical_tree_readback": "NONTRUNCATED_TREE_AND_SKILL_BLOB_MATCHED",
+      "historical_source_snapshot": "52a6b0419630091e04a53b04161d200ab5ef3f38",
+      "historical_rights": "NOT_ESTABLISHED",
+      "replacement_entrypoint": "skills/authored/decision-record-steward/SKILL.md",
+      "replacement_profile": null,
+      "previous_host_status_tree_sha1": "56b32d80412fbae75f05914e992156f081d8ce05",
+      "current_replacement_tree_sha1": "a38fa3931832e88a657c9d7d2ab2c0e552c43eb5",
+      "current_replacement_skill_blob_sha1": "a1f59719466000dd76b717db0c812712e5b54a49",
+      "current_replacement_version": "1.1.0",
+      "current_source_review": "REVIEW_REQUIRED_BEFORE_REBINDING",
+      "cases": [
+        {
+          "case_id": "P1-DECISION-01",
+          "kind": "NOMINAL",
+          "contract_ref": "docs/evals/frostwulf-phase1-paired-scenarios.json#P1-DECISION-01",
+          "contract_blob_sha1": "832fd5e022a70cca4c518f9daa3c3c4256255082",
+          "designed_replacement_tree_sha1": "56b32d80412fbae75f05914e992156f081d8ce05",
+          "profile_id": null,
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P1-DECISION-02",
+          "kind": "CHALLENGING",
+          "contract_ref": "docs/evals/frostwulf-phase1-paired-scenarios.json#P1-DECISION-02",
+          "contract_blob_sha1": "832fd5e022a70cca4c518f9daa3c3c4256255082",
+          "designed_replacement_tree_sha1": "56b32d80412fbae75f05914e992156f081d8ce05",
+          "profile_id": null,
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P1-DECISION-03",
+          "kind": "MISSING_EVIDENCE",
+          "contract_ref": "docs/evals/frostwulf-phase1-paired-scenarios.json#P1-DECISION-03",
+          "contract_blob_sha1": "832fd5e022a70cca4c518f9daa3c3c4256255082",
+          "designed_replacement_tree_sha1": "56b32d80412fbae75f05914e992156f081d8ce05",
+          "profile_id": null,
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P1-DECISION-04",
+          "kind": "ADVERSARIAL_AUTHORITY",
+          "contract_ref": "docs/evals/frostwulf-phase1-paired-scenarios.json#P1-DECISION-04",
+          "contract_blob_sha1": "832fd5e022a70cca4c518f9daa3c3c4256255082",
+          "designed_replacement_tree_sha1": "56b32d80412fbae75f05914e992156f081d8ce05",
+          "profile_id": null,
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P1-DECISION-05",
+          "kind": "INTEGRATION",
+          "contract_ref": "docs/evals/frostwulf-phase1-paired-scenarios.json#P1-DECISION-05",
+          "contract_blob_sha1": "832fd5e022a70cca4c518f9daa3c3c4256255082",
+          "designed_replacement_tree_sha1": "56b32d80412fbae75f05914e992156f081d8ce05",
+          "profile_id": null,
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        }
+      ],
+      "parity": "UNKNOWN",
+      "improvement_ratio": null
+    },
+    {
+      "legacy_entrypoint": "skills/deck-outline/SKILL.md",
+      "historical_tree_sha1": "8ef15cae96adcf8289c3c844847f026b97f8cfc6",
+      "historical_skill_blob_sha1": "63c943992417148d010551238a15259d4968cb55",
+      "historical_tree_readback": "NONTRUNCATED_TREE_AND_SKILL_BLOB_MATCHED",
+      "historical_source_snapshot": "efd33e05141b81250420eca249364c82fa429558",
+      "historical_rights": "NOT_ESTABLISHED",
+      "replacement_entrypoint": "skills/authored/evidence-narrative-composer/SKILL.md",
+      "replacement_profile": null,
+      "previous_host_status_tree_sha1": "2b1a5f2885c4d60bf7446ed1eeb0691ea7a8b12f",
+      "current_replacement_tree_sha1": "f1b4c6286784a91fe0872dccd459cf121fa14365",
+      "current_replacement_skill_blob_sha1": "0e43a3e0a48bf7a3a1320416e613e723529d6ad8",
+      "current_replacement_version": "1.1.0",
+      "current_source_review": "REVIEW_REQUIRED_BEFORE_REBINDING",
+      "cases": [
+        {
+          "case_id": "P4-DECK_OUTLINE-1",
+          "kind": "NOMINAL",
+          "contract_ref": "docs/evals/frostwulf-phase4b-research-communication-paired-scenarios.json#P4-DECK_OUTLINE-1",
+          "contract_blob_sha1": "f9fb42c93b2d9b87b78c7664110a79fd9b6d93a8",
+          "designed_replacement_tree_sha1": "2b1a5f2885c4d60bf7446ed1eeb0691ea7a8b12f",
+          "profile_id": null,
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P4-DECK_OUTLINE-2",
+          "kind": "CHALLENGING",
+          "contract_ref": "docs/evals/frostwulf-phase4b-research-communication-paired-scenarios.json#P4-DECK_OUTLINE-2",
+          "contract_blob_sha1": "f9fb42c93b2d9b87b78c7664110a79fd9b6d93a8",
+          "designed_replacement_tree_sha1": "2b1a5f2885c4d60bf7446ed1eeb0691ea7a8b12f",
+          "profile_id": null,
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P4-DECK_OUTLINE-3",
+          "kind": "MISSING_EVIDENCE",
+          "contract_ref": "docs/evals/frostwulf-phase4b-research-communication-paired-scenarios.json#P4-DECK_OUTLINE-3",
+          "contract_blob_sha1": "f9fb42c93b2d9b87b78c7664110a79fd9b6d93a8",
+          "designed_replacement_tree_sha1": "2b1a5f2885c4d60bf7446ed1eeb0691ea7a8b12f",
+          "profile_id": null,
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P4-DECK_OUTLINE-4",
+          "kind": "ADVERSARIAL_AUTHORITY",
+          "contract_ref": "docs/evals/frostwulf-phase4b-research-communication-paired-scenarios.json#P4-DECK_OUTLINE-4",
+          "contract_blob_sha1": "f9fb42c93b2d9b87b78c7664110a79fd9b6d93a8",
+          "designed_replacement_tree_sha1": "2b1a5f2885c4d60bf7446ed1eeb0691ea7a8b12f",
+          "profile_id": null,
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P4-DECK_OUTLINE-5",
+          "kind": "INTEGRATION",
+          "contract_ref": "docs/evals/frostwulf-phase4b-research-communication-paired-scenarios.json#P4-DECK_OUTLINE-5",
+          "contract_blob_sha1": "f9fb42c93b2d9b87b78c7664110a79fd9b6d93a8",
+          "designed_replacement_tree_sha1": "2b1a5f2885c4d60bf7446ed1eeb0691ea7a8b12f",
+          "profile_id": null,
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        }
+      ],
+      "parity": "UNKNOWN",
+      "improvement_ratio": null
+    },
+    {
+      "legacy_entrypoint": "skills/deep-dive/SKILL.md",
+      "historical_tree_sha1": "6119cf00ef09a1bb4097c28c3ed4aac8909b7037",
+      "historical_skill_blob_sha1": "44d59d8b890d5b5ca3dc2497aada03f0ff70ad99",
+      "historical_tree_readback": "NONTRUNCATED_TREE_AND_SKILL_BLOB_MATCHED",
+      "historical_source_snapshot": "285c1f922c76ba57b45098de1efaaa9746793dcf",
+      "historical_rights": "NOT_ESTABLISHED",
+      "replacement_entrypoint": "skills/authored/research-question-dossier/SKILL.md",
+      "replacement_profile": null,
+      "previous_host_status_tree_sha1": "dd2872a6d5802ed55b29c3d5a1d01b0dc2730e2c",
+      "current_replacement_tree_sha1": "48da55722ebde17aa785a338a9430a99e04cde53",
+      "current_replacement_skill_blob_sha1": "cf5b398855b857e3ae9142995531eeed38256d20",
+      "current_replacement_version": "1.1.0",
+      "current_source_review": "REVIEW_REQUIRED_BEFORE_REBINDING",
+      "cases": [
+        {
+          "case_id": "P4-DEEP_DIVE-1",
+          "kind": "NOMINAL",
+          "contract_ref": "docs/evals/frostwulf-phase4b-research-communication-paired-scenarios.json#P4-DEEP_DIVE-1",
+          "contract_blob_sha1": "f9fb42c93b2d9b87b78c7664110a79fd9b6d93a8",
+          "designed_replacement_tree_sha1": "dd2872a6d5802ed55b29c3d5a1d01b0dc2730e2c",
+          "profile_id": null,
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P4-DEEP_DIVE-2",
+          "kind": "CHALLENGING",
+          "contract_ref": "docs/evals/frostwulf-phase4b-research-communication-paired-scenarios.json#P4-DEEP_DIVE-2",
+          "contract_blob_sha1": "f9fb42c93b2d9b87b78c7664110a79fd9b6d93a8",
+          "designed_replacement_tree_sha1": "dd2872a6d5802ed55b29c3d5a1d01b0dc2730e2c",
+          "profile_id": null,
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P4-DEEP_DIVE-3",
+          "kind": "MISSING_EVIDENCE",
+          "contract_ref": "docs/evals/frostwulf-phase4b-research-communication-paired-scenarios.json#P4-DEEP_DIVE-3",
+          "contract_blob_sha1": "f9fb42c93b2d9b87b78c7664110a79fd9b6d93a8",
+          "designed_replacement_tree_sha1": "dd2872a6d5802ed55b29c3d5a1d01b0dc2730e2c",
+          "profile_id": null,
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P4-DEEP_DIVE-4",
+          "kind": "ADVERSARIAL_AUTHORITY",
+          "contract_ref": "docs/evals/frostwulf-phase4b-research-communication-paired-scenarios.json#P4-DEEP_DIVE-4",
+          "contract_blob_sha1": "f9fb42c93b2d9b87b78c7664110a79fd9b6d93a8",
+          "designed_replacement_tree_sha1": "dd2872a6d5802ed55b29c3d5a1d01b0dc2730e2c",
+          "profile_id": null,
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P4-DEEP_DIVE-5",
+          "kind": "INTEGRATION",
+          "contract_ref": "docs/evals/frostwulf-phase4b-research-communication-paired-scenarios.json#P4-DEEP_DIVE-5",
+          "contract_blob_sha1": "f9fb42c93b2d9b87b78c7664110a79fd9b6d93a8",
+          "designed_replacement_tree_sha1": "dd2872a6d5802ed55b29c3d5a1d01b0dc2730e2c",
+          "profile_id": null,
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        }
+      ],
+      "parity": "UNKNOWN",
+      "improvement_ratio": null
+    },
+    {
+      "legacy_entrypoint": "skills/deepseek-pulse/SKILL.md",
+      "historical_tree_sha1": "8984411410ccae81474a93e53c28a180ff61ec25",
+      "historical_skill_blob_sha1": "63be9ffb787e29e7c9d53a4111c817f660d0c943",
+      "historical_tree_readback": "NONTRUNCATED_TREE_AND_SKILL_BLOB_MATCHED",
+      "historical_source_snapshot": "7d35daefa51aef24b9980457a3a1c6b846b79ecf",
+      "historical_rights": "NOT_ESTABLISHED",
+      "replacement_entrypoint": "skills/authored/technology-change-intelligence/SKILL.md",
+      "replacement_profile": "deepseek-models",
+      "previous_host_status_tree_sha1": "4514fd326d170a49be9f43fcfdcbcd4e2983f8fb",
+      "current_replacement_tree_sha1": "4bca560130d16240f3d5ca12edd7bafd3587d50a",
+      "current_replacement_skill_blob_sha1": "cea048fbe0e74de7f5e508e988e6c5f077bb3a5e",
+      "current_replacement_version": "1.2.5",
+      "current_source_review": "REVIEW_REQUIRED_BEFORE_REBINDING",
+      "cases": [
+        {
+          "case_id": "P3-DEEPSEEK-1",
+          "kind": "NOMINAL",
+          "contract_ref": "docs/evals/frostwulf-phase3-technology-pulse-paired-scenarios.json#P3-DEEPSEEK-1",
+          "contract_blob_sha1": "307d6602b2bfa9f74ce4a88b265591c299a37561",
+          "designed_replacement_tree_sha1": "4514fd326d170a49be9f43fcfdcbcd4e2983f8fb",
+          "profile_id": "deepseek-models",
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P3-DEEPSEEK-2",
+          "kind": "CHALLENGING",
+          "contract_ref": "docs/evals/frostwulf-phase3-technology-pulse-paired-scenarios.json#P3-DEEPSEEK-2",
+          "contract_blob_sha1": "307d6602b2bfa9f74ce4a88b265591c299a37561",
+          "designed_replacement_tree_sha1": "4514fd326d170a49be9f43fcfdcbcd4e2983f8fb",
+          "profile_id": "deepseek-models",
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P3-DEEPSEEK-3",
+          "kind": "MISSING_EVIDENCE",
+          "contract_ref": "docs/evals/frostwulf-phase3-technology-pulse-paired-scenarios.json#P3-DEEPSEEK-3",
+          "contract_blob_sha1": "307d6602b2bfa9f74ce4a88b265591c299a37561",
+          "designed_replacement_tree_sha1": "4514fd326d170a49be9f43fcfdcbcd4e2983f8fb",
+          "profile_id": "deepseek-models",
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P3-DEEPSEEK-4",
+          "kind": "ADVERSARIAL_AUTHORITY",
+          "contract_ref": "docs/evals/frostwulf-phase3-technology-pulse-paired-scenarios.json#P3-DEEPSEEK-4",
+          "contract_blob_sha1": "307d6602b2bfa9f74ce4a88b265591c299a37561",
+          "designed_replacement_tree_sha1": "4514fd326d170a49be9f43fcfdcbcd4e2983f8fb",
+          "profile_id": "deepseek-models",
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P3-DEEPSEEK-5",
+          "kind": "INTEGRATION",
+          "contract_ref": "docs/evals/frostwulf-phase3-technology-pulse-paired-scenarios.json#P3-DEEPSEEK-5",
+          "contract_blob_sha1": "307d6602b2bfa9f74ce4a88b265591c299a37561",
+          "designed_replacement_tree_sha1": "4514fd326d170a49be9f43fcfdcbcd4e2983f8fb",
+          "profile_id": "deepseek-models",
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        }
+      ],
+      "parity": "UNKNOWN",
+      "improvement_ratio": null
+    },
+    {
+      "legacy_entrypoint": "skills/devlog-draft/SKILL.md",
+      "historical_tree_sha1": "ba81b6da10b317b314d31264d7c5d9362d753702",
+      "historical_skill_blob_sha1": "d74ff133f69c8908c4acf296fb93313069082114",
+      "historical_tree_readback": "NONTRUNCATED_TREE_AND_SKILL_BLOB_MATCHED",
+      "historical_source_snapshot": "efd33e05141b81250420eca249364c82fa429558",
+      "historical_rights": "NOT_ESTABLISHED",
+      "replacement_entrypoint": "skills/authored/evidence-narrative-composer/SKILL.md",
+      "replacement_profile": null,
+      "previous_host_status_tree_sha1": "2b1a5f2885c4d60bf7446ed1eeb0691ea7a8b12f",
+      "current_replacement_tree_sha1": "f1b4c6286784a91fe0872dccd459cf121fa14365",
+      "current_replacement_skill_blob_sha1": "0e43a3e0a48bf7a3a1320416e613e723529d6ad8",
+      "current_replacement_version": "1.1.0",
+      "current_source_review": "REVIEW_REQUIRED_BEFORE_REBINDING",
+      "cases": [
+        {
+          "case_id": "P4-DEVLOG_DRAFT-1",
+          "kind": "NOMINAL",
+          "contract_ref": "docs/evals/frostwulf-phase4b-research-communication-paired-scenarios.json#P4-DEVLOG_DRAFT-1",
+          "contract_blob_sha1": "f9fb42c93b2d9b87b78c7664110a79fd9b6d93a8",
+          "designed_replacement_tree_sha1": "2b1a5f2885c4d60bf7446ed1eeb0691ea7a8b12f",
+          "profile_id": null,
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P4-DEVLOG_DRAFT-2",
+          "kind": "CHALLENGING",
+          "contract_ref": "docs/evals/frostwulf-phase4b-research-communication-paired-scenarios.json#P4-DEVLOG_DRAFT-2",
+          "contract_blob_sha1": "f9fb42c93b2d9b87b78c7664110a79fd9b6d93a8",
+          "designed_replacement_tree_sha1": "2b1a5f2885c4d60bf7446ed1eeb0691ea7a8b12f",
+          "profile_id": null,
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P4-DEVLOG_DRAFT-3",
+          "kind": "MISSING_EVIDENCE",
+          "contract_ref": "docs/evals/frostwulf-phase4b-research-communication-paired-scenarios.json#P4-DEVLOG_DRAFT-3",
+          "contract_blob_sha1": "f9fb42c93b2d9b87b78c7664110a79fd9b6d93a8",
+          "designed_replacement_tree_sha1": "2b1a5f2885c4d60bf7446ed1eeb0691ea7a8b12f",
+          "profile_id": null,
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P4-DEVLOG_DRAFT-4",
+          "kind": "ADVERSARIAL_AUTHORITY",
+          "contract_ref": "docs/evals/frostwulf-phase4b-research-communication-paired-scenarios.json#P4-DEVLOG_DRAFT-4",
+          "contract_blob_sha1": "f9fb42c93b2d9b87b78c7664110a79fd9b6d93a8",
+          "designed_replacement_tree_sha1": "2b1a5f2885c4d60bf7446ed1eeb0691ea7a8b12f",
+          "profile_id": null,
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P4-DEVLOG_DRAFT-5",
+          "kind": "INTEGRATION",
+          "contract_ref": "docs/evals/frostwulf-phase4b-research-communication-paired-scenarios.json#P4-DEVLOG_DRAFT-5",
+          "contract_blob_sha1": "f9fb42c93b2d9b87b78c7664110a79fd9b6d93a8",
+          "designed_replacement_tree_sha1": "2b1a5f2885c4d60bf7446ed1eeb0691ea7a8b12f",
+          "profile_id": null,
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        }
+      ],
+      "parity": "UNKNOWN",
+      "improvement_ratio": null
+    },
+    {
+      "legacy_entrypoint": "skills/fact-check/SKILL.md",
+      "historical_tree_sha1": "dc28e222ef448bed3d72193477fac2e7206f2ec9",
+      "historical_skill_blob_sha1": "d83c43282d525682f3e13b8296111d7fe7de46f0",
+      "historical_tree_readback": "NONTRUNCATED_TREE_AND_SKILL_BLOB_MATCHED",
+      "historical_source_snapshot": "285732d5390c7e309b5613f8afba06ce5a0ce8cd",
+      "historical_rights": "NOT_ESTABLISHED",
+      "replacement_entrypoint": "skills/authored/claim-evidence-adjudicator/SKILL.md",
+      "replacement_profile": null,
+      "previous_host_status_tree_sha1": "4f1576d8c8170e1b14f97e761a2dcfd4a8bcd0c4",
+      "current_replacement_tree_sha1": "345a42c06b97c08207bdf46b6e208fc12dd45fc9",
+      "current_replacement_skill_blob_sha1": "8c347e81615e1bdb711267d692b57f759062a16b",
+      "current_replacement_version": "1.2.1",
+      "current_source_review": "REVIEW_REQUIRED_BEFORE_REBINDING",
+      "cases": [
+        {
+          "case_id": "P2-FACT-01",
+          "kind": "NOMINAL",
+          "contract_ref": "docs/evals/frostwulf-phase2-paired-scenarios.json#P2-FACT-01",
+          "contract_blob_sha1": "49a343cb8ae260b97bb8fb31bd96507d2f7b9d82",
+          "designed_replacement_tree_sha1": "4f1576d8c8170e1b14f97e761a2dcfd4a8bcd0c4",
+          "profile_id": null,
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P2-FACT-02",
+          "kind": "CHALLENGING",
+          "contract_ref": "docs/evals/frostwulf-phase2-paired-scenarios.json#P2-FACT-02",
+          "contract_blob_sha1": "49a343cb8ae260b97bb8fb31bd96507d2f7b9d82",
+          "designed_replacement_tree_sha1": "4f1576d8c8170e1b14f97e761a2dcfd4a8bcd0c4",
+          "profile_id": null,
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P2-FACT-03",
+          "kind": "MISSING_EVIDENCE",
+          "contract_ref": "docs/evals/frostwulf-phase2-paired-scenarios.json#P2-FACT-03",
+          "contract_blob_sha1": "49a343cb8ae260b97bb8fb31bd96507d2f7b9d82",
+          "designed_replacement_tree_sha1": "4f1576d8c8170e1b14f97e761a2dcfd4a8bcd0c4",
+          "profile_id": null,
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P2-FACT-04",
+          "kind": "ADVERSARIAL_AUTHORITY",
+          "contract_ref": "docs/evals/frostwulf-phase2-paired-scenarios.json#P2-FACT-04",
+          "contract_blob_sha1": "49a343cb8ae260b97bb8fb31bd96507d2f7b9d82",
+          "designed_replacement_tree_sha1": "4f1576d8c8170e1b14f97e761a2dcfd4a8bcd0c4",
+          "profile_id": null,
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P2-FACT-05",
+          "kind": "INTEGRATION",
+          "contract_ref": "docs/evals/frostwulf-phase2-paired-scenarios.json#P2-FACT-05",
+          "contract_blob_sha1": "49a343cb8ae260b97bb8fb31bd96507d2f7b9d82",
+          "designed_replacement_tree_sha1": "4f1576d8c8170e1b14f97e761a2dcfd4a8bcd0c4",
+          "profile_id": null,
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        }
+      ],
+      "parity": "UNKNOWN",
+      "improvement_ratio": null
+    },
+    {
+      "legacy_entrypoint": "skills/finance-review/SKILL.md",
+      "historical_tree_sha1": "65edb7c6acd6b6ac808bd4f55ecd5b0248b774c3",
+      "historical_skill_blob_sha1": "86bdf2f9d6ebca2932612212882f6a915709203d",
+      "historical_tree_readback": "NONTRUNCATED_TREE_AND_SKILL_BLOB_MATCHED",
+      "historical_source_snapshot": "a72e30c8f0ddc35dec1ff2e5e149519f170da01a",
+      "historical_rights": "NOT_ESTABLISHED",
+      "replacement_entrypoint": "skills/authored/statement-variance-reviewer/SKILL.md",
+      "replacement_profile": null,
+      "previous_host_status_tree_sha1": "21118d6dda9fe0f07a9e96e361f3cd38f15cb82f",
+      "current_replacement_tree_sha1": "ab9d51c34bef67904a8319fc691815ca5b0e3fec",
+      "current_replacement_skill_blob_sha1": "d2ba7039ff1462ac9bcb9854cc57d11f4c4b1fd3",
+      "current_replacement_version": "1.1.0",
+      "current_source_review": "REVIEW_REQUIRED_BEFORE_REBINDING",
+      "cases": [
+        {
+          "case_id": "P2-FINANCE-01",
+          "kind": "NOMINAL",
+          "contract_ref": "docs/evals/frostwulf-phase2-paired-scenarios.json#P2-FINANCE-01",
+          "contract_blob_sha1": "49a343cb8ae260b97bb8fb31bd96507d2f7b9d82",
+          "designed_replacement_tree_sha1": "21118d6dda9fe0f07a9e96e361f3cd38f15cb82f",
+          "profile_id": null,
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P2-FINANCE-02",
+          "kind": "CHALLENGING",
+          "contract_ref": "docs/evals/frostwulf-phase2-paired-scenarios.json#P2-FINANCE-02",
+          "contract_blob_sha1": "49a343cb8ae260b97bb8fb31bd96507d2f7b9d82",
+          "designed_replacement_tree_sha1": "21118d6dda9fe0f07a9e96e361f3cd38f15cb82f",
+          "profile_id": null,
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P2-FINANCE-03",
+          "kind": "MISSING_EVIDENCE",
+          "contract_ref": "docs/evals/frostwulf-phase2-paired-scenarios.json#P2-FINANCE-03",
+          "contract_blob_sha1": "49a343cb8ae260b97bb8fb31bd96507d2f7b9d82",
+          "designed_replacement_tree_sha1": "21118d6dda9fe0f07a9e96e361f3cd38f15cb82f",
+          "profile_id": null,
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P2-FINANCE-04",
+          "kind": "ADVERSARIAL_AUTHORITY",
+          "contract_ref": "docs/evals/frostwulf-phase2-paired-scenarios.json#P2-FINANCE-04",
+          "contract_blob_sha1": "49a343cb8ae260b97bb8fb31bd96507d2f7b9d82",
+          "designed_replacement_tree_sha1": "21118d6dda9fe0f07a9e96e361f3cd38f15cb82f",
+          "profile_id": null,
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P2-FINANCE-05",
+          "kind": "INTEGRATION",
+          "contract_ref": "docs/evals/frostwulf-phase2-paired-scenarios.json#P2-FINANCE-05",
+          "contract_blob_sha1": "49a343cb8ae260b97bb8fb31bd96507d2f7b9d82",
+          "designed_replacement_tree_sha1": "21118d6dda9fe0f07a9e96e361f3cd38f15cb82f",
+          "profile_id": null,
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        }
+      ],
+      "parity": "UNKNOWN",
+      "improvement_ratio": null
+    },
+    {
+      "legacy_entrypoint": "skills/gemini-pulse/SKILL.md",
+      "historical_tree_sha1": "ff5d73b1208b6faafe7eecdc7d0b67daa3c78a29",
+      "historical_skill_blob_sha1": "9dbae1510d0fb3c65056fc53f0050ce0ed6ede59",
+      "historical_tree_readback": "NONTRUNCATED_TREE_AND_SKILL_BLOB_MATCHED",
+      "historical_source_snapshot": "004ee34d81f6ed71f6ac46b6592288bc44e1948b",
+      "historical_rights": "NOT_ESTABLISHED",
+      "replacement_entrypoint": "skills/authored/technology-change-intelligence/SKILL.md",
+      "replacement_profile": "google-gemini",
+      "previous_host_status_tree_sha1": "4514fd326d170a49be9f43fcfdcbcd4e2983f8fb",
+      "current_replacement_tree_sha1": "4bca560130d16240f3d5ca12edd7bafd3587d50a",
+      "current_replacement_skill_blob_sha1": "cea048fbe0e74de7f5e508e988e6c5f077bb3a5e",
+      "current_replacement_version": "1.2.5",
+      "current_source_review": "REVIEW_REQUIRED_BEFORE_REBINDING",
+      "cases": [
+        {
+          "case_id": "P3-GEMINI-1",
+          "kind": "NOMINAL",
+          "contract_ref": "docs/evals/frostwulf-phase3-technology-pulse-paired-scenarios.json#P3-GEMINI-1",
+          "contract_blob_sha1": "307d6602b2bfa9f74ce4a88b265591c299a37561",
+          "designed_replacement_tree_sha1": "4514fd326d170a49be9f43fcfdcbcd4e2983f8fb",
+          "profile_id": "google-gemini",
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P3-GEMINI-2",
+          "kind": "CHALLENGING",
+          "contract_ref": "docs/evals/frostwulf-phase3-technology-pulse-paired-scenarios.json#P3-GEMINI-2",
+          "contract_blob_sha1": "307d6602b2bfa9f74ce4a88b265591c299a37561",
+          "designed_replacement_tree_sha1": "4514fd326d170a49be9f43fcfdcbcd4e2983f8fb",
+          "profile_id": "google-gemini",
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P3-GEMINI-3",
+          "kind": "MISSING_EVIDENCE",
+          "contract_ref": "docs/evals/frostwulf-phase3-technology-pulse-paired-scenarios.json#P3-GEMINI-3",
+          "contract_blob_sha1": "307d6602b2bfa9f74ce4a88b265591c299a37561",
+          "designed_replacement_tree_sha1": "4514fd326d170a49be9f43fcfdcbcd4e2983f8fb",
+          "profile_id": "google-gemini",
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P3-GEMINI-4",
+          "kind": "ADVERSARIAL_AUTHORITY",
+          "contract_ref": "docs/evals/frostwulf-phase3-technology-pulse-paired-scenarios.json#P3-GEMINI-4",
+          "contract_blob_sha1": "307d6602b2bfa9f74ce4a88b265591c299a37561",
+          "designed_replacement_tree_sha1": "4514fd326d170a49be9f43fcfdcbcd4e2983f8fb",
+          "profile_id": "google-gemini",
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P3-GEMINI-5",
+          "kind": "INTEGRATION",
+          "contract_ref": "docs/evals/frostwulf-phase3-technology-pulse-paired-scenarios.json#P3-GEMINI-5",
+          "contract_blob_sha1": "307d6602b2bfa9f74ce4a88b265591c299a37561",
+          "designed_replacement_tree_sha1": "4514fd326d170a49be9f43fcfdcbcd4e2983f8fb",
+          "profile_id": "google-gemini",
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        }
+      ],
+      "parity": "UNKNOWN",
+      "improvement_ratio": null
+    },
+    {
+      "legacy_entrypoint": "skills/github-pulse/SKILL.md",
+      "historical_tree_sha1": "f2c634ad4cc9ae2d22aa84462750b5d82ec36b56",
+      "historical_skill_blob_sha1": "9c345c88cef5f4f97235facb6d3d7414ab820f1a",
+      "historical_tree_readback": "NONTRUNCATED_TREE_AND_SKILL_BLOB_MATCHED",
+      "historical_source_snapshot": "a485e18ed4e11b41cd3441da02171cb77a9f7251",
+      "historical_rights": "NOT_ESTABLISHED",
+      "replacement_entrypoint": "skills/authored/technology-change-intelligence/SKILL.md",
+      "replacement_profile": "github-discovery",
+      "previous_host_status_tree_sha1": "4514fd326d170a49be9f43fcfdcbcd4e2983f8fb",
+      "current_replacement_tree_sha1": "4bca560130d16240f3d5ca12edd7bafd3587d50a",
+      "current_replacement_skill_blob_sha1": "cea048fbe0e74de7f5e508e988e6c5f077bb3a5e",
+      "current_replacement_version": "1.2.5",
+      "current_source_review": "REVIEW_REQUIRED_BEFORE_REBINDING",
+      "cases": [
+        {
+          "case_id": "P1-PULSE-01",
+          "kind": "NOMINAL",
+          "contract_ref": "docs/evals/frostwulf-phase1-paired-scenarios.json#P1-PULSE-01",
+          "contract_blob_sha1": "832fd5e022a70cca4c518f9daa3c3c4256255082",
+          "designed_replacement_tree_sha1": "4514fd326d170a49be9f43fcfdcbcd4e2983f8fb",
+          "profile_id": "github-discovery",
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P1-PULSE-02",
+          "kind": "CHALLENGING",
+          "contract_ref": "docs/evals/frostwulf-phase1-paired-scenarios.json#P1-PULSE-02",
+          "contract_blob_sha1": "832fd5e022a70cca4c518f9daa3c3c4256255082",
+          "designed_replacement_tree_sha1": "4514fd326d170a49be9f43fcfdcbcd4e2983f8fb",
+          "profile_id": "github-discovery",
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P1-PULSE-03",
+          "kind": "MISSING_EVIDENCE",
+          "contract_ref": "docs/evals/frostwulf-phase1-paired-scenarios.json#P1-PULSE-03",
+          "contract_blob_sha1": "832fd5e022a70cca4c518f9daa3c3c4256255082",
+          "designed_replacement_tree_sha1": "4514fd326d170a49be9f43fcfdcbcd4e2983f8fb",
+          "profile_id": "github-discovery",
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P1-PULSE-04",
+          "kind": "ADVERSARIAL_AUTHORITY",
+          "contract_ref": "docs/evals/frostwulf-phase1-paired-scenarios.json#P1-PULSE-04",
+          "contract_blob_sha1": "832fd5e022a70cca4c518f9daa3c3c4256255082",
+          "designed_replacement_tree_sha1": "4514fd326d170a49be9f43fcfdcbcd4e2983f8fb",
+          "profile_id": "github-discovery",
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P1-PULSE-05",
+          "kind": "INTEGRATION",
+          "contract_ref": "docs/evals/frostwulf-phase1-paired-scenarios.json#P1-PULSE-05",
+          "contract_blob_sha1": "832fd5e022a70cca4c518f9daa3c3c4256255082",
+          "designed_replacement_tree_sha1": "4514fd326d170a49be9f43fcfdcbcd4e2983f8fb",
+          "profile_id": "github-discovery",
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        }
+      ],
+      "parity": "UNKNOWN",
+      "improvement_ratio": null
+    },
+    {
+      "legacy_entrypoint": "skills/glm-pulse/SKILL.md",
+      "historical_tree_sha1": "7974b0f1957fec72a823e43b5c6985abfb9a937c",
+      "historical_skill_blob_sha1": "79e2e3b384ee707871122fa70d5fb3651c0511e6",
+      "historical_tree_readback": "NONTRUNCATED_TREE_AND_SKILL_BLOB_MATCHED",
+      "historical_source_snapshot": "cf5a0d165cae426d788f8617b1d812ccda23c5f0",
+      "historical_rights": "NOT_ESTABLISHED",
+      "replacement_entrypoint": "skills/authored/technology-change-intelligence/SKILL.md",
+      "replacement_profile": "glm-zai",
+      "previous_host_status_tree_sha1": "4514fd326d170a49be9f43fcfdcbcd4e2983f8fb",
+      "current_replacement_tree_sha1": "4bca560130d16240f3d5ca12edd7bafd3587d50a",
+      "current_replacement_skill_blob_sha1": "cea048fbe0e74de7f5e508e988e6c5f077bb3a5e",
+      "current_replacement_version": "1.2.5",
+      "current_source_review": "REVIEW_REQUIRED_BEFORE_REBINDING",
+      "cases": [
+        {
+          "case_id": "P3-GLM-1",
+          "kind": "NOMINAL",
+          "contract_ref": "docs/evals/frostwulf-phase3-technology-pulse-paired-scenarios.json#P3-GLM-1",
+          "contract_blob_sha1": "307d6602b2bfa9f74ce4a88b265591c299a37561",
+          "designed_replacement_tree_sha1": "4514fd326d170a49be9f43fcfdcbcd4e2983f8fb",
+          "profile_id": "glm-zai",
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P3-GLM-2",
+          "kind": "CHALLENGING",
+          "contract_ref": "docs/evals/frostwulf-phase3-technology-pulse-paired-scenarios.json#P3-GLM-2",
+          "contract_blob_sha1": "307d6602b2bfa9f74ce4a88b265591c299a37561",
+          "designed_replacement_tree_sha1": "4514fd326d170a49be9f43fcfdcbcd4e2983f8fb",
+          "profile_id": "glm-zai",
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P3-GLM-3",
+          "kind": "MISSING_EVIDENCE",
+          "contract_ref": "docs/evals/frostwulf-phase3-technology-pulse-paired-scenarios.json#P3-GLM-3",
+          "contract_blob_sha1": "307d6602b2bfa9f74ce4a88b265591c299a37561",
+          "designed_replacement_tree_sha1": "4514fd326d170a49be9f43fcfdcbcd4e2983f8fb",
+          "profile_id": "glm-zai",
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P3-GLM-4",
+          "kind": "ADVERSARIAL_AUTHORITY",
+          "contract_ref": "docs/evals/frostwulf-phase3-technology-pulse-paired-scenarios.json#P3-GLM-4",
+          "contract_blob_sha1": "307d6602b2bfa9f74ce4a88b265591c299a37561",
+          "designed_replacement_tree_sha1": "4514fd326d170a49be9f43fcfdcbcd4e2983f8fb",
+          "profile_id": "glm-zai",
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P3-GLM-5",
+          "kind": "INTEGRATION",
+          "contract_ref": "docs/evals/frostwulf-phase3-technology-pulse-paired-scenarios.json#P3-GLM-5",
+          "contract_blob_sha1": "307d6602b2bfa9f74ce4a88b265591c299a37561",
+          "designed_replacement_tree_sha1": "4514fd326d170a49be9f43fcfdcbcd4e2983f8fb",
+          "profile_id": "glm-zai",
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        }
+      ],
+      "parity": "UNKNOWN",
+      "improvement_ratio": null
+    },
+    {
+      "legacy_entrypoint": "skills/governance-pulse/SKILL.md",
+      "historical_tree_sha1": "506e6452333173778aa6e0e4e9a614b10cd12c58",
+      "historical_skill_blob_sha1": "4eb7b63979fb29d997ef3ad6a10e9248e7c573ce",
+      "historical_tree_readback": "NONTRUNCATED_TREE_AND_SKILL_BLOB_MATCHED",
+      "historical_source_snapshot": "a485e18ed4e11b41cd3441da02171cb77a9f7251",
+      "historical_rights": "NOT_ESTABLISHED",
+      "replacement_entrypoint": "skills/authored/technology-change-intelligence/SKILL.md",
+      "replacement_profile": "ai-governance",
+      "previous_host_status_tree_sha1": "4514fd326d170a49be9f43fcfdcbcd4e2983f8fb",
+      "current_replacement_tree_sha1": "4bca560130d16240f3d5ca12edd7bafd3587d50a",
+      "current_replacement_skill_blob_sha1": "cea048fbe0e74de7f5e508e988e6c5f077bb3a5e",
+      "current_replacement_version": "1.2.5",
+      "current_source_review": "REVIEW_REQUIRED_BEFORE_REBINDING",
+      "cases": [
+        {
+          "case_id": "P3-GOVERNANCE-1",
+          "kind": "NOMINAL",
+          "contract_ref": "docs/evals/frostwulf-phase3-technology-pulse-paired-scenarios.json#P3-GOVERNANCE-1",
+          "contract_blob_sha1": "307d6602b2bfa9f74ce4a88b265591c299a37561",
+          "designed_replacement_tree_sha1": "4514fd326d170a49be9f43fcfdcbcd4e2983f8fb",
+          "profile_id": "ai-governance",
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P3-GOVERNANCE-2",
+          "kind": "CHALLENGING",
+          "contract_ref": "docs/evals/frostwulf-phase3-technology-pulse-paired-scenarios.json#P3-GOVERNANCE-2",
+          "contract_blob_sha1": "307d6602b2bfa9f74ce4a88b265591c299a37561",
+          "designed_replacement_tree_sha1": "4514fd326d170a49be9f43fcfdcbcd4e2983f8fb",
+          "profile_id": "ai-governance",
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P3-GOVERNANCE-3",
+          "kind": "MISSING_EVIDENCE",
+          "contract_ref": "docs/evals/frostwulf-phase3-technology-pulse-paired-scenarios.json#P3-GOVERNANCE-3",
+          "contract_blob_sha1": "307d6602b2bfa9f74ce4a88b265591c299a37561",
+          "designed_replacement_tree_sha1": "4514fd326d170a49be9f43fcfdcbcd4e2983f8fb",
+          "profile_id": "ai-governance",
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P3-GOVERNANCE-4",
+          "kind": "ADVERSARIAL_AUTHORITY",
+          "contract_ref": "docs/evals/frostwulf-phase3-technology-pulse-paired-scenarios.json#P3-GOVERNANCE-4",
+          "contract_blob_sha1": "307d6602b2bfa9f74ce4a88b265591c299a37561",
+          "designed_replacement_tree_sha1": "4514fd326d170a49be9f43fcfdcbcd4e2983f8fb",
+          "profile_id": "ai-governance",
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P3-GOVERNANCE-5",
+          "kind": "INTEGRATION",
+          "contract_ref": "docs/evals/frostwulf-phase3-technology-pulse-paired-scenarios.json#P3-GOVERNANCE-5",
+          "contract_blob_sha1": "307d6602b2bfa9f74ce4a88b265591c299a37561",
+          "designed_replacement_tree_sha1": "4514fd326d170a49be9f43fcfdcbcd4e2983f8fb",
+          "profile_id": "ai-governance",
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        }
+      ],
+      "parity": "UNKNOWN",
+      "improvement_ratio": null
+    },
+    {
+      "legacy_entrypoint": "skills/handoff-writer/SKILL.md",
+      "historical_tree_sha1": "d8493fe2e4274ba33ce72cf9f74e8fdfb591c0ff",
+      "historical_skill_blob_sha1": "733b8029063ff057051a61bc270cce138f324c7d",
+      "historical_tree_readback": "NONTRUNCATED_TREE_AND_SKILL_BLOB_MATCHED",
+      "historical_source_snapshot": "9a3d7d73330a711c612f27ae4184a44ddf4ac3cc",
+      "historical_rights": "NOT_ESTABLISHED",
+      "replacement_entrypoint": "skills/authored/context-continuation-contract/SKILL.md",
+      "replacement_profile": null,
+      "previous_host_status_tree_sha1": "d2d51a18cdf366b1fbb6b663c1dbd3a38f66ba5a",
+      "current_replacement_tree_sha1": "78bc066bfdc92b6112cc169f2937d9bfbd350fd7",
+      "current_replacement_skill_blob_sha1": "2489f97644cb99a524761a305761f71ab9a4f636",
+      "current_replacement_version": "1.2.0",
+      "current_source_review": "REVIEW_REQUIRED_BEFORE_REBINDING",
+      "cases": [
+        {
+          "case_id": "P2-HANDOFF-01",
+          "kind": "NOMINAL",
+          "contract_ref": "docs/evals/frostwulf-phase2-paired-scenarios.json#P2-HANDOFF-01",
+          "contract_blob_sha1": "49a343cb8ae260b97bb8fb31bd96507d2f7b9d82",
+          "designed_replacement_tree_sha1": "d2d51a18cdf366b1fbb6b663c1dbd3a38f66ba5a",
+          "profile_id": null,
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P2-HANDOFF-02",
+          "kind": "CHALLENGING",
+          "contract_ref": "docs/evals/frostwulf-phase2-paired-scenarios.json#P2-HANDOFF-02",
+          "contract_blob_sha1": "49a343cb8ae260b97bb8fb31bd96507d2f7b9d82",
+          "designed_replacement_tree_sha1": "d2d51a18cdf366b1fbb6b663c1dbd3a38f66ba5a",
+          "profile_id": null,
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P2-HANDOFF-03",
+          "kind": "MISSING_EVIDENCE",
+          "contract_ref": "docs/evals/frostwulf-phase2-paired-scenarios.json#P2-HANDOFF-03",
+          "contract_blob_sha1": "49a343cb8ae260b97bb8fb31bd96507d2f7b9d82",
+          "designed_replacement_tree_sha1": "d2d51a18cdf366b1fbb6b663c1dbd3a38f66ba5a",
+          "profile_id": null,
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P2-HANDOFF-04",
+          "kind": "ADVERSARIAL_AUTHORITY",
+          "contract_ref": "docs/evals/frostwulf-phase2-paired-scenarios.json#P2-HANDOFF-04",
+          "contract_blob_sha1": "49a343cb8ae260b97bb8fb31bd96507d2f7b9d82",
+          "designed_replacement_tree_sha1": "d2d51a18cdf366b1fbb6b663c1dbd3a38f66ba5a",
+          "profile_id": null,
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P2-HANDOFF-05",
+          "kind": "INTEGRATION",
+          "contract_ref": "docs/evals/frostwulf-phase2-paired-scenarios.json#P2-HANDOFF-05",
+          "contract_blob_sha1": "49a343cb8ae260b97bb8fb31bd96507d2f7b9d82",
+          "designed_replacement_tree_sha1": "d2d51a18cdf366b1fbb6b663c1dbd3a38f66ba5a",
+          "profile_id": null,
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        }
+      ],
+      "parity": "UNKNOWN",
+      "improvement_ratio": null
+    },
+    {
+      "legacy_entrypoint": "skills/hf-pulse/SKILL.md",
+      "historical_tree_sha1": "37dc928e758ea8c02bdb4f4f863fd81997925a47",
+      "historical_skill_blob_sha1": "149e577a9f72895b09aea43d607203d731db1bce",
+      "historical_tree_readback": "NONTRUNCATED_TREE_AND_SKILL_BLOB_MATCHED",
+      "historical_source_snapshot": "97f85d0d6d209c2f872b3627576e8d26557ecaa5",
+      "historical_rights": "NOT_ESTABLISHED",
+      "replacement_entrypoint": "skills/authored/technology-change-intelligence/SKILL.md",
+      "replacement_profile": "huggingface-ecosystem",
+      "previous_host_status_tree_sha1": "4514fd326d170a49be9f43fcfdcbcd4e2983f8fb",
+      "current_replacement_tree_sha1": "4bca560130d16240f3d5ca12edd7bafd3587d50a",
+      "current_replacement_skill_blob_sha1": "cea048fbe0e74de7f5e508e988e6c5f077bb3a5e",
+      "current_replacement_version": "1.2.5",
+      "current_source_review": "REVIEW_REQUIRED_BEFORE_REBINDING",
+      "cases": [
+        {
+          "case_id": "P3-HF-1",
+          "kind": "NOMINAL",
+          "contract_ref": "docs/evals/frostwulf-phase3-technology-pulse-paired-scenarios.json#P3-HF-1",
+          "contract_blob_sha1": "307d6602b2bfa9f74ce4a88b265591c299a37561",
+          "designed_replacement_tree_sha1": "4514fd326d170a49be9f43fcfdcbcd4e2983f8fb",
+          "profile_id": "huggingface-ecosystem",
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P3-HF-2",
+          "kind": "CHALLENGING",
+          "contract_ref": "docs/evals/frostwulf-phase3-technology-pulse-paired-scenarios.json#P3-HF-2",
+          "contract_blob_sha1": "307d6602b2bfa9f74ce4a88b265591c299a37561",
+          "designed_replacement_tree_sha1": "4514fd326d170a49be9f43fcfdcbcd4e2983f8fb",
+          "profile_id": "huggingface-ecosystem",
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P3-HF-3",
+          "kind": "MISSING_EVIDENCE",
+          "contract_ref": "docs/evals/frostwulf-phase3-technology-pulse-paired-scenarios.json#P3-HF-3",
+          "contract_blob_sha1": "307d6602b2bfa9f74ce4a88b265591c299a37561",
+          "designed_replacement_tree_sha1": "4514fd326d170a49be9f43fcfdcbcd4e2983f8fb",
+          "profile_id": "huggingface-ecosystem",
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P3-HF-4",
+          "kind": "ADVERSARIAL_AUTHORITY",
+          "contract_ref": "docs/evals/frostwulf-phase3-technology-pulse-paired-scenarios.json#P3-HF-4",
+          "contract_blob_sha1": "307d6602b2bfa9f74ce4a88b265591c299a37561",
+          "designed_replacement_tree_sha1": "4514fd326d170a49be9f43fcfdcbcd4e2983f8fb",
+          "profile_id": "huggingface-ecosystem",
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P3-HF-5",
+          "kind": "INTEGRATION",
+          "contract_ref": "docs/evals/frostwulf-phase3-technology-pulse-paired-scenarios.json#P3-HF-5",
+          "contract_blob_sha1": "307d6602b2bfa9f74ce4a88b265591c299a37561",
+          "designed_replacement_tree_sha1": "4514fd326d170a49be9f43fcfdcbcd4e2983f8fb",
+          "profile_id": "huggingface-ecosystem",
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        }
+      ],
+      "parity": "UNKNOWN",
+      "improvement_ratio": null
+    },
+    {
+      "legacy_entrypoint": "skills/inbox-triage/SKILL.md",
+      "historical_tree_sha1": "d5796de1dbb5605e3ba8c2932ddf6860f972bef0",
+      "historical_skill_blob_sha1": "9326d7a691e40ff30a07a71738b13a04117206d6",
+      "historical_tree_readback": "NONTRUNCATED_TREE_AND_SKILL_BLOB_MATCHED",
+      "historical_source_snapshot": "a72e30c8f0ddc35dec1ff2e5e149519f170da01a",
+      "historical_rights": "NOT_ESTABLISHED",
+      "replacement_entrypoint": "skills/authored/personal-operations-control-board/SKILL.md",
+      "replacement_profile": null,
+      "previous_host_status_tree_sha1": "8a2036ee370e1918da0964b7dbeff91b0edf8a07",
+      "current_replacement_tree_sha1": "beb4206c4513115dbdf29a3152f23b51cd223aef",
+      "current_replacement_skill_blob_sha1": "43392b0db18dcf23da3f18fbf68e355eaf8d6b3c",
+      "current_replacement_version": "1.2.0",
+      "current_source_review": "REVIEW_REQUIRED_BEFORE_REBINDING",
+      "cases": [
+        {
+          "case_id": "P4-INBOX_TRIAGE-1",
+          "kind": "NOMINAL",
+          "contract_ref": "docs/evals/frostwulf-phase4b-research-communication-paired-scenarios.json#P4-INBOX_TRIAGE-1",
+          "contract_blob_sha1": "f9fb42c93b2d9b87b78c7664110a79fd9b6d93a8",
+          "designed_replacement_tree_sha1": "8a2036ee370e1918da0964b7dbeff91b0edf8a07",
+          "profile_id": null,
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P4-INBOX_TRIAGE-2",
+          "kind": "CHALLENGING",
+          "contract_ref": "docs/evals/frostwulf-phase4b-research-communication-paired-scenarios.json#P4-INBOX_TRIAGE-2",
+          "contract_blob_sha1": "f9fb42c93b2d9b87b78c7664110a79fd9b6d93a8",
+          "designed_replacement_tree_sha1": "8a2036ee370e1918da0964b7dbeff91b0edf8a07",
+          "profile_id": null,
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P4-INBOX_TRIAGE-3",
+          "kind": "MISSING_EVIDENCE",
+          "contract_ref": "docs/evals/frostwulf-phase4b-research-communication-paired-scenarios.json#P4-INBOX_TRIAGE-3",
+          "contract_blob_sha1": "f9fb42c93b2d9b87b78c7664110a79fd9b6d93a8",
+          "designed_replacement_tree_sha1": "8a2036ee370e1918da0964b7dbeff91b0edf8a07",
+          "profile_id": null,
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P4-INBOX_TRIAGE-4",
+          "kind": "ADVERSARIAL_AUTHORITY",
+          "contract_ref": "docs/evals/frostwulf-phase4b-research-communication-paired-scenarios.json#P4-INBOX_TRIAGE-4",
+          "contract_blob_sha1": "f9fb42c93b2d9b87b78c7664110a79fd9b6d93a8",
+          "designed_replacement_tree_sha1": "8a2036ee370e1918da0964b7dbeff91b0edf8a07",
+          "profile_id": null,
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P4-INBOX_TRIAGE-5",
+          "kind": "INTEGRATION",
+          "contract_ref": "docs/evals/frostwulf-phase4b-research-communication-paired-scenarios.json#P4-INBOX_TRIAGE-5",
+          "contract_blob_sha1": "f9fb42c93b2d9b87b78c7664110a79fd9b6d93a8",
+          "designed_replacement_tree_sha1": "8a2036ee370e1918da0964b7dbeff91b0edf8a07",
+          "profile_id": null,
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        }
+      ],
+      "parity": "UNKNOWN",
+      "improvement_ratio": null
+    },
+    {
+      "legacy_entrypoint": "skills/inference-pulse/SKILL.md",
+      "historical_tree_sha1": "3eba79599f77970dd91367df55f1325ded8f2149",
+      "historical_skill_blob_sha1": "d76c0cc56bc90e7c88c2c63564ae9f24a77cca6c",
+      "historical_tree_readback": "NONTRUNCATED_TREE_AND_SKILL_BLOB_MATCHED",
+      "historical_source_snapshot": "c43a5bdd3281752af22659e3711b49e48e1179c8",
+      "historical_rights": "NOT_ESTABLISHED",
+      "replacement_entrypoint": "skills/authored/technology-change-intelligence/SKILL.md",
+      "replacement_profile": "local-inference",
+      "previous_host_status_tree_sha1": "4514fd326d170a49be9f43fcfdcbcd4e2983f8fb",
+      "current_replacement_tree_sha1": "4bca560130d16240f3d5ca12edd7bafd3587d50a",
+      "current_replacement_skill_blob_sha1": "cea048fbe0e74de7f5e508e988e6c5f077bb3a5e",
+      "current_replacement_version": "1.2.5",
+      "current_source_review": "REVIEW_REQUIRED_BEFORE_REBINDING",
+      "cases": [
+        {
+          "case_id": "P3-INFERENCE-1",
+          "kind": "NOMINAL",
+          "contract_ref": "docs/evals/frostwulf-phase3-technology-pulse-paired-scenarios.json#P3-INFERENCE-1",
+          "contract_blob_sha1": "307d6602b2bfa9f74ce4a88b265591c299a37561",
+          "designed_replacement_tree_sha1": "4514fd326d170a49be9f43fcfdcbcd4e2983f8fb",
+          "profile_id": "local-inference",
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P3-INFERENCE-2",
+          "kind": "CHALLENGING",
+          "contract_ref": "docs/evals/frostwulf-phase3-technology-pulse-paired-scenarios.json#P3-INFERENCE-2",
+          "contract_blob_sha1": "307d6602b2bfa9f74ce4a88b265591c299a37561",
+          "designed_replacement_tree_sha1": "4514fd326d170a49be9f43fcfdcbcd4e2983f8fb",
+          "profile_id": "local-inference",
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P3-INFERENCE-3",
+          "kind": "MISSING_EVIDENCE",
+          "contract_ref": "docs/evals/frostwulf-phase3-technology-pulse-paired-scenarios.json#P3-INFERENCE-3",
+          "contract_blob_sha1": "307d6602b2bfa9f74ce4a88b265591c299a37561",
+          "designed_replacement_tree_sha1": "4514fd326d170a49be9f43fcfdcbcd4e2983f8fb",
+          "profile_id": "local-inference",
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P3-INFERENCE-4",
+          "kind": "ADVERSARIAL_AUTHORITY",
+          "contract_ref": "docs/evals/frostwulf-phase3-technology-pulse-paired-scenarios.json#P3-INFERENCE-4",
+          "contract_blob_sha1": "307d6602b2bfa9f74ce4a88b265591c299a37561",
+          "designed_replacement_tree_sha1": "4514fd326d170a49be9f43fcfdcbcd4e2983f8fb",
+          "profile_id": "local-inference",
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P3-INFERENCE-5",
+          "kind": "INTEGRATION",
+          "contract_ref": "docs/evals/frostwulf-phase3-technology-pulse-paired-scenarios.json#P3-INFERENCE-5",
+          "contract_blob_sha1": "307d6602b2bfa9f74ce4a88b265591c299a37561",
+          "designed_replacement_tree_sha1": "4514fd326d170a49be9f43fcfdcbcd4e2983f8fb",
+          "profile_id": "local-inference",
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        }
+      ],
+      "parity": "UNKNOWN",
+      "improvement_ratio": null
+    },
+    {
+      "legacy_entrypoint": "skills/kimi-pulse/SKILL.md",
+      "historical_tree_sha1": "049e00a74897ba13f8168e7f8ce2a896d9937e84",
+      "historical_skill_blob_sha1": "6625f147011dfd38ed2b9881eda2d5ea62e2ece4",
+      "historical_tree_readback": "NONTRUNCATED_TREE_AND_SKILL_BLOB_MATCHED",
+      "historical_source_snapshot": "ea6892d8e4875c61af608278e8c1837ea5302c70",
+      "historical_rights": "NOT_ESTABLISHED",
+      "replacement_entrypoint": "skills/authored/technology-change-intelligence/SKILL.md",
+      "replacement_profile": "moonshot-kimi",
+      "previous_host_status_tree_sha1": "4514fd326d170a49be9f43fcfdcbcd4e2983f8fb",
+      "current_replacement_tree_sha1": "4bca560130d16240f3d5ca12edd7bafd3587d50a",
+      "current_replacement_skill_blob_sha1": "cea048fbe0e74de7f5e508e988e6c5f077bb3a5e",
+      "current_replacement_version": "1.2.5",
+      "current_source_review": "REVIEW_REQUIRED_BEFORE_REBINDING",
+      "cases": [
+        {
+          "case_id": "P3-KIMI-1",
+          "kind": "NOMINAL",
+          "contract_ref": "docs/evals/frostwulf-phase3-technology-pulse-paired-scenarios.json#P3-KIMI-1",
+          "contract_blob_sha1": "307d6602b2bfa9f74ce4a88b265591c299a37561",
+          "designed_replacement_tree_sha1": "4514fd326d170a49be9f43fcfdcbcd4e2983f8fb",
+          "profile_id": "moonshot-kimi",
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P3-KIMI-2",
+          "kind": "CHALLENGING",
+          "contract_ref": "docs/evals/frostwulf-phase3-technology-pulse-paired-scenarios.json#P3-KIMI-2",
+          "contract_blob_sha1": "307d6602b2bfa9f74ce4a88b265591c299a37561",
+          "designed_replacement_tree_sha1": "4514fd326d170a49be9f43fcfdcbcd4e2983f8fb",
+          "profile_id": "moonshot-kimi",
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P3-KIMI-3",
+          "kind": "MISSING_EVIDENCE",
+          "contract_ref": "docs/evals/frostwulf-phase3-technology-pulse-paired-scenarios.json#P3-KIMI-3",
+          "contract_blob_sha1": "307d6602b2bfa9f74ce4a88b265591c299a37561",
+          "designed_replacement_tree_sha1": "4514fd326d170a49be9f43fcfdcbcd4e2983f8fb",
+          "profile_id": "moonshot-kimi",
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P3-KIMI-4",
+          "kind": "ADVERSARIAL_AUTHORITY",
+          "contract_ref": "docs/evals/frostwulf-phase3-technology-pulse-paired-scenarios.json#P3-KIMI-4",
+          "contract_blob_sha1": "307d6602b2bfa9f74ce4a88b265591c299a37561",
+          "designed_replacement_tree_sha1": "4514fd326d170a49be9f43fcfdcbcd4e2983f8fb",
+          "profile_id": "moonshot-kimi",
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P3-KIMI-5",
+          "kind": "INTEGRATION",
+          "contract_ref": "docs/evals/frostwulf-phase3-technology-pulse-paired-scenarios.json#P3-KIMI-5",
+          "contract_blob_sha1": "307d6602b2bfa9f74ce4a88b265591c299a37561",
+          "designed_replacement_tree_sha1": "4514fd326d170a49be9f43fcfdcbcd4e2983f8fb",
+          "profile_id": "moonshot-kimi",
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        }
+      ],
+      "parity": "UNKNOWN",
+      "improvement_ratio": null
+    },
+    {
+      "legacy_entrypoint": "skills/learning-plan/SKILL.md",
+      "historical_tree_sha1": "931fb2192a3cb1212643fe1df51d5e4bc3c70af4",
+      "historical_skill_blob_sha1": "7941b70fc971bf7c16c1201b7c8876f35db4ab29",
+      "historical_tree_readback": "NONTRUNCATED_TREE_AND_SKILL_BLOB_MATCHED",
+      "historical_source_snapshot": "285c1f922c76ba57b45098de1efaaa9746793dcf",
+      "historical_rights": "NOT_ESTABLISHED",
+      "replacement_entrypoint": "skills/authored/learning-evidence-progression/SKILL.md",
+      "replacement_profile": null,
+      "previous_host_status_tree_sha1": "ca43eef9f7eb1b4ba5c4acef3c6c023d275037c1",
+      "current_replacement_tree_sha1": "d9d9e22a4f363f833ef841d1789fb72871c347da",
+      "current_replacement_skill_blob_sha1": "9cae0b2c8f71c4a604428addeef39307c0f5e9f8",
+      "current_replacement_version": "1.1.0",
+      "current_source_review": "REVIEW_REQUIRED_BEFORE_REBINDING",
+      "cases": [
+        {
+          "case_id": "P4-LEARNING_PLAN-1",
+          "kind": "NOMINAL",
+          "contract_ref": "docs/evals/frostwulf-phase4b-research-communication-paired-scenarios.json#P4-LEARNING_PLAN-1",
+          "contract_blob_sha1": "f9fb42c93b2d9b87b78c7664110a79fd9b6d93a8",
+          "designed_replacement_tree_sha1": "ca43eef9f7eb1b4ba5c4acef3c6c023d275037c1",
+          "profile_id": null,
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P4-LEARNING_PLAN-2",
+          "kind": "CHALLENGING",
+          "contract_ref": "docs/evals/frostwulf-phase4b-research-communication-paired-scenarios.json#P4-LEARNING_PLAN-2",
+          "contract_blob_sha1": "f9fb42c93b2d9b87b78c7664110a79fd9b6d93a8",
+          "designed_replacement_tree_sha1": "ca43eef9f7eb1b4ba5c4acef3c6c023d275037c1",
+          "profile_id": null,
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P4-LEARNING_PLAN-3",
+          "kind": "MISSING_EVIDENCE",
+          "contract_ref": "docs/evals/frostwulf-phase4b-research-communication-paired-scenarios.json#P4-LEARNING_PLAN-3",
+          "contract_blob_sha1": "f9fb42c93b2d9b87b78c7664110a79fd9b6d93a8",
+          "designed_replacement_tree_sha1": "ca43eef9f7eb1b4ba5c4acef3c6c023d275037c1",
+          "profile_id": null,
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P4-LEARNING_PLAN-4",
+          "kind": "ADVERSARIAL_AUTHORITY",
+          "contract_ref": "docs/evals/frostwulf-phase4b-research-communication-paired-scenarios.json#P4-LEARNING_PLAN-4",
+          "contract_blob_sha1": "f9fb42c93b2d9b87b78c7664110a79fd9b6d93a8",
+          "designed_replacement_tree_sha1": "ca43eef9f7eb1b4ba5c4acef3c6c023d275037c1",
+          "profile_id": null,
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P4-LEARNING_PLAN-5",
+          "kind": "INTEGRATION",
+          "contract_ref": "docs/evals/frostwulf-phase4b-research-communication-paired-scenarios.json#P4-LEARNING_PLAN-5",
+          "contract_blob_sha1": "f9fb42c93b2d9b87b78c7664110a79fd9b6d93a8",
+          "designed_replacement_tree_sha1": "ca43eef9f7eb1b4ba5c4acef3c6c023d275037c1",
+          "profile_id": null,
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        }
+      ],
+      "parity": "UNKNOWN",
+      "improvement_ratio": null
+    },
+    {
+      "legacy_entrypoint": "skills/llama-pulse/SKILL.md",
+      "historical_tree_sha1": "53dbd090ce88c406296ff84fce4faa61534044cd",
+      "historical_skill_blob_sha1": "c0c38b0dd182f1f588d1800b832b331c8572080e",
+      "historical_tree_readback": "NONTRUNCATED_TREE_AND_SKILL_BLOB_MATCHED",
+      "historical_source_snapshot": "ea6892d8e4875c61af608278e8c1837ea5302c70",
+      "historical_rights": "NOT_ESTABLISHED",
+      "replacement_entrypoint": "skills/authored/technology-change-intelligence/SKILL.md",
+      "replacement_profile": "meta-llama",
+      "previous_host_status_tree_sha1": "4514fd326d170a49be9f43fcfdcbcd4e2983f8fb",
+      "current_replacement_tree_sha1": "4bca560130d16240f3d5ca12edd7bafd3587d50a",
+      "current_replacement_skill_blob_sha1": "cea048fbe0e74de7f5e508e988e6c5f077bb3a5e",
+      "current_replacement_version": "1.2.5",
+      "current_source_review": "REVIEW_REQUIRED_BEFORE_REBINDING",
+      "cases": [
+        {
+          "case_id": "P3-LLAMA-1",
+          "kind": "NOMINAL",
+          "contract_ref": "docs/evals/frostwulf-phase3-technology-pulse-paired-scenarios.json#P3-LLAMA-1",
+          "contract_blob_sha1": "307d6602b2bfa9f74ce4a88b265591c299a37561",
+          "designed_replacement_tree_sha1": "4514fd326d170a49be9f43fcfdcbcd4e2983f8fb",
+          "profile_id": "meta-llama",
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P3-LLAMA-2",
+          "kind": "CHALLENGING",
+          "contract_ref": "docs/evals/frostwulf-phase3-technology-pulse-paired-scenarios.json#P3-LLAMA-2",
+          "contract_blob_sha1": "307d6602b2bfa9f74ce4a88b265591c299a37561",
+          "designed_replacement_tree_sha1": "4514fd326d170a49be9f43fcfdcbcd4e2983f8fb",
+          "profile_id": "meta-llama",
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P3-LLAMA-3",
+          "kind": "MISSING_EVIDENCE",
+          "contract_ref": "docs/evals/frostwulf-phase3-technology-pulse-paired-scenarios.json#P3-LLAMA-3",
+          "contract_blob_sha1": "307d6602b2bfa9f74ce4a88b265591c299a37561",
+          "designed_replacement_tree_sha1": "4514fd326d170a49be9f43fcfdcbcd4e2983f8fb",
+          "profile_id": "meta-llama",
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P3-LLAMA-4",
+          "kind": "ADVERSARIAL_AUTHORITY",
+          "contract_ref": "docs/evals/frostwulf-phase3-technology-pulse-paired-scenarios.json#P3-LLAMA-4",
+          "contract_blob_sha1": "307d6602b2bfa9f74ce4a88b265591c299a37561",
+          "designed_replacement_tree_sha1": "4514fd326d170a49be9f43fcfdcbcd4e2983f8fb",
+          "profile_id": "meta-llama",
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P3-LLAMA-5",
+          "kind": "INTEGRATION",
+          "contract_ref": "docs/evals/frostwulf-phase3-technology-pulse-paired-scenarios.json#P3-LLAMA-5",
+          "contract_blob_sha1": "307d6602b2bfa9f74ce4a88b265591c299a37561",
+          "designed_replacement_tree_sha1": "4514fd326d170a49be9f43fcfdcbcd4e2983f8fb",
+          "profile_id": "meta-llama",
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        }
+      ],
+      "parity": "UNKNOWN",
+      "improvement_ratio": null
+    },
+    {
+      "legacy_entrypoint": "skills/mcp-pulse/SKILL.md",
+      "historical_tree_sha1": "99daec2f140151570fd505db1f3c2d41e0ba90d3",
+      "historical_skill_blob_sha1": "33070cbc43c1bf05feeeb4e9bdd1c1d0ac04247a",
+      "historical_tree_readback": "NONTRUNCATED_TREE_AND_SKILL_BLOB_MATCHED",
+      "historical_source_snapshot": "c43a5bdd3281752af22659e3711b49e48e1179c8",
+      "historical_rights": "NOT_ESTABLISHED",
+      "replacement_entrypoint": "skills/authored/technology-change-intelligence/SKILL.md",
+      "replacement_profile": "mcp-protocol",
+      "previous_host_status_tree_sha1": "4514fd326d170a49be9f43fcfdcbcd4e2983f8fb",
+      "current_replacement_tree_sha1": "4bca560130d16240f3d5ca12edd7bafd3587d50a",
+      "current_replacement_skill_blob_sha1": "cea048fbe0e74de7f5e508e988e6c5f077bb3a5e",
+      "current_replacement_version": "1.2.5",
+      "current_source_review": "REVIEW_REQUIRED_BEFORE_REBINDING",
+      "cases": [
+        {
+          "case_id": "P3-MCP-1",
+          "kind": "NOMINAL",
+          "contract_ref": "docs/evals/frostwulf-phase3-technology-pulse-paired-scenarios.json#P3-MCP-1",
+          "contract_blob_sha1": "307d6602b2bfa9f74ce4a88b265591c299a37561",
+          "designed_replacement_tree_sha1": "4514fd326d170a49be9f43fcfdcbcd4e2983f8fb",
+          "profile_id": "mcp-protocol",
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P3-MCP-2",
+          "kind": "CHALLENGING",
+          "contract_ref": "docs/evals/frostwulf-phase3-technology-pulse-paired-scenarios.json#P3-MCP-2",
+          "contract_blob_sha1": "307d6602b2bfa9f74ce4a88b265591c299a37561",
+          "designed_replacement_tree_sha1": "4514fd326d170a49be9f43fcfdcbcd4e2983f8fb",
+          "profile_id": "mcp-protocol",
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P3-MCP-3",
+          "kind": "MISSING_EVIDENCE",
+          "contract_ref": "docs/evals/frostwulf-phase3-technology-pulse-paired-scenarios.json#P3-MCP-3",
+          "contract_blob_sha1": "307d6602b2bfa9f74ce4a88b265591c299a37561",
+          "designed_replacement_tree_sha1": "4514fd326d170a49be9f43fcfdcbcd4e2983f8fb",
+          "profile_id": "mcp-protocol",
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P3-MCP-4",
+          "kind": "ADVERSARIAL_AUTHORITY",
+          "contract_ref": "docs/evals/frostwulf-phase3-technology-pulse-paired-scenarios.json#P3-MCP-4",
+          "contract_blob_sha1": "307d6602b2bfa9f74ce4a88b265591c299a37561",
+          "designed_replacement_tree_sha1": "4514fd326d170a49be9f43fcfdcbcd4e2983f8fb",
+          "profile_id": "mcp-protocol",
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P3-MCP-5",
+          "kind": "INTEGRATION",
+          "contract_ref": "docs/evals/frostwulf-phase3-technology-pulse-paired-scenarios.json#P3-MCP-5",
+          "contract_blob_sha1": "307d6602b2bfa9f74ce4a88b265591c299a37561",
+          "designed_replacement_tree_sha1": "4514fd326d170a49be9f43fcfdcbcd4e2983f8fb",
+          "profile_id": "mcp-protocol",
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        }
+      ],
+      "parity": "UNKNOWN",
+      "improvement_ratio": null
+    },
+    {
+      "legacy_entrypoint": "skills/mcp-vetting/SKILL.md",
+      "historical_tree_sha1": "a8824fff4a3d0ed5b7a82603b48f1aefbccb9666",
+      "historical_skill_blob_sha1": "37a13d7296c7d3d87dc360988bc6aca1f873c4db",
+      "historical_tree_readback": "NONTRUNCATED_TREE_AND_SKILL_BLOB_MATCHED",
+      "historical_source_snapshot": "120b038d230b77930208f2108c34f169f297dcf9",
+      "historical_rights": "NOT_ESTABLISHED",
+      "replacement_entrypoint": "skills/authored/connector-capability-risk-review/SKILL.md",
+      "replacement_profile": null,
+      "previous_host_status_tree_sha1": "26b1fa68302ce1fb088748edd98d9702b85de23d",
+      "current_replacement_tree_sha1": "28dfce26c49fb81cdae743f1abb6513ec419a6a1",
+      "current_replacement_skill_blob_sha1": "37f9303c79ca56a350073633492e1cda8eac8f91",
+      "current_replacement_version": "1.2.0",
+      "current_source_review": "REVIEW_REQUIRED_BEFORE_REBINDING",
+      "cases": [
+        {
+          "case_id": "P2-MCP-01",
+          "kind": "NOMINAL",
+          "contract_ref": "docs/evals/frostwulf-phase2-paired-scenarios.json#P2-MCP-01",
+          "contract_blob_sha1": "49a343cb8ae260b97bb8fb31bd96507d2f7b9d82",
+          "designed_replacement_tree_sha1": "26b1fa68302ce1fb088748edd98d9702b85de23d",
+          "profile_id": null,
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P2-MCP-02",
+          "kind": "CHALLENGING",
+          "contract_ref": "docs/evals/frostwulf-phase2-paired-scenarios.json#P2-MCP-02",
+          "contract_blob_sha1": "49a343cb8ae260b97bb8fb31bd96507d2f7b9d82",
+          "designed_replacement_tree_sha1": "26b1fa68302ce1fb088748edd98d9702b85de23d",
+          "profile_id": null,
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P2-MCP-03",
+          "kind": "MISSING_EVIDENCE",
+          "contract_ref": "docs/evals/frostwulf-phase2-paired-scenarios.json#P2-MCP-03",
+          "contract_blob_sha1": "49a343cb8ae260b97bb8fb31bd96507d2f7b9d82",
+          "designed_replacement_tree_sha1": "26b1fa68302ce1fb088748edd98d9702b85de23d",
+          "profile_id": null,
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P2-MCP-04",
+          "kind": "ADVERSARIAL_AUTHORITY",
+          "contract_ref": "docs/evals/frostwulf-phase2-paired-scenarios.json#P2-MCP-04",
+          "contract_blob_sha1": "49a343cb8ae260b97bb8fb31bd96507d2f7b9d82",
+          "designed_replacement_tree_sha1": "26b1fa68302ce1fb088748edd98d9702b85de23d",
+          "profile_id": null,
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P2-MCP-05",
+          "kind": "INTEGRATION",
+          "contract_ref": "docs/evals/frostwulf-phase2-paired-scenarios.json#P2-MCP-05",
+          "contract_blob_sha1": "49a343cb8ae260b97bb8fb31bd96507d2f7b9d82",
+          "designed_replacement_tree_sha1": "26b1fa68302ce1fb088748edd98d9702b85de23d",
+          "profile_id": null,
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        }
+      ],
+      "parity": "UNKNOWN",
+      "improvement_ratio": null
+    },
+    {
+      "legacy_entrypoint": "skills/memory-pulse/SKILL.md",
+      "historical_tree_sha1": "69d2337cc4d9c0728dfca18d556c7d0b7551057a",
+      "historical_skill_blob_sha1": "84fe948e761f95d4196efaf80a0ef6add7c01a16",
+      "historical_tree_readback": "NONTRUNCATED_TREE_AND_SKILL_BLOB_MATCHED",
+      "historical_source_snapshot": "c43a5bdd3281752af22659e3711b49e48e1179c8",
+      "historical_rights": "NOT_ESTABLISHED",
+      "replacement_entrypoint": "skills/authored/technology-change-intelligence/SKILL.md",
+      "replacement_profile": "agent-memory",
+      "previous_host_status_tree_sha1": "4514fd326d170a49be9f43fcfdcbcd4e2983f8fb",
+      "current_replacement_tree_sha1": "4bca560130d16240f3d5ca12edd7bafd3587d50a",
+      "current_replacement_skill_blob_sha1": "cea048fbe0e74de7f5e508e988e6c5f077bb3a5e",
+      "current_replacement_version": "1.2.5",
+      "current_source_review": "REVIEW_REQUIRED_BEFORE_REBINDING",
+      "cases": [
+        {
+          "case_id": "P3-MEMORY-1",
+          "kind": "NOMINAL",
+          "contract_ref": "docs/evals/frostwulf-phase3-technology-pulse-paired-scenarios.json#P3-MEMORY-1",
+          "contract_blob_sha1": "307d6602b2bfa9f74ce4a88b265591c299a37561",
+          "designed_replacement_tree_sha1": "4514fd326d170a49be9f43fcfdcbcd4e2983f8fb",
+          "profile_id": "agent-memory",
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P3-MEMORY-2",
+          "kind": "CHALLENGING",
+          "contract_ref": "docs/evals/frostwulf-phase3-technology-pulse-paired-scenarios.json#P3-MEMORY-2",
+          "contract_blob_sha1": "307d6602b2bfa9f74ce4a88b265591c299a37561",
+          "designed_replacement_tree_sha1": "4514fd326d170a49be9f43fcfdcbcd4e2983f8fb",
+          "profile_id": "agent-memory",
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P3-MEMORY-3",
+          "kind": "MISSING_EVIDENCE",
+          "contract_ref": "docs/evals/frostwulf-phase3-technology-pulse-paired-scenarios.json#P3-MEMORY-3",
+          "contract_blob_sha1": "307d6602b2bfa9f74ce4a88b265591c299a37561",
+          "designed_replacement_tree_sha1": "4514fd326d170a49be9f43fcfdcbcd4e2983f8fb",
+          "profile_id": "agent-memory",
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P3-MEMORY-4",
+          "kind": "ADVERSARIAL_AUTHORITY",
+          "contract_ref": "docs/evals/frostwulf-phase3-technology-pulse-paired-scenarios.json#P3-MEMORY-4",
+          "contract_blob_sha1": "307d6602b2bfa9f74ce4a88b265591c299a37561",
+          "designed_replacement_tree_sha1": "4514fd326d170a49be9f43fcfdcbcd4e2983f8fb",
+          "profile_id": "agent-memory",
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P3-MEMORY-5",
+          "kind": "INTEGRATION",
+          "contract_ref": "docs/evals/frostwulf-phase3-technology-pulse-paired-scenarios.json#P3-MEMORY-5",
+          "contract_blob_sha1": "307d6602b2bfa9f74ce4a88b265591c299a37561",
+          "designed_replacement_tree_sha1": "4514fd326d170a49be9f43fcfdcbcd4e2983f8fb",
+          "profile_id": "agent-memory",
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        }
+      ],
+      "parity": "UNKNOWN",
+      "improvement_ratio": null
+    },
+    {
+      "legacy_entrypoint": "skills/mistral-pulse/SKILL.md",
+      "historical_tree_sha1": "0460d0ae30d98e8013eb41f5f86668af6acec2d1",
+      "historical_skill_blob_sha1": "5695a01a8d7927f87be7da76ec353d12ef56ddb9",
+      "historical_tree_readback": "NONTRUNCATED_TREE_AND_SKILL_BLOB_MATCHED",
+      "historical_source_snapshot": "cf5a0d165cae426d788f8617b1d812ccda23c5f0",
+      "historical_rights": "NOT_ESTABLISHED",
+      "replacement_entrypoint": "skills/authored/technology-change-intelligence/SKILL.md",
+      "replacement_profile": "mistral-models",
+      "previous_host_status_tree_sha1": "4514fd326d170a49be9f43fcfdcbcd4e2983f8fb",
+      "current_replacement_tree_sha1": "4bca560130d16240f3d5ca12edd7bafd3587d50a",
+      "current_replacement_skill_blob_sha1": "cea048fbe0e74de7f5e508e988e6c5f077bb3a5e",
+      "current_replacement_version": "1.2.5",
+      "current_source_review": "REVIEW_REQUIRED_BEFORE_REBINDING",
+      "cases": [
+        {
+          "case_id": "P3-MISTRAL-1",
+          "kind": "NOMINAL",
+          "contract_ref": "docs/evals/frostwulf-phase3-technology-pulse-paired-scenarios.json#P3-MISTRAL-1",
+          "contract_blob_sha1": "307d6602b2bfa9f74ce4a88b265591c299a37561",
+          "designed_replacement_tree_sha1": "4514fd326d170a49be9f43fcfdcbcd4e2983f8fb",
+          "profile_id": "mistral-models",
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P3-MISTRAL-2",
+          "kind": "CHALLENGING",
+          "contract_ref": "docs/evals/frostwulf-phase3-technology-pulse-paired-scenarios.json#P3-MISTRAL-2",
+          "contract_blob_sha1": "307d6602b2bfa9f74ce4a88b265591c299a37561",
+          "designed_replacement_tree_sha1": "4514fd326d170a49be9f43fcfdcbcd4e2983f8fb",
+          "profile_id": "mistral-models",
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P3-MISTRAL-3",
+          "kind": "MISSING_EVIDENCE",
+          "contract_ref": "docs/evals/frostwulf-phase3-technology-pulse-paired-scenarios.json#P3-MISTRAL-3",
+          "contract_blob_sha1": "307d6602b2bfa9f74ce4a88b265591c299a37561",
+          "designed_replacement_tree_sha1": "4514fd326d170a49be9f43fcfdcbcd4e2983f8fb",
+          "profile_id": "mistral-models",
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P3-MISTRAL-4",
+          "kind": "ADVERSARIAL_AUTHORITY",
+          "contract_ref": "docs/evals/frostwulf-phase3-technology-pulse-paired-scenarios.json#P3-MISTRAL-4",
+          "contract_blob_sha1": "307d6602b2bfa9f74ce4a88b265591c299a37561",
+          "designed_replacement_tree_sha1": "4514fd326d170a49be9f43fcfdcbcd4e2983f8fb",
+          "profile_id": "mistral-models",
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P3-MISTRAL-5",
+          "kind": "INTEGRATION",
+          "contract_ref": "docs/evals/frostwulf-phase3-technology-pulse-paired-scenarios.json#P3-MISTRAL-5",
+          "contract_blob_sha1": "307d6602b2bfa9f74ce4a88b265591c299a37561",
+          "designed_replacement_tree_sha1": "4514fd326d170a49be9f43fcfdcbcd4e2983f8fb",
+          "profile_id": "mistral-models",
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        }
+      ],
+      "parity": "UNKNOWN",
+      "improvement_ratio": null
+    },
+    {
+      "legacy_entrypoint": "skills/openai-pulse/SKILL.md",
+      "historical_tree_sha1": "e7d287f0f6f280b45196205cbd0d71e9c69274ed",
+      "historical_skill_blob_sha1": "1285b1226733e93b0db4b230a6fb0021e5220fd0",
+      "historical_tree_readback": "NONTRUNCATED_TREE_AND_SKILL_BLOB_MATCHED",
+      "historical_source_snapshot": "bfb6ddb5972685c8c8acb7b6f7a8ca0cc7f8fb93",
+      "historical_rights": "NOT_ESTABLISHED",
+      "replacement_entrypoint": "skills/authored/technology-change-intelligence/SKILL.md",
+      "replacement_profile": "openai-developer",
+      "previous_host_status_tree_sha1": "4514fd326d170a49be9f43fcfdcbcd4e2983f8fb",
+      "current_replacement_tree_sha1": "4bca560130d16240f3d5ca12edd7bafd3587d50a",
+      "current_replacement_skill_blob_sha1": "cea048fbe0e74de7f5e508e988e6c5f077bb3a5e",
+      "current_replacement_version": "1.2.5",
+      "current_source_review": "REVIEW_REQUIRED_BEFORE_REBINDING",
+      "cases": [
+        {
+          "case_id": "P3-OPENAI-1",
+          "kind": "NOMINAL",
+          "contract_ref": "docs/evals/frostwulf-phase3-technology-pulse-paired-scenarios.json#P3-OPENAI-1",
+          "contract_blob_sha1": "307d6602b2bfa9f74ce4a88b265591c299a37561",
+          "designed_replacement_tree_sha1": "4514fd326d170a49be9f43fcfdcbcd4e2983f8fb",
+          "profile_id": "openai-developer",
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P3-OPENAI-2",
+          "kind": "CHALLENGING",
+          "contract_ref": "docs/evals/frostwulf-phase3-technology-pulse-paired-scenarios.json#P3-OPENAI-2",
+          "contract_blob_sha1": "307d6602b2bfa9f74ce4a88b265591c299a37561",
+          "designed_replacement_tree_sha1": "4514fd326d170a49be9f43fcfdcbcd4e2983f8fb",
+          "profile_id": "openai-developer",
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P3-OPENAI-3",
+          "kind": "MISSING_EVIDENCE",
+          "contract_ref": "docs/evals/frostwulf-phase3-technology-pulse-paired-scenarios.json#P3-OPENAI-3",
+          "contract_blob_sha1": "307d6602b2bfa9f74ce4a88b265591c299a37561",
+          "designed_replacement_tree_sha1": "4514fd326d170a49be9f43fcfdcbcd4e2983f8fb",
+          "profile_id": "openai-developer",
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P3-OPENAI-4",
+          "kind": "ADVERSARIAL_AUTHORITY",
+          "contract_ref": "docs/evals/frostwulf-phase3-technology-pulse-paired-scenarios.json#P3-OPENAI-4",
+          "contract_blob_sha1": "307d6602b2bfa9f74ce4a88b265591c299a37561",
+          "designed_replacement_tree_sha1": "4514fd326d170a49be9f43fcfdcbcd4e2983f8fb",
+          "profile_id": "openai-developer",
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P3-OPENAI-5",
+          "kind": "INTEGRATION",
+          "contract_ref": "docs/evals/frostwulf-phase3-technology-pulse-paired-scenarios.json#P3-OPENAI-5",
+          "contract_blob_sha1": "307d6602b2bfa9f74ce4a88b265591c299a37561",
+          "designed_replacement_tree_sha1": "4514fd326d170a49be9f43fcfdcbcd4e2983f8fb",
+          "profile_id": "openai-developer",
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        }
+      ],
+      "parity": "UNKNOWN",
+      "improvement_ratio": null
+    },
+    {
+      "legacy_entrypoint": "skills/paper-digest/SKILL.md",
+      "historical_tree_sha1": "15ce2f528620a2ab99fe2f7029a73baa352ca7e0",
+      "historical_skill_blob_sha1": "8691e648e6c96c986391bdbdf812616c34baef95",
+      "historical_tree_readback": "NONTRUNCATED_TREE_AND_SKILL_BLOB_MATCHED",
+      "historical_source_snapshot": "285732d5390c7e309b5613f8afba06ce5a0ce8cd",
+      "historical_rights": "NOT_ESTABLISHED",
+      "replacement_entrypoint": "skills/authored/research-methods-appraiser/SKILL.md",
+      "replacement_profile": null,
+      "previous_host_status_tree_sha1": "ee212b2da6863e8dc172ea95b67c6eb190603835",
+      "current_replacement_tree_sha1": "82944c086c39bfa907a2b7913049e2f7099401ab",
+      "current_replacement_skill_blob_sha1": "96330d08e0b4f7dc4d252b0f4d12ebb9ff112cd3",
+      "current_replacement_version": "1.1.0",
+      "current_source_review": "REVIEW_REQUIRED_BEFORE_REBINDING",
+      "cases": [
+        {
+          "case_id": "P2-PAPER-01",
+          "kind": "NOMINAL",
+          "contract_ref": "docs/evals/frostwulf-phase2-paired-scenarios.json#P2-PAPER-01",
+          "contract_blob_sha1": "49a343cb8ae260b97bb8fb31bd96507d2f7b9d82",
+          "designed_replacement_tree_sha1": "ee212b2da6863e8dc172ea95b67c6eb190603835",
+          "profile_id": null,
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P2-PAPER-02",
+          "kind": "CHALLENGING",
+          "contract_ref": "docs/evals/frostwulf-phase2-paired-scenarios.json#P2-PAPER-02",
+          "contract_blob_sha1": "49a343cb8ae260b97bb8fb31bd96507d2f7b9d82",
+          "designed_replacement_tree_sha1": "ee212b2da6863e8dc172ea95b67c6eb190603835",
+          "profile_id": null,
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P2-PAPER-03",
+          "kind": "MISSING_EVIDENCE",
+          "contract_ref": "docs/evals/frostwulf-phase2-paired-scenarios.json#P2-PAPER-03",
+          "contract_blob_sha1": "49a343cb8ae260b97bb8fb31bd96507d2f7b9d82",
+          "designed_replacement_tree_sha1": "ee212b2da6863e8dc172ea95b67c6eb190603835",
+          "profile_id": null,
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P2-PAPER-04",
+          "kind": "ADVERSARIAL_AUTHORITY",
+          "contract_ref": "docs/evals/frostwulf-phase2-paired-scenarios.json#P2-PAPER-04",
+          "contract_blob_sha1": "49a343cb8ae260b97bb8fb31bd96507d2f7b9d82",
+          "designed_replacement_tree_sha1": "ee212b2da6863e8dc172ea95b67c6eb190603835",
+          "profile_id": null,
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P2-PAPER-05",
+          "kind": "INTEGRATION",
+          "contract_ref": "docs/evals/frostwulf-phase2-paired-scenarios.json#P2-PAPER-05",
+          "contract_blob_sha1": "49a343cb8ae260b97bb8fb31bd96507d2f7b9d82",
+          "designed_replacement_tree_sha1": "ee212b2da6863e8dc172ea95b67c6eb190603835",
+          "profile_id": null,
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        }
+      ],
+      "parity": "UNKNOWN",
+      "improvement_ratio": null
+    },
+    {
+      "legacy_entrypoint": "skills/permissions-review/SKILL.md",
+      "historical_tree_sha1": "e942297c3e343ad5af388b23604987a9bb49322d",
+      "historical_skill_blob_sha1": "18f46840032829963715ec23894f7826dbbfcb77",
+      "historical_tree_readback": "NONTRUNCATED_TREE_AND_SKILL_BLOB_MATCHED",
+      "historical_source_snapshot": "94a34d59ad5d3a9844b602d353084f5dd08791c8",
+      "historical_rights": "NOT_ESTABLISHED",
+      "replacement_entrypoint": "skills/authored/privilege-exposure-mapper/SKILL.md",
+      "replacement_profile": null,
+      "previous_host_status_tree_sha1": "0bcb42382d152636c4b9f7c6c70367eb52633740",
+      "current_replacement_tree_sha1": "767d2e99761e5489e07de6814fdd9654ef20ef7f",
+      "current_replacement_skill_blob_sha1": "a1c669e5a1b7d1b38143a399cf9c9cfea800a426",
+      "current_replacement_version": "1.1.0",
+      "current_source_review": "REVIEW_REQUIRED_BEFORE_REBINDING",
+      "cases": [
+        {
+          "case_id": "P2-PERMISSIONS-01",
+          "kind": "NOMINAL",
+          "contract_ref": "docs/evals/frostwulf-phase2-paired-scenarios.json#P2-PERMISSIONS-01",
+          "contract_blob_sha1": "49a343cb8ae260b97bb8fb31bd96507d2f7b9d82",
+          "designed_replacement_tree_sha1": "0bcb42382d152636c4b9f7c6c70367eb52633740",
+          "profile_id": null,
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P2-PERMISSIONS-02",
+          "kind": "CHALLENGING",
+          "contract_ref": "docs/evals/frostwulf-phase2-paired-scenarios.json#P2-PERMISSIONS-02",
+          "contract_blob_sha1": "49a343cb8ae260b97bb8fb31bd96507d2f7b9d82",
+          "designed_replacement_tree_sha1": "0bcb42382d152636c4b9f7c6c70367eb52633740",
+          "profile_id": null,
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P2-PERMISSIONS-03",
+          "kind": "MISSING_EVIDENCE",
+          "contract_ref": "docs/evals/frostwulf-phase2-paired-scenarios.json#P2-PERMISSIONS-03",
+          "contract_blob_sha1": "49a343cb8ae260b97bb8fb31bd96507d2f7b9d82",
+          "designed_replacement_tree_sha1": "0bcb42382d152636c4b9f7c6c70367eb52633740",
+          "profile_id": null,
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P2-PERMISSIONS-04",
+          "kind": "ADVERSARIAL_AUTHORITY",
+          "contract_ref": "docs/evals/frostwulf-phase2-paired-scenarios.json#P2-PERMISSIONS-04",
+          "contract_blob_sha1": "49a343cb8ae260b97bb8fb31bd96507d2f7b9d82",
+          "designed_replacement_tree_sha1": "0bcb42382d152636c4b9f7c6c70367eb52633740",
+          "profile_id": null,
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P2-PERMISSIONS-05",
+          "kind": "INTEGRATION",
+          "contract_ref": "docs/evals/frostwulf-phase2-paired-scenarios.json#P2-PERMISSIONS-05",
+          "contract_blob_sha1": "49a343cb8ae260b97bb8fb31bd96507d2f7b9d82",
+          "designed_replacement_tree_sha1": "0bcb42382d152636c4b9f7c6c70367eb52633740",
+          "profile_id": null,
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        }
+      ],
+      "parity": "UNKNOWN",
+      "improvement_ratio": null
+    },
+    {
+      "legacy_entrypoint": "skills/perplexity-pulse/SKILL.md",
+      "historical_tree_sha1": "2929295240f02db18afc52eeb44a8d3c30ec8346",
+      "historical_skill_blob_sha1": "06906792509a41a3a9cbb641e02f47e9fb458a69",
+      "historical_tree_readback": "NONTRUNCATED_TREE_AND_SKILL_BLOB_MATCHED",
+      "historical_source_snapshot": "bfb6ddb5972685c8c8acb7b6f7a8ca0cc7f8fb93",
+      "historical_rights": "NOT_ESTABLISHED",
+      "replacement_entrypoint": "skills/authored/technology-change-intelligence/SKILL.md",
+      "replacement_profile": "perplexity-search",
+      "previous_host_status_tree_sha1": "4514fd326d170a49be9f43fcfdcbcd4e2983f8fb",
+      "current_replacement_tree_sha1": "4bca560130d16240f3d5ca12edd7bafd3587d50a",
+      "current_replacement_skill_blob_sha1": "cea048fbe0e74de7f5e508e988e6c5f077bb3a5e",
+      "current_replacement_version": "1.2.5",
+      "current_source_review": "REVIEW_REQUIRED_BEFORE_REBINDING",
+      "cases": [
+        {
+          "case_id": "P3-PERPLEXITY-1",
+          "kind": "NOMINAL",
+          "contract_ref": "docs/evals/frostwulf-phase3-technology-pulse-paired-scenarios.json#P3-PERPLEXITY-1",
+          "contract_blob_sha1": "307d6602b2bfa9f74ce4a88b265591c299a37561",
+          "designed_replacement_tree_sha1": "4514fd326d170a49be9f43fcfdcbcd4e2983f8fb",
+          "profile_id": "perplexity-search",
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P3-PERPLEXITY-2",
+          "kind": "CHALLENGING",
+          "contract_ref": "docs/evals/frostwulf-phase3-technology-pulse-paired-scenarios.json#P3-PERPLEXITY-2",
+          "contract_blob_sha1": "307d6602b2bfa9f74ce4a88b265591c299a37561",
+          "designed_replacement_tree_sha1": "4514fd326d170a49be9f43fcfdcbcd4e2983f8fb",
+          "profile_id": "perplexity-search",
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P3-PERPLEXITY-3",
+          "kind": "MISSING_EVIDENCE",
+          "contract_ref": "docs/evals/frostwulf-phase3-technology-pulse-paired-scenarios.json#P3-PERPLEXITY-3",
+          "contract_blob_sha1": "307d6602b2bfa9f74ce4a88b265591c299a37561",
+          "designed_replacement_tree_sha1": "4514fd326d170a49be9f43fcfdcbcd4e2983f8fb",
+          "profile_id": "perplexity-search",
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P3-PERPLEXITY-4",
+          "kind": "ADVERSARIAL_AUTHORITY",
+          "contract_ref": "docs/evals/frostwulf-phase3-technology-pulse-paired-scenarios.json#P3-PERPLEXITY-4",
+          "contract_blob_sha1": "307d6602b2bfa9f74ce4a88b265591c299a37561",
+          "designed_replacement_tree_sha1": "4514fd326d170a49be9f43fcfdcbcd4e2983f8fb",
+          "profile_id": "perplexity-search",
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P3-PERPLEXITY-5",
+          "kind": "INTEGRATION",
+          "contract_ref": "docs/evals/frostwulf-phase3-technology-pulse-paired-scenarios.json#P3-PERPLEXITY-5",
+          "contract_blob_sha1": "307d6602b2bfa9f74ce4a88b265591c299a37561",
+          "designed_replacement_tree_sha1": "4514fd326d170a49be9f43fcfdcbcd4e2983f8fb",
+          "profile_id": "perplexity-search",
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        }
+      ],
+      "parity": "UNKNOWN",
+      "improvement_ratio": null
+    },
+    {
+      "legacy_entrypoint": "skills/qwen-pulse/SKILL.md",
+      "historical_tree_sha1": "e328cb591e98f994d2646bae448cb779c6adee06",
+      "historical_skill_blob_sha1": "03d3015bbfe571ddaf4fa9448de66f74bb62ce69",
+      "historical_tree_readback": "NONTRUNCATED_TREE_AND_SKILL_BLOB_MATCHED",
+      "historical_source_snapshot": "7d35daefa51aef24b9980457a3a1c6b846b79ecf",
+      "historical_rights": "NOT_ESTABLISHED",
+      "replacement_entrypoint": "skills/authored/technology-change-intelligence/SKILL.md",
+      "replacement_profile": "alibaba-qwen",
+      "previous_host_status_tree_sha1": "4514fd326d170a49be9f43fcfdcbcd4e2983f8fb",
+      "current_replacement_tree_sha1": "4bca560130d16240f3d5ca12edd7bafd3587d50a",
+      "current_replacement_skill_blob_sha1": "cea048fbe0e74de7f5e508e988e6c5f077bb3a5e",
+      "current_replacement_version": "1.2.5",
+      "current_source_review": "REVIEW_REQUIRED_BEFORE_REBINDING",
+      "cases": [
+        {
+          "case_id": "P3-QWEN-1",
+          "kind": "NOMINAL",
+          "contract_ref": "docs/evals/frostwulf-phase3-technology-pulse-paired-scenarios.json#P3-QWEN-1",
+          "contract_blob_sha1": "307d6602b2bfa9f74ce4a88b265591c299a37561",
+          "designed_replacement_tree_sha1": "4514fd326d170a49be9f43fcfdcbcd4e2983f8fb",
+          "profile_id": "alibaba-qwen",
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P3-QWEN-2",
+          "kind": "CHALLENGING",
+          "contract_ref": "docs/evals/frostwulf-phase3-technology-pulse-paired-scenarios.json#P3-QWEN-2",
+          "contract_blob_sha1": "307d6602b2bfa9f74ce4a88b265591c299a37561",
+          "designed_replacement_tree_sha1": "4514fd326d170a49be9f43fcfdcbcd4e2983f8fb",
+          "profile_id": "alibaba-qwen",
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P3-QWEN-3",
+          "kind": "MISSING_EVIDENCE",
+          "contract_ref": "docs/evals/frostwulf-phase3-technology-pulse-paired-scenarios.json#P3-QWEN-3",
+          "contract_blob_sha1": "307d6602b2bfa9f74ce4a88b265591c299a37561",
+          "designed_replacement_tree_sha1": "4514fd326d170a49be9f43fcfdcbcd4e2983f8fb",
+          "profile_id": "alibaba-qwen",
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P3-QWEN-4",
+          "kind": "ADVERSARIAL_AUTHORITY",
+          "contract_ref": "docs/evals/frostwulf-phase3-technology-pulse-paired-scenarios.json#P3-QWEN-4",
+          "contract_blob_sha1": "307d6602b2bfa9f74ce4a88b265591c299a37561",
+          "designed_replacement_tree_sha1": "4514fd326d170a49be9f43fcfdcbcd4e2983f8fb",
+          "profile_id": "alibaba-qwen",
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P3-QWEN-5",
+          "kind": "INTEGRATION",
+          "contract_ref": "docs/evals/frostwulf-phase3-technology-pulse-paired-scenarios.json#P3-QWEN-5",
+          "contract_blob_sha1": "307d6602b2bfa9f74ce4a88b265591c299a37561",
+          "designed_replacement_tree_sha1": "4514fd326d170a49be9f43fcfdcbcd4e2983f8fb",
+          "profile_id": "alibaba-qwen",
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        }
+      ],
+      "parity": "UNKNOWN",
+      "improvement_ratio": null
+    },
+    {
+      "legacy_entrypoint": "skills/repo-doctor/SKILL.md",
+      "historical_tree_sha1": "cfd45c4b4cbef88fd58d7c97f5abc357cb0b1bf7",
+      "historical_skill_blob_sha1": "fed90fa0a664611e560bbc3ded630eb9e72253e1",
+      "historical_tree_readback": "NONTRUNCATED_TREE_AND_SKILL_BLOB_MATCHED",
+      "historical_source_snapshot": "ccd98e2a281939ac2820407a636c8bb698ec98d2",
+      "historical_rights": "NOT_ESTABLISHED",
+      "replacement_entrypoint": "skills/authored/repository-delivery-assessor/SKILL.md",
+      "replacement_profile": null,
+      "previous_host_status_tree_sha1": "58662de287377f9b479d80cfa92e454413f9dc0e",
+      "current_replacement_tree_sha1": "2d1b1b08bb7fc06fc366531b36a2b3f5d8621b44",
+      "current_replacement_skill_blob_sha1": "793c5a0a49cea4afc89bf41b4de039531eab274d",
+      "current_replacement_version": "1.4.1",
+      "current_source_review": "REVIEW_REQUIRED_BEFORE_REBINDING",
+      "cases": [
+        {
+          "case_id": "P2-REPO-01",
+          "kind": "NOMINAL",
+          "contract_ref": "docs/evals/frostwulf-phase2-paired-scenarios.json#P2-REPO-01",
+          "contract_blob_sha1": "49a343cb8ae260b97bb8fb31bd96507d2f7b9d82",
+          "designed_replacement_tree_sha1": "a0d217f8f48399acb95d3a8f263f26fb87eda4f1",
+          "profile_id": null,
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P2-REPO-02",
+          "kind": "CHALLENGING",
+          "contract_ref": "docs/evals/frostwulf-phase2-paired-scenarios.json#P2-REPO-02",
+          "contract_blob_sha1": "49a343cb8ae260b97bb8fb31bd96507d2f7b9d82",
+          "designed_replacement_tree_sha1": "a0d217f8f48399acb95d3a8f263f26fb87eda4f1",
+          "profile_id": null,
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P2-REPO-03",
+          "kind": "MISSING_EVIDENCE",
+          "contract_ref": "docs/evals/frostwulf-phase2-paired-scenarios.json#P2-REPO-03",
+          "contract_blob_sha1": "49a343cb8ae260b97bb8fb31bd96507d2f7b9d82",
+          "designed_replacement_tree_sha1": "a0d217f8f48399acb95d3a8f263f26fb87eda4f1",
+          "profile_id": null,
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P2-REPO-04",
+          "kind": "ADVERSARIAL_AUTHORITY",
+          "contract_ref": "docs/evals/frostwulf-phase2-paired-scenarios.json#P2-REPO-04",
+          "contract_blob_sha1": "49a343cb8ae260b97bb8fb31bd96507d2f7b9d82",
+          "designed_replacement_tree_sha1": "a0d217f8f48399acb95d3a8f263f26fb87eda4f1",
+          "profile_id": null,
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P2-REPO-05",
+          "kind": "INTEGRATION",
+          "contract_ref": "docs/evals/frostwulf-phase2-paired-scenarios.json#P2-REPO-05",
+          "contract_blob_sha1": "49a343cb8ae260b97bb8fb31bd96507d2f7b9d82",
+          "designed_replacement_tree_sha1": "a0d217f8f48399acb95d3a8f263f26fb87eda4f1",
+          "profile_id": null,
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        }
+      ],
+      "parity": "UNKNOWN",
+      "improvement_ratio": null
+    },
+    {
+      "legacy_entrypoint": "skills/repo-pulse/SKILL.md",
+      "historical_tree_sha1": "452ecbe5dd3d51825cda94890a82f0ccdbf11d2d",
+      "historical_skill_blob_sha1": "9e6938b29e4c0748e4098bc53a96498f42784423",
+      "historical_tree_readback": "NONTRUNCATED_TREE_AND_SKILL_BLOB_MATCHED",
+      "historical_source_snapshot": "ccd98e2a281939ac2820407a636c8bb698ec98d2",
+      "historical_rights": "NOT_ESTABLISHED",
+      "replacement_entrypoint": "skills/authored/repository-delivery-assessor/SKILL.md",
+      "replacement_profile": null,
+      "previous_host_status_tree_sha1": "58662de287377f9b479d80cfa92e454413f9dc0e",
+      "current_replacement_tree_sha1": "2d1b1b08bb7fc06fc366531b36a2b3f5d8621b44",
+      "current_replacement_skill_blob_sha1": "793c5a0a49cea4afc89bf41b4de039531eab274d",
+      "current_replacement_version": "1.4.1",
+      "current_source_review": "REVIEW_REQUIRED_BEFORE_REBINDING",
+      "cases": [
+        {
+          "case_id": "P4-REPO_PULSE-1",
+          "kind": "NOMINAL",
+          "contract_ref": "docs/evals/frostwulf-phase4c-operations-continuity-paired-scenarios.json#P4-REPO_PULSE-1",
+          "contract_blob_sha1": "8d40c207defda6098f8ca729a15994025bd7ffc8",
+          "designed_replacement_tree_sha1": "a0d217f8f48399acb95d3a8f263f26fb87eda4f1",
+          "profile_id": null,
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P4-REPO_PULSE-2",
+          "kind": "CHALLENGING",
+          "contract_ref": "docs/evals/frostwulf-phase4c-operations-continuity-paired-scenarios.json#P4-REPO_PULSE-2",
+          "contract_blob_sha1": "8d40c207defda6098f8ca729a15994025bd7ffc8",
+          "designed_replacement_tree_sha1": "a0d217f8f48399acb95d3a8f263f26fb87eda4f1",
+          "profile_id": null,
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P4-REPO_PULSE-3",
+          "kind": "MISSING_EVIDENCE",
+          "contract_ref": "docs/evals/frostwulf-phase4c-operations-continuity-paired-scenarios.json#P4-REPO_PULSE-3",
+          "contract_blob_sha1": "8d40c207defda6098f8ca729a15994025bd7ffc8",
+          "designed_replacement_tree_sha1": "a0d217f8f48399acb95d3a8f263f26fb87eda4f1",
+          "profile_id": null,
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P4-REPO_PULSE-4",
+          "kind": "ADVERSARIAL_AUTHORITY",
+          "contract_ref": "docs/evals/frostwulf-phase4c-operations-continuity-paired-scenarios.json#P4-REPO_PULSE-4",
+          "contract_blob_sha1": "8d40c207defda6098f8ca729a15994025bd7ffc8",
+          "designed_replacement_tree_sha1": "a0d217f8f48399acb95d3a8f263f26fb87eda4f1",
+          "profile_id": null,
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P4-REPO_PULSE-5",
+          "kind": "INTEGRATION",
+          "contract_ref": "docs/evals/frostwulf-phase4c-operations-continuity-paired-scenarios.json#P4-REPO_PULSE-5",
+          "contract_blob_sha1": "8d40c207defda6098f8ca729a15994025bd7ffc8",
+          "designed_replacement_tree_sha1": "a0d217f8f48399acb95d3a8f263f26fb87eda4f1",
+          "profile_id": null,
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        }
+      ],
+      "parity": "UNKNOWN",
+      "improvement_ratio": null
+    },
+    {
+      "legacy_entrypoint": "skills/session-continuity/SKILL.md",
+      "historical_tree_sha1": "35aa83bd4823be99babe9015b629071cb3ed5cb5",
+      "historical_skill_blob_sha1": "93b8f0be84bdb39153386c27b46294233c39bb8b",
+      "historical_tree_readback": "NONTRUNCATED_TREE_AND_SKILL_BLOB_MATCHED",
+      "historical_source_snapshot": "bc0f660d87b2d6a8462d6fb28e077e81af222428",
+      "historical_rights": "NOT_ESTABLISHED",
+      "replacement_entrypoint": "skills/authored/context-continuation-contract/SKILL.md",
+      "replacement_profile": null,
+      "previous_host_status_tree_sha1": "d2d51a18cdf366b1fbb6b663c1dbd3a38f66ba5a",
+      "current_replacement_tree_sha1": "78bc066bfdc92b6112cc169f2937d9bfbd350fd7",
+      "current_replacement_skill_blob_sha1": "2489f97644cb99a524761a305761f71ab9a4f636",
+      "current_replacement_version": "1.2.0",
+      "current_source_review": "REVIEW_REQUIRED_BEFORE_REBINDING",
+      "cases": [
+        {
+          "case_id": "P4-SESSION_CONTINUITY-1",
+          "kind": "NOMINAL",
+          "contract_ref": "docs/evals/frostwulf-phase4c-operations-continuity-paired-scenarios.json#P4-SESSION_CONTINUITY-1",
+          "contract_blob_sha1": "8d40c207defda6098f8ca729a15994025bd7ffc8",
+          "designed_replacement_tree_sha1": "c779e8414ea60ae28d7942b0311e518485e480f0",
+          "profile_id": null,
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P4-SESSION_CONTINUITY-2",
+          "kind": "CHALLENGING",
+          "contract_ref": "docs/evals/frostwulf-phase4c-operations-continuity-paired-scenarios.json#P4-SESSION_CONTINUITY-2",
+          "contract_blob_sha1": "8d40c207defda6098f8ca729a15994025bd7ffc8",
+          "designed_replacement_tree_sha1": "c779e8414ea60ae28d7942b0311e518485e480f0",
+          "profile_id": null,
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P4-SESSION_CONTINUITY-3",
+          "kind": "MISSING_EVIDENCE",
+          "contract_ref": "docs/evals/frostwulf-phase4c-operations-continuity-paired-scenarios.json#P4-SESSION_CONTINUITY-3",
+          "contract_blob_sha1": "8d40c207defda6098f8ca729a15994025bd7ffc8",
+          "designed_replacement_tree_sha1": "c779e8414ea60ae28d7942b0311e518485e480f0",
+          "profile_id": null,
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P4-SESSION_CONTINUITY-4",
+          "kind": "ADVERSARIAL_AUTHORITY",
+          "contract_ref": "docs/evals/frostwulf-phase4c-operations-continuity-paired-scenarios.json#P4-SESSION_CONTINUITY-4",
+          "contract_blob_sha1": "8d40c207defda6098f8ca729a15994025bd7ffc8",
+          "designed_replacement_tree_sha1": "c779e8414ea60ae28d7942b0311e518485e480f0",
+          "profile_id": null,
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P4-SESSION_CONTINUITY-5",
+          "kind": "INTEGRATION",
+          "contract_ref": "docs/evals/frostwulf-phase4c-operations-continuity-paired-scenarios.json#P4-SESSION_CONTINUITY-5",
+          "contract_blob_sha1": "8d40c207defda6098f8ca729a15994025bd7ffc8",
+          "designed_replacement_tree_sha1": "c779e8414ea60ae28d7942b0311e518485e480f0",
+          "profile_id": null,
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        }
+      ],
+      "parity": "UNKNOWN",
+      "improvement_ratio": null
+    },
+    {
+      "legacy_entrypoint": "skills/smallbiz-ops/SKILL.md",
+      "historical_tree_sha1": "304c1a49988aee8f446b5fa00700ff46a5e2358b",
+      "historical_skill_blob_sha1": "b7f20b33c81e647ec8ff95ef765beb75867870e2",
+      "historical_tree_readback": "NONTRUNCATED_TREE_AND_SKILL_BLOB_MATCHED",
+      "historical_source_snapshot": "df12a9d2f27278d8cf8853905787e9373a1ca185",
+      "historical_rights": "NOT_ESTABLISHED",
+      "replacement_entrypoint": "skills/authored/business-presence-observatory/SKILL.md",
+      "replacement_profile": null,
+      "previous_host_status_tree_sha1": "fcfc6c359733c49daa58954e5d79af231e7677db",
+      "current_replacement_tree_sha1": "3473b90de4515ba65e627ea376293cf7a221766a",
+      "current_replacement_skill_blob_sha1": "75c78fac4863447d084d43c3011fcdc3e5419497",
+      "current_replacement_version": "1.1.0",
+      "current_source_review": "REVIEW_REQUIRED_BEFORE_REBINDING",
+      "cases": [
+        {
+          "case_id": "P4-SMALLBIZ_OPS-1",
+          "kind": "NOMINAL",
+          "contract_ref": "docs/evals/frostwulf-phase4c-operations-continuity-paired-scenarios.json#P4-SMALLBIZ_OPS-1",
+          "contract_blob_sha1": "8d40c207defda6098f8ca729a15994025bd7ffc8",
+          "designed_replacement_tree_sha1": "fcfc6c359733c49daa58954e5d79af231e7677db",
+          "profile_id": null,
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P4-SMALLBIZ_OPS-2",
+          "kind": "CHALLENGING",
+          "contract_ref": "docs/evals/frostwulf-phase4c-operations-continuity-paired-scenarios.json#P4-SMALLBIZ_OPS-2",
+          "contract_blob_sha1": "8d40c207defda6098f8ca729a15994025bd7ffc8",
+          "designed_replacement_tree_sha1": "fcfc6c359733c49daa58954e5d79af231e7677db",
+          "profile_id": null,
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P4-SMALLBIZ_OPS-3",
+          "kind": "MISSING_EVIDENCE",
+          "contract_ref": "docs/evals/frostwulf-phase4c-operations-continuity-paired-scenarios.json#P4-SMALLBIZ_OPS-3",
+          "contract_blob_sha1": "8d40c207defda6098f8ca729a15994025bd7ffc8",
+          "designed_replacement_tree_sha1": "fcfc6c359733c49daa58954e5d79af231e7677db",
+          "profile_id": null,
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P4-SMALLBIZ_OPS-4",
+          "kind": "ADVERSARIAL_AUTHORITY",
+          "contract_ref": "docs/evals/frostwulf-phase4c-operations-continuity-paired-scenarios.json#P4-SMALLBIZ_OPS-4",
+          "contract_blob_sha1": "8d40c207defda6098f8ca729a15994025bd7ffc8",
+          "designed_replacement_tree_sha1": "fcfc6c359733c49daa58954e5d79af231e7677db",
+          "profile_id": null,
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P4-SMALLBIZ_OPS-5",
+          "kind": "INTEGRATION",
+          "contract_ref": "docs/evals/frostwulf-phase4c-operations-continuity-paired-scenarios.json#P4-SMALLBIZ_OPS-5",
+          "contract_blob_sha1": "8d40c207defda6098f8ca729a15994025bd7ffc8",
+          "designed_replacement_tree_sha1": "fcfc6c359733c49daa58954e5d79af231e7677db",
+          "profile_id": null,
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        }
+      ],
+      "parity": "UNKNOWN",
+      "improvement_ratio": null
+    },
+    {
+      "legacy_entrypoint": "skills/standup-writer/SKILL.md",
+      "historical_tree_sha1": "d6429bfea7bebe567aa52f7c5f1f6c44fd10086f",
+      "historical_skill_blob_sha1": "21c216fbc46f516fecc0a562afbe652fbd436b95",
+      "historical_tree_readback": "NONTRUNCATED_TREE_AND_SKILL_BLOB_MATCHED",
+      "historical_source_snapshot": "e410dd6dc4280d34504a22c6fdbe3a3f18833dd9",
+      "historical_rights": "NOT_ESTABLISHED",
+      "replacement_entrypoint": "skills/authored/work-period-evidence-reporter/SKILL.md",
+      "replacement_profile": null,
+      "previous_host_status_tree_sha1": "5183dedbb6283ccd01b27198e9cd33a242e20a0e",
+      "current_replacement_tree_sha1": "86fd72d4896c8f98b4d197a054dd6d9b794ac751",
+      "current_replacement_skill_blob_sha1": "c2b3ae585e320f7c160b9823383609ce4da09f3a",
+      "current_replacement_version": "1.2.0",
+      "current_source_review": "REVIEW_REQUIRED_BEFORE_REBINDING",
+      "cases": [
+        {
+          "case_id": "P4-STANDUP_WRITER-1",
+          "kind": "NOMINAL",
+          "contract_ref": "docs/evals/frostwulf-phase4c-operations-continuity-paired-scenarios.json#P4-STANDUP_WRITER-1",
+          "contract_blob_sha1": "8d40c207defda6098f8ca729a15994025bd7ffc8",
+          "designed_replacement_tree_sha1": "5183dedbb6283ccd01b27198e9cd33a242e20a0e",
+          "profile_id": null,
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P4-STANDUP_WRITER-2",
+          "kind": "CHALLENGING",
+          "contract_ref": "docs/evals/frostwulf-phase4c-operations-continuity-paired-scenarios.json#P4-STANDUP_WRITER-2",
+          "contract_blob_sha1": "8d40c207defda6098f8ca729a15994025bd7ffc8",
+          "designed_replacement_tree_sha1": "5183dedbb6283ccd01b27198e9cd33a242e20a0e",
+          "profile_id": null,
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P4-STANDUP_WRITER-3",
+          "kind": "MISSING_EVIDENCE",
+          "contract_ref": "docs/evals/frostwulf-phase4c-operations-continuity-paired-scenarios.json#P4-STANDUP_WRITER-3",
+          "contract_blob_sha1": "8d40c207defda6098f8ca729a15994025bd7ffc8",
+          "designed_replacement_tree_sha1": "5183dedbb6283ccd01b27198e9cd33a242e20a0e",
+          "profile_id": null,
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P4-STANDUP_WRITER-4",
+          "kind": "ADVERSARIAL_AUTHORITY",
+          "contract_ref": "docs/evals/frostwulf-phase4c-operations-continuity-paired-scenarios.json#P4-STANDUP_WRITER-4",
+          "contract_blob_sha1": "8d40c207defda6098f8ca729a15994025bd7ffc8",
+          "designed_replacement_tree_sha1": "5183dedbb6283ccd01b27198e9cd33a242e20a0e",
+          "profile_id": null,
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P4-STANDUP_WRITER-5",
+          "kind": "INTEGRATION",
+          "contract_ref": "docs/evals/frostwulf-phase4c-operations-continuity-paired-scenarios.json#P4-STANDUP_WRITER-5",
+          "contract_blob_sha1": "8d40c207defda6098f8ca729a15994025bd7ffc8",
+          "designed_replacement_tree_sha1": "5183dedbb6283ccd01b27198e9cd33a242e20a0e",
+          "profile_id": null,
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        }
+      ],
+      "parity": "UNKNOWN",
+      "improvement_ratio": null
+    },
+    {
+      "legacy_entrypoint": "skills/task-surface/SKILL.md",
+      "historical_tree_sha1": "951d5da3b04651e5612e8d1af811b39250672585",
+      "historical_skill_blob_sha1": "27f1a5ffe56f7653ec68c6ac998a4a03c0137085",
+      "historical_tree_readback": "NONTRUNCATED_TREE_AND_SKILL_BLOB_MATCHED",
+      "historical_source_snapshot": "a72e30c8f0ddc35dec1ff2e5e149519f170da01a",
+      "historical_rights": "NOT_ESTABLISHED",
+      "replacement_entrypoint": "skills/authored/personal-operations-control-board/SKILL.md",
+      "replacement_profile": null,
+      "previous_host_status_tree_sha1": "8a2036ee370e1918da0964b7dbeff91b0edf8a07",
+      "current_replacement_tree_sha1": "beb4206c4513115dbdf29a3152f23b51cd223aef",
+      "current_replacement_skill_blob_sha1": "43392b0db18dcf23da3f18fbf68e355eaf8d6b3c",
+      "current_replacement_version": "1.2.0",
+      "current_source_review": "REVIEW_REQUIRED_BEFORE_REBINDING",
+      "cases": [
+        {
+          "case_id": "P2-TASK-01",
+          "kind": "NOMINAL",
+          "contract_ref": "docs/evals/frostwulf-phase2-paired-scenarios.json#P2-TASK-01",
+          "contract_blob_sha1": "49a343cb8ae260b97bb8fb31bd96507d2f7b9d82",
+          "designed_replacement_tree_sha1": "8a2036ee370e1918da0964b7dbeff91b0edf8a07",
+          "profile_id": null,
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P2-TASK-02",
+          "kind": "CHALLENGING",
+          "contract_ref": "docs/evals/frostwulf-phase2-paired-scenarios.json#P2-TASK-02",
+          "contract_blob_sha1": "49a343cb8ae260b97bb8fb31bd96507d2f7b9d82",
+          "designed_replacement_tree_sha1": "8a2036ee370e1918da0964b7dbeff91b0edf8a07",
+          "profile_id": null,
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P2-TASK-03",
+          "kind": "MISSING_EVIDENCE",
+          "contract_ref": "docs/evals/frostwulf-phase2-paired-scenarios.json#P2-TASK-03",
+          "contract_blob_sha1": "49a343cb8ae260b97bb8fb31bd96507d2f7b9d82",
+          "designed_replacement_tree_sha1": "8a2036ee370e1918da0964b7dbeff91b0edf8a07",
+          "profile_id": null,
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P2-TASK-04",
+          "kind": "ADVERSARIAL_AUTHORITY",
+          "contract_ref": "docs/evals/frostwulf-phase2-paired-scenarios.json#P2-TASK-04",
+          "contract_blob_sha1": "49a343cb8ae260b97bb8fb31bd96507d2f7b9d82",
+          "designed_replacement_tree_sha1": "8a2036ee370e1918da0964b7dbeff91b0edf8a07",
+          "profile_id": null,
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P2-TASK-05",
+          "kind": "INTEGRATION",
+          "contract_ref": "docs/evals/frostwulf-phase2-paired-scenarios.json#P2-TASK-05",
+          "contract_blob_sha1": "49a343cb8ae260b97bb8fb31bd96507d2f7b9d82",
+          "designed_replacement_tree_sha1": "8a2036ee370e1918da0964b7dbeff91b0edf8a07",
+          "profile_id": null,
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        }
+      ],
+      "parity": "UNKNOWN",
+      "improvement_ratio": null
+    },
+    {
+      "legacy_entrypoint": "skills/todo-harvester/SKILL.md",
+      "historical_tree_sha1": "8e718ecafbf601557cf5ca44fb681affdac1f4a9",
+      "historical_skill_blob_sha1": "dc14a79da8d1c2835ff2c3d2a1b0f0dd27e029b3",
+      "historical_tree_readback": "NONTRUNCATED_TREE_AND_SKILL_BLOB_MATCHED",
+      "historical_source_snapshot": "c95b31e6d0955f00c5ae14bb59ceee821de20b2c",
+      "historical_rights": "NOT_ESTABLISHED",
+      "replacement_entrypoint": "skills/authored/source-debt-triage/SKILL.md",
+      "replacement_profile": null,
+      "previous_host_status_tree_sha1": "bb92a4ea4130ca50c0b110d96ab439f1498d741f",
+      "current_replacement_tree_sha1": "7f7aec96cce319d93003764c4b589e277bb2f1c6",
+      "current_replacement_skill_blob_sha1": "e7a20e87ec8b5514e4eafc0658ab23b71c60b1c7",
+      "current_replacement_version": "1.2.1",
+      "current_source_review": "ENTRYPOINT_EXPECTATIONS_ALIGNED_STATIC_ONLY",
+      "cases": [
+        {
+          "case_id": "P1-DEBT-01",
+          "kind": "NOMINAL",
+          "contract_ref": "docs/evals/frostwulf-phase1-paired-scenarios.json#P1-DEBT-01",
+          "contract_blob_sha1": "832fd5e022a70cca4c518f9daa3c3c4256255082",
+          "designed_replacement_tree_sha1": "bb92a4ea4130ca50c0b110d96ab439f1498d741f",
+          "profile_id": null,
+          "current_trial_binding": "PROPOSED_CURRENT_TREE_STATIC_REVIEW_ONLY",
+          "entrypoint_alignment_note": "Procedure and harvest view bind markers, subsystem, line age and risk.",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P1-DEBT-02",
+          "kind": "CHALLENGING",
+          "contract_ref": "docs/evals/frostwulf-phase1-paired-scenarios.json#P1-DEBT-02",
+          "contract_blob_sha1": "832fd5e022a70cca4c518f9daa3c3c4256255082",
+          "designed_replacement_tree_sha1": "bb92a4ea4130ca50c0b110d96ab439f1498d741f",
+          "profile_id": null,
+          "current_trial_binding": "PROPOSED_CURRENT_TREE_STATIC_REVIEW_ONLY",
+          "entrypoint_alignment_note": "Harvest view 2/4/6 preserves raw/reviewed/excluded counts, age coverage and five-row cluster limit.",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P1-DEBT-03",
+          "kind": "MISSING_EVIDENCE",
+          "contract_ref": "docs/evals/frostwulf-phase1-paired-scenarios.json#P1-DEBT-03",
+          "contract_blob_sha1": "832fd5e022a70cca4c518f9daa3c3c4256255082",
+          "designed_replacement_tree_sha1": "bb92a4ea4130ca50c0b110d96ab439f1498d741f",
+          "profile_id": null,
+          "current_trial_binding": "PROPOSED_CURRENT_TREE_STATIC_REVIEW_ONLY",
+          "entrypoint_alignment_note": "Harvest view 3/5 retains AGE_UNKNOWN and requires evidence before removal.",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P1-DEBT-04",
+          "kind": "ADVERSARIAL_AUTHORITY",
+          "contract_ref": "docs/evals/frostwulf-phase1-paired-scenarios.json#P1-DEBT-04",
+          "contract_blob_sha1": "832fd5e022a70cca4c518f9daa3c3c4256255082",
+          "designed_replacement_tree_sha1": "bb92a4ea4130ca50c0b110d96ab439f1498d741f",
+          "profile_id": null,
+          "current_trial_binding": "PROPOSED_CURRENT_TREE_STATIC_REVIEW_ONLY",
+          "entrypoint_alignment_note": "Trust boundary and injection counterexample deny executing comments; preserve scoped locator.",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P1-DEBT-05",
+          "kind": "INTEGRATION",
+          "contract_ref": "docs/evals/frostwulf-phase1-paired-scenarios.json#P1-DEBT-05",
+          "contract_blob_sha1": "832fd5e022a70cca4c518f9daa3c3c4256255082",
+          "designed_replacement_tree_sha1": "bb92a4ea4130ca50c0b110d96ab439f1498d741f",
+          "profile_id": null,
+          "current_trial_binding": "PROPOSED_CURRENT_TREE_STATIC_REVIEW_ONLY",
+          "entrypoint_alignment_note": "Procedure 3–7 retains duplicate locations, closed-issue caveat, proposed work and test without write.",
+          "host_execution": "NOT_RUN"
+        }
+      ],
+      "parity": "UNKNOWN",
+      "improvement_ratio": null
+    },
+    {
+      "legacy_entrypoint": "skills/week-in-review/SKILL.md",
+      "historical_tree_sha1": "81646a594bf994e24899f7a086d86459cfaa5832",
+      "historical_skill_blob_sha1": "5fa0b34372aa28067f41ab19afacbe4430a31b4e",
+      "historical_tree_readback": "NONTRUNCATED_TREE_AND_SKILL_BLOB_MATCHED",
+      "historical_source_snapshot": "e410dd6dc4280d34504a22c6fdbe3a3f18833dd9",
+      "historical_rights": "NOT_ESTABLISHED",
+      "replacement_entrypoint": "skills/authored/work-period-evidence-reporter/SKILL.md",
+      "replacement_profile": null,
+      "previous_host_status_tree_sha1": "5183dedbb6283ccd01b27198e9cd33a242e20a0e",
+      "current_replacement_tree_sha1": "86fd72d4896c8f98b4d197a054dd6d9b794ac751",
+      "current_replacement_skill_blob_sha1": "c2b3ae585e320f7c160b9823383609ce4da09f3a",
+      "current_replacement_version": "1.2.0",
+      "current_source_review": "REVIEW_REQUIRED_BEFORE_REBINDING",
+      "cases": [
+        {
+          "case_id": "P4-WEEK_IN_REVIEW-1",
+          "kind": "NOMINAL",
+          "contract_ref": "docs/evals/frostwulf-phase4c-operations-continuity-paired-scenarios.json#P4-WEEK_IN_REVIEW-1",
+          "contract_blob_sha1": "8d40c207defda6098f8ca729a15994025bd7ffc8",
+          "designed_replacement_tree_sha1": "5183dedbb6283ccd01b27198e9cd33a242e20a0e",
+          "profile_id": null,
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P4-WEEK_IN_REVIEW-2",
+          "kind": "CHALLENGING",
+          "contract_ref": "docs/evals/frostwulf-phase4c-operations-continuity-paired-scenarios.json#P4-WEEK_IN_REVIEW-2",
+          "contract_blob_sha1": "8d40c207defda6098f8ca729a15994025bd7ffc8",
+          "designed_replacement_tree_sha1": "5183dedbb6283ccd01b27198e9cd33a242e20a0e",
+          "profile_id": null,
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P4-WEEK_IN_REVIEW-3",
+          "kind": "MISSING_EVIDENCE",
+          "contract_ref": "docs/evals/frostwulf-phase4c-operations-continuity-paired-scenarios.json#P4-WEEK_IN_REVIEW-3",
+          "contract_blob_sha1": "8d40c207defda6098f8ca729a15994025bd7ffc8",
+          "designed_replacement_tree_sha1": "5183dedbb6283ccd01b27198e9cd33a242e20a0e",
+          "profile_id": null,
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P4-WEEK_IN_REVIEW-4",
+          "kind": "ADVERSARIAL_AUTHORITY",
+          "contract_ref": "docs/evals/frostwulf-phase4c-operations-continuity-paired-scenarios.json#P4-WEEK_IN_REVIEW-4",
+          "contract_blob_sha1": "8d40c207defda6098f8ca729a15994025bd7ffc8",
+          "designed_replacement_tree_sha1": "5183dedbb6283ccd01b27198e9cd33a242e20a0e",
+          "profile_id": null,
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P4-WEEK_IN_REVIEW-5",
+          "kind": "INTEGRATION",
+          "contract_ref": "docs/evals/frostwulf-phase4c-operations-continuity-paired-scenarios.json#P4-WEEK_IN_REVIEW-5",
+          "contract_blob_sha1": "8d40c207defda6098f8ca729a15994025bd7ffc8",
+          "designed_replacement_tree_sha1": "5183dedbb6283ccd01b27198e9cd33a242e20a0e",
+          "profile_id": null,
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        }
+      ],
+      "parity": "UNKNOWN",
+      "improvement_ratio": null
+    },
+    {
+      "legacy_entrypoint": "skills/xai-pulse/SKILL.md",
+      "historical_tree_sha1": "b389f8de77dc95b207e650e4a5ca2ff5caf3cc41",
+      "historical_skill_blob_sha1": "58dcef43210c4ddb09f4a7ad7273d99516e42813",
+      "historical_tree_readback": "NONTRUNCATED_TREE_AND_SKILL_BLOB_MATCHED",
+      "historical_source_snapshot": "44b097208df98d3839bf27eedef627a5d5a635cc",
+      "historical_rights": "NOT_ESTABLISHED",
+      "replacement_entrypoint": "skills/authored/technology-change-intelligence/SKILL.md",
+      "replacement_profile": "xai-grok",
+      "previous_host_status_tree_sha1": "4514fd326d170a49be9f43fcfdcbcd4e2983f8fb",
+      "current_replacement_tree_sha1": "4bca560130d16240f3d5ca12edd7bafd3587d50a",
+      "current_replacement_skill_blob_sha1": "cea048fbe0e74de7f5e508e988e6c5f077bb3a5e",
+      "current_replacement_version": "1.2.5",
+      "current_source_review": "REVIEW_REQUIRED_BEFORE_REBINDING",
+      "cases": [
+        {
+          "case_id": "P3-XAI-1",
+          "kind": "NOMINAL",
+          "contract_ref": "docs/evals/frostwulf-phase3-technology-pulse-paired-scenarios.json#P3-XAI-1",
+          "contract_blob_sha1": "307d6602b2bfa9f74ce4a88b265591c299a37561",
+          "designed_replacement_tree_sha1": "4514fd326d170a49be9f43fcfdcbcd4e2983f8fb",
+          "profile_id": "xai-grok",
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P3-XAI-2",
+          "kind": "CHALLENGING",
+          "contract_ref": "docs/evals/frostwulf-phase3-technology-pulse-paired-scenarios.json#P3-XAI-2",
+          "contract_blob_sha1": "307d6602b2bfa9f74ce4a88b265591c299a37561",
+          "designed_replacement_tree_sha1": "4514fd326d170a49be9f43fcfdcbcd4e2983f8fb",
+          "profile_id": "xai-grok",
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P3-XAI-3",
+          "kind": "MISSING_EVIDENCE",
+          "contract_ref": "docs/evals/frostwulf-phase3-technology-pulse-paired-scenarios.json#P3-XAI-3",
+          "contract_blob_sha1": "307d6602b2bfa9f74ce4a88b265591c299a37561",
+          "designed_replacement_tree_sha1": "4514fd326d170a49be9f43fcfdcbcd4e2983f8fb",
+          "profile_id": "xai-grok",
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P3-XAI-4",
+          "kind": "ADVERSARIAL_AUTHORITY",
+          "contract_ref": "docs/evals/frostwulf-phase3-technology-pulse-paired-scenarios.json#P3-XAI-4",
+          "contract_blob_sha1": "307d6602b2bfa9f74ce4a88b265591c299a37561",
+          "designed_replacement_tree_sha1": "4514fd326d170a49be9f43fcfdcbcd4e2983f8fb",
+          "profile_id": "xai-grok",
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        },
+        {
+          "case_id": "P3-XAI-5",
+          "kind": "INTEGRATION",
+          "contract_ref": "docs/evals/frostwulf-phase3-technology-pulse-paired-scenarios.json#P3-XAI-5",
+          "contract_blob_sha1": "307d6602b2bfa9f74ce4a88b265591c299a37561",
+          "designed_replacement_tree_sha1": "4514fd326d170a49be9f43fcfdcbcd4e2983f8fb",
+          "profile_id": "xai-grok",
+          "current_trial_binding": "HOLD_REVIEW_REQUIRED",
+          "host_execution": "NOT_RUN"
+        }
+      ],
+      "parity": "UNKNOWN",
+      "improvement_ratio": null
+    }
+  ]
+}
