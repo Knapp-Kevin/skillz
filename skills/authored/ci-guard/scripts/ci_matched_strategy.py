@@ -278,6 +278,99 @@ def capacity_evaluate(doc):
                              'no price, external arrivals, capacity changes, causal failure or throughput proof'])
 
 
+def elapsed_invalidation(doc):
+    """Matched direct/speculative sensitivity; elapsed windows never use compute."""
+    fields(doc,'schema_version matched windows')
+    require(type(doc['schema_version']) is int and doc['schema_version']==3,'unsupported elapsed schema')
+    matched=doc['matched']
+    accounting=evaluate(matched)
+    strategies=matched['strategies']
+    require(len(strategies)==2 and {s['kind'] for s in strategies}=={'direct','speculative'},
+            'exactly one direct and one speculative strategy required')
+    spec=next(s for s in strategies if s['kind']=='speculative')
+    trace_map=index(spec['traces'],'scenario')
+    baseline=next(s for s in accounting['strategies'] if s['kind']=='direct')
+    direct={r['scenario']:r['modeled_seconds'] for r in baseline['traces']}
+    windows=index(bounded(doc['windows'],1,100),'scenario')
+    require(set(windows)==set(direct),'elapsed scenario coverage mismatch')
+    rows=[]
+    for scenario in matched['scenarios']:
+        sid=scenario['id'];w=windows[sid]
+        fields(w,'scenario basis ancestry_complete members')
+        require(w['basis'] in ('arrival-plus-span-proxy','historical-half-open'),
+                'elapsed basis required')
+        require(w['ancestry_complete'] is True,'independent ancestry coverage required')
+        members=index(scenario['members'],'id')
+        timing=index(bounded(w['members'],1,100),'id')
+        require(set(timing)==set(members),'elapsed member coverage mismatch')
+        order={m['id']:i for i,m in enumerate(scenario['members'])}
+        waits={}
+        for g in trace_map[sid]['groups']:
+            require(len(g['members'])==1 and g['extra_seconds']==0,
+                    'explicit speculative extra would double-count invalidation')
+            waits.update(g['waits_seconds'])
+        intervals={};ancestry={}
+        for k,t in timing.items():
+            fields(t,'id arrival_seconds span_seconds start_seconds end_seconds predecessors')
+            arrival=seconds(t['arrival_seconds'])
+            release=arrival+waits[k]
+            if w['basis']=='arrival-plus-span-proxy':
+                require(t['start_seconds'] is None and t['end_seconds'] is None,
+                        'proxy cannot mix historical windows')
+                span=seconds(t['span_seconds'])
+                require(span>0,'positive elapsed span required')
+                start,end=release,release+span
+            else:
+                require(t['span_seconds'] is None,'historical window cannot mix proxy span')
+                start,end=seconds(t['start_seconds']),seconds(t['end_seconds'])
+                require(release<=start<end,'historical window before admission or empty')
+            parents=t['predecessors']
+            require(isinstance(parents,list) and len(parents)<=100 and
+                    all(isinstance(x,str) and x in members and order[x]<order[k] for x in parents)
+                    and len(set(parents))==len(parents),'invalid predecessor inventory')
+            require(not parents or not members[k]['urgent'],'urgent bypass has speculative dependencies')
+            require(all(not members[x]['urgent'] for x in parents),'urgent bypass used as predecessor')
+            intervals[k]=(start,end);ancestry[k]=set(parents)
+        # Input lists ALL speculative ancestors, not only immediate parents.
+        # Reject an omitted transitive dependency instead of undercharging.
+        for k,parents in ancestry.items():
+            require(all(ancestry[x]<=parents for x in parents),'incomplete transitive predecessor inventory')
+        edges=[];invalidations=[]
+        for k,parents in sorted(ancestry.items()):
+            lo,hi=intervals[k]
+            for x in sorted(parents):
+                a,b=intervals[x]
+                if max(a,lo)<min(b,hi):
+                    edge=dict(predecessor=x,successor=k)
+                    edges.append(edge)
+                    if members[x]['failed']:invalidations.append(edge)
+        targets={e['successor'] for e in invalidations}
+        # Full successor gate plus its fixed gate overhead; do not charge
+        # postmerge work again. Both assumptions use the identical edges.
+        rerun={k:members[k]['gate_seconds']+members[k]['extra_seconds'] for k in members}
+        per_edge=sum(rerun[e['successor']] for e in invalidations)
+        coalesced=sum(rerun[k] for k in targets)
+        base=direct[sid]
+        rows.append(dict(scenario=sid,elapsed_basis=w['basis'],
+                         windows=[dict(member=k,start_seconds=a,end_seconds=b)
+                                  for k,(a,b) in sorted(intervals.items())],
+                         overlap_edges=edges,failed_predecessor_edges=invalidations,
+                         invalidated_members=sorted(targets),direct_runner_seconds=base,
+                         per_edge=dict(additional_full_gates=len(invalidations),
+                             additional_runner_seconds=per_edge,modeled_runner_seconds=base+per_edge),
+                         coalesced=dict(additional_full_gates=len(targets),
+                             additional_runner_seconds=coalesced,modeled_runner_seconds=base+coalesced)))
+    return dict(status='MODELED_MATCHED_ELAPSED_INVALIDATION',revision=matched['revision'],
+                traces=rows,observed_savings=None,provider_semantics_verified=False,
+                qualification_authorized=False,actual_invalidation_verified=False,
+                assumptions=['matched finite member outcomes and fixed initial/repair/post costs',
+                             'half-open elapsed overlap only on independently declared speculative ancestry',
+                             'per-edge and coalesced are distinct charging assumptions, not upper/lower proof',
+                             'full successor rerun gate and gate overhead; no extra postmerge charge',
+                             'no cancellation credit, cascading rerun windows, capacity or queue-delay prediction',
+                             'direct gating default; no universal threshold'])
+
+
 def unique(pairs):
     result = {}
     for k,v in pairs:
@@ -294,7 +387,10 @@ def main():
     require(path.is_file() and path.stat().st_size <= 4*1024*1024 and not any(x.is_symlink() for x in (path,*path.parents)), 'unsafe or oversized input')
     with path.open(encoding='utf-8') as f:
         doc = json.load(f, object_pairs_hook=unique, parse_constant=lambda _: (_ for _ in ()).throw(Hold('nonfinite JSON')))
-    print(json.dumps(capacity_evaluate(doc) if isinstance(doc,dict) and doc.get("schema_version")==2 else evaluate(doc), sort_keys=True, allow_nan=False))
+    version=doc.get('schema_version') if isinstance(doc,dict) else None
+    result=(elapsed_invalidation(doc) if version==3 else
+            capacity_evaluate(doc) if version==2 else evaluate(doc))
+    print(json.dumps(result,sort_keys=True,allow_nan=False))
 
 
 if __name__ == '__main__':
