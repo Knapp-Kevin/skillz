@@ -84,7 +84,7 @@ def lane_bindings(data, inventory):
     return result
 
 
-def evaluate(data, lane_inventory=None):
+def evaluate(data, lane_inventory=None, execution_rows=None):
     fields(data, 'schema_version provider repository inventory attempts pricing')
     require(type(data['schema_version']) is int and data['schema_version'] == 1, 'unsupported schema')
     require(identifier(data['provider']) and identifier(data['repository']), 'provider/repository scope required')
@@ -176,6 +176,9 @@ def evaluate(data, lane_inventory=None):
             require(all(end <= s or start >= e for s,e in prior), 'overlapping execution identity')
             prior.append((start,end))
             origins[key] = (signature, j['conclusion'], {at})
+            if execution_rows is not None:
+                execution_rows.append(dict(run_id=rid,attempt=at,job_id=jid,lane=lane,
+                    head=j['head'],start=start,end=end,conclusion=j['conclusion']))
             rounded = (elapsed + 60000000 - 1)//60000000
             group = by_sku.setdefault(j['sku'], dict(executions=0, allocated_micros=0, rounded_minutes=0))
             for g in (totals, group):
@@ -1198,6 +1201,132 @@ def replay(observations_path, lanes_path, expect_path, expect_sha256):
                 evidence_acquisition_authenticated=False)
 
 
+SCOPES=('exact-final-head','strictly-premerge','obligation-complete','full-lifecycle')
+
+
+def temporal_scopes(doc):
+    """Attribute validated distinct executions; integer microseconds, no re-rounding."""
+    fields(doc,'schema_version observations lanes accounting_sha256 attribution')
+    require(type(doc['schema_version']) is int and doc['schema_version']==1,'scope: invalid schema')
+    data=doc['observations'];lanes=doc['lanes'];executions=[]
+    require(data['pricing'] is not None,'scope: priced replay required')
+    report=evaluate(data,lanes,execution_rows=executions)
+    require(receipt_digest(report)==doc['accounting_sha256'],'scope: frozen accounting mismatch')
+    attr=doc['attribution']
+    fields(attr,'complete cohort_origin prs runs executions')
+    require(attr['complete'] is True and identifier(attr['cohort_origin']),'scope: incomplete attribution')
+    def roster(rows,limit):
+        require(isinstance(rows,list) and len(rows)<=limit,'scope: invalid roster')
+        return rows
+    def ids(values):
+        require(isinstance(values,list) and len(values)<=4096 and all(identifier(v) for v in values)
+                and len(set(values))==len(values),'scope: invalid obligation roster')
+        return set(values)
+    prs={}
+    for pr in roster(attr['prs'],500):
+        fields(pr,'pr_id match_id workload_sha256 final_head merged_at expected_obligations')
+        k=pr['pr_id']
+        require(positive(k) and k not in prs and identifier(pr['match_id']) and
+                isinstance(pr['workload_sha256'],str) and re.fullmatch('[0-9a-f]{64}',pr['workload_sha256']) and
+                isinstance(pr['final_head'],str) and re.fullmatch('[0-9a-f]{40}|[0-9a-f]{64}',pr['final_head']),
+                'scope: invalid PR identity')
+        required=ids(pr['expected_obligations'])
+        require(required,'scope: nonempty independent obligation roster required')
+        prs[k]=dict(pr,merge=instant(pr['merged_at']),required=required,covered=set(),
+                    scopes={s:0 for s in SCOPES},post=0,head_pre=0,head_post=0,runs=[])
+    require(prs and len({p['match_id'] for p in prs.values()})==len(prs),'scope: missing or duplicate matched unit')
+    runs={}
+    heads={r['run_id']:r['head'] for r in data['inventory']}
+    for row in roster(attr['runs'],500):
+        fields(row,'run_id pr_id head event')
+        r=row['run_id'];p=row['pr_id']
+        require(positive(r) and positive(p) and r not in runs and r in heads and p in prs and
+                row['head']==heads[r] and identifier(row['event']),'scope: foreign or invalid run attribution')
+        runs[r]=row
+        prs[p]['runs'].append(r)
+    require(set(runs)==set(heads) and all(p['runs'] for p in prs.values()),'scope: run coverage mismatch')
+    require(all(any(heads[r]==p['final_head'] for r in p['runs']) for p in prs.values()),
+            'scope: final head absent from inventory')
+    mappings={}
+    for row in roster(attr['executions'],100000):
+        fields(row,'run_id attempt job_id obligations')
+        k=tuple(row[n] for n in ('run_id','attempt','job_id'))
+        require(all(positive(v) for v in k) and k not in mappings,'scope: invalid execution attribution')
+        mappings[k]=ids(row['obligations'])
+    expected={(x['run_id'],x['attempt'],x['job_id']) for x in executions}
+    require(set(mappings)==expected,'scope: execution attribution coverage mismatch')
+    split=[]
+    for x in executions:
+        k=(x['run_id'],x['attempt'],x['job_id'])
+        run=runs[x['run_id']];p=prs[run['pr_id']]
+        obligations=mappings[k]
+        require(obligations<=p['required'],'scope: foreign obligation')
+        lo,hi,merge=x['start'],x['end'],p['merge']
+        duration=micros(hi-lo)
+        pre=max(0,micros(min(hi,merge)-lo))
+        post=max(0,micros(hi-max(lo,merge)))
+        require(pre+post==duration,'scope: execution conservation failure')
+        p['scopes']['full-lifecycle']+=duration
+        p['scopes']['strictly-premerge']+=pre
+        p['post']+=post
+        exact=x['head']==p['final_head']
+        if exact:
+            p['scopes']['exact-final-head']+=duration
+            p['head_pre']+=pre;p['head_post']+=post
+        if obligations:
+            p['scopes']['obligation-complete']+=duration
+            if x['conclusion']=='success':p['covered'].update(obligations)
+        split.append(dict(run_id=k[0],attempt=k[1],job_id=k[2],pr_id=run['pr_id'],
+                          event=run['event'],head=x['head'],obligations=sorted(obligations),
+                          allocated_micros=duration,premerge_micros=pre,postmerge_micros=post,
+                          exact_final_head=exact))
+    rows=[]
+    for k,p in sorted(prs.items()):
+        s=p['scopes']
+        require(p['covered']==p['required'],'scope: obligation success coverage incomplete')
+        require(s['strictly-premerge']+p['post']==s['full-lifecycle'] and
+                p['head_pre']+p['head_post']==s['exact-final-head'],'scope: PR conservation failure')
+        rows.append(dict(pr_id=k,match_id=p['match_id'],workload_sha256=p['workload_sha256'],
+                         expected_obligations=sorted(p['required']),scopes_allocated_micros=s,
+                         postmerge_micros=p['post'],exact_final_head_premerge_micros=p['head_pre'],
+                         exact_final_head_postmerge_micros=p['head_post']))
+    totals={s:sum(p['scopes_allocated_micros'][s] for p in rows) for s in SCOPES}
+    require(totals['full-lifecycle']==report['totals']['allocated_micros'],
+            'scope: frozen total conservation failure')
+    return dict(status='TEMPORAL_SCOPES_RECONCILED_AS_SUPPLIED',provider=data['provider'],
+                repository=data['repository'],accounting_sha256=doc['accounting_sha256'],
+                attribution_sha256=receipt_digest(attr),scope_totals_allocated_micros=totals,
+                prs=rows,executions=split,run_ids=sorted(runs),conservation_verified=True,
+                scope_definition='PREMERGE_CLIPS_FULL_LIFECYCLE;OBLIGATIONS_EXPLICIT_EXECUTION_MAPPING',
+                provider_authenticated=False,obligation_mapping_authenticated=False,
+                actual_billed_minutes=None,qualification_authorized=False)
+
+
+def compare_temporal_scopes(doc):
+    fields(doc,'schema_version baseline_scope candidate_scope comparable_workload baseline candidate')
+    require(type(doc['schema_version']) is int and doc['schema_version']==1,'scope: invalid comparison schema')
+    scope=doc['baseline_scope']
+    require(scope in SCOPES and scope==doc['candidate_scope'],'scope: cross-scope comparison refused')
+    require(doc['comparable_workload'] is True,'scope: workload comparability unresolved')
+    a,b=(temporal_scopes(doc[k]) for k in ('baseline','candidate'))
+    require((a['provider'],a['repository'])==(b['provider'],b['repository']),
+            'scope: provider/repository mismatch')
+    require(not set(a['run_ids'])&set(b['run_ids']),'scope: reused provider run')
+    before={p['match_id']:p for p in a['prs']};after={p['match_id']:p for p in b['prs']}
+    require(set(before)==set(after),'scope: matched cohort mismatch')
+    for k,p in before.items():
+        require(p['workload_sha256']==after[k]['workload_sha256'] and
+                p['expected_obligations']==after[k]['expected_obligations'],
+                'scope: workload or obligation mismatch')
+    old=a['scope_totals_allocated_micros'][scope];new=b['scope_totals_allocated_micros'][scope]
+    return dict(status='MATCHED_SCOPE_DELTA_AS_SUPPLIED',scope=scope,
+                baseline_allocated_micros=old,candidate_allocated_micros=new,
+                baseline_minus_candidate_micros=old-new,
+                baseline_report_sha256=receipt_digest(a),candidate_report_sha256=receipt_digest(b),
+                causal_savings_verified=False,provider_authenticated=False,
+                actual_billed_minutes=None,qualification_authorized=False)
+
+
 def unique(pairs):
     result = {}
     for k,v in pairs:
@@ -1211,6 +1340,8 @@ def main():
     modes = parser.add_mutually_exclusive_group(required=True)
     modes.add_argument('--observations', type=Path)
     modes.add_argument('--replay', type=Path, help='fixed corpus observation input')
+    modes.add_argument('--temporal-scopes', type=Path)
+    modes.add_argument('--scope-compare', type=Path)
     parser.add_argument('--lanes', type=Path)
     parser.add_argument('--expect', type=Path)
     parser.add_argument('--expect-sha256')
@@ -1228,7 +1359,13 @@ def main():
         report=replay(args.replay,args.lanes,args.expect,args.expect_sha256)
         print(json.dumps(report,sort_keys=True,allow_nan=False))
         return
-    require(not (args.lanes or args.expect or args.expect_sha256),'replay binding options require --replay')
+    if args.temporal_scopes or args.scope_compare:
+        require(args.expect_sha256 and not (args.lanes or args.expect),'scope: pinned input required')
+        doc=read_bound_json(args.temporal_scopes or args.scope_compare,args.expect_sha256)
+        report=temporal_scopes(doc) if args.temporal_scopes else compare_temporal_scopes(doc)
+        print(json.dumps(dict(report,input_sha256=args.expect_sha256),sort_keys=True,allow_nan=False))
+        return
+    require(not (args.lanes or args.expect or args.expect_sha256),'replay binding options require a pinned mode')
     p = (args.observations or args.disk_capacity or args.disk_trace or args.disk_sample or
          args.disk_effective or args.disk_window_trace or args.disk_lifetimes or args.storage_usage or args.cache_tradeoff).absolute()
     require(not any(x.is_symlink() for x in (p,*p.parents)) and p.is_file() and p.stat().st_size <= 16*1024*1024, 'unsafe or oversized input')

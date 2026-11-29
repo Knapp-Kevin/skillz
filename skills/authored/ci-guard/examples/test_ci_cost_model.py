@@ -982,3 +982,97 @@ class BoundEconomicReplayTests(unittest.TestCase):
             pin=write(exp,e)
             with self.assertRaisesRegex(m.Hold,'expected report mismatch'):
                 m.replay(obs,lanes,exp,pin)
+
+
+class TemporalScopeTests(unittest.TestCase):
+    def fixture(self,offset=0):
+        d=case()
+        for r in d['inventory']:r['run_id']+=offset
+        for a in d['attempts']:
+            a['run_id']+=offset
+            for p in a['pages']:
+                for j in p['jobs']:j['run_id']+=offset
+        l=BoundEconomicReplayTests().lanes(d)
+        return dict(schema_version=1,observations=d,lanes=l,accounting_sha256=m.receipt_digest(m.evaluate(d,l)),
+                    attribution=dict(complete=True,cohort_origin='fictional-independent',
+                        prs=[dict(pr_id=1+offset,match_id='unit-a',workload_sha256='f'*64,
+                            final_head='a'*40,merged_at='2026-01-01T00:00:30Z',
+                            expected_obligations=['verify'])],
+                        runs=[dict(run_id=1+offset,pr_id=1+offset,head='a'*40,event='pull_request')],
+                        executions=[dict(run_id=1+offset,attempt=at,job_id=j,obligations=obs)
+                                    for at,j,obs in [(1,1,['verify']),(1,2,[]),(2,4,[])]]))
+
+    def test_conservation_and_separate_four_scopes(self):
+        r=m.temporal_scopes(self.fixture())
+        self.assertEqual(r['scope_totals_allocated_micros'],{
+            'exact-final-head':141000000,'strictly-premerge':50000000,
+            'obligation-complete':61000000,'full-lifecycle':141000000})
+        self.assertEqual(r['prs'][0]['postmerge_micros'],91000000)
+        self.assertEqual(len(r['executions']),3)
+        for e in r['executions']:
+            self.assertEqual(e['premerge_micros']+e['postmerge_micros'],e['allocated_micros'])
+        self.assertTrue(r['conservation_verified'])
+        self.assertFalse(r['provider_authenticated'])
+
+    def test_merge_boundaries_and_event_not_temporal(self):
+        d=self.fixture();d['attribution']['prs'][0]['merged_at']='2025-12-31T19:01:01-05:00'
+        d['attribution']['runs'][0]['event']='push'
+        r=m.temporal_scopes(d)
+        self.assertEqual(r['scope_totals_allocated_micros']['strictly-premerge'],82000000)
+        self.assertEqual(r['prs'][0]['postmerge_micros'],59000000)
+
+    def test_old_head_is_full_lifecycle_but_not_final_head(self):
+        d=self.fixture();a=dict(envelope(1,[job(9,run_id=2,head='b'*40)]),run_id=2,head='b'*40)
+        obs=d['observations'];obs['inventory'].append(dict(run_id=2,head='b'*40,attempt_count=1));obs['attempts'].append(a)
+        d['lanes']=BoundEconomicReplayTests().lanes(obs);d['accounting_sha256']=m.receipt_digest(m.evaluate(obs,d['lanes']))
+        d['attribution']['runs'].append(dict(run_id=2,pr_id=1,head='b'*40,event='push'))
+        d['attribution']['executions'].append(dict(run_id=2,attempt=1,job_id=9,obligations=[]))
+        r=m.temporal_scopes(d)
+        self.assertEqual(r['scope_totals_allocated_micros']['exact-final-head'],141000000)
+        self.assertEqual(r['scope_totals_allocated_micros']['full-lifecycle'],202000000)
+
+    def test_missing_and_carried_execution_attribution_refused(self):
+        d=self.fixture();d['attribution']['executions'].pop()
+        with self.assertRaisesRegex(m.Hold,'execution attribution coverage'):m.temporal_scopes(d)
+        d=self.fixture();d['attribution']['executions'].append(dict(run_id=1,attempt=2,job_id=3,obligations=['verify']))
+        with self.assertRaisesRegex(m.Hold,'execution attribution coverage'):m.temporal_scopes(d)
+
+    def test_no_successful_obligation_or_frozen_drift_refused(self):
+        d=self.fixture();d['attribution']['executions'][0]['obligations']=[]
+        d['attribution']['executions'][1]['obligations']=['verify']
+        with self.assertRaisesRegex(m.Hold,'obligation success coverage'):m.temporal_scopes(d)
+        d=self.fixture();d['accounting_sha256']='0'*64
+        with self.assertRaisesRegex(m.Hold,'frozen accounting'):m.temporal_scopes(d)
+
+    def comparison(self):
+        return dict(schema_version=1,baseline_scope='strictly-premerge',candidate_scope='strictly-premerge',
+                    comparable_workload=True,baseline=self.fixture(),candidate=self.fixture(10))
+
+    def test_same_scope_comparison_and_cross_scope_refusal(self):
+        d=self.comparison()
+        self.assertEqual(m.compare_temporal_scopes(d)['baseline_minus_candidate_micros'],0)
+        d['candidate_scope']='exact-final-head'
+        with self.assertRaisesRegex(m.Hold,'cross-scope'):m.compare_temporal_scopes(d)
+
+    def test_matched_cohort_and_independent_runs_required(self):
+        d=self.comparison();d['candidate']['attribution']['prs'][0]['workload_sha256']='e'*64
+        with self.assertRaisesRegex(m.Hold,'workload or obligation'):m.compare_temporal_scopes(d)
+        d=self.comparison();d['candidate']=copy.deepcopy(d['baseline'])
+        with self.assertRaisesRegex(m.Hold,'reused provider run'):m.compare_temporal_scopes(d)
+
+    def test_pinned_cli_refuses_modified_bytes_and_cross_scope_without_totals(self):
+        import hashlib,json,tempfile,subprocess,sys
+        with tempfile.TemporaryDirectory() as tmp:
+            p=Path(tmp)/'scope.json';p.write_text(json.dumps(self.fixture()))
+            pin=hashlib.sha256(p.read_bytes()).hexdigest()
+            cmd=[sys.executable,str(PATH),'--temporal-scopes',str(p),'--expect-sha256',pin]
+            good=subprocess.run(cmd,capture_output=True,text=True,timeout=10)
+            self.assertEqual(good.returncode,0,good.stderr)
+            self.assertEqual(json.loads(good.stdout)['input_sha256'],pin)
+            p.write_bytes(p.read_bytes()+b' ')
+            bad=subprocess.run(cmd,capture_output=True,text=True,timeout=10)
+            self.assertEqual(bad.returncode,2);self.assertEqual(bad.stdout,'')
+            d=self.comparison();d['candidate_scope']='full-lifecycle';p.write_text(json.dumps(d))
+            bad=subprocess.run([sys.executable,str(PATH),'--scope-compare',str(p),
+                '--expect-sha256',hashlib.sha256(p.read_bytes()).hexdigest()],capture_output=True,text=True,timeout=10)
+            self.assertEqual(bad.returncode,2);self.assertEqual(bad.stdout,'')
