@@ -146,3 +146,34 @@ native activation or effectiveness from fixture ZIPs. For a session-derived
 design, independently review the minimized session and original-content
 dossier through session_design before building; archive preparation does
 not establish session provenance or grant execution authority.
+
+
+## Controller input commitment and scoped projections
+
+Optional `trial_custody` helpers serve the trusted external controller, not
+the evaluated agent. Before refinement, call `precommit(config, runtime,
+fixtures, oracles)` with exact immutable bytes. Retain the returned digest
+in an independently controlled record. It fixes the experiment ID, runtime,
+budget, repetitions, case identities, families, partitions and fixture/oracle
+digests independently of candidate and release identities. Both v1 and v2
+configs share this input commitment; the separate matrix binds release and
+candidate identities.
+
+Use `development_inputs(..., expected_commitment)` to project only
+development task bytes. Do not forward controller inventories or digest maps.
+After freezing both packages, `prepare(baseline, candidate, config, runtime,
+fixtures, oracles, expected_commitment)` checks bytes and returns the frozen
+experiment digest. For evaluation, `trial_input(..., expected_commitment,
+expected_experiment, run_id)` returns only one selected task's bytes; the
+controller retains oracle bytes and evaluates observations separately.
+Missing/extra bytes, digest drift, role collisions, partition aliases and
+foreign run identities refuse. Per-item and aggregate size limits apply.
+
+This is structural precommit and projection, NOT a security boundary.
+Independently retain the original commitment, review semantic leakage
+(including answers embedded in tasks), enforce separate process/filesystem/
+network custody and admit the external host before execution. Recomputing
+a new commitment is not proof of preregistration. Neither these helpers nor
+Python object visibility prove custody independence, timing, native host
+activation or permission to execute. No callbacks, process launches, writes,
+network or consumer dependency.
