@@ -63,7 +63,28 @@ def rate_table(model):
     return rates
 
 
-def evaluate(data):
+def lane_bindings(data, inventory):
+    """Independent declared mapping of each attempt row to its stable lane."""
+    fields(inventory,'schema_version provider repository run_inventory_sha256 origin rows')
+    require(type(inventory['schema_version']) is int and inventory['schema_version']==1,
+            'unsupported lane inventory schema')
+    require(inventory['provider']==data['provider'] and inventory['repository']==data['repository']
+            and inventory['run_inventory_sha256']==receipt_digest(data['inventory']),
+            'lane inventory scope mismatch')
+    require(identifier(inventory['origin']),'independent lane inventory origin required')
+    require(isinstance(inventory['rows'],list) and len(inventory['rows'])<=100000,
+            'invalid lane roster')
+    result={}
+    for x in inventory['rows']:
+        fields(x,'run_id attempt job_id name lane')
+        k=(x['run_id'],x['attempt'],x['job_id'])
+        require(all(positive(v) for v in k) and k not in result and
+                identifier(x['name']) and identifier(x['lane']),'invalid or duplicate lane binding')
+        result[k]=(x['name'],x['lane'])
+    return result
+
+
+def evaluate(data, lane_inventory=None):
     fields(data, 'schema_version provider repository inventory attempts pricing')
     require(type(data['schema_version']) is int and data['schema_version'] == 1, 'unsupported schema')
     require(identifier(data['provider']) and identifier(data['repository']), 'provider/repository scope required')
@@ -85,6 +106,10 @@ def evaluate(data):
         envelopes[rid, at] = a
     require(set(envelopes) == {(r, a) for r, (_, n) in expected.items() for a in range(1, n+1)}, 'missing attempt envelope (including empty attempts)')
     rates = rate_table(data['pricing'])
+    bindings=lane_bindings(data,lane_inventory) if lane_inventory is not None else None
+    seen_bindings=set()
+    represented=set()
+    unallocated_keys=set()
     totals = dict(rows=0, executions=0, carried=0, unallocated=0, unallocated_negative_intervals=0, unallocated_cancel_interval_micros=0, allocated_micros=0, rounded_minutes=0)
     by_sku, origins, row_ids, windows = {}, {}, {}, {}
     for (rid, at), a in sorted(envelopes.items()):
@@ -99,6 +124,7 @@ def evaluate(data):
             jobs.extend(p['jobs'])
         require(len(jobs) == count, 'incomplete attempt jobs')
         ids = set()
+        if jobs:represented.add((rid,at))
         for j in jobs:
             fields(j, 'id run_id head name labels runner_id sku started_at completed_at status conclusion')
             jid = j['id']
@@ -106,6 +132,13 @@ def evaluate(data):
             ids.add(jid)
             require(j['status'] == 'completed' and j['conclusion'] in ('success','failure','cancelled','skipped','timed_out'), 'nonterminal/unknown conclusion')
             require(identifier(j['name']) and isinstance(j['labels'], list) and all(identifier(x) for x in j['labels']) and len(set(j['labels'])) == len(j['labels']), 'invalid job identity/labels')
+            lane=j['name']
+            if bindings is not None:
+                binding_key=(rid,at,jid)
+                binding=bindings.get(binding_key)
+                require(binding is not None and binding[0]==j['name'],'missing or mismatched lane binding')
+                lane=binding[1]
+                seen_bindings.add(binding_key)
             runner = j['runner_id']
             require(runner is None or (type(runner) is int and runner == 0) or positive(runner), 'invalid runner identity')
             totals['rows'] += 1
@@ -114,8 +147,11 @@ def evaluate(data):
                 require(jid not in row_ids, 'reused unallocated row identity')
                 row_ids[jid] = (rid, at)
                 totals['unallocated'] += 1
-                if j['started_at'] is not None and j['completed_at'] is not None:
-                    elapsed = micros(instant(j['completed_at']) - instant(j['started_at']))
+                start=instant(j['started_at']) if j['started_at'] is not None else None
+                end=instant(j['completed_at']) if j['completed_at'] is not None else None
+                if start is not None and end is not None:
+                    unallocated_keys.add((rid,lane,start,end))
+                    elapsed = micros(end-start)
                     if elapsed < 0:
                         totals['unallocated_negative_intervals'] += 1
                     elif j['conclusion'] == 'cancelled':
@@ -125,8 +161,8 @@ def evaluate(data):
             start, end = instant(j['started_at']), instant(j['completed_at'])
             elapsed = micros(end-start)
             require(elapsed >= 0, 'negative allocated duration')
-            key = (rid, j['name'], start, end)
-            signature = (runner, j['sku'], tuple(sorted(j['labels'])))
+            key = (rid, lane, start, end)
+            signature = (runner, j['sku'], tuple(sorted(j['labels'])),j['name'])
             if jid in row_ids:
                 require(row_ids[jid] == key and key in origins, 'conflicting job row identity')
             row_ids[jid] = key
@@ -136,7 +172,7 @@ def evaluate(data):
                 seen.add(at)
                 totals['carried'] += 1
                 continue
-            prior = windows.setdefault((rid, j['name']), [])
+            prior = windows.setdefault((rid, lane), [])
             require(all(end <= s or start >= e for s,e in prior), 'overlapping execution identity')
             prior.append((start,end))
             origins[key] = (signature, j['conclusion'], {at})
@@ -146,10 +182,18 @@ def evaluate(data):
                 g['executions'] += 1
                 g['allocated_micros'] += elapsed
                 g['rounded_minutes'] += rounded
+    require(not (set(origins)&unallocated_keys),'unallocated row conflicts with allocated execution')
+    if bindings is not None:
+        require(seen_bindings==set(bindings),'lane inventory contains foreign or missing rows')
     if rates is not None:
         require(set(by_sku) <= set(rates), 'unknown runner SKU: modeled pricing refused')
     cost = None if rates is None else sum(g['rounded_minutes'] * rates[k] for k,g in by_sku.items())
-    return dict(status='ACCOUNTED_AS_SUPPLIED', provenance='NOT_PROVIDER_AUTHENTICATED', provider=data['provider'], repository=data['repository'], runs=len(expected), attempts=len(envelopes), totals=totals, by_sku=by_sku, pricing=data['pricing'], modeled_compute_micros=cost, modeled_rounding='CEILING_PER_EXECUTION_MINUTE', actual_billed_minutes=None, actual_invoice=None, infrastructure_tco=None, queue_time_verified=False, qualification_authorized=False)
+    return dict(status='ACCOUNTED_AS_SUPPLIED', provenance='NOT_PROVIDER_AUTHENTICATED', provider=data['provider'], repository=data['repository'], runs=len(expected), attempts=len(envelopes),
+                attempts_with_job_rows=len(represented),
+                runs_without_job_rows=len(set(expected)-{r for r,_ in represented}),
+                lane_binding='INDEPENDENT_INVENTORY_AS_SUPPLIED' if bindings is not None else 'DISPLAY_NAME_CANDIDATE_ONLY',
+                lane_inventory_sha256=receipt_digest(lane_inventory) if bindings is not None else None,
+                totals=totals, by_sku=by_sku, pricing=data['pricing'], modeled_compute_micros=cost, modeled_rounding='CEILING_PER_EXECUTION_MINUTE', actual_billed_minutes=None, actual_invoice=None, infrastructure_tco=None, queue_time_verified=False, qualification_authorized=False)
 
 
 def disk_capacity(data):
@@ -1120,6 +1164,40 @@ def cache_tradeoff(data):
                 actual_invoice=None,cleanup_authorized=False,qualification_authorized=False)
 
 
+def read_bound_json(path, digest):
+    require(isinstance(digest,str) and re.fullmatch('[0-9a-f]{64}',digest),
+            'binding: exact SHA-256 required')
+    p=Path(path).absolute()
+    require(not any(x.is_symlink() for x in (p,*p.parents)) and p.is_file(),
+            'binding: unsafe input')
+    with p.open('rb') as f:
+        raw=f.read(16*1024*1024+1)
+    require(len(raw)<=16*1024*1024,'binding: oversized input')
+    require(hashlib.sha256(raw).hexdigest()==digest,'binding: input digest mismatch')
+    return json.loads(raw.decode('utf-8'),object_pairs_hook=unique,
+                      parse_constant=lambda _: (_ for _ in ()).throw(Hold('nonfinite JSON')))
+
+
+def replay(observations_path, lanes_path, expect_path, expect_sha256):
+    """Reproduce an externally pinned fixed corpus; no acquisition/provenance claim."""
+    expect=read_bound_json(expect_path,expect_sha256)
+    fields(expect,'schema_version observations_sha256 lanes_sha256 expected_report_sha256')
+    require(type(expect['schema_version']) is int and expect['schema_version']==1,
+            'binding: invalid replay contract')
+    data=read_bound_json(observations_path,expect['observations_sha256'])
+    lanes=read_bound_json(lanes_path,expect['lanes_sha256'])
+    require(data['pricing'] is not None,'binding: explicit dated SKU pricing required')
+    report=evaluate(data,lanes)
+    require(receipt_digest(report)==expect['expected_report_sha256'],
+            'binding: fixed expected report mismatch')
+    return dict(report,replay_status='FIXED_CORPUS_REPRODUCED_AS_SUPPLIED',
+                observations_sha256=expect['observations_sha256'],
+                lane_inventory_file_sha256=expect['lanes_sha256'],
+                expected_report_sha256=expect['expected_report_sha256'],
+                expectation_file_sha256=expect_sha256,
+                evidence_acquisition_authenticated=False)
+
+
 def unique(pairs):
     result = {}
     for k,v in pairs:
@@ -1132,6 +1210,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     modes = parser.add_mutually_exclusive_group(required=True)
     modes.add_argument('--observations', type=Path)
+    modes.add_argument('--replay', type=Path, help='fixed corpus observation input')
+    parser.add_argument('--lanes', type=Path)
+    parser.add_argument('--expect', type=Path)
+    parser.add_argument('--expect-sha256')
     modes.add_argument('--disk-capacity', type=Path)
     modes.add_argument('--disk-trace', type=Path)
     modes.add_argument('--disk-sample', type=Path)
@@ -1141,6 +1223,12 @@ def main():
     modes.add_argument('--storage-usage', type=Path)
     modes.add_argument('--cache-tradeoff', type=Path)
     args = parser.parse_args()
+    if args.replay:
+        require(args.lanes and args.expect and args.expect_sha256,'binding: lanes and pinned expectation required')
+        report=replay(args.replay,args.lanes,args.expect,args.expect_sha256)
+        print(json.dumps(report,sort_keys=True,allow_nan=False))
+        return
+    require(not (args.lanes or args.expect or args.expect_sha256),'replay binding options require --replay')
     p = (args.observations or args.disk_capacity or args.disk_trace or args.disk_sample or
          args.disk_effective or args.disk_window_trace or args.disk_lifetimes or args.storage_usage or args.cache_tradeoff).absolute()
     require(not any(x.is_symlink() for x in (p,*p.parents)) and p.is_file() and p.stat().st_size <= 16*1024*1024, 'unsafe or oversized input')

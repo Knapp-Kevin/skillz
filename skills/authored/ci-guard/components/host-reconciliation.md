@@ -737,3 +737,44 @@ No probability extrapolation, workload verification, actual invoice,
 measured savings, retention mutation, deletion or dispatch authority.
 Manual fallback uses identical scope, rates and per-job accounting.
 HOLD exits 3; malformed input exits 2.
+
+
+## Fixed-corpus evidence replay and stable lane custody
+
+For pathological repair use the fixed-corpus mode when reconciling a frozen
+provider extract. The existing --observations mode remains a legacy
+diagnostic with DISPLAY_NAME_CANDIDATE_ONLY, not a stable-lane receipt.
+Do not use a display name alone as a portable execution identity.
+
+```sh
+python3 scripts/ci_cost_model.py --replay observations.json \
+  --lanes independent-lanes.json --expect frozen-expectation.json \
+  --expect-sha256 <independently-pinned-expectation-file-sha256>
+```
+
+The lane document has schema_version=1, provider, repository,
+run_inventory_sha256 (canonical JSON digest of the complete frozen run
+roster), origin (independent enumeration reference), rows. Each row has
+run_id, attempt, job_id, name, lane. Freeze independently from the measured
+job rows, e.g. from a source-bound workflow/matrix/attempt mapping and
+independently validated provider identity. Include every row, including
+unallocated rows; exact membership and display name must match. Separate
+parallel same-name lanes; do not use mutable runner/labels as identity.
+A carry is keyed by run, stable lane, UTC instants; runner, SKU, name,
+sorted labels and success must match, and each attempt can hold it once.
+Unallocated and allocated identical execution keys conflict; nonterminal,
+unknown/negative allocated durations and partial malformed timestamps fail.
+
+Expectation fields: schema_version=1, observations_sha256, lanes_sha256,
+expected_report_sha256. The first two pin exact UTF-8 input file bytes;
+the third pins the entire expected accounting report (canonical sorted
+compact ASCII JSON, no NaN), independently derived or previously approved.
+Pin the expectation file itself outside the input bundle. Do not calculate
+the expected result from the candidate under test merely to make it green.
+The script verifies all bytes before use, strict JSON, full attempt/page
+membership, explicit dated SKU pricing and exact report digest. Any
+mismatch exits 2 with no totals. This reproduces the fixed corpus only;
+it does not establish acquisition provenance, authenticity or live billing.
+Report enumerated attempts, attempts with job rows and runs without job
+rows separately. Corrected results are new receipts: retain the frozen
+baseline and show exact delta/cause separately, never overwrite it.
