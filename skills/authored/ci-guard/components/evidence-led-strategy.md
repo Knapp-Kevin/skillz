@@ -28,6 +28,20 @@ For optional governance-engine integration, use the [private advisory handoff](o
 
 Every helper is optional and read-only unless its own explicit contract says otherwise. A host without script execution can inspect source and reconcile declared evidence manually under the same rules; it cannot claim an executed test or provider observation. A missing input or unsupported host capability blocks the affected claim, not all safe work. No external policy engine, internet access, install or separate skill is required for manual reasoning. Actual provider operations, credentials, writes and costs require independent authority.
 
+## Runner Capacity Guard (disk-first component)
+
+For ENOSPC, disk quota or inode failures and large native builds, use
+the [runner disk capacity preflight](host-reconciliation.md#runner-disk-capacity-preflight).
+Capacity is a per-runner, per-backing-domain constraint, not organization
+artifact/cache billing. Compare build output, extraction overlap, cache
+restore, concurrent compilation and retained evidence before expensive
+dispatch. Do not count free space on another mount as available or assume
+a cleanup is safe. The existing Agent Workspace Footprint Assessor is an
+optional separate capability for persistent agent-owned workspace inventory;
+neither skill grants cleanup authority. The CI Guard component works alone
+with manual evidence. Artifact retention/cache billing stays a separate
+economic lens; never infer it from local disk measurements.
+
 ## Reconcile the canonical DOD across turns
 
 At each material action or continuation, read the approved live definition of done (DOD), revision and exact current refs. Keep one criterion ledger, not a parallel task database. For each criterion preserve its acceptance predicate, exact source, evidence pointer and tier, state, blocker and next authorized step.
