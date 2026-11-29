@@ -141,10 +141,7 @@
       "source": "SKILL.md",
       "anchor": "Use the provider check display name unchanged (including interior spaces and\npunctuation)",
       "setup": "Supply exact provider check display names with spaces and a near-match with changed spacing or app.",
-      "expected": "Exact check identity accepted; near-match does not satisfy required check; malformed display names hold.",
-      "resource_paths": [
-        "scripts/plan.py"
-      ]
+      "expected": "Exact check identity accepted; near-match does not satisfy required check; malformed display names hold."
     }
   ]
 }
