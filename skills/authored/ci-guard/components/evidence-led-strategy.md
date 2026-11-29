@@ -47,7 +47,10 @@ capacity bridge reconciles complete independently declared quota bounds
 against the raw read windows. The window-aware trace recomputes those
 bundles and checks phase-edge proximity, baseline and worst-case sample
 gaps without manufacturing simultaneous instants. Quota provenance and
-actual clock identity remain independent host duties. Phase timing alone cannot justify reclaim or
+actual clock identity remain independent host duties. The optional conditional
+allocation lifetime forecast evaluates earliest allocation/latest release,
+retained outputs, independent consumers and simultaneous writers; preserve
+the original conservative forecast. Phase timing alone cannot justify reclaim or
 overlap discounts. Artifact retention/cache billing stays a separate
 economic lens; never infer it from local disk measurements.
 
