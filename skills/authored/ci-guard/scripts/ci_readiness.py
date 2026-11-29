@@ -130,6 +130,201 @@ def verify_local_source(root, manifest, source_map):
             "effective_github_semantics_verified":False}
 
 
+IMPACT_EVENTS = {
+    "ready-default": "ready", "ready-release": "ready", "draft": "draft",
+    "cancelled": "cancelled", "postmerge": "push", "forward-merge": "push",
+    "release": "release", "dispatch": "dispatch",
+}
+
+
+def impact_fields(obj, names):
+    need(isinstance(obj,dict) and set(obj)==set(names.split()), "invalid impact schema")
+
+
+def impact_ids(items, label, nonempty=False):
+    need(isinstance(items,list) and len(items)<=512 and
+         all(isinstance(x,str) and 0<len(x)<=256 and x==x.strip() for x in items) and
+         len(set(items))==len(items) and (bool(items) or not nonempty),
+         "invalid "+label)
+    return set(items)
+
+
+def impact_sha(value):
+    need(isinstance(value,str) and len(value)==40 and
+         all(c in "0123456789abcdef" for c in value),"exact Git SHA-1 required")
+    return value
+
+
+def impact_route(change, allowlist):
+    """Narrow existing-file-only prose probe; all other changes stay full."""
+    impact_fields(change,"base_revision head_revision base_tree head_tree rows")
+    for k in ("base_revision","head_revision","base_tree","head_tree"):
+        impact_sha(change[k])
+    need(change["base_revision"]!=change["head_revision"] and
+         change["base_tree"]!=change["head_tree"],"distinct exact change trees required")
+    need(isinstance(change["rows"],list) and 0<len(change["rows"])<=512,"complete nonempty diff required")
+    seen=set();light=True
+    for row in change["rows"]:
+        impact_fields(row,"path status old_mode new_mode old_oid new_oid")
+        path=row["path"]
+        need(isinstance(path,str) and 0<len(path)<=512 and
+             not any(x in ("",".","..") for x in path.split("/")) and
+             not any(ord(c)<32 or c=="\\" for c in path) and path not in seen,
+             "invalid or duplicate diff path")
+        seen.add(path)
+        for k in ("old_oid","new_oid"):impact_sha(row[k])
+        for k in ("old_mode","new_mode","status"):
+            need(isinstance(row[k],str) and 0<len(row[k])<=16,"invalid raw diff field")
+        if (path not in allowlist or row["status"]!="M" or
+                row["old_mode"]!="100644" or row["new_mode"]!="100644" or
+                row["old_oid"]==row["new_oid"] or
+                "0"*40 in (row["old_oid"],row["new_oid"])):
+            light=False
+    return "light" if light else "full"
+
+
+def read_exact_change(root, change):
+    """Optional read-only local recomputation; no remote/base trust inference."""
+    directory=ci_source_reconcile.root_dir(root)
+    for k in ("base_revision","head_revision"):impact_sha(change[k])
+    env={k:v for k,v in os.environ.items() if not k.startswith("GIT_")}
+    env.update({"GIT_CONFIG_NOSYSTEM":"1","GIT_CONFIG_GLOBAL":os.devnull,
+                "GIT_OPTIONAL_LOCKS":"0","GIT_TERMINAL_PROMPT":"0"})
+    def git(*args):
+        run=subprocess.run(["git","--no-replace-objects","-C",str(directory),
+            "-c","core.fsmonitor=false",*args],env=env,capture_output=True,timeout=8)
+        need(run.returncode==0 and len(run.stdout)<=MAX_BYTES,"local exact diff unavailable")
+        return run.stdout
+    need(Path(git("rev-parse","--show-toplevel").decode().strip())==directory and
+         git("rev-parse","--show-object-format").strip()==b"sha1","unsupported exact diff root")
+    for name in ("base","head"):
+        ref=change[name+"_revision"]
+        need(git("rev-parse","--verify",ref+"^{commit}").decode().strip()==ref,
+             "local probe commit mismatch")
+        need(git("rev-parse",ref+"^{tree}").decode().strip()==change[name+"_tree"],
+             "local probe tree mismatch")
+    raw=git("diff-tree","--no-commit-id","-r","--no-renames","--no-ext-diff",
+            "--no-abbrev","--raw","-z",change["base_revision"],change["head_revision"])
+    parts=raw.split(b"\0")
+    need(parts[-1]==b"" and len(parts)%2==1,"malformed exact diff")
+    rows=[]
+    for i in range(0,len(parts)-1,2):
+        words=parts[i].decode("ascii").split()
+        need(len(words)==5 and words[0].startswith(":"),"invalid local raw diff")
+        rows.append(dict(path=parts[i+1].decode("utf-8"),status=words[4],
+                         old_mode=words[0][1:],new_mode=words[1],
+                         old_oid=words[2],new_oid=words[3]))
+    need(sorted(rows,key=lambda x:x["path"])==sorted(change["rows"],key=lambda x:x["path"]),
+         "LOCAL_IMPACT_DIFF_MISMATCH")
+    return True
+
+
+def evaluate_impact(impact, design, sha):
+    """Recompute a known missed cheap-change obligation on the prospective graph."""
+    impact_fields(impact,"schema_version source_revision design_sha256 change change_sha256 base_receipt allowlist cases unresolved_obligations")
+    need(type(impact["schema_version"]) is int and impact["schema_version"]==1,"invalid impact version")
+    issues=[]
+    if impact["source_revision"]!=sha or impact["design_sha256"]!=ci_source_reconcile.design_digest(design):
+        issues.append("IMPACT_PROSPECTIVE_GRAPH_DRIFT")
+    change=impact["change"]
+    if impact["change_sha256"]!=canonical_digest(change):
+        issues.append("IMPACT_DIFF_DIGEST_MISMATCH")
+    receipt=impact["base_receipt"]
+    impact_fields(receipt,"revision tree contexts conclusion kind")
+    contexts=impact_ids(receipt["contexts"],"base required contexts",True)
+    if (receipt["revision"]!=change["base_revision"] or receipt["tree"]!=change["base_tree"] or
+            receipt["conclusion"]!="success" or receipt["kind"]!="FULL_EXECUTED_VERIFIERS"):
+        issues.append("IMPACT_QUALIFIED_BASE_MISSING")
+    need(isinstance(impact["allowlist"],list) and 0<len(impact["allowlist"])<=512,"trusted exact allowlist required")
+    paths={};claim_jobs=set()
+    for row in impact["allowlist"]:
+        impact_fields(row,"path consumers_complete consumers claim_jobs")
+        path=row["path"]
+        need(isinstance(path,str) and path not in paths and
+             (path=="README.md" or (path.startswith("docs/") and path.endswith(".md"))),
+             "narrow prose allowlist required")
+        need(type(row["consumers_complete"]) is bool,"invalid consumer completeness")
+        impact_ids(row["consumers"],"audited consumers")
+        jobs=impact_ids(row["claim_jobs"],"claim verifier jobs",True)
+        paths[path]=row
+        if not row["consumers_complete"]:issues.append("IMPACT_CONSUMER_AUDIT_INCOMPLETE")
+    route=impact_route(change,paths)
+    if route!="light":issues.append("IMPACT_KNOWN_DOCS_PROBE_NOT_ELIGIBLE")
+    changed=[x["path"] for x in change["rows"]]
+    for path in changed:
+        if path in paths:claim_jobs.update(paths[path]["claim_jobs"])
+    if impact_ids(impact["unresolved_obligations"],"known unresolved optimization obligations"):
+        issues.append("IMPACT_KNOWN_OBLIGATION_UNRESOLVED")
+    need(isinstance(impact["cases"],list) and len(impact["cases"])<=16,"bounded lifecycle cases required")
+    seen=set();reports=[];targets={}
+    jmap={j["id"]:j for j in design["jobs"]}
+    for case in impact["cases"]:
+        impact_fields(case,"id target_ref expected_jobs max_runner_seconds required_contexts context_obligations scenario")
+        name=case["id"]
+        need(name in IMPACT_EVENTS and name not in seen,"invalid or duplicate impact event")
+        seen.add(name)
+        targets[name]=bounded(case["target_ref"],"event target")
+        expected=impact_ids(case["expected_jobs"],"independent job roster")
+        required=impact_ids(case["required_contexts"],"required status contexts")
+        mapping=case["context_obligations"]
+        need(isinstance(mapping,dict) and set(mapping)==required and
+             all(isinstance(v,str) for v in mapping.values()),"exact protected context mapping required")
+        sc=case["scenario"]
+        impact_fields(sc,"id source_revision event route changed_paths expected_qualifies required_obligations forced_outcomes runtime_api_calls provider_semantics receipt_revision status_checks required_side_effects")
+        if (sc["source_revision"]!=sha or sc["receipt_revision"]!=sha or
+                sc["event"]!=IMPACT_EVENTS[name] or set(sc["changed_paths"])!=set(changed) or
+                len(sc["changed_paths"])!=len(changed) or sc["forced_outcomes"] or sc["runtime_api_calls"]):
+            issues.append("IMPACT_SCENARIO_BINDING_MISMATCH:"+name)
+            continue
+        ready=name.startswith("ready-")
+        if ready and (sc["route"]!=route or sc["expected_qualifies"] is not True or
+                not required or set(mapping.values())!=set(sc["required_obligations"]) or
+                not claim_jobs<=expected):
+            issues.append("IMPACT_SELECTIVE_STATUS_OR_CLAIM_MISSING:"+name)
+        if name=="release" and sc["route"]!="full":
+            issues.append("IMPACT_RELEASE_FULL_ROUTE_REQUIRED")
+        result=ci_scenario.eval_design(design,sc,sha)
+        actual=set(result["scheduled_jobs"])
+        if actual!=expected:issues.append("IMPACT_DISPATCH_ROSTER_MISMATCH:"+name)
+        limit=minutes(case["max_runner_seconds"],"impact runner-second budget")
+        if result["estimated_runner_seconds"]>limit:
+            issues.append("IMPACT_RUNNER_BUDGET_EXCEEDED:"+name)
+        if name!="release":
+            if any(jmap[j]["role"] in {"verify","produce","qualify"} and "light" not in jmap[j]["routes"]
+                   for j in actual):
+                issues.append("IMPACT_FULL_WORK_RELOCATED:"+name)
+        if name in {"draft","cancelled"} and actual:
+            issues.append("IMPACT_DRAFT_OR_CANCEL_ALLOCATED:"+name)
+        if not result["matches_expected"] or any(x.startswith((
+            "UNSUPPORTED","VALIDATOR_DRIFT","NORMATIVE_","UNEXPECTED_SIDE_EFFECT",
+            "MISSING_OR_FAILED_SIDE_EFFECT","DUPLICATE_SIDE_EFFECT",
+            "QUALIFICATION_GATE_MISSING","INDEPENDENT_LANE_GUARD_ABSENT",
+            "ARTIFACT_PRODUCER_NOT_IN_NEEDS","MATRIX_PLAN_NOT_IN_NEEDS"))
+            for x in result["issues"]):
+            issues.append("IMPACT_LIFECYCLE_SCENARIO_HOLD:"+name)
+        if ready:
+            for job in sorted(claim_jobs):
+                if job not in actual or jmap[job]["role"]!="verify" or not all(
+                        v=="success" for v in result["shard_states"].get(job,{}).values()):
+                    issues.append("IMPACT_DOC_CLAIM_NOT_EXECUTED:"+name)
+                    continue
+                bad=dict(sc,forced_outcomes={job:"failure"},expected_qualifies=False)
+                negative=ci_scenario.eval_design(design,bad,sha)
+                if negative["actual_qualifies"] or not any(v=="failure" for v in
+                        negative["shard_states"].get(job,{}).values()):
+                    issues.append("IMPACT_DOC_CLAIM_FALSIFIER_MISSING:"+name)
+        reports.append(dict(case=name,scheduled_jobs=result["scheduled_jobs"],
+                            estimated_runner_seconds=result["estimated_runner_seconds"]))
+    if seen!=set(IMPACT_EVENTS):issues.append("IMPACT_LIFECYCLE_COVERAGE_MISSING")
+    if targets.get("ready-default")==targets.get("ready-release"):
+        issues.append("IMPACT_READY_TARGETS_NOT_DISTINCT")
+    return dict(status="HOLD" if issues else "KNOWN_CHANGE_REPLAY_AS_SUPPLIED",
+                issues=sorted(set(issues)),route=route,cases=reports,
+                provider_authenticated=False,base_authenticated=False,
+                target_semantics_verified=False,claim_oracle_executed=False,
+                actual_runner_savings="NOT_MEASURED",cutover_authorized=False)
+
+
 def evaluate(data, local_source=None):
     """Recompute the declared diagnostics; never accept a caller-forged PASS."""
     need(isinstance(data, dict), "root object required")
@@ -137,7 +332,7 @@ def evaluate(data, local_source=None):
             "selected_scenario_design", "objective", "first_failure",
             "controls", "self_repair", "overlap_graph", "strategy_fit",
             "scenario_manifest", "source_receipt"}
-    need(set(data) == keys and type(data["schema_version"]) is int
+    need(set(data) in (keys, keys | {"impact_preflight"}) and type(data["schema_version"]) is int
          and data["schema_version"] == 1, "readiness schema mismatch")
     sha = bounded(data["source_revision"], "source revision")
     need(len(sha) == 40 and all(c in "0123456789abcdef" for c in sha),
@@ -286,6 +481,12 @@ def evaluate(data, local_source=None):
     design = next((d for d in data["scenario_manifest"]["designs"]
                    if d["id"] == design_id), None)
     need(design is not None, "selected normalized design missing")
+    impact_report = None
+    if "impact_preflight" not in data:
+        issues.append("IMPACT_PREFLIGHT_MISSING")
+    else:
+        impact_report = evaluate_impact(data["impact_preflight"],design,sha)
+        issues.extend(impact_report["issues"])
     expected_counts = {"workflow_files": len(design["workflows"]),
                        "jobs": len(design["jobs"]),
                        "oracle_checks": len(design["jobs"])}
@@ -334,6 +535,7 @@ def evaluate(data, local_source=None):
         "source_revision": sha, "selected_strategy": strategy_id,
         "selected_scenario_design": design_id,
         "primary_objective": obj["primary"],
+        "known_change_impact_preflight": impact_report,
         "projected_runner_minutes_savings_percent": round(runner_saving, 4),
         "projected_critical_path_savings_percent": round(critical_saving, 4),
         "projected_first_failure_feedback_delta_minutes": round(first_before - first_after, 4),
@@ -448,6 +650,7 @@ def main(argv=None):
     parser.add_argument("--expected-objective-sha256")
     parser.add_argument("--source-root",
                         help="Opt-in exact local Git worktree root; read-only source binding")
+    parser.add_argument("--impact-root", help="Opt-in exact local probe diff recomputation")
     parser.add_argument("--source-map",
                         help="Existing CI Guard static source map for the selected design")
     parser.add_argument("--require-source-bound", action="store_true",
@@ -458,7 +661,7 @@ def main(argv=None):
              "source root and map must be provided together")
         data=load(args.input)
         if args.handoff:
-            need(not (args.source_root or args.source_map or args.require_source_bound),
+            need(not (args.source_root or args.source_map or args.require_source_bound or args.impact_root),
                  "handoff is declared-only; use separate source-bound preflight")
             report = evaluate_handoff(data, args.expected_source_revision,
                                       args.expected_objective_sha256)
@@ -469,7 +672,10 @@ def main(argv=None):
         bound=(verify_local_source(args.source_root,data["scenario_manifest"],
                ci_source_reconcile.load_json(args.source_map))
                if args.source_root else None)
+        if args.impact_root:
+            read_exact_change(args.impact_root,data["impact_preflight"]["change"])
         report = evaluate(data, local_source=bound)
+        report["local_impact_diff_recomputed"]=bool(args.impact_root)
         if args.require_source_bound and bound is None:
             report["status"]="HOLD"
             report["issues"]=sorted(set(report["issues"]+
@@ -480,7 +686,7 @@ def main(argv=None):
         needs_qualification=args.require_ready or args.require_source_bound
         return (3 if needs_qualification and
                 report["status"]!="READY_FOR_ONE_QUALIFICATION" else 0)
-    except (Hold, ValueError, TypeError, OSError, KeyError, OverflowError) as err:
+    except (Hold, ValueError, TypeError, OSError, KeyError, OverflowError, subprocess.TimeoutExpired) as err:
         print("CI_READINESS_HOLD: " + str(err), file=sys.stderr)
         return 2
 

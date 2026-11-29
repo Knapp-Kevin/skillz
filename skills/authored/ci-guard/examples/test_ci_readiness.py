@@ -32,7 +32,9 @@ def fixture():
     fit = json.loads((ROOT / "examples" / "ci-strategy-fit-fixture.json").read_text())
     fit["revision"] = SHA
     scenario = json.loads((ROOT / "examples" / "ci-scenario-fixture.json").read_text())
+    design=next(d for d in scenario["designs"] if d["id"]=="split-independent")
     return {
+        "impact_preflight": impact_fixture(scenario,design),
         "schema_version": 1,
         "source_revision": SHA,
         "selected_strategy": "trusted-impact-graph",
@@ -59,6 +61,36 @@ def fixture():
             "automatic_cutover_authorized": False,
         },
     }
+
+
+def impact_fixture(manifest,design):
+    change=dict(base_revision="b"*40,head_revision="c"*40,base_tree="d"*40,head_tree="e"*40,
+                rows=[dict(path="README.md",status="M",old_mode="100644",new_mode="100644",
+                           old_oid="1"*40,new_oid="2"*40)])
+    originals={x["id"]:x for x in manifest["scenarios"]}
+    cases=[]
+    for name,source in (("ready-default","ready-light"),("ready-release","ready-light"),
+            ("draft","draft-full"),("cancelled","cancelled"),("postmerge","postmerge-push"),
+            ("forward-merge","postmerge-push"),("release","release-without-gate"),
+            ("dispatch","dispatch-regeneration")):
+        sc=copy.deepcopy(originals[source]);sc.update(id=name,changed_paths=["README.md"])
+        # Independent synthetic oracle: no full matrix or reproducibility for
+        # a known passive README; preserve forward/tag/regenerate effects.
+        jobs=(["lint","independent","gate-light"] if name.startswith("ready-") else
+              ["forward"] if name in {"postmerge","forward-merge"} else
+              ["tag"] if name=="release" else ["regenerate"] if name=="dispatch" else [])
+        mapping={"Docs claim check":"lint/generic/default","Independent docs check":"independent/generic/default"} if name.startswith("ready-") else {}
+        cases.append(dict(id=name,target_ref="release" if name in {"ready-release","release"} else "main",
+                          expected_jobs=jobs,max_runner_seconds=30,required_contexts=list(mapping),
+                          context_obligations=mapping,scenario=sc))
+    return dict(schema_version=1,source_revision=SHA,
+                design_sha256=ci_readiness.ci_source_reconcile.design_digest(design),
+                change=change,change_sha256=ci_readiness.canonical_digest(change),
+                base_receipt=dict(revision="b"*40,tree="d"*40,contexts=["Full gate"],
+                                  conclusion="success",kind="FULL_EXECUTED_VERIFIERS"),
+                allowlist=[dict(path="README.md",consumers_complete=True,
+                                consumers=["docs-render"],claim_jobs=["lint"])],
+                cases=cases,unresolved_obligations=[])
 
 
 class ReadinessContract(unittest.TestCase):
@@ -516,6 +548,88 @@ class IntegrationHandoff(unittest.TestCase):
                 capture_output=True, text=True, timeout=12)
             self.assertEqual(run.returncode, 3, run.stderr)
             self.assertEqual(json.loads(run.stdout)["status"], "HOLD")
+
+
+
+
+class KnownImpactTests(unittest.TestCase):
+    def test_known_readme_replay_required(self):
+        d=fixture();del d["impact_preflight"]
+        self.assertIn("IMPACT_PREFLIGHT_MISSING",ci_readiness.evaluate(d)["issues"])
+
+    def test_known_readme_positive_and_claim_failure_recomputed(self):
+        r=ci_readiness.evaluate(fixture())
+        self.assertEqual(r["status"],"READY_FOR_ONE_QUALIFICATION",r["issues"])
+        p=r["known_change_impact_preflight"]
+        self.assertEqual(p["status"],"KNOWN_CHANGE_REPLAY_AS_SUPPLIED")
+        self.assertFalse(p["claim_oracle_executed"])
+        self.assertEqual(len(p["cases"]),8)
+
+    def test_reproducibility_leak_in_light_route_blocks(self):
+        d=fixture();design=d["scenario_manifest"]["designs"][1]
+        next(j for j in design["jobs"] if j["id"]=="repro")["routes"].append("light")
+        r=ci_readiness.evaluate(d)
+        self.assertIn("IMPACT_DISPATCH_ROSTER_MISMATCH:ready-release",r["issues"])
+        self.assertIn("IMPACT_RUNNER_BUDGET_EXCEEDED:ready-release",r["issues"])
+
+    def test_forward_cost_relocation(self):
+        d=fixture();design=d["scenario_manifest"]["designs"][1]
+        next(w for w in design["workflows"] if w["id"]=="repro")["events"].append("push")
+        next(j for j in design["jobs"] if j["id"]=="repro")["eligible_events"].append("push")
+        r=ci_readiness.evaluate(d)
+        self.assertIn("IMPACT_FULL_WORK_RELOCATED:forward-merge",r["issues"])
+
+    def test_mixed_executable_mode_rename_and_spec_full(self):
+        for patch in (dict(path="src/code.py"),dict(path="spec.md"),dict(status="A"),
+                      dict(status="D"),dict(status="R100"),dict(new_mode="100755"),
+                      dict(new_mode="120000")):
+            d=fixture();ch=d["impact_preflight"]["change"];ch["rows"][0].update(patch)
+            self.assertEqual(ci_readiness.impact_route(ch,{"README.md"}),"full")
+        d=fixture();ch=d["impact_preflight"]["change"]
+        ch["rows"].append(dict(ch["rows"][0],path="src/code.py"))
+        self.assertEqual(ci_readiness.impact_route(ch,{"README.md"}),"full")
+
+    def test_stale_diff_base_or_consumer_inventory_blocks(self):
+        d=fixture();p=d["impact_preflight"];p["change"]["rows"][0]["new_oid"]="3"*40
+        p["base_receipt"]["tree"]="0"*40;p["allowlist"][0]["consumers_complete"]=False
+        r=ci_readiness.evaluate(d)
+        for issue in ("IMPACT_DIFF_DIGEST_MISMATCH","IMPACT_QUALIFIED_BASE_MISSING","IMPACT_CONSUMER_AUDIT_INCOMPLETE"):
+            self.assertIn(issue,r["issues"])
+
+    def test_missing_lifecycle_and_known_miss_blocks(self):
+        d=fixture();p=d["impact_preflight"];p["cases"].pop()
+        p["unresolved_obligations"]=["known-recurrence"]
+        r=ci_readiness.evaluate(d)
+        self.assertIn("IMPACT_LIFECYCLE_COVERAGE_MISSING",r["issues"])
+        self.assertIn("IMPACT_KNOWN_OBLIGATION_UNRESOLVED",r["issues"])
+
+    def test_required_status_mapping_and_claim_job_cannot_disappear(self):
+        d=fixture();p=d["impact_preflight"];p["cases"][0]["required_contexts"]=[]
+        p["cases"][0]["context_obligations"]={}
+        self.assertIn("IMPACT_SELECTIVE_STATUS_OR_CLAIM_MISSING:ready-default",
+                      ci_readiness.evaluate(d)["issues"])
+        d=fixture();d["impact_preflight"]["allowlist"][0]["claim_jobs"]=["repro"]
+        self.assertIn("IMPACT_DOC_CLAIM_NOT_EXECUTED:ready-default",ci_readiness.evaluate(d)["issues"])
+
+    @unittest.skipUnless(shutil.which("git"),"Git unavailable")
+    def test_exact_local_tree_diff_and_mode_recomputed(self):
+        def git(root,*args):
+            return subprocess.check_output(["git","-C",str(root),*args],stderr=subprocess.DEVNULL).decode().strip()
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp).resolve();git(root,"init")
+            path=root/"README.md";path.write_text("before")
+            git(root,"add","README.md")
+            git(root,"-c","user.name=Fixture","-c","user.email=fixture@invalid.example","commit","-m","base")
+            base=git(root,"rev-parse","HEAD");bt=git(root,"rev-parse","HEAD^{tree}");old=git(root,"rev-parse","HEAD:README.md")
+            path.write_text("after");git(root,"add","README.md")
+            git(root,"-c","user.name=Fixture","-c","user.email=fixture@invalid.example","commit","-m","head")
+            head=git(root,"rev-parse","HEAD");ht=git(root,"rev-parse","HEAD^{tree}");new=git(root,"rev-parse","HEAD:README.md")
+            change=dict(base_revision=base,head_revision=head,base_tree=bt,head_tree=ht,
+                rows=[dict(path="README.md",status="M",old_mode="100644",new_mode="100644",old_oid=old,new_oid=new)])
+            self.assertTrue(ci_readiness.read_exact_change(root,change))
+            change["rows"][0]["new_mode"]="100755"
+            with self.assertRaisesRegex(ci_readiness.Hold,"LOCAL_IMPACT_DIFF_MISMATCH"):
+                ci_readiness.read_exact_change(root,change)
 
 
 if __name__ == "__main__":

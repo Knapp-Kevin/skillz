@@ -162,3 +162,6 @@ reporting, telemetry, public submission or upload. Maintain case studies
 locally with positive, adverse and inconclusive cases; never cherry-pick
 successes. Public maintainers may separately curate already-authorized,
 generalized case patterns, with evidence ceilings and no private receipts.
+
+
+For pathological CI repair, include assurance.known_optimization_obligations: an independent complete ledger of known missed objectives (id, status resolved/unresolved/not_measured, provider_inventory_compared and allocated_minutes_compared booleans). Unresolved or unmeasured entries HOLD parity and block a cutover-as-supplied case-study claim. Missing ledger is NOT_ASSESSED, not closure; ordinary historical comparisons may still be reported, but completed cutover export requires an explicit ledger (empty only after independent scope reconciliation). A known docs-only recurrence must be evaluated against actual full-lifecycle matched provider inventory and allocated runner-minute evidence, not a green model or cancellation request. The ledger is declared, not authenticated; independently verify source, completeness, statuses and real receipts before calling a case study complete. No identifiers from this ledger are exported in the categorical public candidate.

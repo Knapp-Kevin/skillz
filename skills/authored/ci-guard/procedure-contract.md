@@ -11,6 +11,9 @@ gate, a coarse source rule or an execution-only repair can be better when
 transitive selection offers little benefit or cannot preserve the existing
 security/release authority. See [strategy fit](components/strategy-fit.md).
 
+**Known cheap-change recurrence is a P0 missed optimization obligation.**
+For pathological CI repair, run the executable [impact preflight](components/outcome-readiness.md#mandatory-known-change-impact-preflight) before any ready transition or expensive qualification, using the prospective source-bound graph. Replay the exact narrowly eligible documentation diff with a qualified base, audited consumers and real claim-check oracles; mixed, unknown, normative, mode, add/delete or rename changes must select full or HOLD. Replay ready on default/release targets, draft/cancel, postmerge, forward, release and dispatch, including independent reproducibility. No fake green, paths-ignore alone or label trust. Unsupported branch/event semantics HOLD until independently evidenced. Selective evidence never substitutes for full release custody. Confirm cancellation of only the superseded run via provider. Compare actual before/after complete job inventory and allocated runner minutes across equal lifecycle scope before closing a known miss; a model does not close it.
+
 **Classification alone is not a CI optimization.** An existing monolithic
 bootstrap that still runs for every change defeats a new classification step.
 

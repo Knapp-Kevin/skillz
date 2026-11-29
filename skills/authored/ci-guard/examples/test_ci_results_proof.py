@@ -42,7 +42,8 @@ def case():
             "contexts_before":["CI policy gate","release-signature"],
             "contexts_after":["CI policy gate","release-signature"],
             "seeded_fault_caught_before":True,"seeded_fault_caught_after":True,
-            "release_guards_retained":True,"old_workflows_retired":True,"cutover_verified":True
+            "release_guards_retained":True,"old_workflows_retired":True,"cutover_verified":True,
+            "known_optimization_obligations":[]
         },
         "scope":{
             "event_before":"pull_request","event_after":"pull_request",
@@ -381,6 +382,37 @@ class CaseStudyTests(unittest.TestCase):
     def test_duplicate_receipts_cannot_inflate_case_study(self):
         d=case();d["pairs"]*=3
         with self.assertRaises(strict.EvidenceError):proof.case_study(d,self.profile())
+
+
+
+
+class KnownOptimizationClosureTests(unittest.TestCase):
+    def test_known_missed_obligation_cannot_close_on_green_other_gates(self):
+        d=case();d["assurance"]["known_optimization_obligations"]=[
+            dict(id="docs-recurrence",status="unresolved",provider_inventory_compared=True,
+                 allocated_minutes_compared=False)]
+        r=proof.report(d)
+        self.assertEqual(r["assurance_parity"]["verdict"],"NOT_QUALIFIED")
+        self.assertEqual(r["assurance_parity"]["optimization_closure"],"HOLD")
+
+    def test_missing_or_unresolved_ledger_blocks_completed_export(self):
+        d=case();del d["assurance"]["known_optimization_obligations"]
+        self.assertEqual(proof.report(d)["assurance_parity"]["optimization_closure"],"NOT_ASSESSED")
+        with self.assertRaises(strict.EvidenceError):
+            proof.case_study(d,CaseStudyTests().profile())
+        d["assurance"]["known_optimization_obligations"]=[
+            dict(id="docs",status="unresolved",provider_inventory_compared=True,
+                 allocated_minutes_compared=False)]
+        with self.assertRaises(strict.EvidenceError):
+            proof.case_study(d,CaseStudyTests().profile())
+
+    def test_resolved_label_without_actual_comparison_holds(self):
+        d=case();d["assurance"]["known_optimization_obligations"]=[
+            dict(id="docs-recurrence",status="resolved",provider_inventory_compared=True,
+                 allocated_minutes_compared=False)]
+        self.assertEqual(proof.report(d)["assurance_parity"]["optimization_closure"],"HOLD")
+        d["assurance"]["known_optimization_obligations"][0]["allocated_minutes_compared"]=True
+        self.assertEqual(proof.report(d)["assurance_parity"]["optimization_closure"],"RESOLVED_AS_SUPPLIED")
 
 
 if __name__=="__main__":
