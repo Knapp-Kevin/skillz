@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import argparse
 import datetime
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -567,6 +568,167 @@ def reconcile_targeted_retry(sim, mapping, previous, current):
     }
 
 
+def retry_preflight(sim, mapping, observed, plan, artifact_root=None):
+    """Advisory same-source targeted retry and independent archive-byte check.
+
+    No provider mutation, permission authentication, artifact extraction or
+    authorization. The owner supplies dependency closure and failure evidence.
+    """
+    source=selected_result(sim,parse_mapping(mapping))
+    require(len(mapping["workflow_runs"])==1,"retry preflight requires one mapped run")
+    w=mapping["workflow_runs"][0]
+    rev=mapping["source_revision"]
+    names=("schema_version","repository","source_revision","run_id","attempt","scope",
+           "dependency_inventory_complete","side_effects_excluded","targets","artifacts")
+    shape(plan,names,label="retry preflight")
+    require(type(plan["schema_version"]) is int and plan["schema_version"]==1,
+            "unsupported retry preflight schema")
+    require(plan["repository"]==mapping["repository"] and plan["source_revision"]==rev and
+            integer(plan["run_id"],"plan run")==w["run_id"] and
+            integer(plan["attempt"],"plan attempt")==w["attempt"],"stale retry plan")
+    report=reconcile(sim,mapping,observed)
+    row=observed["workflow_runs"][0]; run=row["run"]
+    issues=[]
+    require(integer(row["attempt"],"receipt attempt")==w["attempt"] and
+            integer(run.get("run_attempt"),"run attempt")==w["attempt"] and
+            integer(run.get("id"),"run ID")==w["run_id"],"invalid prior run identity")
+    if run.get("conclusion")!="failure": issues.append("PRIOR_RUN_NOT_TERMINAL_FAILURE")
+    jobs={j["id"]:j for j in row["jobs"]}
+    failed={j["id"] for j in jobs.values() if j.get("conclusion")=="failure"}
+    if not failed: issues.append("NO_FAILED_JOB")
+    # Expected-success scenario plus actual failed jobs explains only outcome
+    # drift. Everything else (missing jobs, stale identity, unsupported state)
+    # remains a hold, never a permission to retry.
+    allowed={"HOST_WORKFLOW_OUTCOME_DRIFT:"+w["workflow"]}
+    allowed.update("HOST_JOB_OUTCOME_DRIFT:"+x["sim_job"] for x in report["provider_job_receipts"]
+                   if x["provider_job_id"] in failed and x["simulated_state"]=="success")
+    issues.extend("PRIOR_RECEIPT:"+x for x in report["issues"] if x not in allowed)
+    if any(source["statuses"].get(k)!="success" for k in w["jobs"]):
+        issues.append("SOURCE_EXPECTATION_NOT_SUCCESS")
+    if any(j.get("status")!="completed" or j.get("conclusion") not in {"success","failure"}
+           for j in jobs.values()): issues.append("UNSUPPORTED_PRIOR_JOB_STATE")
+    if (plan["side_effects_excluded"] is not True or
+            source.get("executed_side_effects")!={}):
+        issues.append("SIDE_EFFECT_RETRY_UNPROVEN")
+    if plan["dependency_inventory_complete"] is not True:
+        issues.append("DEPENDENCY_CLOSURE_UNPROVEN")
+    scope=plan["scope"]
+    shape(scope,("authority_ref","job_ids","max_attempt","max_seconds","used_seconds"),
+          label="declared owner scope")
+    identity(scope["authority_ref"],"authority reference")
+    def nonnegative(v,label):
+        require(type(v) is int and 0<=v<=10**9,label+" invalid")
+        return v
+    def ids(values,label):
+        require(isinstance(values,list) and len(values)<=MAX_JOBS_PER_RUN,label+" invalid")
+        result=[integer(v,label) for v in values]
+        require(len(set(result))==len(result),label+" duplicate")
+        return set(result)
+    scoped=ids(scope["job_ids"],"scope job IDs")
+    maximum=integer(scope["max_attempt"],"maximum attempt")
+    budget=nonnegative(scope["max_seconds"],"retry budget")
+    used=nonnegative(scope["used_seconds"],"used retry budget")
+    if w["attempt"]>=maximum: issues.append("RETRY_ATTEMPT_BUDGET_EXHAUSTED")
+    targets=plan["targets"]
+    require(isinstance(targets,list) and len(targets)<=MAX_JOBS_PER_RUN,"invalid retry targets")
+    selected=set(); required_artifacts=set(); planned=0
+    def artifact_id(v):
+        require(isinstance(v,str) and re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]{0,79}",v),
+                "unsafe artifact identity")
+        return v
+    for target in targets:
+        shape(target,("job_id","classification","evidence_ref","estimated_seconds","requires"),
+              label="retry target")
+        jid=integer(target["job_id"],"target job")
+        require(jid not in selected,"duplicate retry target")
+        selected.add(jid)
+        if target["classification"]!="transient-provider":
+            issues.append("FAILURE_REQUIRES_DIAGNOSIS:"+str(jid))
+        identity(target["evidence_ref"],"failure evidence reference")
+        planned+=integer(target["estimated_seconds"],"estimated seconds")
+        require(isinstance(target["requires"],list) and len(target["requires"])<=128,
+                "invalid artifact requirements")
+        refs=[artifact_id(x) for x in target["requires"]]
+        require(len(set(refs))==len(refs),"duplicate artifact requirement")
+        required_artifacts.update(refs)
+    if selected!=failed or scoped!=selected: issues.append("RETRY_SCOPE_MISMATCH")
+    if used+planned>budget: issues.append("RETRY_SECONDS_BUDGET_EXHAUSTED")
+    records=plan["artifacts"]
+    require(isinstance(records,list) and len(records)<=128,"invalid artifact records")
+    artifacts={}; total=0; checked=[]
+    root=Path(artifact_root).absolute() if artifact_root is not None else None
+    if root is not None:
+        require(root.is_dir() and not any(p.is_symlink() for p in (root,*root.parents)),
+                "unsafe artifact root")
+    def digest(v):
+        require(isinstance(v,str) and re.fullmatch(r"[0-9a-f]{64}",v),"invalid artifact SHA-256")
+        return v
+    for record in records:
+        shape(record,("id","producer_job_id","source_revision","run_id","attempt","path",
+                      "producer_sha256","consumer_sha256"),label="retained artifact")
+        aid=artifact_id(record["id"])
+        require(aid not in artifacts,"duplicate artifact identity")
+        artifacts[aid]=record
+        require(record["path"]==aid+".zip","unexpected artifact path")
+        producer=jobs.get(integer(record["producer_job_id"],"producer job"))
+        if (record["source_revision"]!=rev or integer(record["run_id"],"artifact run")!=w["run_id"] or
+            integer(record["attempt"],"artifact attempt")!=w["attempt"]):
+            issues.append("STALE_ARTIFACT:"+aid)
+        if (producer is None or producer.get("conclusion")!="success" or
+                type(producer.get("run_attempt")) is not int or producer["run_attempt"]!=w["attempt"]):
+            issues.append("ARTIFACT_PRODUCER_CUSTODY_UNPROVEN:"+aid)
+        expected=digest(record["producer_sha256"])
+        consumer=record["consumer_sha256"]
+        if consumer is not None and digest(consumer)!=expected:
+            issues.append("REPORTED_ARTIFACT_DIGEST_DISAGREEMENT:"+aid)
+        actual=None
+        if root is None:
+            issues.append("INDEPENDENT_ARTIFACT_BYTES_UNAVAILABLE:"+aid)
+        else:
+            path=root/record["path"]
+            if not path.exists():
+                issues.append("INDEPENDENT_ARTIFACT_BYTES_UNAVAILABLE:"+aid)
+            else:
+                require(path.is_file() and not path.is_symlink(),"unsafe artifact file")
+                before=path.stat()
+                require(before.st_nlink==1 and before.st_size<=2*1024**3 and
+                        total+before.st_size<=4*1024**3,"artifact byte limit or linked file")
+                hasher=hashlib.sha256(); read=0
+                with path.open("rb") as stream:
+                    opened=os.fstat(stream.fileno())
+                    require((opened.st_dev,opened.st_ino,opened.st_size)==
+                            (before.st_dev,before.st_ino,before.st_size),"artifact changed before read")
+                    for chunk in iter(lambda:stream.read(1024*1024),b""):
+                        read+=len(chunk)
+                        require(read<=before.st_size,"artifact grew during read")
+                        hasher.update(chunk)
+                    final=os.fstat(stream.fileno())
+                require(read==before.st_size and (final.st_size,final.st_mtime_ns)==
+                        (before.st_size,before.st_mtime_ns),"artifact changed during read")
+                total+=read;actual=hasher.hexdigest()
+                if actual!=expected: issues.append("INDEPENDENT_ARTIFACT_DIGEST_MISMATCH:"+aid)
+        checked.append({"artifact":aid,"independent_sha256":actual,
+                        "producer_consumer_reported_match":None if consumer is None else consumer==expected,
+                        "local_bytes_match_producer":None if actual is None else actual==expected})
+    if set(artifacts)!=required_artifacts: issues.append("ARTIFACT_REQUIREMENT_COVERAGE_MISMATCH")
+    if root is not None:
+        present=set()
+        for path in root.iterdir():
+            require(len(present)<129,"artifact directory inventory exceeds limit")
+            present.add(path.name)
+        if present!={r["path"] for r in records}: issues.append("ARTIFACT_DIRECTORY_INVENTORY_MISMATCH")
+    return {"schema_version":1,"status":"HOLD" if issues else "RETRY_PREFLIGHT_READY_AS_SUPPLIED",
+            "issues":sorted(set(issues)),"source_revision":rev,"run_id":w["run_id"],
+            "prior_attempt":w["attempt"],"target_job_ids":sorted(selected),
+            "estimated_retry_seconds":planned,"declared_budget_seconds":budget,
+            "artifact_checks":checked,"local_archive_bytes_read":total,
+            "observation_provenance":"SUPPLIED_NOT_AUTHENTICATED",
+            "owner_authorization_verified":False,"retry_authorized":False,
+            "failure_classification_verified":False,"dependency_closure_verified":False,
+            "provider_artifact_origin_verified":False,"release_side_effects_verified":False,
+            "next_action":"RESOLVE_HOLDS" if issues else "REQUEST_SEPARATE_OWNER_AND_HOST_AUTHORIZATION"}
+
+
 def load_json(path):
     p=Path(path).absolute()
     require(not any(x.is_symlink() for x in (p,*p.parents)),
@@ -587,10 +749,15 @@ def main():
     evidence.add_argument("--live",action="store_true")
     p.add_argument("--retry-previous-observations",
                    help="Optional earlier-attempt JSON; offline targeted-retry audit only")
+    p.add_argument("--retry-preflight",help="Offline advisory retry plan JSON")
+    p.add_argument("--artifact-root",help="Explicit directory of retained archive bytes")
     p.add_argument("--require-pass",action="store_true")
     args=p.parse_args()
     try:
         # Reject incompatible modes before even considering a network read.
+        require(not (args.retry_preflight and (args.live or args.retry_previous_observations)),
+                "retry preflight requires prior offline observations only")
+        require(not args.artifact_root or args.retry_preflight,"artifact root requires retry preflight")
         require(not (args.live and args.retry_previous_observations),
                 "retry history mode requires two supplied offline observation files")
         sim=load_json(args.simulator_results)
@@ -599,7 +766,9 @@ def main():
             obs=observe_live(mapping,token=os.environ.get("GH_TOKEN"))
         else:
             obs=load_json(args.observations)
-        if args.retry_previous_observations:
+        if args.retry_preflight:
+            result=retry_preflight(sim,mapping,obs,load_json(args.retry_preflight),args.artifact_root)
+        elif args.retry_previous_observations:
             require(not args.live,
                     "retry history mode requires two supplied offline observation files")
             prior=load_json(args.retry_previous_observations)
@@ -607,7 +776,7 @@ def main():
         else:
             result=reconcile(sim,mapping,obs,live=bool(args.live))
         print(json.dumps(result,sort_keys=True,allow_nan=False))
-        accepted={"HOST_JOB_RECONCILED","RETRY_ACCOUNTING_RECONCILED"}
+        accepted={"HOST_JOB_RECONCILED","RETRY_ACCOUNTING_RECONCILED","RETRY_PREFLIGHT_READY_AS_SUPPLIED"}
         return 3 if args.require_pass and result["status"] not in accepted else 0
     except (Hold,ValueError,OSError,UnicodeError,TypeError,KeyError) as err:
         print("CI_HOST_RECONCILE_HOLD: "+str(err),file=sys.stderr)
