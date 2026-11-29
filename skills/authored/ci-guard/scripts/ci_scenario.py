@@ -8,6 +8,7 @@ No workflow commands, scripts, actions, or remote operations are executed.
 """
 from __future__ import annotations
 import argparse
+import hashlib
 import json
 import math
 from pathlib import Path
@@ -488,6 +489,175 @@ def native_partition(doc):
             "qualification_authorized":False,"measured_savings":"NOT_MEASURED"}
 
 
+def native_inventory(partition, evidence):
+    """Reconcile declared independent target enumeration to the partition inventory."""
+    names={"schema_version","source_revision","roster_origin","enumerator_origin",
+           "planner_origin","targets","listings"}
+    fields(evidence,names,names,"native inventory evidence")
+    need(type(evidence["schema_version"]) is int and evidence["schema_version"]==1,
+         "unsupported inventory schema")
+    need(evidence["source_revision"]==partition["source_revision"],"inventory source mismatch")
+    origins=[ident(evidence[k],k) for k in ("roster_origin","enumerator_origin","planner_origin")]
+    need(len(set(origins))==3,"inventory origins must be separately declared")
+
+    def target(row):
+        need(row["kind"] in ("test","doctest"),"unsupported inventory kind")
+        for k in ("platform","target"):
+            v=row[k]
+            need(isinstance(v,str) and 0<len(v)<=256 and v==v.strip() and
+                 not any(ord(c)<32 or ord(c)==127 for c in v),"invalid target identity")
+        return row["platform"],row["target"],row["kind"]
+
+    roster=evidence["targets"]
+    need(isinstance(roster,list) and 0<len(roster)<=512,"invalid target roster")
+    expected=set()
+    for row in roster:
+        fields(row,{"platform","target","kind"},{"platform","target","kind"},"inventory target")
+        key=target(row)
+        need(key not in expected,"duplicate inventory target")
+        expected.add(key)
+    listings=evidence["listings"]
+    need(isinstance(listings,list) and len(listings)<=512,"invalid target listings")
+    seen=set(); derived=[]; issues=[]
+    for row in listings:
+        keys={"platform","target","kind","source_revision","exit_code","complete","count","names"}
+        fields(row,keys,keys,"enumeration listing")
+        key=target(row)
+        need(key not in seen,"duplicate target listing")
+        seen.add(key)
+        if key not in expected: issues.append("FOREIGN_TARGET_LISTING")
+        if row["source_revision"]!=partition["source_revision"]:
+            issues.append("STALE_TARGET_LISTING")
+        need(type(row["exit_code"]) is int and 0<=row["exit_code"]<=255 and
+             type(row["complete"]) is bool,"invalid enumeration outcome")
+        if row["exit_code"]!=0 or not row["complete"]: issues.append("ENUMERATION_INCOMPLETE")
+        tests=row["names"]
+        need(type(row["count"]) is int and 0<=row["count"]<=4096 and
+             isinstance(tests,list) and len(tests)<=4096,"invalid enumeration count")
+        if row["count"]!=len(tests): issues.append("ENUMERATION_COUNT_MISMATCH")
+        occurrences={}
+        for name in tests:
+            need(isinstance(name,str) and 0<len(name)<=256 and name==name.strip() and
+                 not any(ord(c)<32 or ord(c)==127 for c in name),"invalid enumerated test name")
+            occurrences[name]=occurrences.get(name,0)+1
+            derived.append((*key,name,occurrences[name]))
+            need(len(derived)<=4096,"enumeration total exceeds limit")
+    if expected-seen: issues.append("MISSING_TARGET_LISTING")
+    supplied={(x["platform"],x["target"],x["kind"],x["test"],x["occurrence"])
+              for x in partition["inventory"]}
+    if supplied!=set(derived): issues.append("DERIVED_INVENTORY_MISMATCH")
+    return {"status":"HOLD" if issues else "NATIVE_INVENTORY_RECONCILED_AS_SUPPLIED",
+            "issues":sorted(set(issues)),"target_count":len(expected),
+            "enumerated_test_instances":len(derived),"origins_declared_distinct":True,
+            "independence_authenticated":False,"workspace_discovery_executed":False}
+
+
+def native_resources(partition, evidence):
+    """Check declared resource reservations/intervals, never authenticate a monitor."""
+    keys={"schema_version","source_revision","run_id","attempt","domains","requirements","observations"}
+    fields(evidence,keys,keys,"native resource evidence")
+    need(type(evidence["schema_version"]) is int and evidence["schema_version"]==1,
+         "unsupported resource schema")
+    need(partition["receipts"] is not None,"resource evidence requires native receipts")
+    need(evidence["source_revision"]==partition["source_revision"] and
+         type(evidence["run_id"]) is int and type(evidence["attempt"]) is int and
+         evidence["run_id"]==partition["run"]["run_id"] and
+         evidence["attempt"]==partition["run"]["attempt"],"resource run/source mismatch")
+
+    def integer(v,label,minimum=1):
+        need(type(v) is int and minimum<=v<=10**12,label+" invalid")
+        return v
+
+    def labelset(v):
+        need(isinstance(v,list) and len(v)<=128,"invalid exclusive keys")
+        ids=[ident(k,"exclusive key") for k in v]
+        need(len(ids)==len(set(ids)),"duplicate exclusive key")
+        return set(ids)
+
+    domains={}; requirements={}; observations={}; issues=[]
+    for name in ("domains","requirements","observations"):
+        need(isinstance(evidence[name],list) and len(evidence[name])<=128,
+             "invalid resource "+name)
+    for row in evidence["domains"]:
+        names={"id","clock","slots","memory_mib"}
+        fields(row,names,names,"resource domain")
+        k=ident(row["id"],"domain")
+        need(k not in domains,"duplicate resource domain")
+        ident(row["clock"],"clock identity")
+        integer(row["slots"],"capacity slots")
+        integer(row["memory_mib"],"memory capacity")
+        domains[k]=row
+    lane_ids={x["id"] for x in partition["lanes"]}
+    job_ids={x["lane"]:x["job_id"] for x in partition["receipts"]}
+    for row in evidence["requirements"]:
+        names={"lane","domain","exclusive_keys"}
+        fields(row,names,names,"resource requirement")
+        lane=ident(row["lane"],"requirement lane")
+        need(lane not in requirements,"duplicate resource requirement")
+        need(row["domain"] in domains,"unknown required domain")
+        requirements[lane]=(row["domain"],labelset(row["exclusive_keys"]))
+    if set(requirements)!=lane_ids: issues.append("RESOURCE_REQUIREMENT_COVERAGE_MISMATCH")
+    for row in evidence["observations"]:
+        names={"lane","job_id","domain","clock","process","start_ms","end_ms","slots",
+               "memory_mib","guard_scope","exclusive_keys"}
+        fields(row,names,names,"resource observation")
+        lane=ident(row["lane"],"observation lane")
+        need(lane not in observations,"duplicate resource observation")
+        ident(row["process"],"process identity")
+        integer(row["job_id"],"resource job")
+        if lane not in job_ids or row["job_id"]!=job_ids[lane]:
+            issues.append("RESOURCE_JOB_MISMATCH:"+lane)
+        need(row["domain"] in domains,"unknown observed domain")
+        domain=domains[row["domain"]]
+        if row["clock"]!=domain["clock"]: issues.append("RESOURCE_CLOCK_MISMATCH:"+lane)
+        integer(row["start_ms"],"start",0); integer(row["end_ms"],"end")
+        need(row["end_ms"]>row["start_ms"],"invalid resource interval")
+        integer(row["slots"],"reserved slots");integer(row["memory_mib"],"reserved memory")
+        keys_observed=labelset(row["exclusive_keys"])
+        need(row["guard_scope"] in ("domain","process","none"),"invalid guard scope")
+        if requirements.get(lane)!=(row["domain"],keys_observed):
+            issues.append("RESOURCE_REQUIREMENT_MISMATCH:"+lane)
+        if keys_observed and row["guard_scope"]!="domain":
+            issues.append("CROSS_PROCESS_GUARD_UNPROVEN:"+lane)
+        observations[lane]=(row,keys_observed)
+    if set(observations)!=lane_ids: issues.append("RESOURCE_OBSERVATION_COVERAGE_MISMATCH")
+
+    # Use one declared comparable clock per domain. Half-open intervals allow
+    # sequential jobs to meet at the same boundary without false contention.
+    for domain_id,domain in domains.items():
+        rows=[(r,k) for r,k in observations.values() if r["domain"]==domain_id
+              and r["clock"]==domain["clock"]]
+        for instant in sorted({r["start_ms"] for r,_ in rows}):
+            active=[(r,k) for r,k in rows if r["start_ms"]<=instant<r["end_ms"]]
+            if sum(r["slots"] for r,_ in active)>domain["slots"]:
+                issues.append("RESOURCE_SLOT_OVERCOMMIT:"+domain_id)
+            if sum(r["memory_mib"] for r,_ in active)>domain["memory_mib"]:
+                issues.append("RESOURCE_MEMORY_OVERCOMMIT:"+domain_id)
+            occupied=set()
+            for r,keys_observed in active:
+                if occupied & keys_observed: issues.append("RESOURCE_EXCLUSIVE_OVERLAP:"+domain_id)
+                occupied.update(keys_observed)
+    return {"status":"HOLD" if issues else "NATIVE_RESOURCE_RESERVATIONS_RECONCILED_AS_SUPPLIED",
+            "issues":sorted(set(issues)),"observed_lanes":len(observations),
+            "actual_resource_isolation_verified":False,"monitor_authenticated":False,
+            "measured_memory_or_cpu_pressure":False,"qualification_authorized":False}
+
+
+def load_bound_evidence(path, expected_sha256):
+    """Check exact file bytes, not origin authenticity. Never execute enumerators."""
+    need(isinstance(expected_sha256,str) and len(expected_sha256)==64 and
+         all(c in "0123456789abcdef" for c in expected_sha256),"expected SHA-256 required")
+    path=path.absolute()
+    need(not any(p.is_symlink() for p in (path,*path.parents)) and path.is_file(),
+         "unsafe evidence path")
+    with path.open("rb") as stream:
+        raw=stream.read(MAX_BYTES+1)
+    need(len(raw)<=MAX_BYTES,"evidence too large")
+    need(hashlib.sha256(raw).hexdigest()==expected_sha256,"evidence digest mismatch")
+    return json.loads(raw.decode("utf8"),object_pairs_hook=object_pairs,
+                      parse_constant=lambda _: (_ for _ in ()).throw(Invalid("nonfinite")))
+
+
 def object_pairs(pairs):
     out={}
     for key,val in pairs:
@@ -500,15 +670,33 @@ def main(args=None):
     mode=p.add_mutually_exclusive_group(required=True)
     mode.add_argument("--input",type=Path)
     mode.add_argument("--native-partition",type=Path)
+    p.add_argument("--inventory-evidence",type=Path)
+    p.add_argument("--inventory-sha256")
+    p.add_argument("--resource-evidence",type=Path)
+    p.add_argument("--resource-sha256")
     p.add_argument("--require-pass",action="store_true")
     a=p.parse_args(args)
     try:
+        need(bool(a.inventory_evidence)==bool(a.inventory_sha256) and
+             bool(a.resource_evidence)==bool(a.resource_sha256),"evidence path/digest pairs required")
+        need(a.native_partition is not None or not (a.inventory_evidence or a.resource_evidence),
+             "additional native evidence requires native partition mode")
         path=(a.input or a.native_partition).absolute()
         need(not any(p.is_symlink() for p in (path,*path.parents)),"symlinked source/parent")
         need(path.stat().st_size<=MAX_BYTES,"manifest too large")
         with path.open(encoding="utf8") as src:
             d=json.load(src,object_pairs_hook=object_pairs,parse_constant=lambda _: (_ for _ in ()).throw(Invalid("nonfinite")))
         result=native_partition(d) if a.native_partition else run(d)
+        if a.inventory_evidence:
+            result["inventory_evidence"]=native_inventory(d,load_bound_evidence(a.inventory_evidence,a.inventory_sha256))
+            result["inventory_evidence"]["sha256"]=a.inventory_sha256
+        if a.resource_evidence:
+            result["resource_evidence"]=native_resources(d,load_bound_evidence(a.resource_evidence,a.resource_sha256))
+            result["resource_evidence"]["sha256"]=a.resource_sha256
+        result_hold=any(result.get(k,{}).get("status")=="HOLD" for k in ("inventory_evidence","resource_evidence"))
+        if result_hold:
+            result["partition_status"]=result["status"]
+            result["status"]="HOLD"
     except (Invalid,ValueError,OSError,UnicodeError,KeyError,TypeError) as exc:
         print("INVALID_INPUT: " + str(exc),file=sys.stderr)
         return 2

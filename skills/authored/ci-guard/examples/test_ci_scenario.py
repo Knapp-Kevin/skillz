@@ -609,4 +609,122 @@ class NativePartitionTests(unittest.TestCase):
             self.assertFalse(r.stdout)
 
 
+class NativeEvidenceTests(unittest.TestCase):
+    def fixture(self):
+        return NativePartitionTests().fixture()
+
+    def inventory(self):
+        d=self.fixture()
+        rows={}
+        for x in d["inventory"]:
+            key=(x["platform"],x["target"],x["kind"])
+            rows.setdefault(key,[]).append(x["test"])
+        rows[("windows","empty","doctest")]=[]
+        targets=[dict(platform=k[0],target=k[1],kind=k[2]) for k in rows]
+        return dict(schema_version=1,source_revision=d["source_revision"],
+                    roster_origin="workspace-roster",enumerator_origin="independent-listing",
+                    planner_origin="lane-plan",targets=targets,
+                    listings=[dict(**r,source_revision=d["source_revision"],exit_code=0,
+                                   complete=True,count=len(v),names=v) for r,v in zip(targets,rows.values())])
+
+    def resources(self):
+        d=self.fixture()
+        return dict(schema_version=1,source_revision=d["source_revision"],run_id=10,attempt=1,
+                    domains=[dict(id="runner",clock="clock",slots=4,memory_mib=100)],
+                    requirements=[dict(lane="first",domain="runner",exclusive_keys=["cache"]),
+                                  dict(lane="second",domain="runner",exclusive_keys=["cache"])],
+                    observations=[dict(lane=r["lane"],job_id=r["job_id"],domain="runner",clock="clock",
+                                       process="proc-"+r["lane"],start_ms=i*10,end_ms=(i+1)*10,
+                                       slots=2,memory_mib=50,guard_scope="domain",exclusive_keys=["cache"])
+                                  for i,r in enumerate(d["receipts"])])
+
+    def test_independent_listing_preserves_repeated_names_and_empty_target(self):
+        result=sim.native_inventory(self.fixture(),self.inventory())
+        self.assertEqual(result["status"],"NATIVE_INVENTORY_RECONCILED_AS_SUPPLIED")
+        self.assertEqual(result["enumerated_test_instances"],4)
+        self.assertEqual(result["target_count"],4)
+        self.assertFalse(result["independence_authenticated"])
+
+    def test_missing_empty_target_and_stale_or_failed_listing_hold(self):
+        for edit,issue in (
+            (lambda e:e["listings"].pop(),"MISSING_TARGET_LISTING"),
+            (lambda e:e["listings"][0].update(source_revision="b"*40),"STALE_TARGET_LISTING"),
+            (lambda e:e["listings"][0].update(exit_code=1),"ENUMERATION_INCOMPLETE"),
+            (lambda e:e["listings"][0].update(complete=False),"ENUMERATION_INCOMPLETE"),
+            (lambda e:e["listings"][0].update(count=0),"ENUMERATION_COUNT_MISMATCH")):
+            with self.subTest(issue=issue):
+                e=self.inventory();edit(e)
+                self.assertIn(issue,sim.native_inventory(self.fixture(),e)["issues"])
+
+    def test_same_count_wrong_test_and_doctest_missing_hold(self):
+        e=self.inventory();e["listings"][0]["names"][0]="wrong"
+        self.assertIn("DERIVED_INVENTORY_MISMATCH",sim.native_inventory(self.fixture(),e)["issues"])
+        e=self.inventory()
+        x=next(r for r in e["listings"] if r["kind"]=="doctest" and r["count"])
+        x.update(names=[],count=0)
+        self.assertIn("DERIVED_INVENTORY_MISMATCH",sim.native_inventory(self.fixture(),e)["issues"])
+
+    def test_duplicate_targets_or_same_declared_origin_refused(self):
+        e=self.inventory();e["targets"].append(copy.deepcopy(e["targets"][0]))
+        with self.assertRaises(sim.Invalid):sim.native_inventory(self.fixture(),e)
+        e=self.inventory();e["enumerator_origin"]=e["planner_origin"]
+        with self.assertRaises(sim.Invalid):sim.native_inventory(self.fixture(),e)
+
+    def test_resource_sequential_boundary_passes_only_as_supplied(self):
+        result=sim.native_resources(self.fixture(),self.resources())
+        self.assertEqual(result["status"],"NATIVE_RESOURCE_RESERVATIONS_RECONCILED_AS_SUPPLIED")
+        self.assertFalse(result["actual_resource_isolation_verified"])
+        self.assertFalse(result["measured_memory_or_cpu_pressure"])
+
+    def test_process_local_guard_cannot_claim_domain_isolation(self):
+        e=self.resources();e["observations"][0]["guard_scope"]="process"
+        self.assertIn("CROSS_PROCESS_GUARD_UNPROVEN:first",sim.native_resources(self.fixture(),e)["issues"])
+
+    def test_concurrent_exclusive_collision_and_capacity_pressure(self):
+        e=self.resources();e["observations"][1].update(start_ms=5,end_ms=15,slots=3,memory_mib=60)
+        result=sim.native_resources(self.fixture(),e)
+        for issue in ("RESOURCE_EXCLUSIVE_OVERLAP:runner","RESOURCE_SLOT_OVERCOMMIT:runner",
+                      "RESOURCE_MEMORY_OVERCOMMIT:runner"):
+            self.assertIn(issue,result["issues"])
+
+    def test_wrong_clock_job_and_missing_observation_hold(self):
+        for edit,issue in (
+            (lambda e:e["observations"][0].update(clock="other"),"RESOURCE_CLOCK_MISMATCH:first"),
+            (lambda e:e["observations"][0].update(job_id=999),"RESOURCE_JOB_MISMATCH:first"),
+            (lambda e:e["observations"].pop(),"RESOURCE_OBSERVATION_COVERAGE_MISMATCH"),
+            (lambda e:e["observations"][0].update(exclusive_keys=[]),"RESOURCE_REQUIREMENT_MISMATCH:first")):
+            with self.subTest(issue=issue):
+                e=self.resources();edit(e)
+                self.assertIn(issue,sim.native_resources(self.fixture(),e)["issues"])
+
+    def test_stale_resource_attempt_and_plan_only_refused(self):
+        e=self.resources();e["attempt"]=2
+        with self.assertRaises(sim.Invalid):sim.native_resources(self.fixture(),e)
+        with self.assertRaises(sim.Invalid):
+            sim.native_resources(NativePartitionTests().fixture(False),self.resources())
+
+    def test_cli_separate_digest_bound_inventory_and_resource_hold(self):
+        import hashlib
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp); p=root/"partition.json"; i=root/"inventory.json"; r=root/"resources.json"
+            p.write_text(json.dumps(self.fixture()),encoding="utf8")
+            i.write_text(json.dumps(self.inventory()),encoding="utf8")
+            e=self.resources();e["observations"][0]["guard_scope"]="process"
+            r.write_text(json.dumps(e),encoding="utf8")
+            cmd=[sys.executable,str(ROOT/"scripts"/"ci_scenario.py"),"--native-partition",str(p),
+                 "--inventory-evidence",str(i),"--inventory-sha256",hashlib.sha256(i.read_bytes()).hexdigest(),
+                 "--resource-evidence",str(r),"--resource-sha256",hashlib.sha256(r.read_bytes()).hexdigest(),
+                 "--require-pass"]
+            run=subprocess.run(cmd,capture_output=True,text=True)
+            self.assertEqual(run.returncode,3,run.stderr)
+            result=json.loads(run.stdout)
+            self.assertEqual(result["partition_status"],"NATIVE_RECEIPTS_RECONCILED_AS_SUPPLIED")
+            self.assertEqual(result["inventory_evidence"]["status"],"NATIVE_INVENTORY_RECONCILED_AS_SUPPLIED")
+            self.assertEqual(result["resource_evidence"]["status"],"HOLD")
+            i.write_text("{}",encoding="utf8")
+            run=subprocess.run(cmd,capture_output=True,text=True)
+            self.assertEqual(run.returncode,2)
+            self.assertFalse(run.stdout)
+
+
 if __name__=='__main__':unittest.main()

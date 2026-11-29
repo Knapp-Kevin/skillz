@@ -281,3 +281,51 @@ savings claim. Bound: 1 MiB JSON, 128 lanes and 4096 items per roster. A valid
 but discrepant manifest returns HOLD (exit 3 with --require-pass); malformed
 input exits 2. A host without Python performs the same set reconciliation
 manually and records unexecuted checks honestly.
+
+## Independent enumeration and resource evidence (optional)
+
+Extend native-partition reconciliation with separate bounded JSON files and
+externally recorded SHA-256 values:
+
+```sh
+python3 scripts/ci_scenario.py --native-partition partition.json --inventory-evidence inventory.json --inventory-sha256 <digest> --resource-evidence resources.json --resource-sha256 <digest> --require-pass
+```
+
+Supply either or both evidence pairs. Never obtain expected digests by
+re-hashing untrusted files and calling that authentication. The tool checks
+actual file bytes against the caller's expected digest, not provenance.
+
+Inventory schema 1: source_revision, schema_version, roster_origin,
+enumerator_origin, planner_origin, targets, listings. Origins must be
+separately declared; different labels do not prove independence. Each target
+has platform, target, kind (test/doctest). Each listing repeats those fields
+and adds source_revision, exit_code, complete, count, names (ordered string
+list, including repeated names). Every roster target requires its own complete
+successful listing, including zero-test targets. Derive occurrences per target
+and test name; reconcile exact identities against the partition. Missing,
+foreign, failed, stale, incomplete or count-inconsistent listings HOLD.
+The trusted consumer derives the roster from actual workspace configuration
+and independently obtains full target-aware listings; the adapter does not
+run a test discovery command or verify that the roster includes every target.
+
+Resource schema 1: source_revision, schema_version, run_id, attempt, domains,
+requirements, observations. Each domain has id, clock, slots, memory_mib;
+each requirement has lane, domain, exclusive_keys; each observation has lane,
+job_id, domain, clock, process, start_ms, end_ms, slots, memory_mib,
+guard_scope (domain/process/none), exclusive_keys. Supply a separately
+reviewed domain and lane resource policy and actual same-attempt observations.
+Use one comparable elapsed clock per domain, half-open intervals and integer
+reserved CPU slots and MiB, not observed usage. A domain-wide exclusive key
+requires a domain guard, not a per-process mutex. Overlapping reservations
+beyond declared capacity or overlapping exclusive keys HOLD the resource
+claim. Missing/foreign lanes, clocks or job IDs cannot pass. Cross-domain
+resource identity and actual clock/guard semantics require independent host
+evidence. Advisory monitor results do not override actual native test exit.
+
+When either explicitly requested evidence check holds, --require-pass exits
+3 with the original partition_status preserved separately. Digest mismatch,
+invalid evidence or malformed inputs exit 2. A passing resource reconciliation
+is not proof of actual runtime isolation, measured memory/swap pressure, host
+execution or qualification. Plant real cross-process contention, cache/lock
+scope and monitor-exit controls in a separately authorized consumer host.
+No shell, test discovery or runtime commands are executed by this adapter.
