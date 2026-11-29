@@ -283,29 +283,50 @@ def evaluate(data, local_source=None):
                 "workflow_files", "jobs", "oracle_checks", "source_git_head_authenticated",
                 "compiled_oracle_execution_verified", "automatic_cutover_authorized")
     need(all(k in source for k in required), "incomplete source receipt")
-    if not (source["schema_version"] == 1 and
+    design = next((d for d in data["scenario_manifest"]["designs"]
+                   if d["id"] == design_id), None)
+    need(design is not None, "selected normalized design missing")
+    expected_counts = {"workflow_files": len(design["workflows"]),
+                       "jobs": len(design["jobs"]),
+                       "oracle_checks": len(design["jobs"])}
+    if not (type(source["schema_version"]) is int and source["schema_version"] == 1 and
             source["status"] == "STATIC_SOURCE_RECONCILED" and
             source["design"] == design_id and
             source["claimed_source_revision"] == sha and
-            all(type(source[k]) is int and source[k] > 0 for k in
-                ("workflow_files", "jobs", "oracle_checks"))):
+            all(type(source[k]) is int and source[k] == count
+                for k, count in expected_counts.items())):
         issues.append("SOURCE_OR_ORACLE_RECEIPT_MISMATCH")
-    if (source["source_git_head_authenticated"] is not False or
-            source["compiled_oracle_execution_verified"] is not False or
-            source["automatic_cutover_authorized"] is not False):
+    if source.get("normalized_design_sha256") != ci_source_reconcile.design_digest(design):
+        issues.append("SOURCE_NORMALIZED_DESIGN_DIGEST_MISMATCH")
+    static_only = ("source_git_head_authenticated", "compiled_oracle_execution_verified",
+                   "automatic_cutover_authorized", "yaml_effective_semantics_verified",
+                   "nested_commands_reconciled", "provider_job_dispatch_verified",
+                   "branch_rules_verified", "proves_live_ci_assurance",
+                   "proves_runner_savings")
+    if any(source.get(k, False) is not False for k in static_only):
         issues.append("FORGED_SOURCE_VERIFICATION_AUTHORITY")
 
+    local_binding_consistent = False
     if local_source is not None:
         need(isinstance(local_source,dict) and
              local_source.get("binding")=="LOCAL_GIT_HEAD_AND_TRACKED_SOURCE_BYTES_MATCHED",
              "invalid local source-bound evidence")
         recomputed=local_source.get("source_receipt")
         need(isinstance(recomputed,dict),"local source receipt unavailable")
-        for field in required:
-            if source.get(field)!=recomputed.get(field):
+        for field in sorted(set(source) | set(recomputed)):
+            if (field not in source or field not in recomputed or
+                    canonical_digest(source[field]) != canonical_digest(recomputed[field])):
                 issues.append("LOCAL_SOURCE_RECEIPT_DRIFT:"+field)
         if local_source.get("local_head")!=sha:
             issues.append("LOCAL_SOURCE_HEAD_DRIFT")
+        if any(local_source.get(k, False) is not False for k in (
+                "git_remote_ref_authenticated", "compiled_oracle_execution_verified",
+                "effective_github_semantics_verified")):
+            issues.append("LOCAL_SOURCE_FORGED_AUTHORITY")
+        local_binding_consistent = not any(
+            issue.startswith(("LOCAL_SOURCE_", "SOURCE_OR_ORACLE_",
+                              "SOURCE_NORMALIZED_", "FORGED_SOURCE_"))
+            for issue in issues)
 
     verdict = "HOLD" if issues else "READY_FOR_ONE_QUALIFICATION"
     return {
@@ -318,9 +339,10 @@ def evaluate(data, local_source=None):
         "projected_first_failure_feedback_delta_minutes": round(first_before - first_after, 4),
         "cost_basis": "ANALYST_DECLARED_ESTIMATE_NOT_MEASURED_SAVINGS",
         "source_receipt_basis": ("LOCAL_TRACKED_BYTES_RECOMPUTED_NOT_REMOTE_AUTHENTICATED"
-                                  if local_source is not None else
+                                  if local_binding_consistent else
+                                  "LOCAL_SOURCE_RECEIPT_INCONSISTENT" if local_source is not None else
                                   "SUPPLIED_STATIC_REPORT_NOT_AUTHENTICATED"),
-        "local_git_source_binding_verified": local_source is not None,
+        "local_git_source_binding_verified": local_binding_consistent,
         "remote_git_identity_authenticated": False,
         "source_oracle_runtime_executed_by_bridge": False,
         "diagnostic_results_recomputed_from_declared_inputs": True,

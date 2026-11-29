@@ -51,7 +51,9 @@ def fixture():
         "source_receipt": {
             "schema_version": 1, "status": "STATIC_SOURCE_RECONCILED",
             "design": "split-independent", "claimed_source_revision": SHA,
-            "workflow_files": 3, "jobs": 12, "oracle_checks": 12,
+            "workflow_files": 8, "jobs": 12, "oracle_checks": 12,
+            "normalized_design_sha256": ci_readiness.ci_source_reconcile.design_digest(
+                next(d for d in scenario["designs"] if d["id"] == "split-independent")),
             "source_git_head_authenticated": False,
             "compiled_oracle_execution_verified": False,
             "automatic_cutover_authorized": False,
@@ -170,6 +172,48 @@ class ReadinessContract(unittest.TestCase):
                         phase["revision"] = "b" * 40
                 self.assertIn("SOURCE_REVISION_MISMATCH:" +
                               ("self-repair" if field == "self_repair" else "strategy"),
+                              ci_readiness.evaluate(case)["issues"])
+
+    def test_source_receipt_counts_must_match_selected_design(self):
+        for field, value in (("workflow_files", 3), ("jobs", 13), ("oracle_checks", 11)):
+            with self.subTest(field=field):
+                case = fixture()
+                case["source_receipt"][field] = value
+                report = ci_readiness.evaluate(case)
+                self.assertEqual(report["status"], "HOLD")
+                self.assertIn("SOURCE_OR_ORACLE_RECEIPT_MISMATCH", report["issues"])
+
+    def test_same_revision_same_count_changed_design_cannot_reuse_receipt(self):
+        case = fixture()
+        design = next(d for d in case["scenario_manifest"]["designs"]
+                      if d["id"] == case["selected_scenario_design"])
+        design["jobs"][0]["seconds"] += 1
+        report = ci_readiness.evaluate(case)
+        self.assertEqual(report["status"], "HOLD")
+        self.assertIn("SOURCE_NORMALIZED_DESIGN_DIGEST_MISMATCH", report["issues"])
+        handoff = ci_readiness.evaluate_handoff(
+            case, SHA, ci_readiness.canonical_digest(case["objective"]))
+        self.assertEqual(handoff["status"], "HOLD")
+
+    def test_missing_legacy_design_digest_holds(self):
+        case = fixture()
+        del case["source_receipt"]["normalized_design_sha256"]
+        self.assertIn("SOURCE_NORMALIZED_DESIGN_DIGEST_MISMATCH",
+                      ci_readiness.evaluate(case)["issues"])
+
+    def test_boolean_schema_version_is_not_integer(self):
+        case = fixture()
+        case["source_receipt"]["schema_version"] = True
+        self.assertIn("SOURCE_OR_ORACLE_RECEIPT_MISMATCH",
+                      ci_readiness.evaluate(case)["issues"])
+
+    def test_extra_static_authority_claims_are_refused(self):
+        for flag in ("provider_job_dispatch_verified", "branch_rules_verified",
+                     "proves_live_ci_assurance", "proves_runner_savings"):
+            with self.subTest(flag=flag):
+                case = fixture()
+                case["source_receipt"][flag] = True
+                self.assertIn("FORGED_SOURCE_VERIFICATION_AUTHORITY",
                               ci_readiness.evaluate(case)["issues"])
 
     def test_source_receipt_unknown_or_forged_authority_is_refused(self):
@@ -356,6 +400,28 @@ class LocalSourceBindingTests(unittest.TestCase):
         report=ci_readiness.evaluate(case,local_source=local)
         self.assertIn("LOCAL_SOURCE_RECEIPT_DRIFT:jobs",report["issues"])
         self.assertEqual(report["status"],"HOLD")
+
+    def test_local_detail_drift_with_equal_counts_is_hold(self):
+        case = fixture()
+        case["source_receipt"]["source_evidence"] = [{"job": "lint", "workflow_sha256": "a" * 64}]
+        local = {"binding": "LOCAL_GIT_HEAD_AND_TRACKED_SOURCE_BYTES_MATCHED",
+                 "source_receipt": copy.deepcopy(case["source_receipt"]),
+                 "local_head": SHA}
+        local["source_receipt"]["source_evidence"][0]["workflow_sha256"] = "b" * 64
+        report = ci_readiness.evaluate(case, local_source=local)
+        self.assertIn("LOCAL_SOURCE_RECEIPT_DRIFT:source_evidence", report["issues"])
+        self.assertFalse(report["local_git_source_binding_verified"])
+        self.assertEqual(report["source_receipt_basis"], "LOCAL_SOURCE_RECEIPT_INCONSISTENT")
+
+    def test_local_omitted_detail_cannot_hide_recomputed_receipt(self):
+        case = fixture()
+        local = {"binding": "LOCAL_GIT_HEAD_AND_TRACKED_SOURCE_BYTES_MATCHED",
+                 "source_receipt": copy.deepcopy(case["source_receipt"]),
+                 "local_head": SHA}
+        local["source_receipt"]["oracle_evidence"] = [{"executed": False}]
+        report = ci_readiness.evaluate(case, local_source=local)
+        self.assertIn("LOCAL_SOURCE_RECEIPT_DRIFT:oracle_evidence", report["issues"])
+        self.assertFalse(report["local_git_source_binding_verified"])
 
     def test_source_bound_cli_guard_requires_actual_source_options(self):
         case=fixture()
