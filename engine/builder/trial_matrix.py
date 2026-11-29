@@ -7,6 +7,7 @@ import re
 ARMS = ("control", "baseline", "candidate")
 STATUSES = ("PASS_CLAIMED", "FAIL_CLAIMED", "NOT_RUN", "INVALID", "TIMEOUT")
 OBSERVED = {"PASS_CLAIMED", "FAIL_CLAIMED", "INVALID", "TIMEOUT"}
+NATIVE_CASE_KINDS = {"host-load", "load", "cleanup"}
 
 
 def need(ok, code):
@@ -82,7 +83,7 @@ def freeze(baseline, candidate, config):
              common[k]["expected_contract"] is not None and
              digest(common[k]["expected_contract"]) == digest(other[k]["expected_contract"]),
              "CASE_EXPECTATION_CHANGED")
-        need(common[k].get("kind") not in ("host-load", "load", "cleanup"), "NONCOMPARABLE_HOST_CASE")
+        need(common[k].get("kind") not in NATIVE_CASE_KINDS, "NONCOMPARABLE_HOST_CASE")
         need(families.setdefault(f["family"], f["partition"]) == f["partition"] and
              fixture_partitions.setdefault(f["fixture_sha256"], f["partition"]) == f["partition"],
              "PARTITION_LEAKAGE")
@@ -111,6 +112,19 @@ def freeze(baseline, candidate, config):
     return {"experiment": body, "experiment_sha256": digest(body)}
 
 
+def _case_coverage(plan, selected):
+    """Inventory every plan case, including native and deliberately omitted cases."""
+    native = {c["id"] for c in plan["cases"] if c.get("kind") in NATIVE_CASE_KINDS}
+    comparable = {c["id"] for c in plan["cases"]} - native
+    return {
+        "plan_case_count": len(plan["cases"]),
+        "selected_comparable": sorted(comparable & selected),
+        "unselected_comparable": sorted(comparable - selected),
+        "separate_native_acceptance": sorted(native),
+        "all_comparable_cases_selected": comparable <= selected,
+    }
+
+
 def reconcile(baseline, candidate, config, ledger):
     """Regenerate inventory; report claims, never acceptance or causal improvement."""
     frozen = freeze(baseline, candidate, config)
@@ -131,15 +145,28 @@ def reconcile(baseline, candidate, config, ledger):
         else:
             need(e is None, "NOT_RUN_WITH_EVIDENCE")
         found[row["run_id"]] = row["status"]
-    groups = {p: {a: {s: 0 for s in (*STATUSES, "MISSING")} for a in ARMS}
-              for p in ("development", "held-out")}
+    def arm_counts():
+        return {a: {s: 0 for s in (*STATUSES, "MISSING")} for a in ARMS}
+
+    groups = {p: arm_counts() for p in ("development", "held-out")}
+    selected = {f["case_id"] for f in config["fixtures"]}
+    kinds = {c["id"]: c["kind"] for c in baseline["plan"]["cases"] if c["id"] in selected}
+    cases = {f["case_id"]: {"partition": f["partition"], "kind": kinds[f["case_id"]],
+                            "counts": arm_counts()} for f in sorted(
+                                config["fixtures"], key=lambda f: f["case_id"])}
+    coverage = {arm: _case_coverage(envelope["plan"], selected)
+                for arm, envelope in (("baseline", baseline), ("candidate", candidate))}
     for run_id, spec in expected.items():
-        groups[spec["partition"]][spec["arm"]][found.get(run_id, "MISSING")] += 1
+        status = found.get(run_id, "MISSING")
+        groups[spec["partition"]][spec["arm"]][status] += 1
+        cases[spec["case_id"]]["counts"][spec["arm"]][status] += 1
     complete = len(found) == len(expected) and all(s in ("PASS_CLAIMED", "FAIL_CLAIMED")
                                                     for s in found.values())
     return {"status": "COMPLETE_COMPARATIVE_CLAIMS_REVIEW_REQUIRED" if complete else "HOLD_INCOMPLETE_TRIALS",
             "experiment_sha256": frozen["experiment_sha256"], "expected_runs": len(expected),
-            "submitted_runs": len(found), "counts": groups, "host_execution_verified": False,
+            "submitted_runs": len(found), "counts": groups, "case_counts": cases,
+            "acceptance_case_coverage": coverage, "full_acceptance_verified": False,
+            "host_execution_verified": False,
             "evidence_authenticated": False, "consumer_accepted": False, "promotion_authorized": False}
 
 
