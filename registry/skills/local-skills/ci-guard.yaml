@@ -1,4 +1,4 @@
-current_change_note: "Integrated exact preparation candidate receipt integrity, offline cost and matched strategy helpers; added portable evidence-led strategy and canonical progress guidance; full exact-head and host qualification pending."
+current_change_note: "Native partition plan and same-attempt receipt reconciliation added to canonical simulator; full exact-head regression and host handoff qualification pending; no new native behavior or measured benefit."
 schema_version: 1
 skill_name: ci-guard
 display_name: "CI Guard"
@@ -21,7 +21,7 @@ review_status: needs-re-review
 dependency_status: standalone-optional-python-stdlib-git-and-trusted-consumer-checks
 dependencies: "60-file first-party MIT CI Guard package; optional stdlib source/scenario, overlap, self-repair and strategy-fit diagnostics and advisory prequalification readiness. Unverified semantics HOLD."
 content_blob_sha: ccb98755b62571bc7a70e6f576f611073e372c75
-complete_package_tree_sha: a70ee74ef358e2caddb5ff7734d447e8e9963ca1
+complete_package_tree_sha: 937a226e841f576ebba890b1c5fd1dea4d62987f
 historical_origin_status: "Independently authored original first-party method; no historical external skill imported"
 rights_resolution: "MIT for original material only; no other source rights claimed"
 import_eligibility: review-required

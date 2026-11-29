@@ -375,6 +375,119 @@ def run(doc):
       "host_execution_proven":False,
       "automatic_best_design_selected":False}
 
+def native_partition(doc):
+    """Reconcile an independently supplied native-test inventory, plan and receipts.
+
+    Exact membership, not totals. No file discovery, artifact reads, provider
+    authentication, cross-attempt reuse or authority. Caller must establish
+    independent inventory/plan provenance and actual receipt custody.
+    """
+    keys={"schema_version","source_revision","inventory","lanes","run","receipts"}
+    fields(doc,keys,keys,"native partition")
+    need(type(doc["schema_version"]) is int and doc["schema_version"]==1,
+         "unsupported native partition schema")
+    rev=doc["source_revision"]
+    need(isinstance(rev,str) and len(rev) in (40,64)
+         and all(c in "0123456789abcdef" for c in rev),"exact source revision required")
+
+    def token(v,label):
+        need(isinstance(v,str) and 0<len(v)<=256 and v==v.strip()
+             and not any(ord(c)<32 or ord(c)==127 for c in v),label+" invalid")
+        return v
+
+    def positive(v,label):
+        need(type(v) is int and 0<v<=2**53,label+" invalid")
+        return v
+
+    def items(rows,label):
+        need(isinstance(rows,list) and 0<len(rows)<=4096,label+" invalid size")
+        seen=set()
+        for row in rows:
+            names={"platform","target","kind","test","occurrence"}
+            fields(row,names,names,label)
+            need(row["kind"] in ("test","doctest"),"unsupported test kind")
+            key=(token(row["platform"],"platform"),token(row["target"],"target"),
+                 row["kind"],token(row["test"],"test"),positive(row["occurrence"],"occurrence"))
+            need(key not in seen,label+" duplicate test identity")
+            seen.add(key)
+        return seen
+
+    expected=items(doc["inventory"],"independent inventory")
+    need(isinstance(doc["lanes"],list) and 0<len(doc["lanes"])<=128,"invalid lane inventory")
+    assigned=set(); lanes={}; issues=[]
+    for row in doc["lanes"]:
+        names={"id","platform","items"}
+        fields(row,names,names,"native lane")
+        lid=token(row["id"],"lane identity")
+        need(len(lid)<=80 and all(c.isascii() and (c.isalnum() or c in "-_") for c in lid),
+             "unsafe lane identity")
+        need(lid not in lanes,"duplicate lane")
+        platform=token(row["platform"],"lane platform")
+        roster=items(row["items"],"lane items")
+        if any(key[0]!=platform for key in roster):
+            issues.append("PLATFORM_MISMATCH:"+lid)
+        if roster & assigned:
+            issues.append("DUPLICATE_ASSIGNMENT:"+lid)
+        if roster-expected:
+            issues.append("FOREIGN_ASSIGNMENT:"+lid)
+        assigned.update(roster)
+        lanes[lid]=roster
+    if expected-assigned:
+        issues.append("MISSING_ASSIGNMENT")
+    if assigned-expected:
+        issues.append("FOREIGN_ASSIGNMENT")
+    observed=False; monitors={}
+    if doc["receipts"] is None:
+        need(doc["run"] is None,"plan-only mode must not assert a run")
+    else:
+        names={"run_id","attempt"}
+        fields(doc["run"],names,names,"native run")
+        rid=positive(doc["run"]["run_id"],"run ID")
+        attempt=positive(doc["run"]["attempt"],"attempt")
+        need(isinstance(doc["receipts"],list) and len(doc["receipts"])<=128,"invalid receipt inventory")
+        seen=set(); jobs=set()
+        for row in doc["receipts"]:
+            names={"lane","source_revision","run_id","attempt","job_id","artifact_path",
+                   "conclusion","test_exit_code","monitor_status","items"}
+            fields(row,names,names,"native receipt")
+            lid=token(row["lane"],"receipt lane")
+            job=positive(row["job_id"],"job ID")
+            if lid in seen:
+                issues.append("DUPLICATE_LANE_RECEIPT:"+lid)
+            if job in jobs:
+                issues.append("DUPLICATE_JOB_RECEIPT")
+            seen.add(lid);jobs.add(job)
+            if lid not in lanes:
+                issues.append("FOREIGN_LANE_RECEIPT:"+lid)
+            if (row["source_revision"]!=rev or positive(row["run_id"],"receipt run")!=rid
+                    or positive(row["attempt"],"receipt attempt")!=attempt):
+                issues.append("STALE_OR_FOREIGN_RECEIPT:"+lid)
+            if row["artifact_path"]!="native/"+lid+".json":
+                issues.append("UNEXPECTED_ARTIFACT_PATH:"+lid)
+            need(row["conclusion"] in ("success","failure","cancelled","skipped","timed_out"),
+                 "unsupported receipt conclusion")
+            need(type(row["test_exit_code"]) is int and 0<=row["test_exit_code"]<=255,
+                 "invalid test exit code")
+            need(row["monitor_status"] in ("ok","failed","not_run"),"invalid advisory monitor status")
+            monitors[lid]=row["monitor_status"]
+            if row["conclusion"]!="success" or row["test_exit_code"]!=0:
+                issues.append("TEST_NOT_SUCCESSFUL:"+lid)
+            actual=items(row["items"],"receipt items")
+            if lid in lanes and actual!=lanes[lid]:
+                issues.append("LANE_MEMBERSHIP_MISMATCH:"+lid)
+        if set(lanes)-seen:
+            issues.append("MISSING_LANE_RECEIPT")
+        observed=True
+    return {"status":"HOLD" if issues else
+            "NATIVE_RECEIPTS_RECONCILED_AS_SUPPLIED" if observed else "NATIVE_PLAN_COVERAGE_MATCHED",
+            "issues":sorted(set(issues)),"source_revision":rev,"expected_test_instances":len(expected),
+            "assigned_test_instances":len(assigned),"expected_lanes":len(lanes),
+            "receipts_supplied":observed,"advisory_monitor_status":monitors,
+            "provider_authenticated":False,"independent_inventory_authenticated":False,
+            "artifact_bytes_verified":False,"host_execution_proven":False,
+            "qualification_authorized":False,"measured_savings":"NOT_MEASURED"}
+
+
 def object_pairs(pairs):
     out={}
     for key,val in pairs:
@@ -384,20 +497,22 @@ def object_pairs(pairs):
 
 def main(args=None):
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--input",type=Path,required=True)
+    mode=p.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--input",type=Path)
+    mode.add_argument("--native-partition",type=Path)
     p.add_argument("--require-pass",action="store_true")
     a=p.parse_args(args)
     try:
-        path=a.input.absolute()
+        path=(a.input or a.native_partition).absolute()
         need(not any(p.is_symlink() for p in (path,*path.parents)),"symlinked source/parent")
         need(path.stat().st_size<=MAX_BYTES,"manifest too large")
         with path.open(encoding="utf8") as src:
             d=json.load(src,object_pairs_hook=object_pairs,parse_constant=lambda _: (_ for _ in ()).throw(Invalid("nonfinite")))
-        result=run(d)
+        result=native_partition(d) if a.native_partition else run(d)
     except (Invalid,ValueError,OSError,UnicodeError,KeyError,TypeError) as exc:
         print("INVALID_INPUT: " + str(exc),file=sys.stderr)
         return 2
     print(json.dumps(result,indent=2,sort_keys=True))
-    return (3 if a.require_pass and result["status"]!="STRUCTURAL_PASS" else 0)
+    return (3 if a.require_pass and result["status"] not in {"STRUCTURAL_PASS","NATIVE_PLAN_COVERAGE_MATCHED","NATIVE_RECEIPTS_RECONCILED_AS_SUPPLIED"} else 0)
 
 if __name__=="__main__":raise SystemExit(main())

@@ -1,0 +1,7 @@
+# CI Guard #861 native partition qualification slice
+
+Parent 89789a79eae704f77e842188ad4a5e8bc72eda92. Existing scenario engine extended with an optional native partition mode; no new orchestrator, entrypoint, script dependency or host-specific runtime requirement. Exact tree 937a226e841f576ebba890b1c5fd1dea4d62987f; 60 files, same 17,745-character entrypoint and 178-character discovery description.
+
+Independent declared inventory and target-qualified test instance identities are reconciled against an exact per-lane assignment, then optionally against one source/run/attempt receipt set. Plan-only and receipt results are distinct. Reject same-count wrong-lane swaps, wrong platform, omitted doctests, duplicate or foreign assignments/receipts, stale source/attempt, invalid identities, unsuccessful test exit despite advisory monitor, unexpected receipt artifact name and malformed input. Artifact bytes and complete directory inventory require separate verification. No multi-attempt inference: existing host reconciliation must be used for retained successes; future normalized adapter work remains open.
+
+Twelve synthetic methods added, plus subtests. Full exact-head tests pending. Provider authentication, real native execution, runtime resource isolation, independent inventory provenance, complete artifact custody and actual savings remain unverified. This slice does not authorize a host run or change branch protection. #861 stays open.

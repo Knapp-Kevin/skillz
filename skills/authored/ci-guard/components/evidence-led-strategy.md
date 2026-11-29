@@ -39,7 +39,7 @@ Before an expensive run, freeze readiness at the actual candidate head and execu
 ## Portable acceptance examples
 
 - A cheap artifact-wait fix leaves a known duplicate verifier and repeated harness startup; HOLD substantial optimization credit until the primary objective has been compared.
-- Same aggregate native job count but a test moves to the wrong target; HOLD even when every displayed status is green.
+- Same aggregate native job count but a test moves to the wrong target; HOLD even when every displayed status is green. Use the [native partition mode](scenario-simulation.md) for executable plan and same-attempt receipt membership reconciliation; require independent inventory and actual host custody before native qualification.
 - A batch saves allocation in successful traces but costs more after split and repair, or delays an urgent member; retain direct or narrow candidate, not unconditional batching.
 - A partial provider read looks successful; no evidence, retry whole bounded read or execute fallback. Shared-control run IDs cannot increase independent sample count.
 - A prior merged source stage is still unchecked in the DOD; reconcile from exact evidence without repeating it. A source commit without host gate remains source-stage only.

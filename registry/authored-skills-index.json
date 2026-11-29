@@ -1033,7 +1033,7 @@
       "provenance_path": "registry/skills/local-skills/ci-guard.yaml",
       "verification_path": "registry/verification/local-skills/ci-guard.yaml",
       "skill_blob_sha": "ccb98755b62571bc7a70e6f576f611073e372c75",
-      "package_tree_sha": "a70ee74ef358e2caddb5ff7734d447e8e9963ca1",
+      "package_tree_sha": "937a226e841f576ebba890b1c5fd1dea4d62987f",
       "package_file_count": 60,
       "review_status": "needs-re-review",
       "review_score": "NOT_ASSESSED_UPDATED_SOURCE",
@@ -1047,7 +1047,7 @@
         "software-engineering/maintenance"
       ],
       "capability_mapping_ref": "docs/reviews/2026-11-20-ci-guard-v1-3-classification-budget-review.md",
-      "review_note": "Integrated exact preparation candidate receipt integrity, offline cost and matched strategy helpers; added portable evidence-led strategy and canonical progress guidance; full exact-head and host qualification pending. Prior receipts remain exact-source historical; no behavior or release qualification.",
+      "review_note": "Native partition plan and same-attempt receipt reconciliation added to canonical simulator; full exact-head regression and host handoff qualification pending; no new native behavior or measured benefit.",
       "previous_reviewed_skill_blob_sha": "a98f04ad42fedec08d316605ba7d390c7de3b5f1",
       "previous_reviewed_package_tree_sha": "950bf5db6b9740bdd3fa92721ffb5a8a0fb9c258",
       "source_pr": "https://github.com/Knapp-Kevin/skillz/pull/854"
