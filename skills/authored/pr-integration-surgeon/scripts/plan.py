@@ -45,6 +45,17 @@ def safe_label(value, what):
     return value
 
 
+def check_name(value):
+    # Provider check display names are not identifier slugs. Preserve exact
+    # spelling and interior spaces; never strip or normalize a check identity.
+    # Refuse control/format characters, ambiguous edge whitespace and oversize
+    # input rather than silently converting an unsafe or unknown name.
+    need(isinstance(value, str) and 1 <= len(value) <= 128 and
+         value.isprintable() and value == value.strip(),
+         "check name: invalid display name")
+    return value
+
+
 def sha(value, what):
     need(isinstance(value, str) and SHA.fullmatch(value) is not None,
          what + ": exact 40-char lowercase SHA required")
@@ -115,7 +126,7 @@ def parse(data):
     required = set()
     for item in checks:
         fields(item, ("name", "app"), label="required check")
-        pair = (safe_label(item["name"], "check name"), safe_label(item["app"], "check app"))
+        pair = (check_name(item["name"]), safe_label(item["app"], "check app"))
         need(pair not in required, "duplicate required check identity")
         required.add(pair)
     prs = data["prs"]
@@ -144,7 +155,7 @@ def parse(data):
         seen = set()
         for check in pr["checks"]:
             fields(check, ("name", "app", "state", "head_sha"), label="check")
-            pair = (safe_label(check["name"], "check name"),
+            pair = (check_name(check["name"]),
                     safe_label(check["app"], "check app"))
             need(pair not in seen, "duplicate check identity in PR " + str(n))
             seen.add(pair)
