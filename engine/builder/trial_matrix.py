@@ -53,17 +53,45 @@ def plan_body(envelope):
     return p
 
 
+CONFIG_FIELDS = "schema_version experiment_id runtime_sha256 budget_unit budget_per_trial repetitions fixtures"
+RELEASE_FIELDS = "plan_sha256 manifest_sha256 archive_sha256 source_commit package_tree_sha asset receipt_sha256"
+
+
+def _release_bindings(config, baseline, candidate):
+    """Validate identity claims; only prepare_release_trial reads actual bytes."""
+    bindings = config["release_bindings"]
+    need(keys(bindings, "baseline candidate"), "INVALID_RELEASE_BINDINGS")
+    for arm, plan in (("baseline", baseline), ("candidate", candidate)):
+        row = bindings[arm]
+        need(keys(row, RELEASE_FIELDS) and
+             all(hex64(row[k]) for k in ("plan_sha256", "manifest_sha256", "archive_sha256",
+                                         "receipt_sha256")) and
+             row["plan_sha256"] == plan["plan_sha256"] and
+             all(type(row[k]) is str and re.fullmatch(r"[0-9a-f]{40}", row[k])
+                 for k in ("source_commit", "package_tree_sha")) and
+             type(row["asset"]) is str and
+             row["asset"] in {plan["plan"]["skill"] + suffix for suffix in
+                              (".zip", "-claude.zip", "-gemini.zip", "-m365.zip")},
+             "INVALID_RELEASE_BINDING")
+    need(bindings["baseline"]["archive_sha256"] != bindings["candidate"]["archive_sha256"],
+         "IDENTICAL_RELEASE_ARCHIVES")
+    return bindings
+
+
 def freeze(baseline, candidate, config):
     """Consume existing plan envelopes; callers must regenerate and verify them."""
     b, c = plan_body(baseline), plan_body(candidate)
     need((b["skill"], b["host"]) == (c["skill"], c["host"]), "INCOMPARABLE_PLANS")
-    need(keys(config, "schema_version experiment_id runtime_sha256 budget_unit budget_per_trial repetitions fixtures") and
-         type(config["schema_version"]) is int and config["schema_version"] == 1 and
+    need(type(config) is dict and type(config.get("schema_version")) is int and
+         config["schema_version"] in (1, 2), "INVALID_EXPERIMENT_CONFIG")
+    version = config["schema_version"]
+    need(keys(config, CONFIG_FIELDS + (" release_bindings" if version == 2 else "")) and
          ident(config["experiment_id"]) and hex64(config["runtime_sha256"]) and
          config["budget_unit"] in ("wall-seconds", "tokens", "tool-calls") and
          type(config["budget_per_trial"]) is int and
          1 <= config["budget_per_trial"] <= 1000000 and type(config["repetitions"]) is int and
          1 <= config["repetitions"] <= 10, "INVALID_EXPERIMENT_CONFIG")
+    bindings = _release_bindings(config, baseline, candidate) if version == 2 else None
     fixtures = config["fixtures"]
     need(type(fixtures) is list and 0 < len(fixtures) <= 256, "INVALID_FIXTURE_INVENTORY")
     common = {x["id"]: x for x in b["cases"]}
@@ -110,6 +138,9 @@ def freeze(baseline, candidate, config):
             "runtime_sha256": config["runtime_sha256"], "budget_unit": config["budget_unit"],
             "budget_per_trial": config["budget_per_trial"],
             "subjects": subjects, "runs": runs, "status": "DESIGNED_NOT_RUN"}
+    if version == 2:
+        body["schema_version"] = 2
+        body["release_bindings"] = bindings
     return {"experiment": body, "experiment_sha256": digest(body)}
 
 
@@ -167,6 +198,7 @@ def reconcile(baseline, candidate, config, ledger):
             "experiment_sha256": frozen["experiment_sha256"], "expected_runs": len(expected),
             "submitted_runs": len(found), "counts": groups, "case_counts": cases,
             "acceptance_case_coverage": coverage, "full_acceptance_verified": False,
+            "local_release_bytes_bound": False,
             "host_execution_verified": False,
             "evidence_authenticated": False, "consumer_accepted": False, "promotion_authorized": False}
 
@@ -214,4 +246,48 @@ def reconcile_receipts(baseline, candidate, config, ledger, receipts, payloads):
              "OBSERVATION_SUBJECT_MISMATCH")
         need(receipt["payload_sha256"] == hashlib.sha256(payload).hexdigest(), "PAYLOAD_DIGEST_MISMATCH")
     result.update({"local_receipt_payloads_matched": True, "matched_receipts": len(observed)})
+    return result
+
+
+def prepare_release_trial(baseline, candidate, config):
+    """Rebuild both local release handoffs; freeze their verified byte identities.
+
+    Inputs are separate reviewed source contracts, canonical directories and
+    local manifest/archive paths. Nothing is executed or installed.
+    """
+    import release_handoff
+
+    need(keys(config, CONFIG_FIELDS) and type(config["schema_version"]) is int
+         and config["schema_version"] == 1, "UNBOUND_CONFIG_REQUIRED")
+    plans, bindings = {}, {}
+    for arm, spec in (("baseline", baseline), ("candidate", candidate)):
+        need(keys(spec, "contract folder manifest_path archive host"),
+             "INVALID_RELEASE_TRIAL_INPUT")
+        handoff = release_handoff.prepare(**spec)
+        validation = handoff["validation"]
+        plan = handoff["plan"]
+        need(handoff["status"] == "LOCAL_RELEASE_BYTES_BOUND_DESIGNED_NOT_RUN" and
+             validation["archive_members_match_regenerated_plan"] is True and
+             validation["case_ledger_reconciled"] is True and
+             validation["plan_sha256"] == plan["plan_sha256"] and
+             not handoff["trial_execution_authorized"], "INVALID_RELEASE_HANDOFF")
+        plans[arm] = plan
+        bindings[arm] = {key: validation[key] for key in RELEASE_FIELDS.split()}
+    bound = {**config, "schema_version": 2, "release_bindings": bindings}
+    frozen = freeze(plans["baseline"], plans["candidate"], bound)
+    return {"status": "LOCAL_RELEASE_BYTES_BOUND_DESIGNED_NOT_RUN",
+            "frozen": frozen, "plans": plans, "config": bound,
+            "local_release_bytes_bound": True, "manifest_authenticity_verified": False,
+            "trial_execution_authorized": False}
+
+
+def reconcile_release_trial(baseline, candidate, config, ledger, receipts, payloads):
+    """Revalidate both local releases before reconciling observation bytes."""
+    prepared = prepare_release_trial(baseline, candidate, config)
+    plans = prepared["plans"]
+    result = reconcile_receipts(plans["baseline"], plans["candidate"],
+                                prepared["config"], ledger, receipts, payloads)
+    result.update({"local_release_bytes_bound": True,
+                   "manifest_authenticity_verified": False,
+                   "trial_execution_authorized": False})
     return result

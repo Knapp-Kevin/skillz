@@ -116,3 +116,29 @@ is asserted. The fixture/oracle byte maps belong to the trusted controller;
 do not expose held-out bytes to real refinement. This adapter cannot qualify
 a native host or arbitrary executable oracle. See test_trial_fake.py for the
 fully reproducible positive and planted-failure pilot.
+
+
+## Archive-bound trial preparation (v2)
+
+For a real manually authored source-contract pair, call
+`trial_matrix.prepare_release_trial(baseline, candidate, config)`. Each arm
+is a mapping of contract, folder, manifest_path, archive and host; config is
+the original unbound v1 config. Use separately reviewed baseline and
+candidate source contracts. The existing release handoff regenerates each
+plan, verifies actual manifest and archive bytes, checks every transformed
+member, and reconciles a complete NOT_RUN acceptance ledger. No installation
+or model invocation occurs.
+
+The returned v2 config and frozen experiment bind each arm's plan digest,
+manifest digest, archive digest, source commit, package tree claim, asset
+name and NOT_RUN receipt digest. A change in either release identity changes
+all run IDs. Direct freeze/reconcile on v2 config validates identity claims
+only and cannot assert local byte verification. Use
+`reconcile_release_trial(baseline, candidate, config, ledger, receipts, payloads)`
+with the original v1 config to revalidate both local releases before
+reconciling observation bytes. This is not a signature or published release
+authenticity check; caller must retain trusted copies in a read-only private
+scope and independently verify source/publication authority. Do not claim
+native activation or effectiveness from fixture ZIPs. Design-derived
+acceptance plans still use the existing v1 path pending equivalent release
+handoff support.
