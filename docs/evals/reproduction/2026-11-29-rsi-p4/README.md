@@ -17,17 +17,30 @@ External-host reproduction evidence attached at the maintainer's request on PR #
 
 ## How to reproduce
 
-The harness imports the pinned repository components by relative path (see the two `sys.path.insert` lines at the top of `run_pilot.py`). To reproduce:
+The unmodified harness imports the source checkout at `PILOT.parent / "main-wt"`.
+Use an empty disposable Linux environment with usable mount/net/PID namespaces
+and no private data or credentials. The original run was root-in-container.
+Do not run untrusted code with this harness. The following layout keeps the
+pinned source and the reproduction files separate:
 
-1. Check out `skillz` at the pinned commit into a working directory `W`:
-   `git -C W clone <skillz> . && git -C W checkout d4ae55f7d3bac7e4b5d4c5136bc1b530d7984500`
-2. Place this `harness/` directory at `W/tools/` **or** edit the two `sys.path.insert` lines in `run_pilot.py` so they point at, respectively, `…/skills/authored/recursive-refinement-trace` and `…/engine/builder` inside your checkout `W`. (In the original run the checkout lived at a sibling `main-wt/` beside the harness; adjust to your layout.)
-3. On a Linux host with usable mount/net/PID namespaces (the original run was root-in-container; a non-root reproducer needs working unprivileged user namespaces):
+```sh
+mkdir rsi-p4-repro && cd rsi-p4-repro
+git clone https://github.com/Knapp-Kevin/skillz.git main-wt
+git -C main-wt checkout --detach d4ae55f7d3bac7e4b5d4c5136bc1b530d7984500
+git clone https://github.com/Knapp-Kevin/skillz.git evidence-wt
+git -C evidence-wt checkout --detach 514d75d9743478ed558708684341edfcda3eb275
+mkdir pilot
+cp -R evidence-wt/docs/evals/reproduction/2026-11-29-rsi-p4/harness pilot/
+cd pilot
+python3 harness/qualify_trialbox.py
+python3 harness/run_pilot.py
+```
 
-```
-python3 harness/qualify_trialbox.py   # -> OBSERVED_CONTAINMENT_CHECKS_PASSED_SYNTHETIC_ONLY, 10/10
-python3 harness/run_pilot.py          # -> full JSON; A=PROPOSE, B/D=HOLD, C=REJECT (deterministic)
-```
+The first command should report `OBSERVED_CONTAINMENT_CHECKS_PASSED_SYNTHETIC_ONLY`
+(10/10 on the original host); the second produces JSON with A=PROPOSE
+(invalid-comparator control), B/D=HOLD, C=REJECT. Stop if the qualification
+fails. The evidence revision is pinned to the original r3 harness bytes;
+it does not require the evidence checkout to be the latest main.
 
 Decisions and per-case failure-detection deltas are deterministic across runs; wall times are real and vary.
 
