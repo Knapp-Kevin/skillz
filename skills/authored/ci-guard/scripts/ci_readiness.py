@@ -296,6 +296,69 @@ def evaluate(data, local_source=None):
     }
 
 
+HANDOFF_SCHEMA = "skillz.ci-guard.readiness-handoff/v1"
+
+
+def canonical_digest(value):
+    """SHA-256 of bounded, sorted, compact, ASCII-escaped Python JSON."""
+    raw = json.dumps(value, ensure_ascii=True, sort_keys=True,
+                     separators=(",", ":"), allow_nan=False).encode("ascii")
+    need(len(raw) <= MAX_BYTES, "handoff input exceeds byte bound")
+    return hashlib.sha256(raw).hexdigest()
+
+
+def evaluate_handoff(data, expected_source_revision, expected_objective_sha256):
+    """Private declared-evidence advisory, not an authorization token."""
+    result = {
+        "schema": HANDOFF_SCHEMA, "status": "HOLD", "reason_codes": [],
+        "source_revision": None, "objective_sha256": None, "input_sha256": None,
+        "evidence_basis": "CALLER_DECLARED_NOT_AUTHENTICATED",
+        "candidate_eligible_for_external_review": False,
+        "owner_authorization_granted": False, "policy_authenticated": False,
+        "provider_authenticated": False, "execution_authorized": False,
+        "merge_authorized": False, "release_authorized": False,
+        "publication_authorized": False, "end_to_end_ci_qualified": False,
+        "observed_provider_billing": "NOT_MEASURED",
+        "next_evidence": ["RESOLVE_HANDOFF_HOLDS"],
+    }
+    try:
+        for value, length in ((expected_source_revision, 40),
+                              (expected_objective_sha256, 64)):
+            need(isinstance(value, str) and len(value) == length
+                 and all(c in "0123456789abcdef" for c in value),
+                 "invalid expected binding")
+        need(isinstance(data, dict) and isinstance(data.get("objective"), dict),
+             "raw readiness and objective required")
+        result["input_sha256"] = canonical_digest(data)
+        result["objective_sha256"] = canonical_digest(data["objective"])
+        if data.get("source_revision") != expected_source_revision:
+            result["reason_codes"].append("SOURCE_BINDING_MISMATCH")
+        else:
+            result["source_revision"] = expected_source_revision
+        if result["objective_sha256"] != expected_objective_sha256:
+            result["reason_codes"].append("OBJECTIVE_BINDING_MISMATCH")
+        if result["reason_codes"]:
+            return result
+        report = evaluate(data)
+        if report["status"] != "READY_FOR_ONE_QUALIFICATION":
+            result["reason_codes"].append("CANONICAL_READINESS_HOLD")
+            return result
+        result["status"] = "ADVISORY"
+        result["candidate_eligible_for_external_review"] = True
+        result["reason_codes"] = ["DECLARED_PREFLIGHT_RECOMPUTED"]
+        result["next_evidence"] = [
+            "AUTHENTICATE_SOURCE_AND_EFFECTIVE_POLICY",
+            "VERIFY_REAL_ORACLES_AND_NEGATIVE_CONTROLS",
+            "OBTAIN_SEPARATE_SCOPED_OWNER_AND_HOST_AUTHORIZATION",
+            "COLLECT_EXACT_HEAD_PROVIDER_RECEIPTS",
+        ]
+    except (ValueError, TypeError, KeyError, OSError, OverflowError,
+            RecursionError, AttributeError, IndexError):
+        # Never copy private diagnostic strings into the handoff.
+        result["reason_codes"] = ["INVALID_OR_UNSUPPORTED_READINESS_INPUT"]
+    return result
+
+
 def unique_pairs(pairs):
     result = {}
     for key, value in pairs:
@@ -318,6 +381,9 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input", required=True)
     parser.add_argument("--require-ready", action="store_true")
+    parser.add_argument("--handoff", action="store_true", help="Private advisory integration record")
+    parser.add_argument("--expected-source-revision")
+    parser.add_argument("--expected-objective-sha256")
     parser.add_argument("--source-root",
                         help="Opt-in exact local Git worktree root; read-only source binding")
     parser.add_argument("--source-map",
@@ -329,6 +395,15 @@ def main(argv=None):
         need(bool(args.source_root)==bool(args.source_map),
              "source root and map must be provided together")
         data=load(args.input)
+        if args.handoff:
+            need(not (args.source_root or args.source_map or args.require_source_bound),
+                 "handoff is declared-only; use separate source-bound preflight")
+            report = evaluate_handoff(data, args.expected_source_revision,
+                                      args.expected_objective_sha256)
+            print(json.dumps(report, indent=2, sort_keys=True, allow_nan=False))
+            return 3 if report["status"] == "HOLD" else 0
+        need(args.expected_source_revision is None and args.expected_objective_sha256 is None,
+             "expected bindings require --handoff")
         bound=(verify_local_source(args.source_root,data["scenario_manifest"],
                ci_source_reconcile.load_json(args.source_map))
                if args.source_root else None)

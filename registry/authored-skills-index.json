@@ -1033,7 +1033,7 @@
       "provenance_path": "registry/skills/local-skills/ci-guard.yaml",
       "verification_path": "registry/verification/local-skills/ci-guard.yaml",
       "skill_blob_sha": "9e551355019504c15a5480da773bf7fe9abf211b",
-      "package_tree_sha": "c3306732f0e95545aae7e995d4e386fcc08e0c99",
+      "package_tree_sha": "ab045d58006b91d57cc3252f934645b91c6677cc",
       "package_file_count": 60,
       "review_status": "needs-re-review",
       "review_score": "NOT_ASSESSED_UPDATED_SOURCE",
@@ -1047,7 +1047,7 @@
         "software-engineering/maintenance"
       ],
       "capability_mapping_ref": "docs/reviews/2026-11-20-ci-guard-v1-3-classification-budget-review.md",
-      "review_note": "Private before/after proof plus fixed-vocabulary case-study candidate and maintained generalized case register; exact-head qualification pending; no publication authority or verified ROI claimed.",
+      "review_note": "Portable private readiness handoff with source/objective consistency binding and non-authorizing advisory output; exact-head qualification pending; no provider or policy authentication.",
       "previous_reviewed_skill_blob_sha": "a98f04ad42fedec08d316605ba7d390c7de3b5f1",
       "previous_reviewed_package_tree_sha": "950bf5db6b9740bdd3fa92721ffb5a8a0fb9c258",
       "source_pr": "https://github.com/Knapp-Kevin/skillz/pull/854"
