@@ -336,5 +336,76 @@ class LocalSourceBindingTests(unittest.TestCase):
 
 
 
+class IntegrationHandoff(unittest.TestCase):
+    def handoff(self, case, source=SHA, objective=None):
+        return ci_readiness.evaluate_handoff(
+            case, source, objective or ci_readiness.canonical_digest(case["objective"]))
+
+    def test_positive_is_advisory_and_never_authorizes(self):
+        case = fixture()
+        report = self.handoff(case)
+        self.assertEqual(report["status"], "ADVISORY")
+        self.assertTrue(report["candidate_eligible_for_external_review"])
+        for key in ("owner_authorization_granted", "policy_authenticated",
+                    "provider_authenticated", "execution_authorized",
+                    "merge_authorized", "release_authorized",
+                    "publication_authorized", "end_to_end_ci_qualified"):
+            self.assertIs(report[key], False)
+        self.assertEqual(report["observed_provider_billing"], "NOT_MEASURED")
+
+    def test_mismatched_source_and_objective_hold(self):
+        result = self.handoff(fixture(), "b" * 40, "c" * 64)
+        self.assertEqual(result["status"], "HOLD")
+        self.assertEqual(result["reason_codes"],
+                         ["SOURCE_BINDING_MISMATCH", "OBJECTIVE_BINDING_MISMATCH"])
+        self.assertFalse(result["candidate_eligible_for_external_review"])
+
+    def test_objective_drift_holds(self):
+        case = fixture()
+        digest = ci_readiness.canonical_digest(case["objective"])
+        case["objective"]["min_runner_savings_percent"] = 1
+        self.assertEqual(self.handoff(case, objective=digest)["reason_codes"],
+                         ["OBJECTIVE_BINDING_MISMATCH"])
+
+    def test_canonical_failure_cannot_be_overridden(self):
+        case = fixture()
+        case["controls"]["native_and_unique_detectors_preserved"] = False
+        self.assertEqual(self.handoff(case)["reason_codes"], ["CANONICAL_READINESS_HOLD"])
+        case["status"] = "READY_FOR_ONE_QUALIFICATION"
+        self.assertEqual(self.handoff(case)["reason_codes"],
+                         ["INVALID_OR_UNSUPPORTED_READINESS_INPUT"])
+
+    def test_invalid_expected_binding_and_nonfinite_input(self):
+        case = fixture()
+        self.assertEqual(self.handoff(case, source="main")["status"], "HOLD")
+        digest = ci_readiness.canonical_digest(case["objective"])
+        case["objective"]["min_runner_savings_percent"] = float("nan")
+        self.assertEqual(self.handoff(case, objective=digest)["status"], "HOLD")
+
+    def test_deterministic_and_private_diagnostics_not_copied(self):
+        case = fixture()
+        first = self.handoff(case)
+        self.assertEqual(first, self.handoff(dict(reversed(list(case.items())))))
+        case["selected_strategy"] = "private-diagnostic-marker"
+        report = self.handoff(case)
+        self.assertEqual(report["status"], "HOLD")
+        self.assertNotIn("private-diagnostic-marker", json.dumps(report))
+        self.assertNotEqual(first["input_sha256"], report["input_sha256"])
+
+    def test_cli_hold_is_nonzero_without_require_ready(self):
+        case = fixture()
+        with tempfile.TemporaryDirectory() as tmp:
+            target = Path(tmp) / "bundle.json"
+            target.write_text(json.dumps(case), encoding="utf8")
+            run = subprocess.run(
+                [sys.executable, str(ROOT / "scripts" / "ci_readiness.py"),
+                 "--input", str(target), "--handoff", "--expected-source-revision",
+                 "b" * 40, "--expected-objective-sha256",
+                 ci_readiness.canonical_digest(case["objective"])],
+                capture_output=True, text=True, timeout=12)
+            self.assertEqual(run.returncode, 3, run.stderr)
+            self.assertEqual(json.loads(run.stdout)["status"], "HOLD")
+
+
 if __name__ == "__main__":
     unittest.main()

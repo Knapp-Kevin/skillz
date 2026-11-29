@@ -1,4 +1,4 @@
-current_change_note: "Private before/after proof plus fixed-vocabulary case-study candidate and maintained generalized case register; exact-head qualification pending; no publication authority or verified ROI claimed."
+current_change_note: "Portable private readiness handoff with source/objective consistency binding and non-authorizing advisory output; exact-head qualification pending; no provider or policy authentication."
 schema_version: 1
 skill_name: ci-guard
 display_name: "CI Guard"
@@ -21,7 +21,7 @@ review_status: needs-re-review
 dependency_status: standalone-optional-python-stdlib-git-and-trusted-consumer-checks
 dependencies: "60-file first-party MIT CI Guard package; optional stdlib source/scenario, overlap, self-repair and strategy-fit diagnostics and advisory prequalification readiness. Unverified semantics HOLD."
 content_blob_sha: 9e551355019504c15a5480da773bf7fe9abf211b
-complete_package_tree_sha: c3306732f0e95545aae7e995d4e386fcc08e0c99
+complete_package_tree_sha: ab045d58006b91d57cc3252f934645b91c6677cc
 historical_origin_status: "Independently authored original first-party method; no historical external skill imported"
 rights_resolution: "MIT for original material only; no other source rights claimed"
 import_eligibility: review-required

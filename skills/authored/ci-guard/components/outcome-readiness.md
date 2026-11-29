@@ -151,3 +151,41 @@ provenance, effective branch and release requirements, execute the
 original source-conformance tests under an authorized isolated host,
 and collect complete exact-source provider job receipts. This check is
 still not permission to run, merge or publish.
+
+## Optional portable governance-engine handoff (schema v1)
+
+A consumer such as Qortara Logic can call the existing readiness evaluator
+through `evaluate_handoff(raw_bundle, expected_source_revision,
+expected_objective_sha256)` or the offline CLI:
+
+```sh
+python3 scripts/ci_readiness.py --input /private/readiness.json --handoff \
+  --expected-source-revision "$EXPECTED_HEAD" \
+  --expected-objective-sha256 "$EXPECTED_OBJECTIVE_SHA256"
+```
+
+Expected full lowercase Git SHA-1 and objective SHA-256 must come from the
+consumer's separately selected source and approved objective, never from
+the candidate itself. Digest Python JSON serialization (`ensure_ascii=True,
+sort_keys=True, separators=(",", ":"), allow_nan=False`, ASCII bytes).
+Use `canonical_digest` or test exact byte parity. The objective digest
+binds declared thresholds, not all governance policy. The input digest binds
+normalized raw input, not original file bytes. Neither authenticates origin.
+
+Output schema `skillz.ci-guard.readiness-handoff/v1`: HOLD (exit 3)
+means invalid, mismatched or failed canonical readiness. ADVISORY (exit 0)
+means only eligibility for independent review of declared preflight.
+Malformed CLI input may exit 2. No execution, merge, release, publication
+or owner authorization flag is true. Fixed reason and next-evidence codes
+omit raw diagnostic strings. Digests and revisions remain private metadata,
+not an anonymized case-study export.
+
+The receiving engine must independently authenticate evidence and resolve
+effective policy, freshness, source, exact operation and scoped authority.
+Unknown schema/status, malformed or missing output, transport success alone,
+changed source/objective or conflicting policy cannot authorize anything.
+The handoff neither accepts a precomputed PASS nor consumes policy ALLOW
+tokens, contacts an engine or dispatches work. Use separate source-bound
+preflight for local Git evidence. Hosts without executable capability may
+use the manual procedure and report NOT_RUN, with identical safeguards.
+Engine-side integration and actual cross-host behavior remain unverified.
