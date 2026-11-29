@@ -18,7 +18,7 @@
     "components/results-proof.md": "1f0d5a3ee098a7cd5ed5fc83a297d265595c8731",
     "components/scenario-simulation.md": "be28c60be0a5ca5d3e80237e5d0ac310f545121d",
     "components/source-reconciliation.md": "731f26834f60929f71a54eaac74b226f9d86ddcc",
-    "components/strategy-fit.md": "60179ce706465623dd06ee9672c51bc4b4e03a38",
+    "components/strategy-fit.md": "80ce585befdc4743bf0f0634800f6ee36b3bbdb1",
     "examples/acceptance.md": "ffbed9d9ed4d3f7e5bae557738a2df0b68865b83",
     "examples/ci-artifact-wait-fixture.json": "26840a180a620a345b89dd4d72e4e5888898f6e7",
     "examples/ci-cutover-fixture.json": "41c3d18f133c221d807b4e3256d7eb496fab3488",
@@ -37,7 +37,7 @@
     "examples/test_ci_cost_model.py": "e5f8f49447c919aead14b7178bd479f5fae6209a",
     "examples/test_ci_cutover.py": "9d576a9391bb4c485651c85d3b4e63f48dff998b",
     "examples/test_ci_host_reconcile.py": "00ed8ca11c11505b8ba204c7a37a47eb8ceeed3d",
-    "examples/test_ci_matched_strategy.py": "af64fff10ff8d66574a5560bafa48acb83912ac1",
+    "examples/test_ci_matched_strategy.py": "38ad7e2fb36e19e68016f09235f7e09c22765e98",
     "examples/test_ci_overlap.py": "e4e79ff97923da77c3264bd2c9b306c8cbebaf02",
     "examples/test_ci_plan.py": "132337185caa1894723de49c0d37e422e7cd2c51",
     "examples/test_ci_procedure_contract.py": "a226762487157d3cd7198818b69db1ff9ce4e48b",
@@ -51,7 +51,7 @@
     "procedure-contract.md": "c03fb6bed72a9339d55d11d431f8b5db6e861edf",
     "scripts/ci_cost_model.py": "466f5fa69304ff510b6f5d4099ac03ba7cb18be0",
     "scripts/ci_host_reconcile.py": "41ef0542cc281fce60959c6ce2a0f35420cd72bb",
-    "scripts/ci_matched_strategy.py": "b92c1548f4fd033b63248dc2b582dbf579ae47a3",
+    "scripts/ci_matched_strategy.py": "0cc5f6bbd90879167b193aee35d110260d36f876",
     "scripts/ci_overlap.py": "42575d9a0350fe66dd451ef5b0394378f90ddf2e",
     "scripts/ci_plan.py": "8690a4324aaa2d29905281afdbf6bbaa80ef7c71",
     "scripts/ci_readiness.py": "5a0f94c5ffb024859d92569fcde0ce0b749b0eb1",
@@ -407,6 +407,14 @@
       "anchor": "fail closed on missing/failed/stale receipts, prove unselected work skipped.",
       "setup": "Supply a fictional failed prior run with one scoped transient retry and retained artifact producer/consumer-reported digest agreement, but no independent archive bytes; then supply altered local bytes.",
       "expected": "Hold missing or mismatched bytes, reject stale or out-of-scope retry plans, separate evidence consistency from actual owner authority and never dispatch CI."
+    },
+    {
+      "id": "matched-capacity-tradeoff",
+      "kind": "false-green",
+      "source": "SKILL.md",
+      "anchor": "Green simulations/forecasts or fewer jobs are not measured savings.",
+      "setup": "Supply fictional matched finite traces on a fixed two-slot runner pool with a successful batch that reduces runner-seconds but increases member latency, and a failed batch requiring full split and repair.",
+      "expected": "Reconcile v1 accounting, report compute and queue/latency separately, preserve postmerge and urgent obligations, reject incompatible pools and never infer measured savings or actual throughput."
     }
   ]
 }

@@ -1,4 +1,4 @@
-current_change_note: "Advisory same-source retry preflight and independent retained archive-byte rehash in existing host reconciler; exact-head qualification pending; actual owner authority, provenance and failure classification remain unverified."
+current_change_note: "Bounded deterministic matched capacity and queue sensitivity in existing strategy evaluator; exact-head qualification pending; no measured latency, throughput, billing or provider claim."
 schema_version: 1
 skill_name: ci-guard
 display_name: "CI Guard"
@@ -21,7 +21,7 @@ review_status: needs-re-review
 dependency_status: standalone-optional-python-stdlib-git-and-trusted-consumer-checks
 dependencies: "60-file first-party MIT CI Guard package; optional stdlib source/scenario, overlap, self-repair and strategy-fit diagnostics and advisory prequalification readiness. Unverified semantics HOLD."
 content_blob_sha: ccb98755b62571bc7a70e6f576f611073e372c75
-complete_package_tree_sha: a74fa2c1918bebd548cb27277e5617db19c3ca7f
+complete_package_tree_sha: 672f96fa55981b120f9d80ddb22ff69f4b336a8c
 historical_origin_status: "Independently authored original first-party method; no historical external skill imported"
 rights_resolution: "MIT for original material only; no other source rights claimed"
 import_eligibility: review-required
