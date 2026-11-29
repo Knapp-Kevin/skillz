@@ -193,6 +193,51 @@ class ReadinessContract(unittest.TestCase):
         self.assertEqual(report["status"], "HOLD")
         self.assertIn("ADVERSE_SCENARIO_MISSING", report["issues"])
 
+    def test_negative_only_matching_suite_cannot_claim_readiness(self):
+        case = fixture()
+        case["scenario_manifest"]["scenarios"] = [
+            x for x in case["scenario_manifest"]["scenarios"]
+            if not x["expected_qualifies"]]
+        report = ci_readiness.evaluate(case)
+        self.assertEqual(report["status"], "HOLD")
+        self.assertIn("POSITIVE_FULL_READY_SCENARIO_MISSING", report["issues"])
+
+    def test_light_only_success_does_not_prove_full_candidate(self):
+        case = fixture()
+        case["scenario_manifest"]["scenarios"] = [
+            x for x in case["scenario_manifest"]["scenarios"]
+            if x["id"] != "ready-full"]
+        self.assertIn("POSITIVE_FULL_READY_SCENARIO_MISSING",
+                      ci_readiness.evaluate(case)["issues"])
+
+    def test_unrelated_negative_is_not_matched_detector_control(self):
+        case = fixture()
+        case["scenario_manifest"]["scenarios"] = [
+            x for x in case["scenario_manifest"]["scenarios"]
+            if x["id"] in {"ready-full", "draft-full", "stale-ready-receipt"}]
+        report = ci_readiness.evaluate(case)
+        self.assertEqual(report["status"], "HOLD")
+        self.assertIn("MATCHED_EXECUTED_FAILURE_SCENARIO_MISSING", report["issues"])
+
+    def test_changed_workload_cannot_supply_matched_failure(self):
+        case = fixture()
+        case["scenario_manifest"]["scenarios"] = [
+            x for x in case["scenario_manifest"]["scenarios"]
+            if x["id"] in {"ready-full", "producer-failed"}]
+        case["scenario_manifest"]["scenarios"][1]["changed_paths"] = ["src/other.py"]
+        self.assertIn("MATCHED_EXECUTED_FAILURE_SCENARIO_MISSING",
+                      ci_readiness.evaluate(case)["issues"])
+
+    def test_handoff_inherits_negative_only_hold(self):
+        case = fixture()
+        case["scenario_manifest"]["scenarios"] = [
+            x for x in case["scenario_manifest"]["scenarios"]
+            if not x["expected_qualifies"]]
+        report = ci_readiness.evaluate_handoff(
+            case, SHA, ci_readiness.canonical_digest(case["objective"]))
+        self.assertEqual(report["status"], "HOLD")
+        self.assertFalse(report["candidate_eligible_for_external_review"])
+
     def test_repaired_baseline_not_observed_holds(self):
         case = fixture()
         case["strategy_fit"]["baseline"]["evidence"] = "estimated"

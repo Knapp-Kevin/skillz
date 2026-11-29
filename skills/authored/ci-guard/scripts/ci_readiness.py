@@ -235,6 +235,46 @@ def evaluate(data, local_source=None):
     if not any(row.get("actual_qualifies") is False for row in selected):
         issues.append("ADVERSE_SCENARIO_MISSING")
 
+    # A negative-only suite can match every expected outcome while the
+    # candidate never qualifies. Require a clean full ready path and a
+    # matched injected failure that actually changes an executed shard.
+    cases = {row["id"]: row for row in data["scenario_manifest"]["scenarios"]}
+    positives = [row for row in selected if row["actual_qualifies"] is True
+                 and cases[row["scenario"]]["event"] == "ready"
+                 and cases[row["scenario"]]["route"] == "full"
+                 and not cases[row["scenario"]]["forced_outcomes"]
+                 and not cases[row["scenario"]]["runtime_api_calls"]]
+    if not positives:
+        issues.append("POSITIVE_FULL_READY_SCENARIO_MISSING")
+    matched = False
+    for good in positives:
+        original = cases[good["scenario"]]
+        for bad in selected:
+            negative = cases[bad["scenario"]]
+            if bad["actual_qualifies"] is not False or not negative["forced_outcomes"]:
+                continue
+            if any(original[field] != negative[field] for field in (
+                    "source_revision", "event", "route", "changed_paths",
+                    "required_obligations", "required_side_effects",
+                    "runtime_api_calls", "provider_semantics",
+                    "receipt_revision", "status_checks")):
+                continue
+            # An ignored injection on an unscheduled job or foreign shard
+            # is not proof of a working detector.
+            for target, outcome in negative["forced_outcomes"].items():
+                if outcome not in {"failure", "cancelled"}:
+                    continue
+                job, sep, shard = target.partition("#")
+                before = good["shard_states"].get(job, {})
+                after = bad["shard_states"].get(job, {})
+                targets = [shard] if sep else before
+                if (job in good["scheduled_jobs"] and job in bad["scheduled_jobs"]
+                        and any(before.get(k) == "success" and after.get(k) == outcome
+                                for k in targets)):
+                    matched = True
+    if not matched:
+        issues.append("MATCHED_EXECUTED_FAILURE_SCENARIO_MISSING")
+
     # Supplied source receipt from existing static source reconciler. Cannot
     # authenticate Git tree, actual oracle execution, or GitHub semantics.
     source = data["source_receipt"]

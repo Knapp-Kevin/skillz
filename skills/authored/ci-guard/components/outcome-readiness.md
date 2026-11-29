@@ -46,7 +46,14 @@ Create one JSON envelope with fields:
   `ci_strategy_fit.evaluate`, including observed baseline and at least
   three alternatives, with **at least two viable experiments**.
 - `scenario_manifest`: original normalized v3 input for `ci_scenario.run`,
-  including a selected design with adverse-failure scenarios.
+  including a selected design with a clean successful full ready scenario
+  and a matched injected failure/cancellation. Source, event, route, paths,
+  normative obligations, side effects, declared status evidence and other
+  scenario inputs must match; the injection must alter a previously
+  successful, scheduled job/shard and the candidate must refuse qualification.
+  A negative-only suite, light-only success, or unrelated draft/stale failure
+  does not establish the preflight. This is a minimal modeled falsifier,
+  not coverage of every detector or actual host execution.
 - `source_receipt`: output from existing `ci_source_reconcile.py`, at
   `STATIC_SOURCE_RECONCILED` for the selected design and exact revision.
   This is a **static, untrusted-by-Git binding** even if its contents pass.
