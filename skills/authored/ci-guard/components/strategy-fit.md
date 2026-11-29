@@ -248,3 +248,47 @@ capacity or throughput prediction. If a real provider uses different
 invalidation semantics, explicitly model and validate them before
 adoption. Invalid coverage or mixed units exits 2 without totals.
 Direct gating remains the default absent independent outcome evidence.
+
+
+## Governed matched batching (FR-10/11/12)
+
+Schema v4 wraps the existing v1 direct/batch matched trace document:
+schema_version, matched, input_basis (attributed-member, cohort-proxy or
+synthetic-sensitivity), evidence, scenarios, plans. Exactly one direct
+comparator; use v3 for speculative overlap. All outcomes are fixed.
+Scenario rows: scenario, members (id, cause, evidence, gate_obligations,
+post_obligations), incidents (id, kind, affected_members, evidence).
+Causes: none/deterministic/infrastructure/conflict/unknown; unknown cannot
+be called attributed. Incident kinds: conflict/invalidation/infrastructure.
+Each policy plan: strategy, traces; trace: scenario, groups, incident_effects.
+Every incident has one effect row (id, charges, reason) per strategy.
+Charges list affected group members and positive seconds, summing exactly
+to that group's declared extra_seconds; empty charges explicitly mean no
+modeled effect. The v1 admission/urgent rules still apply, so direct has
+no added staging/extra. Match exogenous incidents before pricing policies;
+do not invent policy-specific random histories.
+
+Every composite group requires one receipt: members, tree (exact candidate
+tree), gate_obligations (exact union of independent member gate obligations),
+evidence, resolution (none, split-full, retry-composite), resolution_tree,
+resolution_seconds, resolution_obligations, post_policy (per-member or
+per-composite), post_seconds, post_obligations (exact union). Failed
+composites charge split full member gates/repairs or a full new composite
+gate. Only infrastructure failure can retry the same tree. A full retry
+has its own positive cost and exact gate roster; the declared retry is
+a modeled successful resolution, not actual acceptance. For none/split,
+resolution tree and seconds are null, roster empty. Per-member post
+charges retain frozen costs; post_seconds null. Per-composite post is
+only supported after successful initial composite, with explicit cost
+and exact post obligation union. Independently validate shared obligation
+semantics and exact-tree custody, including source-to-tree derivation
+and unique member obligations; a syntactically exact hash is not proof.
+
+Outputs: per-trial deltas; equal-weight finite mean, population standard
+deviation, min/max and nearest-rank p95; matched win/tie/loss counts and
+fractions; exact rational mean trial cost ratio and ratio of mean costs;
+all-member and batched-only staging distributions (null if no batch).
+No population confidence or universal break-even threshold. Proxy or
+synthetic inputs carry explicit caveat; direct default until independent
+validation even when attributed. No adoption based only on a modeled win.
+No provider/custody authentication, actual savings or authority.
