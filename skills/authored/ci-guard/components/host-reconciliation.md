@@ -397,3 +397,46 @@ implemented by this helper. Manual fallback uses the same ledger and HOLD
 conditions without claiming execution. Actual peak, failure avoidance,
 artifact retention charges, cache charges and compute savings remain separate
 unmeasured outcomes until independently evidenced.
+
+
+
+### Phase-bound sampled pressure evidence
+
+After separate host authorization, collect a pre-workload baseline and
+periodic effective free bytes/inodes for each backing domain, using one
+monotonic job clock. Record every phase start/end, including artifact
+restore/extraction, compilation, tests, packaging and evidence retention.
+Sample at boundaries and an owner-selected maximum interval; missing
+samples (including a runner crash) are missing evidence, never success.
+Use a bounded collector that does not enumerate file contents or secrets;
+keep sample logs small and preserve verifier exit codes. Do not let a
+monitor failure, warning or cleanup attempt replace the actual test result.
+The host must verify effective quota accounting and actual runner identity.
+
+```sh
+python3 scripts/ci_cost_model.py --disk-trace disk-trace.json
+```
+
+Trace schema v1: schema_version, capacity (complete disk-capacity v1
+document), clock, job_start_ms, job_end_ms, max_gap_ms, phases, samples.
+All times are nonnegative integer milliseconds on the same declared clock,
+not wall time. Phase rows: phase, domain, start_ms, end_ms; exactly the
+independently frozen demand roster. Sample rows: source_revision, run_id,
+attempt, job_id, clock, domain, backing_id, at_ms, effective_free_bytes,
+effective_free_inodes. Each domain requires a baseline equal to the
+preflight, an end sample and samples at every phase boundary; gaps greater
+than max_gap_ms HOLD. Null capacity remains unknown. Duplicate domain
+instants are invalid; foreign execution/backing/clock evidence HOLD.
+At most 4,096 phases and 32,768 samples; no sampling process is started.
+
+The report preserves minimum sampled free bytes/inodes per domain and
+phase, and reserve breaches even when later samples recover. A clean
+trace is SAMPLED_TRACE_RECONCILED_AS_SUPPLIED, not a continuous peak,
+proof of causal failure, or permission to dispatch or clean. A retrospective
+trace cannot waive a failed conservative forecast. Phase overlap by itself
+does not prove that earlier allocations were released; no temporal discount
+is applied. Before forecasting a smaller peak, independently establish
+allocation lifetimes, release custody, concurrent writers and storage
+domain boundaries. If these are unavailable, retain the conservative
+envelope. For manual fallback reconcile the same identity, coverage,
+baseline and reserve predicates; do not claim a monitor ran.

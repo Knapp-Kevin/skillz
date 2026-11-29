@@ -252,6 +252,103 @@ def disk_capacity(data):
                 qualification_authorized=False)
 
 
+def disk_trace(data):
+    """Reconcile supplied samples, never infer an unsampled peak or causation."""
+    fields(data, 'schema_version capacity clock job_start_ms job_end_ms max_gap_ms phases samples')
+    require(type(data['schema_version']) is int and data['schema_version']==1, 'unsupported trace schema')
+    cap=data['capacity']
+    pre=disk_capacity(cap)
+    require(identifier(data['clock']), 'clock identity required')
+    def q(x):
+        return type(x) is int and 0<=x<=2**63-1
+    start,end,gap=(data[k] for k in ('job_start_ms','job_end_ms','max_gap_ms'))
+    require(all(q(x) for x in (start,end,gap)) and start<end and gap>0, 'invalid trace interval')
+    require(isinstance(data['phases'],list) and 0<len(data['phases'])<=4096, 'invalid phase intervals')
+    require(isinstance(data['samples'],list) and 0<len(data['samples'])<=32768, 'invalid samples')
+    issues=[]
+    domains={x['id']:x for x in cap['domains']}
+    expected={(x['phase'],x['domain']) for x in cap['expected_demands']}
+    phases={}
+    for x in data['phases']:
+        fields(x,'phase domain start_ms end_ms')
+        require(identifier(x['phase']) and identifier(x['domain']), 'invalid phase identity')
+        k=(x['phase'],x['domain'])
+        require(k not in phases, 'duplicate trace phase')
+        require(q(x['start_ms']) and q(x['end_ms']) and
+                start<=x['start_ms']<x['end_ms']<=end, 'invalid phase interval')
+        phases[k]=(x['start_ms'],x['end_ms'])
+    if set(phases)!=expected:
+        issues.append('TRACE_PHASE_COVERAGE_MISMATCH')
+    groups={k:[] for k in domains}
+    for x in data['samples']:
+        fields(x,'source_revision run_id attempt job_id clock domain backing_id at_ms effective_free_bytes effective_free_inodes')
+        require(all(positive(x[k]) for k in ('run_id','attempt','job_id')), 'invalid sample identity')
+        require(identifier(x['domain']) and identifier(x['backing_id']) and identifier(x['clock']), 'invalid sample domain/clock')
+        require(q(x['at_ms']) and start<=x['at_ms']<=end, 'sample outside execution interval')
+        require(x['effective_free_bytes'] is None or q(x['effective_free_bytes']), 'invalid sampled bytes')
+        require(x['effective_free_inodes'] is None or q(x['effective_free_inodes']), 'invalid sampled inodes')
+        if any(x[k]!=cap[k] for k in ('source_revision','run_id','attempt','job_id')) or x['clock']!=data['clock']:
+            issues.append('TRACE_SAMPLE_IDENTITY_MISMATCH')
+            continue
+        d=domains.get(x['domain'])
+        if d is None or x['backing_id']!=d['backing_id']:
+            issues.append('TRACE_BACKING_MISMATCH')
+            continue
+        if d['inode_state']=='not_applicable':
+            require(x['effective_free_inodes'] is None, 'inapplicable sampled inodes must be null')
+        groups[x['domain']].append(x)
+    # Preserve sampled breaches even if later samples recover or coverage fails.
+    reports=[]
+    for k,d in sorted(domains.items()):
+        rows=sorted(groups[k],key=lambda x:x['at_ms'])
+        times=[x['at_ms'] for x in rows]
+        require(len(times)==len(set(times)), 'duplicate domain sample instant')
+        complete=bool(times) and times[0]==start and times[-1]==end and all(
+            b-a<=gap for a,b in zip(times,times[1:]))
+        if not complete:
+            issues.append('TRACE_SAMPLE_GAP:'+k)
+        if rows and times[0]==start and (rows[0]['effective_free_bytes']!=d['effective_free_bytes']
+                or rows[0]['effective_free_inodes']!=d['effective_free_inodes']):
+            issues.append('TRACE_BASELINE_DRIFT:'+k)
+        bs=[x['effective_free_bytes'] for x in rows if x['effective_free_bytes'] is not None]
+        ins=[x['effective_free_inodes'] for x in rows if x['effective_free_inodes'] is not None]
+        if len(bs)!=len(rows) or not d['quota_known']:
+            issues.append('TRACE_BYTE_CAPACITY_UNKNOWN:'+k)
+        if d['inode_state']=='unknown' or (d['inode_state']=='known' and len(ins)!=len(rows)):
+            issues.append('TRACE_INODE_CAPACITY_UNKNOWN:'+k)
+        byte_min=min(bs) if bs else None
+        inode_min=min(ins) if ins else None
+        if byte_min is not None and byte_min<d['reserve_bytes']:
+            issues.append('SAMPLED_BYTE_RESERVE_BREACH:'+k)
+        if d['inode_state']=='known' and inode_min is not None and inode_min<d['reserve_inodes']:
+            issues.append('SAMPLED_INODE_RESERVE_BREACH:'+k)
+        phase_reports=[]
+        for (phase,domain),(lo,hi) in sorted(phases.items()):
+            if domain!=k:continue
+            selected=[x for x in rows if lo<=x['at_ms']<=hi]
+            if lo not in times or hi not in times:
+                issues.append('TRACE_PHASE_BOUNDARY_MISSING:'+phase+':'+k)
+            vals=[x['effective_free_bytes'] for x in selected if x['effective_free_bytes'] is not None]
+            ivals=[x['effective_free_inodes'] for x in selected if x['effective_free_inodes'] is not None]
+            phase_reports.append(dict(phase=phase,samples=len(selected),
+                minimum_sampled_free_bytes=min(vals) if vals else None,
+                minimum_sampled_free_inodes=min(ivals) if ivals else None))
+        reports.append(dict(domain=k,samples=len(rows),sampling_coverage_complete_as_supplied=complete,
+            minimum_sampled_free_bytes=byte_min,minimum_sampled_free_inodes=inode_min,
+            phase_samples=phase_reports))
+    # Do not convert a failing preflight into a pass using retrospective samples.
+    if pre['status']=='HOLD':
+        issues.append('DECLARED_CAPACITY_PREFLIGHT_HOLD')
+    return dict(schema_version=1,status='HOLD' if issues else 'SAMPLED_TRACE_RECONCILED_AS_SUPPLIED',
+                issues=sorted(set(issues)),source_revision=cap['source_revision'],
+                run_id=cap['run_id'],attempt=cap['attempt'],job_id=cap['job_id'],
+                preflight_status=pre['status'],domains=reports,
+                evidence='CALLER_SUPPLIED_DISCRETE_SAMPLES_NOT_CONTINUOUS_PEAK',
+                provider_authenticated=False,actual_peak_measured=False,
+                failure_cause_verified=False,cleanup_authorized=False,
+                qualification_authorized=False,actual_storage_billing=None)
+
+
 def unique(pairs):
     result = {}
     for k,v in pairs:
@@ -265,14 +362,16 @@ def main():
     modes = parser.add_mutually_exclusive_group(required=True)
     modes.add_argument('--observations', type=Path)
     modes.add_argument('--disk-capacity', type=Path)
+    modes.add_argument('--disk-trace', type=Path)
     args = parser.parse_args()
-    p = (args.observations or args.disk_capacity).absolute()
+    p = (args.observations or args.disk_capacity or args.disk_trace).absolute()
     require(not any(x.is_symlink() for x in (p,*p.parents)) and p.is_file() and p.stat().st_size <= 16*1024*1024, 'unsafe or oversized input')
     with p.open(encoding='utf-8') as f:
         data = json.load(f, object_pairs_hook=unique, parse_constant=lambda _: (_ for _ in ()).throw(Hold('nonfinite JSON')))
-    report = disk_capacity(data) if args.disk_capacity else evaluate(data)
+    report = (disk_trace(data) if args.disk_trace else
+              disk_capacity(data) if args.disk_capacity else evaluate(data))
     print(json.dumps(report,sort_keys=True,allow_nan=False))
-    if args.disk_capacity and report['status'] == 'HOLD':
+    if (args.disk_capacity or args.disk_trace) and report['status'] == 'HOLD':
         sys.exit(3)
 
 

@@ -39,7 +39,10 @@ dispatch. Do not count free space on another mount as available or assume
 a cleanup is safe. The existing Agent Workspace Footprint Assessor is an
 optional separate capability for persistent agent-owned workspace inventory;
 neither skill grants cleanup authority. The CI Guard component works alone
-with manual evidence. Artifact retention/cache billing stays a separate
+with manual evidence. Use phase-bound sampled pressure reconciliation
+after a separately authorized run; retain every reserve breach and label
+unsampled peaks unknown. Phase timing alone cannot justify reclaim or
+overlap discounts. Artifact retention/cache billing stays a separate
 economic lens; never infer it from local disk measurements.
 
 ## Reconcile the canonical DOD across turns

@@ -195,3 +195,86 @@ class DiskCapacityTests(unittest.TestCase):
             run=subprocess.run(cmd,capture_output=True,text=True)
             self.assertEqual(run.returncode,3,run.stderr)
             self.assertEqual(json.loads(run.stdout)['status'],'HOLD')
+
+
+
+class DiskTraceTests(unittest.TestCase):
+    def fixture(self):
+        cap=DiskCapacityTests().fixture()
+        phases=[dict(phase='compile',domain='workspace',start_ms=0,end_ms=10),
+                dict(phase='extract',domain='workspace',start_ms=10,end_ms=20),
+                dict(phase='archive',domain='temp',start_ms=0,end_ms=20)]
+        samples=[]
+        for d in cap['domains']:
+            for t in (0,10,20):
+                samples.append(dict(source_revision=cap['source_revision'],run_id=1,attempt=1,job_id=2,
+                    clock='runner-clock',domain=d['id'],backing_id=d['backing_id'],at_ms=t,
+                    effective_free_bytes=d['effective_free_bytes']-(20 if t==10 else 0),
+                    effective_free_inodes=(d['effective_free_inodes']-(10 if t==10 else 0)
+                                           if d['inode_state']=='known' else None)))
+        return dict(schema_version=1,capacity=cap,clock='runner-clock',job_start_ms=0,
+                    job_end_ms=20,max_gap_ms=10,phases=phases,samples=samples)
+
+    def test_complete_trace_is_sampled_not_peak(self):
+        r=m.disk_trace(self.fixture())
+        self.assertEqual(r['status'],'SAMPLED_TRACE_RECONCILED_AS_SUPPLIED')
+        w=next(x for x in r['domains'] if x['domain']=='workspace')
+        self.assertEqual(w['minimum_sampled_free_bytes'],80)
+        self.assertEqual(len(w['phase_samples']),2)
+        self.assertFalse(r['actual_peak_measured'])
+        self.assertFalse(r['qualification_authorized'])
+
+    def test_recovered_disk_breach_not_erased(self):
+        d=self.fixture();d['samples'][1]['effective_free_bytes']=5
+        r=m.disk_trace(d)
+        self.assertEqual(r['status'],'HOLD')
+        self.assertIn('SAMPLED_BYTE_RESERVE_BREACH:workspace',r['issues'])
+        self.assertEqual(next(x for x in r['domains'] if x['domain']=='workspace')['minimum_sampled_free_bytes'],5)
+
+    def test_inode_breach_with_healthy_bytes(self):
+        d=self.fixture();d['samples'][1]['effective_free_inodes']=1
+        self.assertIn('SAMPLED_INODE_RESERVE_BREACH:workspace',m.disk_trace(d)['issues'])
+
+    def test_gap_and_missing_boundary_hold(self):
+        d=self.fixture();d['samples'].pop(1)
+        r=m.disk_trace(d)
+        self.assertIn('TRACE_SAMPLE_GAP:workspace',r['issues'])
+        self.assertIn('TRACE_PHASE_BOUNDARY_MISSING:compile:workspace',r['issues'])
+
+    def test_foreign_attempt_clock_or_backing_hold(self):
+        for field,value,issue in [('attempt',2,'TRACE_SAMPLE_IDENTITY_MISMATCH'),
+            ('clock','foreign','TRACE_SAMPLE_IDENTITY_MISMATCH'),
+            ('backing_id','volume-x','TRACE_BACKING_MISMATCH')]:
+            with self.subTest(field=field):
+                d=self.fixture();d['samples'][1][field]=value
+                self.assertIn(issue,m.disk_trace(d)['issues'])
+
+    def test_baseline_drift_and_unknown_sample_hold(self):
+        d=self.fixture();d['samples'][0]['effective_free_bytes']=99
+        d['samples'][1]['effective_free_bytes']=None
+        r=m.disk_trace(d)
+        self.assertIn('TRACE_BASELINE_DRIFT:workspace',r['issues'])
+        self.assertIn('TRACE_BYTE_CAPACITY_UNKNOWN:workspace',r['issues'])
+
+    def test_duplicate_instant_and_invalid_bounds_refused(self):
+        d=self.fixture();d['samples'].append(copy.deepcopy(d['samples'][0]))
+        with self.assertRaises(m.Hold):m.disk_trace(d)
+        d=self.fixture();d['phases'][0]['end_ms']=21
+        with self.assertRaises(m.Hold):m.disk_trace(d)
+
+    def test_missing_phase_and_preflight_hold_survive_good_samples(self):
+        d=self.fixture();d['phases'].pop()
+        d['capacity']['demands'][0]['additional_bytes']=100
+        r=m.disk_trace(d)
+        self.assertIn('TRACE_PHASE_COVERAGE_MISMATCH',r['issues'])
+        self.assertIn('DECLARED_CAPACITY_PREFLIGHT_HOLD',r['issues'])
+
+    def test_cli_returns_hold_for_gap(self):
+        import json, subprocess, sys, tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            p=Path(tmp)/'trace.json';d=self.fixture();d['samples'].pop(1)
+            p.write_text(json.dumps(d))
+            run=subprocess.run([sys.executable,str(PATH),'--disk-trace',str(p)],
+                               capture_output=True,text=True)
+            self.assertEqual(run.returncode,3,run.stderr)
+            self.assertEqual(json.loads(run.stdout)['status'],'HOLD')
