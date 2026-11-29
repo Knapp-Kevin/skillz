@@ -902,3 +902,83 @@ class CacheTradeoffTests(unittest.TestCase):
                                capture_output=True,text=True,timeout=10)
             self.assertEqual(run.returncode,3,run.stderr)
             self.assertIsNone(json.loads(run.stdout)['lower_modeled_rate_sensitivity'])
+
+
+class BoundEconomicReplayTests(unittest.TestCase):
+    def lanes(self,d):
+        return dict(schema_version=1,provider=d['provider'],repository=d['repository'],
+                    run_inventory_sha256=m.receipt_digest(d['inventory']),origin='fictional-independent-roster',
+                    rows=[dict(run_id=a['run_id'],attempt=a['attempt'],job_id=j['id'],
+                               name=j['name'],lane=j['name'])
+                          for a in d['attempts'] for p in a['pages'] for j in p['jobs']])
+
+    def test_stable_lane_separate_from_display_name_and_canonical_time(self):
+        d=case();d['attempts'][1]['pages'][0]['jobs'][0]['started_at']='2025-12-31T19:00:00-05:00'
+        r=m.evaluate(d,self.lanes(d))
+        self.assertEqual(r['totals']['carried'],1)
+        self.assertEqual(r['totals']['allocated_micros'],141000000)
+        self.assertEqual(r['lane_binding'],'INDEPENDENT_INVENTORY_AS_SUPPLIED')
+        self.assertEqual(m.evaluate(d)['lane_binding'],'DISPLAY_NAME_CANDIDATE_ONLY')
+
+    def test_parallel_same_name_distinct_lanes_and_unmapped_relabel(self):
+        d=case();a=d['attempts'][0];a['pages'][0]['jobs'].append(job(9))
+        a['total_count']=a['pages'][0]['total_count']=4
+        lanes=self.lanes(d)
+        next(x for x in lanes['rows'] if x['job_id']==9)['lane']='gate-parallel'
+        self.assertEqual(m.evaluate(d,lanes)['totals']['executions'],4)
+        d['attempts'][1]['pages'][0]['jobs'][0]['name']='fabricated'
+        with self.assertRaisesRegex(m.Hold,'lane binding'):m.evaluate(d,lanes)
+
+    def test_foreign_or_duplicate_or_wrong_inventory_lane_refused(self):
+        d=case();lanes=self.lanes(d);lanes['rows'].pop()
+        with self.assertRaisesRegex(m.Hold,'lane binding'):m.evaluate(d,lanes)
+        lanes=self.lanes(d);lanes['rows'].append(dict(lanes['rows'][0],job_id=999))
+        with self.assertRaisesRegex(m.Hold,'foreign or missing'):m.evaluate(d,lanes)
+        lanes=self.lanes(d);lanes['rows'].append(lanes['rows'][0])
+        with self.assertRaisesRegex(m.Hold,'duplicate lane'):m.evaluate(d,lanes)
+
+    def test_attempt_counts_independent_of_rows(self):
+        d=case();d['inventory'].append(dict(run_id=2,head='b'*40,attempt_count=1))
+        d['attempts'].append(dict(envelope(1,[]),run_id=2,head='b'*40))
+        r=m.evaluate(d,self.lanes(d))
+        self.assertEqual((r['attempts'],r['attempts_with_job_rows'],r['runs_without_job_rows']),(3,2,1))
+
+    def test_unallocated_identity_collision_in_either_order(self):
+        for at in (0,1):
+            d=case();a=d['attempts'][at]
+            a['pages'][0]['jobs'].append(job(99,runner_id=None,sku=None,conclusion='cancelled'))
+            a['total_count']+=1;a['pages'][0]['total_count']+=1
+            with self.assertRaisesRegex(m.Hold,'unallocated row conflicts'):m.evaluate(d,self.lanes(d))
+
+    def test_partial_unallocated_timestamp_still_validated(self):
+        d=case();j=d['attempts'][0]['pages'][0]['jobs'][2]
+        j.update(started_at='2026-01-01T00:00:00',completed_at=None)
+        with self.assertRaisesRegex(m.Hold,'timezone'):m.evaluate(d,self.lanes(d))
+
+    def test_fixed_replay_binds_every_file_and_expected_totals(self):
+        import hashlib,json,tempfile,subprocess,sys
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);obs=root/'observations.json';lanes=root/'lanes.json';exp=root/'expect.json'
+            d=case();l=self.lanes(d)
+            def write(p,v):
+                p.write_text(json.dumps(v),encoding='utf-8')
+                return hashlib.sha256(p.read_bytes()).hexdigest()
+            e=dict(schema_version=1,observations_sha256=write(obs,d),lanes_sha256=write(lanes,l),
+                   expected_report_sha256=m.receipt_digest(m.evaluate(d,l)))
+            pin=write(exp,e)
+            cmd=[sys.executable,str(PATH),'--replay',str(obs),'--lanes',str(lanes),
+                 '--expect',str(exp),'--expect-sha256',pin]
+            good=subprocess.run(cmd,capture_output=True,text=True,timeout=10)
+            self.assertEqual(good.returncode,0,good.stderr)
+            self.assertEqual(json.loads(good.stdout)['replay_status'],'FIXED_CORPUS_REPRODUCED_AS_SUPPLIED')
+            for p in (obs,lanes,exp):
+                old=p.read_bytes();p.write_bytes(old+b' ')
+                bad=subprocess.run(cmd,capture_output=True,text=True,timeout=10)
+                self.assertEqual(bad.returncode,2,bad.stderr)
+                self.assertEqual(bad.stdout,'')
+                self.assertIn('binding:',bad.stderr)
+                p.write_bytes(old)
+            e['expected_report_sha256']='0'*64
+            pin=write(exp,e)
+            with self.assertRaisesRegex(m.Hold,'expected report mismatch'):
+                m.replay(obs,lanes,exp,pin)

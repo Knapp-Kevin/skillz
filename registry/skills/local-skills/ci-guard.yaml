@@ -1,4 +1,4 @@
-current_change_note: "P0 known cheap-change readiness replay: exact diff/base, narrow allowlist and claim falsifiers, whole lifecycle roster/budget, closure ledger; exact-head qualification pending."
+current_change_note: "Governed FR/AS crosswalk and fixed-corpus replay: independent lane inventory, exact input and expected report pins, separate attempt counts; exact-head qualification pending."
 schema_version: 1
 skill_name: ci-guard
 display_name: "CI Guard"
@@ -21,7 +21,7 @@ review_status: needs-re-review
 dependency_status: standalone-optional-python-stdlib-git-and-trusted-consumer-checks
 dependencies: "60-file first-party MIT CI Guard package; optional stdlib source/scenario, overlap, self-repair and strategy-fit diagnostics and advisory prequalification readiness. Unverified semantics HOLD."
 content_blob_sha: a2ed3fd82aa373f762909662d5cca75e8367a800
-complete_package_tree_sha: fc9c071d215c9f22c4319d70f5396fe6a6e3d6e2
+complete_package_tree_sha: 9bb40b6fed6566e2962e88ecde6d90e659b52e49
 historical_origin_status: "Independently authored original first-party method; no historical external skill imported"
 rights_resolution: "MIT for original material only; no other source rights claimed"
 import_eligibility: review-required

@@ -478,7 +478,7 @@ not fewer safeguards.
 
 ## Evidence-led strategy and progress reconciliation
 
-For pathological CI, apply the bundled [evidence-led strategy and continuity](components/evidence-led-strategy.md) before substantial qualification. Keep the existing P0 controls, source/obligation custody and owner thresholds; use the optional economics lenses within their declared boundaries. Reconcile canonical DOD criteria against exact source and receipt tiers after material actions. An interim repair or deferred experiment never qualifies the overall outcome by itself.
+For pathological CI, apply the bundled [evidence-led strategy and continuity](components/evidence-led-strategy.md) before substantial qualification. Keep the existing P0 controls, source/obligation custody and owner thresholds; use the optional economics lenses within their declared boundaries. Reconcile canonical DOD criteria against exact source and receipt tiers after material actions. For empirical optimization use the [governed requirements register](components/evidence-led-strategy.md#governed-empirical-requirements-register-external-trial-861); require independently bound fixed-corpus replay for a fixed historical extract, or equivalent verified evidence with explicit unexecuted-tool status. A caller-supplied green receipt or unaddressed applicable requirement cannot close the objective. An interim repair or deferred experiment never qualifies the overall outcome by itself.
 
 ## Decision procedure
 

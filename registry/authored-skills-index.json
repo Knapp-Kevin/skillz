@@ -1033,7 +1033,7 @@
       "provenance_path": "registry/skills/local-skills/ci-guard.yaml",
       "verification_path": "registry/verification/local-skills/ci-guard.yaml",
       "skill_blob_sha": "a2ed3fd82aa373f762909662d5cca75e8367a800",
-      "package_tree_sha": "fc9c071d215c9f22c4319d70f5396fe6a6e3d6e2",
+      "package_tree_sha": "9bb40b6fed6566e2962e88ecde6d90e659b52e49",
       "package_file_count": 60,
       "review_status": "needs-re-review",
       "review_score": "NOT_ASSESSED_UPDATED_SOURCE",
@@ -1047,7 +1047,7 @@
         "software-engineering/maintenance"
       ],
       "capability_mapping_ref": "docs/reviews/2026-11-20-ci-guard-v1-3-classification-budget-review.md",
-      "review_note": "P0 known cheap-change readiness replay: exact diff/base, narrow allowlist and claim falsifiers, whole lifecycle roster/budget, closure ledger; exact-head qualification pending.",
+      "review_note": "Governed FR/AS crosswalk and fixed-corpus replay: independent lane inventory, exact input and expected report pins, separate attempt counts; exact-head qualification pending.",
       "previous_reviewed_skill_blob_sha": "a98f04ad42fedec08d316605ba7d390c7de3b5f1",
       "previous_reviewed_package_tree_sha": "950bf5db6b9740bdd3fa92721ffb5a8a0fb9c258",
       "source_pr": "https://github.com/Knapp-Kevin/skillz/pull/854"

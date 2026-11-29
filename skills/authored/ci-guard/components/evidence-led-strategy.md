@@ -78,3 +78,55 @@ Before an expensive run, freeze readiness at the actual candidate head and execu
 - Missing Python or provider access: preserve the same acceptance predicates and return manual evidence/NOT_RUN/HOLD, never weaken controls.
 
 These are instruction-level scenarios, not observed agent tests or provider replay.
+
+
+## Governed empirical requirements register (external trial #861)
+
+Use this register at intake, after each material change and before claiming
+completion. The IDs refer to the anonymized transfer in the maintainer
+issue, not to any consumer. Source controls below are implemented or partial
+at this revision; none implies native/provider acceptance. Freeze the
+actual consumer's requirement/obligation roster, evidence and applicability
+separately; unaddressed applicable requirements HOLD completion. For each
+row keep source revision, expected predicate, positive/refuse test,
+private receipt digest, state, blocker and next action. Mark N/A only with
+explicit rationale and authority, never because evidence is missing.
+
+| Requirement | Existing deterministic path / outstanding work | Acceptance IDs |
+| --- | --- | --- |
+| FR-1 membership | cost replay exact frozen runs/attempts/pages; acquisition independent | AS-1 |
+| FR-2 row validity | cost model strict types/source/terminal/allocation and priced SKU; replay requires rate | AS-2, AS-7 |
+| FR-3 allocation | cost model runner assignment, unallocated wait proxy and negative interval count | AS-3, AS-4 |
+| FR-4 carried executions | fixed-corpus independent stable lane binding, UTC, per-attempt uniqueness, metadata | AS-5, AS-6, AS-13, AS-16, AS-17, AS-21 |
+| FR-5 attempt reporting | separate enumerated, represented and empty-run counts | additional empty-run control |
+| FR-6 corrections | procedure retains original and corrected figures; executable correction ledger pending | additional delta/control |
+| FR-7 terms | cost model allocation, rounded equivalents, modeled prices, null billing; separate pricing scenarios pending | AS-7 |
+| FR-8 rates | dated SKU rate card; period mismatch disclosure automation pending | additional cross-period control |
+| FR-9 self-hosted | unknown TCO retained; explicit platform/TCO model pending | AS-8 |
+| FR-10 matched batching | matched finite traces; full spread/ratio/tail breakdown pending | AS-14 |
+| FR-11 attributed inputs | direct default and no causal claim; explicit proxy/attributed cause check pending | AS-9 |
+| FR-12 composite custody | complete composite and split resolution modeled; exact-tree receipt and alternative resolution pending | additional composite control |
+| FR-13 lane warnings | native resource reservations; comparable health/reopen evaluator pending | AS-10 |
+| FR-14 inventory join | native_partition/native_inventory exact lane, target and doctest membership | AS-11 |
+| FR-15 inferred timing | procedure separates measured/inferred; typed phase evidence pending | AS-12 |
+| FR-16 integrity | fixed replay pins all input bytes and expected full accounting report | AS-15 |
+| FR-17 temporal units | separate elapsed-window invalidation/per-edge/coalesced model pending; never use aggregate compute as elapsed | AS-18, AS-19, AS-20 |
+| FR-18 scopes | matched comparison scope guard exists; exact temporal split/conservation and four-scope evaluator pending | AS-22, AS-23 |
+
+P0 known cheap-change recurrence: mandatory impact preflight, whole-graph
+modeled lifecycle replay and closure ledger are implemented; actual branch
+rules, independent prose claim oracles, provider cancellation, release
+custody and matched full-lifecycle measurements remain required. The
+normalized model is advisory, not a proof of real routing.
+
+Execution sequence: freeze objective, exact source and requirement roster;
+collect independent provider run/lane inventory and raw page evidence;
+replay fixed corpus; preserve baseline and corrections; identify serialized
+critical unit and resource guard; compare matched strategies with full
+custody and event graph; run readiness and real conformance negatives;
+obtain authority for one bounded exact-head qualification; reconcile
+merge, postmerge/release and actual resource outcomes; reopen on negative
+evidence. The next step is the first applicable unmet acceptance predicate,
+not the next arbitrary optimization. A missing tool uses equivalent manual
+predicates with NOT_RUN, never a green synthetic receipt. Keep all
+provider-specific facts and dated assumptions explicit.
