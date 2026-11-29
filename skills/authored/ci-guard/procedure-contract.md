@@ -301,7 +301,9 @@ another expensive full matrix. A successful narrow repair may still
 proceed on a separately recorded emergency exception, without claiming
 the original optimization is achieved.
 
-## P0: publish measured before/after results proof after cutover
+## P0: deliver before/after results proof and case-study evidence
+
+Establish baseline and owner objective before intervention. Deliver the private full report to the consumer even when benefit is unmeasured, unfavorable or cutover incomplete. For a repository-agnostic case-study candidate use the optional fixed-vocabulary export in [results proof](components/results-proof.md); preserve the private full evidence, disclose evidence limits, and obtain separate explicit approval before any external disclosure. No automatic publication.
 
 **A merged CI repair is implementation evidence, not economic proof.** For
 substantive CI optimizations, extend OBSERVE/IMPROVE with the

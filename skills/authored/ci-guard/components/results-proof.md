@@ -119,3 +119,46 @@ governed ledger: final merge and cutover, actual job allocations, protected
 required contexts, seeded failing paths, signing/publication boundaries,
 provider-invoiced billing and same-scope before/after receipts. Only those
 can establish genuine production impact.
+## Consistent case-study reporting and private evidence
+
+For every substantial engagement, establish the baseline, objective, thresholds,
+scope and required detectors **before** intervention. Reconcile the same
+before/after measures at each material milestone, including no-adoption,
+failure, adverse tradeoffs and incomplete cutover. Keep the full original
+proof locally. An unfinished baseline versus a completed candidate establishes
+completion, not causal speedup; a seeded failure found once is not a matched
+feedback-latency comparison. Confounders in the comparison are unresolved
+until reconciled; the tool refuses strict/directional eligibility when present.
+
+For a repository/organization-agnostic **local review candidate**, use the
+same reporter with `--case-study-profile profile.json` and an existing
+separate output directory. It writes only `ci-case-study-candidate.json` and
+`CI-CASE-STUDY-CANDIDATE.md`, not private proof. Example profile:
+
+```json
+{"schema_version":1,"objective":"compute","mechanism":"artifact-wait","intervention":"selective-deferral","implementation":"tested","reliability":"not-measured"}
+```
+
+Allowed values are fixed in CASE_CATEGORIES: objective compute/latency/
+reliability/assurance/mixed; mechanism artifact-wait/duplicate-work/
+native-partition/retry/early-feedback/resource-tuning/batching/other;
+intervention selective-deferral/deduplicate/partition/retain-execution/
+early-gate/tune-resources/compare-strategies/no-adoption/other; implementation
+proposed/implemented/tested/merged/cutover-as-supplied/not-adopted/unknown;
+reliability reported-improved/reported-regressed/reported-unchanged/not-measured.
+No arbitrary descriptions, identity, URLs, timestamps, source hashes, job
+names or precise metrics are exported. Retain direction, coarse sample band,
+comparison/evidence tier, declared assurance and limitations. The private
+report retains actual values and denominators. Model-only direction never
+becomes measured results, and incomparable inputs never become ROI.
+A reported reliability change is a caller declaration, not a verified result.
+
+This is disclosure minimization, not a guarantee of anonymity. Review
+combinations and surrounding context for residual reidentification risk.
+Explicit owner approval of the exact external artifact and destination is
+required before any disclosure. Do not post it through the categorical
+feedback channel, which retains its existing stricter contract. No automatic
+reporting, telemetry, public submission or upload. Maintain case studies
+locally with positive, adverse and inconclusive cases; never cherry-pick
+successes. Public maintainers may separately curate already-authorized,
+generalized case patterns, with evidence ceilings and no private receipts.

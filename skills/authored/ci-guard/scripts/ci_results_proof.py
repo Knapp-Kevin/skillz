@@ -120,6 +120,8 @@ def validate_scope(scope):
         mismatches.append("matrix")
     if scope["workload_equivalence"] != "same":
         mismatches.append("workload")
+    if scope["confounders"]:
+        mismatches.append("unresolved confounders")
     return mismatches
 
 
@@ -354,10 +356,112 @@ def render_markdown(result):
     ])
 
 
+# Fixed vocabulary. Never copy free text or source identity into a case-study
+# export. Even categorical combinations may be identifying in context.
+CASE_CATEGORIES = {
+    "objective": {"compute", "latency", "reliability", "assurance", "mixed"},
+    "mechanism": {"artifact-wait", "duplicate-work", "native-partition", "retry",
+                  "early-feedback", "resource-tuning", "batching", "other"},
+    "intervention": {"selective-deferral", "deduplicate", "partition", "retain-execution",
+                     "early-gate", "tune-resources", "compare-strategies", "no-adoption", "other"},
+    "implementation": {"proposed", "implemented", "tested", "merged", "cutover-as-supplied",
+                       "not-adopted", "unknown"},
+    "reliability": {"reported-improved", "reported-regressed", "reported-unchanged", "not-measured"},
+}
+
+
+def case_study(data, profile):
+    """Build a local disclosure-minimized candidate from recomputed private proof."""
+    fields(profile, ("schema_version", *CASE_CATEGORIES), where="case-study profile")
+    check(type(profile["schema_version"]) is int and profile["schema_version"]==1,
+          "unsupported case-study profile")
+    for name, choices in CASE_CATEGORIES.items():
+        check(isinstance(profile[name],str) and profile[name] in choices,
+              "invalid case-study category: "+name)
+    result=report(data)
+    # No exact durations, quantities, identifiers, paths, timestamps, digests,
+    # free text, source links or raw evidence. Direction is explicitly qualified.
+    comparison=result["comparison_eligibility"]["status"]
+    evidence=result["evidence_provenance"]
+    def direction(value):
+        if value is None: return "NOT_MEASURED"
+        return "LOWER_AS_SUPPLIED" if value>0 else "HIGHER_AS_SUPPLIED" if value<0 else "UNCHANGED_AS_SUPPLIED"
+    def metric(value):
+        if evidence=="NOT_MEASURED" or value is None:
+            return "NOT_MEASURED"
+        if comparison=="NOT_COMPARABLE":
+            return "NOT_COMPARABLE"
+        if evidence in {"SIMULATED","ESTIMATED"}:
+            return {"LOWER_AS_SUPPLIED":"MODELED_LOWER","HIGHER_AS_SUPPLIED":"MODELED_HIGHER",
+                    "UNCHANGED_AS_SUPPLIED":"MODELED_UNCHANGED"}[direction(value)]
+        if comparison not in {"STRICT_AS_SUPPLIED","DIRECTIONAL_ONLY"}:
+            return "NOT_MEASURED"
+        return direction(value)
+    metrics={k:metric(v["saved"]) for k,v in result["metrics"]["summaries"].items()}
+    feedback=result["metrics"]["first_failure_feedback"]
+    metrics["first_failure_feedback"]=metric(feedback["saved"] if isinstance(feedback,dict) else None)
+    metrics["monetary_cost"]="NOT_MEASURED"
+    metrics["payback"]="NOT_MEASURED"
+    a=result["assurance_parity"]
+    # Do not infer cutover from a profile label or conflate parity with value.
+    check(profile["implementation"]!="cutover-as-supplied" or
+          (a["cutover_verified_as_supplied"] and a["old_workflows_retired"]),
+          "cutover category contradicts supplied proof")
+    checks={"detector_parity":"DECLARED_MATCH" if a["verdict"]=="QUALIFIED" else "NOT_QUALIFIED",
+            "seeded_faults":"DECLARED_BOTH_CAUGHT" if a["seeded_faults_both_detected"] else "NOT_ESTABLISHED",
+            "release_guards":"DECLARED_RETAINED" if a["release_guards_retained"] else "NOT_ESTABLISHED",
+            "cutover":"DECLARED_COMPLETE" if a["cutover_verified_as_supplied"] and a["old_workflows_retired"] else "NOT_ESTABLISHED"}
+    n=len(data["pairs"])
+    sample_band="NONE" if n==0 else "SINGLE" if n==1 else "FEWER_THAN_THREE" if n<3 else "THREE_OR_MORE"
+    if comparison=="NOT_COMPARABLE" or evidence=="NOT_MEASURED" or n==0:
+        effect="NOT_ESTABLISHED"
+    elif evidence in {"SIMULATED","ESTIMATED"}:
+        effect="MODEL_ONLY"
+    else:
+        effect=result["decision"]["indicated_effect"]
+    return {"schema_version":1,"kind":"ci-guard-case-study-candidate",
+            "profile":{k:profile[k] for k in CASE_CATEGORIES},
+            "comparison":comparison,"evidence":evidence,"sample_band":sample_band,
+            "metric_directions":metrics,"assurance":checks,
+            "supplied_effect":effect,"decision":result["decision"]["verdict"],
+            "provider_verified":False,"causal_value_proven":False,
+            "publication_authorized":False,"residual_reidentification_review_required":True,
+            "retention":"LOCAL_REVIEW_ONLY"}
+
+
+def render_case_study(result):
+    """Render only fields from the fixed-vocabulary candidate."""
+    lines=["# CI Guard | Case study candidate","",
+           "**Local review only. Publication requires separate explicit approval.**","",
+           "## Before and intervention","",
+           "- Objective: "+result["profile"]["objective"],
+           "- Reported problem mechanism: "+result["profile"]["mechanism"],
+           "- Intervention: "+result["profile"]["intervention"],
+           "- Implementation state (declared): "+result["profile"]["implementation"],"",
+           "## After: comparative findings","",
+           "- Evidence: "+result["evidence"],
+           "- Comparison: "+result["comparison"],
+           "- Sample band: "+result["sample_band"],
+           "- Reliability (reported, not authenticated): "+result["profile"]["reliability"],"",
+           "| Metric | Direction |","| --- | --- |"]
+    lines += ["| "+k.replace("_"," ")+" | "+v+" |" for k,v in result["metric_directions"].items()]
+    lines += ["","## Assurance and feasibility",""]
+    lines += ["- "+k.replace("_"," ")+": "+v for k,v in result["assurance"].items()]
+    lines += ["- Supplied effect: "+result["supplied_effect"],
+              "- Decision: "+result["decision"],"",
+              "## Evidence limits and follow-up","",
+              "No authenticated provider result, causal savings, invoice or publication authority is implied.",
+              "Keep complete private receipts, exact denominators, confounders, negative results and owner thresholds locally.",
+              "Review the exact candidate and combinations for reidentification risk; withhold if uncertain.",
+              "No automatic collection, upload, telemetry or publication.",""]
+    return "\n".join(lines)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input", required=True, type=Path)
     parser.add_argument("--output-dir", required=True, type=Path)
+    parser.add_argument("--case-study-profile", type=Path, help="Optional fixed-vocabulary local case-study export instead of private proof")
     args = parser.parse_args()
     source = args.input.absolute()
     check(not any(p.is_symlink() for p in (source, *source.parents)), "symlinked input/parent")
@@ -365,16 +469,44 @@ def main():
     with source.open(encoding="utf-8") as f:
         data = json.load(f, object_pairs_hook=unique_json_pairs,
                          parse_constant=lambda _: (_ for _ in ()).throw(strict.EvidenceError("non-finite JSON")))
-    result = report(data)
+    if args.case_study_profile:
+        profile_path=args.case_study_profile.absolute()
+        check(not any(p.is_symlink() for p in (profile_path,*profile_path.parents))
+              and profile_path.is_file() and profile_path.stat().st_size<=MAX_BYTES,
+              "unsafe case-study profile")
+        with profile_path.open(encoding="utf8") as f:
+            profile=json.load(f,object_pairs_hook=unique_json_pairs,
+                              parse_constant=lambda _: (_ for _ in ()).throw(strict.EvidenceError("non-finite JSON")))
+        result=case_study(data,profile)
+    else:
+        result=report(data)
     target = args.output_dir.absolute()
     check(target.exists() and target.is_dir(), "output directory must already exist")
     check(not any(p.is_symlink() for p in (target, *target.parents)), "symlinked output/parent")
-    json_path, md_path = target/"ci-results-proof.json", target/"CI-BEFORE-AFTER.md"
-    check(not json_path.exists() and not md_path.exists(), "refuse overwrite of existing proof files")
-    json_path.write_text(json.dumps(result, indent=2, sort_keys=True, allow_nan=False)+"\n", encoding="utf-8")
-    md_path.write_text(render_markdown(result), encoding="utf-8")
-    print(json.dumps({"json": str(json_path), "markdown": str(md_path),
-                      "verdict": result["decision"]["verdict"]}, sort_keys=True))
+    if args.case_study_profile:
+        json_path,md_path=target/"ci-case-study-candidate.json",target/"CI-CASE-STUDY-CANDIDATE.md"
+        markdown=render_case_study(result)
+        verdict=result["decision"]
+    else:
+        json_path,md_path=target/"ci-results-proof.json",target/"CI-BEFORE-AFTER.md"
+        markdown=render_markdown(result)
+        verdict=result["decision"]["verdict"]
+    check(not json_path.exists() and not md_path.exists() and
+          not json_path.is_symlink() and not md_path.is_symlink(),"refuse overwrite of existing proof files")
+    encoded=json.dumps(result,indent=2,sort_keys=True,allow_nan=False)+"\n"
+    # Exclusive creation, including dangling symlinks; remove only files
+    # created by this invocation on ordinary write failure.
+    created=[]
+    try:
+        for path,content in ((json_path,encoded),(md_path,markdown)):
+            with path.open("x",encoding="utf8") as f:
+                created.append(path)
+                f.write(content)
+    except OSError:
+        for path in created:
+            path.unlink(missing_ok=True)
+        raise
+    print(json.dumps({"json":str(json_path),"markdown":str(md_path),"verdict":verdict},sort_keys=True))
 
 
 def unique_json_pairs(pairs):

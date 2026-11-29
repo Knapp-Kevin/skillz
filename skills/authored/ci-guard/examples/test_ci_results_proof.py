@@ -305,5 +305,83 @@ class ReportReceiptIntegrity(unittest.TestCase):
             self.assertFalse((base/'CI-BEFORE-AFTER.md').exists())
 
 
+class CaseStudyTests(unittest.TestCase):
+    def profile(self):
+        return dict(schema_version=1,objective="compute",mechanism="artifact-wait",
+                    intervention="selective-deferral",implementation="cutover-as-supplied",
+                    reliability="not-measured")
+
+    def test_allowlisted_export_omits_private_identifiers_and_exact_metrics(self):
+        d=case();d["source_refs"]["receipt_refs"]=["PRIVATE-ORG/SECRET-REPO"]
+        d["change"]["summary"]="PRIVATE-NARRATIVE"
+        d["scope"]["os_before"]=d["scope"]["os_after"]="PRIVATE-HOST"
+        result=proof.case_study(d,self.profile())
+        out=json.dumps(result)+proof.render_case_study(result)
+        for marker in ("PRIVATE-ORG","SECRET-REPO","PRIVATE-NARRATIVE","PRIVATE-HOST",
+                       "baseline-workflow@sha","required-gate","2026-11-22","1"*40,"40.0"):
+            self.assertNotIn(marker,out)
+        self.assertEqual(result["metric_directions"]["billed_runner_minutes"],"LOWER_AS_SUPPLIED")
+        self.assertEqual(result["sample_band"],"SINGLE")
+        self.assertFalse(result["publication_authorized"])
+        self.assertFalse(result["causal_value_proven"])
+
+    def test_unapproved_category_or_extra_field_refused(self):
+        for edit in ({"mechanism":"private repository"},{"secret":"raw text"},{"schema_version":True}):
+            p=self.profile();p.update(edit)
+            with self.assertRaises(strict.EvidenceError):proof.case_study(case(),p)
+
+    def test_confounded_comparison_not_promoted(self):
+        d=case();d["scope"]["confounders"]=["PRIVATE-CONFOUNDER"]
+        private=proof.report(d)
+        self.assertEqual(private["comparison_eligibility"]["status"],"NOT_COMPARABLE")
+        result=proof.case_study(d,self.profile())
+        self.assertEqual(result["metric_directions"]["billed_runner_minutes"],"NOT_COMPARABLE")
+        self.assertNotIn("PRIVATE-CONFOUNDER",json.dumps(result))
+
+    def test_missing_billing_and_estimate_distinct(self):
+        d=case();d["pairs"][0]["optimized"]["jobs"][0]["billed_runner_minutes"]=None
+        result=proof.case_study(d,self.profile())
+        self.assertEqual(result["metric_directions"]["billed_runner_minutes"],"NOT_MEASURED")
+        d=case();d["evidence"]="SIMULATED"
+        result=proof.case_study(d,self.profile())
+        self.assertEqual(result["metric_directions"]["billed_runner_minutes"],"MODELED_LOWER")
+        self.assertEqual(result["supplied_effect"],"MODEL_ONLY")
+
+    def test_negative_tradeoff_and_lost_assurance_retained(self):
+        d=case();d["pairs"][0]["optimized"]=receipt(2,6,55)
+        d["assurance"]["executed_after"].pop()
+        r=proof.case_study(d,self.profile())
+        self.assertEqual(r["metric_directions"]["critical_path_seconds"],"HIGHER_AS_SUPPLIED")
+        self.assertEqual(r["assurance"]["detector_parity"],"NOT_QUALIFIED")
+        self.assertEqual(r["decision"],"REGRESSION")
+
+    def test_unmeasured_and_false_cutover(self):
+        d=case();d["pairs"]=[];d["evidence"]="NOT_MEASURED"
+        r=proof.case_study(d,self.profile())
+        self.assertEqual(r["supplied_effect"],"NOT_ESTABLISHED")
+        self.assertEqual(r["sample_band"],"NONE")
+        d["assurance"]["cutover_verified"]=False
+        with self.assertRaises(strict.EvidenceError):proof.case_study(d,self.profile())
+
+    def test_cli_exports_only_candidate_no_private_proof_or_overwrite(self):
+        with tempfile.TemporaryDirectory() as td:
+            base=Path(td)
+            (base/"input.json").write_text(json.dumps(case()),encoding="utf8")
+            (base/"profile.json").write_text(json.dumps(self.profile()),encoding="utf8")
+            cmd=[sys.executable,str(ROOT/"scripts"/"ci_results_proof.py"),"--input",str(base/"input.json"),
+                 "--output-dir",td,"--case-study-profile",str(base/"profile.json")]
+            run=subprocess.run(cmd,capture_output=True,text=True)
+            self.assertEqual(run.returncode,0,run.stderr)
+            self.assertTrue((base/"ci-case-study-candidate.json").is_file())
+            self.assertTrue((base/"CI-CASE-STUDY-CANDIDATE.md").is_file())
+            self.assertFalse((base/"ci-results-proof.json").exists())
+            self.assertFalse((base/"CI-BEFORE-AFTER.md").exists())
+            self.assertEqual(subprocess.run(cmd,capture_output=True).returncode,2)
+
+    def test_duplicate_receipts_cannot_inflate_case_study(self):
+        d=case();d["pairs"]*=3
+        with self.assertRaises(strict.EvidenceError):proof.case_study(d,self.profile())
+
+
 if __name__=="__main__":
     unittest.main()

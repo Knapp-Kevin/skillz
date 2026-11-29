@@ -64,6 +64,8 @@ A few examples of original, self-contained approaches:
 | Create, repair or verify an evidence-backed repository README | [Repository README Architect](skills/authored/repository-readme-architect/SKILL.md) |
 | Inspect a CI delivery problem before weakening safeguards | [CI Guard](skills/authored/ci-guard/SKILL.md) |
 
+See the [CI Guard case-study register](docs/reviews/ci-guard-case-study-register.md) for generalized reported outcomes, negative findings, and evidence limits.
+
 These are **examples, not ranked endorsements or evidence of execution in your host**. For additional study-only examples across technical and creative domains, see the [dated featured-method snapshot](docs/history/readme-snapshot-2026-11-20.md#our-featured-methods-a-small-evidence-based-shelf).
 
 ## From discovery to authorized use
