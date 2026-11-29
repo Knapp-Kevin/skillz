@@ -688,3 +688,52 @@ compute, network, failure rate or latency. No deletion, policy changes,
 provider API calls or spending authority. HOLD exits 3; malformed input
 exits 2. Manual fallback uses the same byte-time, hourly peak and
 evidence rules without claiming execution.
+
+
+### Matched cache retention versus rebuild trade-off
+
+```sh
+python3 scripts/ci_cost_model.py --cache-tradeoff cache-comparison.json
+```
+
+Schema v1: schema_version, workload_sha256 (digest of independently
+frozen workload and obligations), scope_complete, expected_jobs,
+compute_pricing (existing dated per-SKU integer microcurrency/minute
+table), baseline, candidate. Freeze all execution units, including
+retry/rebuild work, before comparing. Each expected job: id, repository,
+sku, fixed_work_seconds, max_latency_seconds, obligations (nonempty
+list of required IDs), eligible_cache_ids (independently established
+compatible cache object IDs). Each policy: workload_sha256, storage
+(complete storage-usage input with conditional_scenario basis), jobs.
+Job rows: id, start_s (allocated runner start), outcome (hit/miss/bypass),
+cache_id (hit only), restore_seconds, rebuild_seconds, save_seconds,
+queue_seconds, transfer_micros (explicit nonnegative incremental
+transfer/network charge or null), obligations. All durations integer
+seconds; fixed work is charged identically; restore precedes other work.
+A miss/bypass must account for rebuild; bypass cannot restore/save.
+Use the same independent job roster, source/workload, required outputs,
+repository allowances, storage pricing, and observation horizon.
+Artifacts and their lifetimes must be identical across policies.
+No artifact-retention benefit is attributed to a cache decision.
+
+Recompute both storage models; cache hits must reference a declared
+eligible object present in the same repository throughout the restore
+interval. This checks consistency, not actual key compatibility,
+cache creation causality, successful restore or hit probability.
+Independently justify all cache lifecycle and job outcome assumptions,
+including creation/upload, invalidation, evictions, concurrent writes,
+retries and transfer charges; model the full affected storage scope.
+Zero cost is explicit; unknown rates, allowance, transfer or coverage
+HOLD, as do changed obligations, exceeded per-job latency budgets,
+missing executions or inconsistent scenario scope. Count compute by
+ceiling each modeled allocated execution to a minute, plus explicit
+transfer charges and exact rational cache above-allowance sensitivity.
+Do not add gross artifact sensitivity to this cache-only comparison.
+Report both policies, job duration and latency, exact rational baseline
+minus candidate microcurrency, and lower modeled exposure (or equal).
+HOLD suppresses the cost comparison. Per-job latency is queue plus
+allocated duration, not DAG critical path or whole-workflow SLA.
+No probability extrapolation, workload verification, actual invoice,
+measured savings, retention mutation, deletion or dispatch authority.
+Manual fallback uses identical scope, rates and per-job accounting.
+HOLD exits 3; malformed input exits 2.

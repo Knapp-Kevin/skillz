@@ -797,3 +797,108 @@ class StorageUsageTests(unittest.TestCase):
                                capture_output=True,text=True,timeout=10)
             self.assertEqual(run.returncode,3,run.stderr)
             self.assertIsNone(json.loads(run.stdout)['actual_savings'])
+
+
+class CacheTradeoffTests(unittest.TestCase):
+    def fixture(self):
+        storage=dict(schema_version=1,provider='github-actions',basis='conditional_scenario',
+            window_start_s=0,window_end_s=3600,repositories=[
+            dict(repository='repo',history_complete=True,cache_allowance_bytes=0)],
+            inventory=[dict(repository='repo',kind='cache',id='c')],
+            objects=[dict(repository='repo',kind='cache',id='c',stored_bytes=10**9,
+                          created_s=0,removed_s=None,lifecycle_known=True)],
+            pricing=dict(source='fictional',retrieved_on='2026-01-01',currency='USD',
+                         bytes_per_gb=10**9,artifact_micros_per_gb_hour=0,cache_micros_per_gb_hour=100))
+        job=dict(id='build',start_s=100,outcome='hit',cache_id='c',restore_seconds=10,
+                 rebuild_seconds=0,save_seconds=0,queue_seconds=0,transfer_micros=0,obligations=['test'])
+        baseline=dict(workload_sha256='a'*64,storage=storage,jobs=[job])
+        candidate=copy.deepcopy(baseline)
+        candidate['storage'].update(inventory=[],objects=[])
+        candidate['jobs'][0].update(outcome='bypass',cache_id=None,restore_seconds=0,rebuild_seconds=120)
+        return dict(schema_version=1,workload_sha256='a'*64,scope_complete=True,
+                    expected_jobs=[dict(id='build',repository='repo',sku='linux',fixed_work_seconds=20,
+                         max_latency_seconds=200,obligations=['test'],eligible_cache_ids=['c'])],
+                    compute_pricing=dict(source='fictional',retrieved_on='2026-01-01',currency='USD',
+                                         rates_micros_per_minute={'linux':100}),
+                    baseline=baseline,candidate=candidate)
+
+    def test_retention_cheaper_than_rebuild_despite_storage_cost(self):
+        r=m.cache_tradeoff(self.fixture())
+        self.assertEqual(r['status'],'CACHE_TRADEOFF_MODELED_AS_SUPPLIED')
+        self.assertEqual(r['lower_modeled_rate_sensitivity'],'baseline')
+        self.assertEqual(r['baseline_minus_candidate_micros'],dict(numerator=-100,denominator=1))
+        self.assertEqual(r['policies'][0]['allocated_seconds'],30)
+        self.assertIsNone(r['actual_savings'])
+        self.assertFalse(r['obligations_verified'])
+
+    def test_expensive_cache_changes_preference(self):
+        d=self.fixture()
+        for k in ('baseline','candidate'):d[k]['storage']['pricing']['cache_micros_per_gb_hour']=1000
+        r=m.cache_tradeoff(d)
+        self.assertEqual(r['lower_modeled_rate_sensitivity'],'candidate')
+        self.assertEqual(r['baseline_minus_candidate_micros']['numerator'],800)
+
+    def test_allowance_and_transfer_change_cost_not_minutes(self):
+        d=self.fixture()
+        for k in ('baseline','candidate'):d[k]['storage']['repositories'][0]['cache_allowance_bytes']=10**9
+        d['baseline']['jobs'][0]['transfer_micros']=300
+        r=m.cache_tradeoff(d)
+        self.assertEqual(r['lower_modeled_rate_sensitivity'],'candidate')
+        self.assertEqual(r['policies'][0]['cache_rate_sensitivity']['numerator'],0)
+        self.assertEqual(r['policies'][0]['allocated_seconds'],30)
+
+    def test_missing_job_or_changed_obligations_holds(self):
+        d=self.fixture();d['candidate']['jobs'][0]['obligations']=[]
+        r=m.cache_tradeoff(d)
+        self.assertIn('CACHE_OBLIGATION_DRIFT:candidate:build',r['issues'])
+        self.assertIsNone(r['baseline_minus_candidate_micros'])
+        d=self.fixture();d['expected_jobs'].append(dict(d['expected_jobs'][0],id='other'))
+        self.assertIn('CACHE_JOB_COVERAGE_MISMATCH:candidate',m.cache_tradeoff(d)['issues'])
+
+    def test_latency_budget_and_unknown_transfer_hold(self):
+        d=self.fixture();d['candidate']['jobs'][0].update(queue_seconds=90,transfer_micros=None)
+        r=m.cache_tradeoff(d)
+        self.assertIn('CACHE_LATENCY_BUDGET_EXCEEDED:candidate:build',r['issues'])
+        self.assertIn('CACHE_TRANSFER_COST_UNKNOWN:candidate:build',r['issues'])
+
+    def test_ineligible_future_or_evicted_cache_cannot_support_hit(self):
+        for patch in (dict(created_s=101),dict(removed_s=105)):
+            d=self.fixture();d['baseline']['storage']['objects'][0].update(patch)
+            self.assertIn('CACHE_HIT_NOT_SUPPORTED:baseline:build',m.cache_tradeoff(d)['issues'])
+        d=self.fixture();d['expected_jobs'][0]['eligible_cache_ids']=[]
+        self.assertIn('CACHE_HIT_NOT_SUPPORTED:baseline:build',m.cache_tradeoff(d)['issues'])
+
+    def test_artifact_retention_cannot_fund_cache_policy(self):
+        d=self.fixture();s=d['baseline']['storage']
+        s['inventory'].append(dict(repository='repo',kind='artifact',id='protected'))
+        s['objects'].append(dict(repository='repo',kind='artifact',id='protected',
+            stored_bytes=100,created_s=0,removed_s=None,lifecycle_known=True))
+        self.assertIn('CACHE_ARTIFACT_LIFECYCLE_DRIFT',m.cache_tradeoff(d)['issues'])
+
+    def test_rate_scope_and_window_drift_hold(self):
+        d=self.fixture();s=d['candidate']['storage']
+        s['repositories'][0]['cache_allowance_bytes']=1
+        s['pricing']['cache_micros_per_gb_hour']=0
+        s['window_end_s']=7200
+        r=m.cache_tradeoff(d)
+        for issue in ('CACHE_REPOSITORY_OR_ALLOWANCE_DRIFT','CACHE_STORAGE_PRICING_DRIFT','CACHE_WINDOW_MISMATCH'):
+            self.assertIn(issue,r['issues'])
+
+    def test_unknown_storage_and_workload_drift_hold(self):
+        d=self.fixture();d['candidate']['workload_sha256']='b'*64
+        d['baseline']['storage']['repositories'][0]['history_complete']=False
+        r=m.cache_tradeoff(d)
+        self.assertIn('CACHE_WORKLOAD_MISMATCH:candidate',r['issues'])
+        self.assertIn('CACHE_STORAGE_HOLD:baseline',r['issues'])
+        self.assertIsNone(r['policies'][0]['combined_rate_sensitivity'])
+
+    def test_miss_rebuild_cannot_disappear_and_cli_hold(self):
+        import tempfile,json,subprocess,sys
+        d=self.fixture();d['candidate']['jobs'][0]['rebuild_seconds']=0
+        self.assertIn('CACHE_REBUILD_UNACCOUNTED:candidate:build',m.cache_tradeoff(d)['issues'])
+        with tempfile.TemporaryDirectory() as tmp:
+            p=Path(tmp)/'tradeoff.json';p.write_text(json.dumps(d))
+            run=subprocess.run([sys.executable,str(PATH),'--cache-tradeoff',str(p)],
+                               capture_output=True,text=True,timeout=10)
+            self.assertEqual(run.returncode,3,run.stderr)
+            self.assertIsNone(json.loads(run.stdout)['lower_modeled_rate_sensitivity'])
