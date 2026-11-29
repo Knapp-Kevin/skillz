@@ -847,6 +847,133 @@ def disk_lifetimes(data):
                 actual_storage_billing=None)
 
 
+def storage_usage(data):
+    """Retained storage exposure, separate from runner capacity and invoices."""
+    fields(data,'schema_version provider basis window_start_s window_end_s repositories inventory objects pricing')
+    require(type(data['schema_version']) is int and data['schema_version']==1,'unsupported storage schema')
+    require(data['provider']=='github-actions','unsupported storage metering model')
+    require(data['basis'] in ('historical_as_supplied','conditional_scenario'),'invalid evidence basis')
+    def q(x):
+        return type(x) is int and 0<=x<=2**63-1
+    start,end=data['window_start_s'],data['window_end_s']
+    require(q(start) and q(end) and start%3600==end%3600==0 and
+            0<end-start<=744*3600,'whole UTC hours within 31-day horizon required')
+    def rows(items,limit,label):
+        require(isinstance(items,list) and len(items)<=limit,'invalid '+label)
+        return items
+    repos={}
+    issues=[]
+    for r in rows(data['repositories'],128,'repository roster'):
+        fields(r,'repository history_complete cache_allowance_bytes')
+        k=r['repository']
+        require(identifier(k) and k not in repos,'duplicate or invalid repository')
+        require(type(r['history_complete']) is bool,'invalid history coverage')
+        require(r['cache_allowance_bytes'] is None or q(r['cache_allowance_bytes']),
+                'invalid cache allowance')
+        repos[k]=r
+        if not r['history_complete']:issues.append('STORAGE_HISTORY_INCOMPLETE:'+k)
+    require(repos,'nonempty repository roster required')
+    expected=set()
+    def key(x):
+        require(identifier(x['repository']) and identifier(x['id']) and
+                x['kind'] in ('artifact','cache'),'invalid storage object identity')
+        return (x['repository'],x['kind'],x['id'])
+    for x in rows(data['inventory'],8192,'independent object inventory'):
+        fields(x,'repository kind id')
+        k=key(x)
+        require(k not in expected,'duplicate inventory object')
+        expected.add(k)
+        if k[0] not in repos:issues.append('STORAGE_FOREIGN_REPOSITORY')
+    actual=set()
+    # Integer second lifetimes; events are half-open [creation, removal).
+    # Expiry predictions must be scenario inputs, not historical deletion proof.
+    totals={k:dict(artifact_byte_seconds=0,artifact_live_at_end_bytes=0,
+                   cache_live_at_end_bytes=0,cache_events={}) for k in repos}
+    for x in rows(data['objects'],8192,'storage histories'):
+        fields(x,'repository kind id stored_bytes created_s removed_s lifecycle_known')
+        k=key(x)
+        require(k not in actual,'duplicate storage object')
+        actual.add(k)
+        require(type(x['lifecycle_known']) is bool,'invalid lifecycle coverage')
+        require(x['stored_bytes'] is None or q(x['stored_bytes']),'invalid stored bytes')
+        require(x['created_s'] is None or q(x['created_s']),'invalid creation instant')
+        require(x['removed_s'] is None or q(x['removed_s']),'invalid removal instant')
+        if k not in expected or k[0] not in repos:
+            issues.append('STORAGE_FOREIGN_OBJECT')
+            continue
+        if not x['lifecycle_known'] or x['stored_bytes'] is None or x['created_s'] is None:
+            issues.append('STORAGE_LIFECYCLE_UNKNOWN:'+k[0])
+            continue
+        created,removed,size=x['created_s'],x['removed_s'],x['stored_bytes']
+        require(removed is None or created<removed,'invalid object lifetime')
+        lo,hi=max(start,created),min(end,removed if removed is not None else end)
+        if lo>=hi:
+            issues.append('STORAGE_OBJECT_OUTSIDE_WINDOW:'+k[0])
+            continue
+        t=totals[k[0]]
+        if k[1]=='artifact':
+            t['artifact_byte_seconds']+=size*(hi-lo)
+        else:
+            events=t['cache_events']
+            events[lo]=events.get(lo,0)+size
+            events[hi]=events.get(hi,0)-size
+        if created<end and (removed is None or removed>end):
+            t[k[1]+'_live_at_end_bytes']+=size
+    if actual!=expected:issues.append('STORAGE_INVENTORY_MISMATCH')
+    price=data['pricing']
+    if price is not None:
+        fields(price,'source retrieved_on currency bytes_per_gb artifact_micros_per_gb_hour cache_micros_per_gb_hour')
+        require(identifier(price['source']) and isinstance(price['retrieved_on'],str) and
+                date.fromisoformat(price['retrieved_on']).isoformat()==price['retrieved_on'],
+                'dated rate source required')
+        require(isinstance(price['currency'],str) and re.fullmatch('[A-Z]{3}',price['currency']),
+                'currency required')
+        require(type(price['bytes_per_gb']) is int and price['bytes_per_gb'] in (10**9,2**30),
+                'explicit storage unit required')
+        require(all(type(price[k]) is int and 0<=price[k]<=10**12 for k in
+                    ('artifact_micros_per_gb_hour','cache_micros_per_gb_hour')),'invalid storage rates')
+    def cost(numerator,denominator):
+        # Exact rational microcurrency exposure, no provider invoice rounding.
+        return dict(numerator=numerator,denominator=denominator)
+    reports=[]
+    for k,t in sorted(totals.items()):
+        events=t.pop('cache_events')
+        events.setdefault(start,0);events.setdefault(end,0)
+        points=sorted(events)
+        live=0
+        peaks=[0]*((end-start)//3600)
+        for lo,hi in zip(points,points[1:]):
+            live+=events[lo]
+            for hour in range((lo-start)//3600,(hi-1-start)//3600+1):
+                peaks[hour]=max(peaks[hour],live)
+        allowance=repos[k]['cache_allowance_bytes']
+        gross=sum(peaks)
+        excess=None if allowance is None else sum(max(0,p-allowance) for p in peaks)
+        row=dict(repository=k,**t,cache_peak_byte_hours=gross,
+                 cache_max_hourly_peak_bytes=max(peaks),cache_above_allowance_byte_hours=excess,
+                 cache_allowance_bytes=allowance,artifact_gross_rate_sensitivity=None,
+                 cache_above_allowance_rate_sensitivity=None)
+        if price is not None:
+            row['artifact_gross_rate_sensitivity']=cost(t['artifact_byte_seconds']*
+                price['artifact_micros_per_gb_hour'],3600*price['bytes_per_gb'])
+            if excess is not None:
+                row['cache_above_allowance_rate_sensitivity']=cost(excess*
+                    price['cache_micros_per_gb_hour'],price['bytes_per_gb'])
+        reports.append(row)
+    # A complete-looking subtotal from a partial roster is not a usable estimate.
+    if issues:
+        for row in reports:
+            for k in tuple(row):
+                if k not in ('repository','cache_allowance_bytes'):row[k]=None
+    return dict(schema_version=1,status='HOLD' if issues else 'STORAGE_EXPOSURE_MODELED_AS_SUPPLIED',
+                issues=sorted(set(issues)),provider=data['provider'],basis=data['basis'],
+                window_start_s=start,window_end_s=end,repositories=reports,pricing=price,
+                model='ARTIFACT_CONTINUOUS_BYTE_SECONDS_CACHE_PER_REPO_HOURLY_PEAK',
+                provider_authenticated=False,actual_invoice=None,artifact_net_billable=None,
+                cache_actual_billable=None,actual_savings=None,cleanup_authorized=False,
+                qualification_authorized=False)
+
+
 def unique(pairs):
     result = {}
     for k,v in pairs:
@@ -865,13 +992,15 @@ def main():
     modes.add_argument('--disk-effective', type=Path)
     modes.add_argument('--disk-window-trace', type=Path)
     modes.add_argument('--disk-lifetimes', type=Path)
+    modes.add_argument('--storage-usage', type=Path)
     args = parser.parse_args()
     p = (args.observations or args.disk_capacity or args.disk_trace or args.disk_sample or
-         args.disk_effective or args.disk_window_trace or args.disk_lifetimes).absolute()
+         args.disk_effective or args.disk_window_trace or args.disk_lifetimes or args.storage_usage).absolute()
     require(not any(x.is_symlink() for x in (p,*p.parents)) and p.is_file() and p.stat().st_size <= 16*1024*1024, 'unsafe or oversized input')
     with p.open(encoding='utf-8') as f:
         data = json.load(f, object_pairs_hook=unique, parse_constant=lambda _: (_ for _ in ()).throw(Hold('nonfinite JSON')))
-    report = (disk_lifetimes(data) if args.disk_lifetimes else
+    report = (storage_usage(data) if args.storage_usage else
+              disk_lifetimes(data) if args.disk_lifetimes else
               disk_window_trace(data) if args.disk_window_trace else
               disk_effective(data) if args.disk_effective else
               disk_sample(data) if args.disk_sample else
