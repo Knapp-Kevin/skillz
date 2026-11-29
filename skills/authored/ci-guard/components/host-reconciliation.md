@@ -778,3 +778,56 @@ it does not establish acquisition provenance, authenticity or live billing.
 Report enumerated attempts, attempts with job rows and runs without job
 rows separately. Corrected results are new receipts: retain the frozen
 baseline and show exact delta/cause separately, never overwrite it.
+
+
+## Four-scope temporal allocation reconciliation
+
+Use a separately pinned envelope to recompute the full stable-lane cost
+replay before attributing allocations. Never split or re-round modeled
+billable minutes; split only integer allocated microseconds. The complete
+original accounting remains unchanged.
+
+```sh
+python3 scripts/ci_cost_model.py --temporal-scopes scope-bundle.json \
+  --expect-sha256 "$INDEPENDENT_INPUT_SHA256"
+python3 scripts/ci_cost_model.py --scope-compare scope-pair.json \
+  --expect-sha256 "$INDEPENDENT_PAIR_SHA256"
+```
+
+Scope bundle v1: schema_version, observations (complete original cost
+input), lanes (complete independent stable lane roster), accounting_sha256
+(pinned canonical full accounting report digest), attribution. Attribution:
+complete (true only for independently complete lifecycle inventory),
+cohort_origin, prs, runs, executions. PR rows: pr_id (positive integer),
+match_id (independent matched workload unit), workload_sha256, final_head,
+merged_at (timezone-aware), expected_obligations (nonempty independent
+obligation roster). Run rows: run_id, pr_id, head, event; every frozen run
+belongs to exactly one PR, including empty runs. Execution rows: run_id,
+attempt, job_id (the originating allocated execution, not a carried row),
+obligations (independent mapped obligation IDs or explicit empty list).
+Include failed retries and necessary producer/consumer support in the
+obligation attribution where applicable; charge an execution once even if
+it serves multiple obligations. Require successful coverage of every
+declared obligation; do not infer success or obligation membership from
+event, timing, name or commit alone. A complete map requires independent
+custody of downstream workflows, exact source and obligation semantics.
+A job's successful conclusion is not independently proven detector parity.
+
+Report exact-final-head (all executions on that PR's declared final head),
+strictly-premerge (all lifecycle execution intervals clipped at merge),
+obligation-complete (all explicitly obligation-mapped executions, including
+failed attempts), full-lifecycle (all distinct allocated executions in the
+frozen scope). Scopes overlap; never sum them. Also report exact-head pre/post
+and full lifecycle pre/post separately. For every execution and PR require
+pre+post=original allocation; global full lifecycle equals frozen accounting.
+Event labels remain separate. Comparison bundle v1: schema_version,
+baseline_scope, candidate_scope, comparable_workload, baseline, candidate
+(full scope bundles). Recompute both; same selected scope, same provider
+and repository, independent nonoverlapping run IDs and matched unit IDs,
+workload digests and obligations required. Comparable_workload is an
+independent declaration, including matched host/cache/toolchain/observation
+boundaries and assurance, not something digest equality authenticates.
+A delta is allocated time as supplied, not causal savings, invoice or
+qualification. Any mismatch exits 2 without totals. Pin the complete
+bundle bytes independently and preserve the prior baseline. No provider
+collection, workflow mutation or publication.

@@ -111,7 +111,7 @@ explicit rationale and authority, never because evidence is missing.
 | FR-15 inferred timing | procedure separates measured/inferred; typed phase evidence pending | AS-12 |
 | FR-16 integrity | fixed replay pins all input bytes and expected full accounting report | AS-15 |
 | FR-17 temporal units | separate elapsed-window invalidation/per-edge/coalesced model pending; never use aggregate compute as elapsed | AS-18, AS-19, AS-20 |
-| FR-18 scopes | matched comparison scope guard exists; exact temporal split/conservation and four-scope evaluator pending | AS-22, AS-23 |
+| FR-18 scopes | pinned four-scope replay with per-execution/PR/global conservation and same-scope comparison; independent attribution/consumer evidence required | AS-22, AS-23 |
 
 P0 known cheap-change recurrence: mandatory impact preflight, whole-graph
 modeled lifecycle replay and closure ledger are implemented; actual branch
