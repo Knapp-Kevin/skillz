@@ -36,7 +36,9 @@ def summarize_run(data, allow_missing_billing=False):
             'run_id', 'attempt', 'head', 'scenario', 'runner_profile',
             'cache_class', 'protected_status', 'jobs'}:
         raise EvidenceError('run must include source/runner/observed job evidence')
-    if (not isinstance(data['run_id'], str) or not data['run_id']
+    if (not isinstance(data['run_id'], str) or not data['run_id'].strip()
+            or data['run_id'] != data['run_id'].strip()
+            or type(data['attempt']) is not int or data['attempt'] < 1
             or not isinstance(data['head'], str) or len(data['head']) not in (40, 64)
             or not isinstance(data['jobs'], list) or not data['jobs']
             or data['protected_status'] != 'success'):
@@ -45,7 +47,7 @@ def summarize_run(data, allow_missing_billing=False):
     billing_known = True
     executed_seconds = 0.0
     earliest, latest = None, None
-    durations, graph = {}, {}
+    durations, graph, windows = {}, {}, {}
     for job in data['jobs']:
         if not isinstance(job, dict) or set(job) != {
                 'name', 'needs', 'started_at', 'completed_at', 'billed_runner_minutes', 'result'}:
@@ -73,6 +75,7 @@ def summarize_run(data, allow_missing_billing=False):
         durations[job['name']] = (end-start).total_seconds()
         executed_seconds += durations[job['name']]
         graph[job['name']] = job['needs']
+        windows[job['name']] = (start, end)
     # The provided dependency graph must cover every required job.
     # This computes the longest executed job-duration chain, not the wall
     # envelope, which separately contains runner queue/scheduling gaps.
@@ -90,10 +93,27 @@ def summarize_run(data, allow_missing_billing=False):
         longest[name] = length
         return length
     critical = max(path_length(name) for name in graph)
+    # A needs edge is a blocking dependency, not merely a correlation.
+    for name, deps in graph.items():
+        for dep in deps:
+            if windows[name][0] < windows[dep][1]:
+                raise EvidenceError('inconsistent blocking dependency chronology')
     return {'billed_runner_minutes': round(total, 4) if billing_known else None,
             'executed_job_minutes': round(executed_seconds / 60, 4),
             'critical_path_seconds': round(critical, 3),
             'qualification_elapsed_seconds': round((latest-earliest).total_seconds(), 3)}
+
+
+def claim_independent_run(run, seen_runs):
+    """Claim a validated run in a single provider/repository observation set.
+
+    Retries can carry previous executions; repeated controls are not independent
+    samples. Callers must authenticate provider identities separately.
+    """
+    run_id = run['run_id']
+    if run_id in seen_runs:
+        raise EvidenceError('comparison requires independent, non-reused runs')
+    seen_runs.add(run_id)
 
 
 def compare(data):
@@ -102,16 +122,17 @@ def compare(data):
     if data['schema_version'] != 1 or not isinstance(data['pairs'], list) or not data['pairs']:
         raise EvidenceError('no observed comparison pairs')
     pairs = []
+    seen_runs = set()
     for item in data['pairs']:
         if not isinstance(item, dict) or set(item) != {'baseline', 'optimized'}:
             raise EvidenceError('missing paired baseline or optimized receipt')
         b, o = item['baseline'], item['optimized']
+        old, new = summarize_run(b), summarize_run(o)
         for name in ('head', 'scenario', 'runner_profile', 'cache_class'):
             if b.get(name) != o.get(name):
                 raise EvidenceError('noncomparable ' + name)
-        if (b.get('run_id') == o.get('run_id') and b.get('attempt') == o.get('attempt')):
-            raise EvidenceError('comparison must use distinct actual run receipts')
-        old, new = summarize_run(b), summarize_run(o)
+        for run in (b, o):
+            claim_independent_run(run, seen_runs)
         pairs.append({'scenario': b['scenario'], 'head': b['head'],
                       'baseline':old, 'optimized':new,
                       'saved_runner_minutes': round(old['billed_runner_minutes']-new['billed_runner_minutes'],4),

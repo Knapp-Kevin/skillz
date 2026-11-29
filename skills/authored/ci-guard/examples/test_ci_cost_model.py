@@ -1,0 +1,112 @@
+"""Synthetic economic receipt tests; no provider or consumer data."""
+import copy
+import importlib.util
+from pathlib import Path
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+PATH = ROOT/'scripts'/'ci_cost_model.py'
+if not PATH.exists():
+    PATH = Path(__file__).with_name('ci_cost_model.py')
+spec = importlib.util.spec_from_file_location('cost', PATH)
+m = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(m)
+
+
+def job(i, name='gate', seconds='01:01', **changes):
+    row = dict(id=i, run_id=1, head='a'*40, name=name, labels=['synthetic','linux'], runner_id=10, sku='fictional-x64', started_at='2026-01-01T00:00:00Z', completed_at='2026-01-01T00:'+seconds+'Z', status='completed', conclusion='success')
+    row.update(changes)
+    return row
+
+
+def envelope(a, rows):
+    return dict(run_id=1, attempt=a, head='a'*40, total_count=len(rows), per_page=100, pages=[dict(page=1,total_count=len(rows),jobs=rows)])
+
+
+def case():
+    old = job(1)
+    fail = job(2, 'native', '00:20', conclusion='failure')
+    carry = job(3, labels=['linux','synthetic'])
+    retry = job(4,'native','02:00',started_at='2026-01-01T00:01:00Z',sku='fictional-native')
+    idle = job(5,'idle','00:30',runner_id=0,sku=None,conclusion='cancelled')
+    return dict(schema_version=1,provider='fictional-provider',repository='fictional/repo',inventory=[dict(run_id=1,head='a'*40,attempt_count=2)],attempts=[envelope(1,[old,fail,idle]),envelope(2,[carry,retry])],pricing=dict(source='fictional rate card',retrieved_on='2026-01-01',currency='USD',rates_micros_per_minute={'fictional-x64':6000,'fictional-native':10000}))
+
+
+class EconomicReceiptTests(unittest.TestCase):
+    def test_round_each_execution_and_deduplicate(self):
+        r=m.evaluate(case())
+        self.assertEqual(r['totals']['executions'],3)
+        self.assertEqual(r['totals']['carried'],1)
+        self.assertEqual(r['totals']['allocated_micros'],141000000)
+        self.assertEqual(r['totals']['rounded_minutes'],4)
+        self.assertEqual(r['modeled_compute_micros'],28000)
+        self.assertEqual(r['totals']['unallocated_cancel_interval_micros'],30000000)
+        self.assertFalse(r['queue_time_verified'])
+        self.assertIsNone(r['actual_invoice'])
+        self.assertFalse(r['qualification_authorized'])
+
+    def test_missing_price_not_zero(self):
+        d=case();d['pricing']=None
+        r=m.evaluate(d)
+        self.assertIsNone(r['modeled_compute_micros'])
+        self.assertEqual(r['totals']['executions'],3)
+
+    def test_unknown_sku_refuses_pricing(self):
+        d=case();del d['pricing']['rates_micros_per_minute']['fictional-native']
+        with self.assertRaisesRegex(m.Hold,'unknown runner SKU'):m.evaluate(d)
+
+    def test_empty_attempt_explicit(self):
+        d=case();d['attempts'][0]=envelope(1,[])
+        self.assertEqual(m.evaluate(d)['attempts'],2)
+        d['attempts'].pop(0)
+        with self.assertRaisesRegex(m.Hold,'missing attempt'):m.evaluate(d)
+
+    def test_duplicate_later_carry_refused(self):
+        d=case();a=d['attempts'][1];a['pages'][0]['jobs'].append(job(6));a['total_count']=a['pages'][0]['total_count']=3
+        with self.assertRaisesRegex(m.Hold,'ambiguous carried'):m.evaluate(d)
+
+    def test_changed_carry_fields_refused(self):
+        for patch in (dict(conclusion='failure'),dict(runner_id=11),dict(sku='fictional-native'),dict(labels=['other'])):
+            d=case();d['attempts'][1]['pages'][0]['jobs'][0].update(patch)
+            with self.subTest(patch=patch),self.assertRaisesRegex(m.Hold,'ambiguous carried'):m.evaluate(d)
+
+    def test_same_provider_row_id_carried(self):
+        d=case();d['attempts'][1]['pages'][0]['jobs'][0]['id']=1
+        self.assertEqual(m.evaluate(d)['totals']['carried'],1)
+
+    def test_negative_idle_not_used(self):
+        d=case();j=d['attempts'][0]['pages'][0]['jobs'][2];j['started_at']='2026-01-01T00:01:00Z'
+        r=m.evaluate(d);self.assertEqual(r['totals']['unallocated_negative_intervals'],1);self.assertEqual(r['totals']['unallocated_cancel_interval_micros'],0)
+
+    def test_allocated_malformed_refused(self):
+        for patch in (dict(runner_id=True),dict(runner_id=-1),dict(completed_at='2025-01-01T00:00:00Z'),dict(started_at='2026-01-01T00:00:00'),dict(status='running'),dict(head='b'*40),dict(run_id=2)):
+            d=case();d['attempts'][0]['pages'][0]['jobs'][0].update(patch)
+            with self.subTest(patch=patch),self.assertRaises(ValueError):m.evaluate(d)
+
+    def test_unallocated_success_refused(self):
+        d=case();d['attempts'][0]['pages'][0]['jobs'][2]['conclusion']='success'
+        with self.assertRaisesRegex(m.Hold,'invalid unallocated'):m.evaluate(d)
+
+    def test_inventory_and_page_integrity(self):
+        for change in ('duplicate','wrong_count','missing_row','wrong_page','boolean_attempt','foreign_attempt','duplicate_job'):
+            d=case();a=d['attempts'][0];p=a['pages'][0]
+            if change=='duplicate':d['inventory'].append(copy.deepcopy(d['inventory'][0]))
+            elif change=='wrong_count':p['total_count']=99
+            elif change=='missing_row':p['jobs'].pop()
+            elif change=='wrong_page':p['page']=2
+            elif change=='boolean_attempt':a['attempt']=True
+            elif change=='foreign_attempt':a['attempt']=3
+            else:p['jobs'][1]['id']=p['jobs'][0]['id']
+            with self.subTest(change=change),self.assertRaises(m.Hold):m.evaluate(d)
+
+    def test_overlap_refused(self):
+        d=case();d['attempts'][1]['pages'][0]['jobs'][0]['completed_at']='2026-01-01T00:01:02Z'
+        with self.assertRaisesRegex(m.Hold,'overlapping execution'):m.evaluate(d)
+
+    def test_duplicate_json(self):
+        with self.assertRaisesRegex(m.Hold,'duplicate JSON'):m.unique([('x',1),('x',2)])
+
+    def test_zero_rate_is_explicit_not_unknown(self):
+        d=case();d['pricing']['rates_micros_per_minute']={k:0 for k in d['pricing']['rates_micros_per_minute']}
+        self.assertEqual(m.evaluate(d)['modeled_compute_micros'],0)
+        self.assertIsNone(m.evaluate(d)['actual_invoice'])

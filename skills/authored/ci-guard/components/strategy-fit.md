@@ -104,3 +104,68 @@ Use DISCOVER → JUSTIFY → SIMULATE → OPTIMIZE → PREPARE → PROVE → CUT
 → OBSERVE (and ROLL BACK when necessary). Only comparable live outcomes
 demonstrate ROI. If nothing is defensibly better, keep the current gate,
 state the limitations, and avoid complexity for its own sake.
+
+## Matched finite-trace economic sensitivity (optional)
+
+Use `scripts/ci_matched_strategy.py --input <normalized-traces.json>` to
+compare alternative grouping policies against exactly the same underlying
+member outcomes and workload, before supplying economic estimates to the
+existing strategy-fit preflight. This is not a scheduler, provider adapter,
+causal estimator, or substitute for the v3 structural simulator. No random
+draws occur; the analyst supplies each common scenario once.
+
+Input schema v1 is an object containing `schema_version: 1`, exact full
+lowercase Git `revision`, `scenarios` and `strategies`:
+- Each scenario is `{id, members}`. Each member has
+  `id, gate_seconds, extra_seconds, repair_gate_seconds, post_seconds,
+  failed, urgent`. Gate cost is positive. All durations are nonnegative
+  integer aggregate runner-seconds, except waits (elapsed seconds).
+  Member extra work is supplied, e.g. infrastructure recovery; repair
+  cost is positive only for a failed member and zero otherwise.
+- Each strategy is `{id, kind, traces}`, where kind is direct, batch or
+  speculative. Each trace is `{scenario, groups}` and covers the complete
+  same scenario set. Groups are `{members, admitted, composite_seconds,
+  extra_seconds, waits_seconds}`. Every scenario member occurs exactly
+  once; waits map each member ID to its supplied elapsed staging delay.
+  Admission must be explicitly true, not unknown or false; this is a
+  declaration, not authenticated exact-tree admission evidence.
+- A singleton uses the common direct gate and null composite_seconds.
+  Direct strategies have zero strategy-specific extra work and wait.
+  Batch groups of multiple members require positive composite gate cost
+  and explicit extra work (including any invalidation or infrastructure
+  recovery). If any member fails, charge the composite plus a full
+  individual gate for every member and the failed members' repair gates.
+  A batch singleton cannot add extra cost in this limited schema.
+  Urgent members must bypass grouping, staging delay and strategy-specific
+  extra work. Conflicts must be resolved into explicitly admitted groups
+  or singleton fallback before using this lens.
+- Speculative strategies use singleton gates and caller-supplied extra
+  work, not guessed wasted gates. Supply only independently reasoned or
+  evidenced overlap/invalidation costs; the lens does not predict them.
+  Every postmerge obligation is charged per member, regardless of grouping.
+  This is a deliberate conservative model and not an assertion that all
+  providers land composites the same way.
+
+Outputs include per-trace baseline, modeled cost and signed delta
+(candidate minus direct), aggregate seconds and delta, the fraction of
+supplied traces with strictly lower modeled compute, and mean/maximum
+member staging wait including urgent bypass. Equal trace weighting is
+not an estimated failure distribution. Totals weight by workload.
+Identical direct strategies yield exactly zero delta. These outputs
+cannot imply measured savings, latency, actual throughput, failure
+probability, provider semantics or qualification. A scenario with a
+positive modeled saving is an experiment lead, not permission to change
+required checks. Preserve complete source, admission, independent
+detectors and release custody with the existing strategy-fit and
+scenario-simulation gates.
+
+Use a trusted external host to derive and bind inputs to exact
+provider/source evidence; the tool does not authenticate caller-supplied
+data. Bounds: 4 MiB input, 100 scenarios, 100 members per scenario,
+20 strategies, 100 groups per trace. Invalid inputs exit 2, with no
+partial result. No network, file writes, CI dispatch or policy mutation.
+
+Synthetic positive and negative controls:
+```sh
+python3 -B -m unittest discover -s examples -p 'test_ci_matched_strategy.py' -v
+```

@@ -8,6 +8,15 @@ class ProcedureContractTests(unittest.TestCase):
         skill = (ROOT / "SKILL.md").read_text(encoding="utf8")
         procedure = (ROOT / "procedure-contract.md").read_text(encoding="utf8")
         self.assertLess(len(skill), 20000)
+        description = skill.split("description: >-\n", 1)[1].split("\nmetadata:", 1)[0].strip()
+        self.assertLessEqual(len(description), 200)
+        self.assertIn("[evidence-led strategy and continuity](components/evidence-led-strategy.md)", skill)
+        self.assertIn("[evidence-led strategy and continuity](components/evidence-led-strategy.md)", procedure)
+        strategy = (ROOT / "components/evidence-led-strategy.md").read_text(encoding="utf8")
+        for marker in ("DONE_SOURCE_STAGE", "DONE_VERIFIED", "OWNER_WAIVED", "HOST_ACTION_REQUIRED", "NOT_MEASURED", "ci_cost_model.py", "ci_matched_strategy.py", "never blindly duplicate"):
+            self.assertIn(marker, strategy)
+        for helper in ("ci_cost_model.py", "ci_matched_strategy.py", "compare_ci_runs.py", "ci_results_proof.py", "ci_readiness.py"):
+            self.assertTrue((ROOT / "scripts" / helper).is_file())
         self.assertIn("[procedure-contract.md](procedure-contract.md)", skill)
         self.assertIn("normative", skill)
         self.assertIn("HOLD affected work", skill)

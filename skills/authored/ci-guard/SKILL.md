@@ -1,10 +1,7 @@
 ---
 name: ci-guard
 description: >-
-  Determine whether a repository's CI gives real, risk-proportionate assurance
-  without avoidable delivery delay; preserve proven safeguards, correct broken
-  checks, simulate whole-workflow obligations with bounded evidence,
-  and validate improvements before changing merge requirements.
+  Assess and repair CI assurance, reliability, cost and delivery latency; preserve unique checks, compare strategies with source-bound evidence, and qualify changes before cutover.
 metadata:
   author: Skillz Maintainers
   category: Software Engineering
@@ -46,6 +43,8 @@ to implement selective CI. The executable [plan/execute/qualify engine](scripts/
 Read [dependency qualification](components/dependency-graph-and-qualification.md)
 and [modular bootstrap migration](components/modular-bootstrap-and-migration.md).
 All are standalone package resources, not automatically installed controls.
+
+For pathological CI, read [evidence-led strategy and continuity](components/evidence-led-strategy.md): match alternatives to the actual workload, preserve the canonical DOD and qualify the requested outcome before costly execution. Use the optional cost and matched-trace lenses only with their declared inputs; if unavailable, reconcile the same evidence manually or HOLD the unsupported claim. No Python, shell, connector, provider or remote policy is a universal host prerequisite.
 
 When a request primarily concerns issue aging, cross-repo delivery or
 objective drift, suggest Repository Delivery Assessor **if separately

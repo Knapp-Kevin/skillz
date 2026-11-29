@@ -471,6 +471,10 @@ runner minutes and critical-path savings from comparable observed runs;
 show modeled reductions as ESTIMATED. The goal is less irrelevant work,
 not fewer safeguards.
 
+## Evidence-led strategy and progress reconciliation
+
+For pathological CI, apply the bundled [evidence-led strategy and continuity](components/evidence-led-strategy.md) before substantial qualification. Keep the existing P0 controls, source/obligation custody and owner thresholds; use the optional economics lenses within their declared boundaries. Reconcile canonical DOD criteria against exact source and receipt tiers after material actions. An interim repair or deferred experiment never qualifies the overall outcome by itself.
+
 ## Decision procedure
 
 **Strategy-choice checkpoint:** before prescribing a dependency graph or a
