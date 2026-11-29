@@ -169,3 +169,44 @@ Synthetic positive and negative controls:
 ```sh
 python3 -B -m unittest discover -s examples -p 'test_ci_matched_strategy.py' -v
 ```
+
+
+## Bounded matched capacity and queue sensitivity (optional)
+
+The same `ci_matched_strategy.py --input` accepts schema v2:
+`{schema_version:2, matched:<complete schema v1 document>, capacity:[...]}`.
+Exactly one direct comparator, two to ten strategies and up to twenty
+matched scenarios. Each capacity row is `{scenario,pools,members}`.
+Pools have `{id,slots}` (1–100 simultaneous single-slot tasks).
+Members have `{id,arrival_seconds,pool}`; every matched member appears
+exactly once. A composite must share one pool; all group arrivals plus
+declared waits must yield the same release instant. These are fixed
+exogenous admission traces, not a batching policy generator.
+
+The deterministic event model schedules ready tasks on fixed pool slots,
+prioritizes urgent ready work without preemption, then earlier ready time
+and stable input task order. Each aggregate runner duration is treated
+as one serial slot reservation. Group extra work precedes the gate;
+failed composites charge full split gates and repair; postmerge work
+remains per member and is scheduled after modeled gate completion.
+The existing v1 total accounting is independently reconciled exactly.
+No cost from unexecuted work is subtracted as realized savings.
+
+Report modeled runner and ready-queue seconds, member staging and gate/
+lifecycle latency, first modeled failed-gate completion (scenario clock),
+lifecycle makespan, failed composite work, supplied strategy extra work,
+and paired deltas versus direct. Queue seconds are sums across tasks,
+not wall-clock delay; gate latency includes staging and modeled repair.
+Postmerge timing assumes immediate merge after gate; no provider queue
+traffic, merge service, capacity changes, preemption, repair think time,
+or speculative overlap/cancellation is predicted. Urgent bypass means
+no added staging, not guaranteed zero wait on busy capacity.
+
+Do not feed parallel aggregate job-seconds into this serial model and
+claim actual critical path. Use a trusted workload abstraction whose
+tasks are equivalent single-slot serial work; use the normalized scenario
+graph for actual parallel job dependencies. Distinct OS/architecture
+pools must remain distinct. Compare alternative capacity settings in
+separate labeled sensitivity runs, not as measured equivalent hardware.
+MODELED_MATCHED_CAPACITY is not observed throughput, bill, provider
+semantics, approval or qualification. No execution or network access.

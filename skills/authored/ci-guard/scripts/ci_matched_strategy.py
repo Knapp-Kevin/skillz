@@ -118,6 +118,166 @@ def evaluate(doc):
     return dict(status='MODELED_MATCHED_TRACES', revision=doc['revision'], strategies=results, observed_savings=None, provider_semantics_verified=False, qualification_authorized=False, assumptions=['equal trace weight; cost totals weight by work', 'fixed exogenous member outcomes', 'composite costs and extra work are supplied estimates', 'all postmerge obligations per member', 'no capacity, causal failure, temporal overlap or throughput model'])
 
 
+def schedule_pool(tasks, slots):
+    """Deterministic non-preemptive, work-conserving single-slot task model."""
+    import heapq
+    children={k:[] for k in tasks}
+    pending={k:len(v['deps']) for k,v in tasks.items()}
+    release={k:v['release'] for k,v in tasks.items()}
+    future=[]; ready=[]; running=[]; finished={}; starts={}
+    for k,v in tasks.items():
+        for dep in v['deps']:
+            require(dep in tasks,'cross-pool or missing task dependency')
+            children[dep].append(k)
+        if not pending[k]:
+            heapq.heappush(future,(release[k],k))
+    now=0
+    while len(finished)<len(tasks):
+        while running and running[0][0]<=now:
+            end,k=heapq.heappop(running)
+            finished[k]=end
+            for child in children[k]:
+                release[child]=max(release[child],end)
+                pending[child]-=1
+                if not pending[child]:
+                    heapq.heappush(future,(release[child],child))
+        while future and future[0][0]<=now:
+            at,k=heapq.heappop(future)
+            heapq.heappush(ready,(not tasks[k]['urgent'],at,k))
+        while ready and len(running)<slots:
+            _,at,k=heapq.heappop(ready)
+            starts[k]=(now,now-at)
+            heapq.heappush(running,(now+tasks[k]['seconds'],k))
+        if len(finished)==len(tasks): break
+        events=([running[0][0]] if running else [])+([future[0][0]] if future else [])
+        require(bool(events),'unresolved task dependency')
+        now=min(events)
+    return finished,starts
+
+
+def capacity_evaluate(doc):
+    """Schedule the existing matched accounting model, not a provider emulator."""
+    fields(doc,'schema_version matched capacity')
+    require(type(doc['schema_version']) is int and doc['schema_version']==2,'unsupported capacity schema')
+    matched=doc['matched']
+    # A deliberately bounded deterministic experiment; no random draws.
+    bounded(matched['scenarios'],1,20); bounded(matched['strategies'],2,10)
+    accounting=evaluate(matched)
+    scenarios=index(matched['scenarios'],'id')
+    capacity=index(bounded(doc['capacity'],1,20),'scenario')
+    require(set(capacity)==set(scenarios),'missing capacity scenario')
+    inputs={}
+    for sid,scenario in scenarios.items():
+        c=capacity[sid]
+        fields(c,'scenario pools members')
+        pools=index(bounded(c['pools'],1,20),'id')
+        for p in pools.values():
+            fields(p,'id slots')
+            require(type(p['slots']) is int and 1<=p['slots']<=100,'invalid pool slots')
+        members=index(scenario['members'],'id')
+        timing=index(bounded(c['members'],1,100),'id')
+        require(set(timing)==set(members),'missing capacity member')
+        for row in timing.values():
+            fields(row,'id arrival_seconds pool')
+            seconds(row['arrival_seconds'])
+            require(ident(row['pool']) in pools,'unknown runner pool')
+        inputs[sid]=(members,timing,pools)
+    outputs=[]
+    for strategy,account in zip(matched['strategies'],accounting['strategies']):
+        traces=index(strategy['traces'],'scenario')
+        rows=[]
+        for sid,(members,timing,pools) in inputs.items():
+            tasks={}; gate_done={}; lifecycle_done={}; failures=[]; staging={}
+            extra_work=0; failed_composite_work=0
+            def add(pool,kind,duration,release,deps,urgent):
+                # Zero-duration tasks preserve ordering, never charge slots.
+                k=len(tasks)
+                tasks[k]=dict(pool=pool,kind=kind,seconds=duration,release=release,
+                              deps=deps,urgent=urgent)
+                return k
+            for group in traces[sid]['groups']:
+                mids=group['members']
+                pool=timing[mids[0]]['pool']
+                require(all(timing[x]['pool']==pool for x in mids),'composite crosses runner pools')
+                releases={timing[x]['arrival_seconds']+group['waits_seconds'][x] for x in mids}
+                require(len(releases)==1,'inconsistent group release time')
+                at=releases.pop()
+                for x in mids: staging[x]=group['waits_seconds'][x]
+                urgent=any(members[x]['urgent'] for x in mids)
+                dep=[]
+                if group['extra_seconds']:
+                    extra_work+=group['extra_seconds']
+                    dep=[add(pool,'strategy-extra',group['extra_seconds'],at,[],urgent)]
+                if len(mids)>1:
+                    composite=add(pool,'composite',group['composite_seconds'],at,dep,urgent)
+                    if any(members[x]['failed'] for x in mids):
+                        failures.append(composite)
+                        failed_composite_work+=group['composite_seconds']
+                        dep=[composite]
+                    else:
+                        for x in mids:
+                            gate_done[x]=composite
+                            lifecycle_done[x]=add(pool,'post',members[x]['post_seconds'],at,[composite],urgent)
+                        continue
+                for x in mids:
+                    member=members[x]
+                    first=add(pool,'gate',member['gate_seconds']+member['extra_seconds'],at,dep,member['urgent'])
+                    done=first
+                    if member['failed']:
+                        failures.append(first)
+                        done=add(pool,'repair',member['repair_gate_seconds'],at,[first],member['urgent'])
+                    gate_done[x]=done
+                    lifecycle_done[x]=add(pool,'post',member['post_seconds'],at,[done],member['urgent'])
+            # Same accounting as v1: every postmerge obligation remains charged.
+            modeled=sum(task['seconds'] for task in tasks.values())
+            reference=next(r['modeled_seconds'] for r in account['traces'] if r['scenario']==sid)
+            require(modeled==reference,'capacity and matched accounting disagree')
+            finished={}; starts={}
+            pool_rows=[]
+            for pool,p in pools.items():
+                assigned={k:v for k,v in tasks.items() if v['pool']==pool}
+                end,begin=schedule_pool(assigned,p['slots'])
+                finished.update(end); starts.update(begin)
+                pool_rows.append(dict(pool=pool,slots=p['slots'],
+                                      modeled_runner_seconds=sum(v['seconds'] for v in assigned.values()),
+                                      modeled_queue_seconds=sum(q for _,q in begin.values())))
+            member_rows=[]
+            for x in members:
+                arrived=timing[x]['arrival_seconds']
+                member_rows.append(dict(member=x,staging_seconds=staging[x],
+                                        modeled_gate_latency_seconds=finished[gate_done[x]]-arrived,
+                                        modeled_lifecycle_latency_seconds=finished[lifecycle_done[x]]-arrived,
+                                        urgent=members[x]['urgent']))
+            rows.append(dict(scenario=sid,modeled_runner_seconds=modeled,
+                             modeled_queue_seconds=sum(q for _,q in starts.values()),
+                             modeled_failed_composite_seconds=failed_composite_work,
+                             supplied_strategy_extra_seconds=extra_work,
+                             modeled_first_failure_at_seconds=min((finished[k] for k in failures),default=None),
+                             modeled_lifecycle_makespan_seconds=max(finished.values())-min(r['arrival_seconds'] for r in timing.values()),
+                             members=member_rows,pools=pool_rows))
+        outputs.append(dict(id=strategy['id'],kind=strategy['kind'],traces=rows))
+    direct=[x for x in outputs if x['kind']=='direct']
+    require(len(direct)==1,'exactly one direct comparator required')
+    baseline={x['scenario']:x for x in direct[0]['traces']}
+    for strategy in outputs:
+        for row in strategy['traces']:
+            b=baseline[row['scenario']]
+            row['delta_runner_seconds']=row['modeled_runner_seconds']-b['modeled_runner_seconds']
+            row['delta_lifecycle_makespan_seconds']=row['modeled_lifecycle_makespan_seconds']-b['modeled_lifecycle_makespan_seconds']
+            previous={x['member']:x for x in b['members']}
+            for member in row['members']:
+                member['delta_gate_latency_seconds']=member['modeled_gate_latency_seconds']-previous[member['member']]['modeled_gate_latency_seconds']
+    return dict(status='MODELED_MATCHED_CAPACITY',revision=matched['revision'],strategies=outputs,
+                observed_savings=None,provider_semantics_verified=False,qualification_authorized=False,
+                assumptions=['fixed finite trace and fixed pools shared by strategies',
+                             'each aggregate duration occupies one slot serially; not a parallel job graph',
+                             'urgent priority only among ready tasks; no preemption',
+                             'strategy extra work serialized before gate; not a speculative overlap predictor',
+                             'zero repair and dispatch delay outside supplied durations',
+                             'postmerge work begins after modeled gate, not actual merge',
+                             'no price, external arrivals, capacity changes, causal failure or throughput proof'])
+
+
 def unique(pairs):
     result = {}
     for k,v in pairs:
@@ -134,7 +294,7 @@ def main():
     require(path.is_file() and path.stat().st_size <= 4*1024*1024 and not any(x.is_symlink() for x in (path,*path.parents)), 'unsafe or oversized input')
     with path.open(encoding='utf-8') as f:
         doc = json.load(f, object_pairs_hook=unique, parse_constant=lambda _: (_ for _ in ()).throw(Hold('nonfinite JSON')))
-    print(json.dumps(evaluate(doc), sort_keys=True, allow_nan=False))
+    print(json.dumps(capacity_evaluate(doc) if isinstance(doc,dict) and doc.get("schema_version")==2 else evaluate(doc), sort_keys=True, allow_nan=False))
 
 
 if __name__ == '__main__':
