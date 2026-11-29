@@ -120,11 +120,14 @@ fully reproducible positive and planted-failure pilot.
 
 ## Archive-bound trial preparation (v2)
 
-For a real manually authored source-contract pair, call
+For reviewed source or design-generated packages, call
 `trial_matrix.prepare_release_trial(baseline, candidate, config)`. Each arm
-is a mapping of contract, folder, manifest_path, archive and host; config is
-the original unbound v1 config. Use separately reviewed baseline and
-candidate source contracts. The existing release handoff regenerates each
+supplies exactly one of contract (reviewed source contract) or design
+(validated original design dossier), plus folder, manifest_path, archive and
+host; config is the original unbound v1 config. Use separately reviewed
+baseline and candidate inputs. The source contract and design routes share
+the same release handoff and receipt checks. The CLI accepts --contract or
+--design with the existing package, manifest, archive and host options. The existing release handoff regenerates each
 plan, verifies actual manifest and archive bytes, checks every transformed
 member, and reconciles a complete NOT_RUN acceptance ledger. No installation
 or model invocation occurs.
@@ -139,6 +142,7 @@ with the original v1 config to revalidate both local releases before
 reconciling observation bytes. This is not a signature or published release
 authenticity check; caller must retain trusted copies in a read-only private
 scope and independently verify source/publication authority. Do not claim
-native activation or effectiveness from fixture ZIPs. Design-derived
-acceptance plans still use the existing v1 path pending equivalent release
-handoff support.
+native activation or effectiveness from fixture ZIPs. For a session-derived
+design, independently review the minimized session and original-content
+dossier through session_design before building; archive preparation does
+not establish session provenance or grant execution authority.
