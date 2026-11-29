@@ -107,6 +107,56 @@ class IntegrationTest(unittest.TestCase):
         self.assertIn("REQUIRED_CHECK_NOT_OBSERVED:unit@trusted-app",
                       self.result(d)["prs"][0]["unverified_requirements"])
 
+    def provider_checks(self):
+        d = data()
+        names = ("Socket Security: Pull Request Alerts", "Socket Security: Project Report")
+        d["policy"]["required_checks"] = [{"name": n, "app": "socket-security"} for n in names]
+        d["prs"][0]["checks"] = [{**c, "head_sha": B, "state": "success"}
+                                  for c in d["policy"]["required_checks"]]
+        return d
+
+    def test_provider_display_names_with_spaces_and_colon(self):
+        d = self.provider_checks()
+        self.assertEqual(self.result(d)["first_recheck_candidate"], 101)
+        d["prs"][0]["draft"] = True
+        row = self.result(d)["prs"][0]
+        self.assertEqual(row["state"], "BLOCKED")
+        self.assertIn("DRAFT_PR", row["blocking_reasons"])
+
+    def test_display_names_preserve_exact_whitespace_case_and_app(self):
+        d = self.provider_checks()
+        check = d["prs"][0]["checks"][0]
+        original = check.copy()
+        for replacement in ("Socket Security: Pull  Request Alerts",
+                            "socket Security: Pull Request Alerts",
+                            "Socket Security: PullRequest Alerts"):
+            check["name"] = replacement
+            row = self.result(d)["prs"][0]
+            self.assertEqual(row["state"], "HOLD_RECHECK")
+            self.assertIn("REQUIRED_CHECK_NOT_OBSERVED:" + original["name"] + "@socket-security",
+                          row["unverified_requirements"])
+        check.update(original, app="different-app")
+        self.assertEqual(self.result(d)["prs"][0]["state"], "HOLD_RECHECK")
+
+    def test_display_names_reject_controls_edge_space_and_oversize(self):
+        for name in ("", " ", " CI", "CI ", "CI\npass", "CI\tpass",
+                     "CI\x00", "CI\u202e", "CI\u200b", "x" * 129, None):
+            with self.subTest(name=name):
+                for required in (True, False):
+                    d = self.provider_checks()
+                    rows = (d["policy"]["required_checks"] if required
+                            else d["prs"][0]["checks"])
+                    rows[0]["name"] = name
+                    self.hold("invalid display name", d)
+
+    def test_display_names_support_printable_unicode_without_folding(self):
+        d = self.provider_checks()
+        d["policy"]["required_checks"][0]["name"] = "Build / café (Linux)"
+        d["prs"][0]["checks"][0]["name"] = "Build / café (Linux)"
+        self.assertEqual(self.result(d)["first_recheck_candidate"], 101)
+        d["prs"][0]["checks"][0]["name"] = "Build / cafe\u0301 (Linux)"
+        self.assertEqual(self.result(d)["prs"][0]["state"], "HOLD_RECHECK")
+
     def test_approval_on_old_head_is_not_accepted(self):
         p = pr(1)
         p["review"]["head_sha"] = C

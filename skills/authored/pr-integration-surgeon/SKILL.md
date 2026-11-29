@@ -98,6 +98,10 @@ explicit `policy` and a bounded `prs` list. The fictional example is a
 complete format guide. A policy must specify whether its inventory was
 completely observed, `merge_queue` as `required`, `none` or `unknown`,
 `review_required` as a boolean, and exact `required_checks` `{name,app}`.
+Use the provider check display name unchanged (including interior spaces and
+punctuation) and the observed app identity, never a slugified check name.
+Names are bounded to 128 printable characters without edge whitespace;
+unsupported names hold rather than silently becoming different identities.
 Each PR needs number, head/base SHAs, draft and mergeability, review state
 and review SHA, observed checks with name/app/status/HEAD, declared
 `depends_on`, touched paths and completeness, and `issue_refs`.
