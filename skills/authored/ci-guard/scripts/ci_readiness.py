@@ -79,8 +79,8 @@ def verify_local_source(root, manifest, source_map):
     need(len(revision)==40 and all(c in "0123456789abcdef" for c in revision),
          "local Git bridge currently supports SHA-1 repositories only")
     def git(*args):
-        command=["git","-C",str(directory),"-c","core.fsmonitor=false",*args]
-        env=os.environ.copy()
+        command=["git","--no-replace-objects","-C",str(directory),"-c","core.fsmonitor=false",*args]
+        env={k:v for k,v in os.environ.items() if not k.startswith("GIT_")}
         env.update({"GIT_CONFIG_NOSYSTEM":"1", "GIT_CONFIG_GLOBAL":os.devnull,
                     "GIT_OPTIONAL_LOCKS":"0","GIT_TERMINAL_PROMPT":"0",
                     "GIT_ATTR_NOSYSTEM":"1"})
@@ -120,7 +120,8 @@ def verify_local_source(root, manifest, source_map):
         file=directory.joinpath(*path.split("/"))
         need(not file.is_symlink() and file.is_file(),
              "LOCAL_SOURCE_PATH_MISSING_OR_LINKED:"+path)
-        raw=file.read_bytes()
+        with file.open("rb") as stream:
+            raw=stream.read(ci_source_reconcile.MAX_BYTES+1)
         need(len(raw)<=ci_source_reconcile.MAX_BYTES,
              "LOCAL_SOURCE_OVERSIZED:"+path)
         blob=hashlib.sha1(b"blob "+str(len(raw)).encode("ascii")+b"\0"+raw).hexdigest()
@@ -706,9 +707,19 @@ def completion_control(name, raw, frozen_pin=None):
     raise Hold("completion: unknown control")
 
 
+def outcome_graph(outcome):
+    """Canonical independent expected DAG roster, without timing or billing."""
+    return sorted([dict(role=role,run_id=pair[role]["run_id"],attempt=pair[role]["attempt"],
+                        head=pair[role]["head"],
+                        jobs=sorted([dict(lane=j["name"],needs=sorted(j["needs"]))
+                                     for j in pair[role]["jobs"]],key=lambda j:j["lane"]))
+                   for pair in outcome["pairs"] for role in ("baseline","optimized")],
+                  key=lambda x:(x["role"],x["run_id"],x["attempt"]))
+
+
 def completion(data, contract):
     """Recompute full transfer profile; externally pinned declarations remain advisory."""
-    impact_fields(contract,"schema_version profile source_revision objective_sha256 provider repository known_obligations controls")
+    impact_fields(contract,"schema_version profile source_revision objective_sha256 provider repository known_obligations outcome_graph_sha256 controls")
     need(type(contract["schema_version"]) is int and contract["schema_version"]==1 and
          contract["profile"]=="full-empirical-transfer","completion: unsupported profile")
     sha=impact_sha(contract["source_revision"])
@@ -716,6 +727,7 @@ def completion(data, contract):
     provider=bounded(contract["provider"],"provider")
     repo=bounded(contract["repository"],"repository")
     known=impact_ids(contract["known_obligations"],"known optimization roster",True)
+    graph_pin=completion_pin(contract["outcome_graph_sha256"])
     impact_fields(data,"schema_version controls")
     need(type(data["schema_version"]) is int and data["schema_version"]==1,"completion: invalid input schema")
     specs=contract["controls"];raws=data["controls"]
@@ -785,15 +797,16 @@ def completion(data, contract):
             match((report["provider"],report["repository"])==(provider,repo),"REPOSITORY_SCOPE_DRIFT")
         match(sha in {x["final_head"] for x in candidate["attribution"]["prs"]},
               "CANDIDATE_HEAD_NOT_IN_SCOPE")
-        origins=set()
         executions=[]
         ci_cost_model.evaluate(account["observations"],account["lanes"],execution_rows=executions)
-        origins={(x["run_id"],x["attempt"],x["job_id"],x["head"],x["conclusion"]) for x in executions}
+        origins={(x["lane"],x["run_id"],x["attempt"],x["job_id"],x["head"],x["conclusion"]) for x in executions}
         health_rows={(x["lane"],x["run_id"],x["attempt"],x["job_id"],x["source_revision"],x["outcome"])
                      for x in health["observations"]}
+        match(health_rows<=origins,"HEALTH_ORIGIN_NOT_IN_ACCOUNTING")
+        match(completion_digest(outcome_graph(outcome))==graph_pin,"OUTCOME_DEPENDENCY_GRAPH_DRIFT")
         for x in native["receipts"]:
             identity=(x["run_id"],x["attempt"],x["job_id"],sha,"success")
-            match(identity in origins,"NATIVE_ORIGIN_NOT_IN_ACCOUNTING")
+            match((x["lane"],*identity) in origins,"NATIVE_ORIGIN_NOT_IN_ACCOUNTING")
             match((x["lane"],*identity) in health_rows,"NATIVE_HEALTH_NOT_IN_SCOPE")
         match(set(x["id"] for x in outcome["assurance"]["known_optimization_obligations"])==known,
               "KNOWN_OPTIMIZATION_ROSTER_DRIFT")
@@ -932,7 +945,9 @@ def main(argv=None):
         needs_qualification=args.require_ready or args.require_source_bound
         return (3 if needs_qualification and
                 report["status"]!="READY_FOR_ONE_QUALIFICATION" else 0)
-    except (Hold, ValueError, TypeError, OSError, KeyError, OverflowError, subprocess.TimeoutExpired) as err:
+    except (Hold, ValueError, TypeError, OSError, KeyError, OverflowError, RecursionError,
+            AttributeError, IndexError, ci_scenario.Invalid, ci_results_proof.strict.EvidenceError,
+            subprocess.TimeoutExpired) as err:
         print("CI_READINESS_HOLD: " + str(err), file=sys.stderr)
         return 2
 

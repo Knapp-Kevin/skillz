@@ -274,7 +274,7 @@ python3 scripts/ci_readiness.py --input full-evidence.json \
 Contract schema v1: schema_version, profile=full-empirical-transfer,
 source_revision, objective_sha256 (canonical objective digest), provider,
 repository, known_obligations (nonempty independently frozen known missed
-objective IDs), controls. Controls is an exact keyed object:
+objective IDs), outcome_graph_sha256 (canonical independently established exact successful-attempt dependency roster), controls. Controls is an exact keyed object:
 accounting, accounting-correction, allocation-correction, economics,
 batching, health, native, elapsed, scopes, readiness, outcome.
 Each spec: input_sha256, report_sha256 (canonical sorted compact ASCII
@@ -295,7 +295,7 @@ Recompute all controls even if one holds. Check input and report digests,
 actual canonical status, source and objective bindings, common matched
 scenario/direct comparator, shared candidate accounting for economics and
 scope comparison, provider/repository and candidate final head. Join
-native origin jobs and health observations and bind outcome pair run IDs,
+native and health jobs to canonical accounting lane IDs, and bind all health observations to accounted origin executions. Independently pin the exact outcome dependency graph (sorted rows by role/run_id/attempt, each role, run_id, attempt, head, jobs sorted by lane with lane and sorted needs); bind outcome pair run IDs,
 heads, and exact successful allocated lane windows in each supplied attempt
 to corresponding scope inventories; these joins do not prove that a subset
 of outcome pairs exhausts lifecycle evidence. Preserve known objective roster
@@ -312,3 +312,6 @@ independent acceptance. Acceptance scenario references are mappings, not
 a claim that this bridge ran all positive/negative tests. No external
 authority flags become true. Exit 3 on HOLD, 2 on invalid/pin mismatch.
 The complete component must still undergo actual native/consumer trials.
+
+
+Release boundary: the full profile is a qualification diagnostic for the transferred empirical requirements, not a mandatory intake for ordinary CI Guard engagements. No need to fabricate corrections or native data. Use the canonical individual procedures where applicable, preserve HOLD/NOT_ASSESSED, and require real consumer proof only for claims of actual consumer outcomes. The bundled offline contract and host packaging gates qualify source and static interoperability, not provider behavior. Native Windows sampling and additional combined optimization features are deferred beyond this source-release scope; existing explicit manual fallback and HOLD remain in force.
