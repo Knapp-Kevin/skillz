@@ -54,6 +54,12 @@ The simulator returns
 `observed_critical_path_delta:NOT_MEASURED` even on
 `STRUCTURAL_PASS`.
 
+An unmapped normative obligation route or an obligation-set mismatch is a
+structural HOLD even when the scenario was expected to fail. An expected
+negative cannot excuse a malformed assurance inventory. Standalone
+simulation can explore negative-only cases; consolidated readiness requires
+matched full-ready positive and executed failure controls.
+
 Supported *normalized subset v3* (v1/v2 inputs require explicit migration):
 - Trusted-normalized path patterns only: exact path, `**` (all), or\n  `prefix/**` (descendants). Other GitHub minimatch forms are unsupported\n  and must be normalized by the host or HOLD.\n- Explicit bounded dispatch propagation from a source `role:other` job
   declaring `dispatch_target` and `emitted_event:dispatch` to a receiver

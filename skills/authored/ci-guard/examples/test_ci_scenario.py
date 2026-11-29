@@ -206,6 +206,24 @@ class ScenarioTests(unittest.TestCase):
         self.assertEqual(r['status'],'STRUCTURAL_PASS',r['issues'])
         self.assertFalse(any(x['duplicate'] for x in r['results']))
 
+    def test_expected_failure_cannot_hide_normative_obligation_drift(self):
+        doc=case()
+        doc['scenarios']=[s for s in doc['scenarios'] if s['id']=='draft-full']
+        doc['scenarios'][0]['required_obligations'].remove('native/native/security')
+        result=sim.run(doc)
+        self.assertTrue(all(x['matches_expected'] for x in result['results']))
+        self.assertEqual(result['status'],'HOLD')
+        self.assertTrue(any('NORMATIVE_OBLIGATIONS_DRIFT' in i for i in result['issues']))
+
+    def test_expected_failure_cannot_hide_unmapped_normative_route(self):
+        doc=case()
+        doc['scenarios']=[s for s in doc['scenarios'] if s['id']=='draft-full']
+        del doc['designs'][1]['normative_obligations']['full']
+        result=sim.run(doc)
+        self.assertTrue(all(x['matches_expected'] for x in result['results']))
+        self.assertEqual(result['status'],'HOLD')
+        self.assertTrue(any('NORMATIVE_ROUTE_NOT_MAPPED' in i for i in result['issues']))
+
     def test_matrix_expansion_unmapped_source_holds(self):
         def edit(doc):doc['designs'][0]['jobs'][2]['matrix_source']='unknown-plan'
         with self.assertRaisesRegex(sim.Invalid,'dynamic matrix source unmapped'):

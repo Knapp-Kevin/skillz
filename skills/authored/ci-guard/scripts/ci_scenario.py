@@ -367,7 +367,8 @@ def run(doc):
                              "ARTIFACT_PRODUCER_NOT_IN_NEEDS", "MATRIX_PLAN_NOT_IN_NEEDS",
                              "QUALIFICATION_GATE_MISSING_PREREQUISITES",
                              "MISSING_OR_FAILED_SIDE_EFFECT","UNEXPECTED_SIDE_EFFECT",
-                             "DUPLICATE_SIDE_EFFECT","NORMATIVE_SIDE_EFFECTS_DRIFT")):
+                             "DUPLICATE_SIDE_EFFECT","NORMATIVE_SIDE_EFFECTS_DRIFT",
+                             "NORMATIVE_OBLIGATIONS_DRIFT","NORMATIVE_ROUTE_NOT_MAPPED")):
                 problems.append("STRUCTURAL_GRAPH_HOLD:"+x["design"]+":"+x["scenario"]+":"+y)
     return {"status":"STRUCTURAL_PASS" if not problems else "HOLD","issues":sorted(set(problems)),
       "results":results,"schema_version":3,"exact_source_revision":rev,
