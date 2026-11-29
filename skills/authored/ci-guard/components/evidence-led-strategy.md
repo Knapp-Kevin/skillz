@@ -103,9 +103,9 @@ explicit rationale and authority, never because evidence is missing.
 | FR-7 terms | cost model allocation, rounded equivalents, modeled prices, null billing; separate pricing scenarios pending | AS-7 |
 | FR-8 rates | dated SKU rate card; period mismatch disclosure automation pending | additional cross-period control |
 | FR-9 self-hosted | unknown TCO retained; explicit platform/TCO model pending | AS-8 |
-| FR-10 matched batching | matched finite traces; full spread/ratio/tail breakdown pending | AS-14 |
-| FR-11 attributed inputs | direct default and no causal claim; explicit proxy/attributed cause check pending | AS-9 |
-| FR-12 composite custody | complete composite and split resolution modeled; exact-tree receipt and alternative resolution pending | additional composite control |
+| FR-10 matched batching | governed matched v4 finite spread, win/tie/loss, both ratios and all/batched staging tails; v3 speculative sensitivity separate | AS-14 |
+| FR-11 attributed inputs | v4 explicit attributed/proxy/synthetic basis, common cause and incident rosters, direct default until validation | AS-9 |
+| FR-12 composite custody | v4 declared exact composite tree/obligation receipt, split or complete retry and postmerge policies; actual custody independently verified | additional composite control |
 | FR-13 lane warnings | native resource reservations; comparable health/reopen evaluator pending | AS-10 |
 | FR-14 inventory join | native_partition/native_inventory exact lane, target and doctest membership | AS-11 |
 | FR-15 inferred timing | procedure separates measured/inferred; typed phase evidence pending | AS-12 |

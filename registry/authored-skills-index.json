@@ -1033,7 +1033,7 @@
       "provenance_path": "registry/skills/local-skills/ci-guard.yaml",
       "verification_path": "registry/verification/local-skills/ci-guard.yaml",
       "skill_blob_sha": "a2ed3fd82aa373f762909662d5cca75e8367a800",
-      "package_tree_sha": "dd40f194ab2ff8a063fb738b4c7d6ec6ff3beecf",
+      "package_tree_sha": "a5b7ff9c64f856dcf77c66fd781d7ebb623d2c89",
       "package_file_count": 60,
       "review_status": "needs-re-review",
       "review_score": "NOT_ASSESSED_UPDATED_SOURCE",
@@ -1047,7 +1047,7 @@
         "software-engineering/maintenance"
       ],
       "capability_mapping_ref": "docs/reviews/2026-11-20-ci-guard-v1-3-classification-budget-review.md",
-      "review_note": "FR-17 matched elapsed-window speculative invalidation: half-open overlap, independent complete ancestry, separate per-edge and coalesced costs; exact-head qualification pending.",
+      "review_note": "FR-10/11/12 governed matched batching: finite distributions, explicit cause/incident rosters, composite gate/resolution/post obligations; exact-head qualification pending.",
       "previous_reviewed_skill_blob_sha": "a98f04ad42fedec08d316605ba7d390c7de3b5f1",
       "previous_reviewed_package_tree_sha": "950bf5db6b9740bdd3fa92721ffb5a8a0fb9c258",
       "source_pr": "https://github.com/Knapp-Kevin/skillz/pull/854"

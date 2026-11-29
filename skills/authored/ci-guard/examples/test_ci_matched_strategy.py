@@ -291,3 +291,86 @@ class ElapsedInvalidationTests(unittest.TestCase):
             d['windows'][0]['members'][1]['span_seconds']=True;p.write_text(json.dumps(d))
             bad=subprocess.run(cmd,capture_output=True,text=True,timeout=10)
             self.assertEqual(bad.returncode,2);self.assertEqual(bad.stdout,'')
+
+
+class GovernedBatchingTests(unittest.TestCase):
+    def fixture(self,failed=False):
+        d=case(failed)
+        # Existing fixture has ten seconds of group overhead; bind to a
+        # common exogenous incident considered by both strategies.
+        causes=[dict(id=x,cause='deterministic' if x=='a' and failed else 'none',
+                     evidence='fictional-cause',gate_obligations=['verify-'+x],
+                     post_obligations=['publish-'+x]) for x in ('a','b')]
+        ev=dict(scenario='s',members=causes,incidents=[dict(id='conflict',kind='conflict',
+                    affected_members=['a'],evidence='fictional-event')])
+        receipt=dict(members=['a','b'],tree='b'*40,gate_obligations=['verify-a','verify-b'],
+                     evidence='fictional-custody',resolution='split-full' if failed else 'none',
+                     resolution_tree=None,resolution_seconds=None,resolution_obligations=[],
+                     post_policy='per-member',post_seconds=None,post_obligations=['publish-a','publish-b'])
+        return dict(schema_version=4,matched=d,input_basis='cohort-proxy',evidence='fictional',
+                    scenarios=[ev],plans=[
+                    dict(strategy='direct',traces=[dict(scenario='s',groups=[],incident_effects=[
+                        dict(id='conflict',charges=[],reason='not-staged')])]),
+                    dict(strategy='batch',traces=[dict(scenario='s',groups=[receipt],incident_effects=[
+                        dict(id='conflict',charges=[dict(members=['a','b'],seconds=10)],reason='staging-work')])])])
+
+    def test_matched_distribution_and_proxy_caveat(self):
+        r=m.governed_batching(self.fixture())
+        direct,batch=r['strategies']
+        self.assertEqual(direct['win_tie_loss']['ties'],1)
+        self.assertEqual(direct['mean_trial_cost_ratio'],dict(numerator=1,denominator=1))
+        self.assertEqual(batch['compute_delta_seconds']['mean'],-90)
+        self.assertEqual(batch['staging_batched_members_seconds']['p95'],60)
+        self.assertIsNone(direct['staging_batched_members_seconds'])
+        self.assertTrue(r['proxy_caveat'])
+        self.assertEqual(r['recommendation'],'DIRECT_DEFAULT_UNTIL_INDEPENDENT_VALIDATION')
+
+    def test_ratios_and_spread_over_matched_heterogeneous_trials(self):
+        d=self.fixture();e=self.fixture(True)
+        e['matched']['scenarios'][0]['id']='t';e['scenarios'][0]['scenario']='t'
+        d['matched']['scenarios']+=e['matched']['scenarios'];d['scenarios']+=e['scenarios']
+        for a,b in zip(d['matched']['strategies'],e['matched']['strategies']):
+            b['traces'][0]['scenario']='t';a['traces']+=b['traces']
+        for a,b in zip(d['plans'],e['plans']):
+            b['traces'][0]['scenario']='t';a['traces']+=b['traces']
+        r=m.governed_batching(d)['strategies'][1]
+        self.assertEqual(r['win_tie_loss']['win_fraction'],.5)
+        self.assertEqual(r['win_tie_loss']['loss_fraction'],.5)
+        self.assertEqual(r['compute_delta_seconds']['population_stddev'],110)
+        self.assertNotEqual(r['mean_trial_cost_ratio'],r['ratio_of_mean_costs'])
+
+    def test_exact_composite_and_resolution_cost(self):
+        d=self.fixture(True);c=d['plans'][1]['traces'][0]['groups'][0]
+        r=m.governed_batching(d)['strategies'][1]['traces'][0]
+        self.assertEqual(r['modeled_seconds'],490)
+        c.update(resolution='retry-composite',resolution_tree='c'*40,resolution_seconds=120,
+                 resolution_obligations=['verify-a','verify-b'])
+        r=m.governed_batching(d)['strategies'][1]['traces'][0]
+        self.assertEqual(r['modeled_seconds'],290)
+        c['resolution_tree']=c['tree']
+        with self.assertRaisesRegex(m.Hold,'new composite tree'):m.governed_batching(d)
+
+    def test_missing_composite_or_obligations_refused(self):
+        d=self.fixture();d['plans'][1]['traces'][0]['groups']=[]
+        with self.assertRaisesRegex(m.Hold,'receipt coverage'):m.governed_batching(d)
+        d=self.fixture();d['plans'][1]['traces'][0]['groups'][0]['gate_obligations']=['verify-a']
+        with self.assertRaisesRegex(m.Hold,'obligation mismatch'):m.governed_batching(d)
+
+    def test_postmerge_policy_and_preserved_obligations(self):
+        d=self.fixture();c=d['plans'][1]['traces'][0]['groups'][0]
+        c.update(post_policy='per-composite',post_seconds=20)
+        self.assertEqual(m.governed_batching(d)['strategies'][1]['traces'][0]['modeled_seconds'],150)
+        c['post_obligations']=[]
+        with self.assertRaisesRegex(m.Hold,'postmerge obligation'):m.governed_batching(d)
+
+    def test_incident_coverage_and_charge_mismatch(self):
+        d=self.fixture();d['plans'][0]['traces'][0]['incident_effects']=[]
+        with self.assertRaisesRegex(m.Hold,'incident coverage'):m.governed_batching(d)
+        d=self.fixture();d['plans'][1]['traces'][0]['incident_effects'][0]['charges'][0]['seconds']=1
+        with self.assertRaisesRegex(m.Hold,'extra accounting'):m.governed_batching(d)
+
+    def test_cause_drift_and_attributed_unknown_refused(self):
+        d=self.fixture(True);d['scenarios'][0]['members'][0]['cause']='none'
+        with self.assertRaisesRegex(m.Hold,'disagrees'):m.governed_batching(d)
+        d=self.fixture(True);d['input_basis']='attributed-member';d['scenarios'][0]['members'][0]['cause']='unknown'
+        with self.assertRaisesRegex(m.Hold,'unattributed'):m.governed_batching(d)
