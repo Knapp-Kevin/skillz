@@ -129,7 +129,7 @@ class ReleaseEvidenceTests(unittest.TestCase):
                       self.inspect(data)["blockers"])
 
     def test_required_check_non_success_is_not_passing(self):
-        for state in ("pending", "cancelled", "skipped", "unknown"):
+        for state in ("pending", "cancelled", "skipped", "neutral", "unknown"):
             with self.subTest(state=state):
                 data = fixture()
                 data["build"]["checks"][0]["state"] = state
@@ -141,6 +141,53 @@ class ReleaseEvidenceTests(unittest.TestCase):
         data["build"]["checks"][0]["head_sha"] = OTHER
         self.assertIn("REQUIRED_CHECK_STALE_HEAD:unit@actions",
                       self.inspect(data)["holds"])
+
+    def provider_checks(self):
+        data = fixture()
+        names = ("Socket Security: Pull Request Alerts", "Socket Security: Project Report")
+        data["build"]["required_checks"] = [{"name": n, "app": "socket-security"} for n in names]
+        data["build"]["checks"] = [{**c, "head_sha": SRC, "state": "success"}
+                                    for c in data["build"]["required_checks"]]
+        return data
+
+    def test_exact_provider_display_names_and_local_bytes(self):
+        result = self.inspect(self.provider_checks())
+        self.assertEqual(result["status"], "LOCAL_BYTE_CHAIN_MATCHED_UNTRUSTED_RECEIPTS")
+        self.assertEqual(result["local_artifacts"][0]["actual_local_sha256"], DIGEST)
+        self.assertFalse(result["release_authorized"])
+
+    def test_display_name_near_matches_and_app_mismatch_hold(self):
+        data = self.provider_checks()
+        check = data["build"]["checks"][0]
+        original = check.copy()
+        for replacement in ("Socket Security: Pull  Request Alerts",
+                            "socket Security: Pull Request Alerts",
+                            "Socket Security: PullRequest Alerts"):
+            check["name"] = replacement
+            result = self.inspect(data)
+            self.assertEqual(result["status"], "HOLD_INCOMPLETE_EVIDENCE")
+            self.assertIn("REQUIRED_CHECK_MISSING:" + original["name"] + "@socket-security",
+                          result["holds"])
+        check.update(original, app="different-app")
+        self.assertEqual(self.inspect(data)["status"], "HOLD_INCOMPLETE_EVIDENCE")
+
+    def test_display_names_reject_controls_edge_space_and_oversize(self):
+        for name in ("", " ", " CI", "CI ", "CI\npass", "CI\tpass",
+                     "CI\x00", "CI\u202e", "CI\u200b", "x" * 129, None):
+            with self.subTest(name=name):
+                for field in ("required_checks", "checks"):
+                    data = self.provider_checks()
+                    data["build"][field][0]["name"] = name
+                    self.hold("invalid display name", data)
+
+    def test_display_names_support_printable_unicode_without_folding(self):
+        data = self.provider_checks()
+        for field in ("required_checks", "checks"):
+            data["build"][field][0]["name"] = "Build / café (Linux)"
+        self.assertEqual(self.inspect(data)["status"],
+                         "LOCAL_BYTE_CHAIN_MATCHED_UNTRUSTED_RECEIPTS")
+        data["build"]["checks"][0]["name"] = "Build / cafe\u0301 (Linux)"
+        self.assertEqual(self.inspect(data)["status"], "HOLD_INCOMPLETE_EVIDENCE")
 
     def test_same_name_wrong_provider_app_is_missing_check(self):
         data = fixture()

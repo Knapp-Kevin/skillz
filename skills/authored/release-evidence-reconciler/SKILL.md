@@ -88,6 +88,10 @@ manifest's `schema_version: 1` requires `source`, `build`,
 promised platforms or undeclared extra channels produce a HOLD even
 when the provided artifact hashes match. Required checks are identified by `name + app`; all
 checks and build source are matched to the exact declared source SHA.
+Preserve the provider's check display name unchanged (including interior
+spaces and punctuation) and the observed app identity. Names are bounded to
+128 printable characters without edge whitespace. Neutral results remain
+unconfirmed, not successful. Never slugify or normalize check names.
 For each channel, an item declares platform/architecture, file name
 under the supplied root, build and published SHA-256 digests, a
 reported external provenance verification record and a reported

@@ -23,7 +23,7 @@ SHA1 = re.compile(r"^[0-9a-f]{40}$")
 SHA256 = re.compile(r"^[0-9a-f]{64}$")
 IDENT = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_+./:@-]{0,127}$")
 FILENAME = re.compile(r"^[A-Za-z0-9._@+-][A-Za-z0-9._@+/-]{0,254}$")
-CHECK_STATES = {"success", "failure", "pending", "cancelled", "skipped", "unknown"}
+CHECK_STATES = {"success", "failure", "pending", "cancelled", "skipped", "neutral", "unknown"}
 INSTALL_STATES = {"reported_pass", "reported_fail", "not_run"}
 ATTEST_STATES = {"reported_verified", "reported_failed", "not_run"}
 
@@ -48,6 +48,15 @@ def ident(v, label):
     need(isinstance(v, str) and IDENT.fullmatch(v) is not None,
          label + ": invalid identifier")
     return v
+
+
+def check_name(value):
+    # Provider display names are not identifier slugs. Preserve exact spelling
+    # and interior spaces; refuse ambiguous or nonprintable names.
+    need(isinstance(value, str) and 1 <= len(value) <= 128 and
+         value.isprintable() and value == value.strip(),
+         "check name: invalid display name")
+    return value
 
 
 def sha(v, regex, label):
@@ -152,7 +161,7 @@ def inspect(data, root):
     required = set()
     for check in build["required_checks"]:
         fields(check, ("name", "app"), where="required check")
-        key = (ident(check["name"], "check name"), ident(check["app"], "check app"))
+        key = (check_name(check["name"]), ident(check["app"], "check app"))
         need(key not in required, "DUPLICATE_REQUIRED_CHECK")
         required.add(key)
     need(isinstance(build["checks"], list) and len(build["checks"]) <= 128,
@@ -160,7 +169,7 @@ def inspect(data, root):
     observed = {}
     for check in build["checks"]:
         fields(check, ("name", "app", "state", "head_sha"), where="observed check")
-        key = (ident(check["name"], "check name"), ident(check["app"], "check app"))
+        key = (check_name(check["name"]), ident(check["app"], "check app"))
         need(key not in observed, "DUPLICATE_OBSERVED_CHECK")
         need(check["state"] in CHECK_STATES, "INVALID_CHECK_STATE")
         sha(check["head_sha"], SHA1, "check HEAD")

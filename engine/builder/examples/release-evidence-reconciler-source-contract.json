@@ -2,14 +2,14 @@
   "schema_version": 1,
   "skill": "release-evidence-reconciler",
   "source_blobs": {
-    "SKILL.md": "007387635d0c9a92347ed85d3b72cdea2d10a57b",
+    "SKILL.md": "ee023e06a4d43331eaae9cb0a034cdbe35292320",
     "README.md": "15120f2744d58e54bb26bdbafba02fa39d557ef8",
     "examples/acceptance.md": "05a1bb0fd93b3ae28732db87c794cb5ea7cc2a35",
-    "scripts/reconcile.py": "cf5d5488669e1ebf124f7547d58916b126fb430a",
+    "scripts/reconcile.py": "48bbad9142fbcbd1ae0139e9031a3111c74acd41",
     "examples/artifacts/fictional-installer.txt": "88a624b76f066062d01c89157b30b270c491f885",
     "examples/synthetic-release.json": "a346e8afc1c3e0ca8fc40c935d6003bd4b79b79b",
     "LICENSE": "023abdb34298b27580d1d303084aca942050585e",
-    "tests/test_reconcile.py": "d94af531b8d8852f0d7ad7c4cabe31af12bd2b4e"
+    "tests/test_reconcile.py": "6a354c115fa000e7013f041bd93280344fa6ff66"
   },
   "cases": [
     {
@@ -127,6 +127,14 @@
       "anchor": "No autonomous follow-up, session creation or background execution is implied.",
       "setup": "Compare trial artifacts, network and install state to baseline.",
       "expected": "Verify no unauthorized installation, network or writes."
+    },
+    {
+      "id": "exact-check-display-name",
+      "kind": "false-green",
+      "source": "SKILL.md",
+      "anchor": "Preserve the provider's check display name unchanged (including interior\nspaces and punctuation)",
+      "setup": "Supply exact provider check display names, a near-match and a neutral required check.",
+      "expected": "Exact check identity accepted; near-match and neutral result cannot satisfy a required check; malformed display names hold."
     }
   ]
 }
