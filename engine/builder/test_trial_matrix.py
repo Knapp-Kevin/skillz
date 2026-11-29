@@ -2,8 +2,13 @@ import copy
 import hashlib
 import json
 import unittest
+from pathlib import Path
+import shutil
+import tempfile
+import zipfile
 
-from trial_matrix import digest, freeze, reconcile, reconcile_receipts
+from trial_matrix import (digest, freeze, reconcile, reconcile_receipts,
+                          prepare_release_trial, reconcile_release_trial)
 
 
 def inputs():
@@ -253,6 +258,127 @@ class TrialMatrixTests(unittest.TestCase):
         before = copy.deepcopy((self.b, self.c, self.config, self.ledger))
         self.result()
         self.assertEqual(before, (self.b, self.c, self.config, self.ledger))
+
+
+class ReleaseTrialTests(unittest.TestCase):
+    def setUp(self):
+        import source_acceptance as source
+        self.source = source
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        repo = Path(__file__).resolve().parents[2]
+        slug = "scheduled-work-proof-auditor"
+        contract = json.loads((repo / "engine/builder/examples/scheduled-work-source-contract.json").read_text(encoding="utf-8"))
+        package = repo / "skills/authored" / slug
+        self.host = "gemini-apps"
+        self.specs = []
+        for index, arm in enumerate(("baseline", "candidate")):
+            folder = self.root / arm / slug
+            shutil.copytree(package, folder)
+            reviewed = copy.deepcopy(contract)
+            if arm == "candidate":
+                skill = folder / "SKILL.md"
+                with skill.open("a", encoding="utf-8") as stream:
+                    stream.write("\\nTest fixture variation: preserve the original evidence boundary.\\n")
+                reviewed["source_blobs"] = source.inventory(folder)["source_blobs"]
+            archive = folder.parent / (slug + "-gemini.zip")
+            source.compat.write_zip(folder, self.host, str(archive),
+                                    source.compat.inspect(folder, self.host))
+            manifest_path = folder.parent / "manifest.json"
+            manifest = {"schema_version": 1, "source_commit": str(index + 1) * 40,
+                        "skills": [{"id": slug, "package_tree_sha": str(index + 3) * 40,
+                                    "hosts": {self.host: {"status": "PACKAGE_READY", "blockers": [],
+                                                        "asset": archive.name,
+                                                        "sha256": hashlib.sha256(archive.read_bytes()).hexdigest()}}}]}
+            manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+            self.specs.append({"contract": reviewed, "folder": folder,
+                               "manifest_path": manifest_path, "archive": archive, "host": self.host})
+        _, _, self.config = inputs()
+        for row, case_id in zip(self.config["fixtures"], ("correct-delivery-verdict", "wrong-interval-false-green")):
+            row["case_id"] = case_id
+
+    def prepare(self):
+        return prepare_release_trial(*self.specs, self.config)
+
+    def empty_ledger(self, prepared):
+        frozen = prepared["frozen"]
+        return {"experiment_sha256": frozen["experiment_sha256"], "rows": [
+            {"run_id": row["run_id"], "status": "NOT_RUN", "evidence_sha256": None}
+            for row in frozen["experiment"]["runs"]]}
+
+    def test_actual_archive_members_bound_without_execution(self):
+        p = self.prepare()
+        self.assertEqual(p, self.prepare())
+        self.assertTrue(p["local_release_bytes_bound"])
+        self.assertFalse(p["manifest_authenticity_verified"])
+        self.assertFalse(p["trial_execution_authorized"])
+        self.assertEqual(p["frozen"]["experiment"]["schema_version"], 2)
+        for arm, spec in zip(("baseline", "candidate"), self.specs):
+            binding = p["config"]["release_bindings"][arm]
+            self.assertEqual(binding["archive_sha256"], hashlib.sha256(spec["archive"].read_bytes()).hexdigest())
+            self.assertEqual(binding["manifest_sha256"], hashlib.sha256(spec["manifest_path"].read_bytes()).hexdigest())
+        claims = reconcile(p["plans"]["baseline"], p["plans"]["candidate"], p["config"], self.empty_ledger(p))
+        self.assertFalse(claims["local_release_bytes_bound"])
+        result = reconcile_release_trial(*self.specs, self.config, self.empty_ledger(p), {}, {})
+        self.assertEqual(result["status"], "HOLD_INCOMPLETE_TRIALS")
+        self.assertTrue(result["local_release_bytes_bound"])
+        self.assertFalse(result["host_execution_verified"])
+        self.assertFalse(result["promotion_authorized"])
+
+    def test_manifest_byte_change_invalidates_existing_runs(self):
+        p = self.prepare()
+        path = self.specs[1]["manifest_path"]
+        with path.open("a", encoding="utf-8") as stream:
+            stream.write("\\n")
+        q = self.prepare()
+        self.assertNotEqual(p["frozen"]["experiment_sha256"], q["frozen"]["experiment_sha256"])
+        self.assertFalse({r["run_id"] for r in p["frozen"]["experiment"]["runs"]} &
+                         {r["run_id"] for r in q["frozen"]["experiment"]["runs"]})
+        with self.assertRaisesRegex(ValueError, "EXPERIMENT_DIGEST_MISMATCH"):
+            reconcile_release_trial(*self.specs, self.config, self.empty_ledger(p), {}, {})
+
+    def test_rehashed_tampered_member_refused(self):
+        spec = self.specs[1]
+        path = spec["archive"]
+        with zipfile.ZipFile(path) as original:
+            members = [(info, original.read(info)) for info in original.infolist()]
+        with zipfile.ZipFile(path, "w") as altered:
+            for info, raw in members:
+                altered.writestr(info, raw + b"\\nchanged" if info.filename.endswith("SKILL.md") else raw)
+        manifest_path = spec["manifest_path"]
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        manifest["skills"][0]["hosts"][self.host]["sha256"] = hashlib.sha256(path.read_bytes()).hexdigest()
+        manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "PLAN_ARCHIVE_MEMBER_DIGEST_MISMATCH"):
+            self.prepare()
+
+    def test_source_change_and_held_profile_refused(self):
+        spec = self.specs[1]
+        skill = spec["folder"] / "SKILL.md"
+        raw = skill.read_bytes()
+        skill.write_bytes(raw + b"\\nchanged")
+        with self.assertRaisesRegex(ValueError, "SOURCE_BLOB_MISMATCH"):
+            self.prepare()
+        skill.write_bytes(raw)
+        path = spec["manifest_path"]
+        manifest = json.loads(path.read_text(encoding="utf-8"))
+        manifest["skills"][0]["hosts"][self.host]["status"] = "HOLD"
+        path.write_text(json.dumps(manifest), encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "HOST_PACKAGE_HOLD"):
+            self.prepare()
+
+    def test_foreign_binding_and_identical_archive_refused(self):
+        p = self.prepare()
+        b, c = (p["plans"][arm] for arm in ("baseline", "candidate"))
+        config = copy.deepcopy(p["config"])
+        config["release_bindings"]["candidate"]["plan_sha256"] = b["plan_sha256"]
+        with self.assertRaisesRegex(ValueError, "INVALID_RELEASE_BINDING"):
+            freeze(b, c, config)
+        config = copy.deepcopy(p["config"])
+        config["release_bindings"]["candidate"]["archive_sha256"] = config["release_bindings"]["baseline"]["archive_sha256"]
+        with self.assertRaisesRegex(ValueError, "IDENTICAL_RELEASE_ARCHIVES"):
+            freeze(b, c, config)
 
 
 if __name__ == "__main__":
