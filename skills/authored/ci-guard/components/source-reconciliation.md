@@ -105,7 +105,11 @@ causality are not interpreted by this source scanner.
 
 The output `STATIC_SOURCE_RECONCILED` is an offline textual result,
 with each workflow SHA-256, normalized job/source ID and checker
-assertion reference. This state always includes:
+assertion reference. The additive `normalized_design_sha256` field hashes
+the entire selected normalized design with sorted keys, compact separators,
+ASCII-escaped Python JSON and finite numbers. It binds the declared graph
+(not authenticated provider semantics); readiness requires regeneration
+of legacy receipts lacking this field. This state always includes:
 
 - `source_git_head_authenticated:false` (the source map *claims*
   a revision; only a trusted checkout and Git object verification

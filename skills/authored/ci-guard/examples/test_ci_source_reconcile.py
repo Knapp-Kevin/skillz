@@ -143,6 +143,16 @@ class Sources(unittest.TestCase):
         self.assertFalse(r["automatic_cutover_authorized"])
         self.assertFalse(r["proves_live_ci_assurance"])
 
+    def test_receipt_binds_entire_selected_design_not_only_counts(self):
+        first = self.check()
+        self.assertEqual(first["normalized_design_sha256"],
+                         source.design_digest(self.s["designs"][0]))
+        self.s["designs"][0]["normative_obligations"]["full"] = ["fictional"]
+        second = self.check()
+        self.assertEqual(first["jobs"], second["jobs"])
+        self.assertNotEqual(first["normalized_design_sha256"],
+                            second["normalized_design_sha256"])
+
     def test_edited_guard_with_stale_source_digest_holds(self):
         p=".github/workflows/verify.yml"
         self.write(p,VERIFY.replace(GUARD,"false"))

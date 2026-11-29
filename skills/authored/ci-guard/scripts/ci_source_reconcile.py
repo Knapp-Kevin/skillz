@@ -282,6 +282,14 @@ def validate_manifest(doc, design):
             scalar(item["function"],"oracle test function")
 
 
+def design_digest(design):
+    """Bind the complete normalized design, not only source SHA and counts."""
+    raw = json.dumps(design, ensure_ascii=True, sort_keys=True,
+                     separators=(",", ":"), allow_nan=False).encode("ascii")
+    need(len(raw) <= MAX_BYTES, "normalized design exceeds byte bound")
+    return hashlib.sha256(raw).hexdigest()
+
+
 def reconcile(root, scenario, source_map):
     root=root_dir(root)
     need(isinstance(scenario,dict) and type(scenario.get("schema_version")) is int
@@ -388,6 +396,7 @@ def reconcile(root, scenario, source_map):
     need(anchored==set(jobmap),"UNBOUND_CONFORMANCE_JOB")
     return {"schema_version":1, "status":"STATIC_SOURCE_RECONCILED",
             "design":design["id"],"claimed_source_revision":source_map["source_revision"],
+            "normalized_design_sha256":design_digest(design),
             "workflow_files":len(source_map["workflow_files"]),
             "jobs":len(evidence),"oracle_checks":len(oracles),
             "source_evidence":sorted(evidence,key=lambda x:x["job"]),

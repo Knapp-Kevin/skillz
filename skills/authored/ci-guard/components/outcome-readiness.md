@@ -56,6 +56,9 @@ Create one JSON envelope with fields:
   not coverage of every detector or actual host execution.
 - `source_receipt`: output from existing `ci_source_reconcile.py`, at
   `STATIC_SOURCE_RECONCILED` for the selected design and exact revision.
+  Counts must equal the selected design's workflows, jobs and per-job
+  oracle checks; the receipt's normalized design SHA-256 must match the
+  complete selected graph. Regenerate older receipts missing this digest.
   This is a **static, untrusted-by-Git binding** even if its contents pass.
 
 Run from the standalone CI Guard package root:
@@ -145,7 +148,12 @@ the Git blob committed at that HEAD. It uses only bounded read-only
 `git rev-parse` and `git ls-tree` commands, not `git status`,
 `git checkout`, hooks, attribute filters, shell scripts or repository
 test execution. Symlinks, untracked mapped sources, changed bytes, stale
-digests and source receipt count/identity mismatches HOLD.
+digests and source receipt count/identity mismatches HOLD. The local path compares
+every field of the supplied and recomputed receipt, including detailed
+workflow/oracle evidence, using canonical JSON. Missing or changed fields
+HOLD and cannot report a consistent local source binding. The in-process
+API still trusts the caller to actually run the local binder; no receipt
+object is an authentication token.
 
 `--require-source-bound` returns `HOLD` and exit 3 with
 `LOCAL_SOURCE_NOT_RECOMPUTED` if no source is bound. The output
