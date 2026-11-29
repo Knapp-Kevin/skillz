@@ -2,13 +2,13 @@
   "schema_version": 1,
   "skill": "pr-integration-surgeon",
   "source_blobs": {
-    "SKILL.md": "bd3d30d5ed64f9e0948d88089b892763ca3bf66a",
+    "SKILL.md": "08cb14d14fa9bc38ad65f03198e17613349500ce",
     "README.md": "ccac289b37ae3884ea6da8e6b405ae9c1050ff54",
     "examples/acceptance.md": "ea2dcb57621720f8dfb8f2017d27df7d072fc0bf",
-    "scripts/plan.py": "1b038682cd3382ec95989645c403d9ef16309046",
+    "scripts/plan.py": "ea302f6b38143765b751bb81f6f75fc8f0e2c2d3",
     "examples/synthetic-backlog.json": "295ab62ad85a74be38984ef860893fbc7088b737",
     "LICENSE": "023abdb34298b27580d1d303084aca942050585e",
-    "tests/test_plan.py": "01e0913dacb146c912783abaaa3470eb0df3ccbe"
+    "tests/test_plan.py": "04aeed5408a032308e6da00b068e64d591c6a225"
   },
   "cases": [
     {
@@ -134,6 +134,17 @@
       "anchor": "No autonomous follow-up, session creation or background execution is implied.",
       "setup": "Compare isolated branch, PR, issue and queue records against baseline.",
       "expected": "Verify no unauthorized changes or scheduled action."
+    },
+    {
+      "id": "exact-check-display-name",
+      "kind": "false-green",
+      "source": "SKILL.md",
+      "anchor": "Use the provider check display name unchanged (including interior spaces and\npunctuation)",
+      "setup": "Supply exact provider check display names with spaces and a near-match with changed spacing or app.",
+      "expected": "Exact check identity accepted; near-match does not satisfy required check; malformed display names hold.",
+      "resource_paths": [
+        "scripts/plan.py"
+      ]
     }
   ]
 }
