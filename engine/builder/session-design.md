@@ -14,7 +14,7 @@ are test-format labels, not native log parsers. Unknown/truncated formats
 hold. No tool can guarantee semantic privacy by validating field names.
 
 Inputs:
-- Session schema_version 1 or 2; format manual-minimized-v1, or fictional-claude-normalized-v1 /
+- Session schema_version 1, 2 or 3; format manual-minimized-v1, or fictional-claude-normalized-v1 /
   fictional-codex-normalized-v1 for cleared synthetic input; complete true;
   locally assigned opaque session_id and environment_id; discovery with
   decision CREATE_ORIGINAL or COMPOSE_ORIGINAL, coverage CALLER_REVIEWED,
@@ -32,11 +32,20 @@ Inputs:
   bind the exact revision; claimed pass/fail requires a distinct opaque oracle
   ID, NOT_RUN/UNKNOWN requires null. Current requirements must have only
   PASS_CLAIMED observations; earlier failures remain visible in history.
-  These are not independently authenticated oracle results.
+  These are not independently authenticated oracle results. Version 3 retains
+  obligation-ID binding and adds an explicit recoveries list (possibly empty).
+  Each recovery has id, requirement_id, failure_ids (nonempty unique list),
+  verification_id and decision REPAIR_AND_REVERIFY. All named failures must
+  precede the passing verification in observation order and belong to the same
+  requirement revision. A failure or verification cannot be reused across
+  recovery decisions. Unmapped current failures and UNKNOWN/NOT_RUN still
+  hold. Preserve every failure, pass and repair decision in dossier evidence;
+  do not fabricate a user correction to represent a repair. Recovery decisions
+  are caller claims, not verified causes, fixes or independent acceptance.
 - Independently authored existing design dossier. Its evidence IDs must come
-  from the normalized requirements/observations. Each obligation links its
+  from the normalized requirements/observations/recovery decisions. Each obligation links its
   current requirement and a current passing observation, with no cross-target
-  (v1) or cross-obligation (v2) reference or omitted historical IDs. Evidence prose must be written anew
+  (v1) or cross-obligation (v2/v3) reference or omitted historical IDs. Evidence prose must be written anew
   by an authorized author, not copied from the trace. Existing blueprint,
   obligation, probe and host-admission checks remain in force.
 - Scope declaration (schema_version 1, scope REVIEWED_MINIMIZED_DESIGN_PREFLIGHT_ONLY,
