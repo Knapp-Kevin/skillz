@@ -278,3 +278,114 @@ class DiskTraceTests(unittest.TestCase):
                                capture_output=True,text=True)
             self.assertEqual(run.returncode,3,run.stderr)
             self.assertEqual(json.loads(run.stdout)['status'],'HOLD')
+
+
+class DiskSampleTests(unittest.TestCase):
+    def fixture(self,root):
+        import os
+        return dict(schema_version=1,source_revision='a'*40,run_id=1,attempt=1,
+                    job_id=2,clock='declared-clock',domains=[
+                        dict(id='work',backing_id='volume-a',path=str(root),
+                             expected_device=os.stat(root).st_dev)])
+
+    def supported(self):
+        import os
+        if not (os.name=='posix' and hasattr(os,'fstatvfs') and
+                hasattr(os,'O_NOFOLLOW') and hasattr(os,'O_DIRECTORY') and
+                os.open in os.supports_dir_fd):
+            self.skipTest('POSIX descriptor sampling unavailable')
+
+    def test_real_temporary_directory_snapshot_is_raw_not_effective(self):
+        import tempfile
+        self.supported()
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp).resolve()
+            r=m.disk_sample(self.fixture(root))
+            self.assertEqual(len(r['samples']),1)
+            s=r['samples'][0]
+            self.assertIsInstance(s['filesystem_available_bytes'],int)
+            self.assertGreaterEqual(s['sample_end_ns'],s['sample_start_ns'])
+            self.assertIsNone(s['effective_free_bytes'])
+            self.assertIsNone(s['effective_free_inodes'])
+            self.assertNotIn(str(root),str(r))
+            self.assertFalse(r['effective_quota_verified'])
+            self.assertFalse(r['workload_executed'])
+            self.assertFalse(r['cleanup_authorized'])
+
+    def test_wrong_device_and_alias_hold(self):
+        import tempfile
+        self.supported()
+        with tempfile.TemporaryDirectory() as tmp:
+            d=self.fixture(Path(tmp).resolve());d['domains'][0]['expected_device']+=1
+            self.assertIn('SAMPLE_DEVICE_MISMATCH:work',m.disk_sample(d)['issues'])
+            d=self.fixture(Path(tmp).resolve())
+            d['domains'].append(dict(d['domains'][0],id='alias',backing_id='volume-b'))
+            self.assertIn('SAMPLE_SHARED_BACKING_UNRESOLVED:alias',m.disk_sample(d)['issues'])
+
+    def test_final_and_ancestor_symlinks_refused_without_path_disclosure(self):
+        import tempfile
+        self.supported()
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp).resolve();real=root/'real';real.mkdir()
+            child=real/'child';child.mkdir()
+            link=root/'alias';link.symlink_to(real,target_is_directory=True)
+            for path in (link,link/'child'):
+                d=self.fixture(real);d['domains'][0]['path']=str(path)
+                r=m.disk_sample(d)
+                self.assertIn('SAMPLE_DIRECTORY_UNAVAILABLE:work',r['issues'])
+                self.assertNotIn(str(path),str(r))
+                self.assertIsNone(r['samples'][0]['filesystem_available_bytes'])
+
+    def test_file_dot_and_root_paths_refused(self):
+        import tempfile
+        self.supported()
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp).resolve();file=root/'file';file.write_text('fictional')
+            for path in (str(file),str(root)+'/../x','/','relative'):
+                d=self.fixture(root);d['domains'][0]['path']=path
+                self.assertEqual(m.disk_sample(d)['status'],'HOLD')
+
+    def test_raw_inode_sentinel_is_not_zero_or_effective_capacity(self):
+        import tempfile
+        from unittest.mock import patch
+        from types import SimpleNamespace
+        self.supported()
+        with tempfile.TemporaryDirectory() as tmp:
+            v=SimpleNamespace(f_frsize=4096,f_bsize=4096,f_bavail=100,f_files=0,f_favail=0)
+            with patch.object(m.os,'fstatvfs',return_value=v):
+                r=m.disk_sample(self.fixture(Path(tmp).resolve()))
+            self.assertIn('SAMPLE_RAW_INODES_UNKNOWN:work',r['issues'])
+            self.assertEqual(r['samples'][0]['filesystem_available_bytes'],409600)
+            self.assertIsNone(r['samples'][0]['filesystem_available_inodes'])
+
+    def test_unsupported_platform_is_explicit_hold(self):
+        import tempfile
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as tmp:
+            d=self.fixture(Path(tmp).resolve())
+            with patch.object(m.os,'supports_dir_fd',set()):
+                r=m.disk_sample(d)
+            self.assertEqual(r['issues'],['POSIX_FD_SAMPLE_UNSUPPORTED'])
+            self.assertEqual(r['samples'],[])
+
+    def test_invalid_identity_duplicate_and_domain_limit_refused(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            d=self.fixture(Path(tmp).resolve());d['job_id']=True
+            with self.assertRaises(m.Hold):m.disk_sample(d)
+            d=self.fixture(Path(tmp).resolve());d['domains']*=33
+            with self.assertRaises(m.Hold):m.disk_sample(d)
+            d=self.fixture(Path(tmp).resolve());d['domains']*=2
+            with self.assertRaises(m.Hold):m.disk_sample(d)
+
+    def test_cli_sample_is_independent_of_workload_and_reports_hold(self):
+        import tempfile,json,subprocess,sys
+        self.supported()
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp).resolve();p=root/'sample.json';d=self.fixture(root)
+            d['domains'][0]['expected_device']+=1
+            p.write_text(json.dumps(d))
+            run=subprocess.run([sys.executable,str(PATH),'--disk-sample',str(p)],
+                               capture_output=True,text=True,timeout=10)
+            self.assertEqual(run.returncode,3,run.stderr)
+            self.assertEqual(json.loads(run.stdout)['status'],'HOLD')

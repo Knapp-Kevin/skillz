@@ -392,8 +392,9 @@ with unknown rebuild cost; no blanket deletion, cache purge, elevated
 permission, process killing or vendor image modification. Revalidate exact
 identity and ownership before any separately approved host mutation; use
 observed pre/post available bytes and inodes, not promised reclaim.
-No collector, cleanup, scheduling, provider call or filesystem scan is
-implemented by this helper. Manual fallback uses the same ledger and HOLD
+No cleanup, scheduling, provider call or recursive filesystem scan is
+implemented by this helper. The optional one-shot raw sampler below is
+separate from the offline capacity evaluator. Manual fallback uses the same ledger and HOLD
 conditions without claiming execution. Actual peak, failure avoidance,
 artifact retention charges, cache charges and compute savings remain separate
 unmeasured outcomes until independently evidenced.
@@ -427,7 +428,8 @@ effective_free_inodes. Each domain requires a baseline equal to the
 preflight, an end sample and samples at every phase boundary; gaps greater
 than max_gap_ms HOLD. Null capacity remains unknown. Duplicate domain
 instants are invalid; foreign execution/backing/clock evidence HOLD.
-At most 4,096 phases and 32,768 samples; no sampling process is started.
+At most 4,096 phases and 32,768 samples; trace evaluation itself starts
+no sampling process.
 
 The report preserves minimum sampled free bytes/inodes per domain and
 phase, and reserve breaches even when later samples recover. A clean
@@ -440,3 +442,50 @@ allocation lifetimes, release custody, concurrent writers and storage
 domain boundaries. If these are unavailable, retain the conservative
 envelope. For manual fallback reconcile the same identity, coverage,
 baseline and reserve predicates; do not claim a monitor ran.
+
+
+### Optional one-shot runner filesystem sampler
+
+```sh
+python3 scripts/ci_cost_model.py --disk-sample sample-scope.json
+```
+
+The optional Python 3.9+ POSIX sampler reads filesystem counters using
+descriptor-bound stat/fstatvfs, never directory contents. It takes one
+snapshot of at most 32 explicitly authorized directories, prints JSON
+to stdout, and exits. Schema v1: schema_version, source_revision, run_id,
+attempt, job_id, clock, domains; each domain has id, backing_id, path
+(absolute non-root normalized local POSIX directory), expected_device
+(independently obtained numeric st_dev). The host authorizes actual
+directory access and verifies the real runner, clock and backing topology.
+No environment discovery, network access, workload execution, persistence
+or cleanup. Do not point it at network mounts or untrusted filesystems;
+native filesystem calls can block, so use a host-enforced execution timeout.
+No background or recurring sampling is initiated. The host may invoke it
+at separately approved phase boundaries or intervals and must preserve
+the actual verifier's exit code independently of sampler exit.
+
+The sampler walks components using directory descriptors and O_NOFOLLOW;
+symlinks (including ancestors), dot segments, non-directories, device
+mismatch and unresolved same-device/backing aliases HOLD. Native device
+identity does not prove independent physical storage (overlay, quotas and
+shared pools still require host evidence). Per-domain start/end monotonic
+nanoseconds are actual read-window bounds, not simultaneous timestamps.
+Declared execution and clock labels are not authenticated. On unsupported
+hosts (including Windows), use authorized native counters and the same
+manual evidence contract; no shell emulation or automatic install.
+
+RAW_FILESYSTEM_SAMPLE_COLLECTED means raw available blocks multiplied by
+fragment size and raw available inode counters were read. Sentinel or
+unknown counters HOLD; a zero total inode count does not prove that
+inode limits are inapplicable. Effective quota fields remain null even
+on success. Do not paste raw filesystem counters into the effective
+capacity trace unless independently verified quota/topology rules justify
+the conversion; record separate provenance, and do not invent a common
+timestamp for sequential reads. The strict trace schema requires boundary
+samples, so an imprecise boundary stays HOLD rather than rounding to a
+fabricated instant. This helper does not itself assemble a complete trace.
+Private paths and OS exception text are omitted from sample reports;
+domain aliases must be safe, non-sensitive identifiers. Local receipts
+remain private and public feedback stays categorical. HOLD exits 3;
+invalid input exits 2. Neither exit is a test or build outcome.

@@ -3,11 +3,15 @@
 
 Caller supplies the frozen inventory, page-derived counts, allocation evidence
 and optional dated rate table. Consistency is not provider authentication.
-No network, execution, writes or billing/qualification claims. Python 3.9+.
+No network, workload execution, writes or billing/qualification claims.
+Optional disk sampling reads explicit local POSIX filesystem metadata only.
+Python 3.9+.
 """
 import argparse
 from datetime import date, datetime, timezone
 import json
+import os
+import time
 from pathlib import Path
 import re
 import sys
@@ -349,6 +353,111 @@ def disk_trace(data):
                 qualification_authorized=False,actual_storage_billing=None)
 
 
+def _open_sample_directory(value):
+    """Open an explicitly scoped POSIX directory without following links."""
+    require(isinstance(value,str) and 0<len(value)<=4096 and value.startswith('/')
+            and not value.startswith('//') and '\\' not in value and '\x00' not in value,
+            'absolute local POSIX directory required')
+    parts=value.split('/')[1:]
+    require(parts and all(x not in ('','.','..') for x in parts),
+            'non-root normalized directory required')
+    flags=os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW
+    fd=os.open('/',flags)
+    try:
+        for part in parts:
+            child=os.open(part,flags,dir_fd=fd)
+            os.close(fd)
+            fd=child
+        return fd
+    except BaseException:
+        os.close(fd)
+        raise
+
+
+def disk_sample(data):
+    """One bounded raw filesystem snapshot; no workload, quota or peak proof."""
+    fields(data,'schema_version source_revision run_id attempt job_id clock domains')
+    require(type(data['schema_version']) is int and data['schema_version']==1,
+            'unsupported sample schema')
+    require(isinstance(data['source_revision'],str) and re.fullmatch(
+            '[0-9a-f]{40}|[0-9a-f]{64}',data['source_revision']),'exact source required')
+    require(all(positive(data[k]) for k in ('run_id','attempt','job_id')),
+            'invalid execution identity')
+    require(identifier(data['clock']),'declared clock identity required')
+    require(isinstance(data['domains'],list) and 0<len(data['domains'])<=32,
+            'bounded nonempty sample domains required')
+    def q(x):
+        return type(x) is int and 0<=x<=2**63-1
+    seen=set()
+    for d in data['domains']:
+        fields(d,'id backing_id path expected_device')
+        require(identifier(d['id']) and identifier(d['backing_id']) and d['id'] not in seen,
+                'invalid or duplicate domain')
+        require(q(d['expected_device']),'independent expected device required')
+        require(isinstance(d['path'],str) and 0<len(d['path'])<=4096,
+                'bounded directory required')
+        seen.add(d['id'])
+    issues=[]
+    output=[]
+    supported=(os.name=='posix' and hasattr(os,'fstatvfs') and
+               hasattr(os,'O_NOFOLLOW') and hasattr(os,'O_DIRECTORY') and
+               os.open in os.supports_dir_fd)
+    devices=set()
+    backings=set()
+    if not supported:
+        issues.append('POSIX_FD_SAMPLE_UNSUPPORTED')
+    else:
+        for d in data['domains']:
+            row=dict(domain=d['id'],backing_id=d['backing_id'],device=None,
+                     sample_start_ns=time.monotonic_ns(),sample_end_ns=None,
+                     filesystem_available_bytes=None,filesystem_available_inodes=None,
+                     effective_free_bytes=None,effective_free_inodes=None)
+            fd=None
+            try:
+                fd=_open_sample_directory(d['path'])
+                before=os.fstat(fd)
+                row['device']=before.st_dev
+                if before.st_dev!=d['expected_device']:
+                    issues.append('SAMPLE_DEVICE_MISMATCH:'+d['id'])
+                elif before.st_dev in devices or d['backing_id'] in backings:
+                    issues.append('SAMPLE_SHARED_BACKING_UNRESOLVED:'+d['id'])
+                else:
+                    v=os.fstatvfs(fd)
+                    after=os.fstat(fd)
+                    if (before.st_dev,before.st_ino)!=(after.st_dev,after.st_ino):
+                        issues.append('SAMPLE_DIRECTORY_IDENTITY_DRIFT:'+d['id'])
+                    else:
+                        size=v.f_frsize or v.f_bsize
+                        if q(v.f_bavail) and q(size) and size>0 and q(v.f_bavail*size):
+                            row['filesystem_available_bytes']=v.f_bavail*size
+                        else:
+                            issues.append('SAMPLE_RAW_BYTES_UNKNOWN:'+d['id'])
+                        # Zero inode totals or sentinel counters are not proof of
+                        # exhaustion or of inode limits being inapplicable.
+                        if q(v.f_files) and v.f_files>0 and q(v.f_favail) and v.f_favail<=v.f_files:
+                            row['filesystem_available_inodes']=v.f_favail
+                        else:
+                            issues.append('SAMPLE_RAW_INODES_UNKNOWN:'+d['id'])
+                devices.add(before.st_dev)
+                backings.add(d['backing_id'])
+            except (OSError,Hold):
+                # Do not echo private paths or raw exception messages.
+                issues.append('SAMPLE_DIRECTORY_UNAVAILABLE:'+d['id'])
+            finally:
+                if fd is not None:os.close(fd)
+                row['sample_end_ns']=time.monotonic_ns()
+            output.append(row)
+    return dict(schema_version=1,status='HOLD' if issues else 'RAW_FILESYSTEM_SAMPLE_COLLECTED',
+                issues=sorted(set(issues)),source_revision=data['source_revision'],
+                run_id=data['run_id'],attempt=data['attempt'],job_id=data['job_id'],
+                clock=data['clock'],samples=output,
+                evidence='LOCAL_FD_FILESYSTEM_COUNTERS_NOT_EFFECTIVE_QUOTA',
+                clock_identity_authenticated=False,provider_authenticated=False,
+                effective_quota_verified=False,actual_peak_measured=False,
+                workload_executed=False,cleanup_authorized=False,
+                qualification_authorized=False,actual_storage_billing=None)
+
+
 def unique(pairs):
     result = {}
     for k,v in pairs:
@@ -363,15 +472,17 @@ def main():
     modes.add_argument('--observations', type=Path)
     modes.add_argument('--disk-capacity', type=Path)
     modes.add_argument('--disk-trace', type=Path)
+    modes.add_argument('--disk-sample', type=Path)
     args = parser.parse_args()
-    p = (args.observations or args.disk_capacity or args.disk_trace).absolute()
+    p = (args.observations or args.disk_capacity or args.disk_trace or args.disk_sample).absolute()
     require(not any(x.is_symlink() for x in (p,*p.parents)) and p.is_file() and p.stat().st_size <= 16*1024*1024, 'unsafe or oversized input')
     with p.open(encoding='utf-8') as f:
         data = json.load(f, object_pairs_hook=unique, parse_constant=lambda _: (_ for _ in ()).throw(Hold('nonfinite JSON')))
-    report = (disk_trace(data) if args.disk_trace else
+    report = (disk_sample(data) if args.disk_sample else
+              disk_trace(data) if args.disk_trace else
               disk_capacity(data) if args.disk_capacity else evaluate(data))
     print(json.dumps(report,sort_keys=True,allow_nan=False))
-    if (args.disk_capacity or args.disk_trace) and report['status'] == 'HOLD':
+    if (args.disk_capacity or args.disk_trace or args.disk_sample) and report['status'] == 'HOLD':
         sys.exit(3)
 
 
