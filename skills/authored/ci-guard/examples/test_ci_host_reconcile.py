@@ -666,5 +666,137 @@ class RetryReceiptTests(unittest.TestCase):
             self.assertFalse(report["automatic_cutover_authorized"])
 
 
+class RetryPreflightTests(unittest.TestCase):
+    def fixture(self):
+        source,m=retry_story_and_mapping()
+        m["workflow_runs"][0]["attempt"]=1
+        x=next(z for z in source["results"] if z["design"]==m["design_id"] and z["scenario"]==m["scenario_id"])
+        x["executed_side_effects"]={}
+        x["activated_workflows"]=["forward"]
+        old,_=retry_pair()
+        plan=dict(schema_version=1,repository=m["repository"],source_revision=SHA,run_id=RUN,
+                  attempt=1,scope=dict(authority_ref="fictional-approval",job_ids=[991],
+                    max_attempt=2,max_seconds=30,used_seconds=0),
+                  dependency_inventory_complete=True,side_effects_excluded=True,
+                  targets=[dict(job_id=991,classification="transient-provider",
+                                evidence_ref="fictional-provider-incident",estimated_seconds=10,requires=[])],
+                  artifacts=[])
+        return source,m,old,plan
+
+    def report(self,edit=None,root=None):
+        args=self.fixture()
+        if edit:edit(*args)
+        return audit.retry_preflight(*args,artifact_root=root)
+
+    def archive(self,root,plan,content=b"fictional archive bytes"):
+        import hashlib
+        path=root/"cache.zip";path.write_bytes(content)
+        digest=hashlib.sha256(content).hexdigest()
+        plan["targets"][0]["requires"]=["cache"]
+        plan["artifacts"]=[dict(id="cache",producer_job_id=992,source_revision=SHA,
+                                run_id=RUN,attempt=1,path="cache.zip",
+                                producer_sha256=digest,consumer_sha256=digest)]
+        return path
+
+    def test_ready_is_not_retry_authority(self):
+        result=self.report()
+        self.assertEqual(result["status"],"RETRY_PREFLIGHT_READY_AS_SUPPLIED")
+        self.assertFalse(result["retry_authorized"])
+        self.assertFalse(result["owner_authorization_verified"])
+        self.assertFalse(result["failure_classification_verified"])
+
+    def test_deterministic_or_unknown_failure_and_scope_hold(self):
+        for value in ("deterministic","unknown"):
+            result=self.report(lambda s,m,o,p:p["targets"][0].update(classification=value))
+            self.assertIn("FAILURE_REQUIRES_DIAGNOSIS:991",result["issues"])
+        self.assertIn("RETRY_SCOPE_MISMATCH",self.report(lambda s,m,o,p:p["scope"].update(job_ids=[992]))["issues"])
+
+    def test_budget_attempt_and_seconds_exhausted(self):
+        result=self.report(lambda s,m,o,p:p["scope"].update(max_attempt=1,used_seconds=25))
+        self.assertIn("RETRY_ATTEMPT_BUDGET_EXHAUSTED",result["issues"])
+        self.assertIn("RETRY_SECONDS_BUDGET_EXHAUSTED",result["issues"])
+
+    def test_side_effects_and_dependency_closure_hold(self):
+        def edit(s,m,o,p):
+            p["dependency_inventory_complete"]=False
+            next(z for z in s["results"] if z["design"]==m["design_id"] and z["scenario"]==m["scenario_id"])["executed_side_effects"]={"tag":["success"]}
+        result=self.report(edit)
+        self.assertIn("SIDE_EFFECT_RETRY_UNPROVEN",result["issues"])
+        self.assertIn("DEPENDENCY_CLOSURE_UNPROVEN",result["issues"])
+
+    def test_incomplete_job_receipts_hold(self):
+        result=self.report(lambda s,m,o,p:o["workflow_runs"][0]["jobs"].pop())
+        self.assertEqual(result["status"],"HOLD")
+        self.assertTrue(any(x.startswith("PRIOR_RECEIPT:") for x in result["issues"]))
+
+    def test_action_required_is_not_green_or_retryable_failure(self):
+        def edit(s,m,o,p):
+            o["workflow_runs"][0]["run"]["conclusion"]="action_required"
+            o["workflow_runs"][0]["jobs"]=[]
+        result=self.report(edit)
+        self.assertIn("PRIOR_RUN_NOT_TERMINAL_FAILURE",result["issues"])
+        self.assertIn("NO_FAILED_JOB",result["issues"])
+
+    def test_archive_bytes_verified_independently_of_reported_agreement(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);s,m,o,p=self.fixture();path=self.archive(root,p)
+            result=audit.retry_preflight(s,m,o,p,root)
+            self.assertEqual(result["status"],"RETRY_PREFLIGHT_READY_AS_SUPPLIED")
+            self.assertTrue(result["artifact_checks"][0]["local_bytes_match_producer"])
+            self.assertTrue(result["artifact_checks"][0]["producer_consumer_reported_match"])
+            self.assertFalse(result["provider_artifact_origin_verified"])
+            path.write_bytes(b"tampered")
+            result=audit.retry_preflight(s,m,o,p,root)
+            self.assertIn("INDEPENDENT_ARTIFACT_DIGEST_MISMATCH:cache",result["issues"])
+            self.assertTrue(result["artifact_checks"][0]["producer_consumer_reported_match"])
+
+    def test_reported_agreement_without_bytes_holds(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            s,m,o,p=self.fixture();self.archive(Path(tmp),p)
+            result=audit.retry_preflight(s,m,o,p)
+            self.assertIn("INDEPENDENT_ARTIFACT_BYTES_UNAVAILABLE:cache",result["issues"])
+
+    def test_wrong_producer_attempt_or_digest_holds(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);s,m,o,p=self.fixture();self.archive(root,p)
+            p["artifacts"][0].update(producer_job_id=991,attempt=2,consumer_sha256="0"*64)
+            result=audit.retry_preflight(s,m,o,p,root)
+            for marker in ("ARTIFACT_PRODUCER_CUSTODY_UNPROVEN:cache","STALE_ARTIFACT:cache",
+                           "REPORTED_ARTIFACT_DIGEST_DISAGREEMENT:cache"):
+                self.assertIn(marker,result["issues"])
+
+    def test_extra_archive_and_missing_dependency_hold(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);s,m,o,p=self.fixture();self.archive(root,p)
+            (root/"extra.zip").write_bytes(b"extra")
+            p["targets"][0]["requires"].append("missing")
+            result=audit.retry_preflight(s,m,o,p,root)
+            self.assertIn("ARTIFACT_DIRECTORY_INVENTORY_MISMATCH",result["issues"])
+            self.assertIn("ARTIFACT_REQUIREMENT_COVERAGE_MISMATCH",result["issues"])
+
+    def test_path_traversal_and_stale_plan_refused(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);s,m,o,p=self.fixture();self.archive(root,p)
+            p["artifacts"][0]["path"]="../cache.zip"
+            with self.assertRaises(audit.Hold):audit.retry_preflight(s,m,o,p,root)
+        with self.assertRaises(audit.Hold):
+            self.report(lambda s,m,o,p:p.update(source_revision="b"*40))
+
+    def test_cli_preflight_offline_and_live_conflict(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);s,m,o,p=self.fixture()
+            for name,data in (("s",s),("m",m),("o",o),("p",p)):
+                (root/(name+".json")).write_text(json.dumps(data),encoding="utf8")
+            cmd=[sys.executable,str(ROOT/"scripts"/"ci_host_reconcile.py"),
+                 "--simulator-results",str(root/"s.json"),"--mapping",str(root/"m.json"),
+                 "--retry-preflight",str(root/"p.json"),"--require-pass"]
+            result=subprocess.run(cmd+["--observations",str(root/"o.json")],capture_output=True,text=True)
+            self.assertEqual(result.returncode,0,result.stderr)
+            self.assertFalse(json.loads(result.stdout)["retry_authorized"])
+            result=subprocess.run(cmd+["--live"],capture_output=True,text=True)
+            self.assertEqual(result.returncode,2)
+            self.assertFalse(result.stdout)
+
+
 if __name__=="__main__":
     unittest.main()

@@ -283,3 +283,50 @@ Before authorizing a retry, classify the failure, verify terminal provider state
 downstream dependency and artifact custody, and use the existing scoped owner
 budget and fallback gates. Deterministic failures require diagnosis, not blind
 retry. No absent metadata is interpreted as authenticated custody.
+
+## Same-source retry preflight and independent archive bytes
+
+The existing host reconciler supports an optional **offline advisory** mode:
+
+```sh
+python3 scripts/ci_host_reconcile.py --simulator-results scenario-results.json --mapping prior-mapping.json --observations prior-observations.json --retry-preflight plan.json --artifact-root retained-archives --require-pass
+```
+
+Map the exact prior failed attempt, not a future retry. Use one mapped run,
+complete terminal job coverage, intended successful scenario, and no release
+or other side effects. Unknown/deterministic failures require diagnosis; only
+an explicitly evidenced transient-provider classification is eligible for
+advisory preparation. An action_required run with no jobs is not success or
+an eligible failed-job retry. Do not dispatch again after ambiguous transport.
+The owner supplies and separately verifies actual dependency closure, failure
+classification, budget, effective permissions and scoped authority.
+
+Plan schema 1: schema_version, repository, source_revision, run_id, attempt,
+scope, dependency_inventory_complete, side_effects_excluded, targets,
+artifacts. Scope: authority_ref, job_ids, max_attempt (absolute attempt limit),
+max_seconds (declared retry budget), used_seconds. Target: job_id,
+classification, evidence_ref, estimated_seconds, requires (artifact IDs).
+Exact failed-job set must match targets and scoped job IDs, with budget
+remaining. No inferred scope, automatic retry or provider mutation.
+
+Artifact record: id, producer_job_id, source_revision, run_id, attempt, path,
+producer_sha256, consumer_sha256 (null if not yet observed). ID is a bounded
+ASCII safe token; path must be exactly <id>.zip in the explicit artifact root.
+Every required retained artifact must be listed with a successful producer
+from the exact prior attempt, and no extra records or directory entries.
+Matching producer/consumer-reported digests are not independent archive
+verification. The tool streams local archive bytes and independently hashes
+against the producer digest; does not extract archives. Missing bytes, digest
+mismatch, unproven producer identity or missing dependency HOLD. No symlinked
+files/ancestors or hardlinked archive files; 2 GiB per archive, 4 GiB total,
+128 artifacts maximum. Use a trusted isolated read-only evidence directory;
+file-change checks are bounded consistency checks, not filesystem race immunity.
+
+RETRY_PREFLIGHT_READY_AS_SUPPLIED indicates consistency of the declared plan
+and checked local bytes, never retry permission, authenticated provider origin,
+actual failure causation, complete dependency discovery, or release authority.
+Require independent owner/host authorization before any retry. If no archives
+are needed, explicitly declare empty dependency lists and no artifacts; omit
+the artifact root. HOLD returns 3 with --require-pass; malformed/unsafe input
+returns 2. Manual fallback preserves every acceptance predicate and does not
+claim a byte rehash without an actual trusted hashing mechanism.
