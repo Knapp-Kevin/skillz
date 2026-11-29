@@ -280,7 +280,7 @@ class ReleaseTrialTests(unittest.TestCase):
             if arm == "candidate":
                 skill = folder / "SKILL.md"
                 with skill.open("a", encoding="utf-8") as stream:
-                    stream.write("\\nTest fixture variation: preserve the original evidence boundary.\\n")
+                    stream.write("\nTest fixture variation: preserve the original evidence boundary.\n")
                 reviewed["source_blobs"] = source.inventory(folder)["source_blobs"]
             archive = folder.parent / (slug + "-gemini.zip")
             source.compat.write_zip(folder, self.host, str(archive),
@@ -326,11 +326,34 @@ class ReleaseTrialTests(unittest.TestCase):
         self.assertFalse(result["host_execution_verified"])
         self.assertFalse(result["promotion_authorized"])
 
+    def test_observation_bytes_bound_to_revalidated_release(self):
+        p = self.prepare()
+        ledger = fake_ledger(p["frozen"])
+        receipts, payloads = {}, {}
+        for row in ledger["rows"]:
+            run_id = row["run_id"]
+            payload = b"fictional observation, not a native trial"
+            receipt = {"schema_version": 1,
+                       "experiment_sha256": ledger["experiment_sha256"],
+                       "run_id": run_id, "status": row["status"],
+                       "payload_sha256": hashlib.sha256(payload).hexdigest()}
+            raw = json.dumps(receipt).encode()
+            row["evidence_sha256"] = hashlib.sha256(raw).hexdigest()
+            receipts[run_id], payloads[run_id] = raw, payload
+        result = reconcile_release_trial(*self.specs, self.config, ledger, receipts, payloads)
+        self.assertEqual(result["matched_receipts"], 12)
+        self.assertTrue(result["local_release_bytes_bound"])
+        self.assertFalse(result["evidence_authenticated"])
+        self.assertFalse(result["consumer_accepted"])
+        payloads[next(iter(payloads))] = b"tampered"
+        with self.assertRaisesRegex(ValueError, "PAYLOAD_DIGEST_MISMATCH"):
+            reconcile_release_trial(*self.specs, self.config, ledger, receipts, payloads)
+
     def test_manifest_byte_change_invalidates_existing_runs(self):
         p = self.prepare()
         path = self.specs[1]["manifest_path"]
         with path.open("a", encoding="utf-8") as stream:
-            stream.write("\\n")
+            stream.write("\n")
         q = self.prepare()
         self.assertNotEqual(p["frozen"]["experiment_sha256"], q["frozen"]["experiment_sha256"])
         self.assertFalse({r["run_id"] for r in p["frozen"]["experiment"]["runs"]} &
@@ -345,7 +368,7 @@ class ReleaseTrialTests(unittest.TestCase):
             members = [(info, original.read(info)) for info in original.infolist()]
         with zipfile.ZipFile(path, "w") as altered:
             for info, raw in members:
-                altered.writestr(info, raw + b"\\nchanged" if info.filename.endswith("SKILL.md") else raw)
+                altered.writestr(info, raw + b"\nchanged" if info.filename.endswith("SKILL.md") else raw)
         manifest_path = spec["manifest_path"]
         manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
         manifest["skills"][0]["hosts"][self.host]["sha256"] = hashlib.sha256(path.read_bytes()).hexdigest()
@@ -357,7 +380,7 @@ class ReleaseTrialTests(unittest.TestCase):
         spec = self.specs[1]
         skill = spec["folder"] / "SKILL.md"
         raw = skill.read_bytes()
-        skill.write_bytes(raw + b"\\nchanged")
+        skill.write_bytes(raw + b"\nchanged")
         with self.assertRaisesRegex(ValueError, "SOURCE_BLOB_MISMATCH"):
             self.prepare()
         skill.write_bytes(raw)
