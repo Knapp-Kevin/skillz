@@ -1033,7 +1033,7 @@
       "provenance_path": "registry/skills/local-skills/ci-guard.yaml",
       "verification_path": "registry/verification/local-skills/ci-guard.yaml",
       "skill_blob_sha": "a2ed3fd82aa373f762909662d5cca75e8367a800",
-      "package_tree_sha": "262d1d047d37d36e3f8d6f74e5ad25160e46e30a",
+      "package_tree_sha": "23b37b9c8ef50665e3aa94ab65c56a0fe728590a",
       "package_file_count": 60,
       "review_status": "needs-re-review",
       "review_score": "NOT_ASSESSED_UPDATED_SOURCE",
@@ -1047,7 +1047,7 @@
         "software-engineering/maintenance"
       ],
       "capability_mapping_ref": "docs/reviews/2026-11-20-ci-guard-v1-3-classification-budget-review.md",
-      "review_note": "FR-18 pinned four-scope allocation replay: exact execution/PR conservation, explicit obligation membership, matched same-scope comparator; exact-head qualification pending.",
+      "review_note": "FR-6 pinned allocation correction ledger: preserve frozen report and recompute exact changed figures, cause references and deltas; exact-head qualification pending.",
       "previous_reviewed_skill_blob_sha": "a98f04ad42fedec08d316605ba7d390c7de3b5f1",
       "previous_reviewed_package_tree_sha": "950bf5db6b9740bdd3fa92721ffb5a8a0fb9c258",
       "source_pr": "https://github.com/Knapp-Kevin/skillz/pull/854"

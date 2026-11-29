@@ -1327,6 +1327,71 @@ def compare_temporal_scopes(doc):
                 actual_billed_minutes=None,qualification_authorized=False)
 
 
+def correction_ledger(doc, expected_frozen_sha256):
+    """Preserve a frozen report and recompute a same-scope correction beside it."""
+    fields(doc,'schema_version frozen corrected scope corrections')
+    require(type(doc['schema_version']) is int and doc['schema_version']==1,
+            'correction: invalid schema')
+    require(isinstance(expected_frozen_sha256,str) and re.fullmatch('[0-9a-f]{64}',expected_frozen_sha256),
+            'correction: independently pinned frozen report required')
+    scope=doc['scope']
+    require(scope in SCOPES,'correction: unsupported scope')
+    before,after=(temporal_scopes(doc[k]) for k in ('frozen','corrected'))
+    require(receipt_digest(before)==expected_frozen_sha256,'correction: frozen report drift')
+    require((before['provider'],before['repository'])==(after['provider'],after['repository']),
+            'correction: provider/repository drift')
+    # A correction is not a new workload or an optimization experiment.
+    # Hold scope, PR identity, merge boundary and run inventory fixed.
+    def context(bundle):
+        attr=bundle['attribution']
+        return dict(prs=sorted((dict(x,merged_at=instant(x['merged_at']).isoformat())
+                    for x in attr['prs']),key=lambda x:x['pr_id']),
+                    runs=sorted(attr['runs'],key=lambda x:x['run_id']),
+                    inventory=sorted(bundle['observations']['inventory'],key=lambda x:x['run_id']),
+                    pricing=bundle['observations']['pricing'])
+    require(receipt_digest(context(doc['frozen']))==receipt_digest(context(doc['corrected'])),
+            'correction: frozen measurement context drift')
+    old={p['pr_id']:p for p in before['prs']};new={p['pr_id']:p for p in after['prs']}
+    # All four scopes and both temporal sides are material figures.
+    def figures(row):
+        return dict(row['scopes_allocated_micros'],postmerge=row['postmerge_micros'],
+                    exact_head_premerge=row['exact_final_head_premerge_micros'],
+                    exact_head_postmerge=row['exact_final_head_postmerge_micros'])
+    changes={}
+    for k,p in old.items():
+        aa,bb=figures(p),figures(new[k])
+        for metric,value in aa.items():
+            if value!=bb[metric]:changes[k,metric]=(value,bb[metric])
+    require(isinstance(doc['corrections'],list) and len(doc['corrections'])<=3500,
+            'correction: invalid ledger')
+    seen=set();rows=[]
+    for x in doc['corrections']:
+        fields(x,'pr_id metric frozen_micros corrected_micros delta_micros cause evidence_sha256')
+        k=(x['pr_id'],x['metric'])
+        require(positive(k[0]) and k in changes and k not in seen,
+                'correction: duplicate, foreign or unchanged figure')
+        aa,bb=changes[k]
+        require(all(type(x[n]) is int for n in ('frozen_micros','corrected_micros','delta_micros'))
+                and (x['frozen_micros'],x['corrected_micros'],x['delta_micros'])==(aa,bb,bb-aa),
+                'correction: declared arithmetic mismatch')
+        require(identifier(x['cause']) and isinstance(x['evidence_sha256'],str) and
+                re.fullmatch('[0-9a-f]{64}',x['evidence_sha256']),
+                'correction: cause and evidence digest required')
+        seen.add(k);rows.append(x)
+    require(seen==set(changes),'correction: missing changed figure')
+    require(changes,'correction: no changed allocation figures')
+    totals=[r['scope_totals_allocated_micros'] for r in (before,after)]
+    return dict(status='CORRECTION_RECONCILED_AS_SUPPLIED',scope=scope,
+                frozen_report_sha256=expected_frozen_sha256,
+                corrected_report_sha256=receipt_digest(after),
+                frozen_scope_totals_allocated_micros=totals[0],
+                corrected_scope_totals_allocated_micros=totals[1],
+                corrected_minus_frozen_micros={s:totals[1][s]-totals[0][s] for s in SCOPES},
+                corrections=sorted(rows,key=lambda x:(x['pr_id'],x['metric'])),
+                cause_evidence_authenticated=False,actual_savings=None,
+                overwrite_authorized=False,qualification_authorized=False)
+
+
 def unique(pairs):
     result = {}
     for k,v in pairs:
@@ -1342,6 +1407,8 @@ def main():
     modes.add_argument('--replay', type=Path, help='fixed corpus observation input')
     modes.add_argument('--temporal-scopes', type=Path)
     modes.add_argument('--scope-compare', type=Path)
+    modes.add_argument('--correction-ledger', type=Path)
+    parser.add_argument('--frozen-sha256')
     parser.add_argument('--lanes', type=Path)
     parser.add_argument('--expect', type=Path)
     parser.add_argument('--expect-sha256')
@@ -1354,6 +1421,14 @@ def main():
     modes.add_argument('--storage-usage', type=Path)
     modes.add_argument('--cache-tradeoff', type=Path)
     args = parser.parse_args()
+    if args.correction_ledger:
+        require(args.expect_sha256 and args.frozen_sha256 and not (args.lanes or args.expect),
+                'correction: pinned envelope and frozen report required')
+        doc=read_bound_json(args.correction_ledger,args.expect_sha256)
+        report=correction_ledger(doc,args.frozen_sha256)
+        print(json.dumps(dict(report,input_sha256=args.expect_sha256),sort_keys=True,allow_nan=False))
+        return
+    require(not args.frozen_sha256,'frozen pin requires --correction-ledger')
     if args.replay:
         require(args.lanes and args.expect and args.expect_sha256,'binding: lanes and pinned expectation required')
         report=replay(args.replay,args.lanes,args.expect,args.expect_sha256)

@@ -1076,3 +1076,63 @@ class TemporalScopeTests(unittest.TestCase):
             bad=subprocess.run([sys.executable,str(PATH),'--scope-compare',str(p),
                 '--expect-sha256',hashlib.sha256(p.read_bytes()).hexdigest()],capture_output=True,text=True,timeout=10)
             self.assertEqual(bad.returncode,2);self.assertEqual(bad.stdout,'')
+
+
+class CorrectionLedgerTests(unittest.TestCase):
+    def fixture(self):
+        original=TemporalScopeTests().fixture()
+        corrected=copy.deepcopy(original)
+        # Synthetic correction: original failed native execution was 20s,
+        # independent evidence corrects it to 25s. Do not call it a saving.
+        corrected['observations']['attempts'][0]['pages'][0]['jobs'][1]['completed_at']='2026-01-01T00:00:25Z'
+        corrected['accounting_sha256']=m.receipt_digest(m.evaluate(corrected['observations'],corrected['lanes']))
+        frozen=m.temporal_scopes(original)
+        rows=[dict(pr_id=1,metric=k,frozen_micros=v,corrected_micros=v+5000000,
+                   delta_micros=5000000,cause='fictional timestamp correction',evidence_sha256='c'*64)
+              for k,v in [('exact-final-head',141000000),('strictly-premerge',50000000),
+                          ('full-lifecycle',141000000),('exact_head_premerge',50000000)]]
+        return dict(schema_version=1,frozen=original,corrected=corrected,scope='full-lifecycle',
+                    corrections=rows),m.receipt_digest(frozen)
+
+    def test_frozen_and_corrected_preserved(self):
+        d,pin=self.fixture();saved=copy.deepcopy(d)
+        r=m.correction_ledger(d,pin)
+        self.assertEqual(r['frozen_scope_totals_allocated_micros']['full-lifecycle'],141000000)
+        self.assertEqual(r['corrected_scope_totals_allocated_micros']['full-lifecycle'],146000000)
+        self.assertEqual(r['corrected_minus_frozen_micros']['obligation-complete'],0)
+        self.assertEqual(d,saved)
+        self.assertIsNone(r['actual_savings'])
+        self.assertFalse(r['overwrite_authorized'])
+
+    def test_missing_duplicate_and_false_delta_refused(self):
+        d,pin=self.fixture();d['corrections'].pop()
+        with self.assertRaisesRegex(m.Hold,'missing changed figure'):m.correction_ledger(d,pin)
+        d,pin=self.fixture();d['corrections'].append(d['corrections'][0])
+        with self.assertRaisesRegex(m.Hold,'duplicate'):m.correction_ledger(d,pin)
+        d,pin=self.fixture();d['corrections'][0]['delta_micros']=-5000000
+        with self.assertRaisesRegex(m.Hold,'arithmetic mismatch'):m.correction_ledger(d,pin)
+
+    def test_missing_cause_and_evidence_refused(self):
+        for field,value in [('cause',''),('evidence_sha256','unknown')]:
+            d,pin=self.fixture();d['corrections'][0][field]=value
+            with self.assertRaisesRegex(m.Hold,'cause and evidence'):m.correction_ledger(d,pin)
+
+    def test_frozen_pin_and_context_drift_refused(self):
+        d,pin=self.fixture()
+        with self.assertRaisesRegex(m.Hold,'frozen report drift'):m.correction_ledger(d,'0'*64)
+        d['corrected']['attribution']['prs'][0]['merged_at']='2026-01-01T00:00:31Z'
+        with self.assertRaisesRegex(m.Hold,'measurement context drift'):m.correction_ledger(d,pin)
+
+    def test_cli_pinned_ledger_and_tamper(self):
+        import hashlib,json,tempfile,subprocess,sys
+        d,pin=self.fixture()
+        with tempfile.TemporaryDirectory() as tmp:
+            p=Path(tmp)/'correction.json';p.write_text(json.dumps(d))
+            cmd=[sys.executable,str(PATH),'--correction-ledger',str(p),
+                 '--expect-sha256',hashlib.sha256(p.read_bytes()).hexdigest(),'--frozen-sha256',pin]
+            good=subprocess.run(cmd,capture_output=True,text=True,timeout=10)
+            self.assertEqual(good.returncode,0,good.stderr)
+            p.write_bytes(p.read_bytes()+b' ')
+            bad=subprocess.run(cmd,capture_output=True,text=True,timeout=10)
+            self.assertEqual(bad.returncode,2)
+            self.assertEqual(bad.stdout,'')
