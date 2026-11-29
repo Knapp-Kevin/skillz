@@ -22,6 +22,9 @@ import ci_overlap
 import ci_strategy_fit
 import ci_scenario
 import ci_source_reconcile
+import ci_cost_model
+import ci_matched_strategy
+import ci_results_proof
 
 MAX_BYTES = 1024 * 1024
 CONTROLS = (
@@ -623,6 +626,233 @@ def evaluate_handoff(data, expected_source_revision, expected_objective_sha256):
     return result
 
 
+# Fixed full-transfer profile, not an agent-selectable checklist.
+COMPLETION_REQUIREMENTS = {
+    "accounting": ("FR-1","FR-2","FR-3","FR-4","FR-5","FR-16"),
+    "accounting-correction": ("FR-6",),
+    "allocation-correction": ("FR-6",),
+    "economics": ("FR-7","FR-8","FR-9"),
+    "batching": ("FR-10","FR-11","FR-12"),
+    "health": ("FR-13","FR-15"),
+    "native": ("FR-14",),
+    "elapsed": ("FR-17",),
+    "scopes": ("FR-18",),
+    "readiness": ("P0-known-change",),
+    "outcome": ("P0-closure",),
+}
+COMPLETION_ACCEPTANCE = {
+    "accounting": (1,2,3,4,5,6,13,15,16,17,21),
+    "accounting-correction": (), "allocation-correction": (),
+    "economics": (7,8), "batching": (9,14),
+    "health": (10,12), "native": (11,), "elapsed": (18,19,20),
+    "scopes": (22,23), "readiness": (), "outcome": (),
+}
+COMPLETION_ORDER = tuple(COMPLETION_REQUIREMENTS)
+
+
+def completion_digest(value):
+    return ci_cost_model.receipt_digest(value)
+
+
+def completion_pin(value):
+    need(isinstance(value,str) and len(value)==64 and
+         all(c in "0123456789abcdef" for c in value),"completion: SHA-256 required")
+    return value
+
+
+def completion_control(name, raw, frozen_pin=None):
+    """Only canonical read-only evaluators; never execute arbitrary commands."""
+    if name=="accounting":
+        impact_fields(raw,"observations lanes")
+        need(raw["observations"]["pricing"] is not None,"completion: priced accounting required")
+        return ci_cost_model.evaluate(raw["observations"],raw["lanes"]), "ACCOUNTED_AS_SUPPLIED"
+    if name=="accounting-correction":
+        return ci_cost_model.accounting_corrections(raw,completion_pin(frozen_pin)), "ACCOUNTING_RESTATEMENT_AS_SUPPLIED"
+    if name=="allocation-correction":
+        return ci_cost_model.correction_ledger(raw,completion_pin(frozen_pin)), "CORRECTION_RECONCILED_AS_SUPPLIED"
+    if name=="economics":
+        return ci_cost_model.economic_scenarios(raw), "DATED_EQUAL_DURATION_ECONOMICS_AS_SUPPLIED"
+    if name=="batching":
+        return ci_matched_strategy.governed_batching(raw), "GOVERNED_MATCHED_BATCHING_AS_SUPPLIED"
+    if name=="health":
+        return ci_scenario.lane_health(raw), "LANE_HEALTH_RECONCILED_AS_SUPPLIED"
+    if name=="native":
+        impact_fields(raw,"partition inventory resources")
+        p=raw["partition"]
+        reports={"partition":ci_scenario.native_partition(p),
+                 "inventory":ci_scenario.native_inventory(p,raw["inventory"]),
+                 "resources":ci_scenario.native_resources(p,raw["resources"])}
+        ok=all(reports[k]["status"]==v for k,v in (
+            ("partition","NATIVE_RECEIPTS_RECONCILED_AS_SUPPLIED"),
+            ("inventory","NATIVE_INVENTORY_RECONCILED_AS_SUPPLIED"),
+            ("resources","NATIVE_RESOURCE_RESERVATIONS_RECONCILED_AS_SUPPLIED")))
+        return dict(status="NATIVE_COMPONENTS_RECONCILED_AS_SUPPLIED" if ok else "HOLD",
+                    reports=reports), "NATIVE_COMPONENTS_RECONCILED_AS_SUPPLIED"
+    if name=="elapsed":
+        return ci_matched_strategy.elapsed_invalidation(raw), "MODELED_MATCHED_ELAPSED_INVALIDATION"
+    if name=="scopes":
+        need(raw["baseline_scope"]==raw["candidate_scope"]=="full-lifecycle",
+             "completion: full-lifecycle comparison required")
+        return ci_cost_model.compare_temporal_scopes(raw), "MATCHED_SCOPE_DELTA_AS_SUPPLIED"
+    if name=="readiness":
+        return evaluate(raw), "READY_FOR_ONE_QUALIFICATION"
+    if name=="outcome":
+        report=ci_results_proof.report(raw)
+        ok=(report["comparison_eligibility"]["status"]=="STRICT_AS_SUPPLIED" and
+            report["assurance_parity"]["verdict"]=="QUALIFIED" and
+            report["assurance_parity"]["optimization_closure"]=="RESOLVED_AS_SUPPLIED" and
+            report["decision"]["indicated_effect"]=="IMPROVEMENT_AS_SUPPLIED")
+        return dict(status="OUTCOME_RECONCILED_AS_SUPPLIED" if ok else "HOLD", report=report), "OUTCOME_RECONCILED_AS_SUPPLIED"
+    raise Hold("completion: unknown control")
+
+
+def completion(data, contract):
+    """Recompute full transfer profile; externally pinned declarations remain advisory."""
+    impact_fields(contract,"schema_version profile source_revision objective_sha256 provider repository known_obligations controls")
+    need(type(contract["schema_version"]) is int and contract["schema_version"]==1 and
+         contract["profile"]=="full-empirical-transfer","completion: unsupported profile")
+    sha=impact_sha(contract["source_revision"])
+    objective=completion_pin(contract["objective_sha256"])
+    provider=bounded(contract["provider"],"provider")
+    repo=bounded(contract["repository"],"repository")
+    known=impact_ids(contract["known_obligations"],"known optimization roster",True)
+    impact_fields(data,"schema_version controls")
+    need(type(data["schema_version"]) is int and data["schema_version"]==1,"completion: invalid input schema")
+    specs=contract["controls"];raws=data["controls"]
+    need(isinstance(specs,dict) and set(specs)==set(COMPLETION_ORDER),
+         "completion: independent control contract incomplete")
+    need(isinstance(raws,dict) and not set(raws)-set(COMPLETION_ORDER),"completion: unexpected control")
+    rows=[];issues=[];reports={}
+    for name in COMPLETION_ORDER:
+        spec=specs[name]
+        impact_fields(spec,"input_sha256 report_sha256 frozen_sha256")
+        completion_pin(spec["input_sha256"]);completion_pin(spec["report_sha256"])
+        if name in ("accounting-correction","allocation-correction"):
+            completion_pin(spec["frozen_sha256"])
+        else:
+            need(spec["frozen_sha256"] is None,"completion: unexpected frozen pin")
+        row=dict(control=name,requirements=list(COMPLETION_REQUIREMENTS[name]),
+                 acceptance_scenario_refs=["AS-"+str(x) for x in COMPLETION_ACCEPTANCE[name]],
+                 status="HOLD",reason=None)
+        rows.append(row)
+        if name not in raws:
+            row["reason"]="MISSING_RAW_INPUT"
+        elif completion_digest(raws[name])!=spec["input_sha256"]:
+            row["reason"]="INPUT_DIGEST_MISMATCH"
+        else:
+            try:
+                report,expected=completion_control(name,raws[name],spec["frozen_sha256"])
+                reports[name]=report
+                if report.get("status")!=expected:
+                    row["reason"]="CANONICAL_CONTROL_HOLD"
+                elif completion_digest(report)!=spec["report_sha256"]:
+                    row["reason"]="REPORT_DIGEST_MISMATCH"
+                else:
+                    row["status"]="RECOMPUTED_AS_SUPPLIED"
+            except (ValueError,TypeError,KeyError,OSError,OverflowError,RecursionError,
+                    AttributeError,IndexError,ci_scenario.Invalid,ci_results_proof.strict.EvidenceError):
+                row["reason"]="INVALID_OR_UNSUPPORTED_CONTROL_INPUT"
+        if row["reason"]:issues.append(name+":"+row["reason"])
+    # Cross-control reconciliation. A collection of green unrelated inputs
+    # is not one evidence chain. Historical corrections are deliberately
+    # separate frozen replays, not a requirement that the current data err.
+    if not issues:
+        account=raws["accounting"];economics=raws["economics"]
+        scopes=raws["scopes"];candidate=scopes["candidate"]
+        native=raws["native"]["partition"];health=raws["health"]
+        readiness=raws["readiness"];outcome=raws["outcome"]
+        def match(ok,code):
+            if not ok:issues.append(code)
+        match(readiness["source_revision"]==sha and canonical_digest(readiness["objective"])==objective,
+              "OBJECTIVE_OR_SOURCE_DRIFT")
+        match(all(raws[k]["matched"]["revision"]==sha for k in ("batching","elapsed")) and
+              native["source_revision"]==sha,"CANDIDATE_REVISION_DRIFT")
+        match(completion_digest(raws["batching"]["matched"]["scenarios"])==
+              completion_digest(raws["elapsed"]["matched"]["scenarios"]),"MATCHED_SCENARIO_DRIFT")
+        def direct(raw):
+            return next(x for x in raw["matched"]["strategies"] if x["kind"]=="direct")
+        match(completion_digest(direct(raws["batching"]))==completion_digest(direct(raws["elapsed"])),
+              "DIRECT_COMPARATOR_DRIFT")
+        for label,obs,lanes in (
+            ("economics",economics["observations"],economics["lanes"]),
+            ("scope-candidate",candidate["observations"],candidate["lanes"])):
+            match(completion_digest(dict(observations=obs,lanes=lanes))==completion_digest(account),
+                  "ACCOUNTING_INPUT_DRIFT:"+label)
+        for report in (reports["accounting"],reports["accounting-correction"]["frozen_report"],
+                       reports["accounting-correction"]["corrected_report"],
+                       raws["allocation-correction"]["frozen"]["observations"],
+                       raws["allocation-correction"]["corrected"]["observations"]):
+            match((report["provider"],report["repository"])==(provider,repo),"REPOSITORY_SCOPE_DRIFT")
+        match(sha in {x["final_head"] for x in candidate["attribution"]["prs"]},
+              "CANDIDATE_HEAD_NOT_IN_SCOPE")
+        origins=set()
+        executions=[]
+        ci_cost_model.evaluate(account["observations"],account["lanes"],execution_rows=executions)
+        origins={(x["run_id"],x["attempt"],x["job_id"],x["head"],x["conclusion"]) for x in executions}
+        health_rows={(x["lane"],x["run_id"],x["attempt"],x["job_id"],x["source_revision"],x["outcome"])
+                     for x in health["observations"]}
+        for x in native["receipts"]:
+            identity=(x["run_id"],x["attempt"],x["job_id"],sha,"success")
+            match(identity in origins,"NATIVE_ORIGIN_NOT_IN_ACCOUNTING")
+            match((x["lane"],*identity) in health_rows,"NATIVE_HEALTH_NOT_IN_SCOPE")
+        match(set(x["id"] for x in outcome["assurance"]["known_optimization_obligations"])==known,
+              "KNOWN_OPTIMIZATION_ROSTER_DRIFT")
+        for role,bundle in (("baseline",scopes["baseline"]),("optimized",candidate)):
+            heads={x["run_id"]:x["head"] for x in bundle["observations"]["inventory"]}
+            for pair in outcome["pairs"]:
+                run=pair[role]
+                # Results proof accepts textual run IDs; require exact
+                # canonical positive integer identity for this join.
+                rawid=run["run_id"]
+                ok=isinstance(rawid,str) and rawid.isascii() and rawid.isdecimal() and len(rawid)<=16
+                linked=ok and str(int(rawid))==rawid and heads.get(int(rawid))==run["head"]
+                match(linked,"OUTCOME_RUN_OUTSIDE_SCOPE:"+role)
+                if not linked:continue
+                obs=bundle["observations"]
+                bindings=ci_cost_model.lane_bindings(obs,bundle["lanes"])
+                actual=set()
+                for envelope in obs["attempts"]:
+                    if envelope["run_id"]!=int(rawid) or envelope["attempt"]!=run["attempt"]:continue
+                    for page in envelope["pages"]:
+                        for j in page["jobs"]:
+                            if j["runner_id"] and j["conclusion"]=="success":
+                                lane=bindings[(int(rawid),run["attempt"],j["id"])][1]
+                                actual.add((lane,ci_cost_model.instant(j["started_at"]),
+                                            ci_cost_model.instant(j["completed_at"])))
+                declared={(j["name"],ci_cost_model.instant(j["started_at"]),
+                           ci_cost_model.instant(j["completed_at"])) for j in run["jobs"]}
+                match(bool(actual) and actual==declared,"OUTCOME_JOB_WINDOW_DRIFT:"+role)
+        obj=readiness["objective"];scope_report=reports["scopes"]
+        before=scope_report["baseline_allocated_micros"]
+        delta=scope_report["baseline_minus_candidate_micros"]
+        if obj["primary"] in ("runner_and_critical_path","runner_minutes"):
+            match(before>0 and delta>0 and 100*delta>=before*obj["min_runner_savings_percent"],
+                  "FULL_LIFECYCLE_RUNNER_THRESHOLD_NOT_MET")
+        metrics=reports["outcome"]["report"]["metrics"]
+        critical=metrics["summaries"]["critical_path_seconds"]["saved_percent"]
+        if obj["primary"] in ("runner_and_critical_path","critical_path"):
+            match(critical is not None and critical>0 and critical>=obj["min_critical_path_savings_percent"],
+                  "CRITICAL_PATH_THRESHOLD_NOT_MET")
+        feedback=metrics["first_failure_feedback"]
+        match(isinstance(feedback,dict) and feedback["optimized_seconds"]-feedback["baseline_seconds"]<=
+              60*obj["max_first_failure_regression_minutes"],"FIRST_FAILURE_THRESHOLD_NOT_ESTABLISHED")
+    # Even perfect supplied evidence cannot establish actual provider custody.
+    holds=sorted(set(issues))
+    return dict(schema_version=1,status="HOLD" if holds else "DECLARED_COMPLETION_EVIDENCE_RECONCILED",
+                source_revision=sha,objective_sha256=objective,controls=rows,issues=holds,
+                requirements_recomputed=sorted({r for row in rows if row["status"]=="RECOMPUTED_AS_SUPPLIED"
+                                                 for r in row["requirements"]}),
+                next_control=next((row["control"] for row in rows if row["status"]=="HOLD"),
+                                  "CROSS_CONTROL_RECONCILIATION" if holds else "INDEPENDENT_HOST_AND_OWNER_REVIEW"),
+                acceptance_scenarios_executed_by_bridge=False,
+                actual_completion_established=False,provider_authenticated=False,
+                owner_authorization_granted=False,qualification_authorized=False,
+                release_authorized=False,publication_authorized=False,
+                outstanding_external_gates=["AUTHENTICATE_ACQUISITION_AND_EXACT_TREE",
+                    "EXECUTE_REAL_ACCEPT_AND_REFUSE_ORACLES","VERIFY_EFFECTIVE_PROVIDER_RULES_AND_LIFECYCLE",
+                    "RECONCILE_ACTUAL_OUTCOMES_AND_OWNER_THRESHOLDS","OBTAIN_INDEPENDENT_ACCEPTANCE"])
+
+
 def unique_pairs(pairs):
     result = {}
     for key, value in pairs:
@@ -645,6 +875,9 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input", required=True)
     parser.add_argument("--require-ready", action="store_true")
+    parser.add_argument("--completion-contract")
+    parser.add_argument("--completion-contract-sha256")
+    parser.add_argument("--completion-input-sha256")
     parser.add_argument("--handoff", action="store_true", help="Private advisory integration record")
     parser.add_argument("--expected-source-revision")
     parser.add_argument("--expected-objective-sha256")
@@ -657,6 +890,19 @@ def main(argv=None):
                         help="Exit nonzero unless local Git HEAD and all mapped source bytes match")
     args = parser.parse_args(argv)
     try:
+        if args.completion_contract:
+            need(not (args.source_root or args.source_map or args.require_source_bound or
+                      args.impact_root or args.handoff or args.require_ready or
+                      args.expected_source_revision or args.expected_objective_sha256),
+                 "completion: separate pinned composition mode")
+            contract=ci_cost_model.read_bound_json(args.completion_contract,args.completion_contract_sha256)
+            data=ci_cost_model.read_bound_json(args.input,args.completion_input_sha256)
+            report=completion(data,contract)
+            print(json.dumps(dict(report,contract_sha256=args.completion_contract_sha256,
+                input_sha256=args.completion_input_sha256),indent=2,sort_keys=True,allow_nan=False))
+            return 3 if report["status"]=="HOLD" else 0
+        need(not (args.completion_contract_sha256 or args.completion_input_sha256),
+             "completion: contract path required")
         need(bool(args.source_root)==bool(args.source_map),
              "source root and map must be provided together")
         data=load(args.input)

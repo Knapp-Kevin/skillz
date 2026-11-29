@@ -631,3 +631,6 @@ The proposal must be executable without another generic planning round.
 Use ADVANCE for the next authorized engineering action; this is a
 recommendation, not delegated permission to mutate.
 
+
+
+For full empirical transfer, execute the pinned completion replay in components/outcome-readiness.md after individual controls and outcome collection. A missing or mismatched canonical control, known objective, or cross-control identity HOLDs the full profile; an advisory reconciliation never authorizes cutover or actual completion. Preserve external acceptance gates and the first unresolved action.

@@ -130,3 +130,6 @@ evidence. The next step is the first applicable unmet acceptance predicate,
 not the next arbitrary optimization. A missing tool uses equivalent manual
 predicates with NOT_RUN, never a green synthetic receipt. Keep all
 provider-specific facts and dated assumptions explicit.
+
+
+The [full empirical transfer completion replay](outcome-readiness.md#full-empirical-transfer-completion-replay) now recomputes the fixed FR/AS control roster and checks independent contract pins, cross-control source/scope/identity and known obligation consistency. It is a declared-evidence reconciliation gate, never actual completion. Do not skip independent external acceptance or confuse a synthetic acceptance case with a native consumer outcome.
