@@ -1033,7 +1033,7 @@
       "provenance_path": "registry/skills/local-skills/ci-guard.yaml",
       "verification_path": "registry/verification/local-skills/ci-guard.yaml",
       "skill_blob_sha": "ccb98755b62571bc7a70e6f576f611073e372c75",
-      "package_tree_sha": "1046fcf5218204579f0c1ee8080844ac46f7a2cb",
+      "package_tree_sha": "ad0b05622484f3a4e1bccb0c1e4e4d1cb4f72703",
       "package_file_count": 60,
       "review_status": "needs-re-review",
       "review_score": "NOT_ASSESSED_UPDATED_SOURCE",
@@ -1047,7 +1047,7 @@
         "software-engineering/maintenance"
       ],
       "capability_mapping_ref": "docs/reviews/2026-11-20-ci-guard-v1-3-classification-budget-review.md",
-      "review_note": "Bounded whole-list transient recovery and adjacent-attempt retained job identity checks in existing host reconciler; exact-head qualification pending, no provider execution or billing claim.",
+      "review_note": "Digest-bound independent enumeration and resource reservation reconciliation in canonical native partition mode; exact-head qualification pending; actual inventory provenance, runtime isolation and consumer benefit remain unverified.",
       "previous_reviewed_skill_blob_sha": "a98f04ad42fedec08d316605ba7d390c7de3b5f1",
       "previous_reviewed_package_tree_sha": "950bf5db6b9740bdd3fa92721ffb5a8a0fb9c258",
       "source_pr": "https://github.com/Knapp-Kevin/skillz/pull/854"

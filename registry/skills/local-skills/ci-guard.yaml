@@ -1,4 +1,4 @@
-current_change_note: "Bounded whole-list transient recovery and adjacent-attempt retained job identity checks in existing host reconciler; exact-head qualification pending, no provider execution or billing claim."
+current_change_note: "Digest-bound independent enumeration and resource reservation reconciliation in canonical native partition mode; exact-head qualification pending; actual inventory provenance, runtime isolation and consumer benefit remain unverified."
 schema_version: 1
 skill_name: ci-guard
 display_name: "CI Guard"
@@ -21,7 +21,7 @@ review_status: needs-re-review
 dependency_status: standalone-optional-python-stdlib-git-and-trusted-consumer-checks
 dependencies: "60-file first-party MIT CI Guard package; optional stdlib source/scenario, overlap, self-repair and strategy-fit diagnostics and advisory prequalification readiness. Unverified semantics HOLD."
 content_blob_sha: ccb98755b62571bc7a70e6f576f611073e372c75
-complete_package_tree_sha: 1046fcf5218204579f0c1ee8080844ac46f7a2cb
+complete_package_tree_sha: ad0b05622484f3a4e1bccb0c1e4e4d1cb4f72703
 historical_origin_status: "Independently authored original first-party method; no historical external skill imported"
 rights_resolution: "MIT for original material only; no other source rights claimed"
 import_eligibility: review-required

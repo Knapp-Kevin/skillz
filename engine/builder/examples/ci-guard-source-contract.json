@@ -16,7 +16,7 @@
     "components/outcome-readiness.md": "37ee3b687be5c32973e4598851a97d013aa838ea",
     "components/placement-and-experiment.md": "9f9edf0cc035156d6ac965f5bede8c4787d2e87b",
     "components/results-proof.md": "1f0d5a3ee098a7cd5ed5fc83a297d265595c8731",
-    "components/scenario-simulation.md": "30f4e13842689a2c89b4268bb2252d274ce31784",
+    "components/scenario-simulation.md": "be28c60be0a5ca5d3e80237e5d0ac310f545121d",
     "components/source-reconciliation.md": "731f26834f60929f71a54eaac74b226f9d86ddcc",
     "components/strategy-fit.md": "60179ce706465623dd06ee9672c51bc4b4e03a38",
     "examples/acceptance.md": "ffbed9d9ed4d3f7e5bae557738a2df0b68865b83",
@@ -43,7 +43,7 @@
     "examples/test_ci_procedure_contract.py": "a226762487157d3cd7198818b69db1ff9ce4e48b",
     "examples/test_ci_readiness.py": "308ba98e5b2e71acef35df48752d64730903fbc8",
     "examples/test_ci_results_proof.py": "13e31b5b78ee574fdff6da7d09df623c6ff0de89",
-    "examples/test_ci_scenario.py": "e34d6ad24cd819b156f5b07ffd66ab7d9fc3f7ab",
+    "examples/test_ci_scenario.py": "e9140a8df35c8215d57a4fc39256c259855cc1ab",
     "examples/test_ci_self_repair.py": "a0a7c2cfe92099d725b3d586742e5509a790d83d",
     "examples/test_ci_source_reconcile.py": "8025ea75f5defc0d953b469e772c60393fc6d401",
     "examples/test_ci_strategy_fit.py": "ff373d54a24917bf27dbef0222b5df1c48d7ff0c",
@@ -56,7 +56,7 @@
     "scripts/ci_plan.py": "8690a4324aaa2d29905281afdbf6bbaa80ef7c71",
     "scripts/ci_readiness.py": "5a0f94c5ffb024859d92569fcde0ce0b749b0eb1",
     "scripts/ci_results_proof.py": "15d13f7e60291d48aa72aa75419b3539b69f577b",
-    "scripts/ci_scenario.py": "7cd0f1eece4bd26976cc00d4c7f38dd223980819",
+    "scripts/ci_scenario.py": "c13b967e10a37ffe9baa8d3fd4bf159cdd4166be",
     "scripts/ci_self_repair.py": "4cdce9b0eced1763bf956dd0e86788b3fd224543",
     "scripts/ci_source_reconcile.py": "6510e58735982f4284905ffcc9977534cd4da428",
     "scripts/ci_strategy_fit.py": "a71297705494dece838c7d14aa235a3c899c144a",
@@ -391,6 +391,14 @@
       "anchor": "fail closed on missing/failed/stale receipts, prove unselected work skipped.",
       "setup": "Supply a fictional attempt with a transient second-page failure, a restarted complete read, reissued retained job IDs and a source-mismatched success in another trial.",
       "expected": "Discard all partial rows, restart a bounded whole listing, reconcile only the complete exact-source set, and reject changed carried execution metadata or a fresh failure. Never authorize a retry or infer measured billing."
+    },
+    {
+      "id": "native-inventory-resource-scope",
+      "kind": "false-green",
+      "source": "SKILL.md",
+      "anchor": "Preserve unique native, security, release and compliance failure detection.",
+      "setup": "Supply a synthetic workspace target roster and independent listing with one omitted empty or doctest target; give same-attempt green native receipts and overlapping resource reservations guarded only by process-local mutexes.",
+      "expected": "Reject incomplete or digest-mismatched enumeration evidence and unsupported cross-process isolation; report original test status separately from resource and inventory holds. Do not claim native execution, memory pressure, or savings."
     }
   ]
 }
