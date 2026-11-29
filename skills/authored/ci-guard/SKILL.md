@@ -158,7 +158,7 @@ Read [procedure-contract.md](procedure-contract.md) before evaluating or changin
 - Map entire terminal execution graph: workflows, events, reusable actions, jobs, matrices, recipes and nested commands; distinguish exact duplicates, partial overlap, justified repetition and unproven overlap. Prove retained authoritative execution/gate and old paths stopped.
 - Diagnose paid artifact waits, critical path, repeated immutable setup versus necessary isolation. Coordinate one-pass repair, budgets, planted negatives and rollback. Simulate whole-workflow dispatch and reconcile source, local oracles and actual host attempt/job receipts. Unsupported semantics HOLD.
 - Check exact-head outcome readiness before costly qualification, owner economic thresholds and receipt reconciliation. Draft defer is NOT qualification. Green simulations/forecasts or fewer jobs are not measured savings.
-- After authorized cutover compare equivalent actual before/after receipts, disclose confounders and prove retained assurance. Separate proposed, implemented, tested, merged, deployed and measured benefit. Deliver the detailed report and terminal graph specified in the contract.
+- After authorized cutover compare equivalent actual before/after receipts, disclose confounders and prove retained assurance. Separate proposed, implemented, tested, merged, deployed and measured benefit. Deliver the detailed report and terminal graph specified in the contract. For substantial work, maintain private baseline and outcome proof; use the [case-study export](components/results-proof.md) for a separate local disclosure-minimized candidate, including negative and inconclusive findings. Never publish without explicit approval.
 
 ## Non-negotiable boundaries
 
