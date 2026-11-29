@@ -39,7 +39,7 @@
     "examples/test_ci_host_reconcile.py": "00ed8ca11c11505b8ba204c7a37a47eb8ceeed3d",
     "examples/test_ci_matched_strategy.py": "28269d7bf57931c9172ec3aad3668427f2142486",
     "examples/test_ci_overlap.py": "e4e79ff97923da77c3264bd2c9b306c8cbebaf02",
-    "examples/test_ci_plan.py": "57f0b6867f81035fb0fcbd0d8019b9582e747bda",
+    "examples/test_ci_plan.py": "924185039a48640e383a0f8a83b50dff3480a224",
     "examples/test_ci_procedure_contract.py": "a226762487157d3cd7198818b69db1ff9ce4e48b",
     "examples/test_ci_readiness.py": "7cff917f2a300a951ec2a5af48d5a0294ac3aceb",
     "examples/test_ci_results_proof.py": "4860ff96ea415d91d357823ebb392f344a32cbc1",

@@ -8,7 +8,7 @@ copyright_holder: Kevin Knapp
 local_path: skills/authored/ci-guard/SKILL.md
 fingerprint_algorithm: git-blob-sha1
 content_blob_sha: 6785ce57b68fda3eaaa3b92a5ea068c4de214248
-complete_package_tree_sha: e05fb7fb49b91fbd6e47e2e2fa9d3bb022d54b5d
+complete_package_tree_sha: 07d0adbe3a52aefb4f72324da1cad2a704b22ffa
 characterized_at: "2026-11-20"
 reviewed_at: "2026-11-22"
 verification_status: needs-re-review

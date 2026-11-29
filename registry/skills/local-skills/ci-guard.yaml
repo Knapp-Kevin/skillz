@@ -21,7 +21,7 @@ review_status: needs-re-review
 dependency_status: standalone-optional-python-stdlib-git-and-trusted-consumer-checks
 dependencies: "60-file first-party MIT CI Guard package; optional stdlib source/scenario, overlap, self-repair and strategy-fit diagnostics and advisory prequalification readiness. Unverified semantics HOLD."
 content_blob_sha: 6785ce57b68fda3eaaa3b92a5ea068c4de214248
-complete_package_tree_sha: e05fb7fb49b91fbd6e47e2e2fa9d3bb022d54b5d
+complete_package_tree_sha: 07d0adbe3a52aefb4f72324da1cad2a704b22ffa
 historical_origin_status: "Independently authored original first-party method; no historical external skill imported"
 rights_resolution: "MIT for original material only; no other source rights claimed"
 import_eligibility: review-required

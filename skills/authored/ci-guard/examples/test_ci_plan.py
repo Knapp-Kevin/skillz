@@ -258,8 +258,6 @@ class PlanTests(unittest.TestCase):
             self.assertTrue(doc['groups']['docs'])
 
 
-if __name__=='__main__':
-    unittest.main(verbosity=2)
 
 class ExecutionTests(unittest.TestCase):
     def test_actual_commands_execute_in_dependency_order_and_are_qualified(self):
@@ -588,3 +586,7 @@ class DocumentationTransferTests(unittest.TestCase):
             self.assertEqual(result["merge_base"],base)
             self.assertEqual(result["obligations"],["docs-links","trust-policy"])
             # The caller must still independently verify anchor freshness and custody.
+
+
+if __name__=='__main__':
+    unittest.main(verbosity=2)
