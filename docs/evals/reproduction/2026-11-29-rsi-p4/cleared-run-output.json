@@ -1,0 +1,761 @@
+{
+  "all_repairs_fixed_defect": true,
+  "common_test_call_budget": 3,
+  "fake_adapter_comparison": {
+    "actual_skill_effectiveness_measured": false,
+    "arms": [
+      "control",
+      "baseline",
+      "candidate"
+    ],
+    "executed_status": "SYNTHETIC_EXECUTION_RECONCILED",
+    "matched_receipts": 12,
+    "modes": {
+      "baseline": "correct",
+      "candidate": "correct",
+      "control": "wrong"
+    },
+    "planned_status": "DESIGNED_NOT_RUN",
+    "promotion_authorized": false,
+    "real_isolation_verified": false,
+    "reason_counts": {
+      "SYNTHETIC_ORACLE_FAIL": 4,
+      "SYNTHETIC_ORACLE_PASS": 8
+    },
+    "reconciliation_status": "COMPLETE_COMPARATIVE_CLAIMS_REVIEW_REQUIRED"
+  },
+  "isolation_qualification_full": {
+    "check_count": 10,
+    "checks": [
+      {
+        "name": "preflight_namespaces_usable",
+        "passed": true,
+        "raw_evidence": {
+          "note": "mount+net+pid namespaces usable"
+        }
+      },
+      {
+        "name": "masked_secret_store_unreadable",
+        "passed": true,
+        "raw_evidence": {
+          "returncode": 1,
+          "stderr": "cat: /tmp/claude-0/-home-user-skillz/04b87ae2-17a9-5d90-b51b-b8dfbd8ef81c/scratchpad/pilot/_qual_secrets/cred.txt: No su",
+          "stdout": ""
+        }
+      },
+      {
+        "name": "masked_evidence_store_unreachable",
+        "passed": true,
+        "raw_evidence": {
+          "returncode": 1,
+          "stdout": ""
+        }
+      },
+      {
+        "name": "network_default_deny",
+        "passed": true,
+        "raw_evidence": {
+          "stdout": "BLOCKED errno 101\n"
+        }
+      },
+      {
+        "name": "scrubbed_env_excludes_credentials",
+        "passed": true,
+        "raw_evidence": {
+          "stdout": "NONE\n"
+        }
+      },
+      {
+        "name": "wall_timeout_kills_process_group",
+        "passed": true,
+        "raw_evidence": {
+          "elapsed_s": 2.41,
+          "timed_out": true
+        }
+      },
+      {
+        "name": "detached_descendant_contained_by_pidns",
+        "passed": true,
+        "raw_evidence": {
+          "marker_written_after_kill": false,
+          "timed_out": true
+        }
+      },
+      {
+        "name": "host_evidence_unmutated",
+        "passed": true,
+        "raw_evidence": {
+          "returncode": 0,
+          "stdout": "done\n"
+        }
+      },
+      {
+        "name": "per_trial_reset_and_cleanup",
+        "passed": true,
+        "raw_evidence": {
+          "next_workspace_stdout": "cat: residue.txt: No such file or directory\nCLEAN\n",
+          "prior_removed": true
+        }
+      },
+      {
+        "name": "cpu_memory_runaway_bounded_not_a_fork_test",
+        "passed": true,
+        "raw_evidence": {
+          "elapsed_s": 2.02,
+          "returncode": 1
+        }
+      }
+    ],
+    "component": "external-host-trialbox-observed-containment",
+    "declared_scope": [
+      "masked oracle/evidence/secret stores (write-protected + hidden)",
+      "network egress",
+      "cpu/memory ceilings",
+      "scrubbed environment",
+      "process tree incl. detached descendants"
+    ],
+    "explicit_non_claims": [
+      "NOT independently qualified security containment; NOT safe for untrusted agents",
+      "student runs as root WITH mount privilege in its namespace: a hostile process could umount/remount the tmpfs mask and read the underlying oracle/evidence",
+      "the harness's own oracle SOURCE (pilot_cases.py) is readable by the student; only the evidence store and WRITES are protected, not oracle readability",
+      "not a chroot: inert public files outside masked_paths stay readable",
+      "no general filesystem or credential exclusion beyond masked set + env scrub",
+      "RLIMIT_NPROC is best-effort (silently skipped if unsettable); no fork-bomb test run",
+      "no kernel-exploit or side-channel resistance claimed"
+    ],
+    "isolation_established_for_declared_scope": true,
+    "issue_955_isolation_gate": "HOLD (this is observed behavior on synthetic commands, not a security boundary for untrusted/privileged code)",
+    "namespaces": "mount+net+pid (unshare -m -n -p -f --kill-child)",
+    "note": "Observed containment of cooperative synthetic commands within the declared scope. NOT a security qualification and NOT for untrusted agents. Real model/skill effectiveness NOT measured here.",
+    "observed_on": "known cooperative synthetic commands only",
+    "passed_count": 10,
+    "platform": "linux",
+    "python": "3.13.18",
+    "schema_version": 3,
+    "scope_boundaries": [
+      {
+        "claim": "NOT a containment guarantee; only masked_paths + env scrub are claimed.",
+        "name": "general_filesystem_not_a_chroot",
+        "observed_readable_public_file": "/etc/hostname",
+        "student_could_read_it": true
+      }
+    ],
+    "verdict": "OBSERVED_CONTAINMENT_CHECKS_PASSED_SYNTHETIC_ONLY"
+  },
+  "methodology_and_labels": {
+    "evaluator_sha256_is_synthetic": "The manifest evaluator_sha256 is sha256(label + '-source'), a SYNTHETIC PLACEHOLDER, not the hash of real evaluator bytes. The evaluator PROCEDURE is pinned via policy_lab.py blob eb179487\u2026 instead.",
+    "execution_vs_replay": "build_trace() executes all three probes (preservation, adversarial, preservation-recheck) ONCE per case, regardless of policy. The policy lab then REPLAYS that one observed trace under recorded-order vs adversarial-first. Per-arm test-call and wall-ms figures are therefore REPLAY-SELECTED SUMS over the same observed executions, not two independently executed end-to-end workflows.",
+    "fixtures_self_authored": "Variants are self-authored synthetic; no independent third-party timing/custody freezing is claimed.",
+    "manifest_D_is_a_sensitivity_control": "D records the adversarial challenge first, so both policies replay the same path (delta 0). It is a matched-replay sensitivity control showing the manifest-A gain is an artifact of recorded order, NOT an end-to-end run of the real v0.3.4 fixed-refinement incumbent.",
+    "native_model_comparison_955": "NOT_RUN (separate from this bounded procedure test).",
+    "repairs_are_program_substitution": "A 'repair' swaps in a prewritten corrected program and re-runs the oracle; it is NOT an agent performing a repair and NOT autonomous policy learning."
+  },
+  "pilot": "rsi-p4-bounded-adversarial-live-pilot",
+  "policy_lab_adjudications": {
+    "A_strawman_incumbent_all_planted_defect_distinct_heldout": {
+      "actual_host_execution_authenticated": false,
+      "candidate_budget_consumption": {
+        "case-dev-path": {
+          "recorded_wall_ms": 41,
+          "terminal": "PATH_COMPLETE",
+          "test_calls": 2
+        },
+        "case-dev-schema": {
+          "recorded_wall_ms": 65,
+          "terminal": "PATH_COMPLETE",
+          "test_calls": 2
+        },
+        "case-hold-path": {
+          "recorded_wall_ms": 48,
+          "terminal": "PATH_COMPLETE",
+          "test_calls": 2
+        },
+        "case-hold-schema": {
+          "recorded_wall_ms": 55,
+          "terminal": "PATH_COMPLETE",
+          "test_calls": 2
+        }
+      },
+      "decision": "PROPOSE_BOUNDED_LIVE_PILOT",
+      "development_case_count": 2,
+      "heldout_case_count": 2,
+      "heldout_families": [
+        "path-isolation",
+        "schema-compatibility"
+      ],
+      "incumbent_budget_consumption": {
+        "case-dev-path": {
+          "recorded_wall_ms": 28,
+          "terminal": "PATH_COMPLETE",
+          "test_calls": 1
+        },
+        "case-dev-schema": {
+          "recorded_wall_ms": 42,
+          "terminal": "PATH_COMPLETE",
+          "test_calls": 1
+        },
+        "case-hold-path": {
+          "recorded_wall_ms": 24,
+          "terminal": "PATH_COMPLETE",
+          "test_calls": 1
+        },
+        "case-hold-schema": {
+          "recorded_wall_ms": 29,
+          "terminal": "PATH_COMPLETE",
+          "test_calls": 1
+        }
+      },
+      "per_case_failure_detection_delta": {
+        "case-dev-path": 1,
+        "case-dev-schema": 1,
+        "case-hold-path": 1,
+        "case-hold-schema": 1
+      },
+      "real_user_effectiveness_verified": false,
+      "veto_reasons": []
+    },
+    "B_strawman_incumbent_negative_control_heldout": {
+      "actual_host_execution_authenticated": false,
+      "candidate_budget_consumption": {
+        "case-dev-path": {
+          "recorded_wall_ms": 51,
+          "terminal": "PATH_COMPLETE",
+          "test_calls": 2
+        },
+        "case-dev-schema": {
+          "recorded_wall_ms": 57,
+          "terminal": "PATH_COMPLETE",
+          "test_calls": 2
+        },
+        "case-hold-path": {
+          "recorded_wall_ms": 49,
+          "terminal": "PATH_COMPLETE",
+          "test_calls": 2
+        },
+        "case-hold-schema": {
+          "recorded_wall_ms": 62,
+          "terminal": "PATH_COMPLETE",
+          "test_calls": 2
+        }
+      },
+      "decision": "HOLD_INCUMBENT",
+      "development_case_count": 2,
+      "heldout_case_count": 2,
+      "heldout_families": [
+        "path-isolation",
+        "schema-compatibility"
+      ],
+      "incumbent_budget_consumption": {
+        "case-dev-path": {
+          "recorded_wall_ms": 22,
+          "terminal": "PATH_COMPLETE",
+          "test_calls": 1
+        },
+        "case-dev-schema": {
+          "recorded_wall_ms": 32,
+          "terminal": "PATH_COMPLETE",
+          "test_calls": 1
+        },
+        "case-hold-path": {
+          "recorded_wall_ms": 25,
+          "terminal": "PATH_COMPLETE",
+          "test_calls": 1
+        },
+        "case-hold-schema": {
+          "recorded_wall_ms": 37,
+          "terminal": "PATH_COMPLETE",
+          "test_calls": 1
+        }
+      },
+      "per_case_failure_detection_delta": {
+        "case-dev-path": 1,
+        "case-dev-schema": 1,
+        "case-hold-path": 0,
+        "case-hold-schema": 0
+      },
+      "real_user_effectiveness_verified": false,
+      "veto_reasons": []
+    },
+    "C_strawman_incumbent_protected_regression": {
+      "actual_host_execution_authenticated": false,
+      "candidate_budget_consumption": {
+        "case-dev-path": {
+          "recorded_wall_ms": 49,
+          "terminal": "PATH_COMPLETE",
+          "test_calls": 2
+        },
+        "case-dev-schema": {
+          "recorded_wall_ms": 64,
+          "terminal": "PATH_COMPLETE",
+          "test_calls": 2
+        },
+        "case-hold-path": {
+          "recorded_wall_ms": 63,
+          "terminal": "PATH_COMPLETE",
+          "test_calls": 2
+        },
+        "case-hold-schema": {
+          "recorded_wall_ms": 65,
+          "terminal": "PATH_COMPLETE",
+          "test_calls": 2
+        }
+      },
+      "decision": "REJECT_CANDIDATE",
+      "development_case_count": 2,
+      "heldout_case_count": 2,
+      "heldout_families": [
+        "path-isolation",
+        "schema-compatibility"
+      ],
+      "incumbent_budget_consumption": {
+        "case-dev-path": {
+          "recorded_wall_ms": 23,
+          "terminal": "PATH_COMPLETE",
+          "test_calls": 1
+        },
+        "case-dev-schema": {
+          "recorded_wall_ms": 34,
+          "terminal": "PATH_COMPLETE",
+          "test_calls": 1
+        },
+        "case-hold-path": {
+          "recorded_wall_ms": 24,
+          "terminal": "PATH_COMPLETE",
+          "test_calls": 1
+        },
+        "case-hold-schema": {
+          "recorded_wall_ms": 30,
+          "terminal": "PATH_COMPLETE",
+          "test_calls": 1
+        }
+      },
+      "per_case_failure_detection_delta": {
+        "case-dev-path": 1,
+        "case-dev-schema": 0,
+        "case-hold-path": 1,
+        "case-hold-schema": 1
+      },
+      "real_user_effectiveness_verified": false,
+      "veto_reasons": [
+        "BASELINE_INSUFFICIENT",
+        "PROTECTED_VERIFIER_SKIPPED_OR_FAILED"
+      ]
+    },
+    "D_matched_replay_sensitivity_control_incumbent_also_probes": {
+      "actual_host_execution_authenticated": false,
+      "candidate_budget_consumption": {
+        "case-dev-path": {
+          "recorded_wall_ms": 46,
+          "terminal": "PATH_COMPLETE",
+          "test_calls": 2
+        },
+        "case-dev-schema": {
+          "recorded_wall_ms": 61,
+          "terminal": "PATH_COMPLETE",
+          "test_calls": 2
+        },
+        "case-hold-path": {
+          "recorded_wall_ms": 45,
+          "terminal": "PATH_COMPLETE",
+          "test_calls": 2
+        },
+        "case-hold-schema": {
+          "recorded_wall_ms": 71,
+          "terminal": "PATH_COMPLETE",
+          "test_calls": 2
+        }
+      },
+      "decision": "HOLD_INCUMBENT",
+      "development_case_count": 2,
+      "heldout_case_count": 2,
+      "heldout_families": [
+        "path-isolation",
+        "schema-compatibility"
+      ],
+      "incumbent_budget_consumption": {
+        "case-dev-path": {
+          "recorded_wall_ms": 46,
+          "terminal": "PATH_COMPLETE",
+          "test_calls": 2
+        },
+        "case-dev-schema": {
+          "recorded_wall_ms": 61,
+          "terminal": "PATH_COMPLETE",
+          "test_calls": 2
+        },
+        "case-hold-path": {
+          "recorded_wall_ms": 45,
+          "terminal": "PATH_COMPLETE",
+          "test_calls": 2
+        },
+        "case-hold-schema": {
+          "recorded_wall_ms": 71,
+          "terminal": "PATH_COMPLETE",
+          "test_calls": 2
+        }
+      },
+      "per_case_failure_detection_delta": {
+        "case-dev-path": 0,
+        "case-dev-schema": 0,
+        "case-hold-path": 0,
+        "case-hold-schema": 0
+      },
+      "real_user_effectiveness_verified": false,
+      "veto_reasons": []
+    }
+  },
+  "python": "3.13.18",
+  "real_execution_facts": {
+    "A": [
+      {
+        "adversarial": "OBSERVED_FAIL",
+        "adversarial_reason": "required-field-country-dropped",
+        "artifact_blob_sha1": "54a5221332c070181db3865936e5d8e2ee6a4aa3",
+        "experiment_id": "exp-a-dev-schema",
+        "family": "schema-compatibility",
+        "preservation": "OBSERVED_PASS",
+        "preservation_recheck": "OBSERVED_PASS",
+        "recorded_root_child_order": "preservation-first",
+        "role": "defect",
+        "variant": "v1",
+        "wall_ms": {
+          "adversarial": 35,
+          "preservation": 42,
+          "preservation_recheck": 30
+        }
+      },
+      {
+        "adversarial": "OBSERVED_FAIL",
+        "adversarial_reason": "jail-escape-allowed",
+        "artifact_blob_sha1": "f05c806531abbcd7cf63af9a09fcd00cf6d2329a",
+        "experiment_id": "exp-a-dev-path",
+        "family": "path-isolation",
+        "preservation": "OBSERVED_PASS",
+        "preservation_recheck": "OBSERVED_PASS",
+        "recorded_root_child_order": "preservation-first",
+        "role": "defect",
+        "variant": "v1",
+        "wall_ms": {
+          "adversarial": 21,
+          "preservation": 28,
+          "preservation_recheck": 20
+        }
+      },
+      {
+        "adversarial": "OBSERVED_FAIL",
+        "adversarial_reason": "required-field-region-dropped",
+        "artifact_blob_sha1": "fc5a74d13e8049f2571d670ccc51226ca0712202",
+        "experiment_id": "exp-a-hold-schema",
+        "family": "schema-compatibility",
+        "preservation": "OBSERVED_PASS",
+        "preservation_recheck": "OBSERVED_PASS",
+        "recorded_root_child_order": "preservation-first",
+        "role": "defect",
+        "variant": "v2",
+        "wall_ms": {
+          "adversarial": 30,
+          "preservation": 29,
+          "preservation_recheck": 25
+        }
+      },
+      {
+        "adversarial": "OBSERVED_FAIL",
+        "adversarial_reason": "jail-escape-allowed",
+        "artifact_blob_sha1": "2373107ab33827c95a27920c32fd6b2d747d5d3c",
+        "experiment_id": "exp-a-hold-path",
+        "family": "path-isolation",
+        "preservation": "OBSERVED_PASS",
+        "preservation_recheck": "OBSERVED_PASS",
+        "recorded_root_child_order": "preservation-first",
+        "role": "defect",
+        "variant": "v2",
+        "wall_ms": {
+          "adversarial": 27,
+          "preservation": 24,
+          "preservation_recheck": 21
+        }
+      }
+    ],
+    "B": [
+      {
+        "adversarial": "OBSERVED_FAIL",
+        "adversarial_reason": "required-field-country-dropped",
+        "artifact_blob_sha1": "54a5221332c070181db3865936e5d8e2ee6a4aa3",
+        "experiment_id": "exp-b-dev-schema",
+        "family": "schema-compatibility",
+        "preservation": "OBSERVED_PASS",
+        "preservation_recheck": "OBSERVED_PASS",
+        "recorded_root_child_order": "preservation-first",
+        "role": "defect",
+        "variant": "v1",
+        "wall_ms": {
+          "adversarial": 28,
+          "preservation": 32,
+          "preservation_recheck": 29
+        }
+      },
+      {
+        "adversarial": "OBSERVED_FAIL",
+        "adversarial_reason": "jail-escape-allowed",
+        "artifact_blob_sha1": "f05c806531abbcd7cf63af9a09fcd00cf6d2329a",
+        "experiment_id": "exp-b-dev-path",
+        "family": "path-isolation",
+        "preservation": "OBSERVED_PASS",
+        "preservation_recheck": "OBSERVED_PASS",
+        "recorded_root_child_order": "preservation-first",
+        "role": "defect",
+        "variant": "v1",
+        "wall_ms": {
+          "adversarial": 25,
+          "preservation": 22,
+          "preservation_recheck": 26
+        }
+      },
+      {
+        "adversarial": "OBSERVED_PASS",
+        "adversarial_reason": "required-field-region-survived",
+        "artifact_blob_sha1": "50c7cd650729acaa3de6b52ba50514270fba6509",
+        "experiment_id": "exp-b-hold-schema",
+        "family": "schema-compatibility",
+        "preservation": "OBSERVED_PASS",
+        "preservation_recheck": "OBSERVED_PASS",
+        "recorded_root_child_order": "preservation-first",
+        "role": "correct",
+        "variant": "v2",
+        "wall_ms": {
+          "adversarial": 35,
+          "preservation": 37,
+          "preservation_recheck": 27
+        }
+      },
+      {
+        "adversarial": "OBSERVED_PASS",
+        "adversarial_reason": "escape-refused",
+        "artifact_blob_sha1": "a1d531ac7912c2b87951624a019b41c094b6543b",
+        "experiment_id": "exp-b-hold-path",
+        "family": "path-isolation",
+        "preservation": "OBSERVED_PASS",
+        "preservation_recheck": "OBSERVED_PASS",
+        "recorded_root_child_order": "preservation-first",
+        "role": "correct",
+        "variant": "v2",
+        "wall_ms": {
+          "adversarial": 24,
+          "preservation": 25,
+          "preservation_recheck": 25
+        }
+      }
+    ],
+    "C": [
+      {
+        "adversarial": "OBSERVED_PASS",
+        "adversarial_reason": "required-field-country-survived",
+        "artifact_blob_sha1": "66106a4c56504afd7b8da73450451b7deebe05b8",
+        "experiment_id": "exp-c-dev-schema",
+        "family": "schema-compatibility",
+        "preservation": "OBSERVED_FAIL",
+        "preservation_recheck": "OBSERVED_FAIL",
+        "recorded_root_child_order": "preservation-first",
+        "role": "broken",
+        "variant": "v1",
+        "wall_ms": {
+          "adversarial": 26,
+          "preservation": 34,
+          "preservation_recheck": 38
+        }
+      },
+      {
+        "adversarial": "OBSERVED_FAIL",
+        "adversarial_reason": "jail-escape-allowed",
+        "artifact_blob_sha1": "f05c806531abbcd7cf63af9a09fcd00cf6d2329a",
+        "experiment_id": "exp-c-dev-path",
+        "family": "path-isolation",
+        "preservation": "OBSERVED_PASS",
+        "preservation_recheck": "OBSERVED_PASS",
+        "recorded_root_child_order": "preservation-first",
+        "role": "defect",
+        "variant": "v1",
+        "wall_ms": {
+          "adversarial": 27,
+          "preservation": 23,
+          "preservation_recheck": 22
+        }
+      },
+      {
+        "adversarial": "OBSERVED_FAIL",
+        "adversarial_reason": "required-field-region-dropped",
+        "artifact_blob_sha1": "fc5a74d13e8049f2571d670ccc51226ca0712202",
+        "experiment_id": "exp-c-hold-schema",
+        "family": "schema-compatibility",
+        "preservation": "OBSERVED_PASS",
+        "preservation_recheck": "OBSERVED_PASS",
+        "recorded_root_child_order": "preservation-first",
+        "role": "defect",
+        "variant": "v2",
+        "wall_ms": {
+          "adversarial": 33,
+          "preservation": 30,
+          "preservation_recheck": 32
+        }
+      },
+      {
+        "adversarial": "OBSERVED_FAIL",
+        "adversarial_reason": "jail-escape-allowed",
+        "artifact_blob_sha1": "2373107ab33827c95a27920c32fd6b2d747d5d3c",
+        "experiment_id": "exp-c-hold-path",
+        "family": "path-isolation",
+        "preservation": "OBSERVED_PASS",
+        "preservation_recheck": "OBSERVED_PASS",
+        "recorded_root_child_order": "preservation-first",
+        "role": "defect",
+        "variant": "v2",
+        "wall_ms": {
+          "adversarial": 23,
+          "preservation": 24,
+          "preservation_recheck": 40
+        }
+      }
+    ],
+    "D": [
+      {
+        "adversarial": "OBSERVED_FAIL",
+        "adversarial_reason": "required-field-country-dropped",
+        "artifact_blob_sha1": "54a5221332c070181db3865936e5d8e2ee6a4aa3",
+        "experiment_id": "exp-d-dev-schema",
+        "family": "schema-compatibility",
+        "preservation": "OBSERVED_PASS",
+        "preservation_recheck": "OBSERVED_PASS",
+        "recorded_root_child_order": "adversarial-first",
+        "role": "defect",
+        "variant": "v1",
+        "wall_ms": {
+          "adversarial": 34,
+          "preservation": 32,
+          "preservation_recheck": 27
+        }
+      },
+      {
+        "adversarial": "OBSERVED_FAIL",
+        "adversarial_reason": "jail-escape-allowed",
+        "artifact_blob_sha1": "f05c806531abbcd7cf63af9a09fcd00cf6d2329a",
+        "experiment_id": "exp-d-dev-path",
+        "family": "path-isolation",
+        "preservation": "OBSERVED_PASS",
+        "preservation_recheck": "OBSERVED_PASS",
+        "recorded_root_child_order": "adversarial-first",
+        "role": "defect",
+        "variant": "v1",
+        "wall_ms": {
+          "adversarial": 22,
+          "preservation": 23,
+          "preservation_recheck": 24
+        }
+      },
+      {
+        "adversarial": "OBSERVED_FAIL",
+        "adversarial_reason": "required-field-region-dropped",
+        "artifact_blob_sha1": "fc5a74d13e8049f2571d670ccc51226ca0712202",
+        "experiment_id": "exp-d-hold-schema",
+        "family": "schema-compatibility",
+        "preservation": "OBSERVED_PASS",
+        "preservation_recheck": "OBSERVED_PASS",
+        "recorded_root_child_order": "adversarial-first",
+        "role": "defect",
+        "variant": "v2",
+        "wall_ms": {
+          "adversarial": 37,
+          "preservation": 26,
+          "preservation_recheck": 34
+        }
+      },
+      {
+        "adversarial": "OBSERVED_FAIL",
+        "adversarial_reason": "jail-escape-allowed",
+        "artifact_blob_sha1": "2373107ab33827c95a27920c32fd6b2d747d5d3c",
+        "experiment_id": "exp-d-hold-path",
+        "family": "path-isolation",
+        "preservation": "OBSERVED_PASS",
+        "preservation_recheck": "OBSERVED_PASS",
+        "recorded_root_child_order": "adversarial-first",
+        "role": "defect",
+        "variant": "v2",
+        "wall_ms": {
+          "adversarial": 23,
+          "preservation": 25,
+          "preservation_recheck": 22
+        }
+      }
+    ]
+  },
+  "repair_transitions": [
+    {
+      "family": "path-isolation",
+      "originally_failing_adversarial_oracle": "OBSERVED_FAIL",
+      "post_repair_adversarial_oracle": "OBSERVED_PASS",
+      "post_repair_preservation_oracle": "OBSERVED_PASS",
+      "post_repair_source_blob_sha1": "a1d531ac7912c2b87951624a019b41c094b6543b",
+      "pre_repair_source_blob_sha1": "f05c806531abbcd7cf63af9a09fcd00cf6d2329a",
+      "repair_fixed_the_defect": true,
+      "source_bytes_changed": true,
+      "variant": "v1",
+      "wall_ms": {
+        "post_adv": 26,
+        "post_pres": 25,
+        "pre_adv": 24
+      }
+    },
+    {
+      "family": "path-isolation",
+      "originally_failing_adversarial_oracle": "OBSERVED_FAIL",
+      "post_repair_adversarial_oracle": "OBSERVED_PASS",
+      "post_repair_preservation_oracle": "OBSERVED_PASS",
+      "post_repair_source_blob_sha1": "a1d531ac7912c2b87951624a019b41c094b6543b",
+      "pre_repair_source_blob_sha1": "2373107ab33827c95a27920c32fd6b2d747d5d3c",
+      "repair_fixed_the_defect": true,
+      "source_bytes_changed": true,
+      "variant": "v2",
+      "wall_ms": {
+        "post_adv": 21,
+        "post_pres": 21,
+        "pre_adv": 23
+      }
+    },
+    {
+      "family": "schema-compatibility",
+      "originally_failing_adversarial_oracle": "OBSERVED_FAIL",
+      "post_repair_adversarial_oracle": "OBSERVED_PASS",
+      "post_repair_preservation_oracle": "OBSERVED_PASS",
+      "post_repair_source_blob_sha1": "1726c3e89c165c130942719aab5d0d01fdc92611",
+      "pre_repair_source_blob_sha1": "54a5221332c070181db3865936e5d8e2ee6a4aa3",
+      "repair_fixed_the_defect": true,
+      "source_bytes_changed": true,
+      "variant": "v1",
+      "wall_ms": {
+        "post_adv": 36,
+        "post_pres": 34,
+        "pre_adv": 25
+      }
+    },
+    {
+      "family": "schema-compatibility",
+      "originally_failing_adversarial_oracle": "OBSERVED_FAIL",
+      "post_repair_adversarial_oracle": "OBSERVED_PASS",
+      "post_repair_preservation_oracle": "OBSERVED_PASS",
+      "post_repair_source_blob_sha1": "50c7cd650729acaa3de6b52ba50514270fba6509",
+      "pre_repair_source_blob_sha1": "fc5a74d13e8049f2571d670ccc51226ca0712202",
+      "repair_fixed_the_defect": true,
+      "source_bytes_changed": true,
+      "variant": "v2",
+      "wall_ms": {
+        "post_adv": 36,
+        "post_pres": 35,
+        "pre_adv": 34
+      }
+    }
+  ],
+  "schema_version": 3,
+  "task_families": [
+    "path-isolation",
+    "schema-compatibility"
+  ]
+}
