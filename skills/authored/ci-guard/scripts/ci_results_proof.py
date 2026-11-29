@@ -179,6 +179,7 @@ def report(data):
                     "provenance": evidence}
 
     aggregate = []
+    seen_runs = set()
     strict_checked = False
     source_mismatch = False
     invalid_pair = False
@@ -192,9 +193,10 @@ def report(data):
         old, new = summary(before), summary(after)
         same_inputs = all(before.get(k) == after.get(k)
                           for k in ("head", "scenario", "runner_profile", "cache_class"))
-        distinct = (before.get("run_id"), before.get("attempt")) != (
-            after.get("run_id"), after.get("attempt"))
-        check(distinct, "baseline and optimized are the same run attempt")
+        # Even directional and allocation-only reports need independent samples.
+        # A per-pair strict comparison cannot detect reuse across other pairs.
+        for run in (before, after):
+            strict.claim_independent_run(run, seen_runs)
         if not all(before.get(k) == after.get(k)
                    for k in ("scenario", "runner_profile", "cache_class")):
             invalid_pair = True

@@ -1032,9 +1032,9 @@
       "license_verified_at": "2026-11-19",
       "provenance_path": "registry/skills/local-skills/ci-guard.yaml",
       "verification_path": "registry/verification/local-skills/ci-guard.yaml",
-      "skill_blob_sha": "3468bea1ddd8492a9cb2593efea841194c082be7",
-      "package_tree_sha": "165b33602fd1ec3a8dccaa39ca30e4d875ff4f48",
-      "package_file_count": 55,
+      "skill_blob_sha": "ccb98755b62571bc7a70e6f576f611073e372c75",
+      "package_tree_sha": "a70ee74ef358e2caddb5ff7734d447e8e9963ca1",
+      "package_file_count": 60,
       "review_status": "needs-re-review",
       "review_score": "NOT_ASSESSED_UPDATED_SOURCE",
       "behavioral_validation": "not-run",
@@ -1047,7 +1047,7 @@
         "software-engineering/maintenance"
       ],
       "capability_mapping_ref": "docs/reviews/2026-11-20-ci-guard-v1-3-classification-budget-review.md",
-      "review_note": "v1.6.5 hardens read-only GitHub attempt-jobs page completeness with total_count, run and optional job source/attempt identity, plus optional local Git HEAD and tracked source byte rebinding before expensive CI. 9 new fictional host and 5 new source-binding tests; real provider billing, GitHub remote authority and live consumer outcomes remain unverified. Exact-head CI QA pending. Current source update: domain-specific injection challenge, categorical feedback, private preference routing and bounded recursive improvement. Prior receipts historical; host behavior NOT_RUN. Version unchanged. Relocates 38333 characters verbatim into mandatory procedure-contract.md; adds structural regression.",
+      "review_note": "Integrated exact preparation candidate receipt integrity, offline cost and matched strategy helpers; added portable evidence-led strategy and canonical progress guidance; full exact-head and host qualification pending. Prior receipts remain exact-source historical; no behavior or release qualification.",
       "previous_reviewed_skill_blob_sha": "a98f04ad42fedec08d316605ba7d390c7de3b5f1",
       "previous_reviewed_package_tree_sha": "950bf5db6b9740bdd3fa92721ffb5a8a0fb9c258",
       "source_pr": "https://github.com/Knapp-Kevin/skillz/pull/854"

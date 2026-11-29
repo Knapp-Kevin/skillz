@@ -231,5 +231,79 @@ class ResultsProofTests(unittest.TestCase):
                     proof.report(d)
 
 
+class ReportReceiptIntegrity(unittest.TestCase):
+    def test_duplicate_pairs_cannot_manufacture_percentiles(self):
+        d = case()
+        d['pairs'] *= 3
+        with self.assertRaisesRegex(strict.EvidenceError, 'independent, non-reused'):
+            proof.report(d)
+
+    def test_shared_receipts_across_both_roles(self):
+        for baseline, optimized in ((1, 3), (3, 2), (2, 3), (3, 1)):
+            d = case()
+            d['pairs'].append({'baseline': receipt(baseline, 10, 50),
+                               'optimized': receipt(optimized, 6, 20)})
+            with self.subTest(baseline=baseline, optimized=optimized), self.assertRaises(strict.EvidenceError):
+                proof.report(d)
+
+    def test_same_run_retry_not_an_independent_observation(self):
+        for mode in ('strict', 'longitudinal', 'estimate'):
+            d = case()
+            d['comparison_mode'] = mode
+            d['pairs'][0]['optimized'] = receipt(1, None, 20)
+            d['pairs'][0]['optimized']['attempt'] = 2
+            with self.subTest(mode=mode), self.assertRaises(strict.EvidenceError):
+                proof.report(d)
+
+    def test_reuse_refused_without_billing_across_modes(self):
+        for mode in ('strict', 'longitudinal', 'estimate'):
+            d = case()
+            d['comparison_mode'] = mode
+            d['pairs'][0]['baseline']['jobs'][0]['billed_runner_minutes'] = None
+            d['pairs'].append({'baseline': receipt(1, None, 50), 'optimized': receipt(3, None, 20)})
+            with self.subTest(mode=mode), self.assertRaises(strict.EvidenceError):
+                proof.report(d)
+
+    def test_padded_identity_cannot_alias_existing_run(self):
+        d = case()
+        d['pairs'][0]['optimized']['run_id'] = ' 1 '
+        with self.assertRaises(strict.EvidenceError):
+            proof.report(d)
+        with self.assertRaises(strict.EvidenceError):
+            strict.compare({'schema_version': 1, 'pairs': d['pairs']})
+
+    def test_three_independent_samples_preserve_percentiles(self):
+        d = case()
+        for a, b in ((3, 4), (5, 6)):
+            d['pairs'].append({'baseline': receipt(a, 10, 50), 'optimized': receipt(b, 6, 20)})
+        result = proof.report(d)
+        self.assertEqual(result['metrics']['summaries']['critical_path_seconds']['sample_count'], 3)
+        self.assertEqual(result['metrics']['summaries']['critical_path_seconds']['baseline_p90'], 50)
+        self.assertFalse(result['decision']['certified_improvement'])
+
+    def test_distinct_longitudinal_without_billing_stays_directional(self):
+        d = case()
+        d['comparison_mode'] = 'longitudinal'
+        d['pairs'][0]['optimized'] = receipt(2, None, 20, head='2'*40)
+        result = proof.report(d)
+        self.assertEqual(result['comparison_eligibility']['status'], 'DIRECTIONAL_ONLY')
+        self.assertIsNone(result['metrics']['summaries']['billed_runner_minutes']['saved'])
+        self.assertFalse(result['decision']['certified_improvement'])
+
+    def test_cli_refusal_emits_no_proof_artifact(self):
+        with tempfile.TemporaryDirectory() as td:
+            base = Path(td)
+            src = base/'input.json'
+            d = case()
+            d['pairs'] *= 3
+            src.write_text(json.dumps(d), encoding='utf-8')
+            result = subprocess.run([sys.executable, str(ROOT/'scripts'/'ci_results_proof.py'),
+                '--input', str(src), '--output-dir', td], capture_output=True, text=True)
+            self.assertEqual(result.returncode, 2)
+            self.assertIn('CI_RESULTS_PROOF_HOLD', result.stderr)
+            self.assertFalse((base/'ci-results-proof.json').exists())
+            self.assertFalse((base/'CI-BEFORE-AFTER.md').exists())
+
+
 if __name__=="__main__":
     unittest.main()

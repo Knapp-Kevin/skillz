@@ -31,6 +31,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          python3 engine/builder/host_compat.py --skill ci-guard --require-authored-ready
           python3 -B -m unittest discover -s skills/authored/ci-guard/examples -p 'test_ci_procedure_contract.py' -v
           python3 -m unittest discover -s skills/authored/ci-guard/examples -p 'test_ci_overlap.py' -v
           python3 -m unittest discover -s skills/authored/ci-guard/examples -p 'test_ci_cutover.py' -v
@@ -43,4 +44,6 @@ jobs:
           python3 -m unittest discover -s skills/authored/ci-guard/examples -p 'test_compare_ci_runs.py' -v
           python3 -m unittest discover -s skills/authored/ci-guard/examples -p 'test_ci_results_proof.py' -v
           python3 -m unittest discover -s skills/authored/ci-guard/examples -p 'test_ci_host_reconcile.py' -v
+          python3 -m unittest discover -s skills/authored/ci-guard/examples -p 'test_ci_cost_model.py' -v
+          python3 -m unittest discover -s skills/authored/ci-guard/examples -p 'test_ci_matched_strategy.py' -v
           python3 -m unittest discover -s skills/authored/ci-guard/examples -p 'test_ci_source_reconcile.py' -v
