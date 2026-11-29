@@ -590,6 +590,131 @@ def disk_effective(data):
                 qualification_authorized=False,actual_storage_billing=None)
 
 
+def disk_window_trace(data):
+    """Recompute effective receipts without inventing simultaneous instants."""
+    fields(data,'schema_version capacity scope job_start_ns job_end_ns max_gap_ns boundary_slack_ns phases bundles')
+    require(type(data['schema_version']) is int and data['schema_version']==1,
+            'unsupported window trace schema')
+    cap,scope=data['capacity'],data['scope']
+    pre=disk_capacity(cap)
+    identity='source_revision run_id attempt job_id'
+    fields(scope,identity+' clock topology_complete domains')
+    require(identifier(scope['clock']),'clock identity required')
+    def q(x):
+        return type(x) is int and 0<=x<=2**63-1
+    start,end,gap,slack=(data[k] for k in ('job_start_ns','job_end_ns','max_gap_ns','boundary_slack_ns'))
+    require(all(q(x) for x in (start,end,gap,slack)) and start<end and
+            0<gap and 0<slack<=gap,'invalid window trace limits')
+    require(isinstance(data['phases'],list) and 0<len(data['phases'])<=1024,
+            'bounded phase roster required')
+    require(isinstance(data['bundles'],list) and 0<len(data['bundles'])<=512,
+            'bounded effective bundles required')
+    issues=[]
+    if pre['status']=='HOLD':issues.append('WINDOW_PREFLIGHT_HOLD')
+    if any(type(scope[k]) is not type(cap[k]) or scope[k]!=cap[k] for k in identity.split()):
+        issues.append('WINDOW_EXECUTION_IDENTITY_MISMATCH')
+    domains={x['id']:x for x in cap['domains']}
+    require(isinstance(scope['domains'],list) and 0<len(scope['domains'])<=32,
+            'bounded independent scope required')
+    scoped={}
+    for d in scope['domains']:
+        fields(d,'domain backing_id device expected_constraints')
+        require(identifier(d['domain']) and d['domain'] not in scoped,'duplicate scope domain')
+        scoped[d['domain']]=d
+    if set(scoped)!=set(domains) or any(scoped[k]['backing_id']!=domains[k]['backing_id']
+                                     for k in set(scoped)&set(domains)):
+        issues.append('WINDOW_SCOPE_COVERAGE_MISMATCH')
+    if any(d['inode_state']!='known' for d in domains.values()):
+        issues.append('WINDOW_INODE_MODEL_UNSUPPORTED')
+    expected={(x['phase'],x['domain']) for x in cap['expected_demands']}
+    phases={}
+    for x in data['phases']:
+        fields(x,'phase domain start_ns end_ns')
+        require(identifier(x['phase']) and identifier(x['domain']),'invalid phase identity')
+        k=(x['phase'],x['domain'])
+        require(k not in phases,'duplicate window phase')
+        require(q(x['start_ns']) and q(x['end_ns']) and
+                start<=x['start_ns']<x['end_ns']<=end,'invalid phase window')
+        phases[k]=(x['start_ns'],x['end_ns'])
+    if set(phases)!=expected:issues.append('WINDOW_PHASE_COVERAGE_MISMATCH')
+    groups={k:[] for k in domains}
+    scope_sha=receipt_digest(scope)
+    digests=set()
+    for bundle in data['bundles']:
+        # Recompute from raw inputs; never accept a caller-supplied pass report.
+        result=disk_effective(bundle)
+        raw_sha=result['raw_sha256']
+        require(raw_sha not in digests,'duplicate raw sample receipt')
+        digests.add(raw_sha)
+        if receipt_digest(bundle['scope'])!=scope_sha:
+            issues.append('WINDOW_FROZEN_SCOPE_DRIFT')
+            continue
+        if result['status']=='HOLD':
+            issues.append('WINDOW_EFFECTIVE_RECEIPT_HOLD')
+            continue
+        for row in result['domains']:
+            k=row['domain']
+            if k not in groups or row['backing_id']!=domains[k]['backing_id']:
+                issues.append('WINDOW_BACKING_MISMATCH')
+                continue
+            lo,hi=row['sample_start_ns'],row['sample_end_ns']
+            if lo<max(0,start-slack) or hi>end+slack or hi-lo>slack:
+                issues.append('WINDOW_READ_OUTSIDE_BOUNDS:'+k)
+                continue
+            groups[k].append(dict(row,raw_sha256=raw_sha,
+                                  quota_evidence_sha256=result['quota_evidence_sha256']))
+    reports=[]
+    for k,d in sorted(domains.items()):
+        rows=sorted(groups[k],key=lambda x:(x['sample_start_ns'],x['sample_end_ns']))
+        windows=[(x['sample_start_ns'],x['sample_end_ns']) for x in rows]
+        if any(b[0]<=a[1] for a,b in zip(windows,windows[1:])):
+            issues.append('WINDOW_OVERLAPPING_READS:'+k)
+        # The unknown counter-read instant lies somewhere in each read
+        # window. Worst-case spacing uses previous start and next end.
+        if any(b[1]-a[0]>gap for a,b in zip(windows,windows[1:])):
+            issues.append('WINDOW_MAX_GAP_EXCEEDED:'+k)
+        baseline=[x for x in rows if x['sample_end_ns']<=start]
+        final=[x for x in rows if x['sample_start_ns']>=end]
+        if not baseline or not final:
+            issues.append('WINDOW_JOB_BOUNDARY_MISSING:'+k)
+        if baseline:
+            b=baseline[-1]
+            if (b['effective_free_bytes']!=d['effective_free_bytes'] or
+                    b['effective_free_inodes']!=d['effective_free_inodes']):
+                issues.append('WINDOW_BASELINE_DRIFT:'+k)
+        byte_min=min((x['effective_free_bytes'] for x in rows),default=None)
+        inode_min=min((x['effective_free_inodes'] for x in rows),default=None)
+        # A low conservative bound is a risk signal, not proof of actual
+        # exhaustion: the quota lower bound can be below actual capacity.
+        if byte_min is not None and byte_min<d['reserve_bytes']:
+            issues.append('WINDOW_BYTE_RESERVE_NOT_ESTABLISHED:'+k)
+        if d['inode_state']=='known' and inode_min is not None and inode_min<d['reserve_inodes']:
+            issues.append('WINDOW_INODE_RESERVE_NOT_ESTABLISHED:'+k)
+        phase_reports=[]
+        for (phase,domain),(lo,hi) in sorted(phases.items()):
+            if domain!=k:continue
+            inside=[x for x in rows if lo<=x['sample_start_ns']<=x['sample_end_ns']<=hi]
+            near_start=any(x['sample_end_ns']-lo<=slack for x in inside)
+            near_end=any(hi-x['sample_start_ns']<=slack for x in inside)
+            if not (near_start and near_end):
+                issues.append('WINDOW_PHASE_EDGE_COVERAGE_MISSING:'+phase+':'+k)
+            phase_reports.append(dict(phase=phase,near_start=near_start,near_end=near_end,
+                contained_reads=len(inside),minimum_sampled_capacity_bytes=min(
+                    (x['effective_free_bytes'] for x in inside),default=None),
+                minimum_sampled_capacity_inodes=min(
+                    (x['effective_free_inodes'] for x in inside),default=None)))
+        reports.append(dict(domain=k,read_windows=rows,minimum_sampled_capacity_bytes=byte_min,
+                            minimum_sampled_capacity_inodes=inode_min,phase_samples=phase_reports))
+    return dict(schema_version=1,status='HOLD' if issues else 'WINDOW_TRACE_RECONCILED_AS_SUPPLIED',
+                issues=sorted(set(issues)),**{k:cap[k] for k in identity.split()},
+                clock=scope['clock'],scope_sha256=scope_sha,preflight_status=pre['status'],
+                domains=reports,evidence='DISCRETE_QUOTA_ADJUSTED_READ_WINDOWS_NOT_CONTINUOUS_PEAK',
+                provider_authenticated=False,quota_authenticated=False,
+                simultaneous_sample_verified=False,actual_peak_measured=False,
+                actual_exhaustion_verified=False,cleanup_authorized=False,
+                qualification_authorized=False,actual_storage_billing=None)
+
+
 def unique(pairs):
     result = {}
     for k,v in pairs:
@@ -606,12 +731,15 @@ def main():
     modes.add_argument('--disk-trace', type=Path)
     modes.add_argument('--disk-sample', type=Path)
     modes.add_argument('--disk-effective', type=Path)
+    modes.add_argument('--disk-window-trace', type=Path)
     args = parser.parse_args()
-    p = (args.observations or args.disk_capacity or args.disk_trace or args.disk_sample or args.disk_effective).absolute()
+    p = (args.observations or args.disk_capacity or args.disk_trace or args.disk_sample or
+         args.disk_effective or args.disk_window_trace).absolute()
     require(not any(x.is_symlink() for x in (p,*p.parents)) and p.is_file() and p.stat().st_size <= 16*1024*1024, 'unsafe or oversized input')
     with p.open(encoding='utf-8') as f:
         data = json.load(f, object_pairs_hook=unique, parse_constant=lambda _: (_ for _ in ()).throw(Hold('nonfinite JSON')))
-    report = (disk_effective(data) if args.disk_effective else
+    report = (disk_window_trace(data) if args.disk_window_trace else
+              disk_effective(data) if args.disk_effective else
               disk_sample(data) if args.disk_sample else
               disk_trace(data) if args.disk_trace else
               disk_capacity(data) if args.disk_capacity else evaluate(data))

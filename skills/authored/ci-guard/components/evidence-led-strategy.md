@@ -44,8 +44,10 @@ after a separately authorized run; retain every reserve breach and label
 unsampled peaks unknown. An optional one-shot POSIX sampler provides raw
 filesystem metadata without starting workloads; the optional effective
 capacity bridge reconciles complete independently declared quota bounds
-against the raw read windows. Quota provenance and phase trace binding
-remain independent host duties. Phase timing alone cannot justify reclaim or
+against the raw read windows. The window-aware trace recomputes those
+bundles and checks phase-edge proximity, baseline and worst-case sample
+gaps without manufacturing simultaneous instants. Quota provenance and
+actual clock identity remain independent host duties. Phase timing alone cannot justify reclaim or
 overlap discounts. Artifact retention/cache billing stays a separate
 economic lens; never infer it from local disk measurements.
 

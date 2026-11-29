@@ -492,3 +492,105 @@ class DiskEffectiveTests(unittest.TestCase):
                                capture_output=True,text=True,timeout=10)
             self.assertEqual(run.returncode,3,run.stderr)
             self.assertIsNone(json.loads(run.stdout)['domains'][0]['effective_free_bytes'])
+
+
+class DiskWindowTraceTests(unittest.TestCase):
+    def fixture(self):
+        template=DiskEffectiveTests().fixture()
+        scope=copy.deepcopy(template['scope'])
+        cap=dict(schema_version=1,source_revision='a'*40,run_id=1,attempt=1,job_id=2,
+                 topology_complete=True,domains=[dict(id='work',backing_id='volume-a',
+                     effective_free_bytes=40,reserve_bytes=10,inode_state='known',
+                     effective_free_inodes=70,reserve_inodes=10,quota_known=True)],
+                 expected_demands=[dict(phase='build',domain='work')],
+                 demands=[dict(phase='build',domain='work',additional_bytes=20,
+                               additional_inodes=20,evidence='bounded_estimate')])
+        bundles=[]
+        for lo,hi in ((0,1),(2,3),(10,11),(19,20),(21,22)):
+            b=copy.deepcopy(template)
+            b['raw_sample']['samples'][0].update(sample_start_ns=lo,sample_end_ns=hi)
+            b['quota_evidence']['domains'][0].update(valid_from_ns=lo,valid_until_ns=hi)
+            b['quota_evidence']['raw_sha256']=m.receipt_digest(b['raw_sample'])
+            bundles.append(b)
+        return dict(schema_version=1,capacity=cap,scope=scope,job_start_ns=2,
+                    job_end_ns=20,max_gap_ns=12,boundary_slack_ns=2,
+                    phases=[dict(phase='build',domain='work',start_ns=2,end_ns=20)],
+                    bundles=bundles)
+
+    def test_window_trace_recomputes_and_preserves_real_intervals(self):
+        r=m.disk_window_trace(self.fixture())
+        self.assertEqual(r['status'],'WINDOW_TRACE_RECONCILED_AS_SUPPLIED')
+        d=r['domains'][0]
+        self.assertEqual(d['minimum_sampled_capacity_bytes'],40)
+        self.assertEqual(d['phase_samples'][0]['contained_reads'],3)
+        self.assertEqual(d['read_windows'][1]['sample_start_ns'],2)
+        self.assertEqual(d['read_windows'][1]['sample_end_ns'],3)
+        self.assertNotIn('at_ms',d['read_windows'][1])
+        self.assertFalse(r['actual_peak_measured'])
+        self.assertFalse(r['simultaneous_sample_verified'])
+
+    def test_low_quota_bound_survives_recovery_but_not_actual_exhaustion_claim(self):
+        d=self.fixture()
+        d['bundles'][2]['quota_evidence']['domains'][0]['constraints'][0]['remaining_bytes_lower_bound']=5
+        r=m.disk_window_trace(d)
+        self.assertIn('WINDOW_BYTE_RESERVE_NOT_ESTABLISHED:work',r['issues'])
+        self.assertEqual(r['domains'][0]['minimum_sampled_capacity_bytes'],5)
+        self.assertFalse(r['actual_exhaustion_verified'])
+
+    def test_worst_case_gap_not_midpoint_gap(self):
+        d=self.fixture();d['max_gap_ns']=9
+        self.assertIn('WINDOW_MAX_GAP_EXCEEDED:work',m.disk_window_trace(d)['issues'])
+
+    def test_missing_phase_edges_and_job_boundary_hold(self):
+        d=self.fixture();d['bundles'].pop(1);d['bundles'].pop(0)
+        r=m.disk_window_trace(d)
+        self.assertIn('WINDOW_PHASE_EDGE_COVERAGE_MISSING:build:work',r['issues'])
+        self.assertIn('WINDOW_JOB_BOUNDARY_MISSING:work',r['issues'])
+
+    def test_crossing_phase_boundary_does_not_count_as_inside(self):
+        d=self.fixture();b=d['bundles'][1]
+        b['raw_sample']['samples'][0]['sample_start_ns']=1
+        b['quota_evidence']['domains'][0]['valid_from_ns']=1
+        b['quota_evidence']['raw_sha256']=m.receipt_digest(b['raw_sample'])
+        r=m.disk_window_trace(d)
+        self.assertIn('WINDOW_PHASE_EDGE_COVERAGE_MISSING:build:work',r['issues'])
+        self.assertIn('WINDOW_OVERLAPPING_READS:work',r['issues'])
+
+    def test_frozen_scope_drift_and_bad_raw_digest_hold(self):
+        d=self.fixture();d['bundles'][2]['scope']['clock']='different'
+        self.assertIn('WINDOW_FROZEN_SCOPE_DRIFT',m.disk_window_trace(d)['issues'])
+        d=self.fixture();d['bundles'][2]['quota_evidence']['raw_sha256']='b'*64
+        self.assertIn('WINDOW_EFFECTIVE_RECEIPT_HOLD',m.disk_window_trace(d)['issues'])
+
+    def test_duplicate_raw_and_overlapping_windows_refused(self):
+        d=self.fixture();d['bundles'].append(copy.deepcopy(d['bundles'][2]))
+        with self.assertRaises(m.Hold):m.disk_window_trace(d)
+        d=self.fixture();b=copy.deepcopy(d['bundles'][2])
+        b['raw_sample']['samples'][0]['filesystem_available_bytes']=101
+        b['quota_evidence']['raw_sha256']=m.receipt_digest(b['raw_sample'])
+        d['bundles'].append(b)
+        self.assertIn('WINDOW_OVERLAPPING_READS:work',m.disk_window_trace(d)['issues'])
+
+    def test_forecast_and_baseline_hold_cannot_be_waived(self):
+        d=self.fixture();d['capacity']['demands'][0]['additional_bytes']=100
+        d['capacity']['domains'][0]['effective_free_bytes']=41
+        r=m.disk_window_trace(d)
+        self.assertIn('WINDOW_PREFLIGHT_HOLD',r['issues'])
+        self.assertIn('WINDOW_BASELINE_DRIFT:work',r['issues'])
+
+    def test_wrong_phase_roster_and_backing_hold(self):
+        d=self.fixture();d['phases'][0]['phase']='foreign'
+        d['capacity']['domains'][0]['backing_id']='foreign'
+        r=m.disk_window_trace(d)
+        self.assertIn('WINDOW_PHASE_COVERAGE_MISMATCH',r['issues'])
+        self.assertIn('WINDOW_SCOPE_COVERAGE_MISMATCH',r['issues'])
+
+    def test_cli_window_hold(self):
+        import tempfile,json,subprocess,sys
+        with tempfile.TemporaryDirectory() as tmp:
+            p=Path(tmp)/'window.json';d=self.fixture();d['bundles'].pop()
+            p.write_text(json.dumps(d))
+            run=subprocess.run([sys.executable,str(PATH),'--disk-window-trace',str(p)],
+                               capture_output=True,text=True,timeout=10)
+            self.assertEqual(run.returncode,3,run.stderr)
+            self.assertEqual(json.loads(run.stdout)['status'],'HOLD')
