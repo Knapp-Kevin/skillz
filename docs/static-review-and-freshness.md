@@ -27,3 +27,8 @@ This current policy supersedes **blanket scanner/host-acceptance blockers** in o
 ## Model/host assumptions in static reviews
 
 Also inspect the **instructions' assumptions**, not just their code behavior: mandatory model-brand gates, reliance on a specific context length, tool availability, requested hidden reasoning, forced delegation, unsupported external references, source truncation recovery and false claims of observed completion. Distinguish an instruction's **static quality finding** from an individual model/host's **observed performance**. The optional [passive model compatibility profile](model-compatibility-profiles.md) records exact-source guidance and honest `UNKNOWN` testing state without changing existing reviews. **Model revision drift alone does not stale an unchanged skill package**; a material local bundled package change does. No static reviewer may mark `OBSERVED_TEST` unless the exact host trace actually exists.
+
+
+## Material claim integrity and review escalation
+
+Use the [claim-integrity caution contract](claim-integrity-cautions.md) and [exact-source caution index](../registry/security/claim-integrity-cautions.json). Keep capability fit, functional quality, claim accuracy, operational eligibility, and review priority separate. A source-confirmed material contradiction requires a consumer-visible claim-versus-reality caution and elevated package review; it is not proof of intent, a blanket quality penalty, or automatic publisher rejection. Apply existing unresolved material-risk holds independently; do not turn a warning into authority. Missing or outdated evidence remains unknown.

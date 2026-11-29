@@ -85,6 +85,7 @@ Skillz separates *what is documented* from *what has actually been demonstrated*
 | [Provenance](registry/skills/) and [source terms](registry/sources.yaml) | Publisher, source pin, recorded rights and package identity | Permission to reuse materials with unknown or restricted terms |
 | [Static verification](registry/verification/) | A source-specific review of instructions, structure and risks | Live model effectiveness or a production safety pass |
 | [Security evidence](registry/security/) | The bounded result of a particular scan, when present | A permanent guarantee or a pass for changed package bytes |
+| [Claim-integrity cautions](docs/claim-integrity-cautions.md) | Advertised guarantees contradicted by exact-source evidence, consumer impact and elevated review | A blanket skill rejection, proof of intent, or security clearance |
 | Behavioral test receipts | Outcomes observed in the exact recorded host and scenario, if executed | Generalization to every model, tenant or workflow |
 | User authorization | Approved action and data scope for that request | Blanket permission for future access or side effects |
 

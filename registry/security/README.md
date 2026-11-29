@@ -1,5 +1,7 @@
 # Security evidence registry
 
+**Consumer caution:** [Claim-integrity cautions](../../docs/claim-integrity-cautions.md) ([machine index](claim-integrity-cautions.json)). BRAINS Resume has verified source contradictions in local-only processing and ephemeral-session assurances; capability discovery retained, elevated review, unchanged-use hold independent of the warning. The index is incremental, not a clearance list.
+
 **November 28, 2026 #402 checkpoint:** [Complete GTM Deal Pulse recovered exact-tree review](../../docs/reviews/2026-11-28-issue402-gtm-deal-pulse.md) ([machine ledger](q8-one-incomplete-gtm-deal-pulse-static-disposition-20261128.json)) reconciles all three owned files without claiming historical commit retrieval. **38/40 direct static dispositions = 7/7 historical FAILED + 31/33 INCOMPLETE; two remain.** Historical scanner results remain 10 PASS / 7 FAIL / 33 INCOMPLETE; no new scanner, host pass or unchanged-use permission. Previous checkpoints below are historical.
 
 **November 28, 2026 bounded inspection:** [Boltz security inspection](../../docs/reviews/2026-11-28-issue402-boltz-bounded-security-inspection.md) ([bounded receipt](q8-boltz-bounded-security-inspection-20261128.json)). All 12 owned blob identities reconciled; security excerpts inspected, not a completed material review. No credit, no execution, no approval. Generator now explicitly rejects bounded evidence being counted as complete. Coverage remains 38/40.

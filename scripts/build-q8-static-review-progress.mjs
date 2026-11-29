@@ -111,7 +111,26 @@ function render(model) {
   return svg;
 }
 const original=FILE(HISTORICAL),reviewed=REVIEW_LEDGERS.map(FILE),refreshed=REFRESH_LEDGERS.map(FILE);
+function verifyClaimCautions(index,bounded) {
+  if(index.kind!=="claim-integrity-caution-index"||index.coverage!=="incremental-not-exhaustive"||!Array.isArray(index.records))throw Error("Invalid claim caution index");
+  const seen=new Set();
+  for(const r of index.records) {
+    const key=r.id+"@"+r.source?.package_tree_sha,receipt=bounded.find(b=>b.id===r.id&&b.source?.pin===r.source?.pin&&b.source?.package_tree_sha===r.source?.package_tree_sha);
+    if(seen.has(key)||!receipt||r.source.repository!==receipt.source.repository||r.source.skill_md_blob_sha!==receipt.source.skill_md_blob_sha||r.evidence_receipt!==BOUNDED_LEDGERS[bounded.indexOf(receipt)])throw Error("Unbound claim caution: "+key);
+    if(r.claim_integrity!=="material-contradiction"||r.capability_value!=="retained-for-discovery"||r.intent!=="not-established"||r.review_priority!=="elevated"||r.functional_quality!=="unverified"||r.unchanged_use!=="held-existing-material-risk-and-incomplete-review"||receipt.unchanged_use_approved!==false||r.evidence_limits?.host_behavior_observed!==false||r.evidence_limits?.new_scanner_executed!==false||r.evidence_limits?.actual_breach_established!==false||r.evidence_limits?.full_review_complete!==false)throw Error("Unsupported claim caution disposition: "+key);
+    if(!Array.isArray(r.claims)||!r.claims.length||!r.escalation?.next_review?.length||!r.escalation?.closure||!r.caution)throw Error("Missing claim caution evidence: "+key);
+    const ids=new Set();
+    for(const c of r.claims) {
+      if(!c.id||ids.has(c.id)||c.status!=="contradicted"||!c.advertised||!c.actual||!c.consumer_impact||!c.claim_locations?.length||!c.evidence_locations?.length||![...c.claim_locations,...c.evidence_locations].every(l=>Object.hasOwn(receipt.owned_file_inventory,l.path)&&typeof l.lines==="string"&&l.lines.length))throw Error("Invalid claim evidence: "+key);
+      ids.add(c.id);
+    }
+    seen.add(key);
+  }
+  return seen.size;
+}
 const bounded=BOUNDED_LEDGERS.map(FILE);
+const claimCautions=FILE("registry/security/claim-integrity-cautions.json");
+verifyClaimCautions(claimCautions,bounded);
 verifyBounded(original,reviewed,bounded);
 const model=verifyAndCount(original,reviewed,refreshed);
 const output=render(model),destination=resolve(ROOT,"docs/assets/q8-direct-static-risk-review-progress.svg");
@@ -143,6 +162,11 @@ if(process.argv.includes("--self-test")) {
   if(inc>=0) {
     for(const [label,mutate] of [["missing batch",r=>r.incremental_review.batches.pop()],["duplicate batch path",r=>r.incremental_review.batches[1].paths[0]=r.incremental_review.batches[0].paths[0]],["inflated batch count",r=>r.incremental_review.batches[0].count++]]) {
       const bad=structuredClone(bounded);mutate(bad[inc]);rejectsBounded(bad,reviewed,label);
+    }
+  }
+  if(claimCautions.records.length) {
+    for(const [label,mutate] of [["unbound source",r=>r.source.package_tree_sha="0".repeat(40)],["automatic capability rejection",r=>r.capability_value="rejected"],["unsupported intent",r=>r.intent="deliberate"],["missing escalation",r=>r.review_priority="normal"],["warning as approval",r=>r.unchanged_use="approved"],["missing evidence",r=>r.claims[0].evidence_locations=[]]]) {
+      const bad=structuredClone(claimCautions);mutate(bad.records[0]);let rejected=false;try{verifyClaimCautions(bad,bounded)}catch{rejected=true;}if(!rejected)throw Error("Claim caution invariant accepted: "+label);
     }
   }
   console.log("SELF-TEST PASS",JSON.stringify(model));
