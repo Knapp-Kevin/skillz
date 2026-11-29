@@ -9,6 +9,7 @@ Python 3.9+.
 """
 import argparse
 from datetime import date, datetime, timezone
+import hashlib
 import json
 import os
 import time
@@ -458,6 +459,137 @@ def disk_sample(data):
                 qualification_authorized=False,actual_storage_billing=None)
 
 
+def receipt_digest(value):
+    return hashlib.sha256(json.dumps(value,sort_keys=True,ensure_ascii=True,
+        separators=(',',':'),allow_nan=False).encode('ascii')).hexdigest()
+
+
+def disk_effective(data):
+    """Reconcile raw read windows with independently declared quota bounds."""
+    fields(data,'schema_version scope raw_sample quota_evidence')
+    require(type(data['schema_version']) is int and data['schema_version']==1,
+            'unsupported effective capacity schema')
+    scope,raw,quota=(data[k] for k in ('scope','raw_sample','quota_evidence'))
+    identity='source_revision run_id attempt job_id clock'
+    fields(scope,identity+' topology_complete domains')
+    fields(raw,'schema_version status issues '+identity+
+           ' samples evidence clock_identity_authenticated provider_authenticated effective_quota_verified'
+           ' actual_peak_measured workload_executed cleanup_authorized qualification_authorized actual_storage_billing')
+    fields(quota,identity+' raw_sha256 domains')
+    def q(x):
+        return type(x) is int and 0<=x<=2**63-1
+    for doc in (scope,raw,quota):
+        require(isinstance(doc['source_revision'],str) and re.fullmatch(
+            '[0-9a-f]{40}|[0-9a-f]{64}',doc['source_revision']),'exact source required')
+        require(all(positive(doc[k]) for k in ('run_id','attempt','job_id')) and
+                identifier(doc['clock']),'invalid execution identity')
+    require(type(scope['topology_complete']) is bool,'invalid topology completeness')
+    require(type(raw['schema_version']) is int and raw['schema_version']==1,
+            'unsupported raw receipt schema')
+    require(raw['status'] in ('HOLD','RAW_FILESYSTEM_SAMPLE_COLLECTED') and
+            isinstance(raw['issues'],list) and len(raw['issues'])<=256 and
+            all(identifier(x) for x in raw['issues']),'invalid raw status')
+    require(isinstance(quota['raw_sha256'],str) and re.fullmatch('[0-9a-f]{64}',quota['raw_sha256']),
+            'raw receipt digest required')
+    issues=[]
+    if not scope['topology_complete']:issues.append('EFFECTIVE_TOPOLOGY_INCOMPLETE')
+    if any(doc[k]!=scope[k] for doc in (raw,quota) for k in identity.split()):
+        issues.append('EFFECTIVE_EXECUTION_IDENTITY_MISMATCH')
+    if quota['raw_sha256']!=receipt_digest(raw):
+        issues.append('EFFECTIVE_RAW_DIGEST_MISMATCH')
+    if raw['status']!='RAW_FILESYSTEM_SAMPLE_COLLECTED' or raw['issues']:
+        issues.append('EFFECTIVE_RAW_SAMPLE_HOLD')
+    if (raw['evidence']!='LOCAL_FD_FILESYSTEM_COUNTERS_NOT_EFFECTIVE_QUOTA' or
+            any(raw[k] is not False for k in ('clock_identity_authenticated','provider_authenticated',
+                'effective_quota_verified','actual_peak_measured','workload_executed',
+                'cleanup_authorized','qualification_authorized')) or
+            raw['actual_storage_billing'] is not None):
+        issues.append('EFFECTIVE_RAW_AUTHORITY_DRIFT')
+    def indexed(items,key,limit,label):
+        require(isinstance(items,list) and len(items)<=limit,'invalid '+label)
+        out={}
+        for x in items:
+            require(isinstance(x,dict) and identifier(x.get(key)) and x[key] not in out,
+                    'invalid or duplicate '+label)
+            out[x[key]]=x
+        return out
+    domains=indexed(scope['domains'],'domain',32,'scope domain')
+    require(domains,'nonempty independent scope required')
+    samples=indexed(raw['samples'],'domain',32,'raw domain')
+    bounds=indexed(quota['domains'],'domain',32,'quota domain')
+    if set(domains)!=set(samples) or set(domains)!=set(bounds):
+        issues.append('EFFECTIVE_DOMAIN_COVERAGE_MISMATCH')
+    devices,backings=set(),set()
+    for k,d in domains.items():
+        fields(d,'domain backing_id device expected_constraints')
+        require(identifier(d['backing_id']) and q(d['device']),'invalid scope backing/device')
+        require(isinstance(d['expected_constraints'],list) and len(d['expected_constraints'])<=64 and
+                all(identifier(x) for x in d['expected_constraints']) and
+                len(set(d['expected_constraints']))==len(d['expected_constraints']),
+                'invalid independent quota roster')
+        if d['device'] in devices or d['backing_id'] in backings:
+            issues.append('EFFECTIVE_SHARED_BACKING_UNRESOLVED')
+        devices.add(d['device']);backings.add(d['backing_id'])
+    output=[]
+    for k,d in sorted(domains.items()):
+        s,b=samples.get(k),bounds.get(k)
+        row=dict(domain=k,backing_id=d['backing_id'],device=d['device'],
+                 sample_start_ns=None,sample_end_ns=None,effective_free_bytes=None,
+                 effective_free_inodes=None)
+        output.append(row)
+        if s is None or b is None:continue
+        fields(s,'domain backing_id device sample_start_ns sample_end_ns filesystem_available_bytes filesystem_available_inodes effective_free_bytes effective_free_inodes')
+        fields(b,'domain backing_id device valid_from_ns valid_until_ns complete constraints')
+        require(identifier(s['backing_id']) and identifier(b['backing_id']) and
+                (s['device'] is None or q(s['device'])) and q(b['device']),
+                'invalid quota/sample backing')
+        require(type(b['complete']) is bool,'invalid quota completeness')
+        require(q(s['sample_start_ns']) and q(s['sample_end_ns']) and
+                s['sample_start_ns']<=s['sample_end_ns'],'invalid sample window')
+        require(q(b['valid_from_ns']) and q(b['valid_until_ns']) and
+                b['valid_from_ns']<=b['valid_until_ns'],'invalid quota window')
+        row.update(sample_start_ns=s['sample_start_ns'],sample_end_ns=s['sample_end_ns'])
+        for field in ('filesystem_available_bytes','filesystem_available_inodes'):
+            require(s[field] is None or q(s[field]),'invalid raw filesystem counter')
+        local=[]
+        if any(x['device']!=d['device'] or x['backing_id']!=d['backing_id'] for x in (s,b)):
+            local.append('EFFECTIVE_BACKING_MISMATCH')
+        if s['effective_free_bytes'] is not None or s['effective_free_inodes'] is not None:
+            local.append('EFFECTIVE_PREPOPULATED_CAPACITY')
+        if not (b['valid_from_ns']<=s['sample_start_ns']<=s['sample_end_ns']<=b['valid_until_ns']):
+            local.append('EFFECTIVE_QUOTA_WINDOW_MISMATCH')
+        if not b['complete']:local.append('EFFECTIVE_QUOTA_INCOMPLETE')
+        constraints=indexed(b['constraints'],'id',64,'quota constraint')
+        if set(constraints)!=set(d['expected_constraints']):
+            local.append('EFFECTIVE_QUOTA_ROSTER_MISMATCH')
+        byte_bounds=[s['filesystem_available_bytes']]
+        inode_bounds=[s['filesystem_available_inodes']]
+        for c in constraints.values():
+            fields(c,'id byte_state remaining_bytes_lower_bound inode_state remaining_inodes_lower_bound')
+            for kind,values in (('byte',byte_bounds),('inode',inode_bounds)):
+                key='remaining_'+('bytes' if kind=='byte' else 'inodes')+'_lower_bound'
+                state=c[kind+'_state'];value=c[key]
+                require(state in ('limited','unlimited','unknown'),'invalid quota state')
+                require(q(value) if state=='limited' else value is None,'invalid quota bound')
+                if state=='limited':values.append(value)
+                if state=='unknown':values.append(None)
+        if None in byte_bounds or None in inode_bounds:
+            local.append('EFFECTIVE_CAPACITY_UNKNOWN')
+        issues.extend(x+':'+k for x in local)
+        if not local:
+            row.update(effective_free_bytes=min(byte_bounds),effective_free_inodes=min(inode_bounds))
+    if issues:
+        for row in output:
+            row.update(effective_free_bytes=None,effective_free_inodes=None)
+    return dict(schema_version=1,status='HOLD' if issues else 'EFFECTIVE_CAPACITY_RECONCILED_AS_SUPPLIED',
+                issues=sorted(set(issues)),**{k:scope[k] for k in identity.split()},
+                raw_sha256=receipt_digest(raw),quota_evidence_sha256=receipt_digest(quota),
+                domains=output,evidence='MIN_RAW_AND_DECLARED_QUOTA_LOWER_BOUNDS_OVER_READ_WINDOW',
+                provider_authenticated=False,quota_authenticated=False,actual_peak_measured=False,
+                trace_instant_verified=False,cleanup_authorized=False,
+                qualification_authorized=False,actual_storage_billing=None)
+
+
 def unique(pairs):
     result = {}
     for k,v in pairs:
@@ -473,16 +605,18 @@ def main():
     modes.add_argument('--disk-capacity', type=Path)
     modes.add_argument('--disk-trace', type=Path)
     modes.add_argument('--disk-sample', type=Path)
+    modes.add_argument('--disk-effective', type=Path)
     args = parser.parse_args()
-    p = (args.observations or args.disk_capacity or args.disk_trace or args.disk_sample).absolute()
+    p = (args.observations or args.disk_capacity or args.disk_trace or args.disk_sample or args.disk_effective).absolute()
     require(not any(x.is_symlink() for x in (p,*p.parents)) and p.is_file() and p.stat().st_size <= 16*1024*1024, 'unsafe or oversized input')
     with p.open(encoding='utf-8') as f:
         data = json.load(f, object_pairs_hook=unique, parse_constant=lambda _: (_ for _ in ()).throw(Hold('nonfinite JSON')))
-    report = (disk_sample(data) if args.disk_sample else
+    report = (disk_effective(data) if args.disk_effective else
+              disk_sample(data) if args.disk_sample else
               disk_trace(data) if args.disk_trace else
               disk_capacity(data) if args.disk_capacity else evaluate(data))
     print(json.dumps(report,sort_keys=True,allow_nan=False))
-    if (args.disk_capacity or args.disk_trace or args.disk_sample) and report['status'] == 'HOLD':
+    if not args.observations and report['status'] == 'HOLD':
         sys.exit(3)
 
 

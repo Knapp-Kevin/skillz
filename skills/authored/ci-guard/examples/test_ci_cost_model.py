@@ -389,3 +389,106 @@ class DiskSampleTests(unittest.TestCase):
                                capture_output=True,text=True,timeout=10)
             self.assertEqual(run.returncode,3,run.stderr)
             self.assertEqual(json.loads(run.stdout)['status'],'HOLD')
+
+
+class DiskEffectiveTests(unittest.TestCase):
+    def fixture(self):
+        ids=dict(source_revision='a'*40,run_id=1,attempt=1,job_id=2,clock='fictional-clock')
+        raw=dict(schema_version=1,status='RAW_FILESYSTEM_SAMPLE_COLLECTED',issues=[],**ids,
+                 samples=[dict(domain='work',backing_id='volume-a',device=7,sample_start_ns=10,
+                    sample_end_ns=20,filesystem_available_bytes=100,filesystem_available_inodes=80,
+                    effective_free_bytes=None,effective_free_inodes=None)],
+                 evidence='LOCAL_FD_FILESYSTEM_COUNTERS_NOT_EFFECTIVE_QUOTA',
+                 clock_identity_authenticated=False,provider_authenticated=False,effective_quota_verified=False,
+                 actual_peak_measured=False,workload_executed=False,cleanup_authorized=False,
+                 qualification_authorized=False,actual_storage_billing=None)
+        scope=dict(**ids,topology_complete=True,domains=[dict(domain='work',backing_id='volume-a',
+            device=7,expected_constraints=['user','container'])])
+        quota=dict(**ids,raw_sha256=m.receipt_digest(raw),domains=[dict(domain='work',
+            backing_id='volume-a',device=7,valid_from_ns=5,valid_until_ns=25,complete=True,
+            constraints=[dict(id='user',byte_state='limited',remaining_bytes_lower_bound=40,
+                inode_state='limited',remaining_inodes_lower_bound=70),
+            dict(id='container',byte_state='limited',remaining_bytes_lower_bound=60,
+                inode_state='unlimited',remaining_inodes_lower_bound=None)])])
+        return dict(schema_version=1,scope=scope,raw_sample=raw,quota_evidence=quota)
+
+    def repin(self,d):
+        d['quota_evidence']['raw_sha256']=m.receipt_digest(d['raw_sample'])
+
+    def test_most_restrictive_quota_and_real_window(self):
+        r=m.disk_effective(self.fixture())
+        self.assertEqual(r['status'],'EFFECTIVE_CAPACITY_RECONCILED_AS_SUPPLIED')
+        x=r['domains'][0]
+        self.assertEqual((x['effective_free_bytes'],x['effective_free_inodes']),(40,70))
+        self.assertEqual((x['sample_start_ns'],x['sample_end_ns']),(10,20))
+        self.assertNotIn('at_ms',x)
+        self.assertFalse(r['quota_authenticated'])
+        self.assertFalse(r['trace_instant_verified'])
+        self.assertFalse(r['qualification_authorized'])
+
+    def test_raw_smaller_than_quota_and_explicit_empty_roster(self):
+        d=self.fixture();d['raw_sample']['samples'][0]['filesystem_available_bytes']=30
+        self.repin(d)
+        self.assertEqual(m.disk_effective(d)['domains'][0]['effective_free_bytes'],30)
+        d['scope']['domains'][0]['expected_constraints']=[]
+        d['quota_evidence']['domains'][0]['constraints']=[]
+        self.assertEqual(m.disk_effective(d)['domains'][0]['effective_free_inodes'],80)
+
+    def test_unknown_zero_and_unlimited_are_distinct(self):
+        d=self.fixture();c=d['quota_evidence']['domains'][0]['constraints'][0]
+        c['remaining_bytes_lower_bound']=0
+        self.assertEqual(m.disk_effective(d)['domains'][0]['effective_free_bytes'],0)
+        c.update(byte_state='unknown',remaining_bytes_lower_bound=None)
+        r=m.disk_effective(d)
+        self.assertIn('EFFECTIVE_CAPACITY_UNKNOWN:work',r['issues'])
+        self.assertIsNone(r['domains'][0]['effective_free_bytes'])
+
+    def test_partial_window_and_stale_identity_hold(self):
+        for field,value in [('valid_from_ns',11),('valid_until_ns',19)]:
+            d=self.fixture();d['quota_evidence']['domains'][0][field]=value
+            self.assertIn('EFFECTIVE_QUOTA_WINDOW_MISMATCH:work',m.disk_effective(d)['issues'])
+        d=self.fixture();d['quota_evidence']['attempt']=2
+        self.assertIn('EFFECTIVE_EXECUTION_IDENTITY_MISMATCH',m.disk_effective(d)['issues'])
+
+    def test_missing_constraint_and_same_count_wrong_constraint_hold(self):
+        d=self.fixture();d['quota_evidence']['domains'][0]['constraints'].pop()
+        self.assertIn('EFFECTIVE_QUOTA_ROSTER_MISMATCH:work',m.disk_effective(d)['issues'])
+        d=self.fixture();d['quota_evidence']['domains'][0]['constraints'][0]['id']='foreign'
+        self.assertIn('EFFECTIVE_QUOTA_ROSTER_MISMATCH:work',m.disk_effective(d)['issues'])
+
+    def test_digest_binding_and_prepopulated_effective_capacity_hold(self):
+        d=self.fixture();d['raw_sample']['samples'][0]['filesystem_available_bytes']=999
+        self.assertIn('EFFECTIVE_RAW_DIGEST_MISMATCH',m.disk_effective(d)['issues'])
+        d['raw_sample']['samples'][0]['effective_free_bytes']=999;self.repin(d)
+        self.assertIn('EFFECTIVE_PREPOPULATED_CAPACITY:work',m.disk_effective(d)['issues'])
+
+    def test_raw_hold_and_false_authority_cannot_be_upgraded(self):
+        d=self.fixture();d['raw_sample']['status']='HOLD';d['raw_sample']['provider_authenticated']=True
+        self.repin(d);r=m.disk_effective(d)
+        self.assertIn('EFFECTIVE_RAW_SAMPLE_HOLD',r['issues'])
+        self.assertIn('EFFECTIVE_RAW_AUTHORITY_DRIFT',r['issues'])
+        self.assertIsNone(r['domains'][0]['effective_free_bytes'])
+
+    def test_backing_topology_and_quota_completeness_hold(self):
+        d=self.fixture();d['scope']['topology_complete']=False
+        d['quota_evidence']['domains'][0].update(device=9,complete=False)
+        r=m.disk_effective(d)
+        for issue in ('EFFECTIVE_TOPOLOGY_INCOMPLETE','EFFECTIVE_BACKING_MISMATCH:work',
+                      'EFFECTIVE_QUOTA_INCOMPLETE:work'):
+            self.assertIn(issue,r['issues'])
+
+    def test_foreign_domain_and_duplicate_quota_refused(self):
+        d=self.fixture();d['quota_evidence']['domains'][0]['domain']='foreign'
+        self.assertIn('EFFECTIVE_DOMAIN_COVERAGE_MISMATCH',m.disk_effective(d)['issues'])
+        d=self.fixture();d['quota_evidence']['domains'][0]['constraints']*=2
+        with self.assertRaises(m.Hold):m.disk_effective(d)
+
+    def test_cli_holds_and_does_not_emit_usable_capacity(self):
+        import tempfile,json,subprocess,sys
+        with tempfile.TemporaryDirectory() as tmp:
+            p=Path(tmp)/'effective.json';d=self.fixture()
+            d['quota_evidence']['domains'][0]['complete']=False;p.write_text(json.dumps(d))
+            run=subprocess.run([sys.executable,str(PATH),'--disk-effective',str(p)],
+                               capture_output=True,text=True,timeout=10)
+            self.assertEqual(run.returncode,3,run.stderr)
+            self.assertIsNone(json.loads(run.stdout)['domains'][0]['effective_free_bytes'])

@@ -9,8 +9,8 @@
     "components/cross-workflow-deduplication.md": "dacc8bca6b57bb6390a510c1dab8931551952171",
     "components/dependency-graph-and-qualification.md": "a9bd55cb7d35f1e220a2cbbd73da92fa7c48cd6c",
     "components/diagnostic-paths.md": "a5e9553a2b267b295a60a54741b5d55075f21d0c",
-    "components/evidence-led-strategy.md": "4f410993fd4e96fb94504b89f63958f95a9ee862",
-    "components/host-reconciliation.md": "da1e7b6fa9c8ba35f30bf07a6baaf7760b83d2cd",
+    "components/evidence-led-strategy.md": "7a45f3d3eff43caaeeef471a1246031aded3c3d9",
+    "components/host-reconciliation.md": "62306bd5f3f352ab0d32dbe981ef5c9460be59d6",
     "components/modular-bootstrap-and-migration.md": "aaf9f68a6c2c12c018aade3882b398ab2d3192de",
     "components/one-pass-self-repair.md": "7706ab642597590424029d05dd6ad01c140ed0d2",
     "components/outcome-readiness.md": "89217eb5ff525fa3646f5d88fd9e70af8de1469f",
@@ -34,7 +34,7 @@
     "examples/impact-graph.json": "6d6092cc3020db33218b9b5229a35cc30214f8d8",
     "examples/impact-policy.json": "6649d793127d375226866dca519cb686ef56ef57",
     "examples/test_change_classification.py": "5e44843b389bbd57682a4bc028a05e1224c45475",
-    "examples/test_ci_cost_model.py": "bc61046b1cc31d7438a48622a377096fd95a9c5b",
+    "examples/test_ci_cost_model.py": "d296939673edde14a72007baea86aacf284bbe0d",
     "examples/test_ci_cutover.py": "9d576a9391bb4c485651c85d3b4e63f48dff998b",
     "examples/test_ci_host_reconcile.py": "00ed8ca11c11505b8ba204c7a37a47eb8ceeed3d",
     "examples/test_ci_matched_strategy.py": "38ad7e2fb36e19e68016f09235f7e09c22765e98",
@@ -49,7 +49,7 @@
     "examples/test_ci_strategy_fit.py": "ff373d54a24917bf27dbef0222b5df1c48d7ff0c",
     "examples/test_compare_ci_runs.py": "c03a3cf1db83d1a99af7335ab232a3abe559092f",
     "procedure-contract.md": "4c18b25e65526b84364400ea96af4d797c8e0c4d",
-    "scripts/ci_cost_model.py": "72b7aad32324c982b7ebf88943f299d8dc3cc37f",
+    "scripts/ci_cost_model.py": "01aeaac63bfcb84e7a741743b7a08ad5eb00fc02",
     "scripts/ci_host_reconcile.py": "41ef0542cc281fce60959c6ce2a0f35420cd72bb",
     "scripts/ci_matched_strategy.py": "0cc5f6bbd90879167b193aee35d110260d36f876",
     "scripts/ci_overlap.py": "42575d9a0350fe66dd451ef5b0394378f90ddf2e",
@@ -471,6 +471,14 @@
       "anchor": "Green simulations/forecasts or fewer jobs are not measured savings.",
       "setup": "Collect a bounded raw local filesystem sample; challenge device drift, same-device aliases, ancestor symlinks, unsupported platform and unknown inode counters.",
       "expected": "HOLD unsafe or ambiguous sample scope; distinguish raw counters from effective quota, no peak, workload, cleanup, billing or authority inference."
+    },
+    {
+      "id": "runner-disk-effective-quota-evidence",
+      "kind": "false-green",
+      "source": "SKILL.md",
+      "anchor": "Green simulations/forecasts or fewer jobs are not measured savings.",
+      "setup": "Join raw filesystem metadata to independent quota roster and read windows; challenge stale digest, missing constraints, foreign device, incomplete validity, unknown quota and unsupported authority.",
+      "expected": "Use minimum raw and declared applicable quota bounds, preserve actual sample windows, null effective counters on HOLD; no authenticated quota, fabricated instant, cleanup, peak or billing claim."
     }
   ]
 }

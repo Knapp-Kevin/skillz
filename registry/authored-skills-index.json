@@ -1033,7 +1033,7 @@
       "provenance_path": "registry/skills/local-skills/ci-guard.yaml",
       "verification_path": "registry/verification/local-skills/ci-guard.yaml",
       "skill_blob_sha": "9e551355019504c15a5480da773bf7fe9abf211b",
-      "package_tree_sha": "8dc38f7c340a1534a03dd257993914e964c4de73",
+      "package_tree_sha": "64bc805afeac7dd7f476ca8c75124936089c4c3a",
       "package_file_count": 60,
       "review_status": "needs-re-review",
       "review_score": "NOT_ASSESSED_UPDATED_SOURCE",
@@ -1047,7 +1047,7 @@
         "software-engineering/maintenance"
       ],
       "capability_mapping_ref": "docs/reviews/2026-11-20-ci-guard-v1-3-classification-budget-review.md",
-      "review_note": "Bounded one-shot descriptor-based POSIX filesystem sampler: raw counters only; symlink/device/alias checks; no quota or workload inference; exact-head qualification pending.",
+      "review_note": "Raw-to-effective disk quota evidence bridge: independent constraint roster, exact receipt digest and read-window containment; no authenticated quota or fabricated instant; exact-head qualification pending.",
       "previous_reviewed_skill_blob_sha": "a98f04ad42fedec08d316605ba7d390c7de3b5f1",
       "previous_reviewed_package_tree_sha": "950bf5db6b9740bdd3fa92721ffb5a8a0fb9c258",
       "source_pr": "https://github.com/Knapp-Kevin/skillz/pull/854"
