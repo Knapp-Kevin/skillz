@@ -292,6 +292,66 @@ class SessionDesignTests(unittest.TestCase):
         self.s["environment_id"] = self.s["session_id"]
         self.reject("CONTEXT_IDENTITY_COLLISION")
 
+    def add_recovery(self):
+        self.use_obligation_bindings()
+        self.s["schema_version"] = 3
+        failed = {"id": "repair-failure", "requirement_id": "req-1",
+                  "oracle_id": "repair-red-oracle", "status": "FAIL_CLAIMED"}
+        self.s["observations"].insert(0, failed)
+        self.s["recoveries"] = [{"id": "repair-decision", "requirement_id": "req-1",
+                                 "failure_ids": ["repair-failure"], "verification_id": "obs-1",
+                                 "decision": "REPAIR_AND_REVERIFY"}]
+        for ident in ("repair-failure", "repair-decision"):
+            e = copy.deepcopy(self.d["evidence"][0])
+            e.update(id=ident, kind="evaluation")
+            self.d["evidence"].append(e)
+            self.d["obligations"][0]["evidence_ids"].append(ident)
+
+    def test_v3_recovery_preserves_failure_without_inventing_requirement_change(self):
+        self.add_recovery()
+        r = self.check()["session_intake"]
+        self.assertEqual(r["corrections"], 1)
+        self.assertEqual(r["historical_failures"], 2)
+        self.assertEqual(r["recovery_decisions"], 1)
+        self.assertEqual(r["recovered_failure_claims"], 1)
+        self.assertFalse(r["recovery_verified"])
+        self.assertFalse(r["session_success_verified"])
+        self.d["obligations"][0]["evidence_ids"].remove("repair-decision")
+        self.reject("OMITTED_SESSION_HISTORY")
+
+    def test_v3_unresolved_failure_still_holds(self):
+        self.add_recovery()
+        self.s["recoveries"].clear()
+        self.reject("CURRENT_REQUIREMENT_NOT_SUPPORTED")
+
+    def test_v3_recovery_cannot_use_cross_requirement_or_earlier_pass(self):
+        self.add_recovery()
+        row = self.s["recoveries"][0]
+        row["verification_id"] = "obs-2"
+        self.reject("INVALID_RECOVERY_VERIFICATION")
+        row["verification_id"] = "obs-1"
+        self.s["observations"].append(self.s["observations"].pop(0))
+        self.reject("INVALID_RECOVERY_FAILURE_MAPPING")
+
+    def test_v3_recovery_cannot_clear_new_failure_or_unknown(self):
+        self.add_recovery()
+        row = {"id": "later-failure", "requirement_id": "req-1",
+               "oracle_id": "later-oracle", "status": "FAIL_CLAIMED"}
+        self.s["observations"].append(row)
+        self.reject("CURRENT_REQUIREMENT_NOT_SUPPORTED")
+        row.update(status="UNKNOWN", oracle_id=None)
+        self.reject("CURRENT_REQUIREMENT_NOT_SUPPORTED")
+
+    def test_v3_duplicate_recovery_and_foreign_decision_evidence_refused(self):
+        self.add_recovery()
+        row = copy.deepcopy(self.s["recoveries"][0])
+        row["id"] = "duplicate-decision"
+        self.s["recoveries"].append(row)
+        self.reject("INVALID_RECOVERY_DECISION")
+        self.s["recoveries"].pop()
+        self.d["obligations"][1]["evidence_ids"].append("repair-decision")
+        self.reject("CROSS_TARGET_EVIDENCE_MAPPING")
+
     def test_missing_exclusion_and_custody_refused(self):
         a = approval(self.s, self.d)
         a["custody"] = "PRIVATE_LOCAL"
