@@ -252,8 +252,8 @@ def reconcile_receipts(baseline, candidate, config, ledger, receipts, payloads):
 def prepare_release_trial(baseline, candidate, config):
     """Rebuild both local release handoffs; freeze their verified byte identities.
 
-    Inputs are separate reviewed source contracts, canonical directories and
-    local manifest/archive paths. Nothing is executed or installed.
+    Each arm supplies exactly one reviewed source contract or design dossier,
+    canonical directory and local manifest/archive paths. No execution or install.
     """
     import release_handoff
 
@@ -261,9 +261,11 @@ def prepare_release_trial(baseline, candidate, config):
          and config["schema_version"] == 1, "UNBOUND_CONFIG_REQUIRED")
     plans, bindings = {}, {}
     for arm, spec in (("baseline", baseline), ("candidate", candidate)):
-        need(keys(spec, "contract folder manifest_path archive host"),
+        need(keys(spec, "contract folder manifest_path archive host") or
+             keys(spec, "design folder manifest_path archive host"),
              "INVALID_RELEASE_TRIAL_INPUT")
-        handoff = release_handoff.prepare(**spec)
+        route = release_handoff.prepare if "contract" in spec else release_handoff.prepare_design
+        handoff = route(**spec)
         validation = handoff["validation"]
         plan = handoff["plan"]
         need(handoff["status"] == "LOCAL_RELEASE_BYTES_BOUND_DESIGNED_NOT_RUN" and
