@@ -6,7 +6,7 @@ metadata:
   author: Skillz Maintainers
   category: Software Engineering
   display-name: CI Guard
-  version: 1.6.5
+  version: 1.7.0
   license: MIT
 ---
 
@@ -151,7 +151,7 @@ runner-minute or latency savings.
 
 ## Mandatory CI procedure
 
-Read [procedure-contract.md](procedure-contract.md) before evaluating or changing CI. Its P0 controls, classification/budget, decision and report contracts are normative. Missing guidance is HOLD affected work, not permission to omit safeguards.
+Read [procedure-contract.md](procedure-contract.md) before evaluating or changing CI. This is a skill package, not an application: use bundled scripts only where applicable, or equivalent verified host checks. For documentation delivery, follow the FR-DOC-1..4 case-study procedure in change classification. Its P0 controls, classification/budget, decision and report contracts are normative. Missing guidance is HOLD affected work, not permission to omit safeguards.
 
 - Establish owner outcome, exact revision, provider semantics, protected checks and comparable baseline. Preserve unique native, security, release and compliance failure detection.
 - Close classify → plan → execute → receipt → qualify: selected obligations require executable verifiers and exact-head receipts; fail closed on missing/failed/stale receipts, prove unselected work skipped. Unknown impact selects conservative checks; untrusted PR classifiers are not trusted authority.

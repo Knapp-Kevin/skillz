@@ -634,3 +634,6 @@ recommendation, not delegated permission to mutate.
 
 
 For full empirical transfer, execute the pinned completion replay in components/outcome-readiness.md after individual controls and outcome collection. A missing or mismatched canonical control, known objective, or cross-control identity HOLDs the full profile; an advisory reconciliation never authorizes cutover or actual completion. Preserve external acceptance gates and the first unresolved action.
+
+
+For documentation delivery, apply the FR-DOC-1..4 procedure in components/change-classification-and-budget.md. Require complete successful diff production and record framing, independently revalidated qualified anchor lineage, selected real obligations and lifecycle evidence; missing or unsupported evidence HOLDs the affected reduced route. The skill and its bundled optional reference helpers are the deliverable, not a standalone application.

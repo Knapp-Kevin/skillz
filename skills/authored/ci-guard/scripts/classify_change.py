@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 from pathlib import Path
 import re
 import subprocess
@@ -60,9 +61,13 @@ class ClassificationError(ValueError):
 
 def git(repo: Path, *args: str) -> bytes:
     try:
+        env={k:v for k,v in os.environ.items() if not k.startswith("GIT_")}
+        env.update({"GIT_CONFIG_NOSYSTEM":"1","GIT_CONFIG_GLOBAL":os.devnull,
+                    "GIT_OPTIONAL_LOCKS":"0","GIT_TERMINAL_PROMPT":"0"})
         return subprocess.check_output(
-            ["git", "-C", str(repo), "-c", "core.hooksPath=/dev/null", *args],
-            stderr=subprocess.PIPE, timeout=15
+            ["git", "--no-replace-objects", "-C", str(repo), "-c", "core.hooksPath=/dev/null",
+             "-c", "core.fsmonitor=false", *args],
+            stderr=subprocess.PIPE, timeout=15, env=env
         )
     except (OSError, subprocess.CalledProcessError, subprocess.TimeoutExpired) as exc:
         raise ClassificationError("Git comparison unavailable; refuse to skip checks") from exc
@@ -81,13 +86,13 @@ def changed_paths(repo: Path, base: str, head: str) -> list[str]:
         if actual.lower() != ref.lower():
             raise ClassificationError("Unverified commit object: " + ref)
     raw = git(repo, "diff", "--no-ext-diff", "--no-renames",
-              "--raw", "-z", base, head)
+              "--no-abbrev", "--raw", "-z", base, head)
     # Raw --no-renames format: :oldmode newmode oldoid newoid status NUL path NUL.
     # Both sides of a rename are evaluated. A symlink, submodule, executable
     # bit or unknown file mode must never be misclassified as docs-only.
-    chunks = raw.split(b"\0")
-    if chunks and chunks[-1] == b"":
-        chunks.pop()
+    if not raw or not raw.endswith(b"\0") or len(raw)>16*1024*1024:
+        raise ClassificationError("empty, oversized or truncated NUL-delimited raw diff")
+    chunks = raw.split(b"\0")[:-1]
     if len(chunks) % 2:
         raise ClassificationError("Malformed raw diff; refuse reduced checks")
     files = []
@@ -95,14 +100,23 @@ def changed_paths(repo: Path, base: str, head: str) -> list[str]:
     for i in range(0, len(chunks), 2):
         header, path = chunks[i], chunks[i + 1]
         meta = header.decode("ascii", errors="strict").split()
-        if len(meta) != 5 or not meta[0].startswith(":"):
-            raise ClassificationError("Malformed raw change record")
-        before_mode, after_mode, status = meta[0][1:], meta[1], meta[4]
-        if status not in {"A", "M", "D", "T"}:
-            nonregular = True
-        if any(mode not in {"000000", "100644"} for mode in (before_mode, after_mode)):
-            nonregular = True
-        files.append(path.decode("utf-8", errors="strict"))
+        if (len(meta)!=5 or not re.fullmatch(r":[0-7]{6}",meta[0]) or
+                not re.fullmatch(r"[0-7]{6}",meta[1]) or
+                not all(SHA_RE.fullmatch(x) and len(x)==len(head) for x in meta[2:4]) or
+                meta[4] not in {"A","M","D","T"}):
+            raise ClassificationError("Malformed or unsupported raw change record")
+        before_mode,after_mode,status=meta[0][1:],meta[1],meta[4]
+        if ((before_mode=="000000")!=(meta[2]=="0"*len(head)) or
+                (after_mode=="000000")!=(meta[3]=="0"*len(head)) or
+                (before_mode=="000000")!=(status=="A") or (after_mode=="000000")!=(status=="D") or
+                (before_mode==after_mode and meta[2]==meta[3])):
+            raise ClassificationError("Inconsistent raw change record")
+        if any(mode not in {"000000","100644"} for mode in (before_mode,after_mode)) or status=="T":
+            nonregular=True
+        name=path.decode("utf-8",errors="strict")
+        if not _safe_path(name) or name in files:
+            raise ClassificationError("Unsafe or duplicate Git diff path")
+        files.append(name)
     if len(files) > MAX_FILES:
         return ["__TOO_MANY_CHANGED_FILES__"]
     if nonregular:

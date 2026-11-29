@@ -163,7 +163,7 @@ CLAUDE_DISCOVERY = {
         "Interview writers to deepen fictional characters, motives, choices and relationships; create a cited character card separating canon from proposals. Never overwrite canon.",
     ),
     "ci-guard": (
-        "a2ed3fd82aa373f762909662d5cca75e8367a800",
+        "6785ce57b68fda3eaaa3b92a5ea068c4de214248",
         "Audit, repair or optimize CI reliability, cost and workflow obligations; preserve proven safeguards and validate evidence before changing merge requirements.",
     ),
     "claim-evidence-adjudicator": (

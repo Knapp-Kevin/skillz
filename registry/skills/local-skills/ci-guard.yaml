@@ -1,8 +1,8 @@
-current_change_note: "Release scope freeze and completion correctness: canonical lane joins, independently pinned dependency graph, bounded local source read and CLI binding; exact-head qualification pending."
+current_change_note: "v1.7.0 frozen skill package candidate: incorporate FR-DOC-1..4 and producer/lineage refinements using existing optional helpers; exact-head qualification pending."
 schema_version: 1
 skill_name: ci-guard
 display_name: "CI Guard"
-skill_version: "1.6.5"
+skill_version: "1.7.0"
 source_id: local-skills
 source_repository: https://github.com/Knapp-Kevin/skillz
 source_path: skills/authored/ci-guard/SKILL.md
@@ -20,8 +20,8 @@ portability: high
 review_status: needs-re-review
 dependency_status: standalone-optional-python-stdlib-git-and-trusted-consumer-checks
 dependencies: "60-file first-party MIT CI Guard package; optional stdlib source/scenario, overlap, self-repair and strategy-fit diagnostics and advisory prequalification readiness. Unverified semantics HOLD."
-content_blob_sha: a2ed3fd82aa373f762909662d5cca75e8367a800
-complete_package_tree_sha: 2af091c91524da5203d60432737bd5df6e5839d5
+content_blob_sha: 6785ce57b68fda3eaaa3b92a5ea068c4de214248
+complete_package_tree_sha: e05fb7fb49b91fbd6e47e2e2fa9d3bb022d54b5d
 historical_origin_status: "Independently authored original first-party method; no historical external skill imported"
 rights_resolution: "MIT for original material only; no other source rights claimed"
 import_eligibility: review-required

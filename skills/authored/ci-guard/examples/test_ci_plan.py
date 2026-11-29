@@ -533,3 +533,58 @@ class ExecutionTests(unittest.TestCase):
                                   '--evidence',str(ev_file),'--run-id','123','--attempt','1'],
                                  check=True,capture_output=True,text=True)
             self.assertTrue(json.loads(final.stdout)['qualified'])
+
+
+class DocumentationTransferTests(unittest.TestCase):
+    def test_doc_inventory_rejects_partial_producer_failure(self):
+        prefix=b":100644 100644 "+b"1"*40+b" "+b"2"*40+b" M\0docs/passive/guide.md\0"
+        err=subprocess.CalledProcessError(1,["git"],output=prefix)
+        with mock.patch.object(p.subprocess,"check_output",side_effect=[BASE.encode(),HEAD.encode(),MB.encode(),err]):
+            with self.assertRaisesRegex(p.PlanError,"diff unavailable"):
+                p.git_plan(POLICY,Path("."),BASE,HEAD,"candidate")
+
+    def test_doc_inventory_rejects_missing_framing_empty_duplicate_and_unsafe(self):
+        record=b":100644 100644 "+b"1"*40+b" "+b"2"*40+b" M\0docs/passive/guide.md\0"
+        for raw in (record[:-1],b"",record+record,record.replace(b"guide.md",b"../guide.md")):
+            with mock.patch.object(p.subprocess,"check_output",side_effect=[BASE.encode(),HEAD.encode(),MB.encode(),raw]):
+                with self.assertRaises(p.PlanError):
+                    p.git_plan(POLICY,Path("."),BASE,HEAD,"candidate")
+
+    def test_audited_docs_assets_and_semantic_consumers(self):
+        from copy import deepcopy
+        policy=deepcopy(POLICY)
+        policy["rules"] += [
+            {"match":"exact","pattern":"assets/diagram.svg","obligations":["docs-links"]},
+            {"match":"exact","pattern":"docs/spec.md","obligations":["rust-tests"]},
+            {"match":"exact","pattern":"docs/generated.md","obligations":["model-consumer"]},
+            {"match":"exact","pattern":"CHANGELOG.md","obligations":["model-consumer"]}]
+        for path,expected in [
+            ("docs/passive/new.md",{"docs-links","trust-policy"}),
+            ("assets/diagram.svg",{"docs-links","trust-policy"}),
+            ("docs/spec.md",{"rust-build","rust-tests","trust-policy"}),
+            ("docs/generated.md",{"rust-build","model-consumer","trust-policy"}),
+            ("CHANGELOG.md",{"rust-build","model-consumer","trust-policy"})]:
+            result=p.make_plan(policy,[path],BASE,HEAD,MB)
+            self.assertEqual(set(result["obligations"]),expected)
+        mixed=p.make_plan(policy,["docs/passive/guide.md","src/lib.rs"],BASE,HEAD,MB)
+        self.assertEqual(set(mixed["obligations"]),{"docs-links","rust-build","rust-tests","trust-policy"})
+        cut=p.make_plan(policy,["docs/passive/guide.md"],BASE,HEAD,MB,"release")
+        self.assertTrue(cut["full"])
+        self.assertEqual(set(cut["obligations"]),set(policy["obligations"]))
+
+    def test_explicit_qualified_anchor_not_bounded_ancestor_search(self):
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d)
+            def git(*args):
+                return subprocess.check_output(["git","-C",str(root),*args],stderr=subprocess.DEVNULL,text=True).strip()
+            git("init","-q");git("config","user.name","Fixture");git("config","user.email","fixture@example.invalid")
+            (root/"docs/passive").mkdir(parents=True)
+            f=root/"docs/passive/guide.md";f.write_text("base")
+            git("add",".");git("commit","-qm","base");base=git("rev-parse","HEAD")
+            for i in range(20):
+                f.write_text(str(i));git("add",".");git("commit","-qm","doc")
+            head=git("rev-parse","HEAD")
+            result=p.git_plan(POLICY,root,base,head,"candidate")
+            self.assertEqual(result["merge_base"],base)
+            self.assertEqual(result["obligations"],["docs-links","trust-policy"])
+            # The caller must still independently verify anchor freshness and custody.
