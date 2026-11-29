@@ -146,14 +146,16 @@ def run():
     checks.append(check("per_trial_reset_and_cleanup", reset_ok and gone1,
                         {"next_workspace_stdout": obs["stdout"][:80], "prior_removed": gone1}))
 
-    # 9. Compute/fork runaway bounded by rlimits (does not hang the host).
+    # 9. CPU/memory runaway bounded by rlimits (does not hang the host). This is
+    #    a compute-limit observation, NOT a fork-bomb / process-count test.
     ws = trialbox.fresh_workspace(SANDBOX)
     t0 = time.monotonic()
     obs = trialbox.run_trial(["python3", "-c", "x=1\nwhile True:\n x*=2"], workspace=ws,
                              masked_paths=masked, wall_timeout_s=15, cpu_s=2,
                              mem_bytes=256*1024*1024)
     elapsed = time.monotonic() - t0
-    checks.append(check("compute_runaway_bounded", obs["returncode"] != 0 and elapsed < 15,
+    checks.append(check("cpu_memory_runaway_bounded_not_a_fork_test",
+                        obs["returncode"] != 0 and elapsed < 15,
                         {"returncode": obs["returncode"], "elapsed_s": round(elapsed, 2)}))
     trialbox.teardown(ws)
 
@@ -178,27 +180,37 @@ def finish(checks, scope_boundaries):
     shutil.rmtree(EVIDENCE, ignore_errors=True)
     all_pass = all(c["passed"] for c in checks)
     return {
-        "schema_version": 2,
-        "component": "external-host-isolated-trialbox",
+        "schema_version": 3,
+        "component": "external-host-trialbox-observed-containment",
         "python": sys.version.split()[0],
         "platform": sys.platform,
         "namespaces": "mount+net+pid (unshare -m -n -p -f --kill-child)",
+        "observed_on": "known cooperative synthetic commands only",
         "declared_scope": [
-            "masked oracle/evidence/secret stores", "network egress", "resource ceilings",
-            "scrubbed environment", "process tree incl. detached descendants"],
+            "masked oracle/evidence/secret stores (write-protected + hidden)", "network egress",
+            "cpu/memory ceilings", "scrubbed environment", "process tree incl. detached descendants"],
         "explicit_non_claims": [
+            "NOT independently qualified security containment; NOT safe for untrusted agents",
+            "student runs as root WITH mount privilege in its namespace: a hostile process could "
+            "umount/remount the tmpfs mask and read the underlying oracle/evidence",
+            "the harness's own oracle SOURCE (pilot_cases.py) is readable by the student; only the "
+            "evidence store and WRITES are protected, not oracle readability",
             "not a chroot: inert public files outside masked_paths stay readable",
             "no general filesystem or credential exclusion beyond masked set + env scrub",
+            "RLIMIT_NPROC is best-effort (silently skipped if unsettable); no fork-bomb test run",
             "no kernel-exploit or side-channel resistance claimed"],
+        "issue_955_isolation_gate": "HOLD (this is observed behavior on synthetic commands, "
+                                    "not a security boundary for untrusted/privileged code)",
         "checks": checks,
         "scope_boundaries": scope_boundaries,
         "check_count": len(checks),
         "passed_count": sum(c["passed"] for c in checks),
         "isolation_established_for_declared_scope": all_pass,
-        "verdict": "ISOLATION_QUALIFIED_FOR_DECLARED_SCOPE" if all_pass
-                   else "HOLD_ISOLATION_NOT_ESTABLISHED",
-        "note": "Qualifies OS containment of the external-host trial box within the "
-                "declared scope only. Real model/skill effectiveness NOT measured here.",
+        "verdict": "OBSERVED_CONTAINMENT_CHECKS_PASSED_SYNTHETIC_ONLY" if all_pass
+                   else "HOLD_CONTAINMENT_CHECK_FAILED",
+        "note": "Observed containment of cooperative synthetic commands within the declared "
+                "scope. NOT a security qualification and NOT for untrusted agents. Real "
+                "model/skill effectiveness NOT measured here.",
     }
 
 

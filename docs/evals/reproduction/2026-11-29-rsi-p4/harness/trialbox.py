@@ -13,8 +13,9 @@ Containment actually enforced here (verified by qualify_trialbox.py):
                        secrets even by absolute path.
   * network namespace : empty netns -> all outbound is ENETUNREACH.
   * scrubbed env      : only a minimal allowlist; no proxy/token/secret vars.
-  * rlimits           : CPU seconds, address space, file size, open files and
-                       process count are bounded (fork-bomb / runaway guard).
+  * rlimits           : CPU seconds, address space, file size and open files are
+                       bounded; RLIMIT_NPROC is best-effort (skipped if unsettable,
+                       and not exercised by a fork-bomb test).
   * pid namespace     : the student runs as pid 1 of a new PID namespace via
                        `unshare -p -f --kill-child`, so even a setsid/detached
                        descendant is reaped by the kernel when the namespace init
@@ -24,11 +25,17 @@ Containment actually enforced here (verified by qualify_trialbox.py):
                        wall timeout kills it and the kernel tears down the ns.
   * per-trial reset   : each trial gets a fresh workspace; teardown removes it.
 
-Declared containment SCOPE (not a blanket sandbox): the oracle/evidence/secret
-stores named in `masked_paths`, the network, resource ceilings, the scrubbed
-environment, and the process tree. It is NOT a chroot — inert public files
-outside the masked set (e.g. /etc/hostname) stay readable by design; general
-filesystem/credential exclusion beyond the masked set + env scrub is NOT claimed.
+Declared containment SCOPE (not a blanket sandbox, NOT a security boundary):
+the oracle/evidence/secret stores named in `masked_paths`, the network, cpu/
+memory ceilings, the scrubbed environment, and the process tree. These are
+OBSERVED behaviours on known cooperative synthetic commands, NOT a qualification
+for untrusted agents. The student runs as root WITH mount privilege in its
+namespace, so a hostile process could umount/remount the tmpfs mask; the mask
+protects WRITES and hides the evidence store, it is not tamper-proof. It is NOT
+a chroot — inert public files outside the masked set (e.g. /etc/hostname) stay
+readable, as does the harness's own oracle source; general filesystem/credential
+exclusion beyond the masked set + env scrub is NOT claimed. Do not run untrusted
+code in this box.
 
 Requires Linux with usable mount+net namespaces (root-in-container here). If a
 namespace cannot be created the call fails closed -> the caller must HOLD.

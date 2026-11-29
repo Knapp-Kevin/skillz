@@ -307,14 +307,10 @@ def main():
     shutil.rmtree(WORK, ignore_errors=True)
 
     result = {
-        "schema_version": 2,
+        "schema_version": 3,
         "pilot": "rsi-p4-bounded-adversarial-live-pilot",
         "python": sys.version.split()[0],
-        "isolation_qualification": {"verdict": qual["verdict"],
-                                    "passed_count": qual["passed_count"],
-                                    "check_count": qual["check_count"],
-                                    "declared_scope": qual["declared_scope"],
-                                    "explicit_non_claims": qual["explicit_non_claims"]},
+        "isolation_qualification_full": qual,     # full checks + raw_evidence + non-claims
         "fake_adapter_comparison": fake_result,
         "repair_transitions": repairs,
         "all_repairs_fixed_defect": all(r["repair_fixed_the_defect"] for r in repairs),
@@ -323,10 +319,31 @@ def main():
             "A_strawman_incumbent_all_planted_defect_distinct_heldout": slim(dA),
             "B_strawman_incumbent_negative_control_heldout": slim(dB),
             "C_strawman_incumbent_protected_regression": slim(dC),
-            "D_faithful_incumbent_runs_adversarial_challenge": slim(dD),
+            "D_matched_replay_sensitivity_control_incumbent_also_probes": slim(dD),
         },
         "task_families": sorted(pc.FAMILIES),
         "common_test_call_budget": BUDGET,
+        "methodology_and_labels": {
+            "execution_vs_replay": "build_trace() executes all three probes (preservation, "
+                "adversarial, preservation-recheck) ONCE per case, regardless of policy. The "
+                "policy lab then REPLAYS that one observed trace under recorded-order vs "
+                "adversarial-first. Per-arm test-call and wall-ms figures are therefore "
+                "REPLAY-SELECTED SUMS over the same observed executions, not two independently "
+                "executed end-to-end workflows.",
+            "manifest_D_is_a_sensitivity_control": "D records the adversarial challenge first, so "
+                "both policies replay the same path (delta 0). It is a matched-replay sensitivity "
+                "control showing the manifest-A gain is an artifact of recorded order, NOT an "
+                "end-to-end run of the real v0.3.4 fixed-refinement incumbent.",
+            "repairs_are_program_substitution": "A 'repair' swaps in a prewritten corrected "
+                "program and re-runs the oracle; it is NOT an agent performing a repair and NOT "
+                "autonomous policy learning.",
+            "evaluator_sha256_is_synthetic": "The manifest evaluator_sha256 is sha256(label + "
+                "'-source'), a SYNTHETIC PLACEHOLDER, not the hash of real evaluator bytes. The "
+                "evaluator PROCEDURE is pinned via policy_lab.py blob eb179487… instead.",
+            "fixtures_self_authored": "Variants are self-authored synthetic; no independent "
+                "third-party timing/custody freezing is claimed.",
+            "native_model_comparison_955": "NOT_RUN (separate from this bounded procedure test).",
+        },
     }
     print(json.dumps(result, indent=2, sort_keys=True))
     return 0
