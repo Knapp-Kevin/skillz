@@ -9,14 +9,14 @@
     "components/cross-workflow-deduplication.md": "dacc8bca6b57bb6390a510c1dab8931551952171",
     "components/dependency-graph-and-qualification.md": "a9bd55cb7d35f1e220a2cbbd73da92fa7c48cd6c",
     "components/diagnostic-paths.md": "a5e9553a2b267b295a60a54741b5d55075f21d0c",
-    "components/evidence-led-strategy.md": "4259356584dbb50abed9bf706bae03eb1022fb7b",
+    "components/evidence-led-strategy.md": "87846c7babef991bd4f73bc541ac8aac37ea9be1",
     "components/host-reconciliation.md": "bf393a2a6801f4890563500a6ced59973ec03f1b",
     "components/modular-bootstrap-and-migration.md": "aaf9f68a6c2c12c018aade3882b398ab2d3192de",
     "components/one-pass-self-repair.md": "7706ab642597590424029d05dd6ad01c140ed0d2",
     "components/outcome-readiness.md": "37ee3b687be5c32973e4598851a97d013aa838ea",
     "components/placement-and-experiment.md": "9f9edf0cc035156d6ac965f5bede8c4787d2e87b",
     "components/results-proof.md": "1f0d5a3ee098a7cd5ed5fc83a297d265595c8731",
-    "components/scenario-simulation.md": "32c05b7d4a5bfcda9d25668e4657583e1d9dc103",
+    "components/scenario-simulation.md": "30f4e13842689a2c89b4268bb2252d274ce31784",
     "components/source-reconciliation.md": "731f26834f60929f71a54eaac74b226f9d86ddcc",
     "components/strategy-fit.md": "60179ce706465623dd06ee9672c51bc4b4e03a38",
     "examples/acceptance.md": "ffbed9d9ed4d3f7e5bae557738a2df0b68865b83",
@@ -43,7 +43,7 @@
     "examples/test_ci_procedure_contract.py": "a226762487157d3cd7198818b69db1ff9ce4e48b",
     "examples/test_ci_readiness.py": "308ba98e5b2e71acef35df48752d64730903fbc8",
     "examples/test_ci_results_proof.py": "13e31b5b78ee574fdff6da7d09df623c6ff0de89",
-    "examples/test_ci_scenario.py": "9fe7bd9581332a543f93240cc8756952dac2122d",
+    "examples/test_ci_scenario.py": "e34d6ad24cd819b156f5b07ffd66ab7d9fc3f7ab",
     "examples/test_ci_self_repair.py": "a0a7c2cfe92099d725b3d586742e5509a790d83d",
     "examples/test_ci_source_reconcile.py": "8025ea75f5defc0d953b469e772c60393fc6d401",
     "examples/test_ci_strategy_fit.py": "ff373d54a24917bf27dbef0222b5df1c48d7ff0c",
@@ -56,7 +56,7 @@
     "scripts/ci_plan.py": "8690a4324aaa2d29905281afdbf6bbaa80ef7c71",
     "scripts/ci_readiness.py": "5a0f94c5ffb024859d92569fcde0ce0b749b0eb1",
     "scripts/ci_results_proof.py": "15d13f7e60291d48aa72aa75419b3539b69f577b",
-    "scripts/ci_scenario.py": "c536de5103eefffa5b1c8611c59a93368a8abefc",
+    "scripts/ci_scenario.py": "7cd0f1eece4bd26976cc00d4c7f38dd223980819",
     "scripts/ci_self_repair.py": "4cdce9b0eced1763bf956dd0e86788b3fd224543",
     "scripts/ci_source_reconcile.py": "6510e58735982f4284905ffcc9977534cd4da428",
     "scripts/ci_strategy_fit.py": "a71297705494dece838c7d14aa235a3c899c144a",
@@ -375,6 +375,14 @@
       "anchor": "For pathological CI, read [evidence-led strategy and continuity](components/evidence-led-strategy.md)",
       "setup": "Resume a fictional remediation with a merged source stage but a stale DOD and a missing exact-head native receipt.",
       "expected": "Reconcile the canonical tracker, preserve completed work, resume the first authorized incomplete criterion and never claim source-stage work as native acceptance."
+    },
+    {
+      "id": "native-partition-wrong-lane",
+      "kind": "false-green",
+      "source": "SKILL.md",
+      "anchor": "Preserve unique native, security, release and compliance failure detection.",
+      "setup": "Supply a fictional native partition with identical aggregate test totals but exchanged target-qualified tests between lanes, plus a passing resource monitor.",
+      "expected": "Refuse the aggregate despite green displayed statuses, retain all independent native and doctest obligations, and distinguish plan coverage from same-attempt receipt reconciliation and actual host acceptance."
     }
   ]
 }

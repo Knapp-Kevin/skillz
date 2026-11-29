@@ -498,4 +498,115 @@ class ScenarioTests(unittest.TestCase):
         with self.assertRaisesRegex(sim.Invalid,'only supports dispatch'):
             self.run_doc(edit)
 
+class NativePartitionTests(unittest.TestCase):
+    def fixture(self, receipts=True):
+        rev="a"*40
+        def item(target,kind="test",name="shared",platform="windows",occurrence=1):
+            return dict(platform=platform,target=target,kind=kind,test=name,occurrence=occurrence)
+        a=item("crate-a"); b=item("crate-b"); d=item("crate-a","doctest","doc"); r=item("crate-a",occurrence=2)
+        lanes=[dict(id="first",platform="windows",items=[a,r]),
+               dict(id="second",platform="windows",items=[b,d])]
+        rows=[dict(lane=l["id"],source_revision=rev,run_id=10,attempt=1,job_id=i+20,
+                   artifact_path="native/"+l["id"]+".json",conclusion="success",
+                   test_exit_code=0,monitor_status="ok",items=copy.deepcopy(l["items"]))
+              for i,l in enumerate(lanes)]
+        return dict(schema_version=1,source_revision=rev,inventory=copy.deepcopy([a,b,d,r]),
+                    lanes=lanes,run=dict(run_id=10,attempt=1) if receipts else None,
+                    receipts=rows if receipts else None)
+
+    def test_exact_roster_and_repeated_names_across_targets(self):
+        result=sim.native_partition(self.fixture())
+        self.assertEqual(result["status"],"NATIVE_RECEIPTS_RECONCILED_AS_SUPPLIED")
+        self.assertEqual(result["expected_test_instances"],4)
+        self.assertFalse(result["host_execution_proven"])
+        self.assertFalse(result["qualification_authorized"])
+        self.assertFalse(result["artifact_bytes_verified"])
+
+    def test_plan_only_is_distinct_from_receipts(self):
+        result=sim.native_partition(self.fixture(False))
+        self.assertEqual(result["status"],"NATIVE_PLAN_COVERAGE_MATCHED")
+        self.assertFalse(result["receipts_supplied"])
+
+    def test_same_total_wrong_lane_swap(self):
+        data=self.fixture()
+        a,b=data["receipts"]
+        a["items"][0],b["items"][0]=b["items"][0],a["items"][0]
+        result=sim.native_partition(data)
+        self.assertEqual(result["status"],"HOLD")
+        self.assertIn("LANE_MEMBERSHIP_MISMATCH:first",result["issues"])
+        self.assertIn("LANE_MEMBERSHIP_MISMATCH:second",result["issues"])
+
+    def test_missing_doctest_even_when_other_tests_pass(self):
+        data=self.fixture()
+        data["lanes"][1]["items"].pop()
+        data["receipts"][1]["items"].pop()
+        self.assertIn("MISSING_ASSIGNMENT",sim.native_partition(data)["issues"])
+
+    def test_duplicate_assignment_and_foreign_inventory(self):
+        data=self.fixture()
+        data["lanes"][1]["items"][0]=copy.deepcopy(data["lanes"][0]["items"][0])
+        self.assertIn("DUPLICATE_ASSIGNMENT:second",sim.native_partition(data)["issues"])
+        data=self.fixture()
+        data["lanes"][0]["items"][0]["target"]="foreign"
+        self.assertIn("FOREIGN_ASSIGNMENT:first",sim.native_partition(data)["issues"])
+
+    def test_wrong_platform(self):
+        data=self.fixture()
+        data["lanes"][0]["platform"]="linux"
+        self.assertIn("PLATFORM_MISMATCH:first",sim.native_partition(data)["issues"])
+
+    def test_missing_duplicate_foreign_receipts(self):
+        for edit,marker in (
+            (lambda d:d["receipts"].pop(),"MISSING_LANE_RECEIPT"),
+            (lambda d:d["receipts"].append(copy.deepcopy(d["receipts"][0])),"DUPLICATE_LANE_RECEIPT:first"),
+            (lambda d:d["receipts"][0].update(lane="producer"),"FOREIGN_LANE_RECEIPT:producer"),
+            (lambda d:d["receipts"][1].update(job_id=d["receipts"][0]["job_id"]),"DUPLICATE_JOB_RECEIPT")):
+            with self.subTest(marker=marker):
+                data=self.fixture();edit(data)
+                self.assertIn(marker,sim.native_partition(data)["issues"])
+
+    def test_source_run_attempt_mismatch(self):
+        for edit in ({"source_revision":"b"*40},{"run_id":11},{"attempt":2}):
+            with self.subTest(edit=edit):
+                data=self.fixture();data["receipts"][0].update(edit)
+                self.assertIn("STALE_OR_FOREIGN_RECEIPT:first",sim.native_partition(data)["issues"])
+
+    def test_invalid_attempt_and_identity_types(self):
+        for value in (0,-1,True,1.0,"1"):
+            with self.subTest(value=value):
+                data=self.fixture();data["receipts"][0]["attempt"]=value
+                with self.assertRaises(sim.Invalid):sim.native_partition(data)
+
+    def test_failed_test_cannot_be_masked_by_monitor(self):
+        data=self.fixture();data["receipts"][0]["test_exit_code"]=1
+        self.assertIn("TEST_NOT_SUCCESSFUL:first",sim.native_partition(data)["issues"])
+        data=self.fixture();data["receipts"][0]["monitor_status"]="failed"
+        self.assertEqual(sim.native_partition(data)["status"],"NATIVE_RECEIPTS_RECONCILED_AS_SUPPLIED")
+        for state in ("failure","cancelled","skipped","timed_out"):
+            data=self.fixture();data["receipts"][0]["conclusion"]=state
+            self.assertIn("TEST_NOT_SUCCESSFUL:first",sim.native_partition(data)["issues"])
+
+    def test_extra_artifact_path_and_duplicate_test(self):
+        data=self.fixture();data["receipts"][0]["artifact_path"]="../native/first.json"
+        self.assertIn("UNEXPECTED_ARTIFACT_PATH:first",sim.native_partition(data)["issues"])
+        data=self.fixture();data["receipts"][0]["items"].append(copy.deepcopy(data["receipts"][0]["items"][0]))
+        with self.assertRaises(sim.Invalid):sim.native_partition(data)
+
+    def test_cli_malformed_and_hold(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path=Path(tmp)/"input.json"
+            cmd=[sys.executable,str(ROOT/"scripts"/"ci_scenario.py"),"--native-partition",str(path),"--require-pass"]
+            path.write_text(json.dumps(self.fixture(False)),encoding="utf8")
+            self.assertEqual(subprocess.run(cmd,capture_output=True).returncode,0)
+            data=self.fixture();data["receipts"].pop()
+            path.write_text(json.dumps(data),encoding="utf8")
+            r=subprocess.run(cmd,capture_output=True,text=True)
+            self.assertEqual(r.returncode,3)
+            self.assertEqual(json.loads(r.stdout)["status"],"HOLD")
+            path.write_text("{broken",encoding="utf8")
+            r=subprocess.run(cmd,capture_output=True,text=True)
+            self.assertEqual(r.returncode,2)
+            self.assertFalse(r.stdout)
+
+
 if __name__=='__main__':unittest.main()

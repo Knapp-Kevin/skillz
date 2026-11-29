@@ -242,3 +242,42 @@ The consuming owner must independently authenticate source and destination
 run IDs, dispatcher token, provenance, permissions, branch/ruleset,
 release controls and actual host behavior before cutover.
 
+
+## Native partition coverage and receipt reconciliation
+
+For a native workload split, use the existing simulator's optional read-only
+mode `python3 scripts/ci_scenario.py --native-partition manifest.json --require-pass`.
+This is a separate structural/receipt check, not a provider scheduler. Supply
+an independently frozen workspace inventory (including doctests and distinct
+platform/target identities), a proposed lane roster and, after authorized
+execution, the actual per-lane receipt roster. The caller verifies provenance,
+provider identity, full artifact inventory and byte digests outside this tool.
+
+Schema v1: `{schema_version,source_revision,inventory,lanes,run,receipts}`.
+Each inventory item is `{platform,target,kind,test,occurrence}` (kind test or
+doctest; positive integer occurrence distinguishes repeated instances).
+Each lane is `{id,platform,items}`. IDs use ASCII letters, digits, hyphen or
+underscore. No duplicate, missing, foreign or wrong-platform assignment.
+A plan-only input sets run and receipts to null. Its result is
+NATIVE_PLAN_COVERAGE_MATCHED, never execution evidence. After execution,
+run is `{run_id,attempt}`; each receipt is
+`{lane,source_revision,run_id,attempt,job_id,artifact_path,conclusion,
+test_exit_code,monitor_status,items}`. Exact expected per-lane membership
+and distinct job IDs are mandatory; artifact path must be native/<lane>.json
+(the name is checked, not opened). Success requires the actual test exit 0
+and successful conclusion. Advisory monitor status ok/failed/not_run is
+reported separately; it cannot replace verifier status. One run/attempt only;
+reconcile carried successes using the existing host-reconciliation contract
+before proposing a future explicit multi-attempt extension. Do not silently
+combine attempts. NATIVE_RECEIPTS_RECONCILED_AS_SUPPLIED is a consistency
+result only, not native qualification or artifact-byte verification.
+
+The tool cannot authenticate independent inventory or receipt content, infer
+missing workspace tests, inspect actual artifact bytes, or establish runtime
+resource isolation. Use trusted host inventory/receipt derivation and planted
+resource contention, process-local cache/lock and monitor-exit controls on an
+authorized real host. Missing evidence HOLD; no host execution or measured
+savings claim. Bound: 1 MiB JSON, 128 lanes and 4096 items per roster. A valid
+but discrepant manifest returns HOLD (exit 3 with --require-pass); malformed
+input exits 2. A host without Python performs the same set reconciliation
+manually and records unexecuted checks honestly.
