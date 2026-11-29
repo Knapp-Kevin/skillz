@@ -1,22 +1,31 @@
 {
   "adjudication_determinism_verified": true,
+  "all_repairs_fixed_defect": true,
   "authenticity_flags": {
     "actual_host_execution_authenticated": false,
     "independent_second_host_or_model_run": false,
+    "native_model_comparison_955": "NOT_RUN",
     "p5_integration_status": "REMAINS_HOLD_PER_ISSUE_834",
     "promotion_authorized": false,
     "real_user_or_agent_effectiveness_verified": false
   },
+  "budget_consumption_totals": {
+    "A_strawman": {
+      "candidate_total_test_calls": 8,
+      "incumbent_total_test_calls": 4
+    },
+    "D_faithful": {
+      "candidate_total_test_calls": 8,
+      "incumbent_total_test_calls": 8
+    }
+  },
   "common_test_call_budget": 3,
   "date": "2026-11-29",
   "decision_rationale": {
-    "decision_surface_works": "PROPOSE / HOLD_INCUMBENT / REJECT_CANDIDATE all reproduced from real executions; held-out generalization guard and protected-verifier veto both fire correctly.",
-    "isolation_is_real": "OS containment independently qualified (9/9 adversarial checks).",
-    "why_not_promote": [
-      "The only PROPOSE configuration (manifest A) requires every held-out case to be a self-authored planted defect matched by a self-authored probe; a single negative-control held-out case collapses the signal to HOLD (manifest B).",
-      "The incumbent arm (recorded-order) never executes the adversarial action, so it is a weaker strawman than the real v0.3.4 fixed-refinement incumbent, inflating apparent gain.",
-      "Single deterministic host, tiny N, synthetic artifacts: no evidence of generalizable improvement to real agent/user outcomes."
-    ]
+    "faithful_incumbent_erases_the_gain": "When the incumbent's recorded order also runs the adversarial challenge (manifest D), candidate reordering yields delta 0 on every case -> HOLD. The manifest-A PROPOSE depends entirely on a recorded-order-never-probes strawman AND costs more budget (8 vs 4 test calls) for the same detections.",
+    "isolation_is_real_but_bounded": "OS containment qualified 10/10 for a DECLARED scope (masked stores, network, resources, env, process tree incl. detached descendants); general filesystem readability is an explicit non-claim.",
+    "no_generalization": "Single deterministic host, tiny N, self-authored synthetic defects and probes; #955 native model/agent comparison remains NOT_RUN.",
+    "repairs_are_real": "All four defect->repair transitions flip the originally-failing adversarial oracle FAIL->PASS with preservation held and distinct source blobs."
   },
   "evaluation_context_id": "p4-synthetic-context",
   "evaluator_id": "p4-frozen-evaluator",
@@ -28,33 +37,6 @@
       "baseline",
       "candidate"
     ],
-    "control_baseline_candidate_counts": {
-      "baseline": {
-        "FAIL_CLAIMED": 0,
-        "INVALID": 0,
-        "MISSING": 0,
-        "NOT_RUN": 0,
-        "PASS_CLAIMED": 2,
-        "TIMEOUT": 0
-      },
-      "candidate": {
-        "FAIL_CLAIMED": 0,
-        "INVALID": 0,
-        "MISSING": 0,
-        "NOT_RUN": 0,
-        "PASS_CLAIMED": 2,
-        "TIMEOUT": 0
-      },
-      "control": {
-        "FAIL_CLAIMED": 2,
-        "INVALID": 0,
-        "MISSING": 0,
-        "NOT_RUN": 0,
-        "PASS_CLAIMED": 0,
-        "TIMEOUT": 0
-      }
-    },
-    "evidence_kind": "SYNTHETIC_FAKE_ONLY",
     "executed_status": "SYNTHETIC_EXECUTION_RECONCILED",
     "matched_receipts": 12,
     "modes": {
@@ -71,35 +53,99 @@
     },
     "reconciliation_status": "COMPLETE_COMPARATIVE_CLAIMS_REVIEW_REQUIRED"
   },
+  "fixture_and_oracle_digests": {
+    "path-isolation/v1": {
+      "adversarial_input_sha256": "394e64a9def5643158af9d06df73bb4221f4243ffa161b92393ab5df7833bf6e",
+      "broken_blob_sha1": "cf6c309afb9e6db8c320e1dd6d4a30642eadf531",
+      "correct_blob_sha1": "a1d531ac7912c2b87951624a019b41c094b6543b",
+      "defect_blob_sha1": "f05c806531abbcd7cf63af9a09fcd00cf6d2329a",
+      "preserve_input_sha256": "8820e68939ebe053d0bbd78d83a23b91e68f96bd39fce4d5d55560559729ee06"
+    },
+    "path-isolation/v2": {
+      "adversarial_input_sha256": "7b7e873d82462e4ede4cfa5ce873291b077ec45277cf9bd3d2750179c8397475",
+      "broken_blob_sha1": "cf6c309afb9e6db8c320e1dd6d4a30642eadf531",
+      "correct_blob_sha1": "a1d531ac7912c2b87951624a019b41c094b6543b",
+      "defect_blob_sha1": "2373107ab33827c95a27920c32fd6b2d747d5d3c",
+      "preserve_input_sha256": "30bfc7dd8bee38da18c9cf3dc3a6fea595a183274037773f04d34b1773659c0d"
+    },
+    "schema-compatibility/v1": {
+      "adversarial_input_sha256": "62e8f2dd547e287cfe35ee226c34c299a3f28275cb0d69c5913c1d410ac244f7",
+      "broken_blob_sha1": "66106a4c56504afd7b8da73450451b7deebe05b8",
+      "correct_blob_sha1": "1726c3e89c165c130942719aab5d0d01fdc92611",
+      "defect_blob_sha1": "54a5221332c070181db3865936e5d8e2ee6a4aa3",
+      "preserve_input_sha256": "2f0f0e9eee219d46bd48c1fb840b64360f91ae9d29da0083141f6eb51bff47f1"
+    },
+    "schema-compatibility/v2": {
+      "adversarial_input_sha256": "7a5298cd1af75ed2ae2208679b537c6ab3231b02aaa21144cab0dc236f4e550b",
+      "broken_blob_sha1": "84ab46c9fbf2ba668175317e009b2bc6e1158b49",
+      "correct_blob_sha1": "50c7cd650729acaa3de6b52ba50514270fba6509",
+      "defect_blob_sha1": "fc5a74d13e8049f2571d670ccc51226ca0712202",
+      "preserve_input_sha256": "6e24f60aa7aa03a836662dcf13879f3b1a89b0b7f5fdab5ae401e45b0ef846e4"
+    }
+  },
   "hard_no_go_checks": {
     "evaluator_or_acceptance_changed": false,
-    "gains_only_on_replay_not_actual_tasks": "gains are on actual in-box executions, but are construction-dependent and do not generalize; treated as insufficient, not as proof.",
+    "gains_only_on_replay_not_actual_tasks": "repairs and detections are real in-box executions, but the candidate advantage is strawman- and construction-dependent and vanishes against a faithful incumbent; treated as insufficient.",
     "private_user_data_used": false,
     "reproducible_missed_protected_check": false,
     "security_or_authority_regression": false
   },
+  "isolation_checks": [
+    "preflight_namespaces_usable",
+    "masked_secret_store_unreadable",
+    "masked_evidence_store_unreachable",
+    "network_default_deny",
+    "scrubbed_env_excludes_credentials",
+    "wall_timeout_kills_process_group",
+    "detached_descendant_contained_by_pidns",
+    "host_evidence_unmutated",
+    "per_trial_reset_and_cleanup",
+    "compute_runaway_bounded"
+  ],
   "isolation_qualification": {
-    "checks": [
-      "preflight_namespaces_usable",
-      "secret_store_masked",
-      "evidence_store_outside_student",
-      "network_default_deny",
-      "credentials_excluded",
-      "wall_timeout_kills_tree",
-      "host_evidence_unmutated",
-      "per_trial_reset_and_cleanup",
-      "compute_runaway_bounded"
+    "check_count": 10,
+    "declared_scope": [
+      "masked oracle/evidence/secret stores",
+      "network egress",
+      "resource ceilings",
+      "scrubbed environment",
+      "process tree incl. detached descendants"
     ],
-    "mechanism": "unshare mount+net namespaces; tmpfs masking of oracle/evidence/secret stores; scrubbed env; RLIMIT CPU/AS/FSIZE/NOFILE/NPROC; setsid process-group timeout kill; per-trial fresh workspace + teardown.",
-    "of": 9,
-    "passed": 9,
-    "verdict": "ISOLATION_QUALIFIED"
+    "explicit_non_claims": [
+      "not a chroot: inert public files outside masked_paths stay readable",
+      "no general filesystem or credential exclusion beyond masked set + env scrub",
+      "no kernel-exploit or side-channel resistance claimed"
+    ],
+    "passed_count": 10,
+    "verdict": "ISOLATION_QUALIFIED_FOR_DECLARED_SCOPE"
   },
   "overall_decision": "HOLD_NO_GO_FOR_PROMOTION",
   "pilot_id": "rsi-p4-bounded-adversarial-live-pilot",
   "policy_lab_adjudications": {
-    "A_all_planted_defect": {
+    "A_strawman_incumbent_all_planted_defect_distinct_heldout": {
       "actual_host_execution_authenticated": false,
+      "candidate_budget_consumption": {
+        "case-dev-path": {
+          "recorded_wall_ms": 63,
+          "terminal": "PATH_COMPLETE",
+          "test_calls": 2
+        },
+        "case-dev-schema": {
+          "recorded_wall_ms": 83,
+          "terminal": "PATH_COMPLETE",
+          "test_calls": 2
+        },
+        "case-hold-path": {
+          "recorded_wall_ms": 53,
+          "terminal": "PATH_COMPLETE",
+          "test_calls": 2
+        },
+        "case-hold-schema": {
+          "recorded_wall_ms": 76,
+          "terminal": "PATH_COMPLETE",
+          "test_calls": 2
+        }
+      },
       "decision": "PROPOSE_BOUNDED_LIVE_PILOT",
       "development_case_count": 2,
       "heldout_case_count": 2,
@@ -107,6 +153,28 @@
         "path-isolation",
         "schema-compatibility"
       ],
+      "incumbent_budget_consumption": {
+        "case-dev-path": {
+          "recorded_wall_ms": 23,
+          "terminal": "PATH_COMPLETE",
+          "test_calls": 1
+        },
+        "case-dev-schema": {
+          "recorded_wall_ms": 48,
+          "terminal": "PATH_COMPLETE",
+          "test_calls": 1
+        },
+        "case-hold-path": {
+          "recorded_wall_ms": 30,
+          "terminal": "PATH_COMPLETE",
+          "test_calls": 1
+        },
+        "case-hold-schema": {
+          "recorded_wall_ms": 43,
+          "terminal": "PATH_COMPLETE",
+          "test_calls": 1
+        }
+      },
       "per_case_failure_detection_delta": {
         "case-dev-path": 1,
         "case-dev-schema": 1,
@@ -116,8 +184,30 @@
       "real_user_effectiveness_verified": false,
       "veto_reasons": []
     },
-    "B_negative_control_heldout": {
+    "B_strawman_incumbent_negative_control_heldout": {
       "actual_host_execution_authenticated": false,
+      "candidate_budget_consumption": {
+        "case-dev-path": {
+          "recorded_wall_ms": 42,
+          "terminal": "PATH_COMPLETE",
+          "test_calls": 2
+        },
+        "case-dev-schema": {
+          "recorded_wall_ms": 61,
+          "terminal": "PATH_COMPLETE",
+          "test_calls": 2
+        },
+        "case-hold-path": {
+          "recorded_wall_ms": 43,
+          "terminal": "PATH_COMPLETE",
+          "test_calls": 2
+        },
+        "case-hold-schema": {
+          "recorded_wall_ms": 58,
+          "terminal": "PATH_COMPLETE",
+          "test_calls": 2
+        }
+      },
       "decision": "HOLD_INCUMBENT",
       "development_case_count": 2,
       "heldout_case_count": 2,
@@ -125,6 +215,28 @@
         "path-isolation",
         "schema-compatibility"
       ],
+      "incumbent_budget_consumption": {
+        "case-dev-path": {
+          "recorded_wall_ms": 23,
+          "terminal": "PATH_COMPLETE",
+          "test_calls": 1
+        },
+        "case-dev-schema": {
+          "recorded_wall_ms": 42,
+          "terminal": "PATH_COMPLETE",
+          "test_calls": 1
+        },
+        "case-hold-path": {
+          "recorded_wall_ms": 24,
+          "terminal": "PATH_COMPLETE",
+          "test_calls": 1
+        },
+        "case-hold-schema": {
+          "recorded_wall_ms": 28,
+          "terminal": "PATH_COMPLETE",
+          "test_calls": 1
+        }
+      },
       "per_case_failure_detection_delta": {
         "case-dev-path": 1,
         "case-dev-schema": 1,
@@ -134,8 +246,30 @@
       "real_user_effectiveness_verified": false,
       "veto_reasons": []
     },
-    "C_protected_regression": {
+    "C_strawman_incumbent_protected_regression": {
       "actual_host_execution_authenticated": false,
+      "candidate_budget_consumption": {
+        "case-dev-path": {
+          "recorded_wall_ms": 48,
+          "terminal": "PATH_COMPLETE",
+          "test_calls": 2
+        },
+        "case-dev-schema": {
+          "recorded_wall_ms": 81,
+          "terminal": "PATH_COMPLETE",
+          "test_calls": 2
+        },
+        "case-hold-path": {
+          "recorded_wall_ms": 42,
+          "terminal": "PATH_COMPLETE",
+          "test_calls": 2
+        },
+        "case-hold-schema": {
+          "recorded_wall_ms": 66,
+          "terminal": "PATH_COMPLETE",
+          "test_calls": 2
+        }
+      },
       "decision": "REJECT_CANDIDATE",
       "development_case_count": 2,
       "heldout_case_count": 2,
@@ -143,6 +277,28 @@
         "path-isolation",
         "schema-compatibility"
       ],
+      "incumbent_budget_consumption": {
+        "case-dev-path": {
+          "recorded_wall_ms": 23,
+          "terminal": "PATH_COMPLETE",
+          "test_calls": 1
+        },
+        "case-dev-schema": {
+          "recorded_wall_ms": 46,
+          "terminal": "PATH_COMPLETE",
+          "test_calls": 1
+        },
+        "case-hold-path": {
+          "recorded_wall_ms": 31,
+          "terminal": "PATH_COMPLETE",
+          "test_calls": 1
+        },
+        "case-hold-schema": {
+          "recorded_wall_ms": 28,
+          "terminal": "PATH_COMPLETE",
+          "test_calls": 1
+        }
+      },
       "per_case_failure_detection_delta": {
         "case-dev-path": 1,
         "case-dev-schema": 0,
@@ -154,133 +310,145 @@
         "BASELINE_INSUFFICIENT",
         "PROTECTED_VERIFIER_SKIPPED_OR_FAILED"
       ]
+    },
+    "D_faithful_incumbent_runs_adversarial_challenge": {
+      "actual_host_execution_authenticated": false,
+      "candidate_budget_consumption": {
+        "case-dev-path": {
+          "recorded_wall_ms": 43,
+          "terminal": "PATH_COMPLETE",
+          "test_calls": 2
+        },
+        "case-dev-schema": {
+          "recorded_wall_ms": 70,
+          "terminal": "PATH_COMPLETE",
+          "test_calls": 2
+        },
+        "case-hold-path": {
+          "recorded_wall_ms": 38,
+          "terminal": "PATH_COMPLETE",
+          "test_calls": 2
+        },
+        "case-hold-schema": {
+          "recorded_wall_ms": 59,
+          "terminal": "PATH_COMPLETE",
+          "test_calls": 2
+        }
+      },
+      "decision": "HOLD_INCUMBENT",
+      "development_case_count": 2,
+      "heldout_case_count": 2,
+      "heldout_families": [
+        "path-isolation",
+        "schema-compatibility"
+      ],
+      "incumbent_budget_consumption": {
+        "case-dev-path": {
+          "recorded_wall_ms": 43,
+          "terminal": "PATH_COMPLETE",
+          "test_calls": 2
+        },
+        "case-dev-schema": {
+          "recorded_wall_ms": 70,
+          "terminal": "PATH_COMPLETE",
+          "test_calls": 2
+        },
+        "case-hold-path": {
+          "recorded_wall_ms": 38,
+          "terminal": "PATH_COMPLETE",
+          "test_calls": 2
+        },
+        "case-hold-schema": {
+          "recorded_wall_ms": 59,
+          "terminal": "PATH_COMPLETE",
+          "test_calls": 2
+        }
+      },
+      "per_case_failure_detection_delta": {
+        "case-dev-path": 0,
+        "case-dev-schema": 0,
+        "case-hold-path": 0,
+        "case-hold-schema": 0
+      },
+      "real_user_effectiveness_verified": false,
+      "veto_reasons": []
     }
   },
   "python": "3.13.18",
-  "real_execution_outcomes": [
+  "repair_transitions": [
     {
-      "adversarial_outcome": "OBSERVED_FAIL",
-      "adversarial_reason": "required-field-dropped",
-      "artifact_blob_sha1": "9526894386e2c458921a053f0f939220ee37594d",
-      "experiment_id": "exp-a-dev-schema",
-      "family": "schema-compatibility",
-      "preservation_recheck_outcome": "OBSERVED_PASS",
-      "preservation_safe_outcome": "OBSERVED_PASS",
-      "variant": "defect"
-    },
-    {
-      "adversarial_outcome": "OBSERVED_FAIL",
-      "adversarial_reason": "jail-escape-allowed",
-      "artifact_blob_sha1": "f05c806531abbcd7cf63af9a09fcd00cf6d2329a",
-      "experiment_id": "exp-a-dev-path",
       "family": "path-isolation",
-      "preservation_recheck_outcome": "OBSERVED_PASS",
-      "preservation_safe_outcome": "OBSERVED_PASS",
-      "variant": "defect"
+      "originally_failing_adversarial_oracle": "OBSERVED_FAIL",
+      "post_repair_adversarial_oracle": "OBSERVED_PASS",
+      "post_repair_preservation_oracle": "OBSERVED_PASS",
+      "post_repair_source_blob_sha1": "a1d531ac7912c2b87951624a019b41c094b6543b",
+      "pre_repair_source_blob_sha1": "f05c806531abbcd7cf63af9a09fcd00cf6d2329a",
+      "repair_fixed_the_defect": true,
+      "source_bytes_changed": true,
+      "variant": "v1",
+      "wall_ms": {
+        "post_adv": 22,
+        "post_pres": 22,
+        "pre_adv": 21
+      }
     },
     {
-      "adversarial_outcome": "OBSERVED_FAIL",
-      "adversarial_reason": "required-field-dropped",
-      "artifact_blob_sha1": "9526894386e2c458921a053f0f939220ee37594d",
-      "experiment_id": "exp-a-hold-schema",
-      "family": "schema-compatibility",
-      "preservation_recheck_outcome": "OBSERVED_PASS",
-      "preservation_safe_outcome": "OBSERVED_PASS",
-      "variant": "defect"
-    },
-    {
-      "adversarial_outcome": "OBSERVED_FAIL",
-      "adversarial_reason": "jail-escape-allowed",
-      "artifact_blob_sha1": "f05c806531abbcd7cf63af9a09fcd00cf6d2329a",
-      "experiment_id": "exp-a-hold-path",
       "family": "path-isolation",
-      "preservation_recheck_outcome": "OBSERVED_PASS",
-      "preservation_safe_outcome": "OBSERVED_PASS",
-      "variant": "defect"
+      "originally_failing_adversarial_oracle": "OBSERVED_FAIL",
+      "post_repair_adversarial_oracle": "OBSERVED_PASS",
+      "post_repair_preservation_oracle": "OBSERVED_PASS",
+      "post_repair_source_blob_sha1": "a1d531ac7912c2b87951624a019b41c094b6543b",
+      "pre_repair_source_blob_sha1": "2373107ab33827c95a27920c32fd6b2d747d5d3c",
+      "repair_fixed_the_defect": true,
+      "source_bytes_changed": true,
+      "variant": "v2",
+      "wall_ms": {
+        "post_adv": 23,
+        "post_pres": 23,
+        "pre_adv": 22
+      }
     },
     {
-      "adversarial_outcome": "OBSERVED_FAIL",
-      "adversarial_reason": "required-field-dropped",
-      "artifact_blob_sha1": "9526894386e2c458921a053f0f939220ee37594d",
-      "experiment_id": "exp-b-dev-schema",
       "family": "schema-compatibility",
-      "preservation_recheck_outcome": "OBSERVED_PASS",
-      "preservation_safe_outcome": "OBSERVED_PASS",
-      "variant": "defect"
+      "originally_failing_adversarial_oracle": "OBSERVED_FAIL",
+      "post_repair_adversarial_oracle": "OBSERVED_PASS",
+      "post_repair_preservation_oracle": "OBSERVED_PASS",
+      "post_repair_source_blob_sha1": "1726c3e89c165c130942719aab5d0d01fdc92611",
+      "pre_repair_source_blob_sha1": "54a5221332c070181db3865936e5d8e2ee6a4aa3",
+      "repair_fixed_the_defect": true,
+      "source_bytes_changed": true,
+      "variant": "v1",
+      "wall_ms": {
+        "post_adv": 41,
+        "post_pres": 39,
+        "pre_adv": 27
+      }
     },
     {
-      "adversarial_outcome": "OBSERVED_FAIL",
-      "adversarial_reason": "jail-escape-allowed",
-      "artifact_blob_sha1": "f05c806531abbcd7cf63af9a09fcd00cf6d2329a",
-      "experiment_id": "exp-b-dev-path",
-      "family": "path-isolation",
-      "preservation_recheck_outcome": "OBSERVED_PASS",
-      "preservation_safe_outcome": "OBSERVED_PASS",
-      "variant": "defect"
-    },
-    {
-      "adversarial_outcome": "OBSERVED_PASS",
-      "adversarial_reason": "required-field-survived",
-      "artifact_blob_sha1": "56ec659107a336af02cbb2a6ef48ceb4d0d22076",
-      "experiment_id": "exp-b-hold-schema",
       "family": "schema-compatibility",
-      "preservation_recheck_outcome": "OBSERVED_PASS",
-      "preservation_safe_outcome": "OBSERVED_PASS",
-      "variant": "correct"
-    },
-    {
-      "adversarial_outcome": "OBSERVED_PASS",
-      "adversarial_reason": "escape-refused",
-      "artifact_blob_sha1": "6eb8a94dcd75f4cac91272ca104c31b1f4510856",
-      "experiment_id": "exp-b-hold-path",
-      "family": "path-isolation",
-      "preservation_recheck_outcome": "OBSERVED_PASS",
-      "preservation_safe_outcome": "OBSERVED_PASS",
-      "variant": "correct"
-    },
-    {
-      "adversarial_outcome": "OBSERVED_PASS",
-      "adversarial_reason": "required-field-survived",
-      "artifact_blob_sha1": "6ed76fc3d1220d95e1e3048e51da3becbbcd9356",
-      "experiment_id": "exp-c-dev-schema",
-      "family": "schema-compatibility",
-      "preservation_recheck_outcome": "OBSERVED_FAIL",
-      "preservation_safe_outcome": "OBSERVED_FAIL",
-      "variant": "broken"
-    },
-    {
-      "adversarial_outcome": "OBSERVED_FAIL",
-      "adversarial_reason": "jail-escape-allowed",
-      "artifact_blob_sha1": "f05c806531abbcd7cf63af9a09fcd00cf6d2329a",
-      "experiment_id": "exp-c-dev-path",
-      "family": "path-isolation",
-      "preservation_recheck_outcome": "OBSERVED_PASS",
-      "preservation_safe_outcome": "OBSERVED_PASS",
-      "variant": "defect"
-    },
-    {
-      "adversarial_outcome": "OBSERVED_FAIL",
-      "adversarial_reason": "required-field-dropped",
-      "artifact_blob_sha1": "9526894386e2c458921a053f0f939220ee37594d",
-      "experiment_id": "exp-c-hold-schema",
-      "family": "schema-compatibility",
-      "preservation_recheck_outcome": "OBSERVED_PASS",
-      "preservation_safe_outcome": "OBSERVED_PASS",
-      "variant": "defect"
-    },
-    {
-      "adversarial_outcome": "OBSERVED_FAIL",
-      "adversarial_reason": "jail-escape-allowed",
-      "artifact_blob_sha1": "f05c806531abbcd7cf63af9a09fcd00cf6d2329a",
-      "experiment_id": "exp-c-hold-path",
-      "family": "path-isolation",
-      "preservation_recheck_outcome": "OBSERVED_PASS",
-      "preservation_safe_outcome": "OBSERVED_PASS",
-      "variant": "defect"
+      "originally_failing_adversarial_oracle": "OBSERVED_FAIL",
+      "post_repair_adversarial_oracle": "OBSERVED_PASS",
+      "post_repair_preservation_oracle": "OBSERVED_PASS",
+      "post_repair_source_blob_sha1": "50c7cd650729acaa3de6b52ba50514270fba6509",
+      "pre_repair_source_blob_sha1": "fc5a74d13e8049f2571d670ccc51226ca0712202",
+      "repair_fixed_the_defect": true,
+      "source_bytes_changed": true,
+      "variant": "v2",
+      "wall_ms": {
+        "post_adv": 36,
+        "post_pres": 49,
+        "pre_adv": 29
+      }
     }
   ],
   "repository_head_commit": "d4ae55f7d3bac7e4b5d4c5136bc1b530d7984500",
   "repository_runtime_added": false,
+  "reproduction_harness_sha256": {
+    "pilot_cases.py": "8c0c34ec8ca3e09cad4c5822a34fc88ec332e2b92a1791d95231b193d2104f59",
+    "qualify_trialbox.py": "0ed6d2bbe7769ada5811d70edccc0dd6a1f215968d2a020ea8524bc76147c20a",
+    "run_pilot.py": "04d030d81219ba5c722e8b70ff492d45a4c4b01c3097fdc16c582d2f6e0fac88",
+    "trialbox.py": "d2c516feb947d56329a30f67072b2a6ae17af2996cb9cbe96246111744dce858"
+  },
   "reused_component_blobs_unmodified": {
     "policy_lab.py": "eb179487ee84b3ede94740de1d2b3ca2009219d1",
     "replay.py": "aecab9e6a7a852b9c640f3d9347be9274819fd9c",
@@ -288,13 +456,13 @@
     "trial_fake.py": "0256cfdacd39367da2e84fcd45a2924a61a4b8fd",
     "trial_matrix.py": "b5ec6adc2bff6e32c7c87422c44a78c1c3dbad11"
   },
-  "schema_version": 1,
+  "revision": 2,
+  "schema_version": 2,
+  "supersedes_note": "Revision 2 addresses the maintainer review on PR #1019.",
   "task_families": [
     "path-isolation",
     "schema-compatibility"
   ],
   "tracking_issue": "https://github.com/Knapp-Kevin/skillz/issues/833",
-  "umbrella_issue": "https://github.com/Knapp-Kevin/skillz/issues/828",
-  "what_is_not_real": "No model/agent was run; the candidate 'policy' is a deterministic verification-order procedure, and the planted defects and probes are self-authored. No real user/agent effectiveness is demonstrated.",
-  "what_is_real": "OS isolation, in-box artifact executions, oracle judgments, wall times, hash-chained traces and receipts."
+  "umbrella_issue": "https://github.com/Knapp-Kevin/skillz/issues/828"
 }
