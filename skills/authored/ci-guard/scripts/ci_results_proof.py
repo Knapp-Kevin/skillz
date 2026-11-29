@@ -74,7 +74,7 @@ def validate_assurance(a):
                 "contexts_before", "contexts_after", "seeded_fault_caught_before",
                 "seeded_fault_caught_after", "release_guards_retained",
                 "old_workflows_retired", "cutover_verified")
-    fields(a, required, where="assurance")
+    fields(a, required, ("known_optimization_obligations",), where="assurance")
     for key in required[:6]:
         ids(a[key], key)
     for key in required[6:]:
@@ -88,10 +88,30 @@ def validate_assurance(a):
               set(a["contexts_before"]) == set(a["contexts_after"]) and
               all(a[k] for k in required[6:8]) and a["release_guards_retained"]
               and a["old_workflows_retired"] and a["cutover_verified"])
+    known=a.get("known_optimization_obligations")
+    unresolved=[]
+    if known is not None:
+        check(isinstance(known,list) and len(known)<=256,"invalid optimization obligation ledger")
+        seen=set()
+        for row in known:
+            fields(row,("id","status","provider_inventory_compared","allocated_minutes_compared"),
+                   where="optimization obligation")
+            check(isinstance(row["id"],str) and 0<len(row["id"])<=160 and row["id"] not in seen,
+                  "invalid optimization obligation identity")
+            seen.add(row["id"])
+            check(row["status"] in {"resolved","unresolved","not_measured"} and
+                  all(type(row[k]) is bool for k in ("provider_inventory_compared","allocated_minutes_compared")),
+                  "invalid optimization closure evidence")
+            if row["status"]!="resolved" or not all(row[k] for k in
+                    ("provider_inventory_compared","allocated_minutes_compared")):
+                unresolved.append(row["id"])
+        parity=parity and not unresolved
     missing_before = sorted(expected - executed_before)
     missing_after = sorted(expected - executed_after)
     return {"verdict": "QUALIFIED" if parity else "NOT_QUALIFIED",
             "authenticated": False, "declared_only": True,
+            "optimization_closure": ("NOT_ASSESSED" if known is None else "HOLD" if unresolved else "RESOLVED_AS_SUPPLIED"),
+            "unresolved_optimization_obligations": sorted(unresolved),
             "missing_before": missing_before, "missing_after": missing_after,
             "retained_unique_obligations": sorted(expected & after & executed_after),
             "seeded_faults_both_detected": a["seeded_fault_caught_before"] and a["seeded_fault_caught_after"],
@@ -405,12 +425,14 @@ def case_study(data, profile):
     a=result["assurance_parity"]
     # Do not infer cutover from a profile label or conflate parity with value.
     check(profile["implementation"]!="cutover-as-supplied" or
-          (a["cutover_verified_as_supplied"] and a["old_workflows_retired"]),
+          (a["cutover_verified_as_supplied"] and a["old_workflows_retired"] and
+           a["optimization_closure"]=="RESOLVED_AS_SUPPLIED"),
           "cutover category contradicts supplied proof")
     checks={"detector_parity":"DECLARED_MATCH" if a["verdict"]=="QUALIFIED" else "NOT_QUALIFIED",
             "seeded_faults":"DECLARED_BOTH_CAUGHT" if a["seeded_faults_both_detected"] else "NOT_ESTABLISHED",
             "release_guards":"DECLARED_RETAINED" if a["release_guards_retained"] else "NOT_ESTABLISHED",
-            "cutover":"DECLARED_COMPLETE" if a["cutover_verified_as_supplied"] and a["old_workflows_retired"] else "NOT_ESTABLISHED"}
+            "cutover":"DECLARED_COMPLETE" if a["cutover_verified_as_supplied"] and a["old_workflows_retired"] and a["optimization_closure"]=="RESOLVED_AS_SUPPLIED" else "NOT_ESTABLISHED",
+            "optimization_closure":a["optimization_closure"]}
     n=len(data["pairs"])
     sample_band="NONE" if n==0 else "SINGLE" if n==1 else "FEWER_THAN_THREE" if n<3 else "THREE_OR_MORE"
     if comparison=="NOT_COMPARABLE" or evidence=="NOT_MEASURED" or n==0:

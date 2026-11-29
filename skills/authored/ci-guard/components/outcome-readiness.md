@@ -204,3 +204,50 @@ tokens, contacts an engine or dispatches work. Use separate source-bound
 preflight for local Git evidence. Hosts without executable capability may
 use the manual procedure and report NOT_RUN, with identical safeguards.
 Engine-side integration and actual cross-host behavior remain unverified.
+
+
+## Mandatory known-change impact preflight
+
+For pathological CI repair the readiness envelope now requires impact_preflight.
+Older bundles HOLD with IMPACT_PREFLIGHT_MISSING. This is an independent
+known-change probe against the prospective graph, not the optimization PR's
+own diff. Schema v1: schema_version, source_revision, design_sha256,
+change, change_sha256, base_receipt, allowlist, cases, unresolved_obligations.
+The source and design digest bind the prospective graph. Change contains
+base_revision, head_revision, base_tree, head_tree and complete raw diff
+rows (path, status, old_mode, new_mode, old_oid, new_oid); hash the canonical
+JSON. The trusted qualified-base receipt declares revision, tree, contexts,
+conclusion=success and kind=FULL_EXECUTED_VERIFIERS. Independently authenticate
+base, actual branch rules, receipt custody and the complete exact tree diff.
+Optional --impact-root recomputes the exact local raw tree diff without
+following replace refs or ambient GIT_* overrides; this is not remote trust.
+Only regular existing README.md or explicitly allowlisted non-normative
+docs/*.md modifications are eligible; add/delete/rename/mode/mixed/unknown
+changes select full. Allowlist entries: path, consumers_complete, consumers,
+claim_jobs. Audit all actual consumers (including generated/spec inputs),
+not extension or PR labels; independently validate non-normative prose.
+Claim jobs must be real executed verification obligations, with actual
+planted claim failures in consumer conformance tests before readiness.
+
+Freeze separate case IDs ready-default, ready-release, draft, cancelled,
+postmerge, forward-merge, release, dispatch. Each row: id, target_ref,
+expected_jobs (independent exact allowlist), max_runner_seconds,
+required_contexts (actual protected context names), context_obligations
+(mapping contexts to normative obligations), scenario (complete v3 scenario
+with the known diff paths, prospective source and no forced outcomes).
+Require a successful light ready path for both targets, and recompute a
+matched forced claim-job failure. Full-only verify/produce/qualify jobs
+must not be relocated to downstream docs events; release replay retains
+full route and required side effects, not a release qualification.
+Require all modeled job rosters, runner budgets and lifecycle effects.
+Any known optimization obligation still unaddressed by the prospective plan blocks readiness. Actual provider closure is separate and remains pending until matched host evidence exists.
+No branch-specific trigger semantics, real docs oracle, cancellation,
+status authenticity, actual runner allocation or full release evidence
+is established by this replay. Target refs are declarative; normalized
+graph may collapse branch or event differences. If actual target-specific
+rules cannot be faithfully modeled, HOLD until independent targeted
+source/host evidence establishes them. Do not mark ready from this advisory
+alone. For real recurrence closure, compare before/after provider job
+inventories and allocated runner minutes across the full matched lifecycle,
+including independent reproducibility and forward/dispatch. Confirm
+superseded-run cancellation by provider, never cancel unrelated work.

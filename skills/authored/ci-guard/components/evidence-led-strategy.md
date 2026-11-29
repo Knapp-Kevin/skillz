@@ -4,7 +4,7 @@ Read this when a consumer requests material pipeline optimization, resource-awar
 
 ## Choose the mechanism from evidence, not convention
 
-Before costly qualification, freeze the exact source, canonical objective, owner-approved economic/latency thresholds, independent obligation multiset, authority and host constraints. Inventory every terminal command, test-internal phase, retry, pre/postmerge and release-forward path. Rank bottlenecks by observed phase time, repeated work, first useful failure and critical path; classify measurements as OBSERVED, EMULATED, ESTIMATED or UNKNOWN. A real idle-wait fix is not evidence that the total workload objective was met.
+Before costly qualification, resolve the mandatory known-change impact preflight in [outcome readiness](outcome-readiness.md#mandatory-known-change-impact-preflight); a known docs-only full-matrix recurrence is a blocking missed obligation even if the rest of the pipeline improved. Before costly qualification, freeze the exact source, canonical objective, owner-approved economic/latency thresholds, independent obligation multiset, authority and host constraints. Inventory every terminal command, test-internal phase, retry, pre/postmerge and release-forward path. Rank bottlenecks by observed phase time, repeated work, first useful failure and critical path; classify measurements as OBSERVED, EMULATED, ESTIMATED or UNKNOWN. A real idle-wait fix is not evidence that the total workload objective was met.
 
 | Candidate | Applicability | Disconfirming case / hold |
 | --- | --- | --- |
