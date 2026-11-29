@@ -58,6 +58,8 @@ The normative exact-version quality rules are in [`skill-verification.md`](skill
 
 Source identity does not establish individual skill quality.
 
+Material discrepancies between published assurances and implementation are recorded separately in the [claim-integrity caution index](../registry/security/claim-integrity-cautions.json). Retain capability discovery and lawful adaptation potential; surface claim versus reality and consumer impact, elevate review on source-confirmed material contradictions, and apply existing eligibility gates independently. See [claim-integrity policy](claim-integrity-cautions.md).
+
 - missing provenance companion -> incomplete governed record; not companion-complete or statically complete;
 - missing individual verification record -> reference/design evidence only;
 - `unverified` -> design evidence only;

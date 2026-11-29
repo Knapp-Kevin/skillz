@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "kind": "claim-integrity-caution-index",
+  "coverage": "incremental-not-exhaustive",
+  "records": [
+    {
+      "id": "BRAINS-Certified-BRAINS-resume-skill/brains-resume",
+      "source": {
+        "repository": "BRAINS-Certified/BRAINS-resume-skill",
+        "pin": "d8763b8bdaddd0345288fdb4b4fdd2a652677bdc",
+        "package_tree_sha": "c22ace992dc202c79c2de28fc4565d4fbd977e71",
+        "skill_md_blob_sha": "de50da2f4556a33e4239421939b88bd98d0b57a2"
+      },
+      "reviewed_at": "2026-11-28",
+      "evidence_receipt": "registry/security/q8-brains-candidate-isolation-bounded-inspection-20261128.json",
+      "claim_integrity": "material-contradiction",
+      "capability_value": "retained-for-discovery",
+      "functional_quality": "unverified",
+      "intent": "not-established",
+      "review_priority": "elevated",
+      "review_scope": "package-and-shared-mechanisms",
+      "unchanged_use": "held-existing-material-risk-and-incomplete-review",
+      "local_only_fit": "not-supported",
+      "claims": [
+        {
+          "id": "external-processing",
+          "domain": "privacy-egress",
+          "status": "contradicted",
+          "severity": "HIGH",
+          "advertised": "No outbound requests outside the Claude conversation; résumé processing stays within that conversation.",
+          "claim_locations": [
+            {
+              "path": "SKILL.md",
+              "lines": "233–235,268–278"
+            },
+            {
+              "path": "README.md",
+              "lines": "205,259,327"
+            }
+          ],
+          "actual": "The dashboard import path passes the supplied résumé text to a separate Anthropic API call before evaluating extracted-value warnings. The job-description fetcher also permits outbound web requests.",
+          "evidence_locations": [
+            {
+              "path": "scripts/dashboard/workflows/import_.py",
+              "lines": "69–87,110–140"
+            },
+            {
+              "path": "scripts/drift/extract_facts.py",
+              "lines": "58–75,148–156"
+            },
+            {
+              "path": "scripts/parsers/jd_url_fetch.py",
+              "lines": "33–56"
+            }
+          ],
+          "consumer_impact": "Not appropriate for a strict local-only workflow as shipped. External processing requires informed authorization, minimization and actual provider/host terms; warning confirmation is not transmission consent.",
+          "finding_ids": [
+            "external-llm-resume-disclosure"
+          ]
+        },
+        {
+          "id": "session-persistence",
+          "domain": "privacy-retention",
+          "status": "contradicted",
+          "severity": "HIGH",
+          "advertised": "No user data persists between sessions, including disclosure preferences and employer details.",
+          "claim_locations": [
+            {
+              "path": "SKILL.md",
+              "lines": "221–235,268–278"
+            }
+          ],
+          "actual": "The tracker explicitly persists candidate-linked disclosure preferences, employer/role details, factors and notes in SQLite. Local persistence is also acknowledged in README.",
+          "evidence_locations": [
+            {
+              "path": "scripts/tracker/disclosure.py",
+              "lines": "61–95"
+            },
+            {
+              "path": "README.md",
+              "lines": "205–215,327"
+            }
+          ],
+          "consumer_impact": "Not suitable for an ephemeral-only requirement as shipped. Users need an accurate retention and deletion contract and deliberate saving.",
+          "finding_ids": []
+        }
+      ],
+      "caution": "Potentially useful résumé coaching, tailoring and accessibility methods. The pinned source contradicts its local-only and ephemeral-session assurances: a separate external model API and local sensitive-data persistence exist. Consider licensed independent adaptation, not unchanged installation while material risk and review gaps remain.",
+      "escalation": {
+        "reason": "Verified material privacy-contract contradictions in independent instruction and implementation paths.",
+        "next_review": [
+          "Trace every egress and persistence path and its authorization boundary.",
+          "Challenge other consequential assurances against implementation, including candidate isolation, data custody and completion claims.",
+          "Extend to related packages only when a shared mechanism or evidence justifies it; do not infer publisher-wide misconduct."
+        ],
+        "closure": "Complete material review; reconcile claims and implementation at the exact revision; independently resolve residual risks and record an explicit disposition. A corrected claim alone is not clearance."
+      },
+      "evidence_limits": {
+        "host_behavior_observed": false,
+        "new_scanner_executed": false,
+        "full_review_complete": false,
+        "actual_breach_established": false
+      },
+      "current_source_note": "Upstream head 6705241fe2e93f556a0abe7f628bce6ea8cf98eb differs only in README organization links; relevant claim text and implementation blobs unchanged as observed in prior review. Re-check exact identity before use; no current-tree qualification."
+    }
+  ]
+}

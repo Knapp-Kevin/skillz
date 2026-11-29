@@ -663,5 +663,6 @@
   "host_behavior_observed": false,
   "scientific_functionality_qualified": false,
   "consumer_disposition": "reference-only; unchanged use held",
-  "next_gate": "Continue remaining dashboard, validators, packaging, test and documentation reads. Reconcile caller-level data authorization, candidate isolation, and output custody; use synthetic tests only in a separately authorized isolated environment."
+  "next_gate": "Continue remaining dashboard, validators, packaging, test and documentation reads. Reconcile caller-level data authorization, candidate isolation, and output custody; use synthetic tests only in a separately authorized isolated environment.",
+  "claim_caution_required": true
 }
