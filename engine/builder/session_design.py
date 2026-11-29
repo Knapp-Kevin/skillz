@@ -50,8 +50,11 @@ def intake(session, dossier, authorization):
          "MINIMIZED_SCOPE_DECLARATION_REQUIRED")
     need(authorization["session_sha256"] == sha(session) and
          authorization["dossier_sha256"] == sha(dossier), "REVIEW_INPUT_DIGEST_MISMATCH")
-    need(keys(session, "schema_version format complete session_id environment_id discovery requirements observations excluded") and
-         type(session["schema_version"]) is int and session["schema_version"] in (1, 2) and
+    need(type(session) is dict and type(session.get("schema_version")) is int and
+         session["schema_version"] in (1, 2, 3), "UNSUPPORTED_OR_INCOMPLETE_NORMALIZED_SESSION")
+    version = session["schema_version"]
+    need(keys(session, "schema_version format complete session_id environment_id discovery requirements observations excluded" +
+              (" recoveries" if version == 3 else "")) and
          type(session["format"]) is str and session["format"] in FORMATS and
          session["complete"] is True and ident(session["session_id"]) and ident(session["environment_id"]),
          "UNSUPPORTED_OR_INCOMPLETE_NORMALIZED_SESSION")
@@ -68,7 +71,7 @@ def intake(session, dossier, authorization):
     # Version 1 keyed history by broad target, which is unambiguous only
     # when each target has one obligation. Version 2 binds each requirement
     # to the exact existing obligation ID, allowing independent evidence.
-    by_id = session["schema_version"] == 2
+    by_id = version >= 2
     binding = "obligation_id" if by_id else "target"
     dossier_key = "id" if by_id else "target"
     targets = {row[dossier_key] for row in dossier["obligations"]}
@@ -113,26 +116,57 @@ def intake(session, dossier, authorization):
             need(row["oracle_id"] is None, "UNOBSERVED_ORACLE_CLAIM")
         observed[row["id"]] = row
     need(not oracles & (set(known) | set(observed)), "EVIDENCE_IDENTITY_COLLISION")
+    # Version 3 records an explicit repair decision and later passing claim
+    # for the SAME requirement revision, without rewriting failed observations.
+    recoveries, recovered, verification_ids = {}, set(), set()
+    if version == 3:
+        rows = session["recoveries"]
+        need(type(rows) is list and len(rows) <= MAX_ROWS, "INVALID_RECOVERY_INVENTORY")
+        order = {oid: i for i, oid in enumerate(observed)}
+        for row in rows:
+            need(keys(row, "id requirement_id failure_ids verification_id decision") and
+                 ident(row["id"]) and row["id"] not in (set(known) | set(observed) | oracles | set(recoveries)) and
+                 type(row["requirement_id"]) is str and row["requirement_id"] in known and
+                 row["decision"] == "REPAIR_AND_REVERIFY" and
+                 type(row["verification_id"]) is str and row["verification_id"] in observed and
+                 row["verification_id"] not in verification_ids,
+                 "INVALID_RECOVERY_DECISION")
+            req, verify, failures = row["requirement_id"], row["verification_id"], row["failure_ids"]
+            need(observed[verify]["requirement_id"] == req and
+                 observed[verify]["status"] == "PASS_CLAIMED", "INVALID_RECOVERY_VERIFICATION")
+            need(type(failures) is list and 0 < len(failures) <= MAX_ROWS and
+                 all(type(oid) is str and oid in observed and oid not in recovered and
+                     observed[oid]["requirement_id"] == req and
+                     observed[oid]["status"] == "FAIL_CLAIMED" and order[oid] < order[verify]
+                     for oid in failures) and len(set(failures)) == len(failures),
+                 "INVALID_RECOVERY_FAILURE_MAPPING")
+            recoveries[row["id"]] = req
+            verification_ids.add(verify)
+            recovered.update(failures)
     context_ids = {session["session_id"], session["environment_id"], discovery["review_id"]}
-    need(len(context_ids) == 3 and not (context_ids & (set(known) | set(observed) | oracles)),
+    need(len(context_ids) == 3 and not (context_ids & (set(known) | set(observed) | oracles | set(recoveries))),
          "CONTEXT_IDENTITY_COLLISION")
     current = set(active.values())
     for req in current:
-        statuses = {row["status"] for row in observed.values() if row["requirement_id"] == req}
+        statuses = {row["status"] for oid, row in observed.items()
+                    if row["requirement_id"] == req and oid not in recovered}
         need(statuses == {"PASS_CLAIMED"}, "CURRENT_REQUIREMENT_NOT_SUPPORTED")
     evidence_ids = {e["id"] for e in dossier["evidence"]}
     # Every accepted evidence reference must come from this minimized ledger.
     # Source prose is independently authored, never copied from session rows.
-    need(evidence_ids <= set(known) | set(observed), "UNBOUND_DESIGN_EVIDENCE")
+    need(evidence_ids <= set(known) | set(observed) | set(recoveries), "UNBOUND_DESIGN_EVIDENCE")
+    evidence_targets = {**known, **{oid: known[row["requirement_id"]]
+                                   for oid, row in observed.items()},
+                        **{rid: known[req] for rid, req in recoveries.items()}}
     for obligation in dossier["obligations"]:
         refs = set(obligation["evidence_ids"])
         req = active[obligation[dossier_key]]
         need(req in refs, "CURRENT_CORRECTION_NOT_MAPPED")
         need(any(ident in refs and row["requirement_id"] == req and row["status"] == "PASS_CLAIMED"
                  for ident, row in observed.items()), "CURRENT_OBSERVATION_NOT_MAPPED")
-        need(not any((known.get(ref) if ref in known else known[observed[ref]["requirement_id"]])
-                     != obligation[dossier_key] for ref in refs), "CROSS_TARGET_EVIDENCE_MAPPING")
-    need(set(known) <= evidence_ids and set(observed) <= evidence_ids and
+        need(not any(evidence_targets[ref] != obligation[dossier_key] for ref in refs),
+             "CROSS_TARGET_EVIDENCE_MAPPING")
+    need((set(known) | set(observed) | set(recoveries)) <= evidence_ids and
          not gate["unlinked_evidence_ids"], "OMITTED_SESSION_HISTORY")
     return {"status": "NORMALIZED_EVIDENCE_LINKED_REVIEW_REQUIRED",
             "session_schema_version": session["schema_version"],
@@ -140,6 +174,8 @@ def intake(session, dossier, authorization):
             "requirements": len(reqs), "current_requirements": len(current),
             "corrections": len(reqs) - len(current), "observations": len(observed),
             "historical_failures": sum(row["status"] == "FAIL_CLAIMED" for row in observed.values()),
+            "recovery_decisions": len(recoveries), "recovered_failure_claims": len(recovered),
+            "recovery_verified": False,
             "authorization_verified": False, "semantic_sanitization_verified": False,
             "source_rights_verified": False, "oracle_independence_verified": False,
             "session_success_verified": False, "discovery_verified": False}
