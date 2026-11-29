@@ -644,6 +644,110 @@ def native_resources(partition, evidence):
             "measured_memory_or_cpu_pressure":False,"qualification_authorized":False}
 
 
+def lane_health(doc):
+    """Typed health and phase observations; never alter owner resource bounds."""
+    def shape(row,names,label):
+        keys=set(names.split());fields(row,keys,keys,label)
+    def integer(v,label,minimum=0,maximum=10**15):
+        need(type(v) is int and minimum<=v<=maximum,label+" invalid")
+        return v
+    def digest(v,label):
+        need(isinstance(v,str) and len(v)==64 and all(c in "0123456789abcdef" for c in v),label+" invalid")
+        return v
+    def roster(rows,limit,label):
+        need(isinstance(rows,list) and len(rows)<=limit,label+" invalid")
+        return rows
+    shape(doc,"schema_version policy_origin policies expected observations","health document")
+    need(type(doc["schema_version"]) is int and doc["schema_version"]==1,"unsupported health schema")
+    ident(doc["policy_origin"],"owner policy origin")
+    policies={}
+    for p in roster(doc["policies"],128,"policies"):
+        shape(p,"lane comparison_sha256 timeout_ms timeout_warning_bps min_available_memory_bytes max_swap_bytes","lane policy")
+        lane=ident(p["lane"],"lane")
+        need(lane not in policies,"duplicate lane policy")
+        digest(p["comparison_sha256"],"comparison basis")
+        integer(p["timeout_ms"],"timeout",1)
+        integer(p["timeout_warning_bps"],"warning fraction",1,9999)
+        integer(p["min_available_memory_bytes"],"memory floor",1)
+        integer(p["max_swap_bytes"],"swap ceiling")
+        policies[lane]=p
+    need(bool(policies),"missing policies")
+    expected={}
+    for x in roster(doc["expected"],2048,"expected observations"):
+        shape(x,"lane run_id attempt job_id source_revision comparison_sha256","expected observation")
+        k=tuple(integer(x[n],n,1,2**53) for n in ("run_id","attempt","job_id"))
+        lane=ident(x["lane"],"expected lane")
+        need(k not in expected and lane in policies,"invalid or duplicate expected observation")
+        need(isinstance(x["source_revision"],str) and len(x["source_revision"]) in (40,64) and
+             all(c in "0123456789abcdef" for c in x["source_revision"]),"exact source required")
+        digest(x["comparison_sha256"],"comparison basis")
+        expected[k]=x
+    need(bool(expected) and set(policies)=={x["lane"] for x in expected.values()},"lane inventory coverage mismatch")
+    seen=set();issues=[];results=[];warnings={k:set() for k in policies};reopen={k:set() for k in policies}
+    for x in roster(doc["observations"],2048,"observations"):
+        shape(x,"lane run_id attempt job_id source_revision comparison_sha256 outcome duration_ms min_available_memory_bytes peak_swap_bytes telemetry_complete phases","health observation")
+        k=tuple(integer(x[n],n,1,2**53) for n in ("run_id","attempt","job_id"))
+        need(k in expected and k not in seen,"foreign or duplicate health observation")
+        seen.add(k)
+        e=expected[k]
+        need(all(x[n]==e[n] for n in e),"health identity drift")
+        lane=x["lane"];p=policies[lane]
+        comparable=x["comparison_sha256"]==p["comparison_sha256"]
+        need(type(x["telemetry_complete"]) is bool,"invalid telemetry coverage")
+        need(x["outcome"] in ("success","correctness-failure","timeout","oom","other-failure","cancelled","skipped","held"),"unknown lane outcome")
+        warning=[]
+        for name in ("duration_ms","min_available_memory_bytes","peak_swap_bytes"):
+            if x[name] is not None:integer(x[name],name)
+        if x["outcome"] in ("correctness-failure","timeout","oom"):
+            reopen[lane].add(x["outcome"])
+        if x["outcome"]!="success":
+            issues.append("LANE_NOT_SUCCESS:"+lane)
+        if not comparable:
+            issues.append("LANE_COMPARABILITY_UNESTABLISHED:"+lane)
+        if not x["telemetry_complete"] or any(x[n] is None for n in ("duration_ms","min_available_memory_bytes","peak_swap_bytes")):
+            issues.append("LANE_TELEMETRY_INCOMPLETE:"+lane)
+        if x["duration_ms"] is not None:
+            if x["duration_ms"]>=p["timeout_ms"]:reopen[lane].add("timeout-bound-reached")
+            if x["duration_ms"]*10000>=p["timeout_ms"]*p["timeout_warning_bps"]:warning.append("timeout-warning")
+        if x["min_available_memory_bytes"] is not None and x["min_available_memory_bytes"]<=p["min_available_memory_bytes"]:
+            warning.append("memory-warning")
+        if x["peak_swap_bytes"] is not None and x["peak_swap_bytes"]>=p["max_swap_bytes"]:
+            warning.append("swap-warning")
+        if comparable and warning and x["telemetry_complete"] and all(x[n] is not None for n in ("duration_ms","min_available_memory_bytes","peak_swap_bytes")):
+            warnings[lane].add(k[0]) # rerun attempts in one run do not count twice
+        phases=[];phase_ids=set()
+        for q in roster(x["phases"],512,"phase observations"):
+            shape(q,"id basis method duration_ms evidence_sha256","phase")
+            name=ident(q["id"],"phase")
+            need(name not in phase_ids,"duplicate phase")
+            phase_ids.add(name)
+            need(q["basis"] in ("measured","inferred","unknown"),"phase evidence basis required")
+            if q["basis"]=="unknown":
+                need(q["duration_ms"] is None and q["method"]=="unavailable" and q["evidence_sha256"] is None,"unknown phase cannot claim timing")
+            else:
+                integer(q["duration_ms"],"phase duration")
+                digest(q["evidence_sha256"],"phase evidence")
+                methods={"measured":("direct-monotonic","direct-instrumentation"),
+                         "inferred":("completion-interval","serialization-inference")}
+                need(q["method"] in methods[q["basis"]],"phase method contradicts evidence basis")
+            phases.append(dict(q))
+        results.append(dict(lane=lane,run_id=k[0],attempt=k[1],job_id=k[2],comparable=comparable,
+                            outcome=x["outcome"],warnings=warning,
+                            next_action="profile the dominant case" if warning else None,phases=phases))
+    if seen!=set(expected):issues.append("LANE_OBSERVATION_COVERAGE_MISMATCH")
+    lanes=[]
+    for lane in sorted(policies):
+        if len(warnings[lane])>=2:reopen[lane].add("two-comparable-warning-runs")
+        lanes.append(dict(lane=lane,warning_run_count=len(warnings[lane]),reopen_recommended=bool(reopen[lane]),
+                          reasons=sorted(reopen[lane])))
+    if any(x["reopen_recommended"] for x in lanes):issues.append("LANE_DESIGN_REOPEN_REQUIRED")
+    return dict(status="HOLD" if issues else "LANE_HEALTH_RECONCILED_AS_SUPPLIED",
+                issues=sorted(set(issues)),lanes=lanes,observations=results,
+                telemetry_authenticated=False,comparison_authenticated=False,
+                phase_coverage_verified=False,automatic_bound_increase_authorized=False,
+                qualification_authorized=False)
+
+
 def load_bound_evidence(path, expected_sha256):
     """Check exact file bytes, not origin authenticity. Never execute enumerators."""
     need(isinstance(expected_sha256,str) and len(expected_sha256)==64 and
@@ -671,6 +775,8 @@ def main(args=None):
     mode=p.add_mutually_exclusive_group(required=True)
     mode.add_argument("--input",type=Path)
     mode.add_argument("--native-partition",type=Path)
+    mode.add_argument("--lane-health",type=Path)
+    p.add_argument("--health-sha256")
     p.add_argument("--inventory-evidence",type=Path)
     p.add_argument("--inventory-sha256")
     p.add_argument("--resource-evidence",type=Path)
@@ -678,6 +784,13 @@ def main(args=None):
     p.add_argument("--require-pass",action="store_true")
     a=p.parse_args(args)
     try:
+        need(bool(a.lane_health)==bool(a.health_sha256),"health path/digest pair required")
+        if a.lane_health:
+            need(not (a.inventory_evidence or a.inventory_sha256 or a.resource_evidence or a.resource_sha256),
+                 "health evidence is a separate multi-run scope")
+            result=lane_health(load_bound_evidence(a.lane_health,a.health_sha256))
+            print(json.dumps(dict(result,input_sha256=a.health_sha256),indent=2,sort_keys=True))
+            return 3 if a.require_pass and result["status"]=="HOLD" else 0
         need(bool(a.inventory_evidence)==bool(a.inventory_sha256) and
              bool(a.resource_evidence)==bool(a.resource_sha256),"evidence path/digest pairs required")
         need(a.native_partition is not None or not (a.inventory_evidence or a.resource_evidence),

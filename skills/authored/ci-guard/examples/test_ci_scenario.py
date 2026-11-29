@@ -745,4 +745,73 @@ class NativeEvidenceTests(unittest.TestCase):
             self.assertFalse(run.stdout)
 
 
+class LaneHealthTests(unittest.TestCase):
+    def fixture(self):
+        e=dict(lane="linux",run_id=1,attempt=1,job_id=1,source_revision="a"*40,comparison_sha256="b"*64)
+        o=dict(e,outcome="success",duration_ms=80,min_available_memory_bytes=100,peak_swap_bytes=0,
+               telemetry_complete=True,phases=[dict(id="compile",basis="inferred",method="completion-interval",
+                                                    duration_ms=50,evidence_sha256="c"*64)])
+        return dict(schema_version=1,policy_origin="owner-policy",policies=[
+            dict(lane="linux",comparison_sha256="b"*64,timeout_ms=100,timeout_warning_bps=8000,
+                 min_available_memory_bytes=50,max_swap_bytes=10)],expected=[e],observations=[o])
+
+    def test_single_warning_profiles_not_reopens(self):
+        r=sim.lane_health(self.fixture())
+        self.assertEqual(r["status"],"LANE_HEALTH_RECONCILED_AS_SUPPLIED")
+        self.assertEqual(r["observations"][0]["next_action"],"profile the dominant case")
+        self.assertFalse(r["lanes"][0]["reopen_recommended"])
+
+    def test_two_distinct_comparable_runs_reopen(self):
+        d=self.fixture()
+        d["expected"].append(dict(d["expected"][0],run_id=2,job_id=2))
+        d["observations"].append(dict(d["observations"][0],run_id=2,job_id=2))
+        r=sim.lane_health(d)
+        self.assertEqual(r["status"],"HOLD")
+        self.assertIn("two-comparable-warning-runs",r["lanes"][0]["reasons"])
+        d["expected"][1]["run_id"]=1;d["expected"][1]["attempt"]=2
+        d["observations"][1]["run_id"]=1;d["observations"][1]["attempt"]=2
+        self.assertFalse(sim.lane_health(d)["lanes"][0]["reopen_recommended"])
+
+    def test_correctness_timeout_oom_reopen_even_missing_telemetry(self):
+        for outcome in ("correctness-failure","timeout","oom"):
+            d=self.fixture();d["observations"][0].update(outcome=outcome,telemetry_complete=False,duration_ms=None)
+            r=sim.lane_health(d)
+            self.assertTrue(r["lanes"][0]["reopen_recommended"])
+            self.assertIn("LANE_TELEMETRY_INCOMPLETE:linux",r["issues"])
+
+    def test_memory_and_swap_boundary_warnings(self):
+        d=self.fixture();d["observations"][0].update(duration_ms=79,min_available_memory_bytes=50,peak_swap_bytes=10)
+        self.assertEqual(sim.lane_health(d)["observations"][0]["warnings"],["memory-warning","swap-warning"])
+
+    def test_incomparable_or_missing_coverage_holds(self):
+        d=self.fixture();d["expected"][0]["comparison_sha256"]="d"*64
+        d["observations"][0]["comparison_sha256"]="d"*64
+        r=sim.lane_health(d)
+        self.assertIn("LANE_COMPARABILITY_UNESTABLISHED:linux",r["issues"])
+        self.assertEqual(r["lanes"][0]["warning_run_count"],0)
+        d=self.fixture();d["observations"]=[]
+        self.assertIn("LANE_OBSERVATION_COVERAGE_MISMATCH",sim.lane_health(d)["issues"])
+
+    def test_inferred_phase_never_relabelled_direct(self):
+        d=self.fixture()
+        self.assertEqual(sim.lane_health(d)["observations"][0]["phases"][0]["basis"],"inferred")
+        d["observations"][0]["phases"][0]["basis"]="measured"
+        with self.assertRaisesRegex(sim.Invalid,"contradicts"):sim.lane_health(d)
+
+    def test_pinned_cli_and_reopen(self):
+        import hashlib
+        with tempfile.TemporaryDirectory() as tmp:
+            p=Path(tmp)/"health.json";d=self.fixture();d["observations"][0]["outcome"]="oom"
+            p.write_text(json.dumps(d),encoding="utf8")
+            cmd=[sys.executable,str(ROOT/"scripts"/"ci_scenario.py"),"--lane-health",str(p),
+                 "--health-sha256",hashlib.sha256(p.read_bytes()).hexdigest(),"--require-pass"]
+            run=subprocess.run(cmd,capture_output=True,text=True)
+            self.assertEqual(run.returncode,3,run.stderr)
+            self.assertTrue(json.loads(run.stdout)["lanes"][0]["reopen_recommended"])
+            p.write_bytes(p.read_bytes()+b" ")
+            run=subprocess.run(cmd,capture_output=True,text=True)
+            self.assertEqual(run.returncode,2)
+            self.assertFalse(run.stdout)
+
+
 if __name__=='__main__':unittest.main()

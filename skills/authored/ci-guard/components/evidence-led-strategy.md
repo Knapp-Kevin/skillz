@@ -106,9 +106,9 @@ explicit rationale and authority, never because evidence is missing.
 | FR-10 matched batching | governed matched v4 finite spread, win/tie/loss, both ratios and all/batched staging tails; v3 speculative sensitivity separate | AS-14 |
 | FR-11 attributed inputs | v4 explicit attributed/proxy/synthetic basis, common cause and incident rosters, direct default until validation | AS-9 |
 | FR-12 composite custody | v4 declared exact composite tree/obligation receipt, split or complete retry and postmerge policies; actual custody independently verified | additional composite control |
-| FR-13 lane warnings | native resource reservations; comparable health/reopen evaluator pending | AS-10 |
+| FR-13 lane warnings | pinned multi-run lane health thresholds, incomplete/comparability HOLD, distinct-run reopen and profile recommendation | AS-10 |
 | FR-14 inventory join | native_partition/native_inventory exact lane, target and doctest membership | AS-11 |
-| FR-15 inferred timing | procedure separates measured/inferred; typed phase evidence pending | AS-12 |
+| FR-15 inferred timing | typed measured/inferred/unknown phase evidence and method consistency in lane health; independent profiler/coverage required | AS-12 |
 | FR-16 integrity | fixed replay pins all input bytes and expected full accounting report | AS-15 |
 | FR-17 temporal units | matched schema v3 half-open elapsed windows, independent ancestry and distinct per-edge/coalesced charging; no provider invalidation proof | AS-18, AS-19, AS-20 |
 | FR-18 scopes | pinned four-scope replay with per-execution/PR/global conservation and same-scope comparison; independent attribution/consumer evidence required | AS-22, AS-23 |
