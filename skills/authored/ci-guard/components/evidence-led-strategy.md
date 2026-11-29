@@ -99,7 +99,7 @@ explicit rationale and authority, never because evidence is missing.
 | FR-3 allocation | cost model runner assignment, unallocated wait proxy and negative interval count | AS-3, AS-4 |
 | FR-4 carried executions | fixed-corpus independent stable lane binding, UTC, per-attempt uniqueness, metadata | AS-5, AS-6, AS-13, AS-16, AS-17, AS-21 |
 | FR-5 attempt reporting | separate enumerated, represented and empty-run counts | additional empty-run control |
-| FR-6 corrections | procedure retains original and corrected figures; executable correction ledger pending | additional delta/control |
+| FR-6 corrections | pinned same-context allocation correction ledger; exact per-PR changed figures and delta/cause references, other metrics need separate restatement contract | additional delta/control |
 | FR-7 terms | cost model allocation, rounded equivalents, modeled prices, null billing; separate pricing scenarios pending | AS-7 |
 | FR-8 rates | dated SKU rate card; period mismatch disclosure automation pending | additional cross-period control |
 | FR-9 self-hosted | unknown TCO retained; explicit platform/TCO model pending | AS-8 |

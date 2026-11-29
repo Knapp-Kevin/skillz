@@ -831,3 +831,37 @@ A delta is allocated time as supplied, not causal savings, invoice or
 qualification. Any mismatch exits 2 without totals. Pin the complete
 bundle bytes independently and preserve the prior baseline. No provider
 collection, workflow mutation or publication.
+
+
+## Frozen allocation correction ledger
+
+For FR-6, preserve the original published report and independently pinned
+canonical report SHA-256. Recompute both full temporal-scope inputs and
+record a correction beside the original, not as a replacement or saving.
+
+```sh
+python3 scripts/ci_cost_model.py --correction-ledger corrections.json \
+  --expect-sha256 "$PINNED_LEDGER_BYTES_SHA256" \
+  --frozen-sha256 "$ORIGINAL_TEMPORAL_REPORT_SHA256"
+```
+
+Schema v1: schema_version, frozen, corrected (complete temporal scope
+bundles), scope (one of four), corrections. This narrowly supported
+allocation-correction path requires identical frozen PR and workload
+identities, merge instants, run/head/event inventory, obligation roster
+and pricing. Different cohorts, changed scope boundaries and changed
+rates require separate explicitly governed restatement, not this path.
+For each changed per-PR figure across all four scopes and pre/post
+subtotals, supply pr_id, metric, frozen_micros, corrected_micros,
+delta_micros (corrected minus frozen), cause, evidence_sha256. Supported
+metrics are the four scope names, postmerge, exact_head_premerge and
+exact_head_postmerge. No unchanged or duplicate rows, no hidden deltas.
+Recompute both bundles, validate each ledger row and complete changed
+figure membership, then output original and corrected totals side by
+side. Original evidence and report remain immutable by procedure; the
+helper does not write or overwrite files. The evidence digest is a
+reference to independently validated cause evidence, not proof that the
+cause is true. This mode corrects allocated time only; other accounting
+metrics require their own restatement contract. An invalid or no-change
+ledger exits 2 without totals. A correction is not causal savings,
+provider authentication, qualification or permission to change evidence.

@@ -9,8 +9,8 @@
     "components/cross-workflow-deduplication.md": "dacc8bca6b57bb6390a510c1dab8931551952171",
     "components/dependency-graph-and-qualification.md": "a9bd55cb7d35f1e220a2cbbd73da92fa7c48cd6c",
     "components/diagnostic-paths.md": "a5e9553a2b267b295a60a54741b5d55075f21d0c",
-    "components/evidence-led-strategy.md": "959699028453b048b238e8247c60c2721cc6df71",
-    "components/host-reconciliation.md": "2d8b966b550f2ebe0ce2353ef8ec7580167ef277",
+    "components/evidence-led-strategy.md": "0938169266e07c9ed0a4a800b98c950b670c4eaf",
+    "components/host-reconciliation.md": "3592b1e64a79715c8b0208aa0da91dd839b7c6cf",
     "components/modular-bootstrap-and-migration.md": "aaf9f68a6c2c12c018aade3882b398ab2d3192de",
     "components/one-pass-self-repair.md": "7706ab642597590424029d05dd6ad01c140ed0d2",
     "components/outcome-readiness.md": "a3d0011766b852ebf5b44d56b372f1c3877a1174",
@@ -34,7 +34,7 @@
     "examples/impact-graph.json": "6d6092cc3020db33218b9b5229a35cc30214f8d8",
     "examples/impact-policy.json": "6649d793127d375226866dca519cb686ef56ef57",
     "examples/test_change_classification.py": "5e44843b389bbd57682a4bc028a05e1224c45475",
-    "examples/test_ci_cost_model.py": "f468835fad7d7f6265748f6bd91c51c34166a099",
+    "examples/test_ci_cost_model.py": "ecf0c5cf878b10b6d563df2813b80774af7cbd81",
     "examples/test_ci_cutover.py": "9d576a9391bb4c485651c85d3b4e63f48dff998b",
     "examples/test_ci_host_reconcile.py": "00ed8ca11c11505b8ba204c7a37a47eb8ceeed3d",
     "examples/test_ci_matched_strategy.py": "38ad7e2fb36e19e68016f09235f7e09c22765e98",
@@ -49,7 +49,7 @@
     "examples/test_ci_strategy_fit.py": "ff373d54a24917bf27dbef0222b5df1c48d7ff0c",
     "examples/test_compare_ci_runs.py": "c03a3cf1db83d1a99af7335ab232a3abe559092f",
     "procedure-contract.md": "7e91d1b5d7263681704a21ee8d4190c43e068cf6",
-    "scripts/ci_cost_model.py": "267f654dadae2e67bdf8772683da989b57b9e3bc",
+    "scripts/ci_cost_model.py": "2b126486cab576478901a5e279cfcf0b791a7991",
     "scripts/ci_host_reconcile.py": "41ef0542cc281fce60959c6ce2a0f35420cd72bb",
     "scripts/ci_matched_strategy.py": "0cc5f6bbd90879167b193aee35d110260d36f876",
     "scripts/ci_overlap.py": "42575d9a0350fe66dd451ef5b0394378f90ddf2e",
@@ -535,6 +535,14 @@
       "anchor": "Green simulations/forecasts or fewer jobs are not measured savings.",
       "setup": "Recompute pinned stable-lane allocation and independent PR/run/execution attribution, clip UTC intervals at merge, challenge carry duplication, event/head confusion, missing obligations and cross-scope comparisons.",
       "expected": "Conserve every execution, PR and frozen total; keep four overlapping scopes distinct, reject unmatched cohorts and altered input without totals; no inferred billing or causal savings."
+    },
+    {
+      "id": "frozen-allocation-correction-ledger",
+      "kind": "false-green",
+      "source": "SKILL.md",
+      "anchor": "Green simulations/forecasts or fewer jobs are not measured savings.",
+      "setup": "Recompute frozen and corrected temporal reports under identical measurement context; challenge altered original pin, missing per-PR changed figure, false delta, missing cause evidence and changed merge boundary.",
+      "expected": "Keep original and corrected figures together with exact deltas and evidence references; refuse altered context or incomplete ledger without totals; never claim causal savings or overwrite authority."
     }
   ]
 }
