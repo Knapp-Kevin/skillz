@@ -9,6 +9,7 @@ Python 3.9+.
 """
 import argparse
 from datetime import date, datetime, timezone
+from fractions import Fraction
 import hashlib
 import json
 import os
@@ -974,6 +975,151 @@ def storage_usage(data):
                 qualification_authorized=False)
 
 
+def cache_tradeoff(data):
+    """Compare two matched conditional cache policies, not actual savings."""
+    fields(data,'schema_version workload_sha256 scope_complete expected_jobs compute_pricing baseline candidate')
+    require(type(data['schema_version']) is int and data['schema_version']==1,'unsupported cache comparison schema')
+    require(isinstance(data['workload_sha256'],str) and re.fullmatch('[0-9a-f]{64}',data['workload_sha256']),
+            'workload digest required')
+    require(type(data['scope_complete']) is bool,'invalid scope completeness')
+    def q(x):
+        return type(x) is int and 0<=x<=2**63-1
+    def ids(items,label):
+        require(isinstance(items,list) and len(items)<=4096 and all(identifier(x) for x in items)
+                and len(set(items))==len(items),'invalid '+label)
+        return set(items)
+    def rows(items,limit,label):
+        require(isinstance(items,list) and 0<len(items)<=limit,'invalid '+label)
+        return items
+    rates=rate_table(data['compute_pricing'])
+    require(rates is not None,'explicit compute rates required')
+    issues=[] if data['scope_complete'] else ['CACHE_SCOPE_INCOMPLETE']
+    expected={}
+    for x in rows(data['expected_jobs'],4096,'independent job roster'):
+        fields(x,'id repository sku fixed_work_seconds max_latency_seconds obligations eligible_cache_ids')
+        require(all(identifier(x[k]) for k in ('id','repository','sku')) and x['id'] not in expected,
+                'invalid or duplicate job identity')
+        require(q(x['fixed_work_seconds']) and q(x['max_latency_seconds']) and
+                0<x['max_latency_seconds'] and x['fixed_work_seconds']<=x['max_latency_seconds'],
+                'invalid job time budget')
+        require(ids(x['obligations'],'obligation roster'),'nonempty job obligations required')
+        ids(x['eligible_cache_ids'],'eligible cache roster')
+        if x['sku'] not in rates:issues.append('CACHE_COMPUTE_RATE_UNKNOWN')
+        expected[x['id']]=x
+    reports=[];storage_inputs=[]
+    for label in ('baseline','candidate'):
+        plan=data[label]
+        fields(plan,'workload_sha256 storage jobs')
+        if plan['workload_sha256']!=data['workload_sha256']:issues.append('CACHE_WORKLOAD_MISMATCH:'+label)
+        st=plan['storage'];sr=storage_usage(st);storage_inputs.append(st)
+        if sr['status']=='HOLD':issues.append('CACHE_STORAGE_HOLD:'+label)
+        if st['basis']!='conditional_scenario':issues.append('CACHE_SCENARIO_BASIS_REQUIRED:'+label)
+        sp=st['pricing']
+        if sp is None or sp['currency']!=data['compute_pricing']['currency']:
+            issues.append('CACHE_PRICING_BASIS_MISMATCH:'+label)
+        scope={x['repository'] for x in st['repositories']}
+        objects={(x['repository'],x['id']):x for x in st['objects'] if x['kind']=='cache'}
+        seen=set();compute=transfer=allocated=0
+        max_latency=0;hits=misses=bypasses=0
+        job_reports=[]
+        for j in rows(plan['jobs'],4096,'job scenario rows'):
+            fields(j,'id start_s outcome cache_id restore_seconds rebuild_seconds save_seconds queue_seconds transfer_micros obligations')
+            require(identifier(j['id']) and j['id'] not in seen,'invalid or duplicate job scenario')
+            seen.add(j['id'])
+            require(j['outcome'] in ('hit','miss','bypass'),'invalid cache outcome')
+            require(j['cache_id'] is None or identifier(j['cache_id']),'invalid cache identity')
+            require(all(q(j[k]) for k in ('start_s','restore_seconds','rebuild_seconds','save_seconds','queue_seconds')) and
+                    (j['transfer_micros'] is None or q(j['transfer_micros'])),'invalid scenario quantities')
+            obligations=ids(j['obligations'],'scenario obligations')
+            e=expected.get(j['id'])
+            if e is None:
+                issues.append('CACHE_FOREIGN_JOB:'+label)
+                continue
+            if obligations!=set(e['obligations']):issues.append('CACHE_OBLIGATION_DRIFT:'+label+':'+j['id'])
+            if e['repository'] not in scope:issues.append('CACHE_REPOSITORY_SCOPE_MISSING:'+label)
+            duration=e['fixed_work_seconds']+j['restore_seconds']+j['rebuild_seconds']+j['save_seconds']
+            latency=j['queue_seconds']+duration
+            if not (st['window_start_s']<=j['start_s']-j['queue_seconds']<=j['start_s']<
+                    j['start_s']+duration<=st['window_end_s']):
+                issues.append('CACHE_JOB_OUTSIDE_WINDOW:'+label+':'+j['id'])
+            if latency>e['max_latency_seconds']:issues.append('CACHE_LATENCY_BUDGET_EXCEEDED:'+label+':'+j['id'])
+            if j['outcome']=='hit':
+                hits+=1
+                obj=objects.get((e['repository'],j['cache_id']))
+                # Restore is the first runner segment. A cache must be
+                # available throughout it, not created by a later job.
+                if (j['cache_id'] not in e['eligible_cache_ids'] or obj is None or
+                        obj['created_s'] is None or obj['created_s']>j['start_s'] or
+                        (obj['removed_s'] is not None and (obj['removed_s']<=j['start_s'] or
+                         obj['removed_s']<j['start_s']+j['restore_seconds']))):
+                    issues.append('CACHE_HIT_NOT_SUPPORTED:'+label+':'+j['id'])
+            else:
+                if j['outcome']=='miss':misses+=1
+                else:bypasses+=1
+                require(j['cache_id'] is None,'non-hit cannot claim cache identity')
+                if j['outcome']=='bypass':
+                    require(j['restore_seconds']==j['save_seconds']==0,'bypass cannot restore or save')
+            # A hit may still require incremental rebuild. Miss/bypass with
+            # zero rebuild needs a separately justified workload; refuse it.
+            if j['outcome']!='hit' and j['rebuild_seconds']==0:
+                issues.append('CACHE_REBUILD_UNACCOUNTED:'+label+':'+j['id'])
+            if j['transfer_micros'] is None:issues.append('CACHE_TRANSFER_COST_UNKNOWN:'+label+':'+j['id'])
+            rounded=(duration+59)//60
+            allocated+=duration
+            compute+=rounded*rates.get(e['sku'],0)
+            transfer+=j['transfer_micros'] or 0
+            max_latency=max(max_latency,latency)
+            job_reports.append(dict(id=j['id'],allocated_seconds=duration,rounded_minutes=rounded,
+                                    latency_seconds=latency,outcome=j['outcome']))
+        if seen!=set(expected):issues.append('CACHE_JOB_COVERAGE_MISMATCH:'+label)
+        storage_cost=Fraction(0)
+        storage_known=True
+        for row in sr['repositories']:
+            v=row['cache_above_allowance_rate_sensitivity']
+            if v is None:storage_known=False
+            else:storage_cost+=Fraction(v['numerator'],v['denominator'])
+        if not storage_known:issues.append('CACHE_STORAGE_COST_UNKNOWN:'+label)
+        def rational(x):
+            return dict(numerator=x.numerator,denominator=x.denominator)
+        reports.append(dict(policy=label,hits=hits,misses=misses,bypasses=bypasses,
+            allocated_seconds=allocated,max_job_latency_seconds=max_latency,job_reports=job_reports,
+            compute_micros=compute,transfer_micros=transfer,
+            cache_rate_sensitivity=rational(storage_cost) if storage_known else None,
+            combined_rate_sensitivity=rational(storage_cost+compute+transfer) if storage_known else None))
+    a,b=storage_inputs
+    if (a['window_start_s'],a['window_end_s'])!=(b['window_start_s'],b['window_end_s']):
+        issues.append('CACHE_WINDOW_MISMATCH')
+    if receipt_digest(a['pricing'])!=receipt_digest(b['pricing']):issues.append('CACHE_STORAGE_PRICING_DRIFT')
+    def repo_basis(s):
+        return sorted(s['repositories'],key=lambda x:x['repository'])
+    if receipt_digest(repo_basis(a))!=receipt_digest(repo_basis(b)):
+        issues.append('CACHE_REPOSITORY_OR_ALLOWANCE_DRIFT')
+    def artifact_basis(s):
+        return sorted((x for x in s['objects'] if x['kind']=='artifact'),
+                      key=lambda x:(x['repository'],x['id']))
+    # Do not let a cache policy benefit from shorter artifact retention.
+    if receipt_digest(artifact_basis(a))!=receipt_digest(artifact_basis(b)):
+        issues.append('CACHE_ARTIFACT_LIFECYCLE_DRIFT')
+    delta=None;preference=None
+    if not issues:
+        aa,bb=(Fraction(r['combined_rate_sensitivity']['numerator'],
+                        r['combined_rate_sensitivity']['denominator']) for r in reports)
+        delta=rational(aa-bb)
+        preference='candidate' if bb<aa else 'baseline' if aa<bb else 'equal'
+    else:
+        for r in reports:
+            for k in ('compute_micros','transfer_micros','cache_rate_sensitivity','combined_rate_sensitivity'):
+                r[k]=None
+    return dict(schema_version=1,status='HOLD' if issues else 'CACHE_TRADEOFF_MODELED_AS_SUPPLIED',
+                issues=sorted(set(issues)),workload_sha256=data['workload_sha256'],
+                currency=data['compute_pricing']['currency'],policies=reports,
+                baseline_minus_candidate_micros=delta,lower_modeled_rate_sensitivity=preference,
+                model='CONDITIONAL_CACHE_EXCESS_PLUS_PER_JOB_ROUNDED_COMPUTE_PLUS_TRANSFER',
+                provider_authenticated=False,cache_compatibility_verified=False,
+                obligations_verified=False,workflow_latency_verified=False,actual_savings=None,
+                actual_invoice=None,cleanup_authorized=False,qualification_authorized=False)
+
+
 def unique(pairs):
     result = {}
     for k,v in pairs:
@@ -993,13 +1139,15 @@ def main():
     modes.add_argument('--disk-window-trace', type=Path)
     modes.add_argument('--disk-lifetimes', type=Path)
     modes.add_argument('--storage-usage', type=Path)
+    modes.add_argument('--cache-tradeoff', type=Path)
     args = parser.parse_args()
     p = (args.observations or args.disk_capacity or args.disk_trace or args.disk_sample or
-         args.disk_effective or args.disk_window_trace or args.disk_lifetimes or args.storage_usage).absolute()
+         args.disk_effective or args.disk_window_trace or args.disk_lifetimes or args.storage_usage or args.cache_tradeoff).absolute()
     require(not any(x.is_symlink() for x in (p,*p.parents)) and p.is_file() and p.stat().st_size <= 16*1024*1024, 'unsafe or oversized input')
     with p.open(encoding='utf-8') as f:
         data = json.load(f, object_pairs_hook=unique, parse_constant=lambda _: (_ for _ in ()).throw(Hold('nonfinite JSON')))
-    report = (storage_usage(data) if args.storage_usage else
+    report = (cache_tradeoff(data) if args.cache_tradeoff else
+              storage_usage(data) if args.storage_usage else
               disk_lifetimes(data) if args.disk_lifetimes else
               disk_window_trace(data) if args.disk_window_trace else
               disk_effective(data) if args.disk_effective else

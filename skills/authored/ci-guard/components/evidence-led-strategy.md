@@ -54,6 +54,9 @@ the original conservative forecast. Phase timing alone cannot justify reclaim or
 overlap discounts. Use the separate [persistent storage exposure lens](host-reconciliation.md#persistent-artifact-and-cache-storage-exposure)
 for artifact byte-time and per-repository hourly cache peaks; never infer
 billing from local disk measurements or a current object listing.
+Compare matched cache retention/rebuild scenarios with the same workload,
+artifact lifetimes and obligations, explicit compute/transfer rates and
+per-job latency budgets. A lower modeled cost is not measured savings.
 
 ## Reconcile the canonical DOD across turns
 
