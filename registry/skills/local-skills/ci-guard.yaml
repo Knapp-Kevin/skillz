@@ -1,4 +1,4 @@
-current_change_note: "Disk-first runner capacity component: per-backing-domain byte/inode reserve and independent demand coverage, no reclaim or billing inference; exact-head qualification pending."
+current_change_note: "Phase-bound disk pressure trace reconciliation: exact execution/backing/clock, baseline and coverage; preserve sampled reserve breaches, no continuous peak inference; exact-head qualification pending."
 schema_version: 1
 skill_name: ci-guard
 display_name: "CI Guard"
@@ -21,7 +21,7 @@ review_status: needs-re-review
 dependency_status: standalone-optional-python-stdlib-git-and-trusted-consumer-checks
 dependencies: "60-file first-party MIT CI Guard package; optional stdlib source/scenario, overlap, self-repair and strategy-fit diagnostics and advisory prequalification readiness. Unverified semantics HOLD."
 content_blob_sha: 9e551355019504c15a5480da773bf7fe9abf211b
-complete_package_tree_sha: 0ce4d1cd467f54da3cddf3fc3c719186a58bad10
+complete_package_tree_sha: a07f06dbb743870fee3b09b38340533c21c28bca
 historical_origin_status: "Independently authored original first-party method; no historical external skill imported"
 rights_resolution: "MIT for original material only; no other source rights claimed"
 import_eligibility: review-required
