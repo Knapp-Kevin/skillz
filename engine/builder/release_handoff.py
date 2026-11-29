@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Prepare unexecuted source acceptance from actual local distribution bytes.
+"""Prepare unexecuted source or design acceptance from actual local distribution bytes.
 
 No extraction, install, model calls, network, writes or authenticity claims.
 The receipt and ledger strings are exact UTF-8 JSON payloads, not observations.
@@ -11,6 +11,7 @@ import sys
 
 import acceptance_ledger as ledger
 import source_acceptance as source
+import acceptance_plan as generated
 
 a = ledger.a
 
@@ -21,8 +22,18 @@ def canonical_json(value):
 
 
 def prepare(contract, folder, manifest_path, archive, host):
+    """Backward-compatible reviewed-source route."""
+    return _prepare(contract, folder, manifest_path, archive, host, source_contract=True)
+
+
+def prepare_design(design, folder, manifest_path, archive, host):
+    """Regenerate the exact draft from a validated original design dossier."""
+    return _prepare(design, folder, manifest_path, archive, host, source_contract=False)
+
+
+def _prepare(contract, folder, manifest_path, archive, host, *, source_contract):
     manifest, manifest_sha = a.read_json(manifest_path)
-    plan = source.plan(contract, folder, host)
+    plan = (source.plan if source_contract else generated.plan)(contract, folder, host)
     slug = plan["plan"]["skill"]
     a.require(type(manifest) is dict and type(manifest.get("skills")) is list,
               "INVALID_MANIFEST")
@@ -55,7 +66,7 @@ def prepare(contract, folder, manifest_path, archive, host):
                         "oracle_id": None, "evidence_id": None}
                        for case in plan["plan"]["cases"]]}
     result = ledger.reconcile(contract, folder, manifest, manifest_sha, archive,
-                              receipt, receipt_sha, cases, source_contract=True)
+                              receipt, receipt_sha, cases, source_contract=source_contract)
     a.require(result["status"] == "HOLD_INCOMPLETE_NATIVE_CLAIM",
               "UNEXPECTED_HANDOFF_STATUS")
     return {"status": "LOCAL_RELEASE_BYTES_BOUND_DESIGNED_NOT_RUN",
@@ -65,12 +76,16 @@ def prepare(contract, folder, manifest_path, archive, host):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    for key in ("contract", "package", "manifest", "archive", "host"):
+    route = parser.add_mutually_exclusive_group(required=True)
+    route.add_argument("--contract")
+    route.add_argument("--design")
+    for key in ("package", "manifest", "archive", "host"):
         parser.add_argument("--" + key, required=True)
     args = parser.parse_args(argv)
     try:
-        contract, _ = a.read_json(args.contract)
-        result = prepare(contract, args.package, args.manifest, args.archive, args.host)
+        contract, _ = a.read_json(args.contract or args.design)
+        prepare_route = prepare if args.contract else prepare_design
+        result = prepare_route(contract, args.package, args.manifest, args.archive, args.host)
     except (OSError, ValueError, TypeError, KeyError, RecursionError, RuntimeError):
         print(json.dumps({"status": "HOLD_INVALID_RELEASE_HANDOFF",
                           "host_execution_observed": False}), file=sys.stderr)
