@@ -4,7 +4,9 @@
 
 **November 28, 2026 bounded inspection:** [Boltz security inspection](../../docs/reviews/2026-11-28-issue402-boltz-bounded-security-inspection.md) ([bounded receipt](q8-boltz-bounded-security-inspection-20261128.json)). All 12 owned blob identities reconciled; security excerpts inspected, not a completed material review. No credit, no execution, no approval. Generator now explicitly rejects bounded evidence being counted as complete. Coverage remains 38/40.
 
-**November 28, 2026 BRAINS incremental inspection:** [Migration and playbook assessment](../../docs/reviews/2026-11-28-issue402-brains-migration-playbooks.md) ([cumulative bounded receipt](q8-brains-candidate-isolation-bounded-inspection-20261128.json)); 20 new full file reads, 72/373 cumulative, 301 indexed-only. Batch partition enforced; no completion credit. Coverage remains 38/40.
+**November 28, 2026 BRAINS incremental inspection:** [Drift and document processing assessment](../../docs/reviews/2026-11-28-issue402-brains-drift-documents.md) ([cumulative bounded receipt](q8-brains-candidate-isolation-bounded-inspection-20261128.json)); 20 new full file reads, 92/373 cumulative, 281 indexed-only. Three exact batches; no completion credit. Coverage remains 38/40.
+
+**November 28, 2026 BRAINS previous incremental inspection:** [Migration and playbook assessment](../../docs/reviews/2026-11-28-issue402-brains-migration-playbooks.md) ([cumulative bounded receipt](q8-brains-candidate-isolation-bounded-inspection-20261128.json)); 20 new full file reads, 72/373 cumulative, 301 indexed-only. Batch partition enforced; no completion credit. Coverage remains 38/40.
 
 **November 28, 2026 BRAINS previous incremental inspection:** [Candidate isolation assessment](../../docs/reviews/2026-11-28-issue402-brains-candidate-isolation.md) ([bounded receipt](q8-brains-candidate-isolation-bounded-inspection-20261128.json)); 16 new complete file reads, 52/373 cumulative, 321 indexed-only. Current README-only change separately tracked; no completion credit. Coverage remains 38/40.
 
