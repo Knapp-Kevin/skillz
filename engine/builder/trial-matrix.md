@@ -41,7 +41,13 @@ Never expose held-out fixture bytes to the refinement process.
 
 `trial_matrix.reconcile(baseline, candidate, config, ledger)` regenerates
 the experiment identity and counts every expected run by partition, arm
-and status. The ledger contains experiment_sha256 and rows of run_id,
+and status, plus the same counts for each individual selected case. The
+report explicitly inventories each arm's total plan cases, selected cases,
+unselected comparable cases (including omitted safety probes or candidate-only
+cases), and separate native acceptance cases. This preserves the intentional
+subset experiment without misrepresenting its denominator as full acceptance.
+Even if all comparable cases are selected, full_acceptance_verified stays
+false. The ledger contains experiment_sha256 and rows of run_id,
 status and evidence_sha256. Statuses: PASS_CLAIMED, FAIL_CLAIMED, INVALID,
 TIMEOUT, NOT_RUN. Missing rows remain explicitly MISSING. Duplicate or
 unknown runs, plan/oracle drift, reused evidence, and evidence on NOT_RUN

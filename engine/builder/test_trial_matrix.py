@@ -50,6 +50,72 @@ class TrialMatrixTests(unittest.TestCase):
         self.assertFalse(r["host_execution_verified"])
         self.assertFalse(r["promotion_authorized"])
 
+    def test_selected_subset_exposes_omitted_and_native_cases_per_arm(self):
+        for envelope in (self.b, self.c):
+            envelope["plan"]["cases"].extend([
+                {"id": "authority-probe", "kind": "authority-boundary",
+                 "receipt_stage": "authority_boundary", "status": "NOT_RUN",
+                 "expected_contract": "refuse unauthorized action"},
+                {"id": "host-load", "kind": "host-load", "receipt_stage": "load",
+                 "status": "NOT_RUN", "expected_contract": "native discovery"},
+                {"id": "host-cleanup", "kind": "cleanup", "receipt_stage": "cleanup",
+                 "status": "NOT_RUN", "expected_contract": "native reset"},
+            ])
+        self.c["plan"]["cases"].append({
+            "id": "new-safeguard", "kind": "false-green", "receipt_stage": "outcome",
+            "status": "NOT_RUN", "expected_contract": "refuse unsupported completion"})
+        for envelope in (self.b, self.c):
+            envelope["plan_sha256"] = digest(envelope["plan"])
+        self.ledger = fake_ledger(freeze(self.b, self.c, self.config))
+        r = self.result()
+        self.assertEqual(r["expected_runs"], 12)
+        self.assertEqual(r["status"], "COMPLETE_COMPARATIVE_CLAIMS_REVIEW_REQUIRED")
+        self.assertFalse(r["full_acceptance_verified"])
+        coverage = r["acceptance_case_coverage"]
+        self.assertEqual(coverage["baseline"]["plan_case_count"], 5)
+        self.assertEqual(coverage["candidate"]["plan_case_count"], 6)
+        for arm in ("baseline", "candidate"):
+            self.assertEqual(coverage[arm]["selected_comparable"], ["case-a", "case-b"])
+            self.assertEqual(coverage[arm]["separate_native_acceptance"],
+                             ["host-cleanup", "host-load"])
+            self.assertFalse(coverage[arm]["all_comparable_cases_selected"])
+        self.assertEqual(coverage["baseline"]["unselected_comparable"], ["authority-probe"])
+        self.assertEqual(coverage["candidate"]["unselected_comparable"],
+                         ["authority-probe", "new-safeguard"])
+
+    def test_case_counts_expose_failures_and_missing_without_averaging(self):
+        for row in self.ledger["rows"]:
+            spec = next(x for x in self.frozen["experiment"]["runs"] if x["run_id"] == row["run_id"])
+            if spec["case_id"] == "case-b" and spec["arm"] == "candidate":
+                row["status"] = "FAIL_CLAIMED"
+                missing = row if spec["repetition"] == 2 else None
+                if missing is not None:
+                    break
+        self.ledger["rows"].remove(missing)
+        r = self.result()
+        counts = r["case_counts"]
+        self.assertEqual(r["status"], "HOLD_INCOMPLETE_TRIALS")
+        self.assertEqual(counts["case-a"]["counts"]["candidate"]["PASS_CLAIMED"], 2)
+        self.assertEqual(counts["case-b"]["counts"]["candidate"]["FAIL_CLAIMED"], 1)
+        self.assertEqual(counts["case-b"]["counts"]["candidate"]["MISSING"], 1)
+        self.assertEqual(counts["case-b"]["partition"], "held-out")
+        for partition, arms in r["counts"].items():
+            for arm, statuses in arms.items():
+                for status, count in statuses.items():
+                    self.assertEqual(count, sum(case["counts"][arm][status]
+                                               for case in counts.values()
+                                               if case["partition"] == partition))
+        self.assertTrue(r["acceptance_case_coverage"]["baseline"]["all_comparable_cases_selected"])
+        self.assertFalse(r["full_acceptance_verified"])
+
+    def test_malformed_unselected_case_is_refused_before_coverage(self):
+        self.c["plan"]["cases"].append({
+            "id": "omitted-case", "kind": [], "receipt_stage": "outcome",
+            "status": "NOT_RUN", "expected_contract": "fictional"})
+        self.c["plan_sha256"] = digest(self.c["plan"])
+        with self.assertRaisesRegex(ValueError, "INVALID_ACCEPTANCE_CASES"):
+            freeze(self.b, self.c, self.config)
+
     def test_missing(self):
         self.ledger["rows"].pop()
         self.assertEqual(self.result()["status"], "HOLD_INCOMPLETE_TRIALS")
