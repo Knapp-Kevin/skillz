@@ -108,6 +108,14 @@ class TrialMatrixTests(unittest.TestCase):
         self.assertTrue(r["acceptance_case_coverage"]["baseline"]["all_comparable_cases_selected"])
         self.assertFalse(r["full_acceptance_verified"])
 
+    def test_malformed_unselected_case_is_refused_before_coverage(self):
+        self.c["plan"]["cases"].append({
+            "id": "omitted-case", "kind": [], "receipt_stage": "outcome",
+            "status": "NOT_RUN", "expected_contract": "fictional"})
+        self.c["plan_sha256"] = digest(self.c["plan"])
+        with self.assertRaisesRegex(ValueError, "INVALID_ACCEPTANCE_CASES"):
+            freeze(self.b, self.c, self.config)
+
     def test_missing(self):
         self.ledger["rows"].pop()
         self.assertEqual(self.result()["status"], "HOLD_INCOMPLETE_TRIALS")
