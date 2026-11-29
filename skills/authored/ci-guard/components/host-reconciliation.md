@@ -619,3 +619,72 @@ reclaim, actual peak or savings. Verify independently controlled release
 and actual phase behavior in a separately authorized trial. Manual
 fallback applies the same lifetime, consumer and overlap rules. HOLD exits
 3; malformed input exits 2.
+
+
+## Persistent artifact and cache storage exposure
+
+```sh
+python3 scripts/ci_cost_model.py --storage-usage storage-history.json
+```
+
+Separate retained remote objects from runner-local disk, compute minutes,
+logs, Packages and custom images. GitHub's billing documentation
+(https://docs.github.com/en/billing/concepts/product-billing/github-actions,
+reviewed 2026-11-29) describes hourly storage accrual, shared artifact and
+Packages allowance, and per-repository hourly peak cache usage with a
+separate included amount. Deletion reduces future accrual, not prior
+usage. The cache rules and limits can change; confirm current policy and
+account scope before any economic decision. See also
+https://docs.github.com/en/actions/reference/workflows-and-actions/dependency-caching.
+These public references are optional, not runtime dependencies.
+
+The offline GitHub Actions exposure model accepts schema_version (1),
+provider (github-actions), basis (historical_as_supplied or
+conditional_scenario), window_start_s, window_end_s, repositories,
+inventory, objects, pricing. Use aligned integer UTC epoch seconds,
+positive whole-hour window at most 744 hours. Repository rows:
+repository, history_complete, cache_allowance_bytes (explicit nonnegative
+integer or null). Independently freeze scope and complete object inventory
+including objects already present at window start and objects deleted
+during the window; a current API listing alone is not historical coverage.
+Inventory rows: repository, kind (artifact/cache), id; at most 8,192
+unique object identities. Object rows repeat these keys plus stored_bytes,
+created_s, removed_s, lifecycle_known. Known lifetimes use fixed stored
+size and half-open intervals; null removal with lifecycle_known=true means
+independently established retention through the end of the window (or
+explicit scenario assumption), not an unknown deletion date. An expiry
+setting is not proof of actual historical removal. Unknown bytes or
+creation, incomplete history, foreign/missing rows or outside-window
+objects HOLD; empty rosters only with independent complete scope.
+If size changes, normalize independently into distinct non-overlapping
+lifetime segments with auditable IDs; do not count logical duplicates as
+physical stored bytes without evidence. Integer-second model cannot
+resolve unobserved subsecond overlap or provider meter sampling.
+
+Artifact exposure is continuous byte-seconds clipped to the window,
+not an assertion of exact provider hourly metering. Cache exposure is the
+sum of per-hour maximum simultaneous retained bytes per repository; same
+instant removals/additions follow the half-open convention. If transition
+order is unknown, HOLD historical completeness or use an explicit
+conservative scenario. Apply each repository's declared cache allowance
+to its own hourly peak, never pool allowances. Unknown allowance leaves
+excess exposure null. End live bytes exclude objects removed at the
+boundary and objects created at or after it; this is not a live API read.
+On coverage HOLD, all computed exposure values are null.
+
+Optional pricing: source, retrieved_on (ISO date), currency, bytes_per_gb
+(1000000000 or 1073741824 as justified), artifact_micros_per_gb_hour,
+cache_micros_per_gb_hour. Null pricing means exposure only. Return exact
+numerator/denominator microcurrency sensitivities, not invoice rounding:
+artifact gross before any allowances, cache excess above the supplied
+allowance. Never infer artifact net billable without the full owner
+billing-cycle shared allowance/Packages ledger, or actual cache charges
+without configured limits, eligibility, provider usage and billing
+receipts. No free-tier, budget, rate or credit assumptions are hardcoded.
+A scenario is not measured savings; match same workload, window,
+obligations and retention before comparing. Protect audit evidence,
+release artifacts and downstream consumers; cache eviction may increase
+compute, network, failure rate or latency. No deletion, policy changes,
+provider API calls or spending authority. HOLD exits 3; malformed input
+exits 2. Manual fallback uses the same byte-time, hourly peak and
+evidence rules without claiming execution.

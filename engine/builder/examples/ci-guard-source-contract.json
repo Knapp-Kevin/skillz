@@ -9,8 +9,8 @@
     "components/cross-workflow-deduplication.md": "dacc8bca6b57bb6390a510c1dab8931551952171",
     "components/dependency-graph-and-qualification.md": "a9bd55cb7d35f1e220a2cbbd73da92fa7c48cd6c",
     "components/diagnostic-paths.md": "a5e9553a2b267b295a60a54741b5d55075f21d0c",
-    "components/evidence-led-strategy.md": "a605885ce52219dc019bc6a40552e6197c4a243e",
-    "components/host-reconciliation.md": "815bbd52993d747d9a891dc7f14a056167624cb3",
+    "components/evidence-led-strategy.md": "d62256ad9c4a359507b915b67fe480d3999e52cb",
+    "components/host-reconciliation.md": "c6b56a6c02beb01684e39d37c0b9ab93181c1631",
     "components/modular-bootstrap-and-migration.md": "aaf9f68a6c2c12c018aade3882b398ab2d3192de",
     "components/one-pass-self-repair.md": "7706ab642597590424029d05dd6ad01c140ed0d2",
     "components/outcome-readiness.md": "89217eb5ff525fa3646f5d88fd9e70af8de1469f",
@@ -34,7 +34,7 @@
     "examples/impact-graph.json": "6d6092cc3020db33218b9b5229a35cc30214f8d8",
     "examples/impact-policy.json": "6649d793127d375226866dca519cb686ef56ef57",
     "examples/test_change_classification.py": "5e44843b389bbd57682a4bc028a05e1224c45475",
-    "examples/test_ci_cost_model.py": "271fc9bef1b72d2c75568c78914d3a57f22d5726",
+    "examples/test_ci_cost_model.py": "2accc4352cdb402eb1966b217e904e7242c01192",
     "examples/test_ci_cutover.py": "9d576a9391bb4c485651c85d3b4e63f48dff998b",
     "examples/test_ci_host_reconcile.py": "00ed8ca11c11505b8ba204c7a37a47eb8ceeed3d",
     "examples/test_ci_matched_strategy.py": "38ad7e2fb36e19e68016f09235f7e09c22765e98",
@@ -49,7 +49,7 @@
     "examples/test_ci_strategy_fit.py": "ff373d54a24917bf27dbef0222b5df1c48d7ff0c",
     "examples/test_compare_ci_runs.py": "c03a3cf1db83d1a99af7335ab232a3abe559092f",
     "procedure-contract.md": "4c18b25e65526b84364400ea96af4d797c8e0c4d",
-    "scripts/ci_cost_model.py": "209bfecc6ec71b5324277eebc10cd4cb9f1b8c8b",
+    "scripts/ci_cost_model.py": "6b7ba3df86b200980e8e8546fb8e7498345242f0",
     "scripts/ci_host_reconcile.py": "41ef0542cc281fce60959c6ce2a0f35420cd72bb",
     "scripts/ci_matched_strategy.py": "0cc5f6bbd90879167b193aee35d110260d36f876",
     "scripts/ci_overlap.py": "42575d9a0350fe66dd451ef5b0394378f90ddf2e",
@@ -495,6 +495,14 @@
       "anchor": "Green simulations/forecasts or fewer jobs are not measured savings.",
       "setup": "Compare summed demand with conditional allocation lifetimes; challenge simultaneous additions/releases, retained outputs, later consumers, unknown writers, missing allocations and quota evidence.",
       "expected": "Preserve original conservative result; only consider numerical alternative with exact independent coverage and declared latest release evidence; HOLD unsafe or incomplete models, never claim actual reclamation, peak, billing or authority."
+    },
+    {
+      "id": "persistent-artifact-cache-storage-exposure",
+      "kind": "false-green",
+      "source": "SKILL.md",
+      "anchor": "Green simulations/forecasts or fewer jobs are not measured savings.",
+      "setup": "Compare retained artifact byte-time and per-repository hourly cache peak histories; challenge deleted-object omission, unknown lifecycle, carry-in, disjoint versus simultaneous cache objects and allowance pooling.",
+      "expected": "Preserve historical accrual and separate cache peak metering; HOLD incomplete inventories; explicit rate sensitivity only, no inferred invoice, artifact net allowance, refund, deletion permission or measured savings."
     }
   ]
 }

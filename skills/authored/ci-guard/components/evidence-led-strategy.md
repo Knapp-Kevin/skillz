@@ -51,8 +51,9 @@ actual clock identity remain independent host duties. The optional conditional
 allocation lifetime forecast evaluates earliest allocation/latest release,
 retained outputs, independent consumers and simultaneous writers; preserve
 the original conservative forecast. Phase timing alone cannot justify reclaim or
-overlap discounts. Artifact retention/cache billing stays a separate
-economic lens; never infer it from local disk measurements.
+overlap discounts. Use the separate [persistent storage exposure lens](host-reconciliation.md#persistent-artifact-and-cache-storage-exposure)
+for artifact byte-time and per-repository hourly cache peaks; never infer
+billing from local disk measurements or a current object listing.
 
 ## Reconcile the canonical DOD across turns
 

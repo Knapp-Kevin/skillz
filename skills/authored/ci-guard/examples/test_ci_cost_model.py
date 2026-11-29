@@ -689,3 +689,111 @@ class DiskLifetimeTests(unittest.TestCase):
                                capture_output=True,text=True,timeout=10)
             self.assertEqual(run.returncode,3,run.stderr)
             self.assertEqual(json.loads(run.stdout)['status'],'HOLD')
+
+
+class StorageUsageTests(unittest.TestCase):
+    def fixture(self):
+        objects=[dict(repository='repo-a',kind='artifact',id='archive',stored_bytes=100,
+                      created_s=0,removed_s=1800,lifecycle_known=True),
+                 dict(repository='repo-a',kind='cache',id='old',stored_bytes=80,
+                      created_s=0,removed_s=1800,lifecycle_known=True),
+                 dict(repository='repo-a',kind='cache',id='new',stored_bytes=90,
+                      created_s=1800,removed_s=None,lifecycle_known=True),
+                 dict(repository='repo-b',kind='cache',id='old',stored_bytes=70,
+                      created_s=0,removed_s=None,lifecycle_known=True)]
+        return dict(schema_version=1,provider='github-actions',basis='historical_as_supplied',
+                    window_start_s=0,window_end_s=7200,repositories=[
+                    dict(repository='repo-a',history_complete=True,cache_allowance_bytes=60),
+                    dict(repository='repo-b',history_complete=True,cache_allowance_bytes=100)],
+                    inventory=[{k:x[k] for k in ('repository','kind','id')} for x in objects],
+                    objects=objects,pricing=None)
+
+    def test_artifact_removal_preserves_accrual_and_cache_hourly_peak(self):
+        r=m.storage_usage(self.fixture())
+        self.assertEqual(r['status'],'STORAGE_EXPOSURE_MODELED_AS_SUPPLIED')
+        a,b=r['repositories']
+        self.assertEqual(a['artifact_byte_seconds'],180000)
+        self.assertEqual(a['artifact_live_at_end_bytes'],0)
+        self.assertEqual(a['cache_peak_byte_hours'],180)
+        self.assertEqual(a['cache_above_allowance_byte_hours'],60)
+        self.assertEqual(b['cache_peak_byte_hours'],140)
+        self.assertEqual(b['cache_above_allowance_byte_hours'],0)
+        self.assertIsNone(r['actual_invoice'])
+        self.assertIsNone(r['artifact_net_billable'])
+        self.assertFalse(r['cleanup_authorized'])
+
+    def test_coexisting_cache_peak_not_sum_of_independent_peaks(self):
+        d=self.fixture();d['objects'][2]['created_s']=1799
+        a=m.storage_usage(d)['repositories'][0]
+        self.assertEqual(a['cache_max_hourly_peak_bytes'],170)
+        self.assertEqual(a['cache_peak_byte_hours'],260)
+        self.assertEqual(a['cache_above_allowance_byte_hours'],140)
+
+    def test_hour_boundary_and_carry_in(self):
+        d=self.fixture();d.update(window_start_s=3600,window_end_s=10800)
+        d['objects'][0]['removed_s']=7200
+        d['objects'][1]['removed_s']=7200
+        d['objects'][2]['created_s']=7200
+        a=m.storage_usage(d)['repositories'][0]
+        self.assertEqual(a['artifact_byte_seconds'],360000)
+        self.assertEqual(a['cache_peak_byte_hours'],170)
+
+    def test_end_removal_not_live_and_no_retroactive_refund(self):
+        d=self.fixture();d['objects'][0]['removed_s']=7200
+        a=m.storage_usage(d)['repositories'][0]
+        self.assertEqual(a['artifact_byte_seconds'],720000)
+        self.assertEqual(a['artifact_live_at_end_bytes'],0)
+
+    def test_missing_historical_object_or_incomplete_scope_nulls_totals(self):
+        d=self.fixture();d['objects'].pop()
+        r=m.storage_usage(d)
+        self.assertIn('STORAGE_INVENTORY_MISMATCH',r['issues'])
+        self.assertIsNone(r['repositories'][0]['artifact_byte_seconds'])
+        d=self.fixture();d['repositories'][1]['history_complete']=False
+        self.assertEqual(m.storage_usage(d)['status'],'HOLD')
+
+    def test_unknown_lifecycle_is_not_zero_or_expiry(self):
+        d=self.fixture();d['objects'][0]['lifecycle_known']=False
+        r=m.storage_usage(d)
+        self.assertIn('STORAGE_LIFECYCLE_UNKNOWN:repo-a',r['issues'])
+        self.assertIsNone(r['repositories'][0]['artifact_byte_seconds'])
+
+    def test_unknown_allowance_retains_gross_only(self):
+        d=self.fixture();d['repositories'][0]['cache_allowance_bytes']=None
+        a=m.storage_usage(d)['repositories'][0]
+        self.assertEqual(a['cache_peak_byte_hours'],180)
+        self.assertIsNone(a['cache_above_allowance_byte_hours'])
+
+    def test_dated_rate_sensitivity_exact_rational_not_invoice(self):
+        d=self.fixture();d['pricing']=dict(source='fictional-rate',retrieved_on='2026-01-01',
+            currency='USD',bytes_per_gb=10**9,artifact_micros_per_gb_hour=100,
+            cache_micros_per_gb_hour=200)
+        a=m.storage_usage(d)['repositories'][0]
+        self.assertEqual(a['artifact_gross_rate_sensitivity'],dict(numerator=18000000,denominator=3600000000000))
+        self.assertEqual(a['cache_above_allowance_rate_sensitivity'],dict(numerator=12000,denominator=1000000000))
+
+    def test_duplicate_and_bad_lifetime_or_window_refused(self):
+        d=self.fixture();d['objects'].append(copy.deepcopy(d['objects'][0]))
+        with self.assertRaises(m.Hold):m.storage_usage(d)
+        d=self.fixture();d['objects'][0]['removed_s']=0
+        with self.assertRaises(m.Hold):m.storage_usage(d)
+        d=self.fixture();d['window_start_s']=1
+        with self.assertRaises(m.Hold):m.storage_usage(d)
+
+    def test_explicit_empty_inventory_and_foreign_object(self):
+        d=self.fixture();d['inventory']=[];d['objects']=[]
+        self.assertEqual(m.storage_usage(d)['repositories'][0]['artifact_byte_seconds'],0)
+        d=self.fixture();d['objects'][0]['id']='foreign'
+        self.assertIn('STORAGE_FOREIGN_OBJECT',m.storage_usage(d)['issues'])
+
+    def test_cli_hold_and_scenario_label(self):
+        import tempfile,json,subprocess,sys
+        d=self.fixture();d['basis']='conditional_scenario'
+        self.assertEqual(m.storage_usage(d)['basis'],'conditional_scenario')
+        d['objects'][0]['stored_bytes']=None
+        with tempfile.TemporaryDirectory() as tmp:
+            p=Path(tmp)/'storage.json';p.write_text(json.dumps(d))
+            run=subprocess.run([sys.executable,str(PATH),'--storage-usage',str(p)],
+                               capture_output=True,text=True,timeout=10)
+            self.assertEqual(run.returncode,3,run.stderr)
+            self.assertIsNone(json.loads(run.stdout)['actual_savings'])
