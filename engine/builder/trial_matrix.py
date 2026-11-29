@@ -69,6 +69,7 @@ def _release_bindings(config, baseline, candidate):
              row["plan_sha256"] == plan["plan_sha256"] and
              all(type(row[k]) is str and re.fullmatch(r"[0-9a-f]{40}", row[k])
                  for k in ("source_commit", "package_tree_sha")) and
+             type(row["asset"]) is str and
              row["asset"] in {plan["plan"]["skill"] + suffix for suffix in
                               (".zip", "-claude.zip", "-gemini.zip", "-m365.zip")},
              "INVALID_RELEASE_BINDING")
