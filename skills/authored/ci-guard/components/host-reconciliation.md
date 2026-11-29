@@ -489,3 +489,46 @@ Private paths and OS exception text are omitted from sample reports;
 domain aliases must be safe, non-sensitive identifiers. Local receipts
 remain private and public feedback stays categorical. HOLD exits 3;
 invalid input exits 2. Neither exit is a test or build outcome.
+
+
+### Reconcile raw samples with independent effective quota bounds
+
+```sh
+python3 scripts/ci_cost_model.py --disk-effective effective-evidence.json
+```
+
+Schema v1: schema_version, scope, raw_sample (complete one-shot receipt),
+quota_evidence. Scope and quota_evidence repeat source_revision, run_id,
+attempt, job_id, clock. Scope also has topology_complete and domains:
+domain, backing_id, device, expected_constraints (independent list of
+applicable quota IDs). Quota evidence includes raw_sha256 (canonical
+sorted-key compact ASCII JSON SHA-256 of the full raw receipt) and domains:
+domain, backing_id, device, valid_from_ns, valid_until_ns, complete,
+constraints. Each constraint: id, byte_state, remaining_bytes_lower_bound,
+inode_state, remaining_inodes_lower_bound. States limited/unlimited/unknown;
+limited requires a nonnegative integer bound; other states require null.
+A zero remaining bound is real exhaustion, not missing data. A complete
+empty roster is allowed only when independent host evidence establishes no
+applicable quota. Include all user, group, project, container/overlay and
+shared-pool constraints that apply; incomplete topology or quota HOLD.
+The host must establish conservative remaining-capacity lower bounds over
+the entire raw read window, not merely quote a quota limit or point-in-time
+usage. A broad asserted validity window is not evidence by itself.
+
+The offline bridge checks execution and backing identities, complete domain
+and constraint membership, raw digest, raw authority flags, quota window
+containment, and known counters. It takes the minimum raw available counter
+and all applicable declared remaining quota lower bounds independently for
+bytes and inodes. It never adds capacities, credits cleanup or substitutes
+unknown with zero. Shared backing remains unresolved HOLD. Any envelope
+HOLD nulls all effective counters; diagnostic read windows remain visible.
+A consistent receipt is EFFECTIVE_CAPACITY_RECONCILED_AS_SUPPLIED, not
+authenticated quota provenance or measured continuous peak. Preserve
+actual monotonic nanosecond read windows and both receipt digests; no
+at_ms or simultaneous boundary timestamp is manufactured. Current bridge
+requires known raw inode counters; unsupported/inapplicable inode cases
+use independent manual evidence, not a fabricated value. A later
+window-aware trace adapter is needed to bind these receipts to phase
+boundaries; do not round them into the strict instant trace. No native
+quota collector, host verification, dispatch or cleanup authority is
+provided. HOLD exits 3; malformed input exits 2.
