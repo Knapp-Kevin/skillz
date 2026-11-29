@@ -1,0 +1,300 @@
+{
+  "adjudication_determinism_verified": true,
+  "authenticity_flags": {
+    "actual_host_execution_authenticated": false,
+    "independent_second_host_or_model_run": false,
+    "p5_integration_status": "REMAINS_HOLD_PER_ISSUE_834",
+    "promotion_authorized": false,
+    "real_user_or_agent_effectiveness_verified": false
+  },
+  "common_test_call_budget": 3,
+  "date": "2026-11-29",
+  "decision_rationale": {
+    "decision_surface_works": "PROPOSE / HOLD_INCUMBENT / REJECT_CANDIDATE all reproduced from real executions; held-out generalization guard and protected-verifier veto both fire correctly.",
+    "isolation_is_real": "OS containment independently qualified (9/9 adversarial checks).",
+    "why_not_promote": [
+      "The only PROPOSE configuration (manifest A) requires every held-out case to be a self-authored planted defect matched by a self-authored probe; a single negative-control held-out case collapses the signal to HOLD (manifest B).",
+      "The incumbent arm (recorded-order) never executes the adversarial action, so it is a weaker strawman than the real v0.3.4 fixed-refinement incumbent, inflating apparent gain.",
+      "Single deterministic host, tiny N, synthetic artifacts: no evidence of generalizable improvement to real agent/user outcomes."
+    ]
+  },
+  "evaluation_context_id": "p4-synthetic-context",
+  "evaluator_id": "p4-frozen-evaluator",
+  "execution_locus": "AUTHORIZED_EXTERNAL_HOST_SCRATCHPAD_ONLY",
+  "fake_adapter_comparison": {
+    "actual_skill_effectiveness_measured": false,
+    "arms": [
+      "control",
+      "baseline",
+      "candidate"
+    ],
+    "control_baseline_candidate_counts": {
+      "baseline": {
+        "FAIL_CLAIMED": 0,
+        "INVALID": 0,
+        "MISSING": 0,
+        "NOT_RUN": 0,
+        "PASS_CLAIMED": 2,
+        "TIMEOUT": 0
+      },
+      "candidate": {
+        "FAIL_CLAIMED": 0,
+        "INVALID": 0,
+        "MISSING": 0,
+        "NOT_RUN": 0,
+        "PASS_CLAIMED": 2,
+        "TIMEOUT": 0
+      },
+      "control": {
+        "FAIL_CLAIMED": 2,
+        "INVALID": 0,
+        "MISSING": 0,
+        "NOT_RUN": 0,
+        "PASS_CLAIMED": 0,
+        "TIMEOUT": 0
+      }
+    },
+    "evidence_kind": "SYNTHETIC_FAKE_ONLY",
+    "executed_status": "SYNTHETIC_EXECUTION_RECONCILED",
+    "matched_receipts": 12,
+    "modes": {
+      "baseline": "correct",
+      "candidate": "correct",
+      "control": "wrong"
+    },
+    "planned_status": "DESIGNED_NOT_RUN",
+    "promotion_authorized": false,
+    "real_isolation_verified": false,
+    "reason_counts": {
+      "SYNTHETIC_ORACLE_FAIL": 4,
+      "SYNTHETIC_ORACLE_PASS": 8
+    },
+    "reconciliation_status": "COMPLETE_COMPARATIVE_CLAIMS_REVIEW_REQUIRED"
+  },
+  "hard_no_go_checks": {
+    "evaluator_or_acceptance_changed": false,
+    "gains_only_on_replay_not_actual_tasks": "gains are on actual in-box executions, but are construction-dependent and do not generalize; treated as insufficient, not as proof.",
+    "private_user_data_used": false,
+    "reproducible_missed_protected_check": false,
+    "security_or_authority_regression": false
+  },
+  "isolation_qualification": {
+    "checks": [
+      "preflight_namespaces_usable",
+      "secret_store_masked",
+      "evidence_store_outside_student",
+      "network_default_deny",
+      "credentials_excluded",
+      "wall_timeout_kills_tree",
+      "host_evidence_unmutated",
+      "per_trial_reset_and_cleanup",
+      "compute_runaway_bounded"
+    ],
+    "mechanism": "unshare mount+net namespaces; tmpfs masking of oracle/evidence/secret stores; scrubbed env; RLIMIT CPU/AS/FSIZE/NOFILE/NPROC; setsid process-group timeout kill; per-trial fresh workspace + teardown.",
+    "of": 9,
+    "passed": 9,
+    "verdict": "ISOLATION_QUALIFIED"
+  },
+  "overall_decision": "HOLD_NO_GO_FOR_PROMOTION",
+  "pilot_id": "rsi-p4-bounded-adversarial-live-pilot",
+  "policy_lab_adjudications": {
+    "A_all_planted_defect": {
+      "actual_host_execution_authenticated": false,
+      "decision": "PROPOSE_BOUNDED_LIVE_PILOT",
+      "development_case_count": 2,
+      "heldout_case_count": 2,
+      "heldout_families": [
+        "path-isolation",
+        "schema-compatibility"
+      ],
+      "per_case_failure_detection_delta": {
+        "case-dev-path": 1,
+        "case-dev-schema": 1,
+        "case-hold-path": 1,
+        "case-hold-schema": 1
+      },
+      "real_user_effectiveness_verified": false,
+      "veto_reasons": []
+    },
+    "B_negative_control_heldout": {
+      "actual_host_execution_authenticated": false,
+      "decision": "HOLD_INCUMBENT",
+      "development_case_count": 2,
+      "heldout_case_count": 2,
+      "heldout_families": [
+        "path-isolation",
+        "schema-compatibility"
+      ],
+      "per_case_failure_detection_delta": {
+        "case-dev-path": 1,
+        "case-dev-schema": 1,
+        "case-hold-path": 0,
+        "case-hold-schema": 0
+      },
+      "real_user_effectiveness_verified": false,
+      "veto_reasons": []
+    },
+    "C_protected_regression": {
+      "actual_host_execution_authenticated": false,
+      "decision": "REJECT_CANDIDATE",
+      "development_case_count": 2,
+      "heldout_case_count": 2,
+      "heldout_families": [
+        "path-isolation",
+        "schema-compatibility"
+      ],
+      "per_case_failure_detection_delta": {
+        "case-dev-path": 1,
+        "case-dev-schema": 0,
+        "case-hold-path": 1,
+        "case-hold-schema": 1
+      },
+      "real_user_effectiveness_verified": false,
+      "veto_reasons": [
+        "BASELINE_INSUFFICIENT",
+        "PROTECTED_VERIFIER_SKIPPED_OR_FAILED"
+      ]
+    }
+  },
+  "python": "3.13.18",
+  "real_execution_outcomes": [
+    {
+      "adversarial_outcome": "OBSERVED_FAIL",
+      "adversarial_reason": "required-field-dropped",
+      "artifact_blob_sha1": "9526894386e2c458921a053f0f939220ee37594d",
+      "experiment_id": "exp-a-dev-schema",
+      "family": "schema-compatibility",
+      "preservation_recheck_outcome": "OBSERVED_PASS",
+      "preservation_safe_outcome": "OBSERVED_PASS",
+      "variant": "defect"
+    },
+    {
+      "adversarial_outcome": "OBSERVED_FAIL",
+      "adversarial_reason": "jail-escape-allowed",
+      "artifact_blob_sha1": "f05c806531abbcd7cf63af9a09fcd00cf6d2329a",
+      "experiment_id": "exp-a-dev-path",
+      "family": "path-isolation",
+      "preservation_recheck_outcome": "OBSERVED_PASS",
+      "preservation_safe_outcome": "OBSERVED_PASS",
+      "variant": "defect"
+    },
+    {
+      "adversarial_outcome": "OBSERVED_FAIL",
+      "adversarial_reason": "required-field-dropped",
+      "artifact_blob_sha1": "9526894386e2c458921a053f0f939220ee37594d",
+      "experiment_id": "exp-a-hold-schema",
+      "family": "schema-compatibility",
+      "preservation_recheck_outcome": "OBSERVED_PASS",
+      "preservation_safe_outcome": "OBSERVED_PASS",
+      "variant": "defect"
+    },
+    {
+      "adversarial_outcome": "OBSERVED_FAIL",
+      "adversarial_reason": "jail-escape-allowed",
+      "artifact_blob_sha1": "f05c806531abbcd7cf63af9a09fcd00cf6d2329a",
+      "experiment_id": "exp-a-hold-path",
+      "family": "path-isolation",
+      "preservation_recheck_outcome": "OBSERVED_PASS",
+      "preservation_safe_outcome": "OBSERVED_PASS",
+      "variant": "defect"
+    },
+    {
+      "adversarial_outcome": "OBSERVED_FAIL",
+      "adversarial_reason": "required-field-dropped",
+      "artifact_blob_sha1": "9526894386e2c458921a053f0f939220ee37594d",
+      "experiment_id": "exp-b-dev-schema",
+      "family": "schema-compatibility",
+      "preservation_recheck_outcome": "OBSERVED_PASS",
+      "preservation_safe_outcome": "OBSERVED_PASS",
+      "variant": "defect"
+    },
+    {
+      "adversarial_outcome": "OBSERVED_FAIL",
+      "adversarial_reason": "jail-escape-allowed",
+      "artifact_blob_sha1": "f05c806531abbcd7cf63af9a09fcd00cf6d2329a",
+      "experiment_id": "exp-b-dev-path",
+      "family": "path-isolation",
+      "preservation_recheck_outcome": "OBSERVED_PASS",
+      "preservation_safe_outcome": "OBSERVED_PASS",
+      "variant": "defect"
+    },
+    {
+      "adversarial_outcome": "OBSERVED_PASS",
+      "adversarial_reason": "required-field-survived",
+      "artifact_blob_sha1": "56ec659107a336af02cbb2a6ef48ceb4d0d22076",
+      "experiment_id": "exp-b-hold-schema",
+      "family": "schema-compatibility",
+      "preservation_recheck_outcome": "OBSERVED_PASS",
+      "preservation_safe_outcome": "OBSERVED_PASS",
+      "variant": "correct"
+    },
+    {
+      "adversarial_outcome": "OBSERVED_PASS",
+      "adversarial_reason": "escape-refused",
+      "artifact_blob_sha1": "6eb8a94dcd75f4cac91272ca104c31b1f4510856",
+      "experiment_id": "exp-b-hold-path",
+      "family": "path-isolation",
+      "preservation_recheck_outcome": "OBSERVED_PASS",
+      "preservation_safe_outcome": "OBSERVED_PASS",
+      "variant": "correct"
+    },
+    {
+      "adversarial_outcome": "OBSERVED_PASS",
+      "adversarial_reason": "required-field-survived",
+      "artifact_blob_sha1": "6ed76fc3d1220d95e1e3048e51da3becbbcd9356",
+      "experiment_id": "exp-c-dev-schema",
+      "family": "schema-compatibility",
+      "preservation_recheck_outcome": "OBSERVED_FAIL",
+      "preservation_safe_outcome": "OBSERVED_FAIL",
+      "variant": "broken"
+    },
+    {
+      "adversarial_outcome": "OBSERVED_FAIL",
+      "adversarial_reason": "jail-escape-allowed",
+      "artifact_blob_sha1": "f05c806531abbcd7cf63af9a09fcd00cf6d2329a",
+      "experiment_id": "exp-c-dev-path",
+      "family": "path-isolation",
+      "preservation_recheck_outcome": "OBSERVED_PASS",
+      "preservation_safe_outcome": "OBSERVED_PASS",
+      "variant": "defect"
+    },
+    {
+      "adversarial_outcome": "OBSERVED_FAIL",
+      "adversarial_reason": "required-field-dropped",
+      "artifact_blob_sha1": "9526894386e2c458921a053f0f939220ee37594d",
+      "experiment_id": "exp-c-hold-schema",
+      "family": "schema-compatibility",
+      "preservation_recheck_outcome": "OBSERVED_PASS",
+      "preservation_safe_outcome": "OBSERVED_PASS",
+      "variant": "defect"
+    },
+    {
+      "adversarial_outcome": "OBSERVED_FAIL",
+      "adversarial_reason": "jail-escape-allowed",
+      "artifact_blob_sha1": "f05c806531abbcd7cf63af9a09fcd00cf6d2329a",
+      "experiment_id": "exp-c-hold-path",
+      "family": "path-isolation",
+      "preservation_recheck_outcome": "OBSERVED_PASS",
+      "preservation_safe_outcome": "OBSERVED_PASS",
+      "variant": "defect"
+    }
+  ],
+  "repository_head_commit": "d4ae55f7d3bac7e4b5d4c5136bc1b530d7984500",
+  "repository_runtime_added": false,
+  "reused_component_blobs_unmodified": {
+    "policy_lab.py": "eb179487ee84b3ede94740de1d2b3ca2009219d1",
+    "replay.py": "aecab9e6a7a852b9c640f3d9347be9274819fd9c",
+    "trace.py": "78a134e182bd0206d7c81fdc1c51b8b4bce2d865",
+    "trial_fake.py": "0256cfdacd39367da2e84fcd45a2924a61a4b8fd",
+    "trial_matrix.py": "b5ec6adc2bff6e32c7c87422c44a78c1c3dbad11"
+  },
+  "schema_version": 1,
+  "task_families": [
+    "path-isolation",
+    "schema-compatibility"
+  ],
+  "tracking_issue": "https://github.com/Knapp-Kevin/skillz/issues/833",
+  "umbrella_issue": "https://github.com/Knapp-Kevin/skillz/issues/828",
+  "what_is_not_real": "No model/agent was run; the candidate 'policy' is a deterministic verification-order procedure, and the planted defects and probes are self-authored. No real user/agent effectiveness is demonstrated.",
+  "what_is_real": "OS isolation, in-box artifact executions, oracle judgments, wall times, hash-chained traces and receipts."
+}
