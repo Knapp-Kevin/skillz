@@ -114,3 +114,12 @@ The bundled methodology permits a minimal evidence-grounded route and a richer c
 - Case B: a user requests November 13–20 explicitly. Honor that 7-day interval and label it rather than reverting to 30 days.
 - Case C: if public search tools cannot cover the full 30-day window, say `30_DAY_COVERAGE_NOT_CHECKED` for the missing portion. Do not imply a 30-day audit was executed just because that is the default.
 - In all cases, preserve source licensing uncertainty, unknown prior-candidate deduplication, cap deeper investigation suggestions at three, and perform no registry write or scheduling.
+
+## Legacy integration decision checks (source requalification)
+
+These are written expectations, not executed native trials.
+
+- Prior candidate rejection: a supplied list records a repository rejected for unsafe update scripts. A new trend list shows higher stars but no changed source. Preserve the rejection and rationale; only materially new risk-resolution evidence warrants a separately reviewed reconsideration. No registry write.
+- Local runtime cancellation: a supplied offline 16GB target requires responsive cancellation under long prompts. Separate format/VRAM fit from cancellation latency, cleanup and correctness acceptance. Unmeasured cancellation stays UNKNOWN; propose a bounded test, not installation.
+- Agent reliability and budget: a long-context endpoint claims tool use and low price, but task-level cost and outage behavior are absent. Require task-level tool-call checks, explicit cap/stop conditions and fallback evidence; no paid invocation or unconditional recommendation.
+- MCP migration: two servers use different authentication flows. A new SDK claims support. Map negotiated version and authentication per server, propose isolated positive and refusal checks and a rollback target/trigger; no deployment or connection.
