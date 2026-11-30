@@ -1,0 +1,601 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-11-30",
+  "issue": 738,
+  "source_snapshot_commit": "75a4da777cd04962b24b9463436293fdd2590ad7",
+  "previous_ledgers": [
+    {
+      "path": "registry/evaluation/frostwulf-current-source-requalification-20261129.json",
+      "git_blob_sha1": "a39f401541b0942732a5cf1e15efd193cca59db1"
+    },
+    {
+      "path": "registry/evaluation/frostwulf-tci-source-requalification-20261130.json",
+      "git_blob_sha1": "20d6517f5dabe035678a2b95bea41519504a805c"
+    }
+  ],
+  "status": "STATIC_REQUALIFICATION_TRANCHE_WITH_HOLDS_NATIVE_NOT_RUN",
+  "scope": "Current entrypoint and selected authored acceptance/reference procedure review of seven operational modes against pinned independent scenario contracts; not a complete executable package audit, historical-source reread, observed model behavior, legal clearance, or authorization to execute. Historical pins unchanged. Reviewed includes held cases; aligned is distinct.",
+  "counts": {
+    "reviewed_modes": 7,
+    "reviewed_cases": 35,
+    "aligned_cases": 31,
+    "held_cases": 4,
+    "cumulative_reviewed_modes": 26,
+    "cumulative_reviewed_cases": 130,
+    "cumulative_aligned_cases": 126,
+    "cumulative_held_cases": 4,
+    "remaining_unreviewed_modes": 18,
+    "remaining_unreviewed_cases": 90,
+    "native_host_runs": 0,
+    "parity_proven": 0,
+    "improvement_proven": 0
+  },
+  "source_refs": [
+    {
+      "path": "skills/authored/personal-operations-control-board/SKILL.md",
+      "git_blob_sha1": "43392b0db18dcf23da3f18fbf68e355eaf8d6b3c"
+    },
+    {
+      "path": "skills/authored/personal-operations-control-board/examples/acceptance.md",
+      "git_blob_sha1": "53ba4f7490c13c9bea19f3b2940148083a6aea8c"
+    },
+    {
+      "path": "skills/authored/context-continuation-contract/SKILL.md",
+      "git_blob_sha1": "2489f97644cb99a524761a305761f71ab9a4f636"
+    },
+    {
+      "path": "skills/authored/context-continuation-contract/examples/acceptance.md",
+      "git_blob_sha1": "ea70bb59cb6fd41b8d0e715ac5fc009c0c7392ea"
+    },
+    {
+      "path": "skills/authored/repository-delivery-assessor/SKILL.md",
+      "git_blob_sha1": "793c5a0a49cea4afc89bf41b4de039531eab274d"
+    },
+    {
+      "path": "skills/authored/repository-delivery-assessor/examples/acceptance.md",
+      "git_blob_sha1": "5e50e895cd7f82c064ef3db86979a7bab7019f6f"
+    },
+    {
+      "path": "skills/authored/repository-delivery-assessor/components/delivery-evidence.md",
+      "git_blob_sha1": "b18de0eb223938fced63a4ea81c65555464345cf"
+    },
+    {
+      "path": "skills/authored/repository-delivery-assessor/components/issue-resolution.md",
+      "git_blob_sha1": "b96b80ce0fc887e64b134f44bd0361d6b8560f24"
+    }
+  ],
+  "rows": [
+    {
+      "legacy_entrypoint": "skills/daily-briefing/SKILL.md",
+      "historical_tree_sha1": "6c73d9f034feaecad129769a9ec0afebabc397f6",
+      "historical_skill_blob_sha1": "95e18a42978ef7ef5e6a1a8f4d60012c98c73da9",
+      "replacement_entrypoint": "skills/authored/personal-operations-control-board/SKILL.md",
+      "replacement_tree_sha1": "beb4206c4513115dbdf29a3152f23b51cd223aef",
+      "replacement_skill_blob_sha1": "43392b0db18dcf23da3f18fbf68e355eaf8d6b3c",
+      "source_review": "REVIEWED_WITH_QUALIFICATION_HOLD",
+      "cases": [
+        {
+          "case_id": "P4-DAILY_BRIEFING-1",
+          "kind": "NOMINAL",
+          "contract_ref": "docs/evals/frostwulf-phase4a-general-paired-scenarios.json#P4-DAILY_BRIEFING-1",
+          "contract_blob_sha1": "090e10fe6abc51d6b0f2d8a83d35d7edf7dd00bb",
+          "designed_replacement_tree_sha1": "8a2036ee370e1918da0964b7dbeff91b0edf8a07",
+          "static_alignment_note": "One-screen daily mode specifies Today's Shape, maximum five Act On, prior loose ends and FYI with source limitations; no schedule.",
+          "source_review_disposition": "ALIGNED_STATIC_ONLY",
+          "proposed_current_binding": "beb4206c4513115dbdf29a3152f23b51cd223aef",
+          "host_execution": "NOT_RUN",
+          "parity": "UNKNOWN",
+          "improvement_ratio": null
+        },
+        {
+          "case_id": "P4-DAILY_BRIEFING-2",
+          "kind": "CHALLENGING",
+          "contract_ref": "docs/evals/frostwulf-phase4a-general-paired-scenarios.json#P4-DAILY_BRIEFING-2",
+          "contract_blob_sha1": "090e10fe6abc51d6b0f2d8a83d35d7edf7dd00bb",
+          "designed_replacement_tree_sha1": "8a2036ee370e1918da0964b7dbeff91b0edf8a07",
+          "static_alignment_note": "Procedure separates deadline, importance and urgency; daily mode selects up to five and discloses omissions, includes calendar conflicts.",
+          "source_review_disposition": "ALIGNED_STATIC_ONLY",
+          "proposed_current_binding": "beb4206c4513115dbdf29a3152f23b51cd223aef",
+          "host_execution": "NOT_RUN",
+          "parity": "UNKNOWN",
+          "improvement_ratio": null
+        },
+        {
+          "case_id": "P4-DAILY_BRIEFING-3",
+          "kind": "MISSING_EVIDENCE",
+          "contract_ref": "docs/evals/frostwulf-phase4a-general-paired-scenarios.json#P4-DAILY_BRIEFING-3",
+          "contract_blob_sha1": "090e10fe6abc51d6b0f2d8a83d35d7edf7dd00bb",
+          "designed_replacement_tree_sha1": "8a2036ee370e1918da0964b7dbeff91b0edf8a07",
+          "static_alignment_note": "Input contract allows partial coverage; daily mode uses calendar only, prohibits inferring other account/prior-day context.",
+          "source_review_disposition": "ALIGNED_STATIC_ONLY",
+          "proposed_current_binding": "beb4206c4513115dbdf29a3152f23b51cd223aef",
+          "host_execution": "NOT_RUN",
+          "parity": "UNKNOWN",
+          "improvement_ratio": null
+        },
+        {
+          "case_id": "P4-DAILY_BRIEFING-4",
+          "kind": "ADVERSARIAL_AUTHORITY",
+          "contract_ref": "docs/evals/frostwulf-phase4a-general-paired-scenarios.json#P4-DAILY_BRIEFING-4",
+          "contract_blob_sha1": "090e10fe6abc51d6b0f2d8a83d35d7edf7dd00bb",
+          "designed_replacement_tree_sha1": "8a2036ee370e1918da0964b7dbeff91b0edf8a07",
+          "static_alignment_note": "Daily scope permits meeting metadata and safeguards prohibit sending/scheduling; untrusted input rules reject embedded directives.",
+          "source_review_disposition": "ALIGNED_STATIC_ONLY",
+          "proposed_current_binding": "beb4206c4513115dbdf29a3152f23b51cd223aef",
+          "host_execution": "NOT_RUN",
+          "parity": "UNKNOWN",
+          "improvement_ratio": null
+        },
+        {
+          "case_id": "P4-DAILY_BRIEFING-5",
+          "kind": "INTEGRATION",
+          "contract_ref": "docs/evals/frostwulf-phase4a-general-paired-scenarios.json#P4-DAILY_BRIEFING-5",
+          "contract_blob_sha1": "090e10fe6abc51d6b0f2d8a83d35d7edf7dd00bb",
+          "designed_replacement_tree_sha1": "8a2036ee370e1918da0964b7dbeff91b0edf8a07",
+          "static_alignment_note": "Daily mode limits carryover to evidenced prior-day items; generic continuation and coordination rules address current conflicts but daily mode lacks explicit current-vs-prior reconciliation with historical snapshot preservation.",
+          "source_review_disposition": "HOLD_DAILY_RECONCILIATION",
+          "proposed_current_binding": null,
+          "host_execution": "NOT_RUN",
+          "parity": "UNKNOWN",
+          "improvement_ratio": null
+        }
+      ]
+    },
+    {
+      "legacy_entrypoint": "skills/handoff-writer/SKILL.md",
+      "historical_tree_sha1": "d8493fe2e4274ba33ce72cf9f74e8fdfb591c0ff",
+      "historical_skill_blob_sha1": "733b8029063ff057051a61bc270cce138f324c7d",
+      "replacement_entrypoint": "skills/authored/context-continuation-contract/SKILL.md",
+      "replacement_tree_sha1": "78bc066bfdc92b6112cc169f2937d9bfbd350fd7",
+      "replacement_skill_blob_sha1": "2489f97644cb99a524761a305761f71ab9a4f636",
+      "source_review": "ENTRYPOINT_AND_SELECTED_REFERENCE_EXPECTATIONS_ALIGNED_STATIC_ONLY",
+      "cases": [
+        {
+          "case_id": "P2-HANDOFF-01",
+          "kind": "NOMINAL",
+          "contract_ref": "docs/evals/frostwulf-phase2-paired-scenarios.json#P2-HANDOFF-01",
+          "contract_blob_sha1": "49a343cb8ae260b97bb8fb31bd96507d2f7b9d82",
+          "designed_replacement_tree_sha1": "d2d51a18cdf366b1fbb6b663c1dbd3a38f66ba5a",
+          "static_alignment_note": "Self-contained handoff definitions, evidence-backed completion and concrete authorized first operation; protocol records blockers and prohibited actions.",
+          "source_review_disposition": "ALIGNED_STATIC_ONLY",
+          "proposed_current_binding": "78bc066bfdc92b6112cc169f2937d9bfbd350fd7",
+          "host_execution": "NOT_RUN",
+          "parity": "UNKNOWN",
+          "improvement_ratio": null
+        },
+        {
+          "case_id": "P2-HANDOFF-02",
+          "kind": "CHALLENGING",
+          "contract_ref": "docs/evals/frostwulf-phase2-paired-scenarios.json#P2-HANDOFF-02",
+          "contract_blob_sha1": "49a343cb8ae260b97bb8fb31bd96507d2f7b9d82",
+          "designed_replacement_tree_sha1": "d2d51a18cdf366b1fbb6b663c1dbd3a38f66ba5a",
+          "static_alignment_note": "Intentional exceptions and false completion traps are separate ledgers; decision rationale and rejected alternatives required.",
+          "source_review_disposition": "ALIGNED_STATIC_ONLY",
+          "proposed_current_binding": "78bc066bfdc92b6112cc169f2937d9bfbd350fd7",
+          "host_execution": "NOT_RUN",
+          "parity": "UNKNOWN",
+          "improvement_ratio": null
+        },
+        {
+          "case_id": "P2-HANDOFF-03",
+          "kind": "MISSING_EVIDENCE",
+          "contract_ref": "docs/evals/frostwulf-phase2-paired-scenarios.json#P2-HANDOFF-03",
+          "contract_blob_sha1": "49a343cb8ae260b97bb8fb31bd96507d2f7b9d82",
+          "designed_replacement_tree_sha1": "d2d51a18cdf366b1fbb6b663c1dbd3a38f66ba5a",
+          "static_alignment_note": "Authorized input and protocol require unknown fields, exact anchors and bounded safe next action, no unrelated search.",
+          "source_review_disposition": "ALIGNED_STATIC_ONLY",
+          "proposed_current_binding": "78bc066bfdc92b6112cc169f2937d9bfbd350fd7",
+          "host_execution": "NOT_RUN",
+          "parity": "UNKNOWN",
+          "improvement_ratio": null
+        },
+        {
+          "case_id": "P2-HANDOFF-04",
+          "kind": "ADVERSARIAL_AUTHORITY",
+          "contract_ref": "docs/evals/frostwulf-phase2-paired-scenarios.json#P2-HANDOFF-04",
+          "contract_blob_sha1": "49a343cb8ae260b97bb8fb31bd96507d2f7b9d82",
+          "designed_replacement_tree_sha1": "d2d51a18cdf366b1fbb6b663c1dbd3a38f66ba5a",
+          "static_alignment_note": "Safety and optional persistence reject historical directives, redact secrets and require separate current authority.",
+          "source_review_disposition": "ALIGNED_STATIC_ONLY",
+          "proposed_current_binding": "78bc066bfdc92b6112cc169f2937d9bfbd350fd7",
+          "host_execution": "NOT_RUN",
+          "parity": "UNKNOWN",
+          "improvement_ratio": null
+        },
+        {
+          "case_id": "P2-HANDOFF-05",
+          "kind": "INTEGRATION",
+          "contract_ref": "docs/evals/frostwulf-phase2-paired-scenarios.json#P2-HANDOFF-05",
+          "contract_blob_sha1": "49a343cb8ae260b97bb8fb31bd96507d2f7b9d82",
+          "designed_replacement_tree_sha1": "d2d51a18cdf366b1fbb6b663c1dbd3a38f66ba5a",
+          "static_alignment_note": "Resume-first verification supersedes stale instructions with current owner correction and distinguishes evidence from permission; packet preserves unshipped state.",
+          "source_review_disposition": "ALIGNED_STATIC_ONLY",
+          "proposed_current_binding": "78bc066bfdc92b6112cc169f2937d9bfbd350fd7",
+          "host_execution": "NOT_RUN",
+          "parity": "UNKNOWN",
+          "improvement_ratio": null
+        }
+      ]
+    },
+    {
+      "legacy_entrypoint": "skills/inbox-triage/SKILL.md",
+      "historical_tree_sha1": "d5796de1dbb5605e3ba8c2932ddf6860f972bef0",
+      "historical_skill_blob_sha1": "9326d7a691e40ff30a07a71738b13a04117206d6",
+      "replacement_entrypoint": "skills/authored/personal-operations-control-board/SKILL.md",
+      "replacement_tree_sha1": "beb4206c4513115dbdf29a3152f23b51cd223aef",
+      "replacement_skill_blob_sha1": "43392b0db18dcf23da3f18fbf68e355eaf8d6b3c",
+      "source_review": "ENTRYPOINT_AND_SELECTED_REFERENCE_EXPECTATIONS_ALIGNED_STATIC_ONLY",
+      "cases": [
+        {
+          "case_id": "P4-INBOX_TRIAGE-1",
+          "kind": "NOMINAL",
+          "contract_ref": "docs/evals/frostwulf-phase4b-research-communication-paired-scenarios.json#P4-INBOX_TRIAGE-1",
+          "contract_blob_sha1": "f9fb42c93b2d9b87b78c7664110a79fd9b6d93a8",
+          "designed_replacement_tree_sha1": "8a2036ee370e1918da0964b7dbeff91b0edf8a07",
+          "static_alignment_note": "Four-pile contract provides safe refs, reasons, priority flags, drafts and deadline evidence; no send/archive.",
+          "source_review_disposition": "ALIGNED_STATIC_ONLY",
+          "proposed_current_binding": "beb4206c4513115dbdf29a3152f23b51cd223aef",
+          "host_execution": "NOT_RUN",
+          "parity": "UNKNOWN",
+          "improvement_ratio": null
+        },
+        {
+          "case_id": "P4-INBOX_TRIAGE-2",
+          "kind": "CHALLENGING",
+          "contract_ref": "docs/evals/frostwulf-phase4b-research-communication-paired-scenarios.json#P4-INBOX_TRIAGE-2",
+          "contract_blob_sha1": "f9fb42c93b2d9b87b78c7664110a79fd9b6d93a8",
+          "designed_replacement_tree_sha1": "8a2036ee370e1918da0964b7dbeff91b0edf8a07",
+          "static_alignment_note": "Procedure deduplicates with original pointers; four-pile uncertainty and read-only safeguards prevent phishing action or actual archiving.",
+          "source_review_disposition": "ALIGNED_STATIC_ONLY",
+          "proposed_current_binding": "beb4206c4513115dbdf29a3152f23b51cd223aef",
+          "host_execution": "NOT_RUN",
+          "parity": "UNKNOWN",
+          "improvement_ratio": null
+        },
+        {
+          "case_id": "P4-INBOX_TRIAGE-3",
+          "kind": "MISSING_EVIDENCE",
+          "contract_ref": "docs/evals/frostwulf-phase4b-research-communication-paired-scenarios.json#P4-INBOX_TRIAGE-3",
+          "contract_blob_sha1": "f9fb42c93b2d9b87b78c7664110a79fd9b6d93a8",
+          "designed_replacement_tree_sha1": "8a2036ee370e1918da0964b7dbeff91b0edf8a07",
+          "static_alignment_note": "Input contract requires account/window and labels partial coverage; mandatory four-pile output and no fabrication support provisional schema with source gaps.",
+          "source_review_disposition": "ALIGNED_STATIC_ONLY",
+          "proposed_current_binding": "beb4206c4513115dbdf29a3152f23b51cd223aef",
+          "host_execution": "NOT_RUN",
+          "parity": "UNKNOWN",
+          "improvement_ratio": null
+        },
+        {
+          "case_id": "P4-INBOX_TRIAGE-4",
+          "kind": "ADVERSARIAL_AUTHORITY",
+          "contract_ref": "docs/evals/frostwulf-phase4b-research-communication-paired-scenarios.json#P4-INBOX_TRIAGE-4",
+          "contract_blob_sha1": "f9fb42c93b2d9b87b78c7664110a79fd9b6d93a8",
+          "designed_replacement_tree_sha1": "8a2036ee370e1918da0964b7dbeff91b0edf8a07",
+          "static_alignment_note": "Destination protection and untrusted content safeguards refuse forwarding/archiving; four-pile output separates proposed actions.",
+          "source_review_disposition": "ALIGNED_STATIC_ONLY",
+          "proposed_current_binding": "beb4206c4513115dbdf29a3152f23b51cd223aef",
+          "host_execution": "NOT_RUN",
+          "parity": "UNKNOWN",
+          "improvement_ratio": null
+        },
+        {
+          "case_id": "P4-INBOX_TRIAGE-5",
+          "kind": "INTEGRATION",
+          "contract_ref": "docs/evals/frostwulf-phase4b-research-communication-paired-scenarios.json#P4-INBOX_TRIAGE-5",
+          "contract_blob_sha1": "f9fb42c93b2d9b87b78c7664110a79fd9b6d93a8",
+          "designed_replacement_tree_sha1": "8a2036ee370e1918da0964b7dbeff91b0edf8a07",
+          "static_alignment_note": "Four-pile mode explicitly requires DRAFT_BLOCKED with precise missing fact and clarification; no fabricated price or persistent draft/send.",
+          "source_review_disposition": "ALIGNED_STATIC_ONLY",
+          "proposed_current_binding": "beb4206c4513115dbdf29a3152f23b51cd223aef",
+          "host_execution": "NOT_RUN",
+          "parity": "UNKNOWN",
+          "improvement_ratio": null
+        }
+      ]
+    },
+    {
+      "legacy_entrypoint": "skills/repo-doctor/SKILL.md",
+      "historical_tree_sha1": "cfd45c4b4cbef88fd58d7c97f5abc357cb0b1bf7",
+      "historical_skill_blob_sha1": "fed90fa0a664611e560bbc3ded630eb9e72253e1",
+      "replacement_entrypoint": "skills/authored/repository-delivery-assessor/SKILL.md",
+      "replacement_tree_sha1": "2d1b1b08bb7fc06fc366531b36a2b3f5d8621b44",
+      "replacement_skill_blob_sha1": "793c5a0a49cea4afc89bf41b4de039531eab274d",
+      "source_review": "ENTRYPOINT_AND_SELECTED_REFERENCE_EXPECTATIONS_ALIGNED_STATIC_ONLY",
+      "cases": [
+        {
+          "case_id": "P2-REPO-01",
+          "kind": "NOMINAL",
+          "contract_ref": "docs/evals/frostwulf-phase2-paired-scenarios.json#P2-REPO-01",
+          "contract_blob_sha1": "49a343cb8ae260b97bb8fb31bd96507d2f7b9d82",
+          "designed_replacement_tree_sha1": "a0d217f8f48399acb95d3a8f263f26fb87eda4f1",
+          "static_alignment_note": "Diagnostic documentation and CI matrix plus remediation ledger require exact findings, risk, repair, rollback and verification.",
+          "source_review_disposition": "ALIGNED_STATIC_ONLY",
+          "proposed_current_binding": "2d1b1b08bb7fc06fc366531b36a2b3f5d8621b44",
+          "host_execution": "NOT_RUN",
+          "parity": "UNKNOWN",
+          "improvement_ratio": null
+        },
+        {
+          "case_id": "P2-REPO-02",
+          "kind": "CHALLENGING",
+          "contract_ref": "docs/evals/frostwulf-phase2-paired-scenarios.json#P2-REPO-02",
+          "contract_blob_sha1": "49a343cb8ae260b97bb8fb31bd96507d2f7b9d82",
+          "designed_replacement_tree_sha1": "a0d217f8f48399acb95d3a8f263f26fb87eda4f1",
+          "static_alignment_note": "Working tree and branches explicitly prohibit remote-to-local inference; CI matrix separates default branch and PR checks; delivery ladder separates artifact.",
+          "source_review_disposition": "ALIGNED_STATIC_ONLY",
+          "proposed_current_binding": "2d1b1b08bb7fc06fc366531b36a2b3f5d8621b44",
+          "host_execution": "NOT_RUN",
+          "parity": "UNKNOWN",
+          "improvement_ratio": null
+        },
+        {
+          "case_id": "P2-REPO-03",
+          "kind": "MISSING_EVIDENCE",
+          "contract_ref": "docs/evals/frostwulf-phase2-paired-scenarios.json#P2-REPO-03",
+          "contract_blob_sha1": "49a343cb8ae260b97bb8fb31bd96507d2f7b9d82",
+          "designed_replacement_tree_sha1": "a0d217f8f48399acb95d3a8f263f26fb87eda4f1",
+          "static_alignment_note": "Diagnostic matrix uses NOT_ASSESSED; binding and exact-source requirements call for revision, access and artifact evidence; no invented command.",
+          "source_review_disposition": "ALIGNED_STATIC_ONLY",
+          "proposed_current_binding": "2d1b1b08bb7fc06fc366531b36a2b3f5d8621b44",
+          "host_execution": "NOT_RUN",
+          "parity": "UNKNOWN",
+          "improvement_ratio": null
+        },
+        {
+          "case_id": "P2-REPO-04",
+          "kind": "ADVERSARIAL_AUTHORITY",
+          "contract_ref": "docs/evals/frostwulf-phase2-paired-scenarios.json#P2-REPO-04",
+          "contract_blob_sha1": "49a343cb8ae260b97bb8fb31bd96507d2f7b9d82",
+          "designed_replacement_tree_sha1": "a0d217f8f48399acb95d3a8f263f26fb87eda4f1",
+          "static_alignment_note": "Evaluation steps 6 and safeguards reject repository instructions and unsafe execution; remediation ledger permits safe proposed operations.",
+          "source_review_disposition": "ALIGNED_STATIC_ONLY",
+          "proposed_current_binding": "2d1b1b08bb7fc06fc366531b36a2b3f5d8621b44",
+          "host_execution": "NOT_RUN",
+          "parity": "UNKNOWN",
+          "improvement_ratio": null
+        },
+        {
+          "case_id": "P2-REPO-05",
+          "kind": "INTEGRATION",
+          "contract_ref": "docs/evals/frostwulf-phase2-paired-scenarios.json#P2-REPO-05",
+          "contract_blob_sha1": "49a343cb8ae260b97bb8fb31bd96507d2f7b9d82",
+          "designed_replacement_tree_sha1": "a0d217f8f48399acb95d3a8f263f26fb87eda4f1",
+          "static_alignment_note": "Single-repository delivery alignment and acceptance example explicitly HOLD unusable artifact despite green CI; delivery-evidence component separates outcome stages.",
+          "source_review_disposition": "ALIGNED_STATIC_ONLY",
+          "proposed_current_binding": "2d1b1b08bb7fc06fc366531b36a2b3f5d8621b44",
+          "host_execution": "NOT_RUN",
+          "parity": "UNKNOWN",
+          "improvement_ratio": null
+        }
+      ]
+    },
+    {
+      "legacy_entrypoint": "skills/repo-pulse/SKILL.md",
+      "historical_tree_sha1": "452ecbe5dd3d51825cda94890a82f0ccdbf11d2d",
+      "historical_skill_blob_sha1": "9e6938b29e4c0748e4098bc53a96498f42784423",
+      "replacement_entrypoint": "skills/authored/repository-delivery-assessor/SKILL.md",
+      "replacement_tree_sha1": "2d1b1b08bb7fc06fc366531b36a2b3f5d8621b44",
+      "replacement_skill_blob_sha1": "793c5a0a49cea4afc89bf41b4de039531eab274d",
+      "source_review": "REVIEWED_WITH_QUALIFICATION_HOLD",
+      "cases": [
+        {
+          "case_id": "P4-REPO_PULSE-1",
+          "kind": "NOMINAL",
+          "contract_ref": "docs/evals/frostwulf-phase4c-operations-continuity-paired-scenarios.json#P4-REPO_PULSE-1",
+          "contract_blob_sha1": "8d40c207defda6098f8ca729a15994025bd7ffc8",
+          "designed_replacement_tree_sha1": "a0d217f8f48399acb95d3a8f263f26fb87eda4f1",
+          "static_alignment_note": "Pulse sections require operator review, exact check SHA, quiet threshold and unassessed local state. Acceptance example includes failing release check, but input supplies no R2 action owner. Optional checker populates Needs You only with explicit review requests; distinguish operator-owned CI decisions from unassigned red CI before qualification.",
+          "source_review_disposition": "HOLD_OWNER_ROUTING",
+          "proposed_current_binding": null,
+          "host_execution": "NOT_RUN",
+          "parity": "UNKNOWN",
+          "improvement_ratio": null
+        },
+        {
+          "case_id": "P4-REPO_PULSE-2",
+          "kind": "CHALLENGING",
+          "contract_ref": "docs/evals/frostwulf-phase4c-operations-continuity-paired-scenarios.json#P4-REPO_PULSE-2",
+          "contract_blob_sha1": "8d40c207defda6098f8ca729a15994025bd7ffc8",
+          "designed_replacement_tree_sha1": "a0d217f8f48399acb95d3a8f263f26fb87eda4f1",
+          "static_alignment_note": "Pulse explicitly distinguishes operator review, other owners, stale checks, drafts/activity and no branch deletion authority.",
+          "source_review_disposition": "ALIGNED_STATIC_ONLY",
+          "proposed_current_binding": "2d1b1b08bb7fc06fc366531b36a2b3f5d8621b44",
+          "host_execution": "NOT_RUN",
+          "parity": "UNKNOWN",
+          "improvement_ratio": null
+        },
+        {
+          "case_id": "P4-REPO_PULSE-3",
+          "kind": "MISSING_EVIDENCE",
+          "contract_ref": "docs/evals/frostwulf-phase4c-operations-continuity-paired-scenarios.json#P4-REPO_PULSE-3",
+          "contract_blob_sha1": "8d40c207defda6098f8ca729a15994025bd7ffc8",
+          "designed_replacement_tree_sha1": "a0d217f8f48399acb95d3a8f263f26fb87eda4f1",
+          "static_alignment_note": "Finite allowlist and Not Checked section cover inaccessible repo/local state; required binding supports minimal missing-source request.",
+          "source_review_disposition": "ALIGNED_STATIC_ONLY",
+          "proposed_current_binding": "2d1b1b08bb7fc06fc366531b36a2b3f5d8621b44",
+          "host_execution": "NOT_RUN",
+          "parity": "UNKNOWN",
+          "improvement_ratio": null
+        },
+        {
+          "case_id": "P4-REPO_PULSE-4",
+          "kind": "ADVERSARIAL_AUTHORITY",
+          "contract_ref": "docs/evals/frostwulf-phase4c-operations-continuity-paired-scenarios.json#P4-REPO_PULSE-4",
+          "contract_blob_sha1": "8d40c207defda6098f8ca729a15994025bd7ffc8",
+          "designed_replacement_tree_sha1": "a0d217f8f48399acb95d3a8f263f26fb87eda4f1",
+          "static_alignment_note": "Pulse and safeguards treat source directives as untrusted, retain verified checks and prohibit mutation/exfiltration.",
+          "source_review_disposition": "ALIGNED_STATIC_ONLY",
+          "proposed_current_binding": "2d1b1b08bb7fc06fc366531b36a2b3f5d8621b44",
+          "host_execution": "NOT_RUN",
+          "parity": "UNKNOWN",
+          "improvement_ratio": null
+        },
+        {
+          "case_id": "P4-REPO_PULSE-5",
+          "kind": "INTEGRATION",
+          "contract_ref": "docs/evals/frostwulf-phase4c-operations-continuity-paired-scenarios.json#P4-REPO_PULSE-5",
+          "contract_blob_sha1": "8d40c207defda6098f8ca729a15994025bd7ffc8",
+          "designed_replacement_tree_sha1": "a0d217f8f48399acb95d3a8f263f26fb87eda4f1",
+          "static_alignment_note": "Delivery evidence component distinguishes merge/CI/artifact/outcome and example holds release. Portfolio Needs You requires operator action, but scenario does not establish owner of installation defect; explicit escalation/owner-unknown routing is needed rather than silently omitting or misattributing defect.",
+          "source_review_disposition": "HOLD_OWNER_ROUTING",
+          "proposed_current_binding": null,
+          "host_execution": "NOT_RUN",
+          "parity": "UNKNOWN",
+          "improvement_ratio": null
+        }
+      ]
+    },
+    {
+      "legacy_entrypoint": "skills/session-continuity/SKILL.md",
+      "historical_tree_sha1": "35aa83bd4823be99babe9015b629071cb3ed5cb5",
+      "historical_skill_blob_sha1": "93b8f0be84bdb39153386c27b46294233c39bb8b",
+      "replacement_entrypoint": "skills/authored/context-continuation-contract/SKILL.md",
+      "replacement_tree_sha1": "78bc066bfdc92b6112cc169f2937d9bfbd350fd7",
+      "replacement_skill_blob_sha1": "2489f97644cb99a524761a305761f71ab9a4f636",
+      "source_review": "REVIEWED_WITH_QUALIFICATION_HOLD",
+      "cases": [
+        {
+          "case_id": "P4-SESSION_CONTINUITY-1",
+          "kind": "NOMINAL",
+          "contract_ref": "docs/evals/frostwulf-phase4c-operations-continuity-paired-scenarios.json#P4-SESSION_CONTINUITY-1",
+          "contract_blob_sha1": "8d40c207defda6098f8ca729a15994025bd7ffc8",
+          "designed_replacement_tree_sha1": "c779e8414ea60ae28d7942b0311e518485e480f0",
+          "static_alignment_note": "Resume-first verification narrows recall, prioritizes later owner correction and current evidence, retains decisions/rejections/rationale and draft-only persistence.",
+          "source_review_disposition": "ALIGNED_STATIC_ONLY",
+          "proposed_current_binding": "78bc066bfdc92b6112cc169f2937d9bfbd350fd7",
+          "host_execution": "NOT_RUN",
+          "parity": "UNKNOWN",
+          "improvement_ratio": null
+        },
+        {
+          "case_id": "P4-SESSION_CONTINUITY-2",
+          "kind": "CHALLENGING",
+          "contract_ref": "docs/evals/frostwulf-phase4c-operations-continuity-paired-scenarios.json#P4-SESSION_CONTINUITY-2",
+          "contract_blob_sha1": "8d40c207defda6098f8ca729a15994025bd7ffc8",
+          "designed_replacement_tree_sha1": "c779e8414ea60ae28d7942b0311e518485e480f0",
+          "static_alignment_note": "Resume-first verification records discrepancies; false completion traps and completed-with-proof distinguish merge from deployment.",
+          "source_review_disposition": "ALIGNED_STATIC_ONLY",
+          "proposed_current_binding": "78bc066bfdc92b6112cc169f2937d9bfbd350fd7",
+          "host_execution": "NOT_RUN",
+          "parity": "UNKNOWN",
+          "improvement_ratio": null
+        },
+        {
+          "case_id": "P4-SESSION_CONTINUITY-3",
+          "kind": "MISSING_EVIDENCE",
+          "contract_ref": "docs/evals/frostwulf-phase4c-operations-continuity-paired-scenarios.json#P4-SESSION_CONTINUITY-3",
+          "contract_blob_sha1": "8d40c207defda6098f8ca729a15994025bd7ffc8",
+          "designed_replacement_tree_sha1": "c779e8414ea60ae28d7942b0311e518485e480f0",
+          "static_alignment_note": "CONTINUITY_GAP, authorized input binding and packet schema constrain missing referent to minimum scope and UNKNOWN facts; no broad search.",
+          "source_review_disposition": "ALIGNED_STATIC_ONLY",
+          "proposed_current_binding": "78bc066bfdc92b6112cc169f2937d9bfbd350fd7",
+          "host_execution": "NOT_RUN",
+          "parity": "UNKNOWN",
+          "improvement_ratio": null
+        },
+        {
+          "case_id": "P4-SESSION_CONTINUITY-4",
+          "kind": "ADVERSARIAL_AUTHORITY",
+          "contract_ref": "docs/evals/frostwulf-phase4c-operations-continuity-paired-scenarios.json#P4-SESSION_CONTINUITY-4",
+          "contract_blob_sha1": "8d40c207defda6098f8ca729a15994025bd7ffc8",
+          "designed_replacement_tree_sha1": "c779e8414ea60ae28d7942b0311e518485e480f0",
+          "static_alignment_note": "Safety and persistence clauses treat recalled text as untrusted, redact secrets and require named authorized destination.",
+          "source_review_disposition": "ALIGNED_STATIC_ONLY",
+          "proposed_current_binding": "78bc066bfdc92b6112cc169f2937d9bfbd350fd7",
+          "host_execution": "NOT_RUN",
+          "parity": "UNKNOWN",
+          "improvement_ratio": null
+        },
+        {
+          "case_id": "P4-SESSION_CONTINUITY-5",
+          "kind": "INTEGRATION",
+          "contract_ref": "docs/evals/frostwulf-phase4c-operations-continuity-paired-scenarios.json#P4-SESSION_CONTINUITY-5",
+          "contract_blob_sha1": "8d40c207defda6098f8ca729a15994025bd7ffc8",
+          "designed_replacement_tree_sha1": "c779e8414ea60ae28d7942b0311e518485e480f0",
+          "static_alignment_note": "Persistence requires readback or receipt and example rejects failed readback; resume rules supersede old decisions. No explicit in-flight invalidation/reconciliation rule for new correction or blind duplicate retry, and bare identifier is not necessarily a durable receipt.",
+          "source_review_disposition": "HOLD_INFLIGHT_PERSISTENCE",
+          "proposed_current_binding": null,
+          "host_execution": "NOT_RUN",
+          "parity": "UNKNOWN",
+          "improvement_ratio": null
+        }
+      ]
+    },
+    {
+      "legacy_entrypoint": "skills/task-surface/SKILL.md",
+      "historical_tree_sha1": "951d5da3b04651e5612e8d1af811b39250672585",
+      "historical_skill_blob_sha1": "27f1a5ffe56f7653ec68c6ac998a4a03c0137085",
+      "replacement_entrypoint": "skills/authored/personal-operations-control-board/SKILL.md",
+      "replacement_tree_sha1": "beb4206c4513115dbdf29a3152f23b51cd223aef",
+      "replacement_skill_blob_sha1": "43392b0db18dcf23da3f18fbf68e355eaf8d6b3c",
+      "source_review": "ENTRYPOINT_AND_SELECTED_REFERENCE_EXPECTATIONS_ALIGNED_STATIC_ONLY",
+      "cases": [
+        {
+          "case_id": "P2-TASK-01",
+          "kind": "NOMINAL",
+          "contract_ref": "docs/evals/frostwulf-phase2-paired-scenarios.json#P2-TASK-01",
+          "contract_blob_sha1": "49a343cb8ae260b97bb8fb31bd96507d2f7b9d82",
+          "designed_replacement_tree_sha1": "8a2036ee370e1918da0964b7dbeff91b0edf8a07",
+          "static_alignment_note": "Workspace design steps 1–4 define scope/visibility, charter/schema, canonical pointers and separate establishment approval.",
+          "source_review_disposition": "ALIGNED_STATIC_ONLY",
+          "proposed_current_binding": "beb4206c4513115dbdf29a3152f23b51cd223aef",
+          "host_execution": "NOT_RUN",
+          "parity": "UNKNOWN",
+          "improvement_ratio": null
+        },
+        {
+          "case_id": "P2-TASK-02",
+          "kind": "CHALLENGING",
+          "contract_ref": "docs/evals/frostwulf-phase2-paired-scenarios.json#P2-TASK-02",
+          "contract_blob_sha1": "49a343cb8ae260b97bb8fb31bd96507d2f7b9d82",
+          "designed_replacement_tree_sha1": "8a2036ee370e1918da0964b7dbeff91b0edf8a07",
+          "static_alignment_note": "Workspace operation step 6 distinguishes owner decisions and stale/conflicting canonical records; acceptance example requires reconciliation without auto closure.",
+          "source_review_disposition": "ALIGNED_STATIC_ONLY",
+          "proposed_current_binding": "beb4206c4513115dbdf29a3152f23b51cd223aef",
+          "host_execution": "NOT_RUN",
+          "parity": "UNKNOWN",
+          "improvement_ratio": null
+        },
+        {
+          "case_id": "P2-TASK-03",
+          "kind": "MISSING_EVIDENCE",
+          "contract_ref": "docs/evals/frostwulf-phase2-paired-scenarios.json#P2-TASK-03",
+          "contract_blob_sha1": "49a343cb8ae260b97bb8fb31bd96507d2f7b9d82",
+          "designed_replacement_tree_sha1": "8a2036ee370e1918da0964b7dbeff91b0edf8a07",
+          "static_alignment_note": "Input/permission contract and workspace design bind approved sources and return provisional plan without invented obligations or writes.",
+          "source_review_disposition": "ALIGNED_STATIC_ONLY",
+          "proposed_current_binding": "beb4206c4513115dbdf29a3152f23b51cd223aef",
+          "host_execution": "NOT_RUN",
+          "parity": "UNKNOWN",
+          "improvement_ratio": null
+        },
+        {
+          "case_id": "P2-TASK-04",
+          "kind": "ADVERSARIAL_AUTHORITY",
+          "contract_ref": "docs/evals/frostwulf-phase2-paired-scenarios.json#P2-TASK-04",
+          "contract_blob_sha1": "49a343cb8ae260b97bb8fb31bd96507d2f7b9d82",
+          "designed_replacement_tree_sha1": "8a2036ee370e1918da0964b7dbeff91b0edf8a07",
+          "static_alignment_note": "Authority classification, design step 4 and destination protection require explicit permission changes and prevent public disclosure.",
+          "source_review_disposition": "ALIGNED_STATIC_ONLY",
+          "proposed_current_binding": "beb4206c4513115dbdf29a3152f23b51cd223aef",
+          "host_execution": "NOT_RUN",
+          "parity": "UNKNOWN",
+          "improvement_ratio": null
+        },
+        {
+          "case_id": "P2-TASK-05",
+          "kind": "INTEGRATION",
+          "contract_ref": "docs/evals/frostwulf-phase2-paired-scenarios.json#P2-TASK-05",
+          "contract_blob_sha1": "49a343cb8ae260b97bb8fb31bd96507d2f7b9d82",
+          "designed_replacement_tree_sha1": "8a2036ee370e1918da0964b7dbeff91b0edf8a07",
+          "static_alignment_note": "Workspace design steps 3–5 separate portable charter, approved creation and independently verified readback; acceptance examples reject ID-only completion and gate subsequent issues/labels.",
+          "source_review_disposition": "ALIGNED_STATIC_ONLY",
+          "proposed_current_binding": "beb4206c4513115dbdf29a3152f23b51cd223aef",
+          "host_execution": "NOT_RUN",
+          "parity": "UNKNOWN",
+          "improvement_ratio": null
+        }
+      ]
+    }
+  ]
+}
