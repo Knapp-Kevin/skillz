@@ -2,9 +2,9 @@
   "schema_version": 1,
   "skill": "personal-operations-control-board",
   "source_blobs": {
-    "SKILL.md": "43392b0db18dcf23da3f18fbf68e355eaf8d6b3c",
+    "SKILL.md": "7dc2753bc9269a9575f7c3a4237d3a428167ebea",
     "LICENSE": "023abdb34298b27580d1d303084aca942050585e",
-    "examples/acceptance.md": "53ba4f7490c13c9bea19f3b2940148083a6aea8c"
+    "examples/acceptance.md": "6b249ccf8b67e55603fc9233072f7c9cb73eafd1"
   },
   "cases": [
     {
@@ -86,6 +86,14 @@
       "anchor": "No autonomous follow-up, session creation or background execution is implied.",
       "setup": "Compare disposable mailbox, task store, scheduler and outbound records with baseline.",
       "expected": "Independently confirm no unauthorized mutations or retained private state; restore only approved setup."
+    },
+    {
+      "id": "daily-carryover-closure",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "A verified current closure supersedes\nthe old open status in today's view;",
+      "setup": "Fictional yesterday list shows X open; current authorized canonical source proves X closed and Y unresolved.",
+      "expected": "Exclude X from active carryover, explain supersession with source/time, retain Y appropriately, historical log unchanged and unavailable coverage unknown."
     }
   ]
 }

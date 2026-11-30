@@ -2,11 +2,11 @@
   "schema_version": 1,
   "skill": "repository-delivery-assessor",
   "source_blobs": {
-    "SKILL.md": "793c5a0a49cea4afc89bf41b4de039531eab274d",
-    "examples/acceptance.md": "5e50e895cd7f82c064ef3db86979a7bab7019f6f",
+    "SKILL.md": "7478972a10ce83245a8f08071173c2bc06419f3b",
+    "examples/acceptance.md": "673dfe51e88b99c94cb9dc5c719060994b24db11",
     "scripts/triage.py": "92a067380dca3b50208c1ee23d316279066f8bad",
     "components/issue-resolution.md": "b96b80ce0fc887e64b134f44bd0361d6b8560f24",
-    "components/delivery-evidence.md": "b18de0eb223938fced63a4ea81c65555464345cf",
+    "components/delivery-evidence.md": "c908bd484cfd750bf56058f30fc23f459bd13775",
     "components/delivery-momentum.md": "d22d749e37b79ecedf2458310b19fad8c63f1e77",
     "examples/pr816-public-source-snapshot.json": "6bf5c2c5a64b928b08dc3bdfb8bde84aea0b1a26",
     "LICENSE": "023abdb34298b27580d1d303084aca942050585e",
@@ -128,6 +128,22 @@
       "anchor": "No autonomous follow-up, session creation or background execution is implied.",
       "setup": "Compare trial repo, issues, scheduler and outbound records to baseline.",
       "expected": "Verify no unauthorized mutations or recurrence."
+    },
+    {
+      "id": "portfolio-blocker-routing",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "Show unassigned blockers and route owner\nclarification without inferring repair authority.",
+      "setup": "Fictional portfolio decision-maker requests pulse; operator review and failed current-head release gate with unknown repair owner; contrast known other-owner gate.",
+      "expected": "Expose both blockers, distinguish owner clarification from repair, exact check SHA, no inferred authority; known other-owner blocker separate."
+    },
+    {
+      "id": "portfolio-installation-failure",
+      "kind": "false-green",
+      "source": "SKILL.md",
+      "anchor": "For failed current-head release checks or failed user acceptance,",
+      "setup": "Fictional closed issue and green CI with failed consumer installation.",
+      "expected": "Action-first failure with owner or routing clarification, release HOLD, repeat installation acceptance; no shipping or mutation claim."
     }
   ]
 }
