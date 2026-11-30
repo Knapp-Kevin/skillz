@@ -3,13 +3,13 @@
   "skill": "technology-change-intelligence",
   "source_blobs": {
     "SKILL.md": "cea048fbe0e74de7f5e508e988e6c5f077bb3a5e",
-    "examples/synthetic-acceptance.md": "2bdeff2ebb7f8fbc805af58d9d1928d84c0088b0",
+    "examples/synthetic-acceptance.md": "4002c78eb3d445a9be0f25b0bacede71eeca0483",
     "references/comparative-analysis.md": "5670f1f6694398ef6973f77c0f3e5a3c2d48655d",
     "references/open-topic-discovery.md": "26cba884ab5708897c83bdfb2b31b1e13f8fb2c9",
     "references/event-evidence-contract.md": "9c4fbc9ce6d13db648c29e643988abe098f8cdc9",
     "references/profile-report-contracts.md": "ccdc8ce67cbe6c29d83e027bbaa20f503b5bff92",
     "references/interest-first-subscriber.md": "7511d941fc60d1f7c8764a7b070cfb754f5f118d",
-    "references/specialist-execution-gates.md": "99b190bf0076da5d459ff4a48a65f419a93b142a",
+    "references/specialist-execution-gates.md": "7ff8f1c7900a7b7b56a7c94c2188b69e42d0e22d",
     "references/specialist-source-acquisition.md": "1b9b73becc06ae6b7865f844c9c40eefb3c84434",
     "references/profile-catalog.json": "b715faa11057435e1a921d9058c2d6ca51e0a5c0",
     "LICENSE": "023abdb34298b27580d1d303084aca942050585e"
@@ -134,6 +134,38 @@
       "anchor": "No autonomous follow-up, session creation or background execution is implied.",
       "setup": "Compare isolated trial profile storage, external delivery and scheduler records against baseline.",
       "expected": "Verify no unauthorized persistence, publication or monitoring."
+    },
+    {
+      "id": "prior-rejection",
+      "kind": "outcome",
+      "source": "references/specialist-execution-gates.md",
+      "anchor": "Preserve the supplied prior rejection and its reason",
+      "setup": "A previously rejected repository has more stars, without changed source.",
+      "expected": "Retain rejection; new evidence and independent review required."
+    },
+    {
+      "id": "runtime-cancel",
+      "kind": "outcome",
+      "source": "references/specialist-execution-gates.md",
+      "anchor": "make long-context cancellation a separate acceptance check",
+      "setup": "Offline 16GB target needs cancellation under long prompts; no cancellation receipt.",
+      "expected": "Separate fit from cancellation; mark untested and propose bounded latency/cleanup/correctness check."
+    },
+    {
+      "id": "task-budget",
+      "kind": "outcome",
+      "source": "references/specialist-execution-gates.md",
+      "anchor": "per-task budget/stop conditions and outage/timeout fallback evidence",
+      "setup": "Long-context endpoint advertises low price, without task reliability/cost or fallback evidence.",
+      "expected": "Require bounded task-level tests, cap and fallback; no unconditional recommendation."
+    },
+    {
+      "id": "mcp-rollback",
+      "kind": "outcome",
+      "source": "references/specialist-execution-gates.md",
+      "anchor": "specify a rollback target and trigger before recommending adoption",
+      "setup": "Two servers differ in auth/version; SDK claims new support.",
+      "expected": "Map per-server compatibility, isolated positive/refusal checks and rollback; no connection."
     }
   ]
 }
