@@ -1,3 +1,4 @@
+current_change_note: "Four specialist integration gates clarified for prior rejection, cancellation, cost/outage and MCP rollback; earlier ratings historical; native behavior NOT_RUN."
 schema_version: 1
 skill_name: technology-change-intelligence
 display_name: "Technology Change Intelligence"
@@ -20,7 +21,7 @@ review_status: needs-re-review
 dependency_status: host-read-only-research
 dependencies: "Complete eleven-file offline standalone package. Public web/repo data optional via authorized host; no backend, subscriber account, private memory or scheduler required."
 content_blob_sha: cea048fbe0e74de7f5e508e988e6c5f077bb3a5e
-complete_package_tree_sha: 4bca560130d16240f3d5ca12edd7bafd3587d50a
+complete_package_tree_sha: c8be22460b55e307c9d7bb0944b01adae1740018
 historical_origin_status: "17 frostwulf.zo.computer pulse sources have unknown underlying human authorship and rights."
 historical_comparison: registry/migration/frostwulf-independent-replacement-ledger-20261118.json
 rights_resolution: "Only separately drafted new source/fixture and profiles under MIT; no copied historical sources or source lists."
