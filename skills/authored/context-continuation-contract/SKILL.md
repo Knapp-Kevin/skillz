@@ -134,6 +134,21 @@ or `HOST_WRITE_UNAVAILABLE`; do not pretend it was stored.
 Do not schedule passive observation, build a memory substrate,
 silently create a file, or enlarge access to satisfy persistence.
 
+### Persistence conflicts and uncertain writes
+
+Bind the candidate payload, scope, destination and decision revision
+before an authorized write. A bare returned ID does not establish
+durable content: verify a readback or receipt independently binding
+the exact payload, destination and revision. If readback fails or a
+newer owner correction arrives during the write, retain its evidence
+as ATTEMPTED/UNVERIFIED where persistence is unproven. Even a verified
+older write is SUPERSEDED for current decision purposes. Preserve both
+source times and the corrected decision; do not claim it is saved.
+Stop automatic retries or blind duplicate writes. Revalidate the
+destination, authorization, actual stored content and new candidate
+before proposing a bounded correction. If no safe readback exists,
+HOLD and return the corrected portable record.
+
 ## Packet schema
 `objective | as_of | approved_scope | completion_criteria |
 definitions | verified_sources | decisions_and_rationales |

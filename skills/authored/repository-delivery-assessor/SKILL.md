@@ -99,6 +99,12 @@ Render a compact actionable report with these distinct sections:
 4. **Not Checked:** any missing accounts, local state, checks,
    visibility or time coverage that could change the assessment.
 
+For failed current-head release checks or failed user acceptance,
+apply [blocker ownership routing](components/delivery-evidence.md#portfolio-blocker-ownership)
+in the action-first view. Show unassigned blockers and route owner
+clarification without inferring repair authority. The optional checker
+covers review requests only; supplement it with delivery evidence.
+
 Rank consequence and required decisions ahead of cosmetic backlog
 size. This is **one requested report**, not approval to schedule
 weekly scans, send alerts, post comments, merge PRs or clean

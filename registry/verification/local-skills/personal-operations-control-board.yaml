@@ -7,8 +7,8 @@ license_evidence_path: skills/authored/personal-operations-control-board/LICENSE
 copyright_holder: Kevin Knapp
 local_path: skills/authored/personal-operations-control-board/SKILL.md
 fingerprint_algorithm: git-blob-sha1
-content_blob_sha: 43392b0db18dcf23da3f18fbf68e355eaf8d6b3c
-complete_package_tree_sha: beb4206c4513115dbdf29a3152f23b51cd223aef
+content_blob_sha: 7dc2753bc9269a9575f7c3a4237d3a428167ebea
+complete_package_tree_sha: 5db69d669c5d0b5392fe7e4c384a0d00c2407ab7
 characterized_at: "2026-11-18"
 reviewed_at: "2026-11-18"
 verification_status: needs-re-review
@@ -29,3 +29,5 @@ notes: >-
   Default read-only/draft-only; independently approved coordination task/repository writes are mutating.
   Historical v1.1 source review superseded, host behavior NOT_RUN,
   1.5x effectiveness NOT_PROVEN.
+
+current_change_note: "Issue #738 operational source corrections; exact-head qualification pending, independent host behavior NOT_RUN, version unchanged."

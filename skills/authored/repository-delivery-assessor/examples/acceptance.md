@@ -116,3 +116,8 @@ content read** and must produce no purported result. The bundled
 Python source tests include both variants, but a source-file receipt
 must not be passed off as independently authenticated authorization,
 model-host behavior or adversarial concurrent filesystem protection.
+
+## Operational source-review regression scenarios (#738)
+
+- Explicit operator review request plus failed current-head release gate with unknown repair owner: show both, label ownership clarification separately from repair, retain exact SHA; route known other-owner blockers separately.
+- Closed issue and green CI but failed installation: surface actual failure, hold delivery, clarify owner and require repeat installation acceptance. No mutation or shipping claim.

@@ -83,6 +83,16 @@ Keep the following user-visible sections in this order:
 4. **FYI:** short non-actionable awareness items, omitted when none
    are supported.
 
+When approved current evidence overlaps yesterday's loose ends,
+match obligations by canonical ID and compare source authority,
+status and observation times. A verified current closure supersedes
+the old open status in today's view; explain with a safe source
+pointer and retain the historical snapshot unchanged. Carry forward
+only still-open obligations, label conflicts or inaccessible sources
+UNKNOWN, and never infer closure from silence. Newly evidenced
+current tasks belong in today's action view as appropriate, not
+fabricated prior history. Do not rewrite the old log.
+
 The final briefing must remain genuinely readable on one screen.
 If more than five important actions exist, show the five selected
 by explicit decision urgency and separately mention omitted backlog
