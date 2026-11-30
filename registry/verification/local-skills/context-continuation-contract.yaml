@@ -7,8 +7,8 @@ license_evidence_path: skills/authored/context-continuation-contract/LICENSE
 copyright_holder: Kevin Knapp
 local_path: skills/authored/context-continuation-contract/SKILL.md
 fingerprint_algorithm: git-blob-sha1
-content_blob_sha: 2489f97644cb99a524761a305761f71ab9a4f636
-complete_package_tree_sha: 78bc066bfdc92b6112cc169f2937d9bfbd350fd7
+content_blob_sha: 7e43bab6496c9b1856c096124285d59ba6e29868
+complete_package_tree_sha: 4fcb5feb150e7f43defa4d0b315c1a721a271486
 characterized_at: "2026-11-19"
 reviewed_at: "2026-11-19"
 verification_status: needs-re-review
@@ -30,3 +30,5 @@ notes: >-
   No actual host write, readback or behavioral paired runs; 1.5x NOT PROVEN.
 
 review_20261119: "Exact new v1.2 package pinned and source-level review under issue #738. Five offline emulations and no independent host A/B or measured 1.5x gain."
+
+current_change_note: "Issue #738 operational source corrections; exact-head qualification pending, independent host behavior NOT_RUN, version unchanged."

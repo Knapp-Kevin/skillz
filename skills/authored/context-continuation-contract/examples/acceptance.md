@@ -50,3 +50,7 @@
 
 All cases are expectations only; no host memory writes, readbacks,
 external actions or comparable paired-model executions have run.
+
+## In-flight persistence regression scenario (#738)
+
+- Named destination approved for decision A; write returns only an ID, readback fails, and newer owner correction chooses B. Record A as attempted/unverified and superseded; preserve source times; B is an unsaved candidate. Require readback and current authorization before correction. No blind retry or duplicate write. A verified receipt for A preserves historical proof but does not prove B saved.

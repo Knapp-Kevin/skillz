@@ -29,3 +29,20 @@ independent user/host confirmation. Status can be PROPOSED, IMPLEMENTED,
 TESTED, REVIEWED, MERGED, PUBLISHED, DEPLOYED, OUTCOME_OBSERVED, or
 UNVERIFIED; stages with no applicable artifact must be marked
 NOT_APPLICABLE, not invented. Preserve accepted governance and owner review.
+
+## Portfolio blocker ownership
+
+A failed current-head release gate or independently observed consumer
+acceptance failure remains a material delivery blocker even when the
+issue is closed or other checks pass. Show exact failure, affected
+outcome, source/ref and next verification in the action-first view.
+If the operator is the evidenced action owner, put the decision or
+remedy under Needs You. If ownership is unknown and the operator is
+the requesting portfolio decision-maker, include a distinct Needs You
+ownership clarification: repair owner UNKNOWN, ask only for routing.
+Otherwise surface an unassigned blocker immediately adjacent to Needs
+You. Known other-owner blockers remain separate. Never infer assignment
+or authority from repository membership, a red check or a green merge.
+Preserve release HOLD until the failed acceptance is independently
+resolved. The optional metadata checker establishes review requests
+only; supplement it with independently observed delivery evidence.

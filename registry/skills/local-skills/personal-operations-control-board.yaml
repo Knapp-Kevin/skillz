@@ -1,4 +1,4 @@
-current_change_note: "Domain security and bounded recursive refinement; exact-head qualification pending; no version bump."
+current_change_note: "Issue #738 operational source corrections; exact-head qualification pending, independent host behavior NOT_RUN, version unchanged."
 schema_version: 1
 skill_name: personal-operations-control-board
 display_name: "Personal Operations Control Board"
@@ -22,8 +22,8 @@ portability: high
 review_status: needs-re-review
 dependency_status: self-contained-text-package
 dependencies: "Three-file text package; optional scoped host access, no bundled runtime"
-content_blob_sha: 43392b0db18dcf23da3f18fbf68e355eaf8d6b3c
-complete_package_tree_sha: beb4206c4513115dbdf29a3152f23b51cd223aef
+content_blob_sha: 7dc2753bc9269a9575f7c3a4237d3a428167ebea
+complete_package_tree_sha: 5db69d669c5d0b5392fe7e4c384a0d00c2407ab7
 historical_comparators: "skills/daily-briefing/SKILL.md; skills/inbox-triage/SKILL.md; skills/task-surface/SKILL.md"
 historical_origin_status: "Historical author marker/account ownership known, underlying authorship and rights not proven"
 rights_resolution: "Only new independently drafted content MIT; legacy files unchanged"
