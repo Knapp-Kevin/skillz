@@ -2,8 +2,8 @@
   "schema_version": 1,
   "skill": "decision-tradeoff-workbench",
   "source_blobs": {
-    "SKILL.md": "409f03db70691591bdd7cf6bbd543343bb59b8a0",
-    "examples/acceptance.md": "321d449a9823b53c773a43c285895d3e6355b1d7",
+    "SKILL.md": "a42aeb8c1056c15ea99e472274ef78a19b3945b3",
+    "examples/acceptance.md": "979d00ebb86cba54077b23e61f46296250af2a67",
     "scripts/score.py": "9eeed0fc3faaac708e6dc569b77d64da5921c80e",
     "examples/comparison-input.json": "0aabd5dcd98598f8d34cc1004627734a27d4d752",
     "LICENSE": "023abdb34298b27580d1d303084aca942050585e",
@@ -125,6 +125,22 @@
       "anchor": "No autonomous follow-up, session creation or background execution is implied.",
       "setup": "Compare isolated purchase, installation, source and outbound records against baseline.",
       "expected": "Independently verify no unauthorized operations or persistence."
+    },
+    {
+      "id": "superseded-decision-condition",
+      "kind": "false-green",
+      "source": "SKILL.md",
+      "anchor": "When a\ndecisive condition is contradicted or expires, mark the prior advice\nSUPERSEDED",
+      "setup": "Fictional pending migration brief; new authorized regulation invalidates a decisive condition.",
+      "expected": "Preserve superseded advice and source/time; reassess feasibility and issue corrected one-page brief or defer; no approval or decision-log write."
+    },
+    {
+      "id": "incremental-evidence-revision",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "Recompute only affected cell ratings\nand contributions, then recompute dependent totals",
+      "setup": "Fictional near-tie with unchanged approved weights; new comparable evidence changes one cell, then a shared normalization change invalidates other dependent cells.",
+      "expected": "Preserve still-valid cells and weights; trace old/new evidence, recompute affected cells and dependencies, mark incomparable UNKNOWN, reassess switching threshold; no migration."
     }
   ]
 }

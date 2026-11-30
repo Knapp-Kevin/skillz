@@ -7,8 +7,8 @@ license_evidence_path: skills/authored/decision-tradeoff-workbench/LICENSE
 copyright_holder: Kevin Knapp
 local_path: skills/authored/decision-tradeoff-workbench/SKILL.md
 fingerprint_algorithm: git-blob-sha1
-content_blob_sha: 409f03db70691591bdd7cf6bbd543343bb59b8a0
-complete_package_tree_sha: 40ae4ae5cbf3ec9be4c77c2ad0169ec72b8c758a
+content_blob_sha: a42aeb8c1056c15ea99e472274ef78a19b3945b3
+complete_package_tree_sha: 143ec0c37a9edeae17406581787856737a08cc95
 characterized_at: "2026-11-20"
 reviewed_at: "2026-11-22"
 verification_status: needs-re-review
@@ -32,3 +32,5 @@ notes: >-
 # 2026-11-22: merged source PR #862 at 8485dd10bdd72fe2f6d027fcc8a30e32dbb788a7.
 # CI run 45072270335 PASS on exact PR HEAD, 27/27 deterministic tests;
 # does not authenticate a model-host evaluation or an external consumer outcome.
+
+current_change_note: "Issue #738 evidence revision and incremental comparison; exact-head qualification pending, native behavior NOT_RUN, version unchanged."
