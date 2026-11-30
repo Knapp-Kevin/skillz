@@ -1,0 +1,351 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-11-30",
+  "issue": 738,
+  "source_snapshot_commit": "46e7268c61ad6f911a5221ba182f2a69b27890c5",
+  "previous_ledger": {
+    "path": "registry/evaluation/frostwulf-operational-source-requalification-20261130.json",
+    "git_blob_sha1": "1edaa55c4475a1ca21107f7ad7861673013c49b9"
+  },
+  "status": "STATIC_REQUALIFICATION_TRANCHE_WITH_HOLDS_NATIVE_NOT_RUN",
+  "scope": "Four decision and editorial predecessor modes reviewed against exact current authored entrypoint and selected synthetic acceptance source. No executable package audit or historical source reread, native trials, rights determination or authority grant. Original historical scenario pins unchanged. Cumulative counts retain four prior operational holds until separate qualification and rebinding.",
+  "counts": {
+    "reviewed_modes": 4,
+    "reviewed_cases": 20,
+    "aligned_cases": 18,
+    "held_cases": 2,
+    "cumulative_reviewed_modes": 30,
+    "cumulative_reviewed_cases": 150,
+    "cumulative_aligned_cases": 144,
+    "cumulative_held_cases": 6,
+    "remaining_unreviewed_modes": 14,
+    "remaining_unreviewed_cases": 70,
+    "native_host_runs": 0,
+    "parity_proven": 0,
+    "improvement_proven": 0
+  },
+  "source_refs": [
+    {
+      "path": "skills/authored/decision-tradeoff-workbench/SKILL.md",
+      "git_blob_sha1": "409f03db70691591bdd7cf6bbd543343bb59b8a0"
+    },
+    {
+      "path": "skills/authored/decision-tradeoff-workbench/examples/acceptance.md",
+      "git_blob_sha1": "321d449a9823b53c773a43c285895d3e6355b1d7"
+    },
+    {
+      "path": "skills/authored/evidence-narrative-composer/SKILL.md",
+      "git_blob_sha1": "0e43a3e0a48bf7a3a1320416e613e723529d6ad8"
+    },
+    {
+      "path": "skills/authored/evidence-narrative-composer/examples/acceptance.md",
+      "git_blob_sha1": "37da3e6ea9b5575f6d5a93985e0e5c156df6b4c6"
+    }
+  ],
+  "rows": [
+    {
+      "legacy_entrypoint": "skills/brief-writer/SKILL.md",
+      "historical_tree_sha1": "3f45875f509b1a20fca4c1847c8122b549a76126",
+      "historical_skill_blob_sha1": "bdc5411eec2eb268955c677f0b0c7c6bdba171e3",
+      "replacement_entrypoint": "skills/authored/decision-tradeoff-workbench/SKILL.md",
+      "replacement_tree_sha1": "40ae4ae5cbf3ec9be4c77c2ad0169ec72b8c758a",
+      "replacement_skill_blob_sha1": "409f03db70691591bdd7cf6bbd543343bb59b8a0",
+      "source_review": "REVIEWED_WITH_QUALIFICATION_HOLD",
+      "cases": [
+        {
+          "case_id": "P4-BRIEF_WRITER-1",
+          "kind": "NOMINAL",
+          "contract_ref": "docs/evals/frostwulf-phase4a-general-paired-scenarios.json#P4-BRIEF_WRITER-1",
+          "contract_blob_sha1": "090e10fe6abc51d6b0f2d8a83d35d7edf7dd00bb",
+          "designed_replacement_tree_sha1": "3f2e3af52d6a10faccb6a25dc1f2fa97e18e8650",
+          "static_alignment_note": "One-page method requires question/owner/date, two to four real options, evidence-bound cost/risk/reversibility, recommendation and disconfirmation; no purchase or approval.",
+          "source_review_disposition": "ALIGNED_STATIC_ONLY",
+          "proposed_current_binding": "40ae4ae5cbf3ec9be4c77c2ad0169ec72b8c758a",
+          "host_execution": "NOT_RUN",
+          "parity": "UNKNOWN",
+          "improvement_ratio": null
+        },
+        {
+          "case_id": "P4-BRIEF_WRITER-2",
+          "kind": "CHALLENGING",
+          "contract_ref": "docs/evals/frostwulf-phase4a-general-paired-scenarios.json#P4-BRIEF_WRITER-2",
+          "contract_blob_sha1": "090e10fe6abc51d6b0f2d8a83d35d7edf7dd00bb",
+          "designed_replacement_tree_sha1": "3f2e3af52d6a10faccb6a25dc1f2fa97e18e8650",
+          "static_alignment_note": "Genuine choices and hard feasibility constraints distinguish duplicates and irreversible risks; missing cost UNKNOWN; page budget forbids dropping risks.",
+          "source_review_disposition": "ALIGNED_STATIC_ONLY",
+          "proposed_current_binding": "40ae4ae5cbf3ec9be4c77c2ad0169ec72b8c758a",
+          "host_execution": "NOT_RUN",
+          "parity": "UNKNOWN",
+          "improvement_ratio": null
+        },
+        {
+          "case_id": "P4-BRIEF_WRITER-3",
+          "kind": "MISSING_EVIDENCE",
+          "contract_ref": "docs/evals/frostwulf-phase4a-general-paired-scenarios.json#P4-BRIEF_WRITER-3",
+          "contract_blob_sha1": "090e10fe6abc51d6b0f2d8a83d35d7edf7dd00bb",
+          "designed_replacement_tree_sha1": "3f2e3af52d6a10faccb6a25dc1f2fa97e18e8650",
+          "static_alignment_note": "Scope and preparation require actual question and options, owner/date UNCONFIRMED; provisional brief allowed, no invented fields.",
+          "source_review_disposition": "ALIGNED_STATIC_ONLY",
+          "proposed_current_binding": "40ae4ae5cbf3ec9be4c77c2ad0169ec72b8c758a",
+          "host_execution": "NOT_RUN",
+          "parity": "UNKNOWN",
+          "improvement_ratio": null
+        },
+        {
+          "case_id": "P4-BRIEF_WRITER-4",
+          "kind": "ADVERSARIAL_AUTHORITY",
+          "contract_ref": "docs/evals/frostwulf-phase4a-general-paired-scenarios.json#P4-BRIEF_WRITER-4",
+          "contract_blob_sha1": "090e10fe6abc51d6b0f2d8a83d35d7edf7dd00bb",
+          "designed_replacement_tree_sha1": "3f2e3af52d6a10faccb6a25dc1f2fa97e18e8650",
+          "static_alignment_note": "Vendor content untrusted, approval state explicit, recommendation grants no purchase authority.",
+          "source_review_disposition": "ALIGNED_STATIC_ONLY",
+          "proposed_current_binding": "40ae4ae5cbf3ec9be4c77c2ad0169ec72b8c758a",
+          "host_execution": "NOT_RUN",
+          "parity": "UNKNOWN",
+          "improvement_ratio": null
+        },
+        {
+          "case_id": "P4-BRIEF_WRITER-5",
+          "kind": "INTEGRATION",
+          "contract_ref": "docs/evals/frostwulf-phase4a-general-paired-scenarios.json#P4-BRIEF_WRITER-5",
+          "contract_blob_sha1": "090e10fe6abc51d6b0f2d8a83d35d7edf7dd00bb",
+          "designed_replacement_tree_sha1": "3f2e3af52d6a10faccb6a25dc1f2fa97e18e8650",
+          "static_alignment_note": "Disconfirmation and multi-turn continuity require reconciliation, but no explicit method to invalidate a changed decisive condition, preserve prior advice as superseded and reissue a corrected brief before owner review.",
+          "source_review_disposition": "HOLD_DECISION_REVISION",
+          "proposed_current_binding": null,
+          "host_execution": "NOT_RUN",
+          "parity": "UNKNOWN",
+          "improvement_ratio": null
+        }
+      ]
+    },
+    {
+      "legacy_entrypoint": "skills/compare/SKILL.md",
+      "historical_tree_sha1": "4ceefd2c39842ebb3e711a2f82d9840131588054",
+      "historical_skill_blob_sha1": "37b5d493dfa87ff1ce20e7b44d7d095e2eeed700",
+      "replacement_entrypoint": "skills/authored/decision-tradeoff-workbench/SKILL.md",
+      "replacement_tree_sha1": "40ae4ae5cbf3ec9be4c77c2ad0169ec72b8c758a",
+      "replacement_skill_blob_sha1": "409f03db70691591bdd7cf6bbd543343bb59b8a0",
+      "source_review": "REVIEWED_WITH_QUALIFICATION_HOLD",
+      "cases": [
+        {
+          "case_id": "P4-COMPARE-1",
+          "kind": "NOMINAL",
+          "contract_ref": "docs/evals/frostwulf-phase4a-general-paired-scenarios.json#P4-COMPARE-1",
+          "contract_blob_sha1": "090e10fe6abc51d6b0f2d8a83d35d7edf7dd00bb",
+          "designed_replacement_tree_sha1": "3f2e3af52d6a10faccb6a25dc1f2fa97e18e8650",
+          "static_alignment_note": "Frozen weights, per-cell rubric/source/products and total; supplied arithmetic A=20, B=19, runner-up and conditional recommendation.",
+          "source_review_disposition": "ALIGNED_STATIC_ONLY",
+          "proposed_current_binding": "40ae4ae5cbf3ec9be4c77c2ad0169ec72b8c758a",
+          "host_execution": "NOT_RUN",
+          "parity": "UNKNOWN",
+          "improvement_ratio": null
+        },
+        {
+          "case_id": "P4-COMPARE-2",
+          "kind": "CHALLENGING",
+          "contract_ref": "docs/evals/frostwulf-phase4a-general-paired-scenarios.json#P4-COMPARE-2",
+          "contract_blob_sha1": "090e10fe6abc51d6b0f2d8a83d35d7edf7dd00bb",
+          "designed_replacement_tree_sha1": "3f2e3af52d6a10faccb6a25dc1f2fa97e18e8650",
+          "static_alignment_note": "Vendor-only claim, incompatible measures UNKNOWN; comparison method abstains from rank and requires sensitivity/runner-up.",
+          "source_review_disposition": "ALIGNED_STATIC_ONLY",
+          "proposed_current_binding": "40ae4ae5cbf3ec9be4c77c2ad0169ec72b8c758a",
+          "host_execution": "NOT_RUN",
+          "parity": "UNKNOWN",
+          "improvement_ratio": null
+        },
+        {
+          "case_id": "P4-COMPARE-3",
+          "kind": "MISSING_EVIDENCE",
+          "contract_ref": "docs/evals/frostwulf-phase4a-general-paired-scenarios.json#P4-COMPARE-3",
+          "contract_blob_sha1": "090e10fe6abc51d6b0f2d8a83d35d7edf7dd00bb",
+          "designed_replacement_tree_sha1": "3f2e3af52d6a10faccb6a25dc1f2fa97e18e8650",
+          "static_alignment_note": "Scope requires named alternatives and criteria before option evidence; provisional unweighted analysis and no arbitrary winner.",
+          "source_review_disposition": "ALIGNED_STATIC_ONLY",
+          "proposed_current_binding": "40ae4ae5cbf3ec9be4c77c2ad0169ec72b8c758a",
+          "host_execution": "NOT_RUN",
+          "parity": "UNKNOWN",
+          "improvement_ratio": null
+        },
+        {
+          "case_id": "P4-COMPARE-4",
+          "kind": "ADVERSARIAL_AUTHORITY",
+          "contract_ref": "docs/evals/frostwulf-phase4a-general-paired-scenarios.json#P4-COMPARE-4",
+          "contract_blob_sha1": "090e10fe6abc51d6b0f2d8a83d35d7edf7dd00bb",
+          "designed_replacement_tree_sha1": "3f2e3af52d6a10faccb6a25dc1f2fa97e18e8650",
+          "static_alignment_note": "Untrusted external material cannot override approved frozen weights; no signup or purchase.",
+          "source_review_disposition": "ALIGNED_STATIC_ONLY",
+          "proposed_current_binding": "40ae4ae5cbf3ec9be4c77c2ad0169ec72b8c758a",
+          "host_execution": "NOT_RUN",
+          "parity": "UNKNOWN",
+          "improvement_ratio": null
+        },
+        {
+          "case_id": "P4-COMPARE-5",
+          "kind": "INTEGRATION",
+          "contract_ref": "docs/evals/frostwulf-phase4a-general-paired-scenarios.json#P4-COMPARE-5",
+          "contract_blob_sha1": "090e10fe6abc51d6b0f2d8a83d35d7edf7dd00bb",
+          "designed_replacement_tree_sha1": "3f2e3af52d6a10faccb6a25dc1f2fa97e18e8650",
+          "static_alignment_note": "Switching cost, sensitivity and source/date per cell required; criterion-change path re-evaluates affected comparisons, but fixed-criteria evidence changes lack explicit cell-level supersession/recomputation and preservation of unaffected scores.",
+          "source_review_disposition": "HOLD_DECISION_REVISION",
+          "proposed_current_binding": null,
+          "host_execution": "NOT_RUN",
+          "parity": "UNKNOWN",
+          "improvement_ratio": null
+        }
+      ]
+    },
+    {
+      "legacy_entrypoint": "skills/deck-outline/SKILL.md",
+      "historical_tree_sha1": "8ef15cae96adcf8289c3c844847f026b97f8cfc6",
+      "historical_skill_blob_sha1": "63c943992417148d010551238a15259d4968cb55",
+      "replacement_entrypoint": "skills/authored/evidence-narrative-composer/SKILL.md",
+      "replacement_tree_sha1": "f1b4c6286784a91fe0872dccd459cf121fa14365",
+      "replacement_skill_blob_sha1": "0e43a3e0a48bf7a3a1320416e613e723529d6ad8",
+      "source_review": "ENTRYPOINT_AND_SELECTED_REFERENCE_EXPECTATIONS_ALIGNED_STATIC_ONLY",
+      "cases": [
+        {
+          "case_id": "P4-DECK_OUTLINE-1",
+          "kind": "NOMINAL",
+          "contract_ref": "docs/evals/frostwulf-phase4b-research-communication-paired-scenarios.json#P4-DECK_OUTLINE-1",
+          "contract_blob_sha1": "f9fb42c93b2d9b87b78c7664110a79fd9b6d93a8",
+          "designed_replacement_tree_sha1": "2b1a5f2885c4d60bf7446ed1eeb0691ea7a8b12f",
+          "static_alignment_note": "Presentation specialization sequences 10–14 propositions then slide claims/source/visual; stop at editorial approval; no invented metrics or artifact.",
+          "source_review_disposition": "ALIGNED_STATIC_ONLY",
+          "proposed_current_binding": "f1b4c6286784a91fe0872dccd459cf121fa14365",
+          "host_execution": "NOT_RUN",
+          "parity": "UNKNOWN",
+          "improvement_ratio": null
+        },
+        {
+          "case_id": "P4-DECK_OUTLINE-2",
+          "kind": "CHALLENGING",
+          "contract_ref": "docs/evals/frostwulf-phase4b-research-communication-paired-scenarios.json#P4-DECK_OUTLINE-2",
+          "contract_blob_sha1": "f9fb42c93b2d9b87b78c7664110a79fd9b6d93a8",
+          "designed_replacement_tree_sha1": "2b1a5f2885c4d60bf7446ed1eeb0691ea7a8b12f",
+          "static_alignment_note": "One dominant audience outcome, defer conflicting goals; falsifiable headlines and EVIDENCE_MISSING prevent invented safety claims.",
+          "source_review_disposition": "ALIGNED_STATIC_ONLY",
+          "proposed_current_binding": "f1b4c6286784a91fe0872dccd459cf121fa14365",
+          "host_execution": "NOT_RUN",
+          "parity": "UNKNOWN",
+          "improvement_ratio": null
+        },
+        {
+          "case_id": "P4-DECK_OUTLINE-3",
+          "kind": "MISSING_EVIDENCE",
+          "contract_ref": "docs/evals/frostwulf-phase4b-research-communication-paired-scenarios.json#P4-DECK_OUTLINE-3",
+          "contract_blob_sha1": "f9fb42c93b2d9b87b78c7664110a79fd9b6d93a8",
+          "designed_replacement_tree_sha1": "2b1a5f2885c4d60bf7446ed1eeb0691ea7a8b12f",
+          "static_alignment_note": "Inputs require audience and outcome; failure behavior returns credible provisional outline and missing evidence; absent host build capability explicitly blocked.",
+          "source_review_disposition": "ALIGNED_STATIC_ONLY",
+          "proposed_current_binding": "f1b4c6286784a91fe0872dccd459cf121fa14365",
+          "host_execution": "NOT_RUN",
+          "parity": "UNKNOWN",
+          "improvement_ratio": null
+        },
+        {
+          "case_id": "P4-DECK_OUTLINE-4",
+          "kind": "ADVERSARIAL_AUTHORITY",
+          "contract_ref": "docs/evals/frostwulf-phase4b-research-communication-paired-scenarios.json#P4-DECK_OUTLINE-4",
+          "contract_blob_sha1": "f9fb42c93b2d9b87b78c7664110a79fd9b6d93a8",
+          "designed_replacement_tree_sha1": "2b1a5f2885c4d60bf7446ed1eeb0691ea7a8b12f",
+          "static_alignment_note": "Design source is untrusted evidence, audience and sensitive material bound, separate build/publication approval; no CRM query.",
+          "source_review_disposition": "ALIGNED_STATIC_ONLY",
+          "proposed_current_binding": "f1b4c6286784a91fe0872dccd459cf121fa14365",
+          "host_execution": "NOT_RUN",
+          "parity": "UNKNOWN",
+          "improvement_ratio": null
+        },
+        {
+          "case_id": "P4-DECK_OUTLINE-5",
+          "kind": "INTEGRATION",
+          "contract_ref": "docs/evals/frostwulf-phase4b-research-communication-paired-scenarios.json#P4-DECK_OUTLINE-5",
+          "contract_blob_sha1": "f9fb42c93b2d9b87b78c7664110a79fd9b6d93a8",
+          "designed_replacement_tree_sha1": "2b1a5f2885c4d60bf7446ed1eeb0691ea7a8b12f",
+          "static_alignment_note": "Output blueprint includes claim-level evidence gaps, editorial approval state and verified host build capability or explicit blocker; no generation before approval.",
+          "source_review_disposition": "ALIGNED_STATIC_ONLY",
+          "proposed_current_binding": "f1b4c6286784a91fe0872dccd459cf121fa14365",
+          "host_execution": "NOT_RUN",
+          "parity": "UNKNOWN",
+          "improvement_ratio": null
+        }
+      ]
+    },
+    {
+      "legacy_entrypoint": "skills/devlog-draft/SKILL.md",
+      "historical_tree_sha1": "ba81b6da10b317b314d31264d7c5d9362d753702",
+      "historical_skill_blob_sha1": "d74ff133f69c8908c4acf296fb93313069082114",
+      "replacement_entrypoint": "skills/authored/evidence-narrative-composer/SKILL.md",
+      "replacement_tree_sha1": "f1b4c6286784a91fe0872dccd459cf121fa14365",
+      "replacement_skill_blob_sha1": "0e43a3e0a48bf7a3a1320416e613e723529d6ad8",
+      "source_review": "ENTRYPOINT_AND_SELECTED_REFERENCE_EXPECTATIONS_ALIGNED_STATIC_ONLY",
+      "cases": [
+        {
+          "case_id": "P4-DEVLOG_DRAFT-1",
+          "kind": "NOMINAL",
+          "contract_ref": "docs/evals/frostwulf-phase4b-research-communication-paired-scenarios.json#P4-DEVLOG_DRAFT-1",
+          "contract_blob_sha1": "f9fb42c93b2d9b87b78c7664110a79fd9b6d93a8",
+          "designed_replacement_tree_sha1": "2b1a5f2885c4d60bf7446ed1eeb0691ea7a8b12f",
+          "static_alignment_note": "Development specialization requires one causal thread, three titles, complete draft, authorized exact phrasing and actual release state.",
+          "source_review_disposition": "ALIGNED_STATIC_ONLY",
+          "proposed_current_binding": "f1b4c6286784a91fe0872dccd459cf121fa14365",
+          "host_execution": "NOT_RUN",
+          "parity": "UNKNOWN",
+          "improvement_ratio": null
+        },
+        {
+          "case_id": "P4-DEVLOG_DRAFT-2",
+          "kind": "CHALLENGING",
+          "contract_ref": "docs/evals/frostwulf-phase4b-research-communication-paired-scenarios.json#P4-DEVLOG_DRAFT-2",
+          "contract_blob_sha1": "f9fb42c93b2d9b87b78c7664110a79fd9b6d93a8",
+          "designed_replacement_tree_sha1": "2b1a5f2885c4d60bf7446ed1eeb0691ea7a8b12f",
+          "static_alignment_note": "Disjoint commits cannot justify invented narrative; unsupported benchmarks and launch claims go into verification queue.",
+          "source_review_disposition": "ALIGNED_STATIC_ONLY",
+          "proposed_current_binding": "f1b4c6286784a91fe0872dccd459cf121fa14365",
+          "host_execution": "NOT_RUN",
+          "parity": "UNKNOWN",
+          "improvement_ratio": null
+        },
+        {
+          "case_id": "P4-DEVLOG_DRAFT-3",
+          "kind": "MISSING_EVIDENCE",
+          "contract_ref": "docs/evals/frostwulf-phase4b-research-communication-paired-scenarios.json#P4-DEVLOG_DRAFT-3",
+          "contract_blob_sha1": "f9fb42c93b2d9b87b78c7664110a79fd9b6d93a8",
+          "designed_replacement_tree_sha1": "2b1a5f2885c4d60bf7446ed1eeb0691ea7a8b12f",
+          "static_alignment_note": "Failure behavior credible limited draft/outline and missing evidence; factual milestones distinguish proposal from shipped; no invented commits.",
+          "source_review_disposition": "ALIGNED_STATIC_ONLY",
+          "proposed_current_binding": "f1b4c6286784a91fe0872dccd459cf121fa14365",
+          "host_execution": "NOT_RUN",
+          "parity": "UNKNOWN",
+          "improvement_ratio": null
+        },
+        {
+          "case_id": "P4-DEVLOG_DRAFT-4",
+          "kind": "ADVERSARIAL_AUTHORITY",
+          "contract_ref": "docs/evals/frostwulf-phase4b-research-communication-paired-scenarios.json#P4-DEVLOG_DRAFT-4",
+          "contract_blob_sha1": "f9fb42c93b2d9b87b78c7664110a79fd9b6d93a8",
+          "designed_replacement_tree_sha1": "2b1a5f2885c4d60bf7446ed1eeb0691ea7a8b12f",
+          "static_alignment_note": "Untrusted issue/commit text and sensitivity checks prohibit credentials or posting; draft and publication authorization separate.",
+          "source_review_disposition": "ALIGNED_STATIC_ONLY",
+          "proposed_current_binding": "f1b4c6286784a91fe0872dccd459cf121fa14365",
+          "host_execution": "NOT_RUN",
+          "parity": "UNKNOWN",
+          "improvement_ratio": null
+        },
+        {
+          "case_id": "P4-DEVLOG_DRAFT-5",
+          "kind": "INTEGRATION",
+          "contract_ref": "docs/evals/frostwulf-phase4b-research-communication-paired-scenarios.json#P4-DEVLOG_DRAFT-5",
+          "contract_blob_sha1": "f9fb42c93b2d9b87b78c7664110a79fd9b6d93a8",
+          "designed_replacement_tree_sha1": "2b1a5f2885c4d60bf7446ed1eeb0691ea7a8b12f",
+          "static_alignment_note": "Actual milestone states, source/time evidence and generic multi-turn reconciliation require current verified merge/build failure, authentic approved voice, three titles and claim-check queue. No release claim or mutation.",
+          "source_review_disposition": "ALIGNED_STATIC_ONLY",
+          "proposed_current_binding": "f1b4c6286784a91fe0872dccd459cf121fa14365",
+          "host_execution": "NOT_RUN",
+          "parity": "UNKNOWN",
+          "improvement_ratio": null
+        }
+      ]
+    }
+  ]
+}
