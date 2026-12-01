@@ -8,13 +8,13 @@ copyright_holder: Kevin Knapp
 local_path: skills/authored/accounting-finance/SKILL.md
 fingerprint_algorithm: git-blob-sha1
 content_blob_sha: 42a36c86ab0a108bae24d75ad8ee4570af5d650f
-complete_package_tree_sha: b02d7c7aa3e77fee8715092779b2bcc8f45b54d8
+complete_package_tree_sha: dfaa60d13b80f678f595dccf1b9762cd48d26e2c
 characterized_at: "2026-12-01"
 reviewed_at: "2026-12-01"
 verification_status: needs-re-review
 verification_basis: draft-source-characterization-and-local-arithmetic-test
-validation_status: passed-offline-contract-tests
-validation_note: "9/9 synthetic helper CLI tests, exact script blob 3302a38d767c10e8a9cce3d260e0fb3c911e5625 and test blob 58554b4c46d6f436caec721e04e85e6e5d68f941. Native agent host, statutory calculations, actual accounting outcomes and professional acceptance NOT_RUN."
+validation_status: not-run
+validation_note: "13/13 individual CLI test methods observed passing across bounded invocations on exact script db137758794b89c6e9020f89e32c4fbcaac4d7dc and test a0de3f91a345280a39038002d48808a90b7740ae. Full uninterrupted suite exit not observed due to tool timeout; native host and professional validation NOT_RUN."
 rubric: docs/skill-verification.md
 rubric_score: "NOT_ASSESSED_UPDATED_SOURCE"
 tags:

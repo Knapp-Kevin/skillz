@@ -40,3 +40,17 @@ Corrective review: successor package tree b02d7c7aa3e77fee8715092779b2bcc8f45b54
 permission from unsupported form, distinguish citizenship and residence,
 and allow authorized limited-draft review without implying filing readiness.
 21 source-anchored cases, all DESIGNED_NOT_RUN. No helper bytes changed.
+
+## Financial arithmetic successor
+
+Package tree dfaa60d13b80f678f595dccf1b9762cd48d26e2c. Payment allocation and balance rollforward added,
+with 48 scenario specifications and 23 source-anchored cases. Script blob
+db137758794b89c6e9020f89e32c4fbcaac4d7dc and regression runner blob
+a0de3f91a345280a39038002d48808a90b7740ae independently reconstructed and
+matched with git hash-object. First two whole-suite attempts timed out
+at tool level; 11 test methods visibly passed in second attempt. Final
+2 methods rerun separately, exit 0. Thus 13/13 distinct methods observed
+passing across invocations, not a clean full-suite exit. No host behavior
+or professional qualification. Full uninterrupted run remains required.
+Originality receipt covers predecessor, not new bytes; independent
+successor rights review required before admission.

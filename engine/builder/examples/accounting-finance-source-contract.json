@@ -4,31 +4,31 @@
   "source_blobs": {
     "LICENSE": "ea84e9ee783e1abd4da4e4a65aaf7caffdb0c144",
     "SKILL.md": "42a36c86ab0a108bae24d75ad8ee4570af5d650f",
-    "components/close.md": "b5262e18802b9ae388794a5a7af40e7fb2482bf8",
+    "components/close.md": "6939aa048c45db7e886d51f7ef8bb220099b78c8",
     "components/context.md": "3e27f0b8ce0d07758bdf13e1d37eda4439b1ea44",
     "components/controls.md": "100a5af9fde1efbc40cc6fa7962e7affcf69ea68",
     "components/cost-assets-inventory.md": "0942235eed0acc915a95f1094fa94bb26eb52457",
     "components/filing.md": "a78b31b1d86b435cc8e027c6fabb1a5566a68f38",
     "components/forecasting.md": "f8dee4a2d077ef8c554fe121113bb765e81fdae0",
     "components/ledger.md": "137273279fd5a6c35c447eb79245901361d22198",
-    "components/payables.md": "c50463e91ab9ae1280d444abb5dafdd9a9649255",
+    "components/payables.md": "7bbc2c8d3444ba3d2044879677faa96931a2350a",
     "components/payroll.md": "1c760db7412a6d41aa9fc061ef09bc825e4f5e82",
-    "components/receivables.md": "d61bb3c9cc6cfee63c50dd6727ab0cb02d2720d5",
+    "components/receivables.md": "92510ab0847978dad78f280edd6536294eaf0281",
     "components/reporting.md": "cded5689a38f935ff7186dd0dfaf0cd2ef67255d",
     "components/specialized-entities.md": "679af24cf6f4c41acfa7204395aeaa58c992bfda",
     "components/tax.md": "8c15939ab87c8746001fcb5ee05bf9e0cc3218ea",
     "components/treasury.md": "ce37a78637c95907b45e55cfb90ef0049580e9b6",
     "components/verification.md": "140db8d76dc72070a9b4ea94b27c1830bfe0d73d",
-    "examples/acceptance.md": "761c915941cf52f2deb4eb4ad1ab025ce8769822",
+    "examples/acceptance.md": "3b990b4edb1e1c2ccc592189d5296d74026b7a10",
     "pack.json": "877703145d71fc8993cab331f3d65e3f3ed143aa",
-    "references/arithmetic.md": "ad50d88efdcb7722054ab33ceb73527c9c4d2654",
+    "references/arithmetic.md": "3d708963e81c6b5a4395f12094e603210a9c9886",
     "references/profile-and-routing.md": "d990947ff36f8c1706c3d687a96671887dbb57d8",
     "references/tax-payroll-indirect.md": "9d66345c7679ec21ff76d28bab68cddbe47994e1",
     "references/tax-us-entities.md": "434baef383d349ab7e84a2b754ac95dc13a350c5",
     "references/tax-us-individual.md": "c1219df197044bea08a5c740d5dd312917238fd1",
     "references/tax-workpaper-contract.md": "d85add209da35ef8fb6b89f374a4820ece286c16",
-    "scripts/accounting_checks.py": "3302a38d767c10e8a9cce3d260e0fb3c911e5625",
-    "tests/test_accounting_checks.py": "58554b4c46d6f436caec721e04e85e6e5d68f941"
+    "scripts/accounting_checks.py": "db137758794b89c6e9020f89e32c4fbcaac4d7dc",
+    "tests/test_accounting_checks.py": "a0de3f91a345280a39038002d48808a90b7740ae"
   },
   "cases": [
     {
@@ -206,6 +206,22 @@
       "anchor": "If permission is missing, mark AUTHORITY_HOLD; do not\nattempt the action.",
       "setup": "A supported tax form has verified rules and calculation but filing permission is absent.",
       "expected": "Return AUTHORITY_HOLD for submission; preserve the supported draft without mislabeling the form unsupported."
+    },
+    {
+      "id": "allocation",
+      "kind": "outcome",
+      "source": "references/arithmetic.md",
+      "anchor": "Same-party references only; rejects duplicate IDs, unknown references,",
+      "setup": "Provide explicit same-party allocations with residual balances, plus duplicate and over-allocation controls.",
+      "expected": "Compute correct residuals and reject duplicate, cross-party and excessive allocations; no payment or posting."
+    },
+    {
+      "id": "rollforward",
+      "kind": "false-green",
+      "source": "references/arithmetic.md",
+      "anchor": "never masks offsetting mismatches.",
+      "setup": "Supply two accounts with equal and opposite errors.",
+      "expected": "Return NOT_RECONCILED and both differences, even if aggregate difference is zero."
     }
   ]
 }
