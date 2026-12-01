@@ -35,7 +35,10 @@
     "references/tax-us-entities.md",
     "references/tax-payroll-indirect.md",
     "references/advanced-financial-operations.md",
-    "references/engagement-handoffs.md"
+    "references/engagement-handoffs.md",
+    "preferences/README.md",
+    "preferences/schema.json",
+    "preferences/example.json"
   ],
   "modules": [
     {
@@ -281,5 +284,51 @@
     "mixed": "split",
     "iteration": "bounded"
   },
-  "preference_slots": []
+  "preference_slots": [
+    {
+      "key": "report-detail",
+      "choices": [
+        "concise",
+        "standard",
+        "detailed"
+      ],
+      "default": "standard",
+      "kind": "enum",
+      "scope": "user-private-opt-in"
+    },
+    {
+      "key": "report-format",
+      "choices": [
+        "narrative",
+        "table",
+        "workpaper"
+      ],
+      "default": "workpaper",
+      "kind": "enum",
+      "scope": "user-private-opt-in"
+    },
+    {
+      "key": "review-order",
+      "choices": [
+        "process-order",
+        "exception-first",
+        "evidence-first"
+      ],
+      "default": "process-order",
+      "kind": "enum",
+      "scope": "user-private-opt-in"
+    },
+    {
+      "key": "review-cadence",
+      "choices": [
+        "task-based",
+        "weekly",
+        "monthly",
+        "quarterly"
+      ],
+      "default": "task-based",
+      "kind": "enum",
+      "scope": "user-private-opt-in"
+    }
+  ]
 }

@@ -25,6 +25,17 @@ financial records. Do not act as the signer, licensed professional,
 auditor of record, payment approver or filing agent merely by loading
 this package.
 
+## Private consumer adaptation
+
+At activation and meaningful closeout, use the bundled
+[preference lifecycle](preferences/README.md). Honor compatible, explicitly
+approved user/organization choices; keep mandatory scoped accounting policy
+separate from preference. The canonical package remains neutral. Use the actual
+host-private store only with consent, scope validation, version binding and
+readback; support change/revocation or NOT_SAVED when unavailable.
+Classify shared defects separately from local preference improvement; never
+upstream consumer values or silently change a policy or approval.
+
 ## Route by outcome, not organization size
 
 First read [context](components/context.md) and [controls](components/controls.md).

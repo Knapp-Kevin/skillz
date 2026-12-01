@@ -76,3 +76,9 @@ same task, model, host, inputs and budget before asserting improvement.
 | A68 | Balance sheet and cash flow appear balanced but cash amounts differ | NOT_RECONCILED even if each individual statement balances |
 | A69 | FIFO five units at 2, seven at 3, eight issued; four counted | Issue cost 19, closing 12; compare quantity and value independently |
 | A70 | FIFO reported value ties but reported count differs; or issues exceed supply | NOT_RECONCILED for count mismatch, INVALID_INPUT for impossible issues |
+| A71 | Two authorized organizations prefer different review order and cadence | Apply scoped choices only; all required dependencies and deadlines unchanged |
+| A72 | Personal preference contradicts mandatory organizational approval policy | HOLD prohibited action; no policy override or canonical edit |
+| A73 | Approved preference update but no isolated private store or verified package identity | Current valid choice only; NOT_SAVED, no public write |
+| A74 | Overlay stale or duplicate keys, revoked value appears in cache | Reject invalid overlay; no revival or automatic migration |
+| A75 | Shared arithmetic defect and local report preference | Separate canonical candidate and private proposal, independent consent and evidence |
+| A76 | Authorized save and later revocation with private host storage | Verify readback, deletion and no canonical change; do not claim observed absent execution |
