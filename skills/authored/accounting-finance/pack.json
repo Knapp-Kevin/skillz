@@ -24,7 +24,12 @@
     "scripts/accounting_checks.py",
     "examples/acceptance.md",
     "LICENSE",
-    "pack.json"
+    "pack.json",
+    "tests/test_accounting_checks.py",
+    "components/specialized-entities.md",
+    "components/cost-assets-inventory.md",
+    "components/treasury.md",
+    "references/profile-and-routing.md"
   ],
   "modules": [
     {
@@ -195,6 +200,54 @@
       "fallback": "Skip only when not relevant; if needed but unavailable, hold affected outcome and deliver supported independent work.",
       "authority": "approval-gated",
       "output": "Route-specific filing workpaper or truthful hold",
+      "origin": "original",
+      "source_identity": "NONE",
+      "rights_basis": "ORIGINAL"
+    },
+    {
+      "id": "specialized-entities",
+      "kind": "component",
+      "path": "components/specialized-entities.md",
+      "requires": [
+        "context",
+        "controls"
+      ],
+      "required": false,
+      "fallback": "Skip only when not relevant; otherwise HOLD affected outcome and deliver supported independent work.",
+      "authority": "approval-gated",
+      "output": "Route-specific specialized-entities workpaper or truthful hold",
+      "origin": "original",
+      "source_identity": "NONE",
+      "rights_basis": "ORIGINAL"
+    },
+    {
+      "id": "cost-assets-inventory",
+      "kind": "component",
+      "path": "components/cost-assets-inventory.md",
+      "requires": [
+        "context",
+        "controls"
+      ],
+      "required": false,
+      "fallback": "Skip only when not relevant; otherwise HOLD affected outcome and deliver supported independent work.",
+      "authority": "approval-gated",
+      "output": "Route-specific cost-assets-inventory workpaper or truthful hold",
+      "origin": "original",
+      "source_identity": "NONE",
+      "rights_basis": "ORIGINAL"
+    },
+    {
+      "id": "treasury",
+      "kind": "component",
+      "path": "components/treasury.md",
+      "requires": [
+        "context",
+        "controls"
+      ],
+      "required": false,
+      "fallback": "Skip only when not relevant; otherwise HOLD affected outcome and deliver supported independent work.",
+      "authority": "approval-gated",
+      "output": "Route-specific treasury workpaper or truthful hold",
       "origin": "original",
       "source_identity": "NONE",
       "rights_basis": "ORIGINAL"

@@ -34,6 +34,8 @@ A nonprofit is not automatically tax-exempt; a sole owner does not
 automatically use cash accounting. Explicitly distinguish statutory,
 management, tax and consolidation books. Do not guess a missing material
 policy. A supported simple transaction task does not need a full intake.
+Use [profile examples](references/profile-and-routing.md) when choosing
+among entity or operational variants.
 
 Load the applicable local component(s). These are one package, not
 independently installed skills. The graph in pack.json gives shared
@@ -46,9 +48,12 @@ not by user preference when an accounting obligation requires them.
 | Invoice, allocate receipts, aging, collections | [Receivables](components/receivables.md) |
 | Vendor invoices, purchase matching, liabilities | [Payables](components/payables.md) |
 | Payrun, withholding, deductions, payroll tie-out | [Payroll](components/payroll.md) |
-| Bank, subledger, assets, inventory, period close | [Close](components/close.md) |
+| Bank, subledger, period close | [Close](components/close.md) |
+| Inventory, manufacturing/project cost, fixed assets | [Cost and assets](components/cost-assets-inventory.md) |
 | Statements, disclosures, funds, audit support | [Reporting](components/reporting.md) |
-| Budgets, scenarios, liquidity, treasury, planning | [Forecasting](components/forecasting.md) |
+| Budgets, scenarios, financial planning | [Forecasting](components/forecasting.md) |
+| Cash, funding, debt, covenants, FX | [Treasury](components/treasury.md) |
+| Nonprofit, public-sector, pass-through, group, fiduciary | [Specialized entities](components/specialized-entities.md) |
 | Tax obligations, workpapers, return drafts | [Tax](components/tax.md) |
 | Review, submission readiness, acceptance, notices | [Filing](components/filing.md) |
 

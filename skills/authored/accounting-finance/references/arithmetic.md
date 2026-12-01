@@ -48,3 +48,7 @@ result; no success claim). An unavailable tool is NOT_COMPUTED; use an
 equivalent verified host calculator instead if available. Keep personal
 identifiers out of data and output. No financial or legal reliance solely
 on helper result.
+
+Maintainer regression command (synthetic data only):
+`python3 -B tests/test_accounting_checks.py`. Run in the package root.
+A passing result is arithmetic test evidence, not native host behavior.
