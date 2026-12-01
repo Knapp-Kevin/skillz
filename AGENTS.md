@@ -32,6 +32,23 @@ must not treat a draft PR or test plan as the delivered outcome. The offline
 `scripts/qa/test_authored_feedback_contract.py` enforces both sections
 and exact-source package fingerprints for every first-party authored skill.
 
+## Mandatory consumer adaptation contract
+
+Owner decision 2026-12-01 (#1033): every first-party authored package
+ships a usable, self-contained local preference lifecycle, not only
+classification prose. Follow the [skill template](docs/skill-template.md),
+[verification standard](docs/skill-verification.md) and
+[decision tree](engine/packs/feedback-decision-tree.md). Preserve neutral
+canonical defaults, separate shared defects from consumer-local improvement,
+verify applicable organization policy independently, and scope preference
+storage to an authorized private user or tenant. No stored values in
+canonical source; no authority bypass or automatic persistence. Inventory
+and remediate existing packages in bounded batches, with exact fingerprints
+and the existing qualification checks. Do not modify licensed third-party
+source. A skill with no legitimate preference keys explicitly declares an
+empty allowlist and no-action lifecycle. Do not claim host storage support
+without evidence.
+
 ## Mandatory cross-host authoring gate
 
 For all new or revised first-party packages, design against all assessed

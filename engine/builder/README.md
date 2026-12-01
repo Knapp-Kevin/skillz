@@ -147,6 +147,17 @@ consent, secure storage, revocation and compatibility workflow**. The
 [canonical-versus-preference tree](../packs/feedback-decision-tree.md)
 still governs whether feedback belongs in the shared skill.
 
+**Owner requirement #1033:** every emitted first-party skill, whether
+single, phased or pack, must implement the consumer adaptation lifecycle
+inside its shipped entrypoint/resources. Blueprint authors must specify
+safe choice definitions (or an empty allowlist), activation/closeout,
+actual private store or NOT_SAVED fallback, consent, validation/readback,
+revision compatibility and revocation. Optional schema declarations alone
+do not meet this contract. Organization-specific policy is verified scoped
+operating context, not a personal preference or permission grant. Do not
+write actual consumer values to generated canonical files. Assess this in
+the existing authoring/semantic review; no new runtime required.
+
 ## Required cross-host compatibility guard
 
 Use [Getting started with Skillz](../../docs/getting-started-with-skills.md)
