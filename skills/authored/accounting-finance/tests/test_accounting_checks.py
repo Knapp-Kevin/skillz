@@ -114,5 +114,61 @@ class AccountingChecks(unittest.TestCase):
             self.assertEqual(run_raw(raw)[0], 2)
 
 
+    def test_payment_allocation_partial_and_unapplied(self):
+        data = dict(documents=[dict(id="a",party="p",amount="100"),
+                               dict(id="b",party="p",amount="80")],
+                    payments=[dict(id="x",party="p",amount="130"),
+                              dict(id="y",party="p",amount="25")],
+                    allocations=[dict(id="1",document="a",payment="x",amount="100"),
+                                 dict(id="2",document="b",payment="x",amount="20"),
+                                 dict(id="3",document="b",payment="y",amount="25")])
+        rc, result = run("payment_allocation", **data)
+        self.assertEqual((rc,result["status"]), (0,"COMPUTED"))
+        self.assertEqual(result["total_allocated"], "145.00")
+        self.assertEqual(result["total_open"], "35.00")
+        self.assertEqual(result["total_unapplied"], "10.00")
+        self.assertEqual(result["documents"][1]["open"], "35.00")
+        self.assertEqual(result["payments"][0]["unapplied"], "10.00")
+
+    def test_payment_allocation_invalid(self):
+        doc = dict(id="a",party="p",amount="100")
+        payment = dict(id="x",party="p",amount="50")
+        link = dict(id="1",document="a",payment="x",amount="30")
+        cases = [
+            ([doc,doc],[payment],[link]),
+            ([doc],[payment,payment],[link]),
+            ([doc],[payment],[link,link]),
+            ([doc],[payment],[link,dict(link,id="2")]),
+            ([dict(doc,amount="20")],[payment],[link]),
+            ([doc],[dict(payment,party="q")],[link]),
+            ([doc],[payment],[dict(link,document="missing")]),
+            ([doc],[payment],[dict(link,amount="0")]),
+            ([doc],[payment],[dict(link,amount="-1")]),
+        ]
+        for docs,pays,links in cases:
+            with self.subTest(docs=docs,pays=pays,links=links):
+                self.assertEqual(run("payment_allocation",documents=docs,
+                                     payments=pays,allocations=links)[0],2)
+
+    def test_balance_rollforward_individual_ties(self):
+        a = dict(id="a",opening="100",increases=["20","5"],
+                 decreases=["15"],reported_closing="110")
+        b = dict(id="b",opening="-10",increases=["30"],
+                 decreases=["5"],reported_closing="15")
+        rc,result = run("balance_rollforward",accounts=[a,b])
+        self.assertEqual((rc,result["status"]),(0,"ARITHMETIC_TIED"))
+        self.assertEqual(result["accounts"][1]["computed_closing"],"15.00")
+        rc,result = run("balance_rollforward",accounts=[
+            dict(a,reported_closing="109"),dict(b,reported_closing="16")])
+        self.assertEqual((rc,result["status"]),(2,"NOT_RECONCILED"))
+        self.assertEqual([x["difference"] for x in result["accounts"]],["1.00","-1.00"])
+
+    def test_balance_rollforward_invalid(self):
+        row = dict(id="a",opening="0",increases=["10"],decreases=[],
+                   reported_closing="10")
+        for accounts in ([],[row,row],[dict(row,increases=["-1"])],
+                         [dict(row,reported_closing=None)]):
+            self.assertEqual(run("balance_rollforward",accounts=accounts)[0],2)
+
 if __name__ == "__main__":
     unittest.main()

@@ -136,6 +136,59 @@ def evaluate(data):
                             "shortfall":fmt(max(-closing,D(0)))})
             opening = closing
         out.update(status="COMPUTED", periods=periods)
+    elif op == "payment_allocation":
+        shape(data, base + ("documents", "payments", "allocations"))
+        docs, payments = {}, {}
+        for key, dest in (("documents", docs), ("payments", payments)):
+            for row in rows(data[key], True):
+                shape(row, ("id", "party", "amount"))
+                ident, party = identifier(row["id"]), identifier(row["party"])
+                require(ident not in dest, "DUPLICATE_ID")
+                n = amount(row["amount"], True)
+                require(n > 0, "ZERO_AMOUNT")
+                dest[ident] = (party, n, D(0))
+        seen = set()
+        for row in rows(data["allocations"]):
+            shape(row, ("id", "document", "payment", "amount"))
+            key, doc, pay = (identifier(row[k]) for k in ("id", "document", "payment"))
+            require(key not in seen and doc in docs and pay in payments,
+                    "INVALID_ALLOCATION_REFERENCE")
+            seen.add(key)
+            dparty, face, used = docs[doc]
+            pparty, received, applied = payments[pay]
+            n = amount(row["amount"], True)
+            require(dparty == pparty and n > 0, "INVALID_ALLOCATION_PARTY_OR_AMOUNT")
+            require(used + n <= face and applied + n <= received, "OVERALLOCATION")
+            docs[doc] = (dparty, face, used + n)
+            payments[pay] = (pparty, received, applied + n)
+        out.update(status="COMPUTED",
+                   documents=[{"id":k, "amount":fmt(n), "applied":fmt(a),
+                               "open":fmt(n-a)} for k,(_,n,a) in sorted(docs.items())],
+                   payments=[{"id":k, "amount":fmt(n), "applied":fmt(a),
+                              "unapplied":fmt(n-a)} for k,(_,n,a) in sorted(payments.items())],
+                   total_allocated=fmt(sum((a for _,_,a in docs.values()),D(0))),
+                   total_open=fmt(sum((n-a for _,n,a in docs.values()),D(0))),
+                   total_unapplied=fmt(sum((n-a for _,n,a in payments.values()),D(0))))
+    elif op == "balance_rollforward":
+        shape(data, base + ("accounts",))
+        seen, results = set(), []
+        tied = True
+        for row in rows(data["accounts"], True):
+            shape(row, ("id","opening","increases","decreases","reported_closing"))
+            key = identifier(row["id"])
+            require(key not in seen, "DUPLICATE_ACCOUNT")
+            seen.add(key)
+            opening, reported = amount(row["opening"]), amount(row["reported_closing"])
+            inc = sum((amount(v, True) for v in rows(row["increases"])),D(0))
+            dec = sum((amount(v, True) for v in rows(row["decreases"])),D(0))
+            closing = opening + inc - dec
+            diff = closing - reported
+            tied = tied and diff == 0
+            results.append({"id":key,"opening":fmt(opening),"increases":fmt(inc),
+                            "decreases":fmt(dec),"computed_closing":fmt(closing),
+                            "reported_closing":fmt(reported),"difference":fmt(diff)})
+        out.update(status="ARITHMETIC_TIED" if tied else "NOT_RECONCILED",
+                   accounts=results)
     else:
         raise ValueError("UNSUPPORTED_OPERATION")
     return out

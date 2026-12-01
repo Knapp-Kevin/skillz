@@ -30,3 +30,8 @@ collection worklist, GL bridge and exceptions.
    amounts, authorized contacts and no private cross-customer disclosure.
    No sending, credit changes, write-offs or debt collection activity
    without specific approval. Verify approved action/readback if executed.
+
+For already evidenced same-party payment allocations, the optional
+[arithmetic helper](../references/arithmetic.md) checks residuals and
+rejects over-allocation. Keep credits, write-offs, reversals and FX
+separately evidenced; do not pass unsupported net balances.

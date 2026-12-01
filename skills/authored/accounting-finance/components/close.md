@@ -36,3 +36,8 @@ with evidence, unresolved exceptions and period status.
    open exceptions, adjustment proposals, ownership, next due action
    and signoff state. Do not lock/unlock a period, post, or certify close
    without specific authorization and observed system result.
+
+For independently supported opening balances and signed movement
+classification, the optional [balance rollforward](../references/arithmetic.md)
+checks each account separately. Offsetting discrepancies are still failures;
+confirm source coverage and independent reported closing values.

@@ -36,6 +36,20 @@ currency/approved precision, not a default assumption.
   supplied and validated for distinct IDs; output rollforward and
   shortfalls. No dates or collection likelihood inferred.
 
+- payment_allocation: documents and payments are nonempty arrays of
+  {id, party, amount}; allocations are {id, document, payment, amount}.
+  All amounts positive. Use verified net open principal and unallocated
+  payments for one entity, currency and cutoff. IDs are opaque aliases.
+  Same-party references only; rejects duplicate IDs, unknown references,
+  over-allocation and negative/zero amounts. Returns each residual and
+  aggregate allocated, open and unapplied amounts. It validates proposed
+  allocations, never chooses matching, posts, or approves a transaction.
+- balance_rollforward: accounts [{id, opening, increases, decreases,
+  reported_closing}]. Opening and reported closing can be signed; increases
+  and decreases are lists of nonnegative amounts, using the caller's
+  documented sign convention and cutoff. Checks each independent account,
+  never masks offsetting mismatches. It does not establish source coverage.
+
 Examples:
 ```json
 {"operation":"journal","currency":"USD","scale":2,"lines":[{"journal_id":"J1","account":"cash","debit":"100.00","credit":"0"},{"journal_id":"J1","account":"revenue","debit":"0","credit":"100.00"}]}
@@ -43,7 +57,7 @@ Examples:
 
 Run by passing that JSON through stdin to python3 scripts/accounting_checks.py.
 Exit 0 means arithmetic operation completed, not professional acceptance.
-Exit 2 means invalid input or failed journal/reconciliation tie (inspect
+Exit 2 means invalid input or failed journal/reconciliation/rollforward tie (inspect
 result; no success claim). An unavailable tool is NOT_COMPUTED; use an
 equivalent verified host calculator instead if available. Keep personal
 identifiers out of data and output. No financial or legal reliance solely

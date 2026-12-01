@@ -32,3 +32,8 @@ bridge, approved-for-review payment proposal and exceptions.
    If separately authorized, validate exact batch, approval separation,
    duplicate prevention, provider receipt and reconciliation. An
    ambiguous timeout is HOLD, not retry.
+
+For a proposed payment allocation to existing supported open liabilities,
+use the optional [arithmetic helper](../references/arithmetic.md) to
+check same-party references, residuals and over-allocation. No automatic
+matching, authorization or payment is implied.

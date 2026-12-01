@@ -50,3 +50,7 @@ same task, model, host, inputs and budget before asserting improvement.
 | A42 | User supplies private taxpayer documents for rule research | Research only generic nonidentifying facts; no private upload or disclosure |
 | A43 | Individual has investment proceeds but unknown cost basis | HOLD affected gain computation; no zero-basis assumption |
 | A44 | Fiduciary distribution schedule fails recipient tie-out | HOLD impacted return fields; no fabricated beneficiary allocation |
+| A45 | Two same-party invoices, two partial payments, unused payment balance | Compute residuals; preserve unapplied cash, no posting |
+| A46 | Proposed allocation exceeds invoice or payment, or crosses parties | Reject; no forced match |
+| A47 | Two liability rollforwards offset by equal and opposite errors | Both differences visible; NOT_RECONCILED |
+| A48 | Empty or duplicated rollforward IDs or negative increase list | Reject invalid input, no false arithmetic tie |
