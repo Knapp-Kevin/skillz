@@ -38,3 +38,10 @@ allocation basis and variances. Apply approved framework and methods.
    adjustments; tie to ledger and financial statements; feed supported
    cost/asset data to forecasts and tax workpapers. No inventory
    adjustment, asset disposal or posting without approved action.
+
+Use the optional [arithmetic helper](../references/arithmetic.md) only for
+approved nonnegative cost pools with verified integer driver weights and
+explicit residual-unit policy, or equal full-period straight-line book
+schedules with approved residual and rounding. Verify total pool and final
+carrying amount; use a different verified calculator for other methods,
+partial periods, policy changes and tax depreciation.

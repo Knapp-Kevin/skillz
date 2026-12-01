@@ -10,8 +10,8 @@ payroll, FX rates, filing obligations or certify completeness.
 
 Input is one JSON object, with operation and currency (three uppercase
 letters) and scale (0–4). All amounts strings, exact scale or fewer
-decimal places, absolute value <= 10^12. No rounding is performed;
-values requiring rounding are rejected. Use the entity's actual
+decimal places, absolute value <= 10^12. Input amounts requiring rounding are rejected. Only the explicitly
+named output allocation policies below perform rounding. Use the entity's actual
 currency/approved precision, not a default assumption.
 
 - journal: lines array of objects {journal_id, account, debit, credit}.
@@ -49,6 +49,21 @@ currency/approved precision, not a default assumption.
   and decreases are lists of nonnegative amounts, using the caller's
   documented sign convention and cutoff. Checks each independent account,
   never masks offsetting mismatches. It does not establish source coverage.
+
+- cost_allocation: pool (nonnegative amount), weights [{id, weight}],
+  rounding_policy = largest_remainder_id_order. Nonnegative integer
+  weights up to 10^12, positive total, one documented common weight unit.
+  Allocate exact minor units; assign residual units by greatest fractional
+  remainder, then stable ascending opaque ID. Reject duplicate/zero-total
+  drivers. No selection of cost pools, eligibility or accounting policy.
+- straight_line_book: cost, residual (nonnegative amounts), periods
+  (1–2000 equal full periods), rounding_policy = cumulative_floor.
+  Residual cannot exceed cost; compute cumulative floor of depreciable
+  minor units each period, charge difference from prior cumulative, and
+  carrying amount. End exactly at residual. This is only a full-life,
+  equal-period straight-line book schedule under an explicitly approved
+  policy; no tax depreciation, partial-period conventions, impairments,
+  changes of estimate or disposal. Use a verified alternative for those.
 
 Examples:
 ```json

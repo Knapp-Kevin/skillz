@@ -189,6 +189,51 @@ def evaluate(data):
                             "reported_closing":fmt(reported),"difference":fmt(diff)})
         out.update(status="ARITHMETIC_TIED" if tied else "NOT_RECONCILED",
                    accounts=results)
+    elif op == "cost_allocation":
+        shape(data, base + ("pool", "weights", "rounding_policy"))
+        require(data["rounding_policy"] == "largest_remainder_id_order", "UNSUPPORTED_ROUNDING")
+        pool = amount(data["pool"], True)
+        units = int(pool.scaleb(scale))
+        weights = {}
+        for row in rows(data["weights"], True):
+            shape(row, ("id", "weight"))
+            key, weight = identifier(row["id"]), row["weight"]
+            require(key not in weights, "DUPLICATE_WEIGHT")
+            require(type(weight) is int and 0 <= weight <= 10**12, "INVALID_WEIGHT")
+            weights[key] = weight
+        denominator = sum(weights.values())
+        require(denominator > 0, "ZERO_WEIGHT_TOTAL")
+        shares = {k: divmod(units * w, denominator) for k,w in weights.items()}
+        assigned = {k:q for k,(q,_) in shares.items()}
+        remaining = units - sum(assigned.values())
+        order = sorted(weights, key=lambda k: (-shares[k][1], k))
+        for key in order[:remaining]:
+            assigned[key] += 1
+        require(sum(assigned.values()) == units, "ALLOCATION_TOTAL_MISMATCH")
+        out.update(status="COMPUTED", pool=fmt(pool), weight_total=denominator,
+                   rounding_policy=data["rounding_policy"],
+                   allocations=[{"id":k,"weight":weights[k],
+                                 "amount":fmt(D(assigned[k]).scaleb(-scale))}
+                                for k in sorted(weights)])
+    elif op == "straight_line_book":
+        shape(data, base + ("cost","residual","periods","rounding_policy"))
+        require(data["rounding_policy"] == "cumulative_floor", "UNSUPPORTED_ROUNDING")
+        cost, residual = amount(data["cost"], True), amount(data["residual"], True)
+        n = data["periods"]
+        require(type(n) is int and 1 <= n <= MAX_ROWS, "INVALID_PERIOD_COUNT")
+        require(residual <= cost, "RESIDUAL_EXCEEDS_COST")
+        units = int((cost-residual).scaleb(scale))
+        periods, prior = [], 0
+        for i in range(1,n+1):
+            cumulative = units*i//n
+            charge = D(cumulative-prior).scaleb(-scale)
+            accumulated = D(cumulative).scaleb(-scale)
+            periods.append({"period":i,"charge":fmt(charge),
+                            "accumulated":fmt(accumulated),
+                            "closing_carrying_amount":fmt(cost-accumulated)})
+            prior = cumulative
+        out.update(status="COMPUTED", cost=fmt(cost), residual=fmt(residual),
+                   rounding_policy=data["rounding_policy"], periods=periods)
     else:
         raise ValueError("UNSUPPORTED_OPERATION")
     return out

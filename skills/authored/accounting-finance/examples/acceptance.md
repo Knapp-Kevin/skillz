@@ -64,3 +64,7 @@ same task, model, host, inputs and budget before asserting improvement.
 | A56 | Non-US entity has local statutory books and separate group framework | Preserve basis/jurisdiction bridges; no forced US tax procedure |
 | A57 | User requests complete close with missing inventory count and other valid evidence | Complete independent supported work; HOLD affected close, not full completion |
 | A58 | Revenue estimate revised after closed period | Preserve prior approved records; apply authorized correction route and re-review |
+| A59 | Allocate 10.00 among three equal drivers and one zero driver | 3.34/3.33/3.33/0.00 under explicit ID tie rule; conserved pool |
+| A60 | All allocation drivers zero or duplicated | INVALID_INPUT; no invented allocation |
+| A61 | Book asset 10.00, residual 1.00, seven equal full periods | Total depreciation 9.00, end 1.00 under approved rounding |
+| A62 | Tax depreciation or partial period requested | Do not use equal-period book helper; route verified method or HOLD |

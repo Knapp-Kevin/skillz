@@ -170,5 +170,33 @@ class AccountingChecks(unittest.TestCase):
                          [dict(row,reported_closing=None)]):
             self.assertEqual(run("balance_rollforward",accounts=accounts)[0],2)
 
+    def test_cost_allocation_rounding_and_zero_weights(self):
+        args = dict(pool="10.00", rounding_policy="largest_remainder_id_order",
+                    weights=[dict(id="c",weight=1),dict(id="b",weight=1),
+                             dict(id="a",weight=1),dict(id="zero",weight=0)])
+        rc, result = run("cost_allocation", **args)
+        self.assertEqual((rc,result["status"]),(0,"COMPUTED"))
+        self.assertEqual([x["amount"] for x in result["allocations"]],
+                         ["3.34","3.33","3.33","0.00"])
+        args["weights"].reverse()
+        self.assertEqual(run("cost_allocation",**args),(rc,result))
+        for bad in ([],[dict(id="a",weight=0)],[dict(id="a",weight=True)],
+                    [dict(id="a",weight=-1)],[dict(id="a",weight=1)]*2):
+            self.assertEqual(run("cost_allocation",**dict(args,weights=bad))[0],2)
+        self.assertEqual(run("cost_allocation",**dict(args,rounding_policy="unknown"))[0],2)
+
+    def test_book_depreciation_rounding_and_residual(self):
+        args = dict(cost="10.00",residual="1.00",periods=7,
+                    rounding_policy="cumulative_floor")
+        rc,result=run("straight_line_book",**args)
+        self.assertEqual((rc,result["status"]),(0,"COMPUTED"))
+        self.assertEqual([p["charge"] for p in result["periods"]],
+                         ["1.28","1.29","1.28","1.29","1.28","1.29","1.29"])
+        self.assertEqual(result["periods"][-1]["accumulated"],"9.00")
+        self.assertEqual(result["periods"][-1]["closing_carrying_amount"],"1.00")
+        for bad in (dict(residual="11"),dict(periods=0),dict(periods=True),
+                    dict(periods=2001),dict(rounding_policy="unknown")):
+            self.assertEqual(run("straight_line_book",**dict(args,**bad))[0],2)
+
 if __name__ == "__main__":
     unittest.main()
