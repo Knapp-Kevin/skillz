@@ -8,7 +8,7 @@ copyright_holder: Kevin Knapp
 local_path: skills/authored/accounting-finance/SKILL.md
 fingerprint_algorithm: git-blob-sha1
 content_blob_sha: 42a36c86ab0a108bae24d75ad8ee4570af5d650f
-complete_package_tree_sha: 652aac3b6340e36dc777d8eb27ffa9335378b5a4
+complete_package_tree_sha: b02d7c7aa3e77fee8715092779b2bcc8f45b54d8
 characterized_at: "2026-12-01"
 reviewed_at: "2026-12-01"
 verification_status: needs-re-review

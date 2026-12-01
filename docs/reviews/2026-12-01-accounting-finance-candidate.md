@@ -35,3 +35,8 @@ employment and information returns. No rates, form line maps or authority
 revision pinned for a particular taxpayer; each actual execution must verify
 its own period and jurisdiction. Existing arithmetic/test blobs unchanged.
 No new local test execution claimed. Prior package tree above is historical.
+
+Corrective review: successor package tree b02d7c7aa3e77fee8715092779b2bcc8f45b54d8. Separate missing
+permission from unsupported form, distinguish citizenship and residence,
+and allow authorized limited-draft review without implying filing readiness.
+21 source-anchored cases, all DESIGNED_NOT_RUN. No helper bytes changed.

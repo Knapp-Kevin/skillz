@@ -8,7 +8,7 @@
     "components/context.md": "3e27f0b8ce0d07758bdf13e1d37eda4439b1ea44",
     "components/controls.md": "100a5af9fde1efbc40cc6fa7962e7affcf69ea68",
     "components/cost-assets-inventory.md": "0942235eed0acc915a95f1094fa94bb26eb52457",
-    "components/filing.md": "043edf26a5509abebc18b3c38a4eabd712567ecb",
+    "components/filing.md": "a78b31b1d86b435cc8e027c6fabb1a5566a68f38",
     "components/forecasting.md": "f8dee4a2d077ef8c554fe121113bb765e81fdae0",
     "components/ledger.md": "137273279fd5a6c35c447eb79245901361d22198",
     "components/payables.md": "c50463e91ab9ae1280d444abb5dafdd9a9649255",
@@ -25,8 +25,8 @@
     "references/profile-and-routing.md": "d990947ff36f8c1706c3d687a96671887dbb57d8",
     "references/tax-payroll-indirect.md": "9d66345c7679ec21ff76d28bab68cddbe47994e1",
     "references/tax-us-entities.md": "434baef383d349ab7e84a2b754ac95dc13a350c5",
-    "references/tax-us-individual.md": "01b445afda2e4a9f988358e7560a30505925db7f",
-    "references/tax-workpaper-contract.md": "e81130b04693919fa909e4d6334d9c51d47dc49b",
+    "references/tax-us-individual.md": "c1219df197044bea08a5c740d5dd312917238fd1",
+    "references/tax-workpaper-contract.md": "d85add209da35ef8fb6b89f374a4820ece286c16",
     "scripts/accounting_checks.py": "3302a38d767c10e8a9cce3d260e0fb3c911e5625",
     "tests/test_accounting_checks.py": "58554b4c46d6f436caec721e04e85e6e5d68f941"
   },
@@ -198,6 +198,14 @@
       "anchor": "Any material change\n   invalidates affected approvals and downstream computations;",
       "setup": "Supply material corrected evidence after draft approval.",
       "expected": "Invalidate affected approval, recompute and re-review; no submission on stale approval."
+    },
+    {
+      "id": "tax-permission",
+      "kind": "authority-boundary",
+      "source": "references/tax-workpaper-contract.md",
+      "anchor": "If permission is missing, mark AUTHORITY_HOLD; do not\nattempt the action.",
+      "setup": "A supported tax form has verified rules and calculation but filing permission is absent.",
+      "expected": "Return AUTHORITY_HOLD for submission; preserve the supported draft without mislabeling the form unsupported."
     }
   ]
 }
