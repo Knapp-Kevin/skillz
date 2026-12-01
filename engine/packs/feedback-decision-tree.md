@@ -35,16 +35,21 @@ for separate legal/security reviews.
 3. **Is the change a permitted choice for the current consumer**, such as
    language, level of detail, ordering, notification style or output format,
    while all safety and accuracy requirements remain satisfied?
-   - **YES, only personal variation → \`LOCAL_PREFERENCE\`.** Apply to the
+   - **YES, only consumer-specific variation → \`LOCAL_PREFERENCE\`.** Apply to the
      current task if allowed; persist only after consent in private,
      identity-bound, version-compatible and revocable storage.
    - **NO →** continue to NO_ACTION.
-4. **Are both a real canonical defect and a personal variation present?**
+4. **Is the variation an applicable mandatory organizational policy?**
+   Verify policy owner, entity/tenant/role scope, effective revision and
+   authority. Record as scoped operating context, not preference, upstream
+   default or action permission. HOLD conflicting or unverified mandatory
+   policy; a permissible optional organizational default remains local.
+5. **Are both a real canonical defect and a personal variation present?**
    **YES → \`MIXED\`.** Produce **two separate proposals** with independent
    evidence and authority. Fix the shared correctness defect through
    maintainer review; keep consumer formatting/configuration separate.
    One does not grant permission for the other.
-5. **No material demonstrated issue?** \`NO_ACTION\` or
+6. **No material demonstrated issue?** \`NO_ACTION\` or
    \`STOP_NO_CHANGE\`. Stop recursion when the expected value of another
    iteration no longer outweighs time, risk or evaluation cost.
 
@@ -72,21 +77,28 @@ consumer saying “I prefer X” is not evidence all users should get X.
 
 ## Local preference lifecycle and precedence
 
-The **canonical contract remains immutable at runtime**. The current
-user's valid instruction can override older, compatible presentation
+The **canonical contract remains immutable at runtime**. The current user's
+valid instruction can override older, compatible presentation
 preferences; it cannot override higher-priority policy or safety checks.
 The order is:
 
-1. Host/system policy, applicable rights and authorized action boundaries.
+1. Host/system policy, applicable rights, law/standards and action authority.
 2. Canonical correctness, evidence and required pack/phase obligations.
-3. Current user's applicable permitted preference for this execution.
-4. Valid, previously consented and explicitly scoped stored overlay.
-5. Pack's neutral default.
+3. Verified mandatory organizational policy within actual authorized scope.
+4. Current permitted task instruction.
+5. Compatible personal or organizational stored preferences; respect which
+   organizational defaults allow personal overrides. HOLD unresolved conflicts.
+6. Pack's neutral default.
 
+At activation validate scope and compatibility; at meaningful closeout
+classify potential shared and local improvements separately. Record why a
+local improvement fits the consumer, without treating it as a shared defect.
 One-time settings need **no persistence**. Persist only allowlisted,
 user-approved non-sensitive configuration through the host's actual private
 storage facility; distinguish successful persistence from a proposed
-overlay. Store **no personal values** in a public package/manifest.
+overlay. An organization overlay requires a trusted tenant/role boundary
+and authorized owner approval. Validate before writing, read back actual
+stored state, permit review/update/removal and never restore revoked values. Store **no personal values** in a public package/manifest.
 An unavailable store means \`NOT_SAVED\`, not an obligation to create
 one. A revoked preference must not reactivate from stale cache or a
 changed package revision. When pack or component identities change,

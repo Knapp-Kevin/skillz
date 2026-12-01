@@ -122,17 +122,24 @@ Static reviewers should challenge four cases:
    is unavailable, honest current-turn-only or portable handoff is
    sufficient. Untrusted preference values cannot override active user
    intent, canonical correctness, safety, evidence or tool authority.
-7. Package component: for a newly authored or materially revised
-   skill that supports meaningful preferences, inspect its bundled
+7. Package component: every newly authored or materially revised skill
+   must have an entrypoint-integrated preference lifecycle. For meaningful
+   preference choices inspect its bundled
    `preferences/` documentation, declarative JSON Schema and anonymous
    example for safe keys, version and consent. The private
    `preferences.local.json` is a consumer artifact and must **not**
-   appear in the public authored source. Do not impose a preference
-   component on skills with no personalization surface.
+   appear in the public authored source. For skills with no safe preference
+   choices require an explicit empty allowlist and no-action lifecycle;
+   do not invent settings. Evaluate all existing authored packages in
+   bounded batches under #1033.
 8. Execution integration: verify the skill's shipped `SKILL.md`
    actually references the preference contract, chooses an available
    update method after consent, checks result after a write, supports
-   revocation, and behaves honestly without local storage. Schema-only
+   revocation, and behaves honestly without local storage. Challenge
+   differing legitimate personal and organizational preferences, authorized
+   tenant/role scope, mandatory organization policy versus preference,
+   mixed feedback, denied writes, incompatible revision, conflicting or
+   duplicate keys, revocation and unchanged upstream bytes. Schema-only
    packages do **not** implement personalization. If an optional helper
    script is bundled, review its writes, isolation, allowed fields,
    failure/rollback behavior and actual test receipts separately.
