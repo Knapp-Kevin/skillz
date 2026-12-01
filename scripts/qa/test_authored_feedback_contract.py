@@ -177,6 +177,18 @@ class FeedbackContractTests(unittest.TestCase):
         for p in packages():
             self.assertIn('- "' + p.name + '"', text)
 
+    def test_optional_outcome_form_keeps_reports_unverified_and_private(self):
+        outcome = (TEMPLATE.parent / "agent-skill-outcome.yml").read_text(encoding="utf-8")
+        for fragment in ("OPTIONAL PUBLIC", "unverified claims, not certification",
+                         "I have authorization to post publicly",
+                         "GitHub shows the posting", "private preferences",
+                         "successful-outcome", "generalizable-improvement-suggestion",
+                         "professional-observation-claim", "professional-review-claim"):
+            self.assertIn(fragment, outcome)
+        self.assertNotRegex(outcome, r"(?m)^\s*- type: (input|textarea)\s*$")
+        for package in packages():
+            self.assertIn('- "' + package.name + '"', outcome)
+
     def test_no_mandatory_or_invisible_submission_contract(self):
         for p in packages():
             footer = (p / "SKILL.md").read_text(encoding="utf-8").split(HEADING, 1)[1]

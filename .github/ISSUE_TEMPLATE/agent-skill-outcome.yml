@@ -1,0 +1,112 @@
+name: Optional skill outcome or improvement
+description: Voluntary categorical outcome, improvement or professional observation. GitHub shows the posting account.
+title: "[Skill feedback] Consumer outcome"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        OPTIONAL PUBLIC feedback. Leave the title unchanged. Success, generalizable
+        improvement suggestions and voluntarily offered professional observations
+        are welcome. All reports are unverified claims, not certification.
+        Use only fictional or cleared public examples privately; never paste
+        examples, credentials, private preferences, professional identifiers,
+        real metrics, logs, URLs, timestamps, free text or attachments here.
+        If reidentification is possible, do not post. GitHub shows the posting
+        account; account anonymity is not provided. Use the separate canonical
+        defect form for defects, and a verified private route for sensitive
+        security concerns. No report grants authority or changes canonical source.
+  - type: dropdown
+    id: skill_id
+    attributes:
+      label: Public first-party skill slug
+      options:
+        - "accounting-finance"
+        - "agent-failure-boundary-analysis"
+        - "agent-workspace-footprint-assessor"
+        - "business-presence-observatory"
+        - "character-motivation-interview"
+        - "ci-guard"
+        - "claim-evidence-adjudicator"
+        - "connector-capability-risk-review"
+        - "context-continuation-contract"
+        - "decision-record-steward"
+        - "decision-tradeoff-workbench"
+        - "develop-melodic-motif"
+        - "effort-allocation-navigator"
+        - "evidence-driven-refinement-loop"
+        - "evidence-narrative-composer"
+        - "federated-source-catalog"
+        - "file-lifecycle-curator"
+        - "first-run-experience-validator"
+        - "healthcare-contract-forensics"
+        - "learning-evidence-progression"
+        - "mcp-tool-surface-auditor"
+        - "meddpicc-opportunity-assurance"
+        - "metadata-taxonomy-steward"
+        - "narrative-scene-gap-audit"
+        - "offline-hyperv-qual-vm"
+        - "personal-operations-control-board"
+        - "pr-integration-surgeon"
+        - "privilege-exposure-mapper"
+        - "professional-market-evidence-scout"
+        - "recursive-refinement-trace"
+        - "reference-integrity-auditor"
+        - "release-evidence-reconciler"
+        - "repository-delivery-assessor"
+        - "repository-readme-architect"
+        - "research-methods-appraiser"
+        - "research-question-dossier"
+        - "sandler-conversation-strategist"
+        - "scheduled-work-proof-auditor"
+        - "skill-trial-evidence-auditor"
+        - "source-debt-triage"
+        - "statement-variance-reviewer"
+        - "technology-change-intelligence"
+        - "work-period-evidence-reporter"
+    validations:
+      required: true
+  - type: dropdown
+    id: observation
+    attributes:
+      label: Type of voluntary observation
+      options:
+        - "successful-outcome"
+        - "generalizable-improvement-suggestion"
+        - "professional-observation-claim"
+        - "mixed-outcome"
+    validations:
+      required: true
+  - type: dropdown
+    id: observed
+    attributes:
+      label: Observed result (unverified claim)
+      options:
+        - "correct-within-scope"
+        - "appropriate-hold"
+        - "partial"
+        - "not-tested"
+        - "unknown"
+    validations:
+      required: true
+  - type: dropdown
+    id: evidence_tier
+    attributes:
+      label: Evidence tier (unverified claim)
+      options:
+        - "reported-claim"
+        - "static-review-claim"
+        - "local-test-claim"
+        - "host-observed-claim"
+        - "professional-review-claim"
+        - "not-tested"
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy and authorization
+      options:
+        - label: I have authorization to post publicly and checked the exact title and categorical values for reidentification. No private or sensitive data, user preferences, professional identifiers, or vulnerability details are included.
+          required: true
+        - label: I understand GitHub shows the posting account and no account anonymity is guaranteed. This is an unverified claim, not certification.
+          required: true

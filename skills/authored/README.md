@@ -16,6 +16,15 @@ An agent may prepare a **categorical, source-blind** canonical defect report onl
 a copyable issue draft or simply skip it. The skill still works completely
 offline. **Nothing is automatically reported, and feedback is never required.**
 
+We also welcome voluntary successful-use reports, generalizable improvement
+suggestions and professional observations through the
+[optional outcome feedback form](https://github.com/Knapp-Kevin/skillz/issues/new?template=agent-skill-outcome.yml). Such reports are unverified
+claims until reviewed; no professional validation is required to publish a
+passive authored skill, and no professional certification is implied.
+New or meaningfully revised packages include this direct route; existing
+packages retain their defect route while the additional link is adopted in
+bounded batches. The same privacy and explicit posting consent apply.
+
 These skills also carry **multi-turn continuity guidance**: a follow-up
 continues the current task unless the user changes objectives, with completed
 work, outstanding evidence, safety requirements and the next acceptance step

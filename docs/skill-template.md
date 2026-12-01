@@ -319,6 +319,27 @@ feedback splits these streams; public source cannot contain personal
 overlay values. Neither a recursive loop nor a package edit grants
 new privileges, automatic publication or a mandatory release bump.
 
+## Voluntary consumer feedback and professional evidence
+
+In the standalone optional feedback section, encourage a useful report
+when a consumer observes a generalizable defect, successful outcome,
+improvement opportunity, or professional observation. Keep the existing
+[canonical defect form](https://github.com/Knapp-Kevin/skillz/issues/new?template=agent-skill-feedback.yml)
+and include the [outcome form](https://github.com/Knapp-Kevin/skillz/issues/new?template=agent-skill-outcome.yml). A report is optional and never a
+completion gate. With explicit approval of exact public content and account
+exposure, the agent may create the issue using the available authorized host
+interface; otherwise offer a local draft/link or skip. Categorical data only;
+no private preferences, credentials, identifiable evidence, free-text
+reproducers, or unrequested reporting. Preserve source-blind screening and
+separate personal adaptation from canonical improvement.
+
+Do not seek professional validation as a requirement for passive skill
+admission. Welcome it if independently volunteered; record its exact
+reviewed scope, fingerprint and evidence only after verification. A claim
+of professional expertise is not certification. Actual consequential
+engagements retain their applicable law, authority and qualified review
+requirements. No professional or native-use certification without evidence.
+
 ## Conservative version and publication discipline
 
 A package's **version is a deliberate release identity**, not a counter for
