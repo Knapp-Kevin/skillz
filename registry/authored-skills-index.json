@@ -1454,9 +1454,9 @@
       "license_verified_at": "2026-12-01",
       "provenance_path": "registry/skills/local-skills/accounting-finance.yaml",
       "verification_path": "registry/verification/local-skills/accounting-finance.yaml",
-      "skill_blob_sha": "0d86024738b258f1450ad46e87ca85c8f318418a",
-      "package_tree_sha": "3d7b94116e3a8be9a4495ea37d80de99135af529",
-      "package_file_count": 29,
+      "skill_blob_sha": "10a716cc77a3c7672ac0b3e60009c8bf3bffbacd",
+      "package_tree_sha": "7ce0dc0cbf138f76657cd14f0ed51f833e3857e2",
+      "package_file_count": 32,
       "review_status": "needs-re-review",
       "review_score": "NOT_ASSESSED_UPDATED_SOURCE",
       "behavioral_validation": "not-run",
@@ -1470,7 +1470,7 @@
         "finance/budgeting",
         "finance/financial-literacy"
       ],
-      "review_note": "Qualification candidate. Predecessor exact-head engine job passed all 18 CLI methods in one run, pack checker and host matrix (zero unexpected holds); unchanged helper/test blobs. Corrected two feedback contract failures (disclosure formatting and form option), full successor qualification pending. Independent whole-package rights and native/professional outcome review remain outstanding."
+      "review_note": "Staged successor, not active review candidate. Added local preference lifecycle per #1033; exact successor semantic/rights/host checks not run. Previous package evidence historical; helper/test unchanged."
     }
   ]
 }

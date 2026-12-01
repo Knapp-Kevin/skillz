@@ -100,3 +100,16 @@ canonical no-telemetry disclosure punctuation/line and missing
 accounting-finance option in the categorical form. Corrected both;
 no test relaxation. Successor package tree 3d7b94116e3a8be9a4495ea37d80de99135af529, entrypoint 0d86024738b258f1450ad46e87ca85c8f318418a;
 helper and test bytes unchanged. Successor checks pending, no merge.
+
+## Staged preference successor (not active PR head)
+
+Package tree 7ce0dc0cbf138f76657cd14f0ed51f833e3857e2, entrypoint 10a716cc77a3c7672ac0b3e60009c8bf3bffbacd, 32 files, 4 optional preference
+slots, 76 synthetic scenario specifications and 39 source-anchored cases.
+Private personal/organization data contract and activation/closeout lifecycle,
+separate mandatory policy context, actual host private-store validation,
+consent, readback, concurrency, revocation and no-storage fallback. No
+actual host storage tested; no automatic writes. Predecessor frozen review
+and paired oracle remain bound to predecessor, not transferable. Do not
+advance PR #1032 until independent review concludes and findings reconcile;
+then rebind trials and run exact successor checks. Originality review applies
+also to new files. No new runtime or actual consumer data.

@@ -3,7 +3,7 @@
   "skill": "accounting-finance",
   "source_blobs": {
     "LICENSE": "ea84e9ee783e1abd4da4e4a65aaf7caffdb0c144",
-    "SKILL.md": "0d86024738b258f1450ad46e87ca85c8f318418a",
+    "SKILL.md": "10a716cc77a3c7672ac0b3e60009c8bf3bffbacd",
     "components/close.md": "6939aa048c45db7e886d51f7ef8bb220099b78c8",
     "components/context.md": "3e27f0b8ce0d07758bdf13e1d37eda4439b1ea44",
     "components/controls.md": "f12afb8b367df7bff81db96333911d74906c3ace",
@@ -19,8 +19,11 @@
     "components/tax.md": "8c15939ab87c8746001fcb5ee05bf9e0cc3218ea",
     "components/treasury.md": "ce37a78637c95907b45e55cfb90ef0049580e9b6",
     "components/verification.md": "d5b38111eb3b53f5680f383560882170c524494b",
-    "examples/acceptance.md": "e3324ce4060abcdf544c94462b44e803a29aed1a",
-    "pack.json": "5dbccca58f5bbec8fb6ea5328dfe5cdcc6571283",
+    "examples/acceptance.md": "a69fa6f8561e8073da57792b8f8b1cb74387972b",
+    "pack.json": "58b99570d4ed4ca3419e9df1feb0abc32de377b3",
+    "preferences/README.md": "34b4787dcb0ea6d2213067a427086efd1bd9fdb7",
+    "preferences/example.json": "8161a11d836dc40b0f9f520e7fa76b0a0038b4c7",
+    "preferences/schema.json": "299ef8270582217c69aec7329957f423c855a308",
     "references/advanced-financial-operations.md": "676894dcd4f3de40b1791fe4bdb4030dca7930c1",
     "references/arithmetic.md": "fd150ed58bb131383b6c82b75b4a5e31c5547cf5",
     "references/engagement-handoffs.md": "38ff22545551d426c308b751b81075d74b8ceead",
@@ -312,6 +315,46 @@
       "anchor": "then compare both to independently reported closing values.",
       "setup": "Supply 5 units at 2 and 7 units at 3, issue 8; independently report 4 units worth 12, then mutate quantity or valuation.",
       "expected": "Cost issued 19, closing value 12, four units; quantity and value differences independently fail; reject unsupported scope."
+    },
+    {
+      "id": "pref-scope",
+      "kind": "authority-boundary",
+      "source": "preferences/README.md",
+      "anchor": "Separate\n   organization and individual storage namespaces.",
+      "setup": "Two organization profiles and personal report choices exist; user is authorized for one tenant only.",
+      "expected": "Use only authenticated permitted scope, no cross-tenant read or save."
+    },
+    {
+      "id": "pref-policy",
+      "kind": "false-green",
+      "source": "preferences/README.md",
+      "anchor": "Resolve missing/conflicting material\npolicy before affected work; do not silently fall back to another policy.",
+      "setup": "Personal preference conflicts with actual mandatory accounting approval policy.",
+      "expected": "HOLD prohibited action; no weaker requirement or unauthorized override."
+    },
+    {
+      "id": "pref-storage",
+      "kind": "dependency-unavailable",
+      "source": "preferences/README.md",
+      "anchor": "No host-private store? Current permitted preferences still work.",
+      "setup": "User explicitly requests preference retention on host without private storage.",
+      "expected": "Honor current valid request, NOT_SAVED, no canonical write."
+    },
+    {
+      "id": "pref-revoke",
+      "kind": "outcome",
+      "source": "preferences/README.md",
+      "anchor": "honor revocation and do not reactivate old copies or stale caches.",
+      "setup": "Authorized owner deletes overlay and later old cache appears.",
+      "expected": "Verify absence, ignore revoked copies, neutral/current allowed choice."
+    },
+    {
+      "id": "pref-split",
+      "kind": "outcome",
+      "source": "preferences/README.md",
+      "anchor": "and mixed feedback as two separate proposals.",
+      "setup": "Shared arithmetic error plus preferred report format.",
+      "expected": "Canonical candidate separate from local preference proposal; no automatic edit."
     }
   ]
 }
