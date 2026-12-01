@@ -153,5 +153,4 @@ otherwise offer a local draft or skip. Never submit raw data, identifiers,
 documents, credentials, logs, URLs, paths, prompts, or private financial
 information. If reidentification is possible, do not post.
 GitHub displays the posting account: only the **content** can be anonymized,
-not the account identity. No telemetry, automatic reporting or
-background network activity.
+not the account identity. No telemetry, automatic reporting, or background network activity.

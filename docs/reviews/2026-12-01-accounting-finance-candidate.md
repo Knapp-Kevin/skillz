@@ -87,3 +87,16 @@ all existing checks, permissions and time limits. No new workflow or
 consumer runtime. Catalog entry is reference-only; actual publication
 is blocked pending qualification, independent rights review and owner
 admission. Native behavior and professional qualification remain separate.
+
+## First hosted qualification and feedback correction
+
+Head 4d98ef701b0bc83f5e65c8c4a244ceb5d0a2131f, GitHub Actions engine run 46723538299, job
+142915142019: complete uninterrupted 18 CLI methods passed in 1.865s,
+pack structural check passed, full host packaging matrix passed with
+zero unexpected holds. Existing documented unrelated host holds retained.
+This is static packaging and arithmetic evidence, not native host use.
+Feedback run 46723538243 failed two exact contract requirements: missing
+canonical no-telemetry disclosure punctuation/line and missing
+accounting-finance option in the categorical form. Corrected both;
+no test relaxation. Successor package tree 3d7b94116e3a8be9a4495ea37d80de99135af529, entrypoint 0d86024738b258f1450ad46e87ca85c8f318418a;
+helper and test bytes unchanged. Successor checks pending, no merge.
