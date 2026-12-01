@@ -45,3 +45,9 @@ explicit residual-unit policy, or equal full-period straight-line book
 schedules with approved residual and rounding. Verify total pool and final
 carrying amount; use a different verified calculator for other methods,
 partial periods, policy changes and tax depreciation.
+
+The optional [periodic FIFO check](../references/arithmetic.md) supports
+one homogeneous item with independently verified chronological integer-unit
+cost layers and approved FIFO method. Use only for the stated narrow scope;
+verify opening/receipts, issues and closing count independently, and use
+an appropriate verified alternative for other methods or complex events.

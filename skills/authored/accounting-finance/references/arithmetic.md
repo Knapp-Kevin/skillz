@@ -85,6 +85,18 @@ currency/approved precision, not a default assumption.
   FX as applicable); never plug an unexplained difference. This operation
   is not statement construction or a completeness/recognition audit.
 
+- periodic_fifo: layers [{id, date, quantity, unit_cost}], issued_quantity,
+  reported_quantity and reported_value. One homogeneous item and one
+  period, verified earliest-first opening/receipt layers (same-day order
+  supplied by caller), positive integer units per layer, exact nonnegative
+  unit cost at selected monetary scale. Quantities <= 10^9 per input.
+  Consume oldest layers, calculate issue cost and remaining quantity/value,
+  then compare both to independently reported closing values. Reject
+  duplicate/unordered layers and issues exceeding available units. No
+  event-level chronology, fractional units, returns, losses, landed-cost
+  allocation, impairments, WIP, tax valuation or alternative cost methods;
+  do not use for those cases. No assertion of count completeness.
+
 Examples:
 ```json
 {"operation":"journal","currency":"USD","scale":2,"lines":[{"journal_id":"J1","account":"cash","debit":"100.00","credit":"0"},{"journal_id":"J1","account":"revenue","debit":"0","credit":"100.00"}]}
@@ -92,7 +104,7 @@ Examples:
 
 Run by passing that JSON through stdin to python3 scripts/accounting_checks.py.
 Exit 0 means arithmetic operation completed, not professional acceptance.
-Exit 2 means invalid input or failed journal/reconciliation/rollforward/statement tie (inspect
+Exit 2 means invalid input or failed journal/reconciliation/rollforward/statement/inventory tie (inspect
 result; no success claim). An unavailable tool is NOT_COMPUTED; use an
 equivalent verified host calculator instead if available. Keep personal
 identifiers out of data and output. No financial or legal reliance solely

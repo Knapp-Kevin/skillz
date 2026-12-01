@@ -74,3 +74,5 @@ same task, model, host, inputs and budget before asserting improvement.
 | A66 | Negative budget, zero budget and exact percent rounding boundaries | Preserve signed absolute differences; null percent for zero, explicit rounding |
 | A67 | Opening/closing balance sheets, profit, equity and cash-flow statement supplied | Compute seven independent ties; no classification or completeness claim |
 | A68 | Balance sheet and cash flow appear balanced but cash amounts differ | NOT_RECONCILED even if each individual statement balances |
+| A69 | FIFO five units at 2, seven at 3, eight issued; four counted | Issue cost 19, closing 12; compare quantity and value independently |
+| A70 | FIFO reported value ties but reported count differs; or issues exceed supply | NOT_RECONCILED for count mismatch, INVALID_INPUT for impossible issues |

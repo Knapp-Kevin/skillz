@@ -284,6 +284,42 @@ def evaluate(data):
         out.update(status="ARITHMETIC_TIED" if all(v == 0 for v in checks.values()) else "NOT_RECONCILED",
                    computed_profit=fmt(profit), cash_change=fmt(cash_change),
                    differences={k:fmt(v) for k,v in checks.items()})
+    elif op == "periodic_fifo":
+        shape(data, base + ("layers","issued_quantity","reported_quantity","reported_value"))
+        def quantity(value):
+            require(type(value) is int and 0 <= value <= 10**9, "INVALID_QUANTITY")
+            return value
+        issued = quantity(data["issued_quantity"])
+        reported_qty = quantity(data["reported_quantity"])
+        reported_value = amount(data["reported_value"], True)
+        remaining, seen, prior_date = issued, set(), None
+        available_qty, available_value, cost_issued = 0, D(0), D(0)
+        closing_layers = []
+        for row in rows(data["layers"], True):
+            shape(row, ("id","date","quantity","unit_cost"))
+            key, day = identifier(row["id"]), date(row["date"])
+            require(key not in seen and (prior_date is None or day >= prior_date),
+                    "DUPLICATE_OR_UNORDERED_LAYER")
+            seen.add(key)
+            prior_date = day
+            qty, cost = quantity(row["quantity"]), amount(row["unit_cost"], True)
+            require(qty > 0, "EMPTY_LAYER")
+            available_qty += qty
+            available_value += qty*cost
+            take = min(remaining, qty)
+            remaining -= take
+            cost_issued += take*cost
+            if qty > take:
+                closing_layers.append({"id":key,"quantity":qty-take,"unit_cost":fmt(cost),
+                                       "value":fmt((qty-take)*cost)})
+        require(remaining == 0, "ISSUES_EXCEED_AVAILABLE")
+        close_qty, close_value = available_qty-issued, available_value-cost_issued
+        qty_diff, value_diff = close_qty-reported_qty, close_value-reported_value
+        out.update(status="ARITHMETIC_TIED" if qty_diff == 0 and value_diff == 0 else "NOT_RECONCILED",
+                   available_quantity=available_qty,available_value=fmt(available_value),
+                   cost_issued=fmt(cost_issued),closing_quantity=close_qty,
+                   closing_value=fmt(close_value),quantity_difference=qty_diff,
+                   value_difference=fmt(value_diff),closing_layers=closing_layers)
     else:
         raise ValueError("UNSUPPORTED_OPERATION")
     return out

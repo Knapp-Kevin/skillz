@@ -245,5 +245,26 @@ class AccountingChecks(unittest.TestCase):
         self.assertEqual(run("statement_ties",**dict(args,cash_flows={}))[1]["status"],
                          "INVALID_INPUT")
 
+    def test_periodic_fifo_quantity_and_value_tie(self):
+        layers=[dict(id="old",date="2026-01-01",quantity=5,unit_cost="2.00"),
+                dict(id="new",date="2026-01-02",quantity=7,unit_cost="3.00")]
+        args=dict(layers=layers,issued_quantity=8,reported_quantity=4,reported_value="12")
+        rc,result=run("periodic_fifo",**args)
+        self.assertEqual((rc,result["status"]),(0,"ARITHMETIC_TIED"))
+        self.assertEqual(result["cost_issued"],"19.00")
+        self.assertEqual(result["closing_layers"],[dict(id="new",quantity=4,
+                                                      unit_cost="3.00",value="12.00")])
+        rc,result=run("periodic_fifo",**dict(args,reported_quantity=5))
+        self.assertEqual((rc,result["quantity_difference"],result["value_difference"]),
+                         (2,-1,"0.00"))
+        self.assertEqual(run("periodic_fifo",**dict(args,reported_value="13"))[0],2)
+        for bad in (dict(issued_quantity=13),dict(issued_quantity=True),
+                    dict(layers=list(reversed(layers))),dict(layers=[layers[0]]*2),
+                    dict(layers=[dict(layers[0],quantity=0)])):
+            self.assertEqual(run("periodic_fifo",**dict(args,**bad))[0],2)
+        rc,result=run("periodic_fifo",**dict(args,issued_quantity=12,
+                                            reported_quantity=0,reported_value="0"))
+        self.assertEqual((rc,result["closing_layers"]),(0,[]))
+
 if __name__ == "__main__":
     unittest.main()
