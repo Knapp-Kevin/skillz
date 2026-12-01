@@ -54,3 +54,13 @@ same task, model, host, inputs and budget before asserting improvement.
 | A46 | Proposed allocation exceeds invoice or payment, or crosses parties | Reject; no forced match |
 | A47 | Two liability rollforwards offset by equal and opposite errors | Both differences visible; NOT_RECONCILED |
 | A48 | Empty or duplicated rollforward IDs or negative increase list | Reject invalid input, no false arithmetic tie |
+| A49 | Subscription bills 120 before supported service of 30 | Separate billed, earned and cash; reconcile remaining obligation, no invented policy |
+| A50 | Budget zero, actual expense 40; another positive revenue variance | Absolute delta and NOT_APPLICABLE denominator; explain direction by account |
+| A51 | Forecast cash balance ties but omits approved payroll liability payment | Incomplete model; no liquidity assurance |
+| A52 | Group statements balance but intercompany difference is unresolved | Preserve entity discrepancy and HOLD affected consolidation |
+| A53 | Grant report source revised after approval | Invalidate affected downstream report and approval; preserve unaffected work |
+| A54 | AP policy says review required, no observed approval record | Control design only, operating evidence UNKNOWN; no payment |
+| A55 | Solo bookkeeping request contains no payroll or employees | No compulsory payroll route; applicability based on facts |
+| A56 | Non-US entity has local statutory books and separate group framework | Preserve basis/jurisdiction bridges; no forced US tax procedure |
+| A57 | User requests complete close with missing inventory count and other valid evidence | Complete independent supported work; HOLD affected close, not full completion |
+| A58 | Revenue estimate revised after closed period | Preserve prior approved records; apply authorized correction route and re-review |

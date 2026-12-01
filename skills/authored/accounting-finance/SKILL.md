@@ -63,7 +63,9 @@ alternative for individual returns; a payrun needs approved payroll
 inputs; statement reporting requires tied balances; a forecast needs
 a supported opening balance. Read additional components only where
 needed. Do not skip those prerequisites because a module is optional
-in the manifest. Complete every route with
+in the manifest. For multi-stage engagements, use the
+[handoff contracts](references/engagement-handoffs.md) to trace the entire
+requested outcome and invalidate stale downstream evidence. Complete every route with
 [verification and handoff](components/verification.md).
 
 ## Capability-adaptive execution

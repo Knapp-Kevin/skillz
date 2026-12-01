@@ -33,7 +33,9 @@
     "references/tax-workpaper-contract.md",
     "references/tax-us-individual.md",
     "references/tax-us-entities.md",
-    "references/tax-payroll-indirect.md"
+    "references/tax-payroll-indirect.md",
+    "references/advanced-financial-operations.md",
+    "references/engagement-handoffs.md"
   ],
   "modules": [
     {

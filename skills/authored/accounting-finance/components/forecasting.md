@@ -31,3 +31,7 @@ assumptions, risk and reconciliation to actuals.
    investments, financing, transfers, collections or payments. When
    data or executable calculator unavailable, deliver model spec and
    explicit missing inputs; no unverified numeric outcome.
+
+For approved budget versions, signed variance, unit economics and linked
+balance sheet, income and cash models, use
+[advanced financial operations](../references/advanced-financial-operations.md).

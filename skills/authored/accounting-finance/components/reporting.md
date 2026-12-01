@@ -38,3 +38,8 @@ worklist, variance explanation and audit evidence index.
    or assert compliance merely from statement balance.
 7. Deliver statements, mapping/tie-out, disclosure and exception register,
    approval state and unresolved required professional review.
+
+Use [advanced financial operations](../references/advanced-financial-operations.md)
+for integrated statement tie-outs and risk/control workpapers; use the
+[handoff contracts](../references/engagement-handoffs.md) when report
+inputs span several accounting processes.

@@ -34,3 +34,7 @@ register, proposed journal batch, trial balance bridge and exceptions.
    permissions, exact approved batch, duplicate keys and readback;
    preserve original and use corrective/reversing entries as permitted.
    Without approval or actual access, deliver import draft, not POSTED.
+
+For contract recognition, billing and earned-revenue bridges, use the
+[advanced financial operations](../references/advanced-financial-operations.md)
+reference. Do not derive recognized revenue solely from cash or invoices.

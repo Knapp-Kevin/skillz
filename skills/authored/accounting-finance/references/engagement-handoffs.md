@@ -1,0 +1,46 @@
+# End-to-end engagement and handoff contracts
+
+Use this reference for multi-stage tasks only; a narrow task can complete
+independently. Establish requested terminal outcome, authorized scope,
+selected route, and necessary upstream evidence. A handoff is a workpaper
+with entity, book/basis, period, currency, source revision, amounts and
+coverage, open exceptions, reviewer/approval status and downstream
+dependencies. Do not assume a module completed merely because its name
+appears in a plan.
+
+| Engagement | Required evidence path | Completion witness |
+|---|---|---|
+| Order-to-cash | Contract/delivery -> billing -> receipt allocation -> AR and GL -> bank/processor tie | Invoice and receipt residuals, unapplied cash, recognition and exceptions reconciled |
+| Procure-to-pay | Approved request/vendor -> PO or approved alternative -> receipt -> invoice -> AP and GL -> separately approved payment/reconciliation | Match result, payable bridge, unresolved accruals and actual payment state |
+| Payroll-to-close | Approved roster/time -> payroll calculation -> approval -> register/liabilities -> GL/bank -> employment reporting | Distinct gross/net and wage-base ties, liability balance and filing state |
+| Record-to-report | Source inventory -> balanced proposed postings -> subledger and account reconciliations -> adjustments -> trial balance -> statements and notes | Source coverage, supported balances, independent tie-outs and actual close/review state |
+| Plan-to-forecast | Reconciled opening actuals -> versioned budget/drivers -> scenario schedules -> integrated cash and statements | Actuals/forecast separation, linked cash rollforward, assumptions, sensitivities and gaps |
+| Books-to-tax | Approved books or justified direct-source route -> tax obligations -> rule register -> source/line map -> verified calculation -> review -> authorized filing channel | Supported draft/approved return state plus separately observed submission/acceptance/payment |
+| Grant/fund reporting | Award/donor terms -> restricted activity and cost allocations -> fund/GL tie -> required reports and tax obligations | Restricted balances and allocation basis, reporting exceptions, no unsupported exemption |
+| Multi-entity consolidation | Entity trial balances -> mapping and translations -> counterparty reconciliation -> elimination proposals -> group balances/disclosures | Per-entity bridge, translation evidence, unresolved reciprocal items, reviewed consolidation |
+
+## Cross-stage invalidation
+
+Bind each handoff to its actual inputs and approved policy revision. When
+a new transaction, corrected source, changed rate, revised policy, reopened
+period or changed ownership alters an upstream material fact, identify all
+affected downstream workpapers and approvals. Preserve unaffected results;
+recompute and re-review affected results, never silently carry old approval
+forward. A failed downstream handoff must not be treated as complete simply
+because the individual preceding component passed. Record which evidence
+is missing, stale or in conflict and the exact next step. Where the host
+cannot retrieve or verify a necessary artifact, issue a bounded HOLD and
+complete independent supported work. No autonomous posting, scheduling,
+filing, payment, or external disclosure.
+
+## Coverage and adaptability
+
+When the user asks for comprehensive service, enumerate the material
+processes and obligations for that entity, jurisdiction and period; record
+each as APPLICABLE, NOT_APPLICABLE_WITH_BASIS or UNKNOWN. Distinguish
+supported procedure, supported computation, actual observed execution,
+professional review and regulatory acceptance. Never equate route coverage
+to complete statutory or production coverage. Do not default to US rules,
+a corporate chart, an enterprise approval hierarchy, or a cash/accrual
+basis just because a profile resembles another customer. Use an alternative
+authorized process when it preserves the applicable controls and evidence.
