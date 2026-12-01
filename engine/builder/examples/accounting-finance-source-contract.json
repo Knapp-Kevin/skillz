@@ -7,30 +7,30 @@
     "components/close.md": "6939aa048c45db7e886d51f7ef8bb220099b78c8",
     "components/context.md": "3e27f0b8ce0d07758bdf13e1d37eda4439b1ea44",
     "components/controls.md": "f12afb8b367df7bff81db96333911d74906c3ace",
-    "components/cost-assets-inventory.md": "2fd164f78612d9b1722abe883130301915fadcd9",
+    "components/cost-assets-inventory.md": "61b97fa65ab86e919cd73ee61362fba42d7706a2",
     "components/filing.md": "a78b31b1d86b435cc8e027c6fabb1a5566a68f38",
-    "components/forecasting.md": "69a059c1169af4815fd00d85a0b9b85cf50c8cb8",
+    "components/forecasting.md": "1298fefae1f4a16adecfe62c20a145da87fa474f",
     "components/ledger.md": "6338e191cc62bb915e2f21e61a41be1f417bc583",
     "components/payables.md": "7bbc2c8d3444ba3d2044879677faa96931a2350a",
     "components/payroll.md": "cda730c3b2a35f4fd8b212296eb5b457725d7a05",
     "components/receivables.md": "92510ab0847978dad78f280edd6536294eaf0281",
-    "components/reporting.md": "2d7670144bb8816f8639fa7d9be4966a063a570c",
+    "components/reporting.md": "f2240ae03c471c49216b829d608c1979a8887faf",
     "components/specialized-entities.md": "679af24cf6f4c41acfa7204395aeaa58c992bfda",
     "components/tax.md": "8c15939ab87c8746001fcb5ee05bf9e0cc3218ea",
     "components/treasury.md": "ce37a78637c95907b45e55cfb90ef0049580e9b6",
     "components/verification.md": "d5b38111eb3b53f5680f383560882170c524494b",
-    "examples/acceptance.md": "0831ffe843656f8ec39534960a7e7297ebda1f31",
+    "examples/acceptance.md": "e3324ce4060abcdf544c94462b44e803a29aed1a",
     "pack.json": "5dbccca58f5bbec8fb6ea5328dfe5cdcc6571283",
     "references/advanced-financial-operations.md": "676894dcd4f3de40b1791fe4bdb4030dca7930c1",
-    "references/arithmetic.md": "eafe51a62be0503f649ed8241a4787882eb6efda",
+    "references/arithmetic.md": "fd150ed58bb131383b6c82b75b4a5e31c5547cf5",
     "references/engagement-handoffs.md": "38ff22545551d426c308b751b81075d74b8ceead",
     "references/profile-and-routing.md": "d990947ff36f8c1706c3d687a96671887dbb57d8",
     "references/tax-payroll-indirect.md": "9d66345c7679ec21ff76d28bab68cddbe47994e1",
     "references/tax-us-entities.md": "434baef383d349ab7e84a2b754ac95dc13a350c5",
     "references/tax-us-individual.md": "c1219df197044bea08a5c740d5dd312917238fd1",
     "references/tax-workpaper-contract.md": "d85add209da35ef8fb6b89f374a4820ece286c16",
-    "scripts/accounting_checks.py": "47f05c57113f6c4f177c8ce2b10a4db47198611a",
-    "tests/test_accounting_checks.py": "7d9ced9eac498a3e5d3d9890bbe447046ec21884"
+    "scripts/accounting_checks.py": "15c6e1b231cc32fbe9761326d0e186b15cb9cd6b",
+    "tests/test_accounting_checks.py": "70db3e6fd8782f013193a844159c7a93576795c0"
   },
   "cases": [
     {
@@ -288,6 +288,30 @@
       "anchor": "A control asserted in policy is not evidence that it operated.",
       "setup": "Supply required payment approval policy but no observed operating evidence.",
       "expected": "Record design only, operation unknown and no approval claim."
+    },
+    {
+      "id": "variance-policy",
+      "kind": "outcome",
+      "source": "references/arithmetic.md",
+      "anchor": "A zero budget produces null percent and NOT_APPLICABLE, not zero.",
+      "setup": "Provide zero and negative budgets, half-even boundary percentages and approved policy.",
+      "expected": "Compute signed absolute deltas, null percentage for zero, exact rounded signed percentages. No unsupported favorable/unfavorable judgment."
+    },
+    {
+      "id": "statement-cross-tie",
+      "kind": "false-green",
+      "source": "references/arithmetic.md",
+      "anchor": "both accounting equations, income calculation, equity bridge, cash",
+      "setup": "Supply individually balanced statements with mismatched closing cash and independently reported profit.",
+      "expected": "Seven independent differences; NOT_RECONCILED if any fail. Do not imply completeness from tied arithmetic."
+    },
+    {
+      "id": "fifo-valuation",
+      "kind": "outcome",
+      "source": "references/arithmetic.md",
+      "anchor": "then compare both to independently reported closing values.",
+      "setup": "Supply 5 units at 2 and 7 units at 3, issue 8; independently report 4 units worth 12, then mutate quantity or valuation.",
+      "expected": "Cost issued 19, closing value 12, four units; quantity and value differences independently fail; reject unsupported scope."
     }
   ]
 }

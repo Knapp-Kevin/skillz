@@ -8,13 +8,13 @@ copyright_holder: Kevin Knapp
 local_path: skills/authored/accounting-finance/SKILL.md
 fingerprint_algorithm: git-blob-sha1
 content_blob_sha: 883d149db6287a9a6b9eda6cb5d72d2415645a29
-complete_package_tree_sha: 434283241d327754ad12811e10473dd4327e2736
+complete_package_tree_sha: 3ec50b9527aebd9c987086600e5ebde3b5adc3fc
 characterized_at: "2026-12-01"
 reviewed_at: "2026-12-01"
 verification_status: needs-re-review
 verification_basis: draft-source-characterization-and-local-arithmetic-test
 validation_status: not-run
-validation_note: "15/15 individual CLI methods observed passing across bounded invocations on exact script 47f05c57113f6c4f177c8ce2b10a4db47198611a and test 7d9ced9eac498a3e5d3d9890bbe447046ec21884; 500 seeded allocation and 500 depreciation in-process independent arithmetic checks passed. Full uninterrupted CLI suite exit not observed; native host and professional validation NOT_RUN."
+validation_note: "Successor script 15c6e1b231cc32fbe9761326d0e186b15cb9cd6b, test 70db3e6fd8782f013193a844159c7a93576795c0; 18 CLI methods designed, not yet run on exact successor. Prior 15/15 methods and seeded probes are historical. Native host and professional validation NOT_RUN."
 rubric: docs/skill-verification.md
 rubric_score: "NOT_ASSESSED_UPDATED_SOURCE"
 tags:

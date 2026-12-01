@@ -69,3 +69,21 @@ conservation/balance invariants passed via direct evaluate import, not CLI.
 See the completeness review for method and bounds. No new runtime, third-party
 content, tax engine or automatic filing. Catalog, native host, expert review
 and independent successor rights qualification remain pending.
+
+## Statement, budget and inventory qualification candidate
+
+Package tree 3ec50b9527aebd9c987086600e5ebde3b5adc3fc; script 15c6e1b231cc32fbe9761326d0e186b15cb9cd6b; test 70db3e6fd8782f013193a844159c7a93576795c0.
+29 files, 15 internal components, 70 scenario specifications, 34
+source-anchored cases, 11 arithmetic operations and 18 CLI test methods.
+New operations: signed budget variance with explicit percentage policy,
+seven cross-statement arithmetic ties, bounded periodic FIFO quantity
+and valuation. No full tax/payroll engine, automatic classification or
+complete statement construction. Prior test results remain historical.
+The current exact successor suite is NOT_RUN as of this commit. Direct
+GitHub checkout from local container failed DNS. To obtain exact-head
+evidence, add two focused commands to the existing engine-contracts
+qualification workflow (pack checker and synthetic CLI suite), preserving
+all existing checks, permissions and time limits. No new workflow or
+consumer runtime. Catalog entry is reference-only; actual publication
+is blocked pending qualification, independent rights review and owner
+admission. Native behavior and professional qualification remain separate.

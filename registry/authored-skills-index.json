@@ -1455,7 +1455,7 @@
       "provenance_path": "registry/skills/local-skills/accounting-finance.yaml",
       "verification_path": "registry/verification/local-skills/accounting-finance.yaml",
       "skill_blob_sha": "883d149db6287a9a6b9eda6cb5d72d2415645a29",
-      "package_tree_sha": "434283241d327754ad12811e10473dd4327e2736",
+      "package_tree_sha": "3ec50b9527aebd9c987086600e5ebde3b5adc3fc",
       "package_file_count": 29,
       "review_status": "needs-re-review",
       "review_score": "NOT_ASSESSED_UPDATED_SOURCE",
@@ -1470,7 +1470,7 @@
         "finance/budgeting",
         "finance/financial-literacy"
       ],
-      "review_note": "Draft candidate. Default read/draft; external side effects only separately authorized, approved, and supported by actual host. 15/15 CLI methods passed across bounded invocations on exact successor helper/test blobs; 1000 seeded independent arithmetic checks passed. Complete uninterrupted suite exit, host qualification, comparative and professional validation and independent originality review remain pending."
+      "review_note": "Candidate for qualification. Prior 15/15 CLI methods and 1000 seeded probes refer to predecessor helper/test identities. Successor adds budget variance, cross-statement ties and bounded FIFO; full suite and packaging gate pending on exact source. Independent rights and professional/native outcome review remain required."
     }
   ]
 }
