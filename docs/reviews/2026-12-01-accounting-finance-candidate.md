@@ -24,3 +24,14 @@ and professional review on separately approved fixtures. Tax and payroll
 calculations depend on independently verified authoritative current rules
 and an approved calculator/engine. No claim of universal statutory coverage,
 automatic filing, real ERP compatibility or native host behavior.
+
+## Successor tax procedure tranche
+
+Candidate package tree 652aac3b6340e36dc777d8eb27ffa9335378b5a4; entrypoint unchanged 42a36c86ab0a108bae24d75ad8ee4570af5d650f. 27 files,
+15 internal components, 44 scenario specifications and 20 source-anchored
+acceptance cases. Added four tax workpaper references; official IRS starting
+points inspected for individual, corporate/partnership, exempt organizations,
+employment and information returns. No rates, form line maps or authority
+revision pinned for a particular taxpayer; each actual execution must verify
+its own period and jurisdiction. Existing arithmetic/test blobs unchanged.
+No new local test execution claimed. Prior package tree above is historical.

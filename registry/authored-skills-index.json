@@ -1455,8 +1455,8 @@
       "provenance_path": "registry/skills/local-skills/accounting-finance.yaml",
       "verification_path": "registry/verification/local-skills/accounting-finance.yaml",
       "skill_blob_sha": "42a36c86ab0a108bae24d75ad8ee4570af5d650f",
-      "package_tree_sha": "7e1a0b92439908ce734b9d9dc770b034adafadad",
-      "package_file_count": 23,
+      "package_tree_sha": "652aac3b6340e36dc777d8eb27ffa9335378b5a4",
+      "package_file_count": 27,
       "review_status": "needs-re-review",
       "review_score": "NOT_ASSESSED_UPDATED_SOURCE",
       "behavioral_validation": "not-run",
@@ -1470,7 +1470,7 @@
         "finance/budgeting",
         "finance/financial-literacy"
       ],
-      "review_note": "Draft candidate; exact script and test blobs matched local 9/9 synthetic CLI tests. Full static review, independent professional/native outcome evidence and cross-host package admission pending; candidate routing links are provisional."
+      "review_note": "Draft candidate; exact script and test blobs matched local 9/9 synthetic CLI tests. Full static review, independent professional/native outcome evidence and cross-host package admission pending; candidate routing links are provisional. Expanded draft contains year-specific rule evidence, individual/entity/indirect/payroll workpapers and filing approval invalidation; specialist source review pending. Unchanged arithmetic and test blobs preserve prior narrow CLI evidence only."
     }
   ]
 }
