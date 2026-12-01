@@ -77,8 +77,8 @@ consumer saying “I prefer X” is not evidence all users should get X.
 
 ## Local preference lifecycle and precedence
 
-The **canonical contract remains immutable at runtime**. The current
-user's valid instruction can override older, compatible presentation
+The **canonical contract remains immutable at runtime**. The current user's
+valid instruction can override older, compatible presentation
 preferences; it cannot override higher-priority policy or safety checks.
 The order is:
 
