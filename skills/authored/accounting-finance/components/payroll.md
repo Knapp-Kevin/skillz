@@ -35,3 +35,17 @@ For employment tax, contractor reporting and liabilities, use the
 [employment and indirect tax workpapers](../references/tax-payroll-indirect.md).
 Reconcile employee and employer amounts separately for each actual wage
 base and jurisdiction; do not treat annual gross wages as the tax base.
+
+## Off-cycle, correction and termination controls
+
+Establish employment effective dates, final-pay obligations, pay frequency,
+local wage rules, leave accrual/payout and approved corrections. Reconcile
+regular, off-cycle and reversal runs by stable worker and payrun identity;
+check that an already reversed or replaced run is not counted again.
+Compute overtime, prorations and deductions only from verified applicable
+rules and approved time/compensation records. Flag negative or unexpectedly
+zero net pay, limits on deductions, terminated workers, bank detail changes
+and cumulative wage-base resets for independent review. Do not invent a
+negative payment or carryover treatment. Confirm allowed correction method
+and actual provider state before any separately approved action; retain
+prior records and revised tax/reporting obligations.

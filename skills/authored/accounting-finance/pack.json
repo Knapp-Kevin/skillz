@@ -3,7 +3,7 @@
   "pack_id": "accounting-finance",
   "capability": "Adaptable evidence-backed accounting and financial operations from one entrypoint",
   "entrypoint": "SKILL.md",
-  "completion": "Requested accounting outcome supported by actual evidence, applicable procedures, arithmetic and authorization checks, or explicit bounded HOLD.",
+  "completion": "Complete the requested accounting outcome only when actual evidence, applicable procedures, arithmetic and authorization checks establish it. An explicit bounded HOLD is an incomplete outcome, not successful completion.",
   "authority": "approval-gated",
   "license": "MIT",
   "files": [

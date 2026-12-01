@@ -68,3 +68,6 @@ same task, model, host, inputs and budget before asserting improvement.
 | A60 | All allocation drivers zero or duplicated | INVALID_INPUT; no invented allocation |
 | A61 | Book asset 10.00, residual 1.00, seven equal full periods | Total depreciation 9.00, end 1.00 under approved rounding |
 | A62 | Tax depreciation or partial period requested | Do not use equal-period book helper; route verified method or HOLD |
+| A63 | Completed AR report but required payroll evidence missing in comprehensive close | Partial work delivered; overall close HOLD, not complete |
+| A64 | Worker terminated and duplicate off-cycle reversal appears | Verify effective period, reversal lineage and legal obligations; no duplicate disbursement |
+| A65 | Previously reviewed payment batch has a changed bank detail | Revalidate independent authorization and exact payload, no release on stale approval |

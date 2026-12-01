@@ -31,7 +31,9 @@ and control plan proportional to the selected outcome.
   after a timeout is not permission to retry a payment or submission.
 - Verify vendor bank-detail changes through independently established
   contact channels; don't rely on the requesting email or attachment.
-  Do not disclose bank information or initiate movement of funds.
+  Do not disclose bank information or initiate movement of funds during
+  review or on the basis of the change request. Any later authorized
+  transaction must meet the separate execution controls above.
   Preserve incident evidence and route suspected fraud as a hypothesis.
 - For books, independently tie subledger/statement opening + activity
   to closing, track unresolved differences and missing items. Do not

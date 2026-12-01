@@ -31,3 +31,10 @@ regulated requirements or complex entities. Never silently relax an
 applicable control. Do not make a minor unrelated issue prevent
 independent supported work. Preserve the authorized record and next
 step for continuation; no automatic follow-up.
+
+For a comprehensive engagement, produce the selected obligation/route
+inventory with supported applicability and per-outcome evidence. Do not
+count an UNKNOWN or HOLD as a completed outcome. If the requested result
+requires multiple components, an incomplete material dependency blocks
+that result even if another component passes. Return the useful supported
+portion without representing the engagement as complete.

@@ -115,6 +115,7 @@ reconciliation and unresolved exceptions. Distinguish DRAFT,
 RECONCILED, REVIEWED, APPROVED, POSTED, SUBMITTED and ACCEPTED;
 none implies the next. A zero difference alone does not prove completeness.
 Professional acceptance and real host execution are separate.
+A bounded HOLD is a truthful incomplete outcome, not successful completion.
 [Original cases](examples/acceptance.md) are not executed tests.
 
 ## Multi-turn continuity when the work is not one-shot
