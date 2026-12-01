@@ -1,0 +1,225 @@
+{
+  "schema_version": 1,
+  "pack_id": "accounting-finance",
+  "capability": "Adaptable evidence-backed accounting and financial operations from one entrypoint",
+  "entrypoint": "SKILL.md",
+  "completion": "Requested accounting outcome supported by actual evidence, applicable procedures, arithmetic and authorization checks, or explicit bounded HOLD.",
+  "authority": "approval-gated",
+  "license": "MIT",
+  "files": [
+    "SKILL.md",
+    "components/context.md",
+    "components/controls.md",
+    "components/ledger.md",
+    "components/receivables.md",
+    "components/payables.md",
+    "components/payroll.md",
+    "components/close.md",
+    "components/reporting.md",
+    "components/forecasting.md",
+    "components/tax.md",
+    "components/filing.md",
+    "components/verification.md",
+    "references/arithmetic.md",
+    "scripts/accounting_checks.py",
+    "examples/acceptance.md",
+    "LICENSE",
+    "pack.json"
+  ],
+  "modules": [
+    {
+      "id": "context",
+      "kind": "component",
+      "path": "components/context.md",
+      "requires": [],
+      "required": true,
+      "fallback": null,
+      "authority": "approval-gated",
+      "output": "Scoped profile and policy",
+      "origin": "original",
+      "source_identity": "NONE",
+      "rights_basis": "ORIGINAL"
+    },
+    {
+      "id": "controls",
+      "kind": "component",
+      "path": "components/controls.md",
+      "requires": [
+        "context"
+      ],
+      "required": true,
+      "fallback": null,
+      "authority": "approval-gated",
+      "output": "Evidence inventory, authorization and exceptions",
+      "origin": "original",
+      "source_identity": "NONE",
+      "rights_basis": "ORIGINAL"
+    },
+    {
+      "id": "ledger",
+      "kind": "component",
+      "path": "components/ledger.md",
+      "requires": [
+        "context",
+        "controls"
+      ],
+      "required": false,
+      "fallback": "Skip only when not relevant; if needed but unavailable, hold affected outcome and deliver supported independent work.",
+      "authority": "approval-gated",
+      "output": "Route-specific ledger workpaper or truthful hold",
+      "origin": "original",
+      "source_identity": "NONE",
+      "rights_basis": "ORIGINAL"
+    },
+    {
+      "id": "receivables",
+      "kind": "component",
+      "path": "components/receivables.md",
+      "requires": [
+        "context",
+        "controls"
+      ],
+      "required": false,
+      "fallback": "Skip only when not relevant; if needed but unavailable, hold affected outcome and deliver supported independent work.",
+      "authority": "approval-gated",
+      "output": "Route-specific receivables workpaper or truthful hold",
+      "origin": "original",
+      "source_identity": "NONE",
+      "rights_basis": "ORIGINAL"
+    },
+    {
+      "id": "payables",
+      "kind": "component",
+      "path": "components/payables.md",
+      "requires": [
+        "context",
+        "controls"
+      ],
+      "required": false,
+      "fallback": "Skip only when not relevant; if needed but unavailable, hold affected outcome and deliver supported independent work.",
+      "authority": "approval-gated",
+      "output": "Route-specific payables workpaper or truthful hold",
+      "origin": "original",
+      "source_identity": "NONE",
+      "rights_basis": "ORIGINAL"
+    },
+    {
+      "id": "payroll",
+      "kind": "component",
+      "path": "components/payroll.md",
+      "requires": [
+        "context",
+        "controls"
+      ],
+      "required": false,
+      "fallback": "Skip only when not relevant; if needed but unavailable, hold affected outcome and deliver supported independent work.",
+      "authority": "approval-gated",
+      "output": "Route-specific payroll workpaper or truthful hold",
+      "origin": "original",
+      "source_identity": "NONE",
+      "rights_basis": "ORIGINAL"
+    },
+    {
+      "id": "close",
+      "kind": "component",
+      "path": "components/close.md",
+      "requires": [
+        "context",
+        "controls"
+      ],
+      "required": false,
+      "fallback": "Skip only when not relevant; if needed but unavailable, hold affected outcome and deliver supported independent work.",
+      "authority": "approval-gated",
+      "output": "Route-specific close workpaper or truthful hold",
+      "origin": "original",
+      "source_identity": "NONE",
+      "rights_basis": "ORIGINAL"
+    },
+    {
+      "id": "reporting",
+      "kind": "component",
+      "path": "components/reporting.md",
+      "requires": [
+        "context",
+        "controls"
+      ],
+      "required": false,
+      "fallback": "Skip only when not relevant; if needed but unavailable, hold affected outcome and deliver supported independent work.",
+      "authority": "approval-gated",
+      "output": "Route-specific reporting workpaper or truthful hold",
+      "origin": "original",
+      "source_identity": "NONE",
+      "rights_basis": "ORIGINAL"
+    },
+    {
+      "id": "forecasting",
+      "kind": "component",
+      "path": "components/forecasting.md",
+      "requires": [
+        "context",
+        "controls"
+      ],
+      "required": false,
+      "fallback": "Skip only when not relevant; if needed but unavailable, hold affected outcome and deliver supported independent work.",
+      "authority": "approval-gated",
+      "output": "Route-specific forecasting workpaper or truthful hold",
+      "origin": "original",
+      "source_identity": "NONE",
+      "rights_basis": "ORIGINAL"
+    },
+    {
+      "id": "tax",
+      "kind": "component",
+      "path": "components/tax.md",
+      "requires": [
+        "context",
+        "controls"
+      ],
+      "required": false,
+      "fallback": "Skip only when not relevant; if needed but unavailable, hold affected outcome and deliver supported independent work.",
+      "authority": "approval-gated",
+      "output": "Route-specific tax workpaper or truthful hold",
+      "origin": "original",
+      "source_identity": "NONE",
+      "rights_basis": "ORIGINAL"
+    },
+    {
+      "id": "filing",
+      "kind": "component",
+      "path": "components/filing.md",
+      "requires": [
+        "context",
+        "controls"
+      ],
+      "required": false,
+      "fallback": "Skip only when not relevant; if needed but unavailable, hold affected outcome and deliver supported independent work.",
+      "authority": "approval-gated",
+      "output": "Route-specific filing workpaper or truthful hold",
+      "origin": "original",
+      "source_identity": "NONE",
+      "rights_basis": "ORIGINAL"
+    },
+    {
+      "id": "verification",
+      "kind": "component",
+      "path": "components/verification.md",
+      "requires": [
+        "context",
+        "controls"
+      ],
+      "required": true,
+      "fallback": null,
+      "authority": "approval-gated",
+      "output": "Evidence-bound result, state and handoff",
+      "origin": "original",
+      "source_identity": "NONE",
+      "rights_basis": "ORIGINAL"
+    }
+  ],
+  "feedback_policy": {
+    "canonical": "maintainer-review",
+    "consumer": "private-opt-in",
+    "mixed": "split",
+    "iteration": "bounded"
+  }
+}
