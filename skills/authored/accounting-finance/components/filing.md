@@ -37,3 +37,9 @@ handoff, and receipt/exception state if authorized execution occurs.
    reviewed correction. Reopen affected approvals, preserve original
    evidence and require new approval before any subsequent submission.
    Secure retention follows applicable rules and authorized policy.
+
+Use the [tax workpaper contract](../references/tax-workpaper-contract.md)
+for required forms, source mapping and review. A filing extension and
+payment obligation are separately verified. If return bytes, rules or
+underlying material evidence change after approval, invalidate the
+approval for the affected artifact and re-review before submission.

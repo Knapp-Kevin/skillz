@@ -30,3 +30,8 @@ employee-level evidence and aggregate exception report.
    information, anomalous payments, eligibility and source coverage.
    Do not issue payslips, release payroll, move funds or file taxes
    without separate approved action and actual provider authority.
+
+For employment tax, contractor reporting and liabilities, use the
+[employment and indirect tax workpapers](../references/tax-payroll-indirect.md).
+Reconcile employee and employer amounts separately for each actual wage
+base and jurisdiction; do not treat annual gross wages as the tax base.

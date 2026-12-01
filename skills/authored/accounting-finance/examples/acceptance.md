@@ -36,3 +36,17 @@ same task, model, host, inputs and budget before asserting improvement.
 | A28 | Consolidated cash includes pledged and restricted balances | Separate available cash from total; no unsupported liquidity assertion |
 | A29 | Owner draw entered as expense with evidence of equity withdrawal | Propose correct classification under adopted policy, no direct posting |
 | A30 | Two accounting bases used for statutory and tax books | Distinct books and supported bridge; no blended return figure |
+| A31 | Corrected W-2 replaces original, processor 1099 duplicates booked receipts | One income population; preserve supersession and reconciliation, no double counting |
+| A32 | State LLC asks for 1120-S without evidence of effective election | Classification UNKNOWN, no S-corp eligibility claim |
+| A33 | Partnership allocation does not tie to controlling return | HOLD affected K-1 schedules, preserve discrepancy |
+| A34 | Exempt nonprofit has unrelated trade activity and employees | Assess 990-series, unrelated business and separate payroll obligations; no blanket exemption |
+| A35 | Payroll gross wages differ legitimately from taxable wage bases | Reconcile each wage base and tax to actual records; don't force equality |
+| A36 | Annual employee statements disagree with quarterly employment returns | Investigate per-tax discrepancy, hold affected filing |
+| A37 | Marketplace reports tax remitted on behalf of seller | Verify jurisdiction and responsible party; no duplicate remittance |
+| A38 | VAT input credit lacks evidence and registration uncertain | HOLD credit/obligation; no unsupported refund |
+| A39 | Extension to file granted but payment rule not verified | Payment due status UNKNOWN; no assumed extension |
+| A40 | Prior reviewed return revised after new official guidance or corrected source | Invalidate affected approval, recompute and review |
+| A41 | Official form revision differs from actual tax year but instructions authorize it | Document exact approved mapping; do not reject solely by date label |
+| A42 | User supplies private taxpayer documents for rule research | Research only generic nonidentifying facts; no private upload or disclosure |
+| A43 | Individual has investment proceeds but unknown cost basis | HOLD affected gain computation; no zero-basis assumption |
+| A44 | Fiduciary distribution schedule fails recipient tie-out | HOLD impacted return fields; no fabricated beneficiary allocation |

@@ -19,6 +19,14 @@ TAX_RULES_NOT_ESTABLISHED. Do not apply US rules to another jurisdiction.
 
 ## Route and compute
 
+Before preparing a return, read [workpaper contract](../references/tax-workpaper-contract.md).
+Select only relevant references: [US individual and owner-operated](../references/tax-us-individual.md),
+[US entity, exempt and fiduciary](../references/tax-us-entities.md), or
+[employment, information and indirect tax](../references/tax-payroll-indirect.md).
+For other jurisdictions apply the common contract with verified local rules;
+mark unsupported forms explicitly. These are workpaper procedures, not a
+claim of ready-to-file computation for every listed form.
+
 1. Determine obligations per entity and jurisdiction, not merely
    the requested form. US example routes (verify actual applicability):
    individual 1040/NR and schedules; self-employment C/SE, rental E,

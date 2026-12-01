@@ -29,7 +29,11 @@
     "components/specialized-entities.md",
     "components/cost-assets-inventory.md",
     "components/treasury.md",
-    "references/profile-and-routing.md"
+    "references/profile-and-routing.md",
+    "references/tax-workpaper-contract.md",
+    "references/tax-us-individual.md",
+    "references/tax-us-entities.md",
+    "references/tax-payroll-indirect.md"
   ],
   "modules": [
     {
