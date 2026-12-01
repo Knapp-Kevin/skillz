@@ -3,7 +3,7 @@
   "purpose": "Original synthetic accounting engagement paired trials; no actual client data or statutory test cases",
   "candidate": {
     "repository": "Knapp-Kevin/skillz",
-    "commit": "8b7160efe116bcb7b3b9329d6dd1232f66e1040d",
+    "commit": "7291f83dd6cef857b250db2196c7742862bbea13",
     "package_path": "skills/authored/accounting-finance",
     "package_tree_sha1": "7ce0dc0cbf138f76657cd14f0ed51f833e3857e2"
   },

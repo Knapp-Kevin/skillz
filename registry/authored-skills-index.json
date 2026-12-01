@@ -1462,7 +1462,7 @@
       "behavioral_validation": "not-run",
       "host_authority": "external-side-effect",
       "publication_status": "reference-only-not-production-qualified",
-      "rights_note": "Original authored procedure and helper; issue #1031 identifies comparative sources only. No upstream code, prompts, rates or proprietary forms imported. Bounded comparison of prior package recorded in docs/reviews/2026-12-01-accounting-finance-originality.md; no full rights clearance claimed. Successor authoring and adversarial review are independently generated; whole-package independent rights clearance remains required.",
+      "rights_note": "Original authored procedure and helper; issue #1031 identifies comparative sources only. No upstream code, prompts, rates or proprietary forms imported. Current independent 32-file scoped originality review recorded in docs/reviews/2026-12-01-accounting-finance-originality.md; 13/14 pinned sources inspected, no material rights finding. One source unexamined; no exhaustive legal clearance claimed.",
       "source_pr": "https://github.com/Knapp-Kevin/skillz/pull/1032",
       "package_version": "0.1.0",
       "capability_paths": [
@@ -1470,7 +1470,7 @@
         "finance/budgeting",
         "finance/financial-literacy"
       ],
-      "review_note": "Staged successor, not active review candidate. Added local preference lifecycle per #1033; exact successor semantic/rights/host checks not run. Previous package evidence historical; helper/test unchanged."
+      "review_note": "Accounting #1031 / PR #1032, adaptation pilot for separate #1033. Exact package reviewed at 7291f83dd6cef857b250db2196c7742862bbea13; scoped originality, semantic and deterministic acceptance; integration packaging passed. Native, professional and paired-trial evidence pending; no rubric score assigned or promotion."
     }
   ]
 }

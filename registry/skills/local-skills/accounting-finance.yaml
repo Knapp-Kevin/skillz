@@ -24,4 +24,4 @@ complete_package_tree_sha: 7ce0dc0cbf138f76657cd14f0ed51f833e3857e2
 historical_origin_status: "Original independently authored; external discovery #1031 comparison only"
 rights_resolution: "MIT for original content; no external corpus incorporated"
 import_eligibility: review-required
-rationale: "Staged successor for #1033; private preference contract added, exact successor not qualified. Existing frozen #1032 review remains untouched."
+rationale: "Accounting #1031 / PR #1032; adaptation pilot for separate #1033. Package tree reviewed independently at 7291f83dd6cef857b250db2196c7742862bbea13; scoped originality and deterministic acceptance, integration checks passed. Native, professional and comparative admission gates remain HOLD."

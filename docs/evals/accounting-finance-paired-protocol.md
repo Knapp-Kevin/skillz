@@ -1,12 +1,11 @@
 # Accounting & Finance: bounded paired evaluation and independent review
 
-Candidate PR #1032, issue #1031. Successor candidate commit 8b7160efe116bcb7b3b9329d6dd1232f66e1040d;
+Candidate PR #1032, issue #1031. Independent review and integration anchor commit 7291f83dd6cef857b250db2196c7742862bbea13;
 package tree 7ce0dc0cbf138f76657cd14f0ed51f833e3857e2. This is an optional, owner-directed consequential
 domain evaluation, not a new blanket Skillz requirement or runtime.
 Sixteen independently authored synthetic inputs: seven nominal /
 adversarial pairs plus capability-limited and non-trigger controls.
-The proposed oracle is authored by the implementation author, not
-independently adjudicated yet. No trials executed.
+The proposed oracle was authored by the implementation author. Independent numerical recomputation confirmed 51/51 expectations; competent professional review of assumptions and dispositions remains pending. No trials executed.
 
 ## Before any execution
 
@@ -106,8 +105,4 @@ professional accounting or tax/filing validation.
 Codex review comment 4759756477 at predecessor 25cea067 identified
 cross-case dependencies that would penalize an honest isolated agent.
 Eight cases were made self-contained; no numerical oracle values changed.
-The evaluation remains DESIGNED_NOT_RUN, not independently adjudicated.
-The preference successor changes the package identity; previous hosted
-qualification is historical, and the separate preference lifecycle
-cases remain source specifications, not observed behavior. Do not claim
-whole-package rights review from the automated review receipt.
+The evaluation remains DESIGNED_NOT_RUN. Historical preference successor 8b7160efe116bcb7b3b9329d6dd1232f66e1040d has the identical package tree to the reviewed integration anchor. Independent Claude review ([1/4](https://github.com/Knapp-Kevin/skillz/pull/1032#issuecomment-7325941824), [2/4](https://github.com/Knapp-Kevin/skillz/pull/1032#issuecomment-7325944190), [3/4](https://github.com/Knapp-Kevin/skillz/pull/1032#issuecomment-7325945084), [4/4](https://github.com/Knapp-Kevin/skillz/pull/1032#issuecomment-7325946023)) establishes scoped originality and numerical correctness; professional and behavioral gates remain distinct. The paired-input commit metadata is reconciled to the reviewed integration anchor; scope and case payloads are byte-for-byte unchanged as strings, so the existing candidate prompt digests remain applicable, but the input file identity must be re-frozen before execution. No native behavior is claimed.

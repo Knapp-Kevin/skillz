@@ -101,7 +101,7 @@ accounting-finance option in the categorical form. Corrected both;
 no test relaxation. Successor package tree 3d7b94116e3a8be9a4495ea37d80de99135af529, entrypoint 0d86024738b258f1450ad46e87ca85c8f318418a;
 helper and test bytes unchanged. Successor checks pending, no merge.
 
-## Staged preference successor (not active PR head)
+## Historical staged preference successor (subsequently integrated)
 
 Package tree 7ce0dc0cbf138f76657cd14f0ed51f833e3857e2, entrypoint 10a716cc77a3c7672ac0b3e60009c8bf3bffbacd, 32 files, 4 optional preference
 slots, 76 synthetic scenario specifications and 39 source-anchored cases.
@@ -113,3 +113,9 @@ and paired oracle remain bound to predecessor, not transferable. Do not
 advance PR #1032 until independent review concludes and findings reconcile;
 then rebind trials and run exact successor checks. Originality review applies
 also to new files. No new runtime or actual consumer data.
+
+## Current admission candidate and independent review
+
+PR #1032 implements accounting #1031; #1033 is the separate corpus-wide adaptation rollout, not a release prerequisite. Reviewed integration commit `7291f83dd6cef857b250db2196c7742862bbea13`, exact package tree `7ce0dc0cbf138f76657cd14f0ed51f833e3857e2`, 32 files, 76 scenario specifications, 44 source-anchored cases. The earlier staged successor is now the active package identity. All three integration workflows passed ([engine](https://github.com/Knapp-Kevin/skillz/actions/runs/46742042837), [download](https://github.com/Knapp-Kevin/skillz/actions/runs/46742042899), [feedback](https://github.com/Knapp-Kevin/skillz/actions/runs/46742042927)); publication skipped. Independent Claude review ([1/4](https://github.com/Knapp-Kevin/skillz/pull/1032#issuecomment-7325941824), [2/4](https://github.com/Knapp-Kevin/skillz/pull/1032#issuecomment-7325944190), [3/4](https://github.com/Knapp-Kevin/skillz/pull/1032#issuecomment-7325945084), [4/4](https://github.com/Knapp-Kevin/skillz/pull/1032#issuecomment-7325946023)) accepts originality within 13/14 source scope, semantic quality, adaptation design and deterministic correctness; reports 51/51 numeric expectations, 18/18 CLI methods, 1,200/1,200 property cases and all 32 blob pins / 44 anchors. No material package defect identified. Synthetic POSIX/schema receipt [40/40](https://github.com/Knapp-Kevin/skillz/pull/1032#issuecomment-7325490043) is not native host persistence. [Paired prompt preflight](https://github.com/Knapp-Kevin/skillz/pull/1032#issuecomment-7325511094) remains DESIGNED_NOT_RUN.
+
+F1/F2: preserve historical evidence, correct current cross-references and retain the exact reviewed package bytes. F3: existing maintainer-only engine workflow gained two focused qualification commands, no new workflow, consumer runtime or CI Guard change. Existing precedent supports retaining them; owner boundary confirmation remains available at admission. F4: author and copyright holder are different first-party roles; retain identifiers rather than invalidate exact reviewed bytes for a cosmetic change. F5: competent professional assessment of fixture assumptions, blinded comparative runs, real host behavior and owner admission remain HOLD. No publication or promotion claim.

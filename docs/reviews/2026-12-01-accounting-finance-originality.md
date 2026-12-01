@@ -9,7 +9,13 @@ ownership and permission to redistribute are separate: MIT is not an
 exclusive or proprietary distribution restriction. Do not change the
 project license without an explicit owner decision.
 
-## Observed comparison
+## Current independent disposition — supersedes predecessor screen for admission
+
+Claude Code's independent review at commit `7291f83dd6cef857b250db2196c7742862bbea13`, package tree `7ce0dc0cbf138f76657cd14f0ed51f833e3857e2`, inspected all 32 shipped files and accepted their originality within scope. The four itemized review comments ([1/4](https://github.com/Knapp-Kevin/skillz/pull/1032#issuecomment-7325941824), [2/4](https://github.com/Knapp-Kevin/skillz/pull/1032#issuecomment-7325944190), [3/4](https://github.com/Knapp-Kevin/skillz/pull/1032#issuecomment-7325945084), [4/4](https://github.com/Knapp-Kevin/skillz/pull/1032#issuecomment-7325946023)) are the current receipt; the predecessor screen below remains historical, not rebound to new bytes. The reviewer reports 13 of 14 pinned comparative repositories screened, 2,869 upstream files, no distinctive-token matches and one standard JSON Schema URL match. No copied protected expression or rights defect was identified within inspected scope. The remaining source, openaccountants/openaccountants at the #1031 pin, was not fully inspected. Neither screening nor incremental authoring history establishes exhaustive legal clearance or ownership. No license change or imported third-party expression authorized.
+
+Current disposition: ACCEPT_SCOPE_ORIGINALITY; unexamined source and legal limits retained. Native behavior, professional validation, comparative trials and owner admission remain distinct gates.
+
+## Historical observed comparison
 
 Read exact source blobs through GitHub. Lowercase and tokenize ASCII
 alphanumeric words (including interior apostrophes), then compare
@@ -70,4 +76,4 @@ Original generation is not itself proof of copyright ownership.
   any newly authored files. Retain this receipt as historical evidence,
   not a blanket approval of future changes.
 
-Disposition: PRELIMINARY_SCREEN_NO_SUBSTANTIVE_MATCH; FULL_RIGHTS_REVIEW_PENDING.
+Historical disposition at predecessor tree only: PRELIMINARY_SCREEN_NO_SUBSTANTIVE_MATCH; FULL_RIGHTS_REVIEW_PENDING. Superseded for the exact reviewed tree by the current independent disposition above.
