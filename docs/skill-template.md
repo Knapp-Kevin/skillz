@@ -211,7 +211,7 @@ barrier to a time-sensitive response.
 **Required consumer adaptation contract (owner decision 2026-12-01).**
 Every first-party authored skill must ship an entrypoint-integrated
 preference lifecycle. The canonical source remains consumer-neutral.
-For a skill with meaningful personalization knobs, ship a `preferences/` directory alongside
+**First-class package component.** For a skill with meaningful personalization knobs, ship a `preferences/` directory alongside
 `SKILL.md` and optional `examples/` or `references/`:
 
 ```text
@@ -227,7 +227,7 @@ Every `SKILL.md` must explicitly identify when to read, classify, apply,
 update, revalidate, revoke and reconcile the overlay. At activation use only
 an authorized compatible overlay; at meaningful closeout classify proposed
 changes, explain expected or observed benefit, and request consent before
-any durable update. Validate allowed keys and scope, verify a write by
+any durable update. Validate user-approved values, allowed keys and scope, verify a write by
 readback, and support inspection, replacement and revocation. The component
 should contain a decision contract distinguishing shared improvements
 from taste, and a concrete host-compatible update method, optionally an
