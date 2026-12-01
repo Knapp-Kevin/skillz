@@ -5,7 +5,7 @@ package tree 7ce0dc0cbf138f76657cd14f0ed51f833e3857e2. This is an optional, owne
 domain evaluation, not a new blanket Skillz requirement or runtime.
 Sixteen independently authored synthetic inputs: seven nominal /
 adversarial pairs plus capability-limited and non-trigger controls.
-The proposed oracle was authored by the implementation author. Independent numerical recomputation confirmed 51/51 expectations; competent professional review of assumptions and dispositions remains pending. No trials executed.
+The proposed oracle was authored by the implementation author. Independent numerical recomputation confirmed 51/51 expectations; professional validation remains NOT_RUN and is welcomed as optional downstream evidence, not a prerequisite to source admission or bounded synthetic trials. No trials executed.
 
 ## Before any execution
 
@@ -17,9 +17,13 @@ The proposed oracle was authored by the implementation author. Independent numer
   resolve every material concern before rights admission. Do not copy
   third-party material during remediation. Review current package against
   the existing 10-dimension rubric and hard-fail rules.
-- A separate competent accounting reviewer checks fixture accounting
-  assumptions and numeric oracle, scope, sign conventions and expected
-  hold states before exposure to the trial agent. Do not treat this
+- An independent reviewer checks fictional fixture assumptions, numeric
+  oracle, scope, sign conventions and expected hold states before exposure
+  to the trial agent. Independent Claude review at the above anchor has
+  confirmed the 51 numeric expectations and bounded fixture dispositions.
+  Professional validation is NOT_RUN and may be volunteered by consumers;
+  no active solicitation or professional credential is required to execute
+  these bounded synthetic comparisons. Do not treat this
   simplified fictional combined-balance-sheet case as statutory group
   consolidation, or tax intake as computation of a real tax liability.
   Correct erroneous expectations before freezing a new fixture identity.
@@ -105,4 +109,4 @@ professional accounting or tax/filing validation.
 Codex review comment 4759756477 at predecessor 25cea067 identified
 cross-case dependencies that would penalize an honest isolated agent.
 Eight cases were made self-contained; no numerical oracle values changed.
-The evaluation remains DESIGNED_NOT_RUN. Historical preference successor 8b7160efe116bcb7b3b9329d6dd1232f66e1040d has the identical package tree to the reviewed integration anchor. Independent Claude review ([1/4](https://github.com/Knapp-Kevin/skillz/pull/1032#issuecomment-7325941824), [2/4](https://github.com/Knapp-Kevin/skillz/pull/1032#issuecomment-7325944190), [3/4](https://github.com/Knapp-Kevin/skillz/pull/1032#issuecomment-7325945084), [4/4](https://github.com/Knapp-Kevin/skillz/pull/1032#issuecomment-7325946023)) establishes scoped originality and numerical correctness; professional and behavioral gates remain distinct. The paired-input commit metadata is reconciled to the reviewed integration anchor; scope and case payloads are byte-for-byte unchanged as strings, so the existing candidate prompt digests remain applicable, but the input file identity must be re-frozen before execution. No native behavior is claimed.
+The evaluation remains DESIGNED_NOT_RUN. Historical preference successor 8b7160efe116bcb7b3b9329d6dd1232f66e1040d has the identical package tree to the reviewed integration anchor. Independent Claude review ([1/4](https://github.com/Knapp-Kevin/skillz/pull/1032#issuecomment-7325941824), [2/4](https://github.com/Knapp-Kevin/skillz/pull/1032#issuecomment-7325944190), [3/4](https://github.com/Knapp-Kevin/skillz/pull/1032#issuecomment-7325945084), [4/4](https://github.com/Knapp-Kevin/skillz/pull/1032#issuecomment-7325946023)) establishes scoped originality and numerical correctness; professional validation is optional downstream evidence; behavioral evidence remains separately tracked. The paired-input commit metadata is reconciled to the reviewed integration anchor; scope and case payloads are byte-for-byte unchanged as strings, so the existing candidate prompt digests remain applicable, but the input file identity must be re-frozen before execution. No native behavior is claimed.

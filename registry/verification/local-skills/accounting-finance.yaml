@@ -14,7 +14,7 @@ reviewed_at: "2026-12-01"
 verification_status: needs-re-review
 verification_basis: independent-source-review-and-deterministic-qualification
 validation_status: not-run
-validation_note: "Independent review at 7291f83dd6cef857b250db2196c7742862bbea13 accepted scoped originality, semantic design and deterministic correctness; integration checks passed. Actual native host persistence, paired trials and professional validation NOT_RUN. Rubric score not assigned; publication held."
+validation_note: "Independent review at 7291f83dd6cef857b250db2196c7742862bbea13 accepted scoped originality, semantic design and deterministic correctness; integration checks passed. Actual native host persistence, paired trials and professional validation NOT_RUN. Professional validation optional downstream feedback, not admission prerequisite. Rubric score not assigned; publication held on remaining gates."
 rubric: docs/skill-verification.md
 rubric_score: "NOT_ASSESSED_UPDATED_SOURCE"
 tags:

@@ -1470,7 +1470,7 @@
         "finance/budgeting",
         "finance/financial-literacy"
       ],
-      "review_note": "Accounting #1031 / PR #1032, adaptation pilot for separate #1033. Exact package reviewed at 7291f83dd6cef857b250db2196c7742862bbea13; scoped originality, semantic and deterministic acceptance; integration packaging passed. Native, professional and paired-trial evidence pending; no rubric score assigned or promotion."
+      "review_note": "Accounting #1031 / PR #1032, adaptation pilot for separate #1033. Exact package reviewed at 7291f83dd6cef857b250db2196c7742862bbea13; scoped originality, semantic and deterministic acceptance; integration packaging passed. Native and paired-trial evidence pending; professional validation NOT_RUN, optional downstream feedback. No rubric score assigned or promotion."
     }
   ]
 }
