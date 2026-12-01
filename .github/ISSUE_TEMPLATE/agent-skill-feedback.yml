@@ -20,6 +20,7 @@ body:
     attributes:
       label: Public first-party skill slug
       options:
+        - "accounting-finance"
         - "agent-failure-boundary-analysis"
         - "agent-workspace-footprint-assessor"
         - "business-presence-observatory"

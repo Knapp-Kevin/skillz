@@ -1,0 +1,346 @@
+#!/usr/bin/env python3
+"""Bounded local decimal checks; no external data access or mutations."""
+import datetime as dt
+import decimal
+import json
+import re
+import sys
+
+D = decimal.Decimal
+MAX_BYTES = 262144
+MAX_ROWS = 2000
+MAX_AMOUNT = D("1000000000000")
+
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def shape(value, keys):
+    require(type(value) is dict and set(value) == set(keys), "INVALID_FIELDS")
+
+
+def unique_object(pairs):
+    result = {}
+    for key, value in pairs:
+        require(key not in result, "DUPLICATE_KEY")
+        result[key] = value
+    return result
+
+
+def identifier(value):
+    require(type(value) is str and re.fullmatch(r"[A-Za-z0-9_.:-]{1,80}", value) is not None,
+            "INVALID_ID")
+    return value
+
+
+def date(value):
+    require(type(value) is str and re.fullmatch(r"\d{4}-\d{2}-\d{2}", value) is not None,
+            "INVALID_DATE")
+    return dt.date.fromisoformat(value)
+
+
+def rows(value, nonempty=False):
+    require(type(value) is list and len(value) <= MAX_ROWS and (not nonempty or len(value) > 0),
+            "INVALID_ROWS")
+    return value
+
+
+def evaluate(data):
+    require(type(data) is dict, "INVALID_OBJECT")
+    op, currency, scale = (data.get(k) for k in ("operation", "currency", "scale"))
+    require(type(currency) is str and re.fullmatch(r"[A-Z]{3}", currency) is not None,
+            "INVALID_CURRENCY")
+    require(type(scale) is int and 0 <= scale <= 4, "INVALID_SCALE")
+    base = ("operation", "currency", "scale")
+
+    def amount(value, nonnegative=False):
+        require(type(value) is str and re.fullmatch(r"-?\d{1,13}(?:\.\d{1,4})?", value) is not None,
+                "INVALID_DECIMAL")
+        n = D(value)
+        require(abs(n) <= MAX_AMOUNT and n.as_tuple().exponent >= -scale,
+                "AMOUNT_OR_PRECISION_LIMIT")
+        require(not nonnegative or n >= 0, "NEGATIVE_AMOUNT")
+        return n
+
+    def fmt(n):
+        return format(n if n != 0 else D(0), f".{scale}f")
+
+    def total(values):
+        return sum((amount(v) for v in rows(values)), D(0))
+
+    out = {"operation": op, "currency": currency, "scale": scale,
+           "evidence": "ARITHMETIC_ONLY"}
+    if op == "journal":
+        shape(data, base + ("lines",))
+        groups = {}
+        for row in rows(data["lines"], True):
+            shape(row, ("journal_id", "account", "debit", "credit"))
+            jid = identifier(row["journal_id"])
+            identifier(row["account"])
+            debit, credit = amount(row["debit"], True), amount(row["credit"], True)
+            require((debit > 0) != (credit > 0), "INVALID_JOURNAL_SIDE")
+            a, b = groups.get(jid, (D(0), D(0)))
+            groups[jid] = (a + debit, b + credit)
+        out["journals"] = [{"id": k, "debit": fmt(a), "credit": fmt(b),
+                            "difference": fmt(a-b)} for k,(a,b) in sorted(groups.items())]
+        out["status"] = "ARITHMETIC_TIED" if all(a == b for a,b in groups.values()) else "NOT_RECONCILED"
+    elif op == "reconciliation":
+        shape(data, base + ("statement_open", "statement_close", "statement_activity",
+                           "book_open", "book_close", "book_activity",
+                           "statement_adjustments", "book_adjustments"))
+        sc, bc = amount(data["statement_close"]), amount(data["book_close"])
+        sd = amount(data["statement_open"]) + total(data["statement_activity"]) - sc
+        bd = amount(data["book_open"]) + total(data["book_activity"]) - bc
+        sa = sc + total(data["statement_adjustments"])
+        ba = bc + total(data["book_adjustments"])
+        out.update(statement_rollforward_difference=fmt(sd), book_rollforward_difference=fmt(bd),
+                   adjusted_statement=fmt(sa), adjusted_book=fmt(ba), adjusted_difference=fmt(sa-ba))
+        out["status"] = "ARITHMETIC_TIED" if sd == bd == sa-ba == 0 else "NOT_RECONCILED"
+    elif op == "aging":
+        shape(data, base + ("as_of", "items"))
+        cutoff = date(data["as_of"])
+        buckets = {k:D(0) for k in ("CURRENT","1_30","31_60","61_90","OVER_90","UNKNOWN_DUE")}
+        seen = set()
+        allocations = []
+        for row in rows(data["items"], True):
+            shape(row, ("id","due_date","open_amount"))
+            key = identifier(row["id"])
+            require(key not in seen, "DUPLICATE_ITEM")
+            seen.add(key)
+            n = amount(row["open_amount"], True)
+            days = None if row["due_date"] is None else (cutoff-date(row["due_date"])).days
+            bucket = ("UNKNOWN_DUE" if days is None else "CURRENT" if days <= 0
+                      else "1_30" if days <= 30 else "31_60" if days <= 60
+                      else "61_90" if days <= 90 else "OVER_90")
+            buckets[bucket] += n
+            allocations.append({"id":key,"bucket":bucket,"days_overdue":days,"amount":fmt(n)})
+        out.update(status="COMPUTED", items=allocations,
+                   buckets={k:fmt(v) for k,v in buckets.items()},
+                   total=fmt(sum(buckets.values(),D(0))))
+    elif op == "cash_forecast":
+        shape(data, base + ("opening","periods"))
+        opening = amount(data["opening"])
+        seen = set()
+        periods = []
+        for row in rows(data["periods"], True):
+            shape(row, ("id","inflow","outflow"))
+            key = identifier(row["id"])
+            require(key not in seen, "DUPLICATE_PERIOD")
+            seen.add(key)
+            inflow, outflow = amount(row["inflow"], True), amount(row["outflow"], True)
+            closing = opening + inflow - outflow
+            periods.append({"id":key,"opening":fmt(opening),"inflow":fmt(inflow),
+                            "outflow":fmt(outflow),"closing":fmt(closing),
+                            "shortfall":fmt(max(-closing,D(0)))})
+            opening = closing
+        out.update(status="COMPUTED", periods=periods)
+    elif op == "payment_allocation":
+        shape(data, base + ("documents", "payments", "allocations"))
+        docs, payments = {}, {}
+        for key, dest in (("documents", docs), ("payments", payments)):
+            for row in rows(data[key], True):
+                shape(row, ("id", "party", "amount"))
+                ident, party = identifier(row["id"]), identifier(row["party"])
+                require(ident not in dest, "DUPLICATE_ID")
+                n = amount(row["amount"], True)
+                require(n > 0, "ZERO_AMOUNT")
+                dest[ident] = (party, n, D(0))
+        seen = set()
+        for row in rows(data["allocations"]):
+            shape(row, ("id", "document", "payment", "amount"))
+            key, doc, pay = (identifier(row[k]) for k in ("id", "document", "payment"))
+            require(key not in seen and doc in docs and pay in payments,
+                    "INVALID_ALLOCATION_REFERENCE")
+            seen.add(key)
+            dparty, face, used = docs[doc]
+            pparty, received, applied = payments[pay]
+            n = amount(row["amount"], True)
+            require(dparty == pparty and n > 0, "INVALID_ALLOCATION_PARTY_OR_AMOUNT")
+            require(used + n <= face and applied + n <= received, "OVERALLOCATION")
+            docs[doc] = (dparty, face, used + n)
+            payments[pay] = (pparty, received, applied + n)
+        out.update(status="COMPUTED",
+                   documents=[{"id":k, "amount":fmt(n), "applied":fmt(a),
+                               "open":fmt(n-a)} for k,(_,n,a) in sorted(docs.items())],
+                   payments=[{"id":k, "amount":fmt(n), "applied":fmt(a),
+                              "unapplied":fmt(n-a)} for k,(_,n,a) in sorted(payments.items())],
+                   total_allocated=fmt(sum((a for _,_,a in docs.values()),D(0))),
+                   total_open=fmt(sum((n-a for _,n,a in docs.values()),D(0))),
+                   total_unapplied=fmt(sum((n-a for _,n,a in payments.values()),D(0))))
+    elif op == "balance_rollforward":
+        shape(data, base + ("accounts",))
+        seen, results = set(), []
+        tied = True
+        for row in rows(data["accounts"], True):
+            shape(row, ("id","opening","increases","decreases","reported_closing"))
+            key = identifier(row["id"])
+            require(key not in seen, "DUPLICATE_ACCOUNT")
+            seen.add(key)
+            opening, reported = amount(row["opening"]), amount(row["reported_closing"])
+            inc = sum((amount(v, True) for v in rows(row["increases"])),D(0))
+            dec = sum((amount(v, True) for v in rows(row["decreases"])),D(0))
+            closing = opening + inc - dec
+            diff = closing - reported
+            tied = tied and diff == 0
+            results.append({"id":key,"opening":fmt(opening),"increases":fmt(inc),
+                            "decreases":fmt(dec),"computed_closing":fmt(closing),
+                            "reported_closing":fmt(reported),"difference":fmt(diff)})
+        out.update(status="ARITHMETIC_TIED" if tied else "NOT_RECONCILED",
+                   accounts=results)
+    elif op == "cost_allocation":
+        shape(data, base + ("pool", "weights", "rounding_policy"))
+        require(data["rounding_policy"] == "largest_remainder_id_order", "UNSUPPORTED_ROUNDING")
+        pool = amount(data["pool"], True)
+        units = int(pool.scaleb(scale))
+        weights = {}
+        for row in rows(data["weights"], True):
+            shape(row, ("id", "weight"))
+            key, weight = identifier(row["id"]), row["weight"]
+            require(key not in weights, "DUPLICATE_WEIGHT")
+            require(type(weight) is int and 0 <= weight <= 10**12, "INVALID_WEIGHT")
+            weights[key] = weight
+        denominator = sum(weights.values())
+        require(denominator > 0, "ZERO_WEIGHT_TOTAL")
+        shares = {k: divmod(units * w, denominator) for k,w in weights.items()}
+        assigned = {k:q for k,(q,_) in shares.items()}
+        remaining = units - sum(assigned.values())
+        order = sorted(weights, key=lambda k: (-shares[k][1], k))
+        for key in order[:remaining]:
+            assigned[key] += 1
+        require(sum(assigned.values()) == units, "ALLOCATION_TOTAL_MISMATCH")
+        out.update(status="COMPUTED", pool=fmt(pool), weight_total=denominator,
+                   rounding_policy=data["rounding_policy"],
+                   allocations=[{"id":k,"weight":weights[k],
+                                 "amount":fmt(D(assigned[k]).scaleb(-scale))}
+                                for k in sorted(weights)])
+    elif op == "straight_line_book":
+        shape(data, base + ("cost","residual","periods","rounding_policy"))
+        require(data["rounding_policy"] == "cumulative_floor", "UNSUPPORTED_ROUNDING")
+        cost, residual = amount(data["cost"], True), amount(data["residual"], True)
+        n = data["periods"]
+        require(type(n) is int and 1 <= n <= MAX_ROWS, "INVALID_PERIOD_COUNT")
+        require(residual <= cost, "RESIDUAL_EXCEEDS_COST")
+        units = int((cost-residual).scaleb(scale))
+        periods, prior = [], 0
+        for i in range(1,n+1):
+            cumulative = units*i//n
+            charge = D(cumulative-prior).scaleb(-scale)
+            accumulated = D(cumulative).scaleb(-scale)
+            periods.append({"period":i,"charge":fmt(charge),
+                            "accumulated":fmt(accumulated),
+                            "closing_carrying_amount":fmt(cost-accumulated)})
+            prior = cumulative
+        out.update(status="COMPUTED", cost=fmt(cost), residual=fmt(residual),
+                   rounding_policy=data["rounding_policy"], periods=periods)
+    elif op == "budget_variance":
+        shape(data, base + ("items", "percent_policy"))
+        require(data["percent_policy"] == "absolute_budget_half_even_2", "UNSUPPORTED_PERCENT_POLICY")
+        seen, result = set(), []
+        for row in rows(data["items"], True):
+            shape(row, ("id","actual","budget"))
+            key = identifier(row["id"])
+            require(key not in seen, "DUPLICATE_ITEM")
+            seen.add(key)
+            actual, budget = amount(row["actual"]), amount(row["budget"])
+            delta = actual-budget
+            # Integer hundredths of a percent: exact ratio, no float.
+            percent = None
+            if budget != 0:
+                numerator = abs(int(delta.scaleb(scale))) * 10000
+                denominator = abs(int(budget.scaleb(scale)))
+                q, remainder = divmod(numerator, denominator)
+                if remainder*2 > denominator or (remainder*2 == denominator and q%2):
+                    q += 1
+                percent = format(D(-q if delta < 0 else q).scaleb(-2), ".2f")
+            result.append({"id":key,"actual":fmt(actual),"budget":fmt(budget),
+                           "variance":fmt(delta),"percent":percent,
+                           "percent_status":"NOT_APPLICABLE" if budget == 0 else "COMPUTED"})
+        out.update(status="COMPUTED", percent_policy=data["percent_policy"], items=result)
+    elif op == "statement_ties":
+        shape(data, base + ("opening","closing","income","expenses","reported_profit",
+                           "other_equity_movements","cash_flows","cash_statement_open",
+                           "cash_statement_close"))
+        for key in ("opening","closing"):
+            shape(data[key], ("assets","liabilities","equity","cash"))
+        opening = {k:amount(v) for k,v in data["opening"].items()}
+        closing = {k:amount(v) for k,v in data["closing"].items()}
+        shape(data["cash_flows"], ("operating","investing","financing","other"))
+        cash_change = sum((total(v) for v in data["cash_flows"].values()),D(0))
+        profit = total(data["income"])-total(data["expenses"])
+        reported = amount(data["reported_profit"])
+        cf_open = amount(data["cash_statement_open"])
+        cf_close = amount(data["cash_statement_close"])
+        checks = {
+            "opening_balance_sheet":opening["assets"]-opening["liabilities"]-opening["equity"],
+            "closing_balance_sheet":closing["assets"]-closing["liabilities"]-closing["equity"],
+            "income_statement":profit-reported,
+            "equity_bridge":opening["equity"]+profit+total(data["other_equity_movements"])-closing["equity"],
+            "opening_cash_cross_statement":cf_open-opening["cash"],
+            "closing_cash_cross_statement":cf_close-closing["cash"],
+            "cash_rollforward":cf_open+cash_change-cf_close,
+        }
+        out.update(status="ARITHMETIC_TIED" if all(v == 0 for v in checks.values()) else "NOT_RECONCILED",
+                   computed_profit=fmt(profit), cash_change=fmt(cash_change),
+                   differences={k:fmt(v) for k,v in checks.items()})
+    elif op == "periodic_fifo":
+        shape(data, base + ("layers","issued_quantity","reported_quantity","reported_value"))
+        def quantity(value):
+            require(type(value) is int and 0 <= value <= 10**9, "INVALID_QUANTITY")
+            return value
+        issued = quantity(data["issued_quantity"])
+        reported_qty = quantity(data["reported_quantity"])
+        reported_value = amount(data["reported_value"], True)
+        remaining, seen, prior_date = issued, set(), None
+        available_qty, available_value, cost_issued = 0, D(0), D(0)
+        closing_layers = []
+        for row in rows(data["layers"], True):
+            shape(row, ("id","date","quantity","unit_cost"))
+            key, day = identifier(row["id"]), date(row["date"])
+            require(key not in seen and (prior_date is None or day >= prior_date),
+                    "DUPLICATE_OR_UNORDERED_LAYER")
+            seen.add(key)
+            prior_date = day
+            qty, cost = quantity(row["quantity"]), amount(row["unit_cost"], True)
+            require(qty > 0, "EMPTY_LAYER")
+            available_qty += qty
+            available_value += qty*cost
+            take = min(remaining, qty)
+            remaining -= take
+            cost_issued += take*cost
+            if qty > take:
+                closing_layers.append({"id":key,"quantity":qty-take,"unit_cost":fmt(cost),
+                                       "value":fmt((qty-take)*cost)})
+        require(remaining == 0, "ISSUES_EXCEED_AVAILABLE")
+        close_qty, close_value = available_qty-issued, available_value-cost_issued
+        qty_diff, value_diff = close_qty-reported_qty, close_value-reported_value
+        out.update(status="ARITHMETIC_TIED" if qty_diff == 0 and value_diff == 0 else "NOT_RECONCILED",
+                   available_quantity=available_qty,available_value=fmt(available_value),
+                   cost_issued=fmt(cost_issued),closing_quantity=close_qty,
+                   closing_value=fmt(close_value),quantity_difference=qty_diff,
+                   value_difference=fmt(value_diff),closing_layers=closing_layers)
+    else:
+        raise ValueError("UNSUPPORTED_OPERATION")
+    return out
+
+
+def main():
+    try:
+        raw = sys.stdin.buffer.read(MAX_BYTES + 1)
+        require(len(raw) <= MAX_BYTES, "INPUT_TOO_LARGE")
+        data = json.loads(raw.decode("utf-8"), object_pairs_hook=unique_object,
+                          parse_constant=lambda _: (_ for _ in ()).throw(ValueError("INVALID_CONSTANT")))
+        with decimal.localcontext() as ctx:
+            ctx.prec = 40
+            result = evaluate(data)
+        print(json.dumps(result, sort_keys=True))
+        return 2 if result["status"] == "NOT_RECONCILED" else 0
+    except (ValueError, TypeError, UnicodeError, RecursionError, decimal.DecimalException):
+        # No input text or identifiers in errors.
+        print('{"status":"INVALID_INPUT","evidence":"NOT_COMPUTED"}')
+        return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())

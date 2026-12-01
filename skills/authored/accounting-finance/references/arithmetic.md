@@ -1,0 +1,115 @@
+# Optional deterministic arithmetic helper
+
+Python 3.9+ standard library; execute only the exact reviewed script
+with explicitly authorized, minimized data. It reads at most 256 KiB
+from stdin, emits one JSON object to stdout, no filesystem/network or
+system writes. It validates exact decimal strings (not floats),
+bounded list sizes, one explicit currency and decimal scale. It does
+not discover financial data, infer classifications, compute taxes,
+payroll, FX rates, filing obligations or certify completeness.
+
+Input is one JSON object, with operation and currency (three uppercase
+letters) and scale (0–4). All amounts strings, exact scale or fewer
+decimal places, absolute value <= 10^12. Input amounts requiring rounding are rejected. Only the explicitly
+named output allocation policies below perform rounding. Use the entity's actual
+currency/approved precision, not a default assumption.
+
+- journal: lines array of objects {journal_id, account, debit, credit}.
+  Each row has exactly one positive side; groups by journal_id. All
+  rows belong to one entity/book/currency scoped outside the helper.
+  Output per-journal debit, credit and difference; balanced only if
+  each zero. Input completeness/classification still require evidence.
+- reconciliation: statement_open, statement_close, statement_activity
+  (list of signed amounts), book_open, book_close, book_activity,
+  statement_adjustments, book_adjustments (signed amount lists).
+  Checks each opening+activity tie and both adjusted closing totals;
+  all three differences must be zero. Signs are supplied from approved
+  source semantics; all timing items must be independently justified.
+- aging: as_of (ISO date), items [{id, due_date (ISO date or null),
+  open_amount}]. Amounts are nonnegative after verified allocations;
+  credits/unapplied cash must be separately reported by the caller.
+  Reject duplicates and empty item sets (no exposure established). Buckets CURRENT, 1_30, 31_60, 61_90, OVER_90,
+  UNKNOWN_DUE. Future due/current includes due today. An unknown date
+  retains the amount but is not assigned a known bucket.
+- cash_forecast: opening, periods [{id,inflow,outflow}], positive or
+  zero flow amounts; opening may be negative. Ordered periods are
+  supplied and validated for distinct IDs; output rollforward and
+  shortfalls. No dates or collection likelihood inferred.
+
+- payment_allocation: documents and payments are nonempty arrays of
+  {id, party, amount}; allocations are {id, document, payment, amount}.
+  All amounts positive. Use verified net open principal and unallocated
+  payments for one entity, currency and cutoff. IDs are opaque aliases.
+  Same-party references only; rejects duplicate IDs, unknown references,
+  over-allocation and negative/zero amounts. Returns each residual and
+  aggregate allocated, open and unapplied amounts. It validates proposed
+  allocations, never chooses matching, posts, or approves a transaction.
+- balance_rollforward: accounts [{id, opening, increases, decreases,
+  reported_closing}]. Opening and reported closing can be signed; increases
+  and decreases are lists of nonnegative amounts, using the caller's
+  documented sign convention and cutoff. Checks each independent account,
+  never masks offsetting mismatches. It does not establish source coverage.
+
+- cost_allocation: pool (nonnegative amount), weights [{id, weight}],
+  rounding_policy = largest_remainder_id_order. Nonnegative integer
+  weights up to 10^12, positive total, one documented common weight unit.
+  Allocate exact minor units; assign residual units by greatest fractional
+  remainder, then stable ascending opaque ID. Reject duplicate/zero-total
+  drivers. No selection of cost pools, eligibility or accounting policy.
+- straight_line_book: cost, residual (nonnegative amounts), periods
+  (1–2000 equal full periods), rounding_policy = cumulative_floor.
+  Residual cannot exceed cost; compute cumulative floor of depreciable
+  minor units each period, charge difference from prior cumulative, and
+  carrying amount. End exactly at residual. This is only a full-life,
+  equal-period straight-line book schedule under an explicitly approved
+  policy; no tax depreciation, partial-period conventions, impairments,
+  changes of estimate or disposal. Use a verified alternative for those.
+
+- budget_variance: items [{id, actual, budget}], percent_policy =
+  absolute_budget_half_even_2. Signed amounts on the same basis, currency
+  and period. Variance = actual - budget; percent = variance / abs(budget)
+  times 100, rounded half-even to two percent decimals using integers.
+  A zero budget produces null percent and NOT_APPLICABLE, not zero.
+  No favorable/unfavorable judgment, aggregation or driver inference.
+- statement_ties: opening and closing {assets, liabilities, equity, cash},
+  income and expenses (signed lists in normal-positive conventions),
+  reported_profit, other_equity_movements (signed list excluding profit),
+  cash_flows {operating, investing, financing, other} (signed amount lists),
+  cash_statement_open and cash_statement_close. One period, one reconciled
+  reporting boundary and currency; equity includes all applicable net
+  assets, profit is total change from income/expense only, cash definition
+  must match across statements. The seven independent differences check
+  both accounting equations, income calculation, equity bridge, cash
+  opening/closing cross-statement ties and cash rollforward. Separate
+  other movements require actual evidence (including OCI, owner flows and
+  FX as applicable); never plug an unexplained difference. This operation
+  is not statement construction or a completeness/recognition audit.
+
+- periodic_fifo: layers [{id, date, quantity, unit_cost}], issued_quantity,
+  reported_quantity and reported_value. One homogeneous item and one
+  period, verified earliest-first opening/receipt layers (same-day order
+  supplied by caller), positive integer units per layer, exact nonnegative
+  unit cost at selected monetary scale. Quantities <= 10^9 per input.
+  Consume oldest layers, calculate issue cost and remaining quantity/value,
+  then compare both to independently reported closing values. Reject
+  duplicate/unordered layers and issues exceeding available units. No
+  event-level chronology, fractional units, returns, losses, landed-cost
+  allocation, impairments, WIP, tax valuation or alternative cost methods;
+  do not use for those cases. No assertion of count completeness.
+
+Examples:
+```json
+{"operation":"journal","currency":"USD","scale":2,"lines":[{"journal_id":"J1","account":"cash","debit":"100.00","credit":"0"},{"journal_id":"J1","account":"revenue","debit":"0","credit":"100.00"}]}
+```
+
+Run by passing that JSON through stdin to python3 scripts/accounting_checks.py.
+Exit 0 means arithmetic operation completed, not professional acceptance.
+Exit 2 means invalid input or failed journal/reconciliation/rollforward/statement/inventory tie (inspect
+result; no success claim). An unavailable tool is NOT_COMPUTED; use an
+equivalent verified host calculator instead if available. Keep personal
+identifiers out of data and output. No financial or legal reliance solely
+on helper result.
+
+Maintainer regression command (synthetic data only):
+`python3 -B tests/test_accounting_checks.py`. Run in the package root.
+A passing result is arithmetic test evidence, not native host behavior.
