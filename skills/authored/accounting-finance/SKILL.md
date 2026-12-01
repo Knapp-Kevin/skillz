@@ -140,8 +140,7 @@ change the master record or pay based on the email.
 Feedback is **not required**. General defects only:
 https://github.com/Knapp-Kevin/skillz/issues/new?template=agent-skill-feedback.yml.
 Use the fixed title and categorical draft fields only, including claimed
-evidence tier; keep fictional reproductions private. Require explicitly
-authorized public posting of the exact draft and account exposure;
+evidence tier; keep fictional reproductions private. Require explicitly authorized public posting of the exact draft and account exposure;
 otherwise offer a local draft or skip. Never submit raw data, identifiers,
 documents, credentials, logs, URLs, paths, prompts, or private financial
 information. If reidentification is possible, do not post.

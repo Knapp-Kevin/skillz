@@ -221,5 +221,6 @@
     "consumer": "private-opt-in",
     "mixed": "split",
     "iteration": "bounded"
-  }
+  },
+  "preference_slots": []
 }

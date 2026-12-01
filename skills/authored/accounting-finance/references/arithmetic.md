@@ -28,7 +28,7 @@ currency/approved precision, not a default assumption.
 - aging: as_of (ISO date), items [{id, due_date (ISO date or null),
   open_amount}]. Amounts are nonnegative after verified allocations;
   credits/unapplied cash must be separately reported by the caller.
-  Reject duplicates. Buckets CURRENT, 1_30, 31_60, 61_90, OVER_90,
+  Reject duplicates and empty item sets (no exposure established). Buckets CURRENT, 1_30, 31_60, 61_90, OVER_90,
   UNKNOWN_DUE. Future due/current includes due today. An unknown date
   retains the amount but is not assigned a known bucket.
 - cash_forecast: opening, periods [{id,inflow,outflow}], positive or

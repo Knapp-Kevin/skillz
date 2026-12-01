@@ -104,7 +104,7 @@ def evaluate(data):
         buckets = {k:D(0) for k in ("CURRENT","1_30","31_60","61_90","OVER_90","UNKNOWN_DUE")}
         seen = set()
         allocations = []
-        for row in rows(data["items"]):
+        for row in rows(data["items"], True):
             shape(row, ("id","due_date","open_amount"))
             key = identifier(row["id"])
             require(key not in seen, "DUPLICATE_ITEM")
