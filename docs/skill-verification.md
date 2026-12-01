@@ -224,6 +224,16 @@ The external host must separately authorize any scenario that would mutate exter
 
 `validation_status: not-run` means no qualifying external behavioral evidence was established for the exact package. It is an honest state, not a failed test and not by itself a blocker to static corpus completeness.
 
+**Professional validation (owner decision 2026-12-01):** Not a mandatory
+release gate for authored passive skills and not an active solicitation
+objective. Welcome voluntary consumer and professional observations via the
+[optional outcome issue form](https://github.com/Knapp-Kevin/skillz/issues/new?template=agent-skill-outcome.yml). A report is an unverified claim,
+not proof of professional credentials, effectiveness or authority. Record
+professional validation NOT_RUN unless supported by actual evidence; evaluate
+volunteered evidence against exact source and applicable scope before
+promotion. Preserve required qualified review/approval for actual
+consequential work and truthful claims about validation tiers.
+
 ## Complete package rule
 
 Review the skill as the package it actually is.

@@ -32,6 +32,19 @@ must not treat a draft PR or test plan as the delivered outcome. The offline
 `scripts/qa/test_authored_feedback_contract.py` enforces both sections
 and exact-source package fingerprints for every first-party authored skill.
 
+Owner decision 2026-12-01: welcome voluntary consumer feedback, including
+successful outcomes, generalizable improvement suggestions and professional
+observations. Encourage it when useful, never interrupt ordinary work or
+require a report. Preserve the defect route above and add the portable
+[outcome feedback route](https://github.com/Knapp-Kevin/skillz/issues/new?template=agent-skill-outcome.yml) to new or meaningfully revised packages.
+An authorized agent may post only the exact approved categorical draft;
+professional claims are unverified until independently assessed. Never
+actively seek professional validation as a release prerequisite; record
+NOT_RUN honestly when absent. This does not waive required qualified review
+or approval for an actual consequential engagement. Existing packages adopt
+the additional route in bounded fingerprinted batches (#1033), not a mass
+rewrite.
+
 ## Mandatory consumer adaptation contract
 
 Owner decision 2026-12-01 (#1033): every first-party authored package
