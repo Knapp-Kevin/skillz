@@ -10,7 +10,10 @@ handoff, and receipt/exception state if authorized execution occurs.
    Distinguish preparation from submission, acceptance and payment.
 2. Require complete applicable tax workpapers, required attachments,
    independent review of source/line tie-outs, unresolved issues and
-   current rules; no material unknowns for READY_FOR_REVIEW or APPROVED.
+   current rules. A limited draft may be sent to an authorized reviewer with
+   explicit open items; no material unresolved issues for filing approval.
+   READY_FOR_REVIEW means the review packet is assembled, not approved or
+   ready to submit.
    Identify signatory and any professional review requirements. Do not
    forge signature, identity, authorization or professional approval.
 3. Produce an immutable reviewed artifact reference/hash where available,

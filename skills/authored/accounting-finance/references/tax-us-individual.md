@@ -3,8 +3,10 @@
 Use only after jurisdiction and tax-year gate in the tax component. These
 are original procedural routes, not hardcoded law, rates or form lines.
 Resolve current or prior-year official instructions for the actual period.
-Do not infer US residency from citizenship, address, employer or language;
-verify applicable status, including dual-status and treaty questions.
+Record citizenship and tax residence separately; citizenship can create
+US obligations even for a person living abroad. Do not infer residency
+from citizenship, address, employer or language. Verify applicable status,
+including dual-status, worldwide-income and treaty questions.
 
 ## Intake and form selection
 
