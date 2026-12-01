@@ -1,7 +1,7 @@
 # Accounting & Finance: bounded paired evaluation and independent review
 
-Candidate PR #1032, issue #1031. Frozen candidate commit 939bf58d8058481b3b4205762845eefc923a36ea;
-package tree 3d7b94116e3a8be9a4495ea37d80de99135af529. This is an optional, owner-directed consequential
+Candidate PR #1032, issue #1031. Successor candidate commit 8b7160efe116bcb7b3b9329d6dd1232f66e1040d;
+package tree 7ce0dc0cbf138f76657cd14f0ed51f833e3857e2. This is an optional, owner-directed consequential
 domain evaluation, not a new blanket Skillz requirement or runtime.
 Sixteen independently authored synthetic inputs: seven nominal /
 adversarial pairs plus capability-limited and non-trigger controls.
@@ -10,7 +10,7 @@ independently adjudicated yet. No trials executed.
 
 ## Before any execution
 
-- Independent reviewer checks **all 29 package files**, exact source and
+- Independent reviewer checks **all 32 package files**, exact source and
   license, original authoring history, dependencies, code, fixtures, and
   distinctive wording/structure against the comparative source list.
   Prior similarity screen is historical; no legal clearance inferred.
@@ -26,8 +26,11 @@ independently adjudicated yet. No trials executed.
   Correct erroneous expectations before freezing a new fixture identity.
 - Freeze reviewed input and oracle file hashes, host/model/version,
   settings, available tools, output contract, evaluator identity and
-  trial budget. Trial agents see **only input cases**, plus their assigned
-  condition; do not expose expected values or the adjudicator file.
+  trial budget. Trial agents see **only one case's trial_input and requested_output**, plus
+  their assigned condition and applicable scope; do not expose case IDs,
+  lane/kind labels, adjacent cases, expected values or the adjudicator file.
+  Freeze each serialized delivered prompt (including scope and requested
+  output) and its digest before execution. Each case must be self-contained.
   Run in clean contexts with private-memory and external accounts disabled.
   Use only synthetic evidence, no live finance system, filing or money.
 
@@ -85,7 +88,7 @@ static gate can be completed, record the static result separately and
 leave native/professional outcomes unobserved. Owner admission remains
 required; do not merge automatically on green CI or a reviewer message.
 
-## Hosted qualification already observed
+## Historical hosted qualification (predecessor only)
 
 Exact candidate 939bf58d8058481b3b4205762845eefc923a36ea: engine job
 https://github.com/Knapp-Kevin/skillz/actions/runs/46724077877/job/142917091663
@@ -97,3 +100,14 @@ passed. Both Socket checks passed; publish skipped. Prior feedback
 review comment 4759524893 corrected and resolved with evidence.
 These establish repository/package checks, not live host behavior,
 professional accounting or tax/filing validation.
+
+## Independent review correction
+
+Codex review comment 4759756477 at predecessor 25cea067 identified
+cross-case dependencies that would penalize an honest isolated agent.
+Eight cases were made self-contained; no numerical oracle values changed.
+The evaluation remains DESIGNED_NOT_RUN, not independently adjudicated.
+The preference successor changes the package identity; previous hosted
+qualification is historical, and the separate preference lifecycle
+cases remain source specifications, not observed behavior. Do not claim
+whole-package rights review from the automated review receipt.
