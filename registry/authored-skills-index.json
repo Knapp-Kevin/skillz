@@ -1454,15 +1454,15 @@
       "license_verified_at": "2026-12-01",
       "provenance_path": "registry/skills/local-skills/accounting-finance.yaml",
       "verification_path": "registry/verification/local-skills/accounting-finance.yaml",
-      "skill_blob_sha": "42a36c86ab0a108bae24d75ad8ee4570af5d650f",
-      "package_tree_sha": "dfaa60d13b80f678f595dccf1b9762cd48d26e2c",
-      "package_file_count": 27,
+      "skill_blob_sha": "883d149db6287a9a6b9eda6cb5d72d2415645a29",
+      "package_tree_sha": "434283241d327754ad12811e10473dd4327e2736",
+      "package_file_count": 29,
       "review_status": "needs-re-review",
       "review_score": "NOT_ASSESSED_UPDATED_SOURCE",
       "behavioral_validation": "not-run",
-      "host_authority": "generate-only",
+      "host_authority": "external-side-effect",
       "publication_status": "reference-only-not-production-qualified",
-      "rights_note": "Original authored procedure and helper; issue #1031 identifies comparative sources only. No upstream code, prompts, rates or proprietary forms imported. Bounded comparison of prior package recorded in docs/reviews/2026-12-01-accounting-finance-originality.md; no full rights clearance claimed.",
+      "rights_note": "Original authored procedure and helper; issue #1031 identifies comparative sources only. No upstream code, prompts, rates or proprietary forms imported. Bounded comparison of prior package recorded in docs/reviews/2026-12-01-accounting-finance-originality.md; no full rights clearance claimed. Successor authoring and adversarial review are independently generated; whole-package independent rights clearance remains required.",
       "source_pr": "https://github.com/Knapp-Kevin/skillz/pull/1032",
       "package_version": "0.1.0",
       "capability_paths": [
@@ -1470,7 +1470,7 @@
         "finance/budgeting",
         "finance/financial-literacy"
       ],
-      "review_note": "Draft candidate. 13/13 individual synthetic CLI test methods observed passing across timeout-bounded invocations on exact new script/test blobs; no complete uninterrupted suite exit observed. Full static review, independent professional/native outcome evidence and cross-host admission pending. Originality screening is historical and requires successor review."
+      "review_note": "Draft candidate. Default read/draft; external side effects only separately authorized, approved, and supported by actual host. 15/15 CLI methods passed across bounded invocations on exact successor helper/test blobs; 1000 seeded independent arithmetic checks passed. Complete uninterrupted suite exit, host qualification, comparative and professional validation and independent originality review remain pending."
     }
   ]
 }

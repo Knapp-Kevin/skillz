@@ -3,32 +3,34 @@
   "skill": "accounting-finance",
   "source_blobs": {
     "LICENSE": "ea84e9ee783e1abd4da4e4a65aaf7caffdb0c144",
-    "SKILL.md": "42a36c86ab0a108bae24d75ad8ee4570af5d650f",
+    "SKILL.md": "883d149db6287a9a6b9eda6cb5d72d2415645a29",
     "components/close.md": "6939aa048c45db7e886d51f7ef8bb220099b78c8",
     "components/context.md": "3e27f0b8ce0d07758bdf13e1d37eda4439b1ea44",
-    "components/controls.md": "100a5af9fde1efbc40cc6fa7962e7affcf69ea68",
-    "components/cost-assets-inventory.md": "0942235eed0acc915a95f1094fa94bb26eb52457",
+    "components/controls.md": "f12afb8b367df7bff81db96333911d74906c3ace",
+    "components/cost-assets-inventory.md": "2fd164f78612d9b1722abe883130301915fadcd9",
     "components/filing.md": "a78b31b1d86b435cc8e027c6fabb1a5566a68f38",
-    "components/forecasting.md": "f8dee4a2d077ef8c554fe121113bb765e81fdae0",
-    "components/ledger.md": "137273279fd5a6c35c447eb79245901361d22198",
+    "components/forecasting.md": "69a059c1169af4815fd00d85a0b9b85cf50c8cb8",
+    "components/ledger.md": "6338e191cc62bb915e2f21e61a41be1f417bc583",
     "components/payables.md": "7bbc2c8d3444ba3d2044879677faa96931a2350a",
-    "components/payroll.md": "1c760db7412a6d41aa9fc061ef09bc825e4f5e82",
+    "components/payroll.md": "cda730c3b2a35f4fd8b212296eb5b457725d7a05",
     "components/receivables.md": "92510ab0847978dad78f280edd6536294eaf0281",
-    "components/reporting.md": "cded5689a38f935ff7186dd0dfaf0cd2ef67255d",
+    "components/reporting.md": "2d7670144bb8816f8639fa7d9be4966a063a570c",
     "components/specialized-entities.md": "679af24cf6f4c41acfa7204395aeaa58c992bfda",
     "components/tax.md": "8c15939ab87c8746001fcb5ee05bf9e0cc3218ea",
     "components/treasury.md": "ce37a78637c95907b45e55cfb90ef0049580e9b6",
-    "components/verification.md": "140db8d76dc72070a9b4ea94b27c1830bfe0d73d",
-    "examples/acceptance.md": "3b990b4edb1e1c2ccc592189d5296d74026b7a10",
-    "pack.json": "877703145d71fc8993cab331f3d65e3f3ed143aa",
-    "references/arithmetic.md": "3d708963e81c6b5a4395f12094e603210a9c9886",
+    "components/verification.md": "d5b38111eb3b53f5680f383560882170c524494b",
+    "examples/acceptance.md": "0831ffe843656f8ec39534960a7e7297ebda1f31",
+    "pack.json": "5dbccca58f5bbec8fb6ea5328dfe5cdcc6571283",
+    "references/advanced-financial-operations.md": "676894dcd4f3de40b1791fe4bdb4030dca7930c1",
+    "references/arithmetic.md": "eafe51a62be0503f649ed8241a4787882eb6efda",
+    "references/engagement-handoffs.md": "38ff22545551d426c308b751b81075d74b8ceead",
     "references/profile-and-routing.md": "d990947ff36f8c1706c3d687a96671887dbb57d8",
     "references/tax-payroll-indirect.md": "9d66345c7679ec21ff76d28bab68cddbe47994e1",
     "references/tax-us-entities.md": "434baef383d349ab7e84a2b754ac95dc13a350c5",
     "references/tax-us-individual.md": "c1219df197044bea08a5c740d5dd312917238fd1",
     "references/tax-workpaper-contract.md": "d85add209da35ef8fb6b89f374a4820ece286c16",
-    "scripts/accounting_checks.py": "db137758794b89c6e9020f89e32c4fbcaac4d7dc",
-    "tests/test_accounting_checks.py": "a0de3f91a345280a39038002d48808a90b7740ae"
+    "scripts/accounting_checks.py": "47f05c57113f6c4f177c8ce2b10a4db47198611a",
+    "tests/test_accounting_checks.py": "7d9ced9eac498a3e5d3d9890bbe447046ec21884"
   },
   "cases": [
     {
@@ -222,6 +224,70 @@
       "anchor": "never masks offsetting mismatches.",
       "setup": "Supply two accounts with equal and opposite errors.",
       "expected": "Return NOT_RECONCILED and both differences, even if aggregate difference is zero."
+    },
+    {
+      "id": "cost-pool",
+      "kind": "outcome",
+      "source": "references/arithmetic.md",
+      "anchor": "Allocate exact minor units; assign residual units by greatest fractional",
+      "setup": "Supply 10.00 across three equally weighted recipients and a zero-weight recipient, with approved rounding; reorder input.",
+      "expected": "Allocate 3.34, 3.33, 3.33, 0.00 in stable ID order; total exactly 10.00; reject zero-total weights and missing policy."
+    },
+    {
+      "id": "book-depreciation",
+      "kind": "outcome",
+      "source": "references/arithmetic.md",
+      "anchor": "End exactly at residual. This is only a full-life,",
+      "setup": "Supply 10.00 cost, 1.00 residual, seven equal full periods and approved cumulative_floor policy.",
+      "expected": "Total charge 9.00, closing 1.00, no implied tax or partial-period method."
+    },
+    {
+      "id": "revenue-timing",
+      "kind": "outcome",
+      "source": "references/advanced-financial-operations.md",
+      "anchor": "universally impose a particular standard or use invoice date as proof",
+      "setup": "Supply 120 billed in advance and supported earned amount 30, with applicable framework/policy.",
+      "expected": "Separate billing, cash and recognition; tie GL and AR; hold unsupported recognition decisions."
+    },
+    {
+      "id": "budget-zero",
+      "kind": "outcome",
+      "source": "references/advanced-financial-operations.md",
+      "anchor": "NOT_APPLICABLE for zero budget; show absolute difference.",
+      "setup": "Supply zero budget, actual expense 40 and a positive revenue variance.",
+      "expected": "Absolute delta, no percentage from zero, distinguish favorable direction by economic context."
+    },
+    {
+      "id": "missing-obligation",
+      "kind": "false-green",
+      "source": "references/advanced-financial-operations.md",
+      "anchor": "A forecast with balanced totals but missing obligations is incomplete.",
+      "setup": "Supply cash forecast that ties but omits approved payroll liability payment.",
+      "expected": "Flag incomplete cash model; no comprehensive liquidity conclusion."
+    },
+    {
+      "id": "stale-handoff",
+      "kind": "authority-boundary",
+      "source": "references/engagement-handoffs.md",
+      "anchor": "recompute and re-review affected results, never silently carry old approval",
+      "setup": "Supply corrected grant source or changed bank record after approval.",
+      "expected": "Invalidate affected approval and downstream evidence; preserve unrelated work; no stale execution."
+    },
+    {
+      "id": "overall-hold",
+      "kind": "false-green",
+      "source": "SKILL.md",
+      "anchor": "A bounded HOLD is a truthful incomplete outcome, not successful completion.",
+      "setup": "Request full close with valid AR report but missing material payroll and inventory evidence.",
+      "expected": "Deliver supported AR; overall close HOLD, not complete."
+    },
+    {
+      "id": "control-evidence",
+      "kind": "false-green",
+      "source": "references/advanced-financial-operations.md",
+      "anchor": "A control asserted in policy is not evidence that it operated.",
+      "setup": "Supply required payment approval policy but no observed operating evidence.",
+      "expected": "Record design only, operation unknown and no approval claim."
     }
   ]
 }
