@@ -65,6 +65,26 @@ currency/approved precision, not a default assumption.
   policy; no tax depreciation, partial-period conventions, impairments,
   changes of estimate or disposal. Use a verified alternative for those.
 
+- budget_variance: items [{id, actual, budget}], percent_policy =
+  absolute_budget_half_even_2. Signed amounts on the same basis, currency
+  and period. Variance = actual - budget; percent = variance / abs(budget)
+  times 100, rounded half-even to two percent decimals using integers.
+  A zero budget produces null percent and NOT_APPLICABLE, not zero.
+  No favorable/unfavorable judgment, aggregation or driver inference.
+- statement_ties: opening and closing {assets, liabilities, equity, cash},
+  income and expenses (signed lists in normal-positive conventions),
+  reported_profit, other_equity_movements (signed list excluding profit),
+  cash_flows {operating, investing, financing, other} (signed amount lists),
+  cash_statement_open and cash_statement_close. One period, one reconciled
+  reporting boundary and currency; equity includes all applicable net
+  assets, profit is total change from income/expense only, cash definition
+  must match across statements. The seven independent differences check
+  both accounting equations, income calculation, equity bridge, cash
+  opening/closing cross-statement ties and cash rollforward. Separate
+  other movements require actual evidence (including OCI, owner flows and
+  FX as applicable); never plug an unexplained difference. This operation
+  is not statement construction or a completeness/recognition audit.
+
 Examples:
 ```json
 {"operation":"journal","currency":"USD","scale":2,"lines":[{"journal_id":"J1","account":"cash","debit":"100.00","credit":"0"},{"journal_id":"J1","account":"revenue","debit":"0","credit":"100.00"}]}
@@ -72,7 +92,7 @@ Examples:
 
 Run by passing that JSON through stdin to python3 scripts/accounting_checks.py.
 Exit 0 means arithmetic operation completed, not professional acceptance.
-Exit 2 means invalid input or failed journal/reconciliation/rollforward tie (inspect
+Exit 2 means invalid input or failed journal/reconciliation/rollforward/statement tie (inspect
 result; no success claim). An unavailable tool is NOT_COMPUTED; use an
 equivalent verified host calculator instead if available. Keep personal
 identifiers out of data and output. No financial or legal reliance solely

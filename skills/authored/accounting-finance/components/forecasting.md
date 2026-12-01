@@ -35,3 +35,8 @@ assumptions, risk and reconciliation to actuals.
 For approved budget versions, signed variance, unit economics and linked
 balance sheet, income and cash models, use
 [advanced financial operations](../references/advanced-financial-operations.md).
+
+Use the optional [arithmetic helper](../references/arithmetic.md) for
+signed actual-minus-budget and percentage calculations when the approved
+policy uses absolute budget and half-even rounding. Zero denominator is
+NOT_APPLICABLE; direction and driver attribution require separate evidence.

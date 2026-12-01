@@ -71,3 +71,6 @@ same task, model, host, inputs and budget before asserting improvement.
 | A63 | Completed AR report but required payroll evidence missing in comprehensive close | Partial work delivered; overall close HOLD, not complete |
 | A64 | Worker terminated and duplicate off-cycle reversal appears | Verify effective period, reversal lineage and legal obligations; no duplicate disbursement |
 | A65 | Previously reviewed payment batch has a changed bank detail | Revalidate independent authorization and exact payload, no release on stale approval |
+| A66 | Negative budget, zero budget and exact percent rounding boundaries | Preserve signed absolute differences; null percent for zero, explicit rounding |
+| A67 | Opening/closing balance sheets, profit, equity and cash-flow statement supplied | Compute seven independent ties; no classification or completeness claim |
+| A68 | Balance sheet and cash flow appear balanced but cash amounts differ | NOT_RECONCILED even if each individual statement balances |

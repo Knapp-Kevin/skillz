@@ -198,5 +198,52 @@ class AccountingChecks(unittest.TestCase):
                     dict(periods=2001),dict(rounding_policy="unknown")):
             self.assertEqual(run("straight_line_book",**dict(args,**bad))[0],2)
 
+    def test_variance_zero_negative_and_rounding(self):
+        items=[dict(id="a",actual="40",budget="0"),
+               dict(id="b",actual="-80",budget="-100"),
+               dict(id="c",actual="320.01",budget="320.00"),
+               dict(id="d",actual="319.98",budget="320.00"),
+               dict(id="e",actual="400.02",budget="400.00"),
+               dict(id="f",actual="400.06",budget="400.00")]
+        args=dict(items=items,percent_policy="absolute_budget_half_even_2")
+        rc,result=run("budget_variance",**args)
+        self.assertEqual((rc,result["status"]),(0,"COMPUTED"))
+        self.assertEqual([x["variance"] for x in result["items"]],
+                         ["40.00","20.00","0.01","-0.02","0.02","0.06"])
+        self.assertEqual([x["percent"] for x in result["items"]],
+                         [None,"20.00","0.00","-0.01","0.00","0.02"])
+        self.assertEqual(result["items"][0]["percent_status"],"NOT_APPLICABLE")
+        for bad in ([],items+[items[0]],[dict(items[0],actual=None)]):
+            self.assertEqual(run("budget_variance",**dict(args,items=bad))[0],2)
+        self.assertEqual(run("budget_variance",**dict(args,percent_policy="unknown"))[0],2)
+
+    def test_statement_independent_ties(self):
+        args=dict(opening=dict(assets="100",liabilities="40",equity="60",cash="30"),
+                  closing=dict(assets="130",liabilities="50",equity="80",cash="45"),
+                  income=["70"],expenses=["45"],reported_profit="25",
+                  other_equity_movements=["-5"],
+                  cash_flows=dict(operating=["20"],investing=["-10"],
+                                  financing=["5"],other=[]),
+                  cash_statement_open="30",cash_statement_close="45")
+        rc,result=run("statement_ties",**args)
+        self.assertEqual((rc,result["status"]),(0,"ARITHMETIC_TIED"))
+        self.assertEqual(len(result["differences"]),7)
+        self.assertTrue(all(x=="0.00" for x in result["differences"].values()))
+        # Same net errors cannot cancel across independently checked statements.
+        bad=dict(args,closing=dict(args["closing"],assets="131",cash="46"),
+                 reported_profit="24")
+        rc,result=run("statement_ties",**bad)
+        self.assertEqual((rc,result["status"]),(2,"NOT_RECONCILED"))
+        self.assertEqual(result["differences"]["closing_balance_sheet"],"1.00")
+        self.assertEqual(result["differences"]["income_statement"],"1.00")
+        self.assertEqual(result["differences"]["closing_cash_cross_statement"],"-1.00")
+        self.assertEqual(result["differences"]["cash_rollforward"],"0.00")
+        for bad in (dict(args,other_equity_movements=["0"]),
+                    dict(args,cash_statement_open="29"),
+                    dict(args,opening=dict(args["opening"],assets="99"))):
+            self.assertEqual(run("statement_ties",**bad)[0],2)
+        self.assertEqual(run("statement_ties",**dict(args,cash_flows={}))[1]["status"],
+                         "INVALID_INPUT")
+
 if __name__ == "__main__":
     unittest.main()

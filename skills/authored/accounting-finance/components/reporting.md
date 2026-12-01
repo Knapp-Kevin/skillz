@@ -43,3 +43,8 @@ Use [advanced financial operations](../references/advanced-financial-operations.
 for integrated statement tie-outs and risk/control workpapers; use the
 [handoff contracts](../references/engagement-handoffs.md) when report
 inputs span several accounting processes.
+
+For supported, comparably scoped statement totals, the optional
+[statement ties](../references/arithmetic.md) operation checks seven
+independent arithmetic differences. Verify all source schedules and
+classification separately; zero differences never certify completeness.

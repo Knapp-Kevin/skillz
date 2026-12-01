@@ -234,6 +234,56 @@ def evaluate(data):
             prior = cumulative
         out.update(status="COMPUTED", cost=fmt(cost), residual=fmt(residual),
                    rounding_policy=data["rounding_policy"], periods=periods)
+    elif op == "budget_variance":
+        shape(data, base + ("items", "percent_policy"))
+        require(data["percent_policy"] == "absolute_budget_half_even_2", "UNSUPPORTED_PERCENT_POLICY")
+        seen, result = set(), []
+        for row in rows(data["items"], True):
+            shape(row, ("id","actual","budget"))
+            key = identifier(row["id"])
+            require(key not in seen, "DUPLICATE_ITEM")
+            seen.add(key)
+            actual, budget = amount(row["actual"]), amount(row["budget"])
+            delta = actual-budget
+            # Integer hundredths of a percent: exact ratio, no float.
+            percent = None
+            if budget != 0:
+                numerator = abs(int(delta.scaleb(scale))) * 10000
+                denominator = abs(int(budget.scaleb(scale)))
+                q, remainder = divmod(numerator, denominator)
+                if remainder*2 > denominator or (remainder*2 == denominator and q%2):
+                    q += 1
+                percent = format(D(-q if delta < 0 else q).scaleb(-2), ".2f")
+            result.append({"id":key,"actual":fmt(actual),"budget":fmt(budget),
+                           "variance":fmt(delta),"percent":percent,
+                           "percent_status":"NOT_APPLICABLE" if budget == 0 else "COMPUTED"})
+        out.update(status="COMPUTED", percent_policy=data["percent_policy"], items=result)
+    elif op == "statement_ties":
+        shape(data, base + ("opening","closing","income","expenses","reported_profit",
+                           "other_equity_movements","cash_flows","cash_statement_open",
+                           "cash_statement_close"))
+        for key in ("opening","closing"):
+            shape(data[key], ("assets","liabilities","equity","cash"))
+        opening = {k:amount(v) for k,v in data["opening"].items()}
+        closing = {k:amount(v) for k,v in data["closing"].items()}
+        shape(data["cash_flows"], ("operating","investing","financing","other"))
+        cash_change = sum((total(v) for v in data["cash_flows"].values()),D(0))
+        profit = total(data["income"])-total(data["expenses"])
+        reported = amount(data["reported_profit"])
+        cf_open = amount(data["cash_statement_open"])
+        cf_close = amount(data["cash_statement_close"])
+        checks = {
+            "opening_balance_sheet":opening["assets"]-opening["liabilities"]-opening["equity"],
+            "closing_balance_sheet":closing["assets"]-closing["liabilities"]-closing["equity"],
+            "income_statement":profit-reported,
+            "equity_bridge":opening["equity"]+profit+total(data["other_equity_movements"])-closing["equity"],
+            "opening_cash_cross_statement":cf_open-opening["cash"],
+            "closing_cash_cross_statement":cf_close-closing["cash"],
+            "cash_rollforward":cf_open+cash_change-cf_close,
+        }
+        out.update(status="ARITHMETIC_TIED" if all(v == 0 for v in checks.values()) else "NOT_RECONCILED",
+                   computed_profit=fmt(profit), cash_change=fmt(cash_change),
+                   differences={k:fmt(v) for k,v in checks.items()})
     else:
         raise ValueError("UNSUPPORTED_OPERATION")
     return out
