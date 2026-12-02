@@ -167,3 +167,10 @@ independently observed consumer success.
 A static plan that looks correct but never controls which real jobs start is
 **not complete**. Neither is a job green without obligation receipts or a
 published release without its independent signer/provenance/acceptance.
+
+
+## Changed-head invalidation (shadow candidate only)
+
+The optional [declared-input comparison primitive](../scripts/ci_reuse_shadow.py) accepts the existing policy obligation mapping, a separately maintained exact per-obligation input roster, and before/after SHA-256 identities. It propagates changes through prerequisite edges. `EXECUTE` identifies declared drift; `UNCHANGED_DECLARED` is only an observation about matching supplied identities, never permission to reuse; malformed or missing inputs and cycles return `HOLD`. All outcomes set `qualified` and `may_suppress` to false. The seven mandatory context identities cover policy, executor, toolchain, host, environment, authority and external resolution; the consumer must additionally enumerate every actual source, fixture, generator, artifact and other dependency. A matching digest cannot establish complete inventory, capture authenticity, original execution success or current revision equivalence by itself.
+
+The existing plan/execute/qualify commands and protected acceptance remain unchanged. Before real reuse, bind manifests to exact old/current Git trees and merge bases, independently prove complete input closure and authentic successful receipts, compare actual full execution in shadow mode, plant invalidation/refusal controls, and obtain explicit qualification/adoption. Never relabel a prior receipt or suppress a job based on this prototype. Run the isolated synthetic controls with `python3 -I examples/test_ci_reuse_shadow.py` from the package root. No provider evidence, full consumer integration or savings is established by these tests.

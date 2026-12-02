@@ -1,4 +1,4 @@
-current_change_note: "v1.7.0 frozen skill package candidate: incorporate FR-DOC-1..4 and producer/lineage refinements using existing optional helpers; exact-head qualification pending."
+current_change_note: "v1.7.0 shadow-only input invalidation candidate: 12 isolated synthetic tests and dependency-propagation mutant; package and provider qualification pending."
 schema_version: 1
 skill_name: ci-guard
 display_name: "CI Guard"
@@ -19,9 +19,9 @@ permission_tier: read-only
 portability: high
 review_status: needs-re-review
 dependency_status: standalone-optional-python-stdlib-git-and-trusted-consumer-checks
-dependencies: "60-file first-party MIT CI Guard package; optional stdlib source/scenario, overlap, self-repair and strategy-fit diagnostics and advisory prequalification readiness. Unverified semantics HOLD."
+dependencies: "62-file first-party MIT CI Guard package; optional stdlib source/scenario, overlap, self-repair and strategy-fit diagnostics and advisory prequalification readiness. Unverified semantics HOLD."
 content_blob_sha: 6785ce57b68fda3eaaa3b92a5ea068c4de214248
-complete_package_tree_sha: 07d0adbe3a52aefb4f72324da1cad2a704b22ffa
+complete_package_tree_sha: f4e483c8093f1071e0e85397d4c299a074d44304
 historical_origin_status: "Independently authored original first-party method; no historical external skill imported"
 rights_resolution: "MIT for original material only; no other source rights claimed"
 import_eligibility: review-required
