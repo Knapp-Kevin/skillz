@@ -1,41 +1,69 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Optional private effort allocation preferences (never commit filled values)",
   "type": "object",
   "additionalProperties": false,
   "required": [
     "schema_version",
     "skill_id",
-    "choice_count",
-    "pace"
+    "base_skill_version",
+    "base_package_tree_sha1",
+    "scope",
+    "preferences"
   ],
   "properties": {
     "schema_version": {
+      "type": "integer",
       "const": 1
     },
     "skill_id": {
       "const": "effort-allocation-navigator"
     },
-    "choice_count": {
-      "type": "integer",
-      "minimum": 1,
-      "maximum": 3,
-      "default": 2
+    "base_skill_version": {
+      "const": "0.4.0"
     },
-    "pace": {
+    "base_package_tree_sha1": {
       "type": "string",
-      "enum": [
-        "balanced",
-        "short-sprints"
-      ],
-      "default": "balanced"
+      "pattern": "^[a-f0-9]{40}$"
     },
-    "start_window_minutes": {
-      "type": "integer",
-      "minimum": 2,
-      "maximum": 10,
-      "default": 5,
-      "description": "Current-run user-selected micro-start window. It is a timebox, not a task duration, completion estimate, forced timer, or medical preference."
+    "scope": {
+      "enum": [
+        "user-local",
+        "organization-local"
+      ]
+    },
+    "preferences": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "choice_count": {
+          "type": "integer",
+          "enum": [
+            1,
+            2,
+            3
+          ]
+        },
+        "pace": {
+          "enum": [
+            "balanced",
+            "short-sprints"
+          ]
+        },
+        "start_window_minutes": {
+          "type": "integer",
+          "enum": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ]
+        }
+      }
     }
   }
 }

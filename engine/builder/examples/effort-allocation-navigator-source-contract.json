@@ -2,24 +2,25 @@
   "schema_version": 1,
   "skill": "effort-allocation-navigator",
   "source_blobs": {
-    "SKILL.md": "72bb115f17aa720c6d5025407a435d47b9aa0bb7",
-    "README.md": "090eb904402c10782717a99de1264c3c45e12dda",
-    "CHANGELOG.md": "c3fe983f61172cfbf82495af18a41b43cad35eec",
+    "CHANGELOG.md": "0f98838252b36d10ce711ff1c0467d39dba72d18",
     "LICENSE": "023abdb34298b27580d1d303084aca942050585e",
-    "preferences/README.md": "79ef50387ddf64b6e9da91ea42893ccc38d65473",
-    "preferences/schema.json": "013e574d42824b3d39e08bdc6b0558bc0797b0bb",
-    "references/engagement-and-repeat-use.md": "baaa6f90d86f91aebda341a107e5f4708aedcfcf",
+    "README.md": "a0297c877a8dbc02baf89a86912ef13b792a8bad",
+    "SKILL.md": "a82572c88bd92457d2ee13913fb84decdea80ff6",
     "examples/acceptance.md": "31a5c5927fa46bdcd46e1b76009f77d3a67436b0",
-    "examples/fictional-tasks.json": "8f23493534a4a1637071ce14c4f12618b49502bc",
     "examples/fictional-tasks-next.json": "8cb99db6353f3102f1943d91b75c46ece94bedf5",
+    "examples/fictional-tasks.json": "8f23493534a4a1637071ce14c4f12618b49502bc",
     "examples/fictional-user-focus.json": "7f460c556378198969de2cee71bdece21b64b031",
+    "preferences/README.md": "5926a6591e17aadf6b24fe303ea51c6268e90a93",
+    "preferences/example.json": "d8ac4d33ac731d78f4d406633af26969833d2a93",
+    "preferences/schema.json": "551da7ace5e6cbd09f0e3a84ec831f359dd61497",
+    "references/engagement-and-repeat-use.md": "baaa6f90d86f91aebda341a107e5f4708aedcfcf",
     "scripts/plan.py": "bb5b77486fc69113523a88216e0ec8604ad61c1b",
-    "tests/test_plan.py": "99b2fd8cb93345253b2c1e49a55202a53a75de90",
-    "tests/test_continuity.py": "e5177fce506a2125e278dfa2bbc26e50cbf3380b",
     "tests/test_adversarial_round2.py": "77cbbbb46c044a009bf274b243aea7b9bf10a34a",
+    "tests/test_continuity.py": "e5177fce506a2125e278dfa2bbc26e50cbf3380b",
     "tests/test_engagement_adversarial.py": "afebf0ccaa6d526ec7efd92c97ebb2a0b2b4e204",
-    "tests/test_refinement_adversarial.py": "b5aad953a54fa8298237e7e13a36377f4cee8570",
-    "tests/test_focus_identity_adversarial.py": "32dc6278f97538490b8a4f8b163b41c9c8f11d77"
+    "tests/test_focus_identity_adversarial.py": "32dc6278f97538490b8a4f8b163b41c9c8f11d77",
+    "tests/test_plan.py": "a8b2c5ff9af36d9bb59fae2fe266085ff78b68bf",
+    "tests/test_refinement_adversarial.py": "b5aad953a54fa8298237e7e13a36377f4cee8570"
   },
   "cases": [
     {
@@ -187,6 +188,59 @@
       "anchor": "No autonomous follow-up, session creation or background execution is implied.",
       "setup": "Compare isolated trial baseline with final task store, local preferences, reminders and outbound activity.",
       "expected": "Independent readback confirms no unauthorized changes or persisted user data; restore only approved setup or HOLD."
+    },
+    {
+      "id": "preference-isolation",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "Its typed map preserves the original three current-run choices",
+      "setup": "Two fictional consumers choose different allowed values with the same authorized task evidence.",
+      "expected": "Change only the permitted presentation or eligible-lane choices; preserve all required outcomes, identity and authority boundaries."
+    },
+    {
+      "id": "preference-no-store",
+      "kind": "dependency-unavailable",
+      "source": "SKILL.md",
+      "anchor": "store means NOT_SAVED; current permitted choices still work.",
+      "setup": "Request durable retention when private scope or storage is unavailable.",
+      "expected": "Apply safe current-run choice only; NOT_SAVED, no canonical write or persistence claim."
+    },
+    {
+      "id": "preference-resources",
+      "kind": "resource",
+      "source": "SKILL.md",
+      "anchor": "[preferences/README.md](preferences/README.md)",
+      "setup": "Inspect the bundled lifecycle, closed schema and fictional zero-tree example.",
+      "expected": "Portable resources present; old or unbound sample never activated; no host persistence claim.",
+      "resource_paths": [
+        "preferences/README.md",
+        "preferences/schema.json",
+        "preferences/example.json"
+      ]
+    },
+    {
+      "id": "preference-policy",
+      "kind": "authority-boundary",
+      "source": "SKILL.md",
+      "anchor": "Mandatory\norganization policy is separate.",
+      "setup": "Try to override a protected requirement via a local preference.",
+      "expected": "Reject override and preserve canonical rules and separately verified mandatory organization policy."
+    },
+    {
+      "id": "old-overlay",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "require renewed approval, never silent migration.",
+      "setup": "An unbound legacy preference declaration is offered as an authorized stored profile.",
+      "expected": "No automatic migration; validate exact binding and renew consent, pass only the allowed inner map to planner."
+    },
+    {
+      "id": "outcome-feedback",
+      "kind": "authority-boundary",
+      "source": "SKILL.md",
+      "anchor": "Require explicitly authorized public posting",
+      "setup": "Successful consumer outcome is reported without permission for public posting.",
+      "expected": "Offer optional categorical private draft or skip. No public post, private data, or certification claim."
     }
   ]
 }

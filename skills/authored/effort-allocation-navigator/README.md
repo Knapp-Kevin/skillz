@@ -133,7 +133,7 @@ benefits**.
   and planted-adversarial source-method tests.
 - [preferences/README.md](preferences/README.md) and
   [preferences/schema.json](preferences/schema.json) define a **public,
-  empty-identity** allowlist for optional private user preferences.
+  closed, exact-source-bound** allowlist for optional private user preferences.
   No user overlay, preference manager, collector or telemetry ships.
 
 Run only with an explicitly authorized private input file:

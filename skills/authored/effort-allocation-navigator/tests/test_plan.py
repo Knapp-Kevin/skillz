@@ -104,6 +104,31 @@ class TestPlanner(unittest.TestCase):
         data["tasks"].append(task("review", effort_minutes=15, value=4))
         self.assertEqual(len(planner.plan(data)["choices"]), 3)
 
+    def test_preference_overlay_preserves_existing_planner_slots(self):
+        root = SCRIPT.parents[1]
+        schema = json.loads((root / "preferences" / "schema.json").read_text())
+        example = json.loads((root / "preferences" / "example.json").read_text())
+        props = schema["properties"]["preferences"]
+        self.assertFalse(props["additionalProperties"])
+        self.assertEqual(set(props["properties"]), planner.PREF_KEYS)
+        self.assertEqual(schema["properties"]["base_skill_version"]["const"], "0.4.0")
+        self.assertEqual(example["base_package_tree_sha1"], "0" * 40)
+        self.assertEqual(example["preferences"], {})
+        self.assertEqual(props["properties"]["choice_count"]["enum"], [1, 2, 3])
+        self.assertEqual(props["properties"]["pace"]["enum"], ["balanced", "short-sprints"])
+        self.assertEqual(props["properties"]["start_window_minutes"]["enum"], list(range(2, 11)))
+        for count in (1, 2, 3):
+            for pace in ("balanced", "short-sprints"):
+                for start in (2, 10):
+                    data = fixture(goal_id=None, preferences={
+                        "choice_count": count, "pace": pace, "start_window_minutes": start})
+                    data["tasks"].append(task("safety-fix", obligation="safety",
+                                              effort_minutes=90, value=1, urgency=0))
+                    result = planner.plan(data)
+                    self.assertEqual(result["choices"][0]["task_id"], "safety-fix")
+        with self.assertRaises(planner.Invalid):
+            planner.plan(fixture(preferences=example))
+
     def test_choice_count_four_rejected(self):
         with self.assertRaises(planner.Invalid):
             planner.plan(fixture(preferences={"choice_count": 4}))

@@ -5,6 +5,15 @@ Git source/package tree fingerprints, not this narrative, identify
 the precise reviewed content. No hosted task system, persistent
 memory or independently observed human outcome is claimed.
 
+## 0.4.0 (2026-12-01): exact-bound private preference contract
+
+The original three current-run slots and read-only planner are unchanged.
+The public optional preference schema now uses a typed map and exact
+canonical package identity. This is a deliberate compatibility version:
+old unbound profiles require renewed authorization, not silent migration.
+Private storage remains host-controlled and optional; no new manager,
+host persistence or actual user outcome is claimed.
+
 ## 0.3.0 (2026-11-24): focus continuity and task-identity integrity
 
 **Deliberate minor release**, not a patch per test or document edit.

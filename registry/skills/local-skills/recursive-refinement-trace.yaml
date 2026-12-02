@@ -24,8 +24,8 @@ dependencies: >-
   No Skillz monorepo, sibling skill, network, automatic CI or second agent
   required. POSIX secure host-owned mode-0700 storage is required for capture
   and replay input; read-only reasoning remains available without running code.
-content_blob_sha: 82820fec6f9244ecb940796b2b06f910a906940a
-complete_package_tree_sha: 19c1bca7a7d8c951f78ee68a64c9d730e4db1f64
+content_blob_sha: 40fbbf386f70128045eb4edd8e53a234e0cd4113
+complete_package_tree_sha: 46f09ce08f3f58276792526ecd0ea7626155100a
 authored_index_path: registry/authored-skills-index.json
 import_eligibility: review-required
 rationale: >-
@@ -41,3 +41,6 @@ rationale: >-
 # 2026-11-22: exact current source and 207/207 combined suite receipt
 # https://github.com/Knapp-Kevin/skillz/actions/runs/45072270335
 # Behavior in a consuming model host and real-user outcomes NOT_RUN.
+
+# #1033: bounded consumer adaptation delta; prior exact source receipts remain historical.
+# Current native behavior and storage are NOT_RUN. No new consumer runtime.
