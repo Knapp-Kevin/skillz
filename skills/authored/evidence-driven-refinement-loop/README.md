@@ -86,3 +86,5 @@ evaluation; it does not replace them or import their runtime dependencies.
 A normal read-only review never authorizes a repository edit or release.
 
 License: [MIT](LICENSE).
+
+**v0.4.0 preference compatibility:** the same optional POSIX user-local manager now uses the exact-tree typed map and inspected revision tokens. Older unbound profiles are held for explicit review/reapproval, never automatically migrated. Clear removes the preference data and retains only the opaque revocation marker. Organization-level or unsupported storage remains host-native or NOT_SAVED. See [the component lifecycle](preferences/README.md).

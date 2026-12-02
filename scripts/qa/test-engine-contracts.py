@@ -282,7 +282,9 @@ class EngineStaticContracts(unittest.TestCase):
                          "source package", "explicitly approved full revocation"):
             with self.subTest(phrase=required):
                 self.assertIn(required, skill)
-        self.assertIn("explicit-user-confirmation", schema)
+        self.assertIn("base_package_tree_sha1", schema)
+        self.assertIn("expected_revision", manager)
+        self.assertIn("explicit user approval", manager)
         self.assertIn("not a bug", skill)
         self.assertIn("separate", routing)
         self.assertIn("reject_checkout_root(", manager)
@@ -308,7 +310,9 @@ class EngineStaticContracts(unittest.TestCase):
         self.assertIsNotNone(declared_version)
         self.assertEqual(config["base_skill_version"], declared_version.group(1))
         self.assertEqual(config["scope"], "user-local")
-        self.assertEqual(config["preferences"][0]["source"], "explicit-user-confirmation")
+        self.assertEqual(config["base_package_tree_sha1"], "0" * 40)
+        self.assertEqual(config["preferences"]["response.detail"], "concise")
+        self.assertFalse(schema["properties"]["preferences"]["additionalProperties"])
         self.assertIn("preferences.local.json", read(package_root + "README.md"))
         self.assertIn("schema.json", read("skills/authored/evidence-driven-refinement-loop/SKILL.md"))
         cases = read("skills/authored/evidence-driven-refinement-loop/examples/acceptance.md")
