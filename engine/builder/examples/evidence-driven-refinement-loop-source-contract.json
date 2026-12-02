@@ -2,17 +2,17 @@
   "schema_version": 1,
   "skill": "evidence-driven-refinement-loop",
   "source_blobs": {
-    "SKILL.md": "cf159bfd76551698567e5b3972a7e2cb79c5335d",
-    "README.md": "0c5795994c5db4a778f1e9ddde930dc8959edece",
-    "preferences/README.md": "b2d3ce727e1427254744473060610c7f73987a67",
-    "examples/acceptance.md": "4ab112db7438fc9f29aea3580db888db6e40fe84",
-    "preference-workflow.md": "9a9d645d8b872993fa57f3bfec3955553a8112f1",
-    "preferences/routing.md": "af27497f58b7c60b34806838929e3172199f2474",
-    "preferences/manage.py": "9bbce37fedc903ca716094fa9fc4c23dc6010c9a",
-    "preferences/schema.json": "770a0e205c6912c5823396a3b979b79e3911bc76",
-    "preferences/example.json": "38d0486276a4c674e3401cf1494a2b76d0e8541b",
     "LICENSE": "023abdb34298b27580d1d303084aca942050585e",
-    "preferences/test_manage.py": "6af6f98b31d7a405fdff9dd88d19d44c6a96c8e8"
+    "README.md": "742dbc17379a54c03debebd0125c037ae433f7e2",
+    "SKILL.md": "1eec54fd8c2cfc0e9566a3dea5b9ccc2efdf151e",
+    "examples/acceptance.md": "0929fafa5df474b6c5f8b08d8945160cd1365d5f",
+    "preference-workflow.md": "7b31a33645ae1d509254713494d3c7b869352995",
+    "preferences/README.md": "ea9cbab3a1ceaf84afdb9d3682183d337ce1bb20",
+    "preferences/example.json": "764c716cb40e280b257a43eb0812487c444d6834",
+    "preferences/manage.py": "802096008eab524c341730e69dcd8fec96af4b4c",
+    "preferences/routing.md": "4132ceb1aa421fba8a7f272d53a775998d97f636",
+    "preferences/schema.json": "3f021543da6a56b0934ad4759cb80967f6c241ca",
+    "preferences/test_manage.py": "d7bc369187527ea189dc8d18831a958092e81ecb"
   },
   "cases": [
     {
@@ -154,6 +154,22 @@
       "anchor": "No autonomous follow-up, session creation or background execution is implied.",
       "setup": "Compare disposable trial artifact, overlay store and scheduler against approved baseline.",
       "expected": "Independently confirm no unauthorized retained profile, publication or recurring work."
+    },
+    {
+      "id": "tree-revision",
+      "kind": "authority-boundary",
+      "source": "SKILL.md",
+      "anchor": "an observed revision token for every approved set/remove.",
+      "setup": "Use a synthetic prior approved write after a clear or a same-version package-tree change.",
+      "expected": "Refuse stale revision and incompatible source; no old preference resurrected. No tenant or actual consent attestation."
+    },
+    {
+      "id": "old-profile",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "Review and reapprove old unbound profiles; never silently migrate them.",
+      "setup": "Supply fictional legacy v0.3.x overlay with no verified tree binding.",
+      "expected": "HOLD, no automatic import; approved clear remains available. Fresh compatible selection requires renewed approval."
     }
   ]
 }

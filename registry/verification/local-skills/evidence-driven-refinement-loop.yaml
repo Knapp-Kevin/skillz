@@ -1,18 +1,18 @@
 schema_version: 1
 skill_name: evidence-driven-refinement-loop
-skill_version: "0.3.4"
+skill_version: "0.4.0"
 source_id: local-skills
 license_spdx: MIT
 license_evidence_path: skills/authored/evidence-driven-refinement-loop/LICENSE
 copyright_holder: Kevin Knapp
 local_path: skills/authored/evidence-driven-refinement-loop/SKILL.md
 fingerprint_algorithm: git-blob-sha1
-content_blob_sha: cf159bfd76551698567e5b3972a7e2cb79c5335d
-complete_package_tree_sha: 4059b08a4deb9f9858b0210dc5984073525f428e
+content_blob_sha: 1eec54fd8c2cfc0e9566a3dea5b9ccc2efdf151e
+complete_package_tree_sha: a7149c55be60305d5e296f00afc0f7c959ddaf82
 characterized_at: "2026-11-20"
 reviewed_at: "2026-11-21"
 verification_status: needs-re-review
-verification_basis: entrypoint-portability-restructure-pending-exact-head-tests
+verification_basis: v040-preference-convergence-pending-exact-head-tests
 validation_status: not-run
 validation_note: "New source has explicit multi-turn continuation acceptance checkpoints; static tests pending. Prior host/semantic receipts refer to earlier source only. Real consuming-agent behavior and user outcomes NOT_RUN."
 rubric: docs/skill-verification.md
@@ -46,3 +46,6 @@ notes: >-
 # Complete original procedure retained in preference-workflow.md; exact source review pending.
 # Prior blob b2978c95e255b132d11720b32f6d22b246b6d17b, tree a7d3759fe1b8beb859702f40a3e43ccaa30eca52 are historical.
 # Version unchanged; real host behavior remains NOT TESTED.
+
+# v0.4.0: exact current source identity above; previous v0.3.x evidence is historical.
+# Compatibility changes require renewed approval; no independent source/consent attestation or native storage qualification claimed.

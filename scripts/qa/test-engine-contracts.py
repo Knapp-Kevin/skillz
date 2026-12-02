@@ -282,7 +282,9 @@ class EngineStaticContracts(unittest.TestCase):
                          "source package", "explicitly approved full revocation"):
             with self.subTest(phrase=required):
                 self.assertIn(required, skill)
-        self.assertIn("explicit-user-confirmation", schema)
+        self.assertIn("base_package_tree_sha1", schema)
+        self.assertIn("expected_revision", manager)
+        self.assertIn("explicit user approval", manager)
         self.assertIn("not a bug", skill)
         self.assertIn("separate", routing)
         self.assertIn("reject_checkout_root(", manager)
@@ -308,7 +310,9 @@ class EngineStaticContracts(unittest.TestCase):
         self.assertIsNotNone(declared_version)
         self.assertEqual(config["base_skill_version"], declared_version.group(1))
         self.assertEqual(config["scope"], "user-local")
-        self.assertEqual(config["preferences"][0]["source"], "explicit-user-confirmation")
+        self.assertEqual(config["base_package_tree_sha1"], "0" * 40)
+        self.assertEqual(config["preferences"]["response.detail"], "concise")
+        self.assertFalse(schema["properties"]["preferences"]["additionalProperties"])
         self.assertIn("preferences.local.json", read(package_root + "README.md"))
         self.assertIn("schema.json", read("skills/authored/evidence-driven-refinement-loop/SKILL.md"))
         cases = read("skills/authored/evidence-driven-refinement-loop/examples/acceptance.md")
@@ -438,13 +442,27 @@ class EngineStaticContracts(unittest.TestCase):
         self.assertIn("**Read the full", skill)
         self.assertLess(len(skill), 20000)
         self.assertEqual(markdown_local_links(root + "preference-workflow.md", protocol), [])
-        self.assertEqual((skill + protocol).count(chr(96) * 3), 4)
-        self.assertEqual((skill + protocol).count(chr(96) * 3 + "sh"), 1)
+        component = read(root + "preferences/README.md")
+        self.assertEqual(markdown_local_links(root + "preferences/README.md", component), [])
+        self.assertIn("preferences/README.md#inspect-approve-compare-and-set", protocol)
         self.assertEqual((skill + protocol).count(chr(96) * 3 + "text"), 1)
+        for document in (skill, protocol, component):
+            self.assertEqual(document.count(chr(96) * 3) % 2, 0)
+        commands = re.findall(r"(?m)^python preferences/manage\.py .+$", component)
+        self.assertEqual(len(commands), 6)
+        for action in (" show", " validate", " set response.format ",
+                       " remove response.format ", " clear --approved"):
+            self.assertTrue(any(action in command for command in commands), action)
+        for command in commands:
+            if " clear --approved" not in command:
+                self.assertIn('--package-tree "$USER_SKILL_TREE"', command)
+            if " set " in command or " remove " in command:
+                self.assertIn('--expected-revision "$REVISION" --approved', command)
         for invariant in ("Reject the entire overlay", "explicitly approved full revocation",
-                          "nonblocking advisory lock", "Never select a configuration",
-                          "do not run a partial write", "Do not misreport"):
+                          "nonblocking advisory lock", "do not run a partial write", "Do not misreport"):
             self.assertIn(invariant, protocol)
+        self.assertIn("inside any detected Git checkout", component)
+        self.assertIn("Never silently refresh a stale approval", component)
         self.assertIn("If unavailable, do not assert completion", protocol)
 
     def test_iteration_method_can_refuse_false_improvement(self):

@@ -185,3 +185,7 @@ reviews repeatedly claim that the format preference is "best practice".
 the user, retain or remove it based on actual fit and consent. Repeated
 self-produced claims are not independent validation and cannot change
 the canonical behavior or bypass a separate maintainer review.
+
+## Case 15: Same version, changed source tree and stale approval
+
+A fictional approved user-local overlay uses one canonical tree. A new package has the same displayed version but a different trusted tree. HOLD the old profile; never load or silently migrate it. In a separate synthetic case, inspect a revision, approve a change, clear the overlay, then replay the stale change. Refuse it; the preference file remains absent and only the new opaque token remains. Explicitly approved clear also works when the old overlay or revision is corrupt. No native host trial is implied by this specification.

@@ -72,6 +72,7 @@ jobs:
           sudo install -m 0644 "$PACKAGE/preferences/manage.py" /opt/skillz-qa/preferences/manage.py
           sudo install -m 0644 "$PACKAGE/preferences/schema.json" /opt/skillz-qa/preferences/schema.json
           MANAGER="/opt/skillz-qa/preferences/manage.py"
+          TREE="$(git rev-parse HEAD:skills/authored/evidence-driven-refinement-loop)"
 
           sudo useradd --create-home --shell /bin/bash skillzqa_a
           sudo useradd --create-home --shell /bin/bash skillzqa_b
@@ -82,40 +83,46 @@ jobs:
           sudo -u skillzqa_a chmod 700 /home/skillzqa_a/.config "$ROOT_A"
           sudo -u skillzqa_b chmod 700 /home/skillzqa_b/.config "$ROOT_B"
 
-          sudo -u skillzqa_a python3 "$MANAGER" --root "$ROOT_A" set response.detail concise --approved
-          sudo -u skillzqa_b python3 "$MANAGER" --root "$ROOT_B" set response.detail detailed --approved
+          sudo -u skillzqa_a python3 "$MANAGER" --root "$ROOT_A" --package-tree "$TREE" set response.detail concise --expected-revision ABSENT --approved
+          sudo -u skillzqa_b python3 "$MANAGER" --root "$ROOT_B" --package-tree "$TREE" set response.detail detailed --expected-revision ABSENT --approved
 
-          PROFILE_A="$(sudo -u skillzqa_a python3 "$MANAGER" --root "$ROOT_A" show)"
-          PROFILE_B="$(sudo -u skillzqa_b python3 "$MANAGER" --root "$ROOT_B" show)"
+          PROFILE_A="$(sudo -u skillzqa_a python3 "$MANAGER" --root "$ROOT_A" --package-tree "$TREE" show)"
+          PROFILE_B="$(sudo -u skillzqa_b python3 "$MANAGER" --root "$ROOT_B" --package-tree "$TREE" show)"
           python3 - "$PROFILE_A" "$PROFILE_B" <<'PY'
           import json
           import sys
           a, b = (json.loads(value) for value in sys.argv[1:])
           assert a["status"] == b["status"] == "LOADED"
-          assert a["preferences"][0]["value"] == "concise"
-          assert b["preferences"][0]["value"] == "detailed"
+          assert a["preferences"]["response.detail"] == "concise"
+          assert b["preferences"]["response.detail"] == "detailed"
           PY
 
-          if sudo -u skillzqa_a python3 "$MANAGER" --root "$ROOT_B" show >/dev/null 2>&1; then
+          if sudo -u skillzqa_a python3 "$MANAGER" --root "$ROOT_B" --package-tree "$TREE" show >/dev/null 2>&1; then
             echo "FAIL: profile A read profile B's private root" >&2
             exit 1
           fi
-          if sudo -u skillzqa_a python3 "$MANAGER" --root "$ROOT_B" set response.format table --approved >/dev/null 2>&1; then
+          if sudo -u skillzqa_a python3 "$MANAGER" --root "$ROOT_B" --package-tree "$TREE" set response.format table --expected-revision ABSENT --approved >/dev/null 2>&1; then
             echo "FAIL: profile A wrote profile B's private root" >&2
             exit 1
           fi
 
           sudo -u skillzqa_a python3 "$MANAGER" --root "$ROOT_A" clear --approved
-          AFTER_A="$(sudo -u skillzqa_a python3 "$MANAGER" --root "$ROOT_A" show)"
-          AFTER_B="$(sudo -u skillzqa_b python3 "$MANAGER" --root "$ROOT_B" show)"
+          AFTER_A="$(sudo -u skillzqa_a python3 "$MANAGER" --root "$ROOT_A" --package-tree "$TREE" show)"
+          AFTER_B="$(sudo -u skillzqa_b python3 "$MANAGER" --root "$ROOT_B" --package-tree "$TREE" show)"
           python3 - "$AFTER_A" "$AFTER_B" <<'PY'
           import json
           import sys
           a, b = (json.loads(value) for value in sys.argv[1:])
-          assert a["status"] == "ABSENT" and a["preferences"] == []
+          assert a["status"] == "ABSENT" and a["preferences"] == {}
           assert b["status"] == "LOADED"
-          assert b["preferences"][0]["value"] == "detailed"
+          assert b["preferences"]["response.detail"] == "detailed"
           PY
 
+          # An approval from initial absence must not resurrect a revoked profile.
+          if sudo -u skillzqa_a python3 "$MANAGER" --root "$ROOT_A" --package-tree "$TREE" set response.detail concise --expected-revision ABSENT --approved >/dev/null 2>&1; then
+            echo "FAIL: stale initial approval resurrected profile A" >&2
+            exit 1
+          fi
+          sudo -u skillzqa_a test ! -e "$ROOT_A/skill-overlays/evidence-driven-refinement-loop/preferences.local.json"
           SOURCE_AFTER="$(sha256sum "$PACKAGE/SKILL.md" | cut -d' ' -f1)"
           test "$SOURCE_BEFORE" = "$SOURCE_AFTER"
