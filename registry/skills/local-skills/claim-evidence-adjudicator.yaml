@@ -19,8 +19,8 @@ portability: high
 review_status: needs-re-review
 dependency_status: self-contained-optional-python-stdlib
 dependencies: "Six-file standalone package, optional Python 3.10+ stdlib offline lineage checker; host access to approved sources remains independently required"
-content_blob_sha: 8c347e81615e1bdb711267d692b57f759062a16b
-complete_package_tree_sha: 345a42c06b97c08207bdf46b6e208fc12dd45fc9
+content_blob_sha: a5ee57537139043fef24dbedfa6011d3be0ff241
+complete_package_tree_sha: 78fe6a5a5739613ba45794627a2800d073a0655f
 historical_comparator: skills/fact-check/SKILL.md
 historical_origin_status: "Repository account and author marker identified; underlying authorship and licensing unknown"
 rights_resolution: "New original instructions and synthetic examples MIT; historical source not imported or relicensed"
@@ -28,3 +28,6 @@ import_eligibility: review-required
 rationale: "v1.2.1 corrects an out-of-scope symlinked JSON input/parent read in optional offline CLI with lexical pre-open refusal and 2 new adversarial Python methods. Original provenance/deduplicated root and 48 tests retained in source, but full changed-version 50-test suite NOT_RUN. Historical v1.2.0 48/48 local method pass does not transfer. Concurrent attacker path-race defense and independent model-host source verification NOT_RUN."
 
 review_note_20261119: "Historical v1.1 source pin documented in docs/reviews/2026-11-19-fact-check-controlled-retirement.md; v1.2 actual method tests separately recorded docs/evals/receipts/2026-11-20-claim-lineage-v120-executable.json."
+
+# 2026-12-01 #1033: optional consumer adaptation and outcome-feedback delta;
+# exact current source review pending; native behavior NOT_RUN. Historical receipts retained.

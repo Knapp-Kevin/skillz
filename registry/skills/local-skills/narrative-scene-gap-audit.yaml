@@ -28,5 +28,8 @@ rights_evidence_path: docs/discovery/2026-11-08-writer-story-tools-reference.md
 # 2026-11-22 exact current package: MIT LICENSE bundled in standalone skill directory.
 # Offline redistribution no longer depends on a parent repository license file.
 # Negative-case scenarios included; model-host behavior remains NOT_RUN.
-content_blob_sha: 864417c74ff1f8a5969d4b29774b09695f685b09
-complete_package_tree_sha: 10c66558d70ae3a5306003d16e10cb9c6c1b3147
+content_blob_sha: 78424615b30edbf994c88634dba5febe0243dd91
+complete_package_tree_sha: 96e140b8cd0adfca066daf041ef32a5f462bcc1b
+
+# 2026-12-01 #1033: optional consumer adaptation and outcome-feedback delta;
+# exact current source review pending; native behavior NOT_RUN. Historical receipts retained.
