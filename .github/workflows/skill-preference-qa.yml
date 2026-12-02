@@ -123,6 +123,6 @@ jobs:
             echo "FAIL: stale initial approval resurrected profile A" >&2
             exit 1
           fi
-          test ! -e "$ROOT_A/skill-overlays/evidence-driven-refinement-loop/preferences.local.json"
+          sudo -u skillzqa_a test ! -e "$ROOT_A/skill-overlays/evidence-driven-refinement-loop/preferences.local.json"
           SOURCE_AFTER="$(sha256sum "$PACKAGE/SKILL.md" | cut -d' ' -f1)"
           test "$SOURCE_BEFORE" = "$SOURCE_AFTER"
