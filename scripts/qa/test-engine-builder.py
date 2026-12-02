@@ -179,6 +179,54 @@ class BuilderCases(unittest.TestCase):
             self.assertFalse(result["user_preference_persisted"])
             self.assertIn("consent", (dst / "preferences.md").read_text())
 
+    def test_preference_lifecycle_compiles_closed_slots_and_no_saved_values(self):
+        for kind in ("single", "phased", "pack"):
+            with self.subTest(kind=kind):
+                data = fixture(kind)
+                data["preference_slots"] = copy.deepcopy(fixture("pack")["preference_slots"])
+                files = builder.generate_files(data)
+                schema = json.loads(files["preferences/schema.json"])
+                sample = json.loads(files["preferences/example.json"])
+                self.assertFalse(schema["additionalProperties"])
+                self.assertFalse(schema["properties"]["preferences"]["additionalProperties"])
+                self.assertEqual(schema["properties"]["skill_id"]["const"], data["name"])
+                self.assertEqual(schema["properties"]["base_skill_version"]["const"], "0.1.0")
+                self.assertEqual(schema["properties"]["schema_version"], {"type": "integer", "const": 1})
+                self.assertEqual(schema["properties"]["preferences"]["properties"],
+                                 {slot["key"]: {"enum": slot["choices"]}
+                                  for slot in data["preference_slots"]})
+                self.assertEqual(sample["preferences"], {})
+                self.assertEqual(sample["base_package_tree_sha1"], "0" * 40)
+                self.assertEqual(sample["skill_id"], data["name"])
+                self.assertNotIn("preferences.local.json", files)
+                skill = files["SKILL.md"]
+                self.assertLess(skill.index("At activation and meaningful closeout"),
+                                skill.index("## Verify the actual result"))
+                for guard in ("duplicate JSON keys", "conditional write", "NOT_SAVED",
+                              "never resurrect", "tenant", "HOLD", "Read back",
+                              "exact canonical", "No inferred consent"):
+                    self.assertIn(guard, files["preferences.md"])
+                self.assertIn("agent-skill-outcome.yml", skill)
+                self.assertTrue(all(r["package_ready"] for r in
+                                    builder.build(data)["host_compatibility"]["profiles"]))
+
+    def test_empty_slots_do_not_inherit_parent_persistence_or_fabricate_keys(self):
+        for kind in ("single", "phased", "pack"):
+            with self.subTest(kind=kind):
+                data = fixture(kind)
+                data["preference_slots"] = []
+                files = builder.generate_files(data)
+                self.assertNotIn("preferences.md", files)
+                self.assertNotIn("preferences/schema.json", files)
+                self.assertNotIn("preferences/example.json", files)
+                self.assertIn("allowed preference set is empty", files["SKILL.md"])
+                self.assertIn("NOT_SAVED", files["SKILL.md"])
+        files = builder.generate_files(fixture("pack"))
+        nested = next(v for k, v in files.items() if k.startswith("skills/") and k.endswith("SKILL.md"))
+        self.assertIn("empty preference allowlist", nested)
+        self.assertIn("do\nnot read a parent pack overlay", nested)
+        self.assertIn("agent-skill-outcome.yml", nested)
+
     def test_no_implicit_write_and_no_existing_overwrite(self):
         with tempfile.TemporaryDirectory() as tmp:
             dst = Path(tmp) / "result"

@@ -158,6 +158,19 @@ operating context, not a personal preference or permission grant. Do not
 write actual consumer values to generated canonical files. Assess this in
 the existing authoring/semantic review; no new runtime required.
 
+The existing builder emits the lifecycle through its original
+`preferences.md` owner plus closed `preferences/schema.json` and a fictional
+`preferences/example.json` when slots exist. The source identity is a trusted
+canonical Git tree binding, not inferred from the example or a directory name.
+No-slot entrypoints (including independently invocable nested subskills)
+declare an empty allowlist and no persistence; parent pack slots are not
+implicitly granted to a nested invocation. The optional POSIX manager in
+[Evidence-Driven Refinement Loop](../../skills/authored/evidence-driven-refinement-loop/preferences/README.md)
+remains its existing executable reference, not a required dependency or a
+compatible manager for every schema. Do not instantiate a second storage
+manager. Host-private storage must actually support identity, consent and
+conditional updates; otherwise NOT_SAVED.
+
 ## Required cross-host compatibility guard
 
 Use [Getting started with Skillz](../../docs/getting-started-with-skills.md)

@@ -189,19 +189,93 @@ def module_path(m, pack_name):
             ("phases/" if k == "phase" else "components/") + ident + ".md")
 
 def preferences_markdown(slots):
+    """Emit the existing declarative lifecycle, not a second storage manager."""
     quote = chr(96)
     out = [
         "# Optional private presentation preferences", "",
         "This is a public **allowlist of possible options**, not a user profile.",
-        "Honor safe current-task preferences. Persist only with explicit consent",
-        "and an actual private host store; never package consumer values.",
-        "Canonical accuracy, evidence and permission rules cannot be overridden.", "",
+        "Canonical accuracy, evidence, required outputs and permissions cannot be overridden.",
+        "Only optional presentation or compatible workflow choices may be changed.", "",
     ]
     for slot in slots:
         out.append("- " + quote + slot["key"] + quote + ": " +
                    ", ".join(quote + v + quote for v in slot["choices"]) +
                    "; default " + quote + slot["default"] + quote + ".")
+    out.extend([
+        "",
+        "Use the closed [schema](preferences/schema.json) and fictional",
+        "[example](preferences/example.json). The example's zero tree is not",
+        "a valid installed identity; never activate it. Empty preferences use",
+        "the declared neutral defaults. Do not retain source or task content.",
+        "",
+        "## Activation and precedence",
+        "",
+        "Verify host policy, applicable rules, canonical obligations and mandatory",
+        "organization policy first; policy is separately verified operating context,",
+        "not a preference or grant of authority. HOLD conflicting mandatory policy.",
+        "Current permitted requests supersede older personal choices; override",
+        "organizational defaults only where permitted. Before any private lookup,",
+        "verify permission, trusted installed skill/version and exact canonical",
+        "package tree (or trusted source binding for an adapted download), actual",
+        "principal and tenant, and host-private isolation. Do not guess identities",
+        "or derive permission from an overlay. Separate user and organization",
+        "namespaces; organization access/write requires its authorized role/owner.",
+        "Reject duplicate JSON keys before schema validation; reject the entire",
+        "overlay on unknown keys, values, scope, stale version/tree or invalid data.",
+        "If the host cannot establish the binding, isolation or consent, use",
+        "only safe current-run choices/defaults. Requested persistence is NOT_SAVED.",
+        "",
+        "## Closeout, change and revocation",
+        "",
+        "Separate CANONICAL_CANDIDATE (shared evidence-backed defect),",
+        "LOCAL_PREFERENCE (allowed consumer choice), MIXED (two proposals),",
+        "NO_ACTION and HOLD. An unsafe override is never a local preference.",
+        "Propose only allowlisted values with reason and benefit. Shared changes",
+        "require separate maintainer review, regression and rights checks.",
+        "No inferred consent. Show the exact private diff and obtain approval",
+        "before saving. Recheck scope, version/tree and record revision; use a",
+        "conditional write or equivalent transaction if concurrent writes are",
+        "possible. Without safe custody or concurrency, offer a private draft",
+        "NOT_SAVED. Never write live values into canonical source or a shared",
+        "checkout. Read back and validate the saved record and revision; uncertain",
+        "results are UNKNOWN, inspect before retrying. Permit inspection, revision",
+        "and authorized revocation even if the old record is invalid; verify",
+        "absence, invalidate stale reads and never resurrect revoked values.",
+        "On upgrade, revalidate compatibility and get renewed approval before",
+        "migration. A schema grants no permission. No mandatory runtime, service,",
+        "automatic persistence, telemetry or background reporting.",
+        "",
+        "Existing host-specific preference managers may be used only when their",
+        "identity, allowed choices, schema, custody and consent semantics match",
+        "this exact package. Otherwise use a suitable authorized host-native",
+        "store or NOT_SAVED; do not silently translate incompatible records.",
+    ])
     return "\n".join(out) + "\n"
+
+
+def preference_schema(name, slots):
+    """Compile the validated public slots into the existing closed overlay shape."""
+    return {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "additionalProperties": False,
+        "required": ["schema_version", "skill_id", "base_skill_version",
+                     "base_package_tree_sha1", "scope", "preferences"],
+        "properties": {
+            "schema_version": {"type": "integer", "const": 1},
+            "skill_id": {"const": name},
+            "base_skill_version": {"const": "0.1.0"},
+            "base_package_tree_sha1": {"type": "string", "pattern": "^[a-f0-9]{40}$"},
+            "scope": {"enum": ["user-local", "organization-local"]},
+            "preferences": {
+                "type": "object",
+                "additionalProperties": False,
+                "properties": {slot["key"]: {"enum": slot["choices"]}
+                               for slot in slots},
+            },
+        },
+    }
+
 
 
 def ordered_modules(modules):
@@ -230,12 +304,27 @@ def generate_files(b):
     validate_blueprint(b)
     files = {"LICENSE": template("LICENSE.tmpl",
                                  copyright_holder=b["copyright_holder"])}
-    preference_note = "No consumer preferences are stored by this skill."
+    preference_note = (
+        "The allowed preference set is empty. At activation use the current "
+        "permitted request and neutral behavior; do not load or create an overlay. "
+        "At meaningful closeout distinguish shared defects from consumer-local "
+        "requests. No durable preference action: NO_ACTION; if persistence is "
+        "requested, NOT_SAVED. Preserve all canonical and organization policy "
+        "obligations. Do not invent preference keys.")
     if b["preference_slots"]:
         files["preferences.md"] = preferences_markdown(b["preference_slots"])
+        files["preferences/schema.json"] = json.dumps(
+            preference_schema(b["name"], b["preference_slots"]), indent=2) + "\n"
+        files["preferences/example.json"] = json.dumps({
+            "schema_version": 1, "skill_id": b["name"],
+            "base_skill_version": "0.1.0", "base_package_tree_sha1": "0" * 40,
+            "scope": "user-local", "preferences": {},
+        }, indent=2) + "\n"
         preference_note = (
-            "[Allowed presentation options](preferences.md) describe possible "
-            "settings, not saved user preferences.")
+            "At activation and meaningful closeout follow the "
+            "[private preference lifecycle](preferences.md). Apply only compatible "
+            "authorized choices; no verified private storage means NOT_SAVED. "
+            "Do not confuse organizational requirements with preferences.")
     if b["kind"] == "pack":
         ordered = ordered_modules(b["modules"])
         by_id = {m["id"]: m for m in b["modules"]}
