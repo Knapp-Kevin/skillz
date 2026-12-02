@@ -14,6 +14,13 @@ metadata:
 
 # Decision Record Steward
 
+## Private consumer adaptation
+
+At activation and meaningful closeout follow the [private preference lifecycle](preferences.md).
+The only durable preference is `revisit-view-order` (overdue-first or upcoming-first; neutral default overdue-first).
+Order only the displayed revisit groups. Preserve every due date, status, owner, event-dependent and superseded item and stable decision ID. Never change a decision, revisit date, priority obligation, append-only rule, destination or approval.
+Apply only compatible authorized choices; no verified private store means NOT_SAVED.
+
 ## Why this exists
 
 Important choices are easy to misremember once their alternatives and
@@ -125,4 +132,17 @@ Treat follow-up messages as continuation of the active task unless the user expl
 
 ## Optional, anonymized-content skill feedback
 
-If this skill reveals a reproducible defect, unclear instruction, safety gap, or useful improvement, the working agent may **optionally** prepare feedback at https://github.com/Knapp-Kevin/skillz/issues/new?template=agent-skill-feedback.yml. Feedback is **not required** to use or complete this skill. Submit an issue only when the user or host has explicitly authorized public posting; otherwise offer a locally copyable sanitized draft without sending it. Include the skill slug, expected versus observed behavior, and (if safe) a **fictional** minimal reproduction. Never submit conversations, private prompts, customer/project/repository identities, paths, credentials, logs, screenshots, or confidential data. If details cannot be safely generalized, do not post. GitHub displays the posting account: only the **content** can be anonymized, not the account identity. No telemetry, automatic reporting, or background network activity.
+Feedback is **not required**. Welcome generalizable defects at
+https://github.com/Knapp-Kevin/skillz/issues/new?template=agent-skill-feedback.yml
+and useful successful outcomes, generalizable improvements or voluntarily offered
+professional observations at
+https://github.com/Knapp-Kevin/skillz/issues/new?template=agent-skill-outcome.yml.
+Use only the fixed title and categorical form fields, including claimed
+evidence tier; keep any fictional reproducer private. Require explicitly authorized public posting
+of the exact categorical draft and account exposure; otherwise offer a local
+draft or skip. Never submit free text, private preferences, conversations,
+prompts, names, source identities, paths, URLs, credentials, real metrics,
+timestamps, logs, screenshots or attachments. If reidentification is possible,
+do not post. All reports are unverified claims, not professional certification
+or authority. GitHub displays the posting account: only the **content** can be anonymized, not the account identity.
+No telemetry, automatic reporting, or background network activity.

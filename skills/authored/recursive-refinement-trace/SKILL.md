@@ -17,6 +17,25 @@ metadata:
 
 # Recursive Refinement Trace
 
+## Private consumer adaptation
+
+The durable preference allowlist is empty. At activation use the current
+permitted request and the neutral capture/replay contract; do not read or
+create a consumer preference overlay. The demo-skill preference files
+are synthetic test fixtures only, not a profile or storage authority.
+Experiment configuration is explicit task input, not a preference.
+Never personalize evidence, evaluation, budget enforcement, state binding,
+holdouts, custody, consent or protected acceptance criteria.
+
+At meaningful closeout classify evidence-backed general defects as
+CANONICAL_CANDIDATE for separate maintainer review, safe current-run
+presentation choices as LOCAL_PREFERENCE, mixed findings separately,
+or HOLD / NO_ACTION. No durable preference action: NO_ACTION;
+if asked to persist preferences, NOT_SAVED. No new store, automatic
+learning or canonical mutation. Mandatory organization policy is
+separately verified, never a personal preference or authority grant.
+
+
 ## Outcome and activation
 
 Help an authorized consuming host capture **what actually happened** in a
@@ -253,4 +272,17 @@ Treat follow-up messages as continuation of the active task unless the user expl
 
 ## Optional, anonymized-content skill feedback
 
-If this skill reveals a reproducible defect, unclear instruction, safety gap, or useful improvement, the working agent may **optionally** prepare feedback at https://github.com/Knapp-Kevin/skillz/issues/new?template=agent-skill-feedback.yml. Feedback is **not required** to use or complete this skill. Submit an issue only when the user or host has explicitly authorized public posting; otherwise offer a locally copyable sanitized draft without sending it. Include the skill slug, expected versus observed behavior, and (if safe) a **fictional** minimal reproduction. Never submit conversations, private prompts, customer/project/repository identities, paths, credentials, logs, screenshots, or confidential data. If details cannot be safely generalized, do not post. GitHub displays the posting account: only the **content** can be anonymized, not the account identity. No telemetry, automatic reporting, or background network activity.
+Feedback is **not required**. Welcome generalizable defects at
+https://github.com/Knapp-Kevin/skillz/issues/new?template=agent-skill-feedback.yml
+and useful successful outcomes, generalizable improvements or voluntarily offered
+professional observations at
+https://github.com/Knapp-Kevin/skillz/issues/new?template=agent-skill-outcome.yml.
+Use only the fixed title and categorical form fields, including claimed
+evidence tier; keep any fictional reproducer private. Require explicitly authorized public posting
+of the exact categorical draft and account exposure; otherwise offer a local
+draft or skip. Never submit free text, private preferences, conversations,
+prompts, names, source identities, paths, URLs, credentials, real metrics,
+timestamps, logs, screenshots or attachments. If reidentification is possible,
+do not post. All reports are unverified claims, not professional certification
+or authority. GitHub displays the posting account: only the **content** can be anonymized, not the account identity.
+No telemetry, automatic reporting, or background network activity.

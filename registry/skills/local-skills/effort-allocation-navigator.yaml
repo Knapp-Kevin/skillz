@@ -1,7 +1,7 @@
 schema_version: 1
 skill_name: effort-allocation-navigator
 display_name: "Effort Allocation Navigator"
-skill_version: "0.3.0"
+skill_version: "0.4.0"
 source_id: local-skills
 source_repository: https://github.com/Knapp-Kevin/skillz
 source_path: skills/authored/effort-allocation-navigator/SKILL.md
@@ -19,8 +19,8 @@ portability: high
 review_status: needs-re-review
 dependency_status: self-contained-python-stdlib-optional
 dependencies: "Eighteen original first-party files, optional Python 3.9+ standard-library graph planner, fictional fixtures and blank preference schema; no network or other skills are required."
-content_blob_sha: 72bb115f17aa720c6d5025407a435d47b9aa0bb7
-complete_package_tree_sha: 39855f50ad155ad8324b38d771929a69a343fe82
+content_blob_sha: a82572c88bd92457d2ee13913fb84decdea80ff6
+complete_package_tree_sha: 351c4898ceb72d0de3abcf0058d9d0b3b1232e0c
 import_eligibility: review-required
 source_rights: "Independent MIT expression, not copied from third-party task-management skills. No real personal data, account history, user memory, telemetry or private preference files."
 rationale: "v0.3.0 optional current-run chosen focus continuity within the highest eligible priority lane and source-identity review of label/type-changed task IDs. Exact red-first PR #915 CI #45445942389: 148 tests, 4 failures and 12 errors in new scenarios; corrected script interim CI #45446142605 148/148 passed. Existing 130 tests preserved. No actual host or ADHD outcome evidence. See docs/reviews/2026-11-24-navigator-focus-identity-red-first.md."
@@ -29,3 +29,6 @@ rationale: "v0.3.0 optional current-run chosen focus continuity within the highe
 # 18,378-character entrypoint; original detailed engagement/focus/repeat
 # method preserved in bundled references/engagement-and-repeat-use.md.
 # Host load, behavior and user acceptance still unobserved.
+
+# #1033: bounded consumer adaptation delta; prior exact source receipts remain historical.
+# Current native behavior and storage are NOT_RUN. No new consumer runtime.

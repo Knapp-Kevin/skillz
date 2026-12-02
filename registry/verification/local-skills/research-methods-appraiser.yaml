@@ -7,8 +7,8 @@ license_evidence_path: skills/authored/research-methods-appraiser/LICENSE
 copyright_holder: Kevin Knapp
 local_path: skills/authored/research-methods-appraiser/SKILL.md
 fingerprint_algorithm: git-blob-sha1
-content_blob_sha: 96330d08e0b4f7dc4d252b0f4d12ebb9ff112cd3
-complete_package_tree_sha: 82944c086c39bfa907a2b7913049e2f7099401ab
+content_blob_sha: 5dc43649df30b5732edde002feb0624a3c100f82
+complete_package_tree_sha: f03e113314fc80052ba992f4536578cf1c22216e
 characterized_at: "2026-11-18"
 reviewed_at: "2026-11-18"
 verification_status: needs-re-review
@@ -27,3 +27,6 @@ notes: >-
   Current original three-file v1.1 source static review 18/20, with
   independently written functional corrections: docs/reviews/2026-11-18-research-parity-v1-1.md.
   Host tests and paired legacy behavior not run, 1.5x not proven.
+
+# #1033: bounded consumer adaptation delta; prior exact source receipts remain historical.
+# Current native behavior and storage are NOT_RUN. No new consumer runtime.

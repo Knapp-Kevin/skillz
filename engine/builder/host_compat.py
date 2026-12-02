@@ -171,7 +171,7 @@ CLAUDE_DISCOVERY = {
         "Adjudicate contested factual claims with falsifiable subclaims, independently identified sources, contradictions and explicit confidence. Not for publishing corrections.",
     ),
     "decision-record-steward": (
-        "a1f59719466000dd76b717db0c812712e5b54a49",
+        "86ff46e0c01c52069f6e9dccedab7b653e9ab443",
         "Capture or reconcile decision records with owner authority, sourced rationale, supersession and revisit rules. Never silently create policy.",
     ),
     "decision-tradeoff-workbench": (
@@ -183,7 +183,7 @@ CLAUDE_DISCOVERY = {
         "Compose or revise original melodic motifs and phrases with explicit notes, rhythmic and range constraints, variations and musical checks. No mastered audio or originality guarantee.",
     ),
     "effort-allocation-navigator": (
-        "72bb115f17aa720c6d5025407a435d47b9aa0bb7",
+        "a82572c88bd92457d2ee13913fb84decdea80ff6",
         "Turn task dumps into dependencies, blockers, effort/payoff tradeoffs and one recommended next action plus a viable alternative. Preserve user choice and private preferences.",
     ),
     "evidence-driven-refinement-loop": (
@@ -227,7 +227,7 @@ CLAUDE_DISCOVERY = {
         "Plan dependency-safe PR backlog recovery using exact-head evidence, conflicts, stale checks, review holds, stacks and postmerge proof. A snapshot grants no merge authority.",
     ),
     "recursive-refinement-trace": (
-        "82820fec6f9244ecb940796b2b06f910a906940a",
+        "40fbbf386f70128045eb4edd8e53a234e0cd4113",
         "Record and verify authorized public or synthetic skill-refinement attempts in a bounded tamper-evident tree; compare observed branches. No autonomous learning or private history capture.",
     ),
     "reference-integrity-auditor": (
@@ -239,7 +239,7 @@ CLAUDE_DISCOVERY = {
         "Create, improve or audit repository READMEs, onboarding, badges, navigation, links and evidence-backed claims. Not for changing product features, governance or releases.",
     ),
     "research-methods-appraiser": (
-        "96330d08e0b4f7dc4d252b0f4d12ebb9ff112cd3",
+        "5dc43649df30b5732edde002feb0624a3c100f82",
         "Appraise scientific or technical research design, measurements, baselines and replication evidence for engineering adoption decisions. Not abstract paraphrasing.",
     ),
     "sandler-conversation-strategist": (

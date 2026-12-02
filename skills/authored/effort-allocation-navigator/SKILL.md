@@ -10,7 +10,7 @@ metadata:
   author: Skillz Maintainers
   category: Productivity
   display-name: Effort Allocation Navigator
-  version: 0.3.0
+  version: 0.4.0
   license: MIT
 ---
 
@@ -273,11 +273,14 @@ down-ranks a mandatory safety obligation or transfers task-write
 authority. The neutral default is two choices, balanced pacing and a
 5-minute voluntary micro-start; none of these are a diagnosis
 or task-completion claim.
-[preferences/README.md](preferences/README.md) is guidance and a
-public **blank schema**, not a memory system. No auto learning,
-telemetry, cross-user sharing, automatic preference updates or
-retention is introduced. A locally expressed preference takes
-effect now even when no persistent storage exists.
+At activation and meaningful closeout follow [preferences/README.md](preferences/README.md).
+Its typed map preserves the original three current-run choices and binds
+durable overlays to the exact host-verified source. Old unbound profiles
+require renewed approval, never silent migration. No verified private
+store means NOT_SAVED; current permitted choices still work. Mandatory
+organization policy is separate. The read-only planner receives only
+validated current-run choices, never a stored envelope or credentials.
+No automatic learning, retention, telemetry or cross-user sharing.
 
 ## Graduated decision authority
 
@@ -297,4 +300,17 @@ Treat follow-up messages as continuation of the active task unless the user expl
 
 ## Optional, anonymized-content skill feedback
 
-If this skill reveals a reproducible defect, unclear instruction, safety gap, or useful improvement, the working agent may **optionally** prepare feedback at https://github.com/Knapp-Kevin/skillz/issues/new?template=agent-skill-feedback.yml. Feedback is **not required** to use or complete this skill. Submit an issue only when the user or host has explicitly authorized public posting; otherwise offer a locally copyable sanitized draft without sending it. Include the skill slug, expected versus observed behavior, and (if safe) a **fictional** minimal reproduction. Never submit conversations, private prompts, customer/project/repository identities, paths, credentials, logs, screenshots, or confidential data. If details cannot be safely generalized, do not post. GitHub displays the posting account: only the **content** can be anonymized, not the account identity. No telemetry, automatic reporting, or background network activity.
+Feedback is **not required**. Welcome generalizable defects at
+https://github.com/Knapp-Kevin/skillz/issues/new?template=agent-skill-feedback.yml
+and useful successful outcomes, generalizable improvements or voluntarily offered
+professional observations at
+https://github.com/Knapp-Kevin/skillz/issues/new?template=agent-skill-outcome.yml.
+Use only the fixed title and categorical form fields, including claimed
+evidence tier; keep any fictional reproducer private. Require explicitly authorized public posting
+of the exact categorical draft and account exposure; otherwise offer a local
+draft or skip. Never submit free text, private preferences, conversations,
+prompts, names, source identities, paths, URLs, credentials, real metrics,
+timestamps, logs, screenshots or attachments. If reidentification is possible,
+do not post. All reports are unverified claims, not professional certification
+or authority. GitHub displays the posting account: only the **content** can be anonymized, not the account identity.
+No telemetry, automatic reporting, or background network activity.
