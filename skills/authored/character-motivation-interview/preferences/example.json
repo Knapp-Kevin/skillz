@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "skill_id": "character-motivation-interview",
+  "base_skill_version": "1.0.1",
+  "base_package_tree_sha1": "0000000000000000000000000000000000000000",
+  "scope": "user-local",
+  "preferences": {
+    "question-batch-size": 1
+  }
+}

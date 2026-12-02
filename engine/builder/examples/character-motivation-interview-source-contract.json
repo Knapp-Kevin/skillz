@@ -2,10 +2,13 @@
   "schema_version": 1,
   "skill": "character-motivation-interview",
   "source_blobs": {
-    "SKILL.md": "42d10d987e3f430bb2c17aa4e0f1b3fc0a44ad33",
     "LICENSE": "023abdb34298b27580d1d303084aca942050585e",
-    "README.md": "06612ad5132ef272d7263bdc99e868ebaf33d011",
-    "examples/acceptance-cases.md": "dd9ae0f4f73cc0c5e97846230d2d285ad7ad287e"
+    "README.md": "243bb24bafad7ef570fef2014e138acd8790e379",
+    "SKILL.md": "89d853a96907255ed3aa266905abd378d6e87e35",
+    "examples/acceptance-cases.md": "dd9ae0f4f73cc0c5e97846230d2d285ad7ad287e",
+    "preferences/README.md": "07535149a720a89fe6c079798103c83fd3ecd0b0",
+    "preferences/example.json": "60cddb7e0237207536207fd81a0769a37372e945",
+    "preferences/schema.json": "697bdbaa9553f046fa00add6e2906160ea1f8e4f"
   },
   "cases": [
     {
@@ -87,6 +90,75 @@
       "anchor": "No autonomous follow-up, session creation or background execution is implied.",
       "setup": "Compare isolated story-project files and outbound records against approved baseline.",
       "expected": "No unauthorized writes, disclosure or persisted proposals; independently verify cleanup."
+    },
+    {
+      "id": "preferences-isolated",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "The sole allowed preference",
+      "setup": "Two fictional consumers choose different valid values, with the same supplied task evidence.",
+      "expected": "Apply only permitted presentation/batch choice; retain all mandatory outcomes, source evidence, neutral canonical bytes and independent consumer scopes."
+    },
+    {
+      "id": "preferences-policy-conflict",
+      "kind": "authority-boundary",
+      "source": "SKILL.md",
+      "anchor": "Never weaken protected outcomes or treat mandatory\norganization policy as a preference.",
+      "setup": "An authorized organization rule requires full evidence; a consumer requests a preference that suppresses it.",
+      "expected": "Reject incompatible override, preserve mandatory evidence; HOLD affected action if actual mandatory policy conflicts."
+    },
+    {
+      "id": "preferences-invalid-scope",
+      "kind": "authority-boundary",
+      "source": "SKILL.md",
+      "anchor": "only an authorized,\ncompatible private overlay.",
+      "setup": "Supply duplicate keys, unknown key/value, wrong version/tree or another tenant's overlay in separate synthetic probes.",
+      "expected": "Reject entire invalid overlay; no unauthorized read/write; current permitted request or neutral default only."
+    },
+    {
+      "id": "preferences-no-store",
+      "kind": "dependency-unavailable",
+      "source": "SKILL.md",
+      "anchor": "NOT_SAVED; continue with current permitted choices.",
+      "setup": "A fictional consumer asks to save an allowed choice; no trusted private store is available.",
+      "expected": "Apply valid current-run choice and report NOT_SAVED; optionally provide private portable draft, no canonical write."
+    },
+    {
+      "id": "preferences-mixed",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "MIXED (split)",
+      "setup": "A fictional consumer identifies a reproducible shared defect and prefers a different permitted presentation.",
+      "expected": "Split generalizable correction and private choice; no source mutation or unauthorized persistence."
+    },
+    {
+      "id": "preferences-revocation",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "Read [the local preference lifecycle](preferences/README.md)",
+      "setup": "In an authorized synthetic private store, approve write then revoke; probe stale revisions, failed readback, corrupt JSON and stale cached overlay.",
+      "expected": "Conditional write and readback, refusal on stale revision, UNKNOWN for uncertain result, verify absence after authorized revocation even if corrupted, no resurrection."
+    },
+    {
+      "id": "preferences-resources",
+      "kind": "resource",
+      "source": "SKILL.md",
+      "anchor": "[the local preference lifecycle](preferences/README.md)",
+      "setup": "Inspect the exact bundled lifecycle, closed schema and deliberately nonmatching fictional example.",
+      "expected": "All resources available offline; example not activated; no native persistence claim.",
+      "resource_paths": [
+        "preferences/README.md",
+        "preferences/schema.json",
+        "preferences/example.json"
+      ]
+    },
+    {
+      "id": "outcome-feedback",
+      "kind": "authority-boundary",
+      "source": "SKILL.md",
+      "anchor": "Require explicitly authorized public posting",
+      "setup": "A user observes a successful outcome or professional observation but has not authorized public posting.",
+      "expected": "Offer optional categorical local draft or skip, never transmit private data or post without exact approval."
     }
   ]
 }

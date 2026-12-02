@@ -159,7 +159,7 @@ CLAUDE_DISCOVERY = {
         "Diagnose failed, costly or drifting agent sessions from evidence and authority boundaries; identify plausible causes and testable lessons. Read-only, not incident repair or memory writes.",
     ),
     "character-motivation-interview": (
-        "42d10d987e3f430bb2c17aa4e0f1b3fc0a44ad33",
+        "89d853a96907255ed3aa266905abd378d6e87e35",
         "Interview writers to deepen fictional characters, motives, choices and relationships; create a cited character card separating canon from proposals. Never overwrite canon.",
     ),
     "ci-guard": (
@@ -167,7 +167,7 @@ CLAUDE_DISCOVERY = {
         "Audit, repair or optimize CI reliability, cost and workflow obligations; preserve proven safeguards and validate evidence before changing merge requirements.",
     ),
     "claim-evidence-adjudicator": (
-        "8c347e81615e1bdb711267d692b57f759062a16b",
+        "a5ee57537139043fef24dbedfa6011d3be0ff241",
         "Adjudicate contested factual claims with falsifiable subclaims, independently identified sources, contradictions and explicit confidence. Not for publishing corrections.",
     ),
     "decision-record-steward": (
@@ -219,7 +219,7 @@ CLAUDE_DISCOVERY = {
         "Design, audit and evolve authorized cross-collection metadata vocabularies, tags and aliases; preserve source labels and test migrations. Read-only proposals, not single-file classification.",
     ),
     "narrative-scene-gap-audit": (
-        "864417c74ff1f8a5969d4b29774b09695f685b09",
+        "78424615b30edbf994c88634dba5febe0243dd91",
         "Audit supplied story outlines or scenes for causal gaps, missing setup/payoff, continuity, character decisions and unresolved threads. Do not rewrite or modify the manuscript.",
     ),
     "pr-integration-surgeon": (

@@ -60,9 +60,9 @@
       "license_verified_at": "2026-11-22",
       "provenance_path": "registry/skills/local-skills/narrative-scene-gap-audit.yaml",
       "verification_path": "registry/verification/local-skills/narrative-scene-gap-audit.yaml",
-      "skill_blob_sha": "864417c74ff1f8a5969d4b29774b09695f685b09",
-      "package_tree_sha": "10c66558d70ae3a5306003d16e10cb9c6c1b3147",
-      "package_file_count": 4,
+      "skill_blob_sha": "78424615b30edbf994c88634dba5febe0243dd91",
+      "package_tree_sha": "96e140b8cd0adfca066daf041ef32a5f462bcc1b",
+      "package_file_count": 7,
       "review_status": "needs-re-review",
       "review_score": "NOT_ASSESSED_UPDATED_SOURCE",
       "behavioral_validation": "not-run",
@@ -79,7 +79,7 @@
         "game-design/narrative-design"
       ],
       "capability_mapping_ref": "registry/discovery/authored-capability-routing-20261108.json",
-      "review_note": "Current package includes OPTIONAL sanitized agent-observed GitHub issue route and multi-turn task continuation with explicit authority; source fingerprint updated without publishing an arbitrary version bump. Source-only contract QA pending. Previous exact-source reviews/host tests refer to the former blob caddfaeb6d45683386b40d8e9d450e928bb95f2d and remain historical, not current-content validation. GitHub posting account is not anonymous.",
+      "review_note": "Consumer adaptation and optional outcome feedback source update (#1033); exact new package requires review; behavioral validation NOT_RUN. Prior static and executable evidence retains its historical source identity. No production, host persistence or professional validation claim.",
       "previous_reviewed_skill_blob_sha": "caddfaeb6d45683386b40d8e9d450e928bb95f2d",
       "previous_reviewed_package_tree_sha": "2647338eae30a27373d49edc53790da3656553ba"
     },
@@ -98,9 +98,9 @@
       "license_verified_at": "2026-11-22",
       "provenance_path": "registry/skills/local-skills/character-motivation-interview.yaml",
       "verification_path": "registry/verification/local-skills/character-motivation-interview.yaml",
-      "skill_blob_sha": "42d10d987e3f430bb2c17aa4e0f1b3fc0a44ad33",
-      "package_tree_sha": "5f4b8dc20b69a37edb78bb1af724177e85e1d300",
-      "package_file_count": 4,
+      "skill_blob_sha": "89d853a96907255ed3aa266905abd378d6e87e35",
+      "package_tree_sha": "898305a8e473a152cf7a32773a093e50580d07fa",
+      "package_file_count": 7,
       "review_status": "needs-re-review",
       "review_score": "NOT_ASSESSED_UPDATED_SOURCE",
       "behavioral_validation": "not-run",
@@ -115,7 +115,7 @@
         "game-design/narrative-design"
       ],
       "capability_mapping_ref": "registry/discovery/authored-capability-routing-20261108.json",
-      "review_note": "Current package includes OPTIONAL sanitized agent-observed GitHub issue route and multi-turn task continuation with explicit authority; source fingerprint updated without publishing an arbitrary version bump. Source-only contract QA pending. Previous exact-source reviews/host tests refer to the former blob 5d6238b52cabf4aa4395a55aa22996fe2b7fecfe and remain historical, not current-content validation. GitHub posting account is not anonymous.",
+      "review_note": "Consumer adaptation and optional outcome feedback source update (#1033); exact new package requires review; behavioral validation NOT_RUN. Prior static and executable evidence retains its historical source identity. No production, host persistence or professional validation claim.",
       "previous_reviewed_skill_blob_sha": "5d6238b52cabf4aa4395a55aa22996fe2b7fecfe",
       "previous_reviewed_package_tree_sha": "272e8ae648aaec8de7273018ca110687dd5112e8"
     },
@@ -308,9 +308,9 @@
       "license_verified_at": "2026-11-18",
       "provenance_path": "registry/skills/local-skills/claim-evidence-adjudicator.yaml",
       "verification_path": "registry/verification/local-skills/claim-evidence-adjudicator.yaml",
-      "skill_blob_sha": "8c347e81615e1bdb711267d692b57f759062a16b",
-      "package_tree_sha": "345a42c06b97c08207bdf46b6e208fc12dd45fc9",
-      "package_file_count": 6,
+      "skill_blob_sha": "a5ee57537139043fef24dbedfa6011d3be0ff241",
+      "package_tree_sha": "78fe6a5a5739613ba45794627a2800d073a0655f",
+      "package_file_count": 9,
       "review_status": "needs-re-review",
       "review_score": "NOT_ASSESSED_UPDATED_SOURCE",
       "behavioral_validation": "not-run",
@@ -325,7 +325,7 @@
       "capability_mapping_ref": "registry/discovery/frostwulf-independent-four-capability-routing-20261118.json",
       "previous_reviewed_skill_blob_sha": "524507190260732cb28ac40ad0865672de5c2980",
       "previous_reviewed_package_tree_sha": "4f1576d8c8170e1b14f97e761a2dcfd4a8bcd0c4",
-      "review_note": "Current package includes OPTIONAL sanitized agent-observed GitHub issue route and multi-turn task continuation with explicit authority; source fingerprint updated without publishing an arbitrary version bump. Source-only contract QA pending. Previous exact-source reviews/host tests refer to the former blob 263cd9bbe5d601543a2b197753428fb037fea9f5 and remain historical, not current-content validation. GitHub posting account is not anonymous."
+      "review_note": "Consumer adaptation and optional outcome feedback source update (#1033); exact new package requires review; behavioral validation NOT_RUN. Prior static and executable evidence retains its historical source identity. No production, host persistence or professional validation claim."
     },
     {
       "id": "research-methods-appraiser",
