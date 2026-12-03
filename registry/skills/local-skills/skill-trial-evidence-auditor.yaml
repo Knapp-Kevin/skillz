@@ -1,8 +1,8 @@
-current_change_note: "v0.7.0 conditional paired statistics and resource evidence; exact successor tests and independent review pending."
+current_change_note: "v0.9.0 separate cohort and longitudinal continuity; exact successor tests and independent review pending."
 schema_version: 1
 skill_name: skill-trial-evidence-auditor
 display_name: "Skill Trial Evidence Auditor"
-skill_version: "0.7.0"
+skill_version: "0.9.0"
 source_id: local-skills
 source_repository: https://github.com/Knapp-Kevin/skillz
 source_path: skills/authored/skill-trial-evidence-auditor/SKILL.md
@@ -19,9 +19,9 @@ permission_tier: read-only
 portability: high
 review_status: needs-re-review
 dependency_status: standalone-optional-python-stdlib
-dependencies: "18-file self-contained package; optional offline Python 3.10+ standard-library checkers; no external runner or storage dependency."
-content_blob_sha: 5fca284374d88cc7399c0b9c15dd0ec0e22efb62
-complete_package_tree_sha: a63072b25109056e120f0bffc8dc2482b98ce8f2
+dependencies: "21-file self-contained package; optional offline Python 3.10+ standard-library checkers; no external runner or storage dependency."
+content_blob_sha: 27a68770377df646ad9752afd34ad806494f23cf
+complete_package_tree_sha: 217d6ad28a46048ab9904fa04981d7a82deccbbc
 import_eligibility: review-required
 source_rights: "New independent MIT instructions, original Python checker and synthetic fixtures; no third-party candidate code or wording imported"
-rationale: "P0 #1052; v0.5.0 advanced design qualified in #1054. v0.7.0 adds conservative paired interval and exact rational tests, frozen material-effect threshold, missingness bounds and resource coverage. No host efficacy claim."
+rationale: "P0 #1052; v0.7.0 conditional statistics qualified in #1055. v0.9.0 pins cohort collection, preserves current and historical epochs, and prevents pooled inference or stale favorable verdicts. No host efficacy claim."
