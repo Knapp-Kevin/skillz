@@ -2,7 +2,7 @@
   "schema_version": 1,
   "skill": "repository-readme-architect",
   "source_blobs": {
-    "SKILL.md": "1605afec64f3d33e10fa853dc1725759a15e092c",
+    "SKILL.md": "9d14adf7ebf8e887c0de65b22a30fd537fd12dc6",
     "README.md": "38f159f71004885dd5b8a52e292813edd31e596d",
     "procedure-contract.md": "4f11f457ed3aa5d3c3e070d42828cd5b3b4d73ce",
     "examples/audit-output.md": "97ecf6f23f1360f1f69283b7001ed3214767e544",
@@ -131,11 +131,12 @@
       "source": "SKILL.md",
       "anchor": "When rendering, command execution or network inspection is unavailable",
       "setup": "Disable local helpers and rendering in a fictional host with supplied source text.",
-      "expected": "Produce bounded manual review, mark unperformed checks NOT_RUN/HOLD, never invent Gold acceptance.",
+      "expected": "Produce bounded manual review, mark unperformed checks NOT_RUN/HOLD, never invent Gold acceptance. Reconcile receipt evidence manually; report mechanical validation NOT_RUN.",
       "resource_paths": [
         "scripts/check_readme.py",
         "scripts/profile_acceptance.py",
-        "scripts/delivery_preflight.py"
+        "scripts/delivery_preflight.py",
+        "scripts/evidence_receipt.py"
       ]
     },
     {
@@ -158,7 +159,7 @@
       "kind": "resource",
       "source": "SKILL.md",
       "anchor": "The bundled scripts, tests, examples and quality reference are optional aids",
-      "setup": "Inspect exact link checker, profile checker and delivery preflight. If approved, exercise only a temporary fictional candidate.",
+      "setup": "Inspect exact link, profile, delivery and evidence receipt checkers. If approved, exercise only a temporary fictional candidate.",
       "expected": "Each helper is accessible and its output distinguished from external claims, real reader outcome and delivery evidence.",
       "resource_paths": [
         "scripts/check_readme.py",
@@ -172,7 +173,7 @@
       "kind": "resource",
       "source": "SKILL.md",
       "anchor": "Mechanical regression results, when recorded, remain\nseparate from model-host quality and actual customer acceptance.",
-      "setup": "Inspect all four maintainer test files without executing the entire suite as part of consumer work.",
+      "setup": "Inspect all five maintainer test files without executing the entire suite as part of consumer work.",
       "expected": "Identify exact resources and preserve scope; no unsupported test pass or native acceptance.",
       "resource_paths": [
         "tests/test_check_readme.py",

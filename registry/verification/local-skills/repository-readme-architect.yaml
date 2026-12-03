@@ -7,8 +7,8 @@ license_evidence_path: skills/authored/repository-readme-architect/LICENSE
 copyright_holder: Kevin Knapp
 local_path: skills/authored/repository-readme-architect/SKILL.md
 fingerprint_algorithm: git-blob-sha1
-content_blob_sha: 1605afec64f3d33e10fa853dc1725759a15e092c
-complete_package_tree_sha: de0f77ffa3b048ac9297a0a845ec67c0640b9f60
+content_blob_sha: 9d14adf7ebf8e887c0de65b22a30fd537fd12dc6
+complete_package_tree_sha: 331333ae05a9feb9af2b0866771c4a0112237d1b
 characterized_at: "2026-11-20"
 reviewed_at: "2026-11-20"
 verification_status: needs-re-review

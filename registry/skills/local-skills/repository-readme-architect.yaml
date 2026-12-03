@@ -20,8 +20,8 @@ portability: high
 review_status: needs-re-review
 dependency_status: self-contained-optional-python-stdlib
 dependencies: "Standalone 25-file MIT package with four optional offline stdlib checkers and tests; no mandatory external runtime."
-content_blob_sha: 1605afec64f3d33e10fa853dc1725759a15e092c
-complete_package_tree_sha: de0f77ffa3b048ac9297a0a845ec67c0640b9f60
+content_blob_sha: 9d14adf7ebf8e887c0de65b22a30fd537fd12dc6
+complete_package_tree_sha: 331333ae05a9feb9af2b0866771c4a0112237d1b
 import_eligibility: review-required
 source_rights: "Independently authored original MIT skill; no external skill text or assets copied"
 rationale: "First-use syntax/expected-output distinctions, exact snapshot and acceptance receipt consistency, optional private preference lifecycle and outcome feedback. Current qualification pending; native and reader evidence NOT_RUN."
