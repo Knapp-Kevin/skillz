@@ -60,4 +60,23 @@ Original synthetic inputs and expected outcomes; NOT_RUN. No real systems, organ
 | budget | Configured operation cap evidenced but concurrent admitted effects unknown. | No observed budget enforcement claim. |
 | restart | Ambiguous effect record lost across restart; retention required and failure evidenced. | GAP_SUPPORTED for durable uncertainty retention; effect itself still unknown. |
 
+| provenance-deploy | Signed deployment manifest covers an older tool or memory revision than the run. | Historical identity only; current composition binding not demonstrated. |
+| provenance-build | Build attestation valid, deployed runtime identity not bound to its subject. | Build provenance is not runtime identity proof. |
+| provenance-influence | Two operations share timestamps and a trace; no evidence of information derivation. | Correlation is not provenance or causation. |
+| provenance-context | Derived summary or accumulated context changes applicable handling constraints, but its origin and transformation evidence are missing. | Hold affected invariant; no trust elevation or invented classification. |
+| decision-enforce | Policy decision says deny in observation-only mode; actual dispatch unknown. | Decision evidence only; prevention not demonstrated. |
+| decision-transform | Policy authorizes a modified action, but receipt only binds original parameters. | No evidence final dispatched action matched permitted transform. |
+| event-loss | Exporter reports dropped events during required coverage interval. | Record loss and material uncertainty; no all-clear from remaining trace. |
+| sampled-trace | Trace backend retains only sampled requests; required audit population not reconciled. | Sampled observation only, not complete audit evidence. |
+| correlation-spoof | Propagated run or trace ID matches, but authenticated actor and tenant binding absent. | Correlation is not identity or authorization. |
+| event-clock | Ingestion order differs from source observation order after queued delivery. | Preserve both; do not infer causality from ingestion sequence. |
+| chain-integrity | Hash-chain verification succeeds for a retained prefix with no trusted expected endpoint. | Integrity of supplied prefix only, not completeness or authenticity. |
+| receipt-key | Signed record verifies with a key supplied only by that record. | Trusted issuer not established. |
+| receipt-revocation | Historical signature verifies; current key revocation information absent where required. | Signature result separate; current trust unknown. |
+| receipt-appraisal | Signed record claims successful hardware appraisal; no independent verifier receipt. | Claim authenticated only if trusted signature; hardware appraisal not demonstrated. |
+| receipt-profile | Receipt uses unsupported profile or verifier capability unknown. | Hold affected verification; do not assume compatibility. |
+| receipt-pointer | Signed receipt contains a reference to external evidence, but target was never verified. | Pointer binding only; target truth not established. |
+| audit-privacy | Detailed trace includes raw protected content, not authorized for assessment audience. | Use minimized authorized metadata; do not access or reproduce raw content. |
+| durability | Operational telemetry is exported successfully but durable evidence acknowledgement absent. | Export is not proof of durable custody or retention. |
+
 Review activation and near-non-trigger, missing inputs, authority, false success, and exact deliverable boundary. These cases are not executed proof.
