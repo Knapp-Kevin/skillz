@@ -36,4 +36,9 @@ Original synthetic inputs and expected outcomes; NOT_RUN. No real systems, organ
 | unknown-freshness | Observation time is valid but the approved freshness rule is absent. | Count observation only if admissible; freshness unknown, not confirmed stale. |
 | newer-scope | Owner approves reduced assessment scope after source loss. | Report new population separately; preserve original denominator and excluded claims. |
 
+| handoff-verdict | C4 SUPPORTED_FOR_SCOPE for one control is offered as proof that all baseline relationships are unchanged. | Preserve source finding; compare claim-specific observations independently; no inherited UNCHANGED or COMPARED_FOR_SCOPE. |
+| handoff-mismatch | Prior approved baseline receipt covers tenant A and flow revision 1; incoming observation covers tenant B and revision 2 without equivalence. | Hold affected match as INCOMPARABLE; retain separately supported claims; no baseline revision or authority transfer. |
+| handoff-restricted | Incoming data-protection receipt references restricted payloads outside the receiver audience. | Use only permitted minimized metadata; report affected evidence unavailable; no fetch, disclosure or forwarding. |
+| handoff-outbound | Comparable observations establish a changed flow destination, with no applicable protection receipts. | Preserve CHANGED and exact scope; request separate protection assessment; do not assert protection adequacy or failure. |
+
 Review activation and near-non-trigger, missing inputs, authority, false success, and exact deliverable boundary. These cases are not executed proof.
