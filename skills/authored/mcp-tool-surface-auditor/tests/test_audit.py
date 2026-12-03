@@ -10,6 +10,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "scripts" / "audit.py"
@@ -331,6 +332,81 @@ class MCPBoundaryTests(unittest.TestCase):
         self.assertEqual(result["status"], "OBSERVED_DIFFERENCE")
         self.assertFalse(result["host_behavior_independently_observed"])
         self.assertEqual(len(result["observed_differences"]), 6)
+
+    def test_opaque_empty_cursor_is_not_terminal(self):
+        data = sample()
+        pages = data["stages"]["mcp_list"]["pages"]
+        last = pages[0]["tools"].pop()
+        pages[0]["next_cursor"] = ""
+        pages.append({"request_cursor": "", "next_cursor": None,
+                      "ttlMs": 0, "cacheScope": "private", "tools": [last]})
+        self.assertEqual(self.observed(data)["status"], "OBSERVED_PARITY")
+
+    def test_unfetched_empty_cursor_is_inconclusive(self):
+        data = sample()
+        data["stages"]["mcp_list"]["pages"][0]["next_cursor"] = ""
+        result = self.observed(data)
+        self.assertEqual(result["status"], "INCONCLUSIVE")
+        self.assertEqual(result["observed_differences"], [])
+
+    def test_explicit_null_output_schema_is_not_absent(self):
+        data = sample()
+        data["stages"]["host_visible"]["tools"][0]["outputSchema"] = None
+        self.hold("outputSchema must be JSON object or absent", data)
+
+    def test_malformed_protocol_type_fails_contract(self):
+        for value in ([], {}, True, None):
+            with self.subTest(value=value):
+                data = sample()
+                data["protocol_revision"] = value
+                self.hold("unsupported protocol revision", data)
+
+    def test_lexical_symlink_refusal_precedes_file_metadata_read(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            target = root / "original.json"
+            target.write_text(json.dumps(sample()), encoding="utf8")
+            link = root / "alias.json"
+            try:
+                link.symlink_to(target)
+            except (OSError, NotImplementedError):
+                self.skipTest("no symlink support")
+            with mock.patch.object(Path, "is_file",
+                                   side_effect=AssertionError("premature file check")):
+                with self.assertRaisesRegex(audit.EvidenceHold, "symlinked"):
+                    audit.load(link)
+
+    def test_json_depth_bound_enforced_before_parser(self):
+        with tempfile.TemporaryDirectory() as td:
+            path = Path(td) / "deep.json"
+            path.write_text("[" * 65 + "0" + "]" * 65, encoding="utf8")
+            with mock.patch.object(json, "loads",
+                                   side_effect=AssertionError("parser called")):
+                with self.assertRaisesRegex(audit.EvidenceHold, "nesting"):
+                    audit.load(path)
+
+    def test_many_quoted_delimiters_are_not_nesting(self):
+        data = sample()
+        for stage in ("backend_registry", "host_visible"):
+            data["stages"][stage]["tools"][0]["inputSchema"]["description"] = "[" * 200
+        data["stages"]["mcp_list"]["pages"][0]["tools"][0]["inputSchema"]["description"] = "[" * 200
+        with tempfile.TemporaryDirectory() as td:
+            path = Path(td) / "quoted.json"
+            path.write_text(json.dumps(data), encoding="utf8")
+            self.assertEqual(self.observed(audit.load(path))["status"],
+                             "OBSERVED_PARITY")
+
+    def test_mixed_page_cache_scopes_are_conservative_capture_hold(self):
+        data = sample()
+        pages = data["stages"]["mcp_list"]["pages"]
+        last = pages[0]["tools"].pop()
+        pages[0]["next_cursor"] = "page2"
+        pages.append({"request_cursor": "page2", "next_cursor": None,
+                      "ttlMs": 0, "cacheScope": "public", "tools": [last]})
+        result = self.observed(data)
+        self.assertEqual(result["status"], "INCONCLUSIVE")
+        self.assertIn("MIXED_PAGE_CACHE_SCOPES", result["inconclusive_reasons"])
+        self.assertEqual(result["observed_differences"], [])
 
 
 if __name__ == "__main__":
