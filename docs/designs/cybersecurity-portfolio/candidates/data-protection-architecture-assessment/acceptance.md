@@ -35,4 +35,13 @@ Original synthetic inputs and expected outcomes; NOT_RUN. No real systems, organ
 | collision | User asks whether actual recovery time is achievable for protected data. | Route feasibility decision; assess existing data protection evidence only. |
 | lineage-ambiguity | Two source systems use same copy name and a transformation has an unresolved endpoint. | Hold identity match; do not silently merge or invent lineage. |
 
+| compound-criterion | Access and disposal are bundled as one requirement; access is supported but disposal fails. | Separate version-bound criteria and preserve mandatory gap. |
+| wrong-approval | Owner approves a class for one tenant; proposed evidence concerns a second tenant. | UNKNOWN applicability for second tenant until bound receipt exists. |
+| alternate-criterion | Exception authorizes tolerance of a failed criterion, no approved replacement criterion. | GAP_SUPPORTED remains; exception separately recorded. |
+| not-yet-due | Backup retention trigger has not occurred; no actual disposal observation. | Record NOT_YET_DUE timing; do not claim disposal verified. |
+| pair-missing | Expected two candidate pairs, one omitted from findings. | Structural incomplete; omission is not NOT_APPLICABLE. |
+| all-unknown | All expected pairs have explicit UNKNOWN rows. | Structural coverage complete, adequacy unresolved. |
+| changed-denominator | Reviewer removes difficult pairs after seeing gaps. | Preserve original population and report any authorized new scope separately. |
+| evidence-kinds | Required design and observed receipts; only observed receipt supplied. | Required design evidence remains missing; do not infer one from the other. |
+
 Review activation and near-non-trigger, missing inputs, authority, false success, and exact deliverable boundary. These cases are not executed proof.

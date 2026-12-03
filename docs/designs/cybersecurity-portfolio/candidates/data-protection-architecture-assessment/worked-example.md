@@ -16,3 +16,5 @@ An owner approves two requirements for a fictional document set: R1 requires obs
 For the six known pairs, two supported, one supported gap, three unknown. The possible log means overall estate population is unknown; do not report six as the complete denominator. Report PARTIAL, retain the supported gap, and ask owners to resolve the index evidence, backup hold scope and unknown log boundary. Do not classify derived content, declare overall compliance, send data, change permissions or delete anything.
 
 A subsequent approved evidence record can resolve a specific pair. Bind the same scope, criterion and revision; preserve history. A new owner-approved assessment boundary is a new version, not a silent edit of the original denominator.
+
+For structural checking, use version-bound criterion and object IDs for the six known pairs. A complete set of six rows means only that every known pair is represented; three UNKNOWN results and the unresolved log prevent an adequacy determination. If the scope owner later adds the log, use a distinct versioned population rather than editing the initial one.
