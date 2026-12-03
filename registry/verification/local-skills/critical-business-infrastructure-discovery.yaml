@@ -1,0 +1,24 @@
+schema_version: 1
+skill_name: critical-business-infrastructure-discovery
+skill_version: "0.1.0"
+source_id: local-skills
+copyright_holder: Kevin Knapp
+local_path: skills/authored/critical-business-infrastructure-discovery/SKILL.md
+content_blob_sha: ea8a9820a1d38739f46aa8fdf46e60da12e69cb1
+complete_package_tree_sha: a001ab2e44d07388d580e26584fbe73d39bd56d3
+license_spdx: MIT
+license_evidence_path: skills/authored/critical-business-infrastructure-discovery/LICENSE
+fingerprint_algorithm: git-blob-sha1
+characterized_at: "2026-12-03"
+verification_status: needs-re-review
+verification_basis: candidate-whole-package-review-pending
+validation_status: not-run
+rubric: docs/skill-verification.md
+rubric_score: "NOT_ASSESSED_UPDATED_SOURCE"
+tags:
+  use_case: [business-operations, verification]
+  lifecycle: [discovery, verification]
+  characteristic: [evidence-first, traceable, safety-bounded]
+  authority: [read-only]
+  portability: [high]
+notes: "Builder draft passed exact preflight and write; final candidate source and independent review pending."

@@ -231,7 +231,6 @@ class DesignCases(unittest.TestCase):
 class CriticalInfrastructureDossierCases(unittest.TestCase):
     def test_exact_dossier_preflight_and_write(self):
         # Candidate-specific build qualification; no installation or live infrastructure access.
-        import base64
         import hashlib
         dossier = design.builder.read_json(
             ROOT / "docs" / "designs" / "critical-business-infrastructure-discovery.json")
@@ -257,23 +256,6 @@ class CriticalInfrastructureDossierCases(unittest.TestCase):
             for name in actual:
                 data = (target / name).read_bytes()
                 self.assertEqual(hashlib.sha256(data).hexdigest(), written["sha256"][name])
-            # Transfer only canonical public draft bytes and a minimal receipt via
-            # the existing read-only QA log. No user evidence or private input.
-            print("SKILLZ1065_RECEIPT " + json.dumps({
-                "dry_status": dry["status"],
-                "write_status": written["status"],
-                "design_gate": written["design_gate"],
-                "profiles": [x["host"] for x in written["host_compatibility"]["profiles"]],
-                "sha256": written["sha256"],
-                "sequence": written["sequence"],
-            }, sort_keys=True), flush=True)
-            for name in actual:
-                encoded = base64.b64encode((target / name).read_bytes()).decode("ascii")
-                for offset in range(0, len(encoded), 2000):
-                    print("SKILLZ1065_FILE " + json.dumps({
-                        "name": name, "offset": offset,
-                        "base64": encoded[offset:offset + 2000]
-                    }, sort_keys=True), flush=True)
 
 
 if __name__ == "__main__":
