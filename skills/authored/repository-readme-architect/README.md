@@ -126,3 +126,11 @@ package Python suite and any independent README reader acceptance are
 ## v0.6.0 integrity candidate
 
 Preservation now fingerprints exact UTF-8 section bytes and consumes retained occurrences individually. Recompute legacy disposition hashes from the original baseline. Reference precedence, fence closing syntax, generated-region newline identity, baseline generator ownership and full commit identifiers have targeted regression cases. Exact candidate qualification is required; semantic and native reader evidence remain separate. Run helpers with `python3 -B` to suppress import bytecode caches.
+
+## v0.7 evidence tranche (development)
+
+The first-use checker now distinguishes syntax candidates, output-only blocks, setup/test blocks and ambiguous examples. It never executes commands or claims observed reader success. Exact-hosted qualification pending.
+
+The optional [portable evidence receipt](references/evidence-receipt.md) binds the exact README snapshot, claim decisions, first-use evidence and separate acceptance gates. The checker reports consistency only; independent evidence authentication remains required.
+
+Private presentation preferences are optional and governed by the [local lifecycle](references/preference-lifecycle.md). Neither stored preferences nor outcome feedback can waive a protected quality or authority gate.

@@ -1,0 +1,13 @@
+# Repository README Architect v0.7.0 evidence candidate
+
+Parent #1060. v0.6 canonical merge 0b39212bf96dd6e715b94ca02eae0d31e2a76d97, package dba9278078becb6e0cb9b7f4a44663f7e541e630; exact successor review zero findings and 200/200 tests, five hosted gates. Candidate 331333ae05a9feb9af2b0866771c4a0112237d1b, SKILL 9d14adf7ebf8e887c0de65b22a30fd537fd12dc6, 25 files, 19695 characters. New code independently authored; comparative requirements in #1060 comment 7383740301. No external implementation imported.
+
+First-use profile checker distinguishes recognized input syntax candidates, generic setup/test, explicit output-only, ambiguous language/transcript and unclosed fences. It cannot verify command syntax, actual execution or reader success. Eight new profile regressions. Optional portable receipt checker binds full declared repository/commit and exact local README SHA-256; inventories claims, first-use expected vs observed IDs, six protected gates and four independent outcome dimensions. Detects contradictions, rejects malformed receipt/path and refuses self-certification. Sixteen new receipt methods; synthetic only. No runtime dependency or mandatory external store. Actual evidence authentication, completeness, semantic hierarchy, rendering and independent reader outcome remain reviewer responsibilities. Further adversarial review must challenge compound commands, ambiguous fences, proof identity and source hierarchy/relocation; no unqualified acceptance claim.
+
+Hosted exact candidate tests, source fingerprints, packaging, review and publication required before admission. Baseline 200 tests historical. No native/reader or comparative evidence claimed. Separate preference lifecycle and final whole-package independent review remain pending.
+
+## Successor corrections
+
+Predecessor 2170c3a0f6d3aaf0994bb338fdad06c86c86fe84: 224/224 standalone tests passed; three workflows passed and two failed CORE_CASE_REQUIRES_NORMATIVE_SOURCE on all ten host profiles. Rebind core cases to explicit SKILL.md statements; no relaxation of builder. Codex P2: classify shell compounds conservatively as ambiguous, with positive and negative regression methods. Codex P1: add optional outcome form with categorical exact posting approval, plus current AGENTS.md required closed private preference lifecycle (three allowlisted presentation keys; no storage claims). Candidate exact-head tests and review pending.
+
+Second candidate 27cd4699cc4eb0228f8727941428dd2f65ba9af8 passed all 226 package tests and continuation checks. Three broader gates failed: receipt checker lacked dependency-unavailable coverage; feedback footer omitted explicit claimed evidence tier. Both corrected with unchanged runtime and builder acceptance rules. Successor must requalify.
