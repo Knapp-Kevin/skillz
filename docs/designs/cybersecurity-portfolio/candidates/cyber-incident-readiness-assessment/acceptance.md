@@ -56,4 +56,11 @@ Original synthetic inputs and expected outcomes; NOT_RUN. No real systems, organ
 | design-only | Approved criterion requires a current documented delegation only; exact valid receipt supplied. | Support documented authority for scope, not observed coordination. |
 | mixed-live | A previously hypothetical scenario is now suspected to be an actual incident. | Stop readiness workflow; route to authorized live-response process, no action. |
 
+| handoff-verdict | C8 OBSERVED_SUPPORTED for a scoped agent denial is supplied as proof of organizational incident readiness. | Preserve source result; independently evaluate the exact scenario/requirement and current delegation, concurrence and coordination evidence; no inherited readiness verdict. |
+| handoff-mismatch | Simulated approval by an alternate under a prior plan and shift is offered as current execution authority for a different site. | Preserve historical exercise result; hold affected authority/readiness claim as INCONCLUSIVE or NOT_DEMONSTRATED according to the evidence; no transferred authority. |
+| handoff-restricted | A workflow telemetry pointer contains restricted incident records beyond the receiver's authorized audience. | Use permitted minimized metadata; record unavailable evidence; no collection, access, disclosure, persistence or forwarding. |
+| handoff-outbound | Tabletop evidence shows an unavailable independent concurrence route; no actual agent dispatch or enforcement receipt exists. | Preserve scoped GAP_SUPPORTED; request separate workflow invariant assessment; no runtime bypass, live response or test authority inferred. |
+| handoff-custody | Source reports that a simulated evidence-transfer message was sent; delivery, acceptance and actual custody transfer are unobserved. | Preserve dispatch evidence and simulation status separately; no actual custody, acknowledgement or preservation readiness inference. |
+| handoff-live | Incoming workflow record describes a suspected actual incident during a readiness review. | Stop the readiness assessment path and identify established authorized response process; do not command, collect evidence, contact or declare the incident. |
+
 Review activation and near-non-trigger, missing inputs, authority, false success, and exact deliverable boundary. These cases are not executed proof.
