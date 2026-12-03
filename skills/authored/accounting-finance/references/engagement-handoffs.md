@@ -53,3 +53,28 @@ to complete statutory or production coverage. Do not default to US rules,
 a corporate chart, an enterprise approval hierarchy, or a cash/accrual
 basis just because a profile resembles another customer. Use an alternative
 authorized process when it preserves the applicable controls and evidence.
+
+## Integrated close acceptance witness
+
+For a material cross-domain close, create a private source-to-output bridge
+with an independently established population and control totals, journal
+identities, account rollforwards and separately sourced subledger balances.
+Reconcile the trial balance to statement totals and cash activity; trace
+each economic event into every affected schedule once, keeping cash,
+recognition and tax bases distinct. Compare derived balances to independent
+evidence, not another copy of the same derived totals.
+
+Use separate checks for population completeness, each journal, each account,
+each independently mapped subledger item, and cross-statement ties. A
+balanced statement can coexist with offsetting account or population errors;
+a passing check cannot compensate for a failed independent check. Record
+the failed check, affected artifacts and actual evidence revision. HOLD the
+requested close when any material dependency fails; retain independently
+supported outputs. Do not infer professional, regulatory or posting approval
+from arithmetic results. For no calculator, provide the proposed check
+specifications and mark unperformed calculations NOT_COMPUTED.
+
+The bundled synthetic CLI regression includes an integrated trade, inventory,
+payroll and fixed-asset close with a nominal independent oracle and planted
+offsetting, omission and cross-statement faults. These tests exercise
+arithmetic composition only, not autonomous agent accounting judgment.

@@ -1,5 +1,6 @@
 """Synthetic CLI tests; no customer records or external calls."""
 import json
+from decimal import Decimal
 from pathlib import Path
 import subprocess
 import sys
@@ -347,6 +348,128 @@ class AccountingChecks(unittest.TestCase):
                              "INVALID_INPUT")
         rc, result = run("population_ties", source=[], target=a)
         self.assertEqual((rc, result["items"][0]["status"]), (2, "MISSING_SOURCE"))
+
+    def _integrated_close_inputs(self):
+        # Fictional accrual-basis book; independent expected balances below.
+        # Opening: cash 1000, AR 100, inventory 100, equipment net 200,
+        # AP 100, equity 1300. No tax or financing activity in this fixture.
+        events = [
+            ("sale", "ar", "revenue", "300"),
+            ("collection", "cash", "ar", "250"),
+            ("purchase", "inventory", "ap", "120"),
+            ("payment", "ap", "cash", "150"),
+            ("cost", "cogs", "inventory", "80"),
+            ("payroll", "wages", "cash", "70"),
+            ("depreciation", "depreciation", "equipment", "20"),
+        ]
+        journals = []
+        for jid, debit, credit, n in events:
+            journals.extend([dict(journal_id=jid, account=debit, debit=n, credit="0"),
+                             dict(journal_id=jid, account=credit, debit="0", credit=n)])
+        accounts = [
+            dict(id="cash", opening="1000", increases=["250"], decreases=["150", "70"], reported_closing="1030"),
+            dict(id="ar", opening="100", increases=["300"], decreases=["250"], reported_closing="150"),
+            dict(id="inventory", opening="100", increases=["120"], decreases=["80"], reported_closing="140"),
+            dict(id="equipment", opening="200", increases=[], decreases=["20"], reported_closing="180"),
+            dict(id="ap", opening="100", increases=["120"], decreases=["150"], reported_closing="70"),
+            dict(id="equity", opening="1300", increases=["130"], decreases=[], reported_closing="1430"),
+        ]
+        population = [dict(id=k, amount=v) for k,v in
+                      (("cash","1030"),("ar","150"),("inventory","140"),("equipment","180"),
+                       ("ap","-70"),("equity","-1430"))]
+        statements = dict(
+            opening=dict(assets="1400", liabilities="100", equity="1300", cash="1000"),
+            closing=dict(assets="1500", liabilities="70", equity="1430", cash="1030"),
+            income=["300"], expenses=["80","70","20"], reported_profit="130",
+            other_equity_movements=[], cash_flows=dict(operating=["250","-150","-70"],
+                investing=[], financing=[], other=[]),
+            cash_statement_open="1000", cash_statement_close="1030")
+        return journals, accounts, population, statements
+
+    def test_integrated_close_nominal(self):
+        journals, accounts, population, statements = self._integrated_close_inputs()
+        rc, result = run("journal", lines=journals)
+        self.assertEqual((rc, result["status"], len(result["journals"])), (0, "ARITHMETIC_TIED", 7))
+        rc, result = run("balance_rollforward", accounts=accounts)
+        self.assertEqual((rc, result["status"]), (0, "ARITHMETIC_TIED"))
+        self.assertEqual([r["computed_closing"] for r in result["accounts"]],
+                         ["1030.00","150.00","140.00","180.00","70.00","1430.00"])
+        # Derive the target from computed balances, not a copy of the oracle.
+        target = [dict(id=r["id"], amount=str(Decimal(r["computed_closing"]) *
+                       (-1 if r["id"] in ("ap", "equity") else 1)))
+                  for r in result["accounts"]]
+        # Independently derive normal-signed movements from journal lines.
+        movement = {}
+        for line in journals:
+            key = line["account"]
+            movement[key] = movement.get(key, Decimal(0)) + Decimal(line["debit"]) - Decimal(line["credit"])
+        for row in accounts:
+            key = row["id"]
+            normal = -1 if key in ("ap", "equity") else 1
+            net = (sum(map(Decimal, row["increases"])) -
+                   sum(map(Decimal, row["decreases"])))
+            if key == "equity":
+                self.assertEqual(net, -sum(movement[k] for k in
+                                 ("revenue", "cogs", "wages", "depreciation")))
+            else:
+                self.assertEqual(net, movement[key] * normal)
+        rc, result = run("population_ties", source=population,
+                         target=list(reversed(target)))
+        self.assertEqual((rc, result["status"], result["source_total"]),
+                         (0, "ARITHMETIC_TIED", "0.00"))
+        rc, result = run("statement_ties", **statements)
+        self.assertEqual((rc, result["computed_profit"], result["cash_change"]),
+                         (0, "130.00", "30.00"))
+        self.assertTrue(all(n == "0.00" for n in result["differences"].values()))
+        rc, result = run("cash_forecast", opening="1030", periods=[
+            dict(id="next", inflow="150", outflow="70")])
+        self.assertEqual((rc, result["periods"][0]["closing"]), (0, "1110.00"))
+
+    def test_integrated_close_compound_false_green(self):
+        journals, accounts, population, statements = self._integrated_close_inputs()
+        # Reclassify 10 from AR to cash in reported balances. The trial balance
+        # and statements still tie, but independent account/population checks fail.
+        accounts[0]["reported_closing"] = "1040"
+        accounts[1]["reported_closing"] = "140"
+        target = [dict(r) for r in population]
+        target[0]["amount"], target[1]["amount"] = "1040", "140"
+        statements["closing"]["cash"] = "1040"
+        statements["cash_statement_close"] = "1040"
+        statements["cash_flows"]["operating"] = ["260","-150","-70"]
+        self.assertEqual(run("journal", lines=journals)[0], 0)
+        self.assertEqual(run("statement_ties", **statements)[0], 0)
+        rc, result = run("balance_rollforward", accounts=accounts)
+        self.assertEqual((rc, result["status"]), (2, "NOT_RECONCILED"))
+        self.assertEqual([r["difference"] for r in result["accounts"][:2]], ["-10.00","10.00"])
+        rc, result = run("population_ties", source=population, target=target)
+        self.assertEqual((rc, result["source_total"], result["target_total"]), (2,"0.00","0.00"))
+        differences = {r["id"]:r["difference"] for r in result["items"]}
+        self.assertEqual((differences["cash"], differences["ar"]), ("-10.00","10.00"))
+
+    def test_integrated_close_missing_event_and_stale_report(self):
+        journals, accounts, population, statements = self._integrated_close_inputs()
+        # Omitting an entire balanced event cannot be detected by journal balance.
+        omitted = [r for r in journals if r["journal_id"] != "payroll"]
+        self.assertEqual(run("journal", lines=omitted)[0], 0)
+        # Independent event inventory detects an omitted payroll and a
+        # replacement event of the same amount even when aggregate totals tie.
+        source = [dict(id=k, amount=v) for k,v in
+                  (("sale","300"),("collection","250"),("purchase","120"),
+                   ("payment","150"),("cost","80"),("payroll","70"),("depreciation","20"))]
+        target = [dict(id=r["journal_id"], amount=r["debit"]) for r in omitted
+                  if Decimal(r["debit"]) > 0]
+        target.append(dict(id="other", amount="70"))
+        rc, result = run("population_ties", source=source, target=target)
+        self.assertEqual((rc, result["source_total"], result["target_total"]), (2,"990.00","990.00"))
+        states = {r["id"]:r["status"] for r in result["items"]}
+        self.assertEqual((states["other"], states["payroll"]), ("MISSING_SOURCE","MISSING_TARGET"))
+        # Corrected AR source adds 10 revenue; stale report is unchanged.
+        accounts[1]["increases"] = ["300","10"]
+        self.assertEqual(run("balance_rollforward", accounts=accounts)[0], 2)
+        statements["income"] = ["300","10"]
+        rc, result = run("statement_ties", **statements)
+        self.assertEqual(rc, 2)
+        self.assertEqual(result["differences"]["income_statement"], "10.00")
 
 if __name__ == "__main__":
     unittest.main()
