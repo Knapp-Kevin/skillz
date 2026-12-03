@@ -1100,23 +1100,23 @@
       "license_verified_at": "2026-11-20",
       "provenance_path": "registry/skills/local-skills/skill-trial-evidence-auditor.yaml",
       "verification_path": "registry/verification/local-skills/skill-trial-evidence-auditor.yaml",
-      "skill_blob_sha": "dbfd874c69dec19a04fc0f8d35bc7ed598275d87",
-      "package_tree_sha": "ad22cbbde8bf7c15566011067d4f9018271db5e5",
-      "package_file_count": 8,
+      "skill_blob_sha": "1f910eb5c826622f508b5daa664b37d4905d1df5",
+      "package_tree_sha": "067fcb9cc1aaf28c6cda367affad831274d5f125",
+      "package_file_count": 12,
       "review_status": "needs-re-review",
       "review_score": "NOT_ASSESSED_UPDATED_SOURCE",
       "behavioral_validation": "not-run",
       "host_authority": "read-only; actual model/agent trials require separately authorized external hosts",
       "publication_status": "reference-only-not-production-qualified",
       "rights_note": "New original MIT package. Read-only pair-trial receipt consistency; cannot authenticate real host activity or prove efficacy.",
-      "package_version": "0.1.0",
+      "package_version": "0.3.0",
       "capability_paths": [
         "agent-mcp-development/evaluation",
         "research/reproducibility"
       ],
-      "review_note": "Current package includes OPTIONAL sanitized agent-observed GitHub issue route and multi-turn task continuation with explicit authority; source fingerprint updated without publishing an arbitrary version bump. Source-only contract QA pending. Previous exact-source reviews/host tests refer to the former blob 4ab57ef3003285b7e6807776d7bfbc5a51118f97 and remain historical, not current-content validation. GitHub posting account is not anonymous. Current source update: domain-specific injection challenge, categorical feedback, private preference routing and bounded recursive improvement. Prior receipts historical; host behavior NOT_RUN. Version unchanged. Unknown baseline or negative-control activation withholds signal; sanitized malformed-input errors and enum validation.",
-      "previous_reviewed_skill_blob_sha": "4ab57ef3003285b7e6807776d7bfbc5a51118f97",
-      "previous_reviewed_package_tree_sha": "22dc96c351ffcf9c77b81c613415d9010b16984f"
+      "review_note": "P0 #1052 v0.3.0: pinned pre-execution roster comparison, missing/extra/mismatched assignment holds; preserve legacy descriptive output but withhold signal without roster. Private preferences and optional outcome route. Historical evidence not transferred; exact successor tests and review pending. Native host/paired effectiveness NOT_RUN.",
+      "previous_reviewed_skill_blob_sha": "dbfd874c69dec19a04fc0f8d35bc7ed598275d87",
+      "previous_reviewed_package_tree_sha": "ad22cbbde8bf7c15566011067d4f9018271db5e5"
     },
     {
       "id": "recursive-refinement-trace",

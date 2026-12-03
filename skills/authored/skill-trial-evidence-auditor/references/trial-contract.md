@@ -42,3 +42,32 @@ The checker reports the paired difference between treatment and baseline PASS ra
 It applies a two-sided exact sign/McNemar calculation on discordant pairs **only when each `case_id` is unique**; repeated case IDs are treated as correlated and significance withheld. Even unique labels are not proof of independent random sampling. It does not correct for multiple hypotheses, judge dependence, post-selection, repeated attempts, use of the same task template under different labels or domain shift. Any `p < .05` output is a reported mathematical consistency condition and must be interpreted only by a separately capable reviewer, **never as skill validation or a general population claim**.
 
 The checker always emits `source_authenticity_verified: false` and `actual_independent_host_validation_verified: false`. `RECORDED_POSITIVE_SIGNAL_NOT_AUTHENTICATED` is the strongest possible output, **not** an approval, quality grade or proof of a 1.5x product outcome. Any excluded pair, incomplete protocol, unreviewed leakage or missing nontrigger coverage withholds that signal. The exact inputs and full trial reports should be retained in an authorized location only when the user approves persistence.
+
+
+## v0.3 assignment roster (separate version-1 JSON file)
+
+Existing receipt schema version 1 remains readable. A separately pinned
+assignment plan is now required for a recorded positive or no-significant-
+signal determination. It has exactly schema_version (integer 1), skill
+and protocol (identical to receipt objects), and assignments (1–2,000).
+Each assignment has exactly pair_id, case_id, should_trigger, snapshot_sha,
+baseline_run_id and treatment_run_id. Unique pair and arm run IDs required.
+Freeze this file before executing the arms; independently retain its raw
+SHA-256, not a digest newly supplied by the evaluated agent.
+
+Use `--input RECEIPT --plan PLAN --plan-sha256 TRUSTED_DIGEST`. Both
+files are bounded to 1 MiB; the checker measures plan bytes. Its output
+assignment_population records NOT_PROVIDED, MISMATCH or
+MATCHED_SUPPLIED_PLAN, planned and submitted counts (submitted in the
+outer result), missing/unexpected IDs and mismatched fields. A plan digest
+or identity mismatch is INVALID_INPUT. Missing plans retain descriptive
+statistics but withhold signal, as do roster discrepancies. This comparison
+does not authenticate pre-execution timing, independent custody, actual
+run history or completeness of a runner ledger. The host must establish
+these separately. Only use opaque synthetic or authorized aliases.
+
+Qualified positive statistics remain trigger-conditioned diagnostic
+results. The planned positive/nontrigger counts and submitted/excluded
+pairs expose omissions; do not call that diagnostic subset an assigned-arm
+effect. Full assigned-outcome and missingness analysis is a separate
+method; report NOT_ESTABLISHED when actual assignment outcomes are absent.

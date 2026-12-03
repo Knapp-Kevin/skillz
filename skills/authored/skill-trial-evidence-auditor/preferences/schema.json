@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Skill Trial Evidence Auditor private presentation preferences",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "skill_id",
+    "base_skill_version",
+    "base_package_tree_sha1",
+    "scope",
+    "preferences"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "skill_id": {
+      "const": "skill-trial-evidence-auditor"
+    },
+    "base_skill_version": {
+      "const": "0.3.0"
+    },
+    "base_package_tree_sha1": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{40}$"
+    },
+    "scope": {
+      "enum": [
+        "user-local",
+        "organization-local"
+      ]
+    },
+    "preferences": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "report-detail": {
+          "enum": [
+            "concise",
+            "standard",
+            "detailed"
+          ]
+        },
+        "report-format": {
+          "enum": [
+            "narrative",
+            "table"
+          ]
+        }
+      }
+    }
+  }
+}

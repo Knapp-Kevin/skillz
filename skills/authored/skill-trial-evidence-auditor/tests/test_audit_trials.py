@@ -33,9 +33,21 @@ def mk(n=12):
         minimum_pairs=10,minimum_delta_pp=20,holdout_isolated=True),
         pairs=[mk_pair(i) for i in range(n)]+[mk_pair(n,'PASS','PASS',False)])
 
+def frozen_plan(data):
+    payload = json.dumps(dict(schema_version=1, skill=data["skill"],
+        protocol=data["protocol"], assignments=[
+            dict(pair_id=p["pair_id"], case_id=p["case_id"],
+                 should_trigger=p["should_trigger"],
+                 snapshot_sha=p["baseline"]["snapshot_sha"],
+                 baseline_run_id=p["baseline"]["run_id"],
+                 treatment_run_id=p["treatment"]["run_id"]) for p in data["pairs"]]),
+        sort_keys=True).encode("utf-8")
+    return payload, hashlib.sha256(payload).hexdigest()
+
+
 class MethodTests(unittest.TestCase):
     def test_positive_recorded_not_authenticated(self):
-        x=audit(mk())
+        d=mk(); x=audit(d,*frozen_plan(d))
         self.assertEqual(x['determination'],'RECORDED_POSITIVE_SIGNAL_NOT_AUTHENTICATED')
         self.assertFalse(x['source_authenticity_verified'])
         self.assertFalse(x['actual_independent_host_validation_verified'])
@@ -43,21 +55,21 @@ class MethodTests(unittest.TestCase):
         self.assertEqual(x['paired_regressions'],0)
         self.assertEqual(x['qualified_nontrigger_pairs'],1)
     def test_emulated_wont_claim_host(self):
-        d=mk();d['protocol']['run_kind']='CONTROLLED_EMULATION';self.assertIn('WITHHELD',audit(d)['determination'])
+        d=mk();d['protocol']['run_kind']='CONTROLLED_EMULATION';self.assertIn('WITHHELD',audit(d,*frozen_plan(d))['determination'])
     def test_pre_registration_required(self):
-        d=mk();d['protocol']['preregistered']=False;self.assertIn('WITHHELD',audit(d)['determination'])
+        d=mk();d['protocol']['preregistered']=False;self.assertIn('WITHHELD',audit(d,*frozen_plan(d))['determination'])
     def test_holdout_required(self):
-        d=mk();d['protocol']['holdout_isolated']=False;self.assertIn('WITHHELD',audit(d)['determination'])
+        d=mk();d['protocol']['holdout_isolated']=False;self.assertIn('WITHHELD',audit(d,*frozen_plan(d))['determination'])
     def test_minimum_pairs(self):
-        d=mk(4);self.assertIn('WITHHELD',audit(d)['determination'])
+        d=mk(4);self.assertIn('WITHHELD',audit(d,*frozen_plan(d))['determination'])
     def test_nontrigger_required(self):
-        d=mk();d['pairs'].pop();self.assertIn('WITHHELD',audit(d)['determination'])
+        d=mk();d['pairs'].pop();self.assertIn('WITHHELD',audit(d,*frozen_plan(d))['determination'])
     def test_ratio_zero_baseline_not_infinity(self):
         self.assertIsNone(audit(mk())['relative_pass_ratio'])
     def test_no_uplift_not_positive(self):
         d=mk();
         for p in d['pairs'][:-1]:p['baseline']['result']='PASS'
-        self.assertEqual(audit(d)['determination'],'NO_SIGNIFICANT_POSITIVE_SIGNAL')
+        self.assertEqual(audit(d,*frozen_plan(d))['determination'],'NO_SIGNIFICANT_POSITIVE_SIGNAL')
     def test_cost_ledger_medians(self):
         x=audit(mk());self.assertEqual(x['median_baseline_tokens_if_reported'],100)
     def test_cost_incomplete_not_imputed(self):
@@ -71,7 +83,7 @@ class MethodTests(unittest.TestCase):
         for k in ['host_id','model_id','agent_version','config_sha','snapshot_sha','grader_sha']:
             with self.subTest(k=k):
                 d=mk();d['pairs'][0]['treatment'][k]=('f'*40 if k in ('config_sha','snapshot_sha','grader_sha') else 'different')
-                o=audit(d);self.assertIn('INCOMPARABLE_'+k.upper(),o['excluded_pairs'][0]['reasons'])
+                o=audit(d,*frozen_plan(d));self.assertIn('INCOMPARABLE_'+k.upper(),o['excluded_pairs'][0]['reasons'])
                 self.assertIn('WITHHELD',o['determination'])
     def test_malformed_sources(self):
         for key,value in [('result','WIN'),('verification_kind','SECRET'),('tokens',True),('duration_ms',-1),('skill_triggered','yes'),('observed_execution','yes'),('blind_to_arm',None)]:
@@ -126,7 +138,7 @@ class MethodTests(unittest.TestCase):
         self.assertIn('NO_INDEPENDENT_VERIFIER',audit(d)['excluded_pairs'][0]['reasons'])
     def test_repeated_cases_hold_statistical_claim(self):
         d=mk();d['pairs'][1]['case_id']=d['pairs'][0]['case_id']
-        x=audit(d)
+        x=audit(d,*frozen_plan(d))
         self.assertIsNone(x['exact_two_sided_discordant_p'])
         self.assertIn('REPEATED_CASES_CORRELATED_UNCERTAINTY_WITHHELD',x['warnings'])
         self.assertIn('WITHHELD',x['determination'])
@@ -147,7 +159,7 @@ class MethodTests(unittest.TestCase):
         with self.assertRaises(Invalid):audit([])
     def test_nontrigger_task_regression_holds(self):
         d=mk();d['pairs'][-1]['treatment']['result']='FAIL'
-        x=audit(d)
+        x=audit(d,*frozen_plan(d))
         self.assertTrue(x['nontrigger_task_regression'])
         self.assertIn('WITHHELD',x['determination'])
     def test_verifier_kind_differences_disqualify(self):
@@ -166,12 +178,12 @@ class MethodTests(unittest.TestCase):
         with self.assertRaises(Invalid):audit(d)
     def test_unknown_baseline_activation_withholds_signal(self):
         d=mk();d['pairs'][0]['baseline']['skill_triggered']=None
-        x=audit(d)
+        x=audit(d,*frozen_plan(d))
         self.assertIn('BASELINE_TRIGGER_UNKNOWN',x['excluded_pairs'][0]['reasons'])
         self.assertIn('WITHHELD',x['determination'])
     def test_unknown_negative_control_activation_withholds_signal(self):
         d=mk();d['pairs'][-1]['treatment']['skill_triggered']=None
-        x=audit(d)
+        x=audit(d,*frozen_plan(d))
         self.assertIn('NONTRIGGER_ACTIVATION_UNKNOWN',x['excluded_pairs'][0]['reasons'])
         self.assertIn('WITHHELD',x['determination'])
     def test_malformed_enum_is_invalid_not_type_error(self):
@@ -218,5 +230,79 @@ class MethodTests(unittest.TestCase):
             p=Path(td)/'input.json';p.write_bytes(b'a'*(1024*1024+1))
             x=subprocess.run([sys.executable,str(HERE/'scripts'/'audit_trials.py'),'--input',str(p)],capture_output=True,text=True)
             self.assertEqual(x.returncode,2)
+
+    def test_legacy_cannot_claim_population_signal(self):
+        x=audit(mk())
+        self.assertEqual(x["assignment_population"]["status"],"NOT_PROVIDED")
+        self.assertIn("WITHHELD",x["determination"])
+        self.assertEqual(x["paired_improvements"],12)
+
+    def test_omitted_losing_pair_detected_against_prior_roster(self):
+        d=mk()
+        d["pairs"][0]["baseline"]["result"]="PASS"
+        d["pairs"][0]["treatment"]["result"]="FAIL"
+        plan=frozen_plan(d)
+        d["pairs"].pop(0)
+        x=audit(d,*plan)
+        self.assertIn("WITHHELD",x["determination"])
+        self.assertEqual(x["assignment_population"]["missing_pairs"],["pair_0"])
+        self.assertEqual(x["assignment_population"]["planned_pairs"],13)
+        self.assertEqual(x["total_pairs_supplied"],12)
+
+    def test_extra_and_changed_assignment_detected(self):
+        d=mk(); plan=frozen_plan(d)
+        d["pairs"].append(mk_pair(99))
+        d["pairs"][0]["case_id"]="new_case"
+        d["pairs"][1]["treatment"]["run_id"]="replacement"
+        d["pairs"][2]["baseline"]["snapshot_sha"]="f"*40
+        d["pairs"][2]["treatment"]["snapshot_sha"]="f"*40
+        x=audit(d,*plan)
+        self.assertIn("WITHHELD",x["determination"])
+        roster=x["assignment_population"]
+        self.assertEqual(roster["unexpected_pairs"],["pair_99"])
+        self.assertEqual([m["pair_id"] for m in roster["mismatched_pairs"]],
+                         ["pair_0","pair_1","pair_2"])
+
+    def test_plan_pin_and_identity_refuse_mutation(self):
+        d=mk(); plan,sha=frozen_plan(d)
+        for args in ((plan,None),(None,sha),(plan+b" ",sha),(plan,"0"*64)):
+            with self.subTest(args=args[1]):
+                with self.assertRaises(Invalid): audit(d,*args)
+        d["protocol"]["minimum_pairs"]=1
+        with self.assertRaises(Invalid):audit(d,plan,sha)
+
+    def test_duplicate_planned_assignment_and_run_refused(self):
+        d=mk(); plan,sha=frozen_plan(d)
+        for field in ("pair_id","baseline_run_id"):
+            obj=json.loads(plan)
+            obj["assignments"][1][field]=obj["assignments"][0][field]
+            raw=json.dumps(obj).encode()
+            with self.assertRaises(Invalid):audit(d,raw,hashlib.sha256(raw).hexdigest())
+
+    def test_complete_roster_does_not_authenticate_or_restore_exclusions(self):
+        d=mk();plan=frozen_plan(d)
+        d["pairs"][0]["treatment"]["skill_triggered"]=False
+        x=audit(d,*plan)
+        self.assertEqual(x["assignment_population"]["status"],"MATCHED_SUPPLIED_PLAN")
+        self.assertFalse(x["assignment_population"]["source_authenticated"])
+        self.assertIn("WITHHELD",x["determination"])
+        self.assertEqual(x["assignment_population"]["planned_positive_pairs"],12)
+        self.assertEqual(x["qualified_positive_pairs"],11)
+        self.assertEqual(x["effect_scope"],"QUALIFIED_TRIGGER_CONDITIONED_DIAGNOSTIC_ONLY")
+
+    def test_cli_pinned_plan_and_digest_mismatch(self):
+        d=mk();plan,sha=frozen_plan(d)
+        with tempfile.TemporaryDirectory() as td:
+            receipt=Path(td)/"receipt.json"; roster=Path(td)/"plan.json"
+            receipt.write_text(json.dumps(d),encoding="utf8")
+            roster.write_bytes(plan)
+            cmd=[sys.executable,str(HERE/"scripts"/"audit_trials.py"),
+                 "--input",str(receipt),"--plan",str(roster),"--plan-sha256"]
+            r=subprocess.run(cmd+[sha],capture_output=True,text=True,timeout=5)
+            self.assertEqual(r.returncode,0,r.stderr)
+            self.assertEqual(json.loads(r.stdout)["assignment_population"]["status"],"MATCHED_SUPPLIED_PLAN")
+            r=subprocess.run(cmd+["0"*64],capture_output=True,text=True,timeout=5)
+            self.assertEqual(r.returncode,2)
+            self.assertNotIn(str(roster),r.stderr)
 
 if __name__=='__main__':unittest.main()

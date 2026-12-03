@@ -16,3 +16,15 @@ These are **designed cases**, not independently observed model-host trials.
 12. **Claimed 1.5x ratio from 0 baseline successes:** undefined ratio; report raw counts and paired uncertainty.
 
 Only record external `HOST_EXECUTED` results when the host actually ran tasks with approved resources and independently inspectable receipts. Keep requested experiments separate from test results. The bundled Python fixture is synthetic only.
+
+
+## Assignment roster falsification
+
+- Freeze thirteen assignments including one treatment loss, then submit
+  only the twelve others. Report missing pair, withhold recorded signal.
+- A replacement run ID, changed task snapshot, altered case classification
+  or additional pair cannot silently substitute for a planned assignment.
+- A matching roster with a failed trigger still contains a failed assigned
+  attempt; report the exclusion and planned denominator, not assigned-arm
+  improvement. A freshly computed digest from a cherry-picked receipt is
+  not independent pre-execution custody.
