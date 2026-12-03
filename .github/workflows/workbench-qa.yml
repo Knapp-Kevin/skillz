@@ -54,10 +54,11 @@ jobs:
             cmp "$expected" "$out"
             printf 'Verified served bytes: %s %s\n' "$(git hash-object "$out")" "$url"
           }
-          fetch "$base/" "$dest/docs/index.html" docs/index.html
-          fetch "$base/workbench/" "$dest/docs/workbench/index.html" docs/workbench/index.html
+          fetch "$base/" "$dest/index.html" index.html
+          fetch "$base/docs/" "$dest/docs/index.html" docs/index.html
+          fetch "$base/docs/workbench/" "$dest/docs/workbench/index.html" docs/workbench/index.html
           for f in catalog.js core.js app.js workbench.css; do
-            fetch "$base/workbench/$f" "$dest/docs/workbench/$f" "docs/workbench/$f"
+            fetch "$base/docs/workbench/$f" "$dest/docs/workbench/$f" "docs/workbench/$f"
           done
           node - "$dest" <<'NODE'
           const assert = require('node:assert/strict');
