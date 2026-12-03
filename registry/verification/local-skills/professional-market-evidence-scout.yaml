@@ -7,14 +7,14 @@ license_evidence_path: skills/authored/professional-market-evidence-scout/LICENS
 copyright_holder: Kevin Knapp
 local_path: skills/authored/professional-market-evidence-scout/SKILL.md
 fingerprint_algorithm: git-blob-sha1
-content_blob_sha: 6807b0b6826cc51d8d024d1973d1be2f56fe94df
-complete_package_tree_sha: c5024b2b2dc9c03b8ff0d8fc84eb69c2bde039e4
+content_blob_sha: cc42e7dc368ca534fda31e965fc0b5a997e1eda3
+complete_package_tree_sha: 8b56b13dcf7267ac5b0f58cbea397969ebf955e2
 characterized_at: "2026-11-19"
 reviewed_at: "2026-12-03"
 verification_status: needs-re-review
-verification_basis: v130-independent-accept-scope-stable-portable-reference
+verification_basis: v130-whitespace-only-feedback-reflow-pending-delta-review
 validation_status: not-run
-validation_note: "Independent exact-tree ACCEPT_SCOPE; F1/F2 resolved; 10/10 assessed static host preflights and 42-case DESIGNED_NOT_RUN plans across 10 hosts, 14/14 schema checks. Native behavior NOT_RUN; rubric score not reassessed."
+validation_note: "Whitespace-only feedback footer reflow after hosted feedback QA failure 47209444420 on metadata head 1a7f730c31c4ffd11b51ad48b50c049baea5e8d1; previous exact ACCEPT_SCOPE c5024b2b2dc9c03b8ff0d8fc84eb69c2bde039e4 retained as historical receipt; new exact-tree delta review pending. Native behavior NOT_RUN."
 rubric: docs/skill-verification.md
 rubric_score: "NOT_ASSESSED_UPDATED_SOURCE"
 tags:
@@ -31,4 +31,4 @@ notes: >-
 
 review_20261119: "Exact new v1.2 package pinned and source-level review under issue #738. Five offline emulations and no independent host A/B or measured 1.5x gain."
 
-review_20261203: "https://github.com/Knapp-Kevin/skillz/issues/1083#issuecomment-7392951071; accepted scope stable portable reference only; distribution pending."
+review_20261203: "Whitespace-only feedback footer reflow after hosted feedback QA failure 47209444420 on metadata head 1a7f730c31c4ffd11b51ad48b50c049baea5e8d1; previous exact ACCEPT_SCOPE c5024b2b2dc9c03b8ff0d8fc84eb69c2bde039e4 retained as historical receipt; new exact-tree delta review pending."

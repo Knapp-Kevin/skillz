@@ -288,14 +288,13 @@ and useful successful outcomes, general improvements or voluntarily offered
 professional observations at
 https://github.com/Knapp-Kevin/skillz/issues/new?template=agent-skill-outcome.yml.
 Use only the fixed title and categorical form fields, including claimed
-evidence tier; keep fictional reproducers private. Require explicitly
-authorized public posting of the exact categorical draft and account exposure;
+evidence tier; keep fictional reproducers private. Require
+explicitly authorized public posting of the exact categorical draft and account exposure;
 otherwise offer a local draft or skip. Never submit free text, private
 preferences, conversations, prompts, names, source identities, paths, URLs,
 credentials, real metrics, timestamps, logs, screenshots or attachments.
 If reidentification is possible, do not post. Sensitive vulnerability details
 require an authorized verified private maintainer route. All reports are
-unverified claims, not professional certification or authority. GitHub
-displays the posting account: only the **content** can be anonymized, not
-the account identity. No telemetry, automatic reporting, or background
-network activity.
+unverified claims, not professional certification or authority.
+GitHub displays the posting account: only the **content** can be anonymized, not the account identity.
+No telemetry, automatic reporting, or background network activity.

@@ -19,8 +19,8 @@ portability: high
 review_status: needs-re-review
 dependency_status: self-contained-text-package
 dependencies: "Six-file text package; optional scoped host access, no bundled runtime"
-content_blob_sha: 6807b0b6826cc51d8d024d1973d1be2f56fe94df
-complete_package_tree_sha: c5024b2b2dc9c03b8ff0d8fc84eb69c2bde039e4
+content_blob_sha: cc42e7dc368ca534fda31e965fc0b5a997e1eda3
+complete_package_tree_sha: 8b56b13dcf7267ac5b0f58cbea397969ebf955e2
 historical_comparators: "skills/career-radar/SKILL.md"
 historical_origin_status: "Historical author marker/account ownership known, underlying authorship and rights not proven"
 rights_resolution: "Only new independently drafted content MIT; legacy files unchanged"
@@ -32,4 +32,4 @@ review_20261119: "Exact new v1.2 package pinned and source-level review under is
 # 2026-12-03 #1083: v1.3.0 exact candidate; no independent admission yet.
 # 2026-12-03: F1/F2 remediation; successor needs independent re-review.
 
-review_20261203: "Independent ACCEPT_SCOPE stable portable reference only; https://github.com/Knapp-Kevin/skillz/issues/1083#issuecomment-7392951071. Exact tree c5024b2b2dc9c03b8ff0d8fc84eb69c2bde039e4; rubric-based promotion not assessed; distribution pending."
+review_20261203: "Whitespace-only feedback footer reflow after hosted feedback QA failure 47209444420 on metadata head 1a7f730c31c4ffd11b51ad48b50c049baea5e8d1; previous exact ACCEPT_SCOPE c5024b2b2dc9c03b8ff0d8fc84eb69c2bde039e4 retained as historical receipt; new exact-tree delta review pending."

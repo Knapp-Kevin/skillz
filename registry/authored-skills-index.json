@@ -718,8 +718,8 @@
       "license_verified_at": "2026-11-18",
       "provenance_path": "registry/skills/local-skills/professional-market-evidence-scout.yaml",
       "verification_path": "registry/verification/local-skills/professional-market-evidence-scout.yaml",
-      "skill_blob_sha": "6807b0b6826cc51d8d024d1973d1be2f56fe94df",
-      "package_tree_sha": "c5024b2b2dc9c03b8ff0d8fc84eb69c2bde039e4",
+      "skill_blob_sha": "cc42e7dc368ca534fda31e965fc0b5a997e1eda3",
+      "package_tree_sha": "8b56b13dcf7267ac5b0f58cbea397969ebf955e2",
       "package_file_count": 6,
       "review_status": "needs-re-review",
       "review_score": "NOT_ASSESSED_UPDATED_SOURCE",
@@ -736,7 +736,7 @@
       "capability_mapping_ref": "registry/discovery/frostwulf-independent-final-twelve-routing-20261118.json",
       "previous_reviewed_skill_blob_sha": "66d344acbcdf62390efd37f059a76622d90bfcfd",
       "previous_reviewed_package_tree_sha": "d0cf2ad1131a0b8a152a22e112a6494f2c1f8a1c",
-      "review_note": "Exact v1.3.0 independent ACCEPT_SCOPE for stable portable reference only (https://github.com/Knapp-Kevin/skillz/issues/1083#issuecomment-7392951071); F1/F2 resolved, 10 assessed host preflights ready, 42-case plans DESIGNED_NOT_RUN across 10 hosts, schema 14/14, 36 authored plus 5 independent source counterexamples reconciled. No rubric promotion, native behavior NOT_RUN. Distribution qualification pending."
+      "review_note": "Whitespace-only feedback footer reflow after hosted feedback QA failure 47209444420 on metadata head 1a7f730c31c4ffd11b51ad48b50c049baea5e8d1; previous exact ACCEPT_SCOPE c5024b2b2dc9c03b8ff0d8fc84eb69c2bde039e4 retained as historical receipt; new exact-tree delta review pending. Native behavior NOT_RUN; no rubric promotion."
     },
     {
       "id": "statement-variance-reviewer",
