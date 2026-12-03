@@ -41,3 +41,7 @@ Schema 2 adds a separately supplied expected target contract and exact build, pr
 ## v0.9.0 full release contract candidate
 
 Manifest schema 3 and separate contract schema 2 add required-check inventory, expected artifact digest, publisher/asset identity, channel-bound acquisition receipts and installation-to-download linkage. `--require-release-contract` refuses older narrower schemas. Actual authority and authenticity remain outside the offline comparison. Legacy fixtures retained. Exact qualification pending.
+
+## v1.0.0 stable reference candidate
+
+The checker and all 101 regression methods are unchanged from qualified v0.9.0. Preferences bind to the new installed identity. Stable admission requires independent whole-package review and exact successor qualification. Structural evidence agreement is not authentication, actual installation, native effectiveness, professional certification or release signoff.

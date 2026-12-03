@@ -1,8 +1,8 @@
-current_change_note: "v0.9.0 full release contract candidate #1072; exact qualification pending."
+current_change_note: "v1.0.0 stable reference candidate #1072; independent whole-package review and exact successor checks pending."
 schema_version: 1
 skill_name: release-evidence-reconciler
 display_name: "Release Evidence Reconciler"
-skill_version: "0.9.0"
+skill_version: "1.0.0"
 source_id: local-skills
 source_repository: https://github.com/Knapp-Kevin/skillz
 source_path: skills/authored/release-evidence-reconciler/SKILL.md
@@ -20,8 +20,8 @@ portability: high
 review_status: needs-re-review
 dependency_status: self-contained-optional-python-stdlib
 dependencies: "Standalone 15-file MIT package; optional Python 3.9+ stdlib offline byte and evidence consistency auditor; no network, installer or mandatory runtime."
-content_blob_sha: fb8d54401a0e6ea66ea0589ff6fe6e30050a0187
-complete_package_tree_sha: c8b8ee0f8ddfefa61750b6241822f6d225a29d98
+content_blob_sha: ed4f5af6aa5ce249e762fb8062cb0dde04bbfcde
+complete_package_tree_sha: 03f5d3a1daeb1a694144f0778b2d0f3ee0f2c206
 import_eligibility: review-required
 source_rights: "Original MIT instructions/tests/stdlib code/fictional bytes, with official GitHub/SLSA guidance cited only as factual protocol and security background; no third-party skill expression imported."
-rationale: "Manifest schema 3 / separate contract schema 2 binds expected check set, artifact digest, publication identity and download/install context; schemas 1 and 2 retained for narrower comparison. Actual external authority and authenticity not established."
+rationale: "Qualified v0.9.0 checker and regression source retained; version-bound private preferences; actual provenance, installation, external authority and host behavior NOT_RUN."

@@ -3,8 +3,8 @@
   "skill": "release-evidence-reconciler",
   "source_blobs": {
     "LICENSE": "023abdb34298b27580d1d303084aca942050585e",
-    "README.md": "29258370ee855a2c317e24d326eb9a281c3405fa",
-    "SKILL.md": "fb8d54401a0e6ea66ea0589ff6fe6e30050a0187",
+    "README.md": "a746e530b2f1b8f9844aa29775b61a54411741ee",
+    "SKILL.md": "ed4f5af6aa5ce249e762fb8062cb0dde04bbfcde",
     "examples/acceptance.md": "05a1bb0fd93b3ae28732db87c794cb5ea7cc2a35",
     "examples/artifacts/fictional-installer.txt": "88a624b76f066062d01c89157b30b270c491f885",
     "examples/synthetic-bound-release.json": "09bf740f88b6a5d0261aa34bf0da46ad3e4ebe9a",
@@ -12,8 +12,8 @@
     "examples/synthetic-release.json": "a346e8afc1c3e0ca8fc40c935d6003bd4b79b79b",
     "examples/synthetic-target-contract.json": "9e336adf2f6fcc2dd6fb4fa89f615e287aa842fc",
     "examples/synthetic-target-release.json": "e51384e5eb10d5a40e9e70f0708f1b3404d86a2a",
-    "preferences/example.json": "7c7e823a981a1cc526073d54d1b623c6e85bd496",
-    "preferences/schema.json": "f731e4b10d76ea4fd01f054b06174f87d8af56b3",
+    "preferences/example.json": "b71a52bf19b0cc37bd746f647d03d48b957ccb20",
+    "preferences/schema.json": "67eae3a4ade5df5e803909275c8b6eb013832589",
     "references/preference-lifecycle.md": "f0e387c6ab89d99fe8d59a82fdcce6230a1718e1",
     "scripts/reconcile.py": "98007800d09d0332335465fa48ae1ff06f42e077",
     "tests/test_reconcile.py": "b99318c9cf87a3a369646717c65f90f4a1642522"
