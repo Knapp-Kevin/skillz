@@ -38,7 +38,11 @@
     "references/engagement-handoffs.md",
     "preferences/README.md",
     "preferences/schema.json",
-    "preferences/example.json"
+    "preferences/example.json",
+    "references/technical-accounting.md",
+    "references/management-advisory.md",
+    "references/assurance-investigations.md",
+    "references/specialty-operations.md"
   ],
   "modules": [
     {

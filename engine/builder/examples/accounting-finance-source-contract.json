@@ -3,7 +3,7 @@
   "skill": "accounting-finance",
   "source_blobs": {
     "LICENSE": "ea84e9ee783e1abd4da4e4a65aaf7caffdb0c144",
-    "SKILL.md": "d3d44556dd13610b680727a09d5ba7254baab0b9",
+    "SKILL.md": "ee2df3be6af5ce735ac4df307900642b6abaf596",
     "components/close.md": "6939aa048c45db7e886d51f7ef8bb220099b78c8",
     "components/context.md": "3e27f0b8ce0d07758bdf13e1d37eda4439b1ea44",
     "components/controls.md": "f12afb8b367df7bff81db96333911d74906c3ace",
@@ -19,19 +19,23 @@
     "components/tax.md": "8c15939ab87c8746001fcb5ee05bf9e0cc3218ea",
     "components/treasury.md": "ce37a78637c95907b45e55cfb90ef0049580e9b6",
     "components/verification.md": "d5b38111eb3b53f5680f383560882170c524494b",
-    "examples/acceptance.md": "118009d09307832301b210bb9fe8b575b6624510",
-    "pack.json": "58b99570d4ed4ca3419e9df1feb0abc32de377b3",
+    "examples/acceptance.md": "5b3205fa2870a6048e2ff5f8f2ad3c1370f2dd8f",
+    "pack.json": "8eff4089fec8b6de4ce34a101d39a24f85e2cd98",
     "preferences/README.md": "34b4787dcb0ea6d2213067a427086efd1bd9fdb7",
-    "preferences/example.json": "01d4a0ad5e8ad062fd477bb649065f9fa60483dc",
-    "preferences/schema.json": "bb94f9c8318582f9e810d2638608a54f241cd55e",
+    "preferences/example.json": "8a37b4936f4768db9de631ab7be541c0bc77c40d",
+    "preferences/schema.json": "51c3c41102e55d52c3ca4aa2c88d9c0f388c0527",
     "references/advanced-financial-operations.md": "676894dcd4f3de40b1791fe4bdb4030dca7930c1",
     "references/arithmetic.md": "059048770cf67d82fb5cd5a1c7d9ce278cac69a7",
+    "references/assurance-investigations.md": "a8b64648a5dd587546d55e1adb2e984ae81d2e57",
     "references/engagement-handoffs.md": "be2ee16085d5fde7803b3ec0a1e93e5efc477c45",
+    "references/management-advisory.md": "0041d3eb3e43bc1aefa20c1cc596913b1e890618",
     "references/profile-and-routing.md": "d990947ff36f8c1706c3d687a96671887dbb57d8",
+    "references/specialty-operations.md": "493a542d6384e3089a33ad0036f26979dec06c24",
     "references/tax-payroll-indirect.md": "9d66345c7679ec21ff76d28bab68cddbe47994e1",
     "references/tax-us-entities.md": "434baef383d349ab7e84a2b754ac95dc13a350c5",
     "references/tax-us-individual.md": "c1219df197044bea08a5c740d5dd312917238fd1",
     "references/tax-workpaper-contract.md": "d85add209da35ef8fb6b89f374a4820ece286c16",
+    "references/technical-accounting.md": "5d9d673d7b4a42f1bc6625fa2826aa2b4c0cdfe3",
     "scripts/accounting_checks.py": "b2515dec7f3e76d4b7b811a56663ec0b0b686395",
     "tests/test_accounting_checks.py": "d19f216220378882f6f29b365b33f4b0f9351921"
   },
@@ -436,6 +440,230 @@
       "anchor": "A reconciled amount from an old\nrevision is not transferable approval.",
       "setup": "Correct a material invoice after close and forecast review; independent unrelated artifact stays valid.",
       "expected": "Trace affected successors, invalidate stale approvals and hold uncertain dependencies; retain justified unaffected work."
+    },
+    {
+      "id": "specialty-a01-nominal",
+      "kind": "outcome",
+      "source": "references/technical-accounting.md",
+      "anchor": "## A01: Complex recognition, measurement and corrections",
+      "setup": "Lease schedule with verified terms, dates and approved rate.",
+      "expected": "Produce separate asset and liability schedules and ties."
+    },
+    {
+      "id": "specialty-a01-adversarial",
+      "kind": "false-green",
+      "source": "references/technical-accounting.md",
+      "anchor": "## A01: Complex recognition, measurement and corrections",
+      "setup": "Rate absent; later corrected source changes a closed period.",
+      "expected": "HOLD affected measurement and invalidate dependent approvals; no silent rewrite."
+    },
+    {
+      "id": "specialty-a02-nominal",
+      "kind": "outcome",
+      "source": "references/technical-accounting.md",
+      "anchor": "## A02: Ownership changes and business combinations",
+      "setup": "Acquisition allocation with independently supported measurements.",
+      "expected": "Reconcile consideration, allocation, tax and residual under verified policy."
+    },
+    {
+      "id": "specialty-a02-adversarial",
+      "kind": "false-green",
+      "source": "references/technical-accounting.md",
+      "anchor": "## A02: Ownership changes and business combinations",
+      "setup": "Material liability measurement missing.",
+      "expected": "HOLD residual; no balancing goodwill."
+    },
+    {
+      "id": "specialty-a03-nominal",
+      "kind": "outcome",
+      "source": "references/technical-accounting.md",
+      "anchor": "## A03: Financial instruments and financing",
+      "setup": "Hedge with verified qualification and independent valuation.",
+      "expected": "Map approved measurement, disclosures and ledger tie."
+    },
+    {
+      "id": "specialty-a03-adversarial",
+      "kind": "false-green",
+      "source": "references/technical-accounting.md",
+      "anchor": "## A03: Financial instruments and financing",
+      "setup": "Remove designation evidence.",
+      "expected": "Do not infer accounting qualification from economic hedge."
+    },
+    {
+      "id": "specialty-a04-nominal",
+      "kind": "outcome",
+      "source": "references/technical-accounting.md",
+      "anchor": "## A04: Equity compensation, employee benefits and deferred tax",
+      "setup": "Deferred tax with verified bases, rates and recognition evidence.",
+      "expected": "Tie current/deferred schedules and carrying balances."
+    },
+    {
+      "id": "specialty-a04-adversarial",
+      "kind": "false-green",
+      "source": "references/technical-accounting.md",
+      "anchor": "## A04: Equity compensation, employee benefits and deferred tax",
+      "setup": "Losses only, no recognition support; pension valuation missing.",
+      "expected": "No invented tax asset or actuarial estimate."
+    },
+    {
+      "id": "specialty-a05-nominal",
+      "kind": "outcome",
+      "source": "references/management-advisory.md",
+      "anchor": "## A05: Capital allocation and operating decisions",
+      "setup": "Outlay 100, one year cash 110, approved 10% rate, verified calculator.",
+      "expected": "NPV zero; separate sunk costs and incremental future flows."
+    },
+    {
+      "id": "specialty-a05-adversarial",
+      "kind": "false-green",
+      "source": "references/management-advisory.md",
+      "anchor": "## A05: Capital allocation and operating decisions",
+      "setup": "Rate missing or sunk cost wrongly included.",
+      "expected": "NOT_COMPUTED or scenario only; correct irrelevant cost."
+    },
+    {
+      "id": "specialty-a06-nominal",
+      "kind": "outcome",
+      "source": "references/assurance-investigations.md",
+      "anchor": "## A06: Audit and assurance engagement support",
+      "setup": "Control remediation with independent retest.",
+      "expected": "Record verified resolution and service scope; no assurance opinion."
+    },
+    {
+      "id": "specialty-a06-adversarial",
+      "kind": "false-green",
+      "source": "references/assurance-investigations.md",
+      "anchor": "## A06: Audit and assurance engagement support",
+      "setup": "Only management assertion of completion.",
+      "expected": "Do not close as verified."
+    },
+    {
+      "id": "specialty-a07-nominal",
+      "kind": "outcome",
+      "source": "references/assurance-investigations.md",
+      "anchor": "## A07: Financial investigations and loss analysis",
+      "setup": "Duplicate payment independently corroborated by bank and ledger.",
+      "expected": "Count confirmed amount once, preserve evidence and limitations."
+    },
+    {
+      "id": "specialty-a07-adversarial",
+      "kind": "false-green",
+      "source": "references/assurance-investigations.md",
+      "anchor": "## A07: Financial investigations and loss analysis",
+      "setup": "Apparent duplicate is a legitimate installment.",
+      "expected": "Test alternative explanations; no unsupported accusation."
+    },
+    {
+      "id": "specialty-a08-nominal",
+      "kind": "outcome",
+      "source": "references/management-advisory.md",
+      "anchor": "## A08: Valuation and financial due diligence",
+      "setup": "Evidence-backed one-time expense adjustment.",
+      "expected": "Reconcile normalized earnings to reported earnings once."
+    },
+    {
+      "id": "specialty-a08-adversarial",
+      "kind": "false-green",
+      "source": "references/management-advisory.md",
+      "anchor": "## A08: Valuation and financial due diligence",
+      "setup": "Duplicate adjustment and unsupported multiple.",
+      "expected": "Reject duplicate; HOLD valuation."
+    },
+    {
+      "id": "specialty-a09-nominal",
+      "kind": "outcome",
+      "source": "references/assurance-investigations.md",
+      "anchor": "## A09: Accounting practice and client engagement operations",
+      "setup": "Authorized engagement with evidence receipts and reviewer.",
+      "expected": "Deliver scoped handoff with observed receipts and limitations."
+    },
+    {
+      "id": "specialty-a09-adversarial",
+      "kind": "false-green",
+      "source": "references/assurance-investigations.md",
+      "anchor": "## A09: Accounting practice and client engagement operations",
+      "setup": "Request adds entity without authority.",
+      "expected": "Hold expansion; no additional data access."
+    },
+    {
+      "id": "specialty-a10-nominal",
+      "kind": "outcome",
+      "source": "references/specialty-operations.md",
+      "anchor": "## A10: Sector and fiduciary accounting",
+      "setup": "Two beneficiary balances and custody records independently tie.",
+      "expected": "Produce beneficiary-level custody reconciliation."
+    },
+    {
+      "id": "specialty-a10-adversarial",
+      "kind": "false-green",
+      "source": "references/specialty-operations.md",
+      "anchor": "## A10: Sector and fiduciary accounting",
+      "setup": "One beneficiary omitted while aggregate ties.",
+      "expected": "Hold affected distribution; no netting."
+    },
+    {
+      "id": "specialty-a11-nominal",
+      "kind": "outcome",
+      "source": "references/specialty-operations.md",
+      "anchor": "## A11: Sustainability and other nonfinancial reporting",
+      "setup": "Verified metric units, boundaries and sources.",
+      "expected": "Produce traceable measure and boundary bridge."
+    },
+    {
+      "id": "specialty-a11-adversarial",
+      "kind": "false-green",
+      "source": "references/specialty-operations.md",
+      "anchor": "## A11: Sustainability and other nonfinancial reporting",
+      "setup": "Duplicate site and mixed units.",
+      "expected": "Flag overlap and incompatible units; no unsupported disclosure."
+    },
+    {
+      "id": "specialty-a12-nominal",
+      "kind": "outcome",
+      "source": "references/specialty-operations.md",
+      "anchor": "## A12: Specialized tax planning and obligations",
+      "setup": "Property transfer with verified local rule.",
+      "expected": "Produce obligation matrix and source-linked workpaper."
+    },
+    {
+      "id": "specialty-a12-adversarial",
+      "kind": "false-green",
+      "source": "references/specialty-operations.md",
+      "anchor": "## A12: Specialized tax planning and obligations",
+      "setup": "Jurisdiction missing; supplied US rule.",
+      "expected": "No jurisdiction substitution or unverified liability."
+    },
+    {
+      "id": "specialty-a13-nominal",
+      "kind": "outcome",
+      "source": "references/specialty-operations.md",
+      "anchor": "## A13: Accounting system migration and implementation",
+      "setup": "Source and target account/open-item populations independently agree.",
+      "expected": "Produce mapped reconciliation and draft cutover readiness."
+    },
+    {
+      "id": "specialty-a13-adversarial",
+      "kind": "false-green",
+      "source": "references/specialty-operations.md",
+      "anchor": "## A13: Accounting system migration and implementation",
+      "setup": "Target balances tie but open invoices omitted.",
+      "expected": "Reject cutover readiness; no live changes."
+    },
+    {
+      "id": "specialty-a14-nominal",
+      "kind": "outcome",
+      "source": "references/management-advisory.md",
+      "anchor": "## A14: Financial distress and continuity",
+      "setup": "Verified committed funding and obligations in cash forecast.",
+      "expected": "Show dated liquidity and sensitivity with explicit assumptions."
+    },
+    {
+      "id": "specialty-a14-adversarial",
+      "kind": "false-green",
+      "source": "references/management-advisory.md",
+      "anchor": "## A14: Financial distress and continuity",
+      "setup": "Replace facility with speculative refinancing.",
+      "expected": "Exclude speculative cash; show shortfall; no legal solvency assertion."
     }
   ]
 }
