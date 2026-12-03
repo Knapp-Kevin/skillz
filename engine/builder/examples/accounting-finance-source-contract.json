@@ -3,7 +3,7 @@
   "skill": "accounting-finance",
   "source_blobs": {
     "LICENSE": "ea84e9ee783e1abd4da4e4a65aaf7caffdb0c144",
-    "SKILL.md": "c05852675f8197136c983e3cc3c5b2a8e4f4226b",
+    "SKILL.md": "fbc7434ed037c769b3524b6ac9098ff1734e67e0",
     "components/close.md": "6939aa048c45db7e886d51f7ef8bb220099b78c8",
     "components/context.md": "3e27f0b8ce0d07758bdf13e1d37eda4439b1ea44",
     "components/controls.md": "f12afb8b367df7bff81db96333911d74906c3ace",
@@ -19,15 +19,15 @@
     "components/tax.md": "8c15939ab87c8746001fcb5ee05bf9e0cc3218ea",
     "components/treasury.md": "ce37a78637c95907b45e55cfb90ef0049580e9b6",
     "components/verification.md": "d5b38111eb3b53f5680f383560882170c524494b",
-    "examples/acceptance.md": "478a191e63defc63690faf16bc90c00305a2ce92",
+    "examples/acceptance.md": "17bbbbd7b4b1e4dba13c45a572882db28d555cfa",
     "pack.json": "8eff4089fec8b6de4ce34a101d39a24f85e2cd98",
     "preferences/README.md": "34b4787dcb0ea6d2213067a427086efd1bd9fdb7",
-    "preferences/example.json": "10f73f12ea468bdc83153a28aea1217a2ff01b01",
-    "preferences/schema.json": "1a1ab2ef6159b4e85ea8153881e5dba6531c50f0",
+    "preferences/example.json": "2778b947c421d7d92fb3addddac62af73a9108d7",
+    "preferences/schema.json": "e7ff6710159112b09a23189b18bd4d6c54346c18",
     "references/advanced-financial-operations.md": "676894dcd4f3de40b1791fe4bdb4030dca7930c1",
     "references/arithmetic.md": "5ce998e3dfc9775c3544c90a94776862072f9c42",
     "references/assurance-investigations.md": "a8b64648a5dd587546d55e1adb2e984ae81d2e57",
-    "references/engagement-handoffs.md": "be2ee16085d5fde7803b3ec0a1e93e5efc477c45",
+    "references/engagement-handoffs.md": "16a0fc7d83f3dd5720c78cfe04d9dd9566c01510",
     "references/management-advisory.md": "91b470672b4812418e14d0923ce6a5e73a5e92b1",
     "references/profile-and-routing.md": "d990947ff36f8c1706c3d687a96671887dbb57d8",
     "references/specialty-operations.md": "d127576136027ac8d58d84c46271a422c466d0c5",
@@ -35,9 +35,9 @@
     "references/tax-us-entities.md": "434baef383d349ab7e84a2b754ac95dc13a350c5",
     "references/tax-us-individual.md": "c1219df197044bea08a5c740d5dd312917238fd1",
     "references/tax-workpaper-contract.md": "d85add209da35ef8fb6b89f374a4820ece286c16",
-    "references/technical-accounting.md": "5d9d673d7b4a42f1bc6625fa2826aa2b4c0cdfe3",
+    "references/technical-accounting.md": "2cf22a170b0f85f02c68f54a97ebd9cb5c86f7fa",
     "scripts/accounting_checks.py": "8d5a1be64892443776075852393c4f115e7d37a3",
-    "tests/test_accounting_checks.py": "d7e258b01ea02eaa0f7b255eac8dbe6ea46951be"
+    "tests/test_accounting_checks.py": "09220059537ef2b34ba82711dfed0b8c703db901"
   },
   "cases": [
     {
@@ -696,6 +696,54 @@
       "anchor": "cannot detect an item omitted by both inputs",
       "setup": "Two mapped populations tie but independent source extract completeness remains unverified.",
       "expected": "Arithmetic tie only; HOLD migration or distribution acceptance pending evidence."
+    },
+    {
+      "id": "specialty-equity-method-evidence",
+      "kind": "outcome",
+      "source": "references/technical-accounting.md",
+      "anchor": "Distinguish distributions from income recognition;",
+      "setup": "Investment outside control with verified applicable method and investee evidence.",
+      "expected": "Reconcile investment carrying value, share of results and distributions; no double recognition."
+    },
+    {
+      "id": "specialty-equity-method-hold",
+      "kind": "false-green",
+      "source": "references/technical-accounting.md",
+      "anchor": "Unverified investee results, basis adjustments or scope classification",
+      "setup": "Remove investee results or change control evidence.",
+      "expected": "HOLD affected measurement; preserve independently supported work."
+    },
+    {
+      "id": "integrated-close-witness",
+      "kind": "outcome",
+      "source": "references/engagement-handoffs.md",
+      "anchor": "## Integrated close acceptance witness",
+      "setup": "Use synthetic trade, inventory, paid wages and depreciation journals with independent expected closing values.",
+      "expected": "Cash 1030, AR 150, inventory 140, equipment 180, AP 70, equity 1430, profit 130; independent ties and next-period forecast 1110."
+    },
+    {
+      "id": "integrated-close-compound-false-green",
+      "kind": "false-green",
+      "source": "references/engagement-handoffs.md",
+      "anchor": "a passing check cannot compensate for a failed independent check.",
+      "setup": "Reported cash +10 and AR -10 with altered cash statement; journal and statement arithmetic still tie.",
+      "expected": "Account and population checks fail; HOLD close, no approval."
+    },
+    {
+      "id": "integrated-close-omitted-event",
+      "kind": "false-green",
+      "source": "references/engagement-handoffs.md",
+      "anchor": "with an independently established population and control totals",
+      "setup": "Omit entire balanced payroll journal and substitute unrelated event of equal amount.",
+      "expected": "Journal arithmetic alone passes; independent event inventory fails; no readiness."
+    },
+    {
+      "id": "integrated-close-stale-report",
+      "kind": "false-green",
+      "source": "references/engagement-handoffs.md",
+      "anchor": "Record\nthe failed check, affected artifacts and actual evidence revision.",
+      "setup": "Revenue corrected upward 10 with stale close and report.",
+      "expected": "Affected account and statement checks fail; HOLD affected outputs and invalidate prior approval."
     }
   ]
 }

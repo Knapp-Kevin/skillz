@@ -115,3 +115,11 @@ Designed cases only; no native execution claimed.
 
 - NPV: outlay 100 at period zero, inflows 60 and 60 at equal end periods, approved 10% per period gives 4.13. A rate missing, invalid horizon or amount is not a supported computation. Two flows 0.01 and 0.02 at 100% give 0.01 when rounding once, not zero from rounding each flow.
 - Mapped source and target totals of zero hide two offsetting item errors and a missing zero-valued item on each side. Return each discrepancy and missing side, no cutover readiness or distribution approval.
+
+## Integrated financial integrity (0.7.0 candidate)
+
+- Fictional accrual close: opening cash 1000, AR 100, inventory 100, net equipment 200, AP 100, equity 1300. Credit sales 300, receipts 250, credit purchases 120, vendor payments 150, COGS 80, paid wages 70, depreciation 20. Independently expected closing cash 1030, AR 150, inventory 140, equipment 180, AP 70, equity 1430, profit 130; next-period receipts 150 and payment 70 give cash 1110. No tax or financing in the fixture.
+- Mutate reported cash +10 and AR -10 with a matching cash statement alteration: journal and statement arithmetic may pass but independent account and population checks fail. Omit an entire balanced payroll event: journal test alone may pass, independent event population fails. Correct revenue by 10 with stale statement: affected outputs must fail; no stale approval reuse.
+- Equity-method workpaper: investee results, rights and measurement policy verified; reconcile supported share, distributions and investment carrying amount. Remove investee evidence or change control classification: HOLD affected measurement, no double recognition in consolidated results.
+
+The first two cases are implemented as synthetic CLI arithmetic regressions; agent behavior and approval invalidation are designed cases, not executed native tests.
