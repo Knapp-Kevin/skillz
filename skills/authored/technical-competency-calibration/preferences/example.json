@@ -1,0 +1,13 @@
+{
+  "version": 2,
+  "skill_id": "technical-competency-calibration",
+  "base_skill_version": "1.0.0",
+  "base_package_tree_sha1": "0123456789abcdef0123456789abcdef01234567",
+  "interview_mode": "quick",
+  "question_pacing": "one-at-a-time",
+  "verbosity": "brief",
+  "terminology": "plain-first",
+  "examples": "when-needed",
+  "presentation": "result-first",
+  "collaboration": "balanced"
+}
