@@ -1,20 +1,20 @@
 schema_version: 1
 skill_name: release-evidence-reconciler
-skill_version: "0.5.0"
+skill_version: "0.9.0"
 source_id: local-skills
 license_spdx: MIT
 license_evidence_path: skills/authored/release-evidence-reconciler/LICENSE
 copyright_holder: Kevin Knapp
 local_path: skills/authored/release-evidence-reconciler/SKILL.md
 fingerprint_algorithm: git-blob-sha1
-content_blob_sha: 47968dac1292cb7e268e4693c6b183052fb7b82e
-complete_package_tree_sha: d3add5747f0a36f87bb383f27acfa392b7dee697
+content_blob_sha: fb8d54401a0e6ea66ea0589ff6fe6e30050a0187
+complete_package_tree_sha: c8b8ee0f8ddfefa61750b6241822f6d225a29d98
 characterized_at: "2026-11-23"
 reviewed_at: "2026-11-23"
 verification_status: needs-re-review
-verification_basis: target-context-successor-pending-tests
+verification_basis: full-contract-successor-pending-tests
 validation_status: not-run
-validation_note: "v0.3.0 historical 68/68 regression and four hosted gates passed, exact Codex zero findings; v0.5.0 successor pending. Actual provenance, install and host behavior NOT_RUN."
+validation_note: "v0.5.0 exact 84/84 regression, four hosted workflows and zero Codex findings; v0.9.0 successor pending. Actual provider, provenance, install and host behavior NOT_RUN."
 rubric: docs/skill-verification.md
 rubric_score: "NOT_ASSESSED_UPDATED_SOURCE"
 tags:

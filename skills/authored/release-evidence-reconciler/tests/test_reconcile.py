@@ -742,6 +742,168 @@ class ReleaseEvidenceTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertTrue(json.loads(result.stdout)["target_context_bound"])
 
+    def release_fixture(self):
+        return (m.read_json(ROOT / "examples" / "synthetic-bound-release.json"),
+                m.read_json(ROOT / "examples" / "synthetic-release-contract.json"))
+
+    def two_bound_targets(self):
+        data, contract = self.release_fixture()
+        second = copy.deepcopy(data["channels"][0])
+        second.update(id="windows_x64", platform="windows")
+        second["download"].update(channel_id="windows_x64", receipt="fictional-download-102")
+        second["install"].update(channel_id="windows_x64", platform="windows",
+                                 environment_id="fictional-windows-clean",
+                                 receipt="fictional-install-102",
+                                 download_receipt=second["download"]["receipt"])
+        target = copy.deepcopy(contract["targets"][0])
+        target.update(id="windows_x64", platform="windows",
+                      environment_id="fictional-windows-clean")
+        data["channels"].append(second)
+        data["expected_channels"].append(second["id"])
+        contract["targets"].append(target)
+        return data, contract
+
+    def test_v3_complete_contract_matches_without_authentication(self):
+        data, contract = self.release_fixture()
+        result = m.inspect(data, self.root, contract)
+        self.assertTrue(result["release_contract_bound"])
+        self.assertTrue(result["target_context_bound"])
+        self.assertFalse(result["target_contract_authenticated"])
+        self.assertFalse(result["publisher_or_download_origin_authenticated"])
+        self.assertFalse(result["installed_product_accepted"])
+        self.assertFalse(result["release_authorized"])
+
+    def test_v3_candidate_cannot_remove_expected_required_check(self):
+        data, contract = self.release_fixture()
+        data["build"]["required_checks"].pop()
+        data["build"]["checks"][-1]["state"] = "failure"
+        result = m.inspect(data, self.root, contract)
+        self.assertIn("REQUIRED_CHECKS_DIFFER_FROM_TARGET_CONTRACT", result["blockers"])
+        self.assertIn("REQUIRED_CHECK_REPORTED_FAILED:security@security", result["blockers"])
+        self.assertFalse(result["release_contract_bound"])
+
+    def test_v3_candidate_cannot_substitute_check_app(self):
+        data, contract = self.release_fixture()
+        data["build"]["required_checks"][0]["app"] = "different"
+        data["build"]["checks"][0]["app"] = "different"
+        result = m.inspect(data, self.root, contract)
+        self.assertIn("REQUIRED_CHECKS_DIFFER_FROM_TARGET_CONTRACT", result["blockers"])
+        self.assertIn("REQUIRED_CHECK_MISSING:unit@actions", result["holds"])
+
+    def test_v3_expected_check_order_is_not_identity(self):
+        data, contract = self.release_fixture()
+        contract["required_checks"].reverse()
+        self.assertTrue(m.inspect(data, self.root, contract)["release_contract_bound"])
+
+    def test_v3_duplicate_expected_checks_rejected(self):
+        data, contract = self.release_fixture()
+        contract["required_checks"].append(copy.deepcopy(contract["required_checks"][0]))
+        self.hold_contract("DUPLICATE_REQUIRED_CHECK", data, contract)
+
+    def hold_contract(self, phrase, data, contract):
+        with self.assertRaisesRegex(m.Invalid, phrase):
+            m.inspect(data, self.root, contract)
+
+    def test_v3_wrong_publisher_or_asset_identity_blocks(self):
+        for field in m.PUBLICATION_FIELDS:
+            with self.subTest(field=field):
+                data, contract = self.release_fixture()
+                ch = data["channels"][0]
+                ch[field] = ch["download"][field] = "fictional-substituted"
+                self.assertIn("PUBLICATION_IDENTITY_DIFFERS:linux_x64",
+                              m.inspect(data, self.root, contract)["blockers"])
+
+    def test_v3_expected_digest_cannot_be_replaced_by_consistent_claims(self):
+        data, contract = self.release_fixture()
+        contract["targets"][0]["expected_sha256"] = DIFFERENT
+        result = m.inspect(data, self.root, contract)
+        self.assertIn("EXPECTED_ARTIFACT_DIGEST_DIFFERS:linux_x64", result["blockers"])
+        self.assertFalse(result["release_contract_bound"])
+
+    def test_v3_download_context_drift_blocks(self):
+        for field in ("channel_id", "publisher_id", "published_asset_id", "artifact_sha256"):
+            with self.subTest(field=field):
+                data, contract = self.release_fixture()
+                data["channels"][0]["download"][field] = DIFFERENT if field == "artifact_sha256" else "other"
+                self.assertIn("DOWNLOAD_CONTEXT_DIFFERS:linux_x64",
+                              m.inspect(data, self.root, contract)["blockers"])
+
+    def test_v3_unobserved_or_failed_download_is_not_bound(self):
+        for state, field, prefix in (("not_run", "holds", "DOWNLOAD_NOT_OBSERVED"),
+                                      ("reported_failed", "blockers", "DOWNLOAD_REPORTED_FAILED")):
+            with self.subTest(state=state):
+                data, contract = self.release_fixture()
+                data["channels"][0]["download"]["status"] = state
+                result = m.inspect(data, self.root, contract)
+                self.assertIn(prefix + ":linux_x64", result[field])
+                self.assertFalse(result["release_contract_bound"])
+
+    def test_v3_download_receipt_missing_and_install_binding_missing_hold(self):
+        data, contract = self.release_fixture()
+        ch = data["channels"][0]
+        ch["download"]["receipt"] = ch["install"]["download_receipt"] = None
+        result = m.inspect(data, self.root, contract)
+        self.assertIn("DOWNLOAD_RECEIPT_MISSING:linux_x64", result["holds"])
+        self.assertIn("INSTALL_DOWNLOAD_BINDING_MISSING:linux_x64", result["holds"])
+
+    def test_v3_install_download_binding_mismatch_blocks(self):
+        data, contract = self.release_fixture()
+        data["channels"][0]["install"]["download_receipt"] = "other"
+        self.assertIn("INSTALL_DOWNLOAD_RECEIPT_DIFFERS:linux_x64",
+                      m.inspect(data, self.root, contract)["blockers"])
+
+    def test_v3_shared_published_asset_with_distinct_evidence_is_valid(self):
+        data, contract = self.two_bound_targets()
+        self.assertTrue(m.inspect(data, self.root, contract)["release_contract_bound"])
+        first, second = data["channels"]
+        second["download"]["receipt"] = second["install"]["download_receipt"] = first["download"]["receipt"]
+        result = m.inspect(data, self.root, contract)
+        self.assertIn("DOWNLOAD_RECEIPT_REUSED:windows_x64", result["blockers"])
+
+    def test_v3_published_identity_digest_conflict(self):
+        data, contract = self.two_bound_targets()
+        data["channels"][1]["published_sha256_claim"] = DIFFERENT
+        self.assertIn("PUBLICATION_IDENTITY_DIGEST_CONFLICT:windows_x64",
+                      m.inspect(data, self.root, contract)["blockers"])
+
+    def test_v3_missing_contract_and_incompatible_schema(self):
+        data, contract = self.release_fixture()
+        self.assertIn("EXPECTED_TARGET_CONTRACT_MISSING", m.inspect(data, self.root)["holds"])
+        _, old = self.target_fixture()
+        self.hold_contract("missing required fields", data, old)
+        contract["schema_version"] = True
+        self.hold_contract("UNSUPPORTED_TARGET_CONTRACT_SCHEMA", data, contract)
+
+    def test_v3_malformed_download_state_refused(self):
+        data, contract = self.release_fixture()
+        data["channels"][0]["download"]["status"] = []
+        self.hold_contract("INVALID_DOWNLOAD_STATUS", data, contract)
+
+    def test_v3_cli_strict_contract_does_not_accept_v2(self):
+        data, contract = self.target_fixture()
+        p, c = self.root / "release.json", self.root / "contract.json"
+        p.write_text(json.dumps(data), encoding="utf-8")
+        c.write_text(json.dumps(contract), encoding="utf-8")
+        process = subprocess.run(
+            [sys.executable, str(SCRIPT), "--manifest", str(p), "--target-contract", str(c),
+             "--artifact-root", str(self.root), "--require-release-contract"],
+            capture_output=True, text=True)
+        self.assertEqual(process.returncode, 3, process.stderr)
+        self.assertTrue(json.loads(process.stdout)["target_context_bound"])
+        self.assertFalse(json.loads(process.stdout)["release_contract_bound"])
+
+    def test_v3_cli_exact_full_contract(self):
+        data, contract = self.release_fixture()
+        p, c = self.root / "release.json", self.root / "contract.json"
+        p.write_text(json.dumps(data), encoding="utf-8")
+        c.write_text(json.dumps(contract), encoding="utf-8")
+        process = subprocess.run(
+            [sys.executable, str(SCRIPT), "--manifest", str(p), "--target-contract", str(c),
+             "--artifact-root", str(self.root), "--require-release-contract"],
+            capture_output=True, text=True)
+        self.assertEqual(process.returncode, 0, process.stderr)
+        self.assertTrue(json.loads(process.stdout)["release_contract_bound"])
+
     def test_example_manifest_and_bytes_match(self):
         manifest = m.read_json(ROOT / "examples" / "synthetic-release.json")
         result = m.inspect(manifest, ROOT / "examples" / "artifacts")

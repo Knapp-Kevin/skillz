@@ -1,0 +1,32 @@
+{
+  "schema_version": 2,
+  "repository": "fictional/release",
+  "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "tag": "v0.1.0",
+  "build_run_id": "synthetic_run_101",
+  "builder_id": "fictional-builder",
+  "verification_policy_id": "fictional-policy",
+  "targets": [
+    {
+      "id": "linux_x64",
+      "platform": "linux",
+      "architecture": "x86_64",
+      "artifact_id": "fictional-build-artifact-101",
+      "environment_id": "fictional-linux-clean",
+      "acceptance_profile_id": "fictional-smoke-v1",
+      "publisher_id": "fictional-distributor",
+      "published_asset_id": "fictional-published-asset-101",
+      "expected_sha256": "7c6b04f68d62a909a01a535b6d5506f3834ae359d090eb88f534d94e033de292"
+    }
+  ],
+  "required_checks": [
+    {
+      "name": "unit",
+      "app": "actions"
+    },
+    {
+      "name": "security",
+      "app": "security"
+    }
+  ]
+}

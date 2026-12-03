@@ -8,7 +8,7 @@ metadata:
   author: Skillz Maintainers
   category: Software Engineering & Supply Chain
   display-name: Release Evidence Reconciler
-  version: 0.5.0
+  version: 0.9.0
   license: MIT
 ---
 
@@ -171,6 +171,44 @@ authority, actual verifier execution or actual installed outcomes.
 Use `--require-target-context` to reject legacy matches, missing targets
 or inconsistent evidence with exit 3. A malformed input exits 2.
 Schema 1 remains a compatibility-only local byte comparison.
+
+## Full release contract (manifest schema 3 / contract schema 2)
+
+For the strongest structural check, use the [fictional bound manifest](examples/synthetic-bound-release.json)
+and [separately supplied full release contract](examples/synthetic-release-contract.json):
+
+```sh
+python3 scripts/reconcile.py --manifest examples/synthetic-bound-release.json \
+  --artifact-root examples/artifacts --target-contract examples/synthetic-release-contract.json \
+  --require-release-contract
+```
+
+The expected contract independently specifies the required check name/app
+set and each target's expected artifact digest, publisher identity and
+published asset identity. Obtain these obligations from authorized policy
+and separately reconciled build/publication evidence; do not derive them
+from the candidate manifest merely to make it pass. A missing, substituted
+or extra required check conflicts with the expected inventory. Required
+checks from both sets remain evaluated even if the candidate omits one.
+
+Schema 3 binds each reported download to channel, publisher, asset ID,
+digest and a distinct opaque download receipt; installation references
+that download receipt. Missing or unrun acquisition holds; reported
+failure or conflicting identities block. A published asset identity cannot
+assert conflicting digests. Shared bytes or publication identity may
+legitimately serve multiple channels, but each channel needs its own
+acquisition and installation receipt claims.
+
+`release_contract_bound: true` records structural agreement only, not
+authenticated contract authority, download origin, independent signature
+verification, real installation or permission to release. The strict
+`--require-release-contract` exits 3 on legacy schema 1 or 2, holds or
+contradictions; malformed input exits 2. Schema 2 retains its narrower
+target-context consistency result and cannot meet this stronger gate.
+All receipt IDs are caller assertions; an internally consistent forgery
+can still satisfy the offline comparison. Verify actual origins, trust,
+approval and outcomes outside the checker. Do not represent any CLI exit
+code as release signoff.
 
 ## Verification and decision report
 
