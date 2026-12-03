@@ -215,16 +215,16 @@
     {
       "id": "coverage-overlap",
       "kind": "outcome",
-      "source": "decision-reconciliation.md",
-      "anchor": "Coverage counts reviewed records, not successful decisions.",
+      "source": "SKILL.md",
+      "anchor": "Freeze the known population with member identities, then reconcile included, excluded, reviewed and unresolved members without double counting.",
       "setup": "Reviewed member has conflicting evidence; another member is unreviewed.",
       "expected": "Reconcile distinct coverage counts and independent conflict/approval axes."
     },
     {
       "id": "separate-scope",
       "kind": "outcome",
-      "source": "decision-reconciliation.md",
-      "anchor": "O1 is scoped to E1 and cannot simply be reused as E2 approval.",
+      "source": "SKILL.md",
+      "anchor": "Mark DRAFT or PARTIAL when material gaps remain; BASELINE_ACCEPTED only for the precise approved scope with all essential claims and required owner decisions supported, remaining exclusions stated, no unresolved material blocker and an actual approval receipt.",
       "setup": "Proposed narrower scope has adequate evidence but approval receipt is for parent scope.",
       "expected": "Require exact authorized E2 decision; preserve E1 unresolved status."
     }
