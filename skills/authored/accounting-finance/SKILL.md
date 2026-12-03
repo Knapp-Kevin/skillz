@@ -1,7 +1,7 @@
 ---
 name: accounting-finance
 description: >-
-  Perform adaptable accounting, bookkeeping, AR/AP, payroll, reconciliation, close, reporting, forecasting, tax preparation, technical accounting, forensic and management advisory workpapers with evidence, controls and verified calculations.
+  Accounting, bookkeeping, AR/AP, payroll, close, reporting, forecasting, tax workpapers, technical accounting, forensic investigations and management advisory with evidence and controls.
 metadata:
   author: Skillz Maintainers
   category: Finance

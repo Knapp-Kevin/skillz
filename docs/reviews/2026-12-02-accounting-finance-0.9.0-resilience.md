@@ -1,6 +1,6 @@
 # Accounting & Finance v0.9.0: operational resilience first slice
 
-Date 2026-12-02. Baseline main 8cfb3ecb46d24a4ea598fec9d270469df9dc586f, package 770666219c29a73edf858827555510c3ac199f74; candidate 13ff0a80c9065d2bd2ee77c280604395c6761d47. #1047 merged following 31/31 CLI methods, seven selected mutation detections, all three hosted gates and exact-head Codex no findings. Bounded financial integrity phase complete; stable review still required.
+Date 2026-12-02. Baseline main 8cfb3ecb46d24a4ea598fec9d270469df9dc586f, package 770666219c29a73edf858827555510c3ac199f74; candidate 4280a1cd2a00004d7fb27832db4f6d7cfa92319d. #1047 merged following 31/31 CLI methods, seven selected mutation detections, all three hosted gates and exact-head Codex no findings. Bounded financial integrity phase complete; stable review still required.
 
 ## Operational gaps addressed
 
@@ -11,3 +11,7 @@ Date 2026-12-02. Baseline main 8cfb3ecb46d24a4ea598fec9d270469df9dc586f, package
 Four regression methods and six source cases added; execution pending. Existing helper arithmetic preserved. No new dependencies, data access or upstream content. Reference-only classification remains. Source/static and synthetic arithmetic/graph qualification do not establish native execution, private persistence, actual provider actions or comparative agent effectiveness.
 
 Next: exact-head qualification and review; then preference lifecycle and operational usability evidence, matched trials only with authorized environments, independent final originality and semantic review, stable release reconciliation. Preserve #1036 and #1033 boundaries.
+
+## Host admission correction
+
+Initial head 00d2f40e01b38d6f49743c0368d707e053f1e85b: all 35 CLI tests passed, including all four new graph tests, but Claude Apps admission rejected expanded metadata (DESCRIPTION_OVER_HOST_LIMIT); engine source acceptance and download qualification failed accordingly. Shortened canonical discovery description to 185 characters, within the strict 200-character limit, retaining detailed body activation and routing. No host adapter, limit, helper, test or authority gate changed. Successor qualification pending.

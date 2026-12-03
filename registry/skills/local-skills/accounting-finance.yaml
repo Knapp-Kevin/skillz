@@ -19,8 +19,8 @@ portability: high
 review_status: needs-re-review
 dependency_status: standalone-optional-python-stdlib
 dependencies: "36-file original skill pack; optional Python 3.9+ local arithmetic; authoritative jurisdiction rules and approved host systems as needed; no bundled tax or payroll engine."
-content_blob_sha: 928ac0c67c783db5d811641cfb2dde90c0b48d83
-complete_package_tree_sha: 13ff0a80c9065d2bd2ee77c280604395c6761d47
+content_blob_sha: b1bbd786e46ac89769718b80305c99906c9e0db5
+complete_package_tree_sha: 4280a1cd2a00004d7fb27832db4f6d7cfa92319d
 historical_origin_status: "Original independently authored; external discovery #1031 comparison only"
 rights_resolution: "MIT for original content; no external corpus incorporated"
 import_eligibility: review-required
