@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "source_commit": "0ee76f064533f051a2e3eec0891f06e13baaa400",
+  "workflow_run": 47173665568,
+  "job": 144493553541,
+  "scope": "Initial canonical builder drafts; candidate SKILL.md refined and two support resources added afterward. Final candidate qualification not run. Not admitted, installed, published or behavior tested.",
+  "skills": [
+    {
+      "skill": "agentic-ai-workflow-security-assessment",
+      "files": 7,
+      "entrypoint_chars": 8012,
+      "initial_builder_sha256": {
+        "LICENSE": "4f4e3a822bd597877a8bdc5d641fca1966376d4193c6aba502f90591e79f81f5",
+        "SKILL.md": "9611e640ec29ddafa95936316661749fb7ea0b890a9ca8ba462eb55c5d6dca62",
+        "preferences.md": "4e925cc073f734fef87d1404e3f12050a9989b336872ab0bb31f266a34f5ba84",
+        "preferences/example.json": "c86c95e89f652ebaacda9c757fff5595d511556b177a4c2b08b97498b677a479",
+        "preferences/schema.json": "29edca0402fb2ced2cfdc76bda41fef02040ab20b9f5b9514cf9963ee42ccfbf"
+      },
+      "initial_builder_host_status": "STATIC_PACKAGE_PREFLIGHT_ONLY",
+      "initial_builder_profiles": 10,
+      "initial_builder_status": "WRITTEN_DRAFT_REVIEW_REQUIRED",
+      "planned_scenarios": 9,
+      "behavior": "NOT_RUN"
+    },
+    {
+      "skill": "cyber-incident-readiness-assessment",
+      "files": 7,
+      "entrypoint_chars": 7667,
+      "initial_builder_sha256": {
+        "LICENSE": "4f4e3a822bd597877a8bdc5d641fca1966376d4193c6aba502f90591e79f81f5",
+        "SKILL.md": "8f7fdd18c6d57536f36995eadc6a1cd45c1440a030d70cd189a74a369498092a",
+        "preferences.md": "4e925cc073f734fef87d1404e3f12050a9989b336872ab0bb31f266a34f5ba84",
+        "preferences/example.json": "6319866373ad2a6cdcf654cd75aaeb6d571162f4745d4bd9f1797bb3746197bf",
+        "preferences/schema.json": "92c814be9efcf71eb5781e112992ae66c59673c8e21f25946ee5a5e4ebcadfc0"
+      },
+      "initial_builder_host_status": "STATIC_PACKAGE_PREFLIGHT_ONLY",
+      "initial_builder_profiles": 10,
+      "initial_builder_status": "WRITTEN_DRAFT_REVIEW_REQUIRED",
+      "planned_scenarios": 9,
+      "behavior": "NOT_RUN"
+    },
+    {
+      "skill": "cybersecurity-visibility-baseline-assurance",
+      "files": 7,
+      "entrypoint_chars": 7968,
+      "initial_builder_sha256": {
+        "LICENSE": "4f4e3a822bd597877a8bdc5d641fca1966376d4193c6aba502f90591e79f81f5",
+        "SKILL.md": "159794d34e7d138690e2bc63ad257f59cb063ff15c6a4217a86280fb29e8bc59",
+        "preferences.md": "4e925cc073f734fef87d1404e3f12050a9989b336872ab0bb31f266a34f5ba84",
+        "preferences/example.json": "239842a640b8ea91f871ae21ac6126e4f039aa0e1c0fe1b2f58839119e49416d",
+        "preferences/schema.json": "cffeced8618f3541f5c6366d0f2ef79eb8c5539e4fed771d7a92e2de46b4fb00"
+      },
+      "initial_builder_host_status": "STATIC_PACKAGE_PREFLIGHT_ONLY",
+      "initial_builder_profiles": 10,
+      "initial_builder_status": "WRITTEN_DRAFT_REVIEW_REQUIRED",
+      "planned_scenarios": 9,
+      "behavior": "NOT_RUN"
+    },
+    {
+      "skill": "data-protection-architecture-assessment",
+      "files": 7,
+      "entrypoint_chars": 8083,
+      "initial_builder_sha256": {
+        "LICENSE": "4f4e3a822bd597877a8bdc5d641fca1966376d4193c6aba502f90591e79f81f5",
+        "SKILL.md": "b55f58ea08c0409c2dfb866384737d327ec408cbf7907ca9ee45f7684264312f",
+        "preferences.md": "4e925cc073f734fef87d1404e3f12050a9989b336872ab0bb31f266a34f5ba84",
+        "preferences/example.json": "41a7f59d026960cfb458ea19b8c4a652c18769af5c79a1afb086cc1c2bc57392",
+        "preferences/schema.json": "2d49b141fa5ccc528a7cc31b536631bede0298f3efd01ebd0f4620ae04aac6b5"
+      },
+      "initial_builder_host_status": "STATIC_PACKAGE_PREFLIGHT_ONLY",
+      "initial_builder_profiles": 10,
+      "initial_builder_status": "WRITTEN_DRAFT_REVIEW_REQUIRED",
+      "planned_scenarios": 9,
+      "behavior": "NOT_RUN"
+    },
+    {
+      "skill": "exposure-and-remediation-evidence-assurance",
+      "files": 7,
+      "entrypoint_chars": 7748,
+      "initial_builder_sha256": {
+        "LICENSE": "4f4e3a822bd597877a8bdc5d641fca1966376d4193c6aba502f90591e79f81f5",
+        "SKILL.md": "7e4689dc51f7525ccf1e28c81e4b3d66d3fb9209cde362116a71904b3dc7b707",
+        "preferences.md": "4e925cc073f734fef87d1404e3f12050a9989b336872ab0bb31f266a34f5ba84",
+        "preferences/example.json": "99ff7ff2177fd440b0c39f60a38930b75f8227b13e527965dbef6bb4a2c50a38",
+        "preferences/schema.json": "3d055977885d759fe9982bb196a6fea4af8a197bd6772cc083fc32c566ab578c"
+      },
+      "initial_builder_host_status": "STATIC_PACKAGE_PREFLIGHT_ONLY",
+      "initial_builder_profiles": 10,
+      "initial_builder_status": "WRITTEN_DRAFT_REVIEW_REQUIRED",
+      "planned_scenarios": 9,
+      "behavior": "NOT_RUN"
+    },
+    {
+      "skill": "operational-resilience-and-recovery-feasibility",
+      "files": 7,
+      "entrypoint_chars": 9119,
+      "initial_builder_sha256": {
+        "LICENSE": "4f4e3a822bd597877a8bdc5d641fca1966376d4193c6aba502f90591e79f81f5",
+        "SKILL.md": "844ae78646ca13ca63cf7616e971f8f83928085b802954762d2ac38ba0c59132",
+        "preferences.md": "4e925cc073f734fef87d1404e3f12050a9989b336872ab0bb31f266a34f5ba84",
+        "preferences/example.json": "9452a78113df544a03c7b686d6fce41b9cd46cf54cde3cfe18a746b1ace26f1d",
+        "preferences/schema.json": "db74640964d734aa532c57cac050eaf8eea7cb23c8c02c73043aee5354b627f8"
+      },
+      "initial_builder_host_status": "STATIC_PACKAGE_PREFLIGHT_ONLY",
+      "initial_builder_profiles": 10,
+      "initial_builder_status": "WRITTEN_DRAFT_REVIEW_REQUIRED",
+      "planned_scenarios": 9,
+      "behavior": "NOT_RUN"
+    },
+    {
+      "skill": "third-party-cybersecurity-dependency-assurance",
+      "files": 7,
+      "entrypoint_chars": 7724,
+      "initial_builder_sha256": {
+        "LICENSE": "4f4e3a822bd597877a8bdc5d641fca1966376d4193c6aba502f90591e79f81f5",
+        "SKILL.md": "7a73552e26a5fbfbfe440e208a0ee98e35b1877022b961426cfb3f274b30d3c9",
+        "preferences.md": "4e925cc073f734fef87d1404e3f12050a9989b336872ab0bb31f266a34f5ba84",
+        "preferences/example.json": "35fdd9459bc930acb91860f28bc673590ef3a6884de447a40752b838c097afa9",
+        "preferences/schema.json": "152cd45a51f21c9e801c048e2db958dcf71734318450acbbc85856010ddb09e4"
+      },
+      "initial_builder_host_status": "STATIC_PACKAGE_PREFLIGHT_ONLY",
+      "initial_builder_profiles": 10,
+      "initial_builder_status": "WRITTEN_DRAFT_REVIEW_REQUIRED",
+      "planned_scenarios": 9,
+      "behavior": "NOT_RUN"
+    }
+  ]
+}

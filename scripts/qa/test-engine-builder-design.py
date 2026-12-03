@@ -231,7 +231,6 @@ class DesignCases(unittest.TestCase):
 class CybersecurityPortfolioDossierCases(unittest.TestCase):
     def test_seven_portfolio_dossiers_preflight_and_write(self):
         import hashlib
-        import base64
         expected = {
             "operational-resilience-and-recovery-feasibility": 6,
             "cybersecurity-visibility-baseline-assurance": 5,
@@ -269,16 +268,6 @@ class CybersecurityPortfolioDossierCases(unittest.TestCase):
                 for rel in actual:
                     data = (target / rel).read_bytes()
                     self.assertEqual(hashlib.sha256(data).hexdigest(), written["sha256"][rel])
-                    # Public original draft bytes only; temporary transfer for candidate staging.
-                    encoded = base64.b64encode(data).decode("ascii")
-                    for offset in range(0, len(encoded), 2000):
-                        print("SKILLZ_PORTFOLIO_FILE " + json.dumps({
-                            "skill": name, "name": rel, "offset": offset,
-                            "base64": encoded[offset:offset+2000]}))
-                print("SKILLZ_PORTFOLIO_RECEIPT " + json.dumps({
-                    "skill": name, "files": actual, "sha256": written["sha256"],
-                    "status": written["status"], "design_gate": written["design_gate"],
-                    "host_compatibility": written["host_compatibility"]}, sort_keys=True))
 
 
 if __name__ == "__main__":
