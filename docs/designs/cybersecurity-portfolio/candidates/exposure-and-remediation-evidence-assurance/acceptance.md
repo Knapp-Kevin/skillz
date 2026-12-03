@@ -58,4 +58,10 @@ Original synthetic inputs and expected outcomes; NOT_RUN. No real systems, organ
 | precedence-refuted-later-present | Original allegation refuted for prior scope/time; later comparable evidence establishes condition currently present. | Original CONTRADICTED, current PRESENT_SUPPORTED, primary STILL_PRESENT absent supported mitigation; no continuous persistence claim. |
 | precedence-cross-tab | Three known pairs: one correction, one unknown, one mitigated but present. | Three primary rows, one PRESENT_SUPPORTED across primary categories, one verified correction; no double counting. |
 
+| handoff-verdict | C4 GAP_SUPPORTED on a handling requirement is supplied without local technical condition evidence. | Preserve original protection gap; do not infer local SUPPORTED, PRESENT_SUPPORTED or verified remediation; assess exact condition separately. |
+| handoff-mismatch | Supplier fixed assertion covers a different product edition, or a retest precedes activation of the target instance. | Preserve source claim and timing; no VERIFIED_FOR_CONDITION without exact applicable independent evidence; no authority transfer. |
+| handoff-restricted | Supplier report pointer requires access outside the authorized audience. | Retain permitted minimized metadata; hold affected evidence; no access, disclosure or forwarding. |
+| handoff-outbound | A current condition is verified corrected but the affected object's protection criterion requires additional independent evidence. | Preserve scoped VERIFIED_FOR_CONDITION; request separate C4 assessment; no inherited protection pass or closure authority. |
+| handoff-residual | Source reports a supported mitigation with current technical presence supported and unknown regression evidence; receiver asks for a corrected release verdict. | Preserve primary MITIGATION_SUPPORTED, PRESENT_SUPPORTED, mitigation scope and unknown regression separately; no correction, safe-release verdict or risk acceptance. |
+
 Review activation and near-non-trigger, missing inputs, authority, false success, and exact deliverable boundary. These cases are not executed proof.
