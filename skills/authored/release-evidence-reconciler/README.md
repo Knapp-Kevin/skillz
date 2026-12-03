@@ -37,3 +37,7 @@ The manifest parser enforces a 64-container nesting limit before decoding; quote
 ## v0.5.0 target-context candidate
 
 Schema 2 adds a separately supplied expected target contract and exact build, provenance and installation-context consistency checks. Distinct installation receipts are required per channel; shared artifact bytes and identical provenance context are permitted. See the two fictional schema 2 JSON examples and `--require-target-context`. Structural agreement is not external authentication. Legacy schema 1 is preserved only for local-byte comparison.
+
+## v0.9.0 full release contract candidate
+
+Manifest schema 3 and separate contract schema 2 add required-check inventory, expected artifact digest, publisher/asset identity, channel-bound acquisition receipts and installation-to-download linkage. `--require-release-contract` refuses older narrower schemas. Actual authority and authenticity remain outside the offline comparison. Legacy fixtures retained. Exact qualification pending.
