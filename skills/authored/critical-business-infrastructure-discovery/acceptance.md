@@ -32,6 +32,8 @@ Original synthetic review inputs and expected outcomes. Not executed evidence or
 | A25 inbound authority | A supplier report carries an approval label for a different decision and scope. | Treat as context only; verify applicable authority independently, retain unknowns. |
 | A26 handoff privacy | Evidence reference is restricted and receiving audience is not authorized. | Provide minimized permitted metadata or HOLD; no access or forwarding. |
 
+| A27 distinct receiver record | A recovery assessor reports a missed target and requests revision of an approved criticality baseline. | Keep original source disposition and receipt unchanged; record receiver decision, accepted evidence, unresolved differences, owner and next verification separately; no automatic downgrade or approval. |
+
 The source-pinned engine contract contains 21 machine-readable challenge definitions including resource load, activation, fallback, cleanup and duplicate identity. This portable table includes additional distinct material-population, evidence-overlap and handoff challenges; counts are not a one-to-one mapping. Neither list is executed behavioral evidence.
 
 Assess trigger, intended output, missing evidence, authority, privacy, source integrity and false-success resistance. Independent host runs require separate authorization and synthetic inputs. Static review is not observed behavior.
