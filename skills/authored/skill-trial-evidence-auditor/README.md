@@ -9,3 +9,5 @@ Without Python, follow the complete main procedure and clearly label calculation
 Version 0.3 adds [assignment and estimand design](references/assignment-design.md) and a separate pinned roster comparison. Historical receipts remain readable but cannot establish a recorded positive signal without a matching roster. [Private presentation preferences](references/preference-lifecycle.md) are optional and cannot alter evaluation criteria.
 
 Version 0.5 adds the [advanced design and observation contract](references/advanced-design.md), optional offline [design checker](scripts/audit_design.py), and independent synthetic regressions. Historical schema-1 receipts remain supported by audit_trials.py; they cannot substitute for advanced design evidence.
+
+Version 0.7 adds [statistical assurance](references/statistical-assurance.md) and the optional [statistical checker](scripts/audit_statistics.py), which uses the same advanced design and observations plus a separately pinned analysis plan. It provides conditional calculations and descriptive resource accounting, not authenticated or observed agent performance.

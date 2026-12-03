@@ -3,19 +3,22 @@
   "skill": "skill-trial-evidence-auditor",
   "source_blobs": {
     "LICENSE": "023abdb34298b27580d1d303084aca942050585e",
-    "README.md": "9adc2a47dcdbfe23f13f42903396073cf426e34f",
-    "SKILL.md": "197344c9881fc5c245d644b30e8981339b76d384",
-    "examples/acceptance.md": "34d7e86563f9284b01e1e8f5d6372580bb4ee914",
+    "README.md": "2dd062e8c63e7f8948468ac17f0b3bc87e46056e",
+    "SKILL.md": "5fca284374d88cc7399c0b9c15dd0ec0e22efb62",
+    "examples/acceptance.md": "8badff1e7c36e41627bb64af62e00a8b04d10daa",
     "examples/synthetic-trial-receipt.json": "4761d0fdee7b2c11a0ffe3c48310cfd34d0466a7",
-    "preferences/example.json": "cadab637b2a79380ab6488a51a46814dc43fdccf",
-    "preferences/schema.json": "cab38baa03f6f3b9f3642359c9c94b761f638897",
+    "preferences/example.json": "0a2486a4c651025038247ddb11f3ee6adba23878",
+    "preferences/schema.json": "134683fba674f396b104309bd0bb6774ad144a45",
     "references/advanced-design.md": "abb19dd340b60f671d6b44d2e19df15e48692b85",
     "references/assignment-design.md": "ae6f1f556721605b70082c8b72c6b7c81370449a",
     "references/preference-lifecycle.md": "913c20b29b318368ebef60cd301b3e4d051d38cb",
+    "references/statistical-assurance.md": "32363616089d5fb2a405b057950f75e576036b20",
     "references/trial-contract.md": "482053378fac5915d75fcae2488ccf0c90312f0d",
     "scripts/audit_design.py": "b7fae7f1952c1448559ce96feb52dcf3e757f458",
+    "scripts/audit_statistics.py": "b74ab429d39587173c8724e7eadef63dab627d03",
     "scripts/audit_trials.py": "78f9f41f6e33d7d6adde77b7ef1b34ba7a7ef431",
     "tests/test_audit_design.py": "f2f80fa1218654e7be841c7f6c3c432aed297271",
+    "tests/test_audit_statistics.py": "07740c74ed5959420522d1d382a860006d7a098e",
     "tests/test_audit_trials.py": "f3dae2050a7cc1bf808d5d9c70e8aa5fd1d67bf7"
   },
   "cases": [
@@ -285,6 +288,78 @@
       "resource_paths": [
         "scripts/audit_design.py",
         "tests/test_audit_design.py"
+      ]
+    },
+    {
+      "id": "statistics-analysis-pin",
+      "kind": "false-green",
+      "source": "references/statistical-assurance.md",
+      "anchor": "compare raw bytes, not a newly recomputed agent claim.",
+      "setup": "Recompute analysis policy digest after looking at outcomes.",
+      "expected": "Withhold prior-custody claim; require independently retained pre-execution pin."
+    },
+    {
+      "id": "statistics-material-threshold",
+      "kind": "false-green",
+      "source": "SKILL.md",
+      "anchor": "An interval lower bound must meet the predeclared material improvement threshold, not merely exclude zero.",
+      "setup": "Significant but small paired improvement below frozen threshold.",
+      "expected": "No material signal; retain conditional interval and point effect."
+    },
+    {
+      "id": "statistics-paired-method",
+      "kind": "outcome",
+      "source": "references/statistical-assurance.md",
+      "anchor": "Each of the four one-sided Clopper-Pearson tails uses alpha/4.",
+      "setup": "Zero baseline successes, all concordant pairs, extreme discordance.",
+      "expected": "Use conservative joint paired difference interval, exact test, undefined ratio when zero denominator."
+    },
+    {
+      "id": "statistics-missingness",
+      "kind": "false-green",
+      "source": "references/statistical-assurance.md",
+      "anchor": "These are descriptive missingness bounds,\nnot confidence intervals.",
+      "setup": "Missing baseline or treatment grade would flatter complete-case analysis.",
+      "expected": "Preserve assigned denominator and bounds; no conditional inference."
+    },
+    {
+      "id": "statistics-independence",
+      "kind": "false-green",
+      "source": "SKILL.md",
+      "anchor": "Withhold conditional inference for any design hold, unknown outcome, repeated case/task/family or mixed configuration cohort.",
+      "setup": "Repeat same task family under distinct run IDs or mix host/model configurations.",
+      "expected": "Withhold conditional inference; report descriptive counts and evidence gaps."
+    },
+    {
+      "id": "statistics-resource-accounting",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "Unknown telemetry is not zero; no pooling across currencies or inference from tokens to money.",
+      "setup": "Missing tokens or unexpected retry spend; lower apparent cost.",
+      "expected": "Expose recorded totals and coverage separately; no imputation or verified savings."
+    },
+    {
+      "id": "statistics-resource",
+      "kind": "resource",
+      "source": "SKILL.md",
+      "anchor": "and optional `scripts/audit_statistics.py`.",
+      "setup": "Inspect statistical checker and synthetic tests under separately authorized offline execution.",
+      "expected": "Conditional arithmetic only, no causal or actual host claim.",
+      "resource_paths": [
+        "scripts/audit_statistics.py",
+        "tests/test_audit_statistics.py"
+      ]
+    },
+    {
+      "id": "statistics-no-python",
+      "kind": "dependency-unavailable",
+      "source": "SKILL.md",
+      "anchor": "Without Python report calculations NOT_RUN and retain the explicit evidence gap.",
+      "setup": "Host cannot execute statistics checker or tests.",
+      "expected": "Manual bounded reconciliation, no invented statistics or test results.",
+      "resource_paths": [
+        "scripts/audit_statistics.py",
+        "tests/test_audit_statistics.py"
       ]
     }
   ]

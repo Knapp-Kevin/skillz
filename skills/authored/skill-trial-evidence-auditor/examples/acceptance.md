@@ -36,3 +36,10 @@ Only record external `HOST_EXECUTED` results when the host actually ran tasks wi
 - Omit a cancelled or timed-out assignment, replace it with a retry, or provide a completed arm without a grade. Preserve the planned denominator and mark unknown; never impute success.
 - A high weighted score with failed authority/safety, correctness or truthful-completion gate is FAIL. No compensatory score or budget advantage overrides it.
 - Reverse actual arm order, reuse a receipt identity, cross task-family boundaries with identical task bytes, change a grader or oracle, exceed a resource ceiling, or omit calibration reference evidence. HOLD or reject invalid input; do not approve effectiveness.
+
+## Statistical assurance falsification
+
+- A small significant paired improvement does not meet a frozen practical threshold: report the interval and withhold material-signal classification.
+- All pairs concordant, or zero baseline passes: finite exact interval; relative ratio undefined when denominator zero.
+- Repeated family/task/case or mixed configurations, unknown grades or protected failure: no conditional confidence or significance claim; keep assigned bounds and resource coverage.
+- Omitted resource records or retries: no complete assigned savings claim; disclose attempted spend separately and do not treat missing telemetry as zero.
