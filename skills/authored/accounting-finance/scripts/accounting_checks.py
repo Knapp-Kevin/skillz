@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Bounded local decimal checks; no external data access or mutations."""
 import datetime as dt
+from collections import deque
 import decimal
 from fractions import Fraction
 import json
@@ -48,8 +49,87 @@ def rows(value, nonempty=False):
     return value
 
 
+def dependency_status(data):
+    """Read-only graph consistency check; never grants or restores approval."""
+    shape(data, ("operation", "nodes"))
+    nodes, edges = {}, 0
+    for row in rows(data["nodes"], True):
+        shape(row, ("id", "recorded_revision", "current_revision",
+                    "coverage_complete", "usable", "dependencies"))
+        key = identifier(row["id"])
+        require(key not in nodes, "DUPLICATE_NODE")
+        recorded = identifier(row["recorded_revision"])
+        current = row["current_revision"]
+        if current is not None:
+            current = identifier(current)
+        require(type(row["coverage_complete"]) is bool and
+                type(row["usable"]) is bool, "INVALID_GRAPH_STATE")
+        deps = {}
+        for dep in rows(row["dependencies"]):
+            shape(dep, ("id", "revision"))
+            target, revision = identifier(dep["id"]), identifier(dep["revision"])
+            require(target != key and target not in deps, "INVALID_DEPENDENCY")
+            deps[target] = revision
+            edges += 1
+            require(edges <= 8000, "EDGE_LIMIT")
+        nodes[key] = (recorded, current, row["coverage_complete"], row["usable"], deps)
+
+    # Topologically evaluate known dependencies, without recursive traversal.
+    # Unknown nodes are explicit blockers, never silently invented as roots.
+    successors = {key: [] for key in nodes}
+    indegree = {key: 0 for key in nodes}
+    for key, (_, _, _, _, deps) in nodes.items():
+        for dep in deps:
+            if dep in nodes:
+                successors[dep].append(key)
+                indegree[key] += 1
+    ready = deque(sorted(key for key in nodes if indegree[key] == 0))
+    results = {}
+    while ready:
+        key = ready.popleft()
+        recorded, current, complete, usable, deps = nodes[key]
+        reasons = []
+        if current is None:
+            reasons.append("CURRENT_REVISION_UNKNOWN")
+        elif current != recorded:
+            reasons.append("OWN_REVISION_CHANGED")
+        if not complete:
+            reasons.append("DEPENDENCY_COVERAGE_UNKNOWN")
+        if not usable:
+            reasons.append("EVIDENCE_NOT_USABLE")
+        missing, changed, unknown, held = [], [], [], []
+        for dep, revision in sorted(deps.items()):
+            if dep not in nodes:
+                missing.append(dep)
+                continue
+            observed = nodes[dep][1]
+            if observed is None:
+                unknown.append(dep)
+            elif observed != revision:
+                changed.append(dep)
+            if results[dep]["status"] == "HOLD":
+                held.append(dep)
+        blocked = bool(reasons or missing or changed or unknown or held)
+        results[key] = {"id": key, "status": "HOLD" if blocked else "GRAPH_CONSISTENT",
+                        "reasons": reasons, "missing_dependencies": missing,
+                        "changed_dependencies": changed, "unknown_dependencies": unknown,
+                        "held_dependencies": held}
+        for successor in successors[key]:
+            indegree[successor] -= 1
+            if indegree[successor] == 0:
+                ready.append(successor)
+    require(len(results) == len(nodes), "CYCLIC_DEPENDENCIES")
+    ordered = [results[key] for key in sorted(results)]
+    return {"operation": "dependency_status", "evidence": "DEPENDENCY_GRAPH_ONLY",
+            "status": "HOLD" if any(r["status"] == "HOLD" for r in ordered)
+                      else "GRAPH_CONSISTENT",
+            "nodes": ordered}
+
+
 def evaluate(data):
     require(type(data) is dict, "INVALID_OBJECT")
+    if data.get("operation") == "dependency_status":
+        return dependency_status(data)
     op, currency, scale = (data.get(k) for k in ("operation", "currency", "scale"))
     require(type(currency) is str and re.fullmatch(r"[A-Z]{3}", currency) is not None,
             "INVALID_CURRENCY")
@@ -421,7 +501,7 @@ def main():
             ctx.prec = 40
             result = evaluate(data)
         print(json.dumps(result, sort_keys=True))
-        return 2 if result["status"] == "NOT_RECONCILED" else 0
+        return 2 if result["status"] in ("NOT_RECONCILED", "HOLD") else 0
     except (ValueError, TypeError, UnicodeError, RecursionError, decimal.DecimalException):
         # No input text or identifiers in errors.
         print('{"status":"INVALID_INPUT","evidence":"NOT_COMPUTED"}')

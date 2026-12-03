@@ -1,7 +1,7 @@
 schema_version: 1
 skill_name: accounting-finance
 display_name: "Accounting & Finance"
-skill_version: "0.7.1"
+skill_version: "0.9.0"
 source_id: local-skills
 source_repository: https://github.com/Knapp-Kevin/skillz
 source_path: skills/authored/accounting-finance/SKILL.md
@@ -19,9 +19,9 @@ portability: high
 review_status: needs-re-review
 dependency_status: standalone-optional-python-stdlib
 dependencies: "36-file original skill pack; optional Python 3.9+ local arithmetic; authoritative jurisdiction rules and approved host systems as needed; no bundled tax or payroll engine."
-content_blob_sha: d6a45127f069e6f1f1dd9b5b2c34733fafa046ab
-complete_package_tree_sha: 770666219c29a73edf858827555510c3ac199f74
+content_blob_sha: 928ac0c67c783db5d811641cfb2dde90c0b48d83
+complete_package_tree_sha: 13ff0a80c9065d2bd2ee77c280604395c6761d47
 historical_origin_status: "Original independently authored; external discovery #1031 comparison only"
 rights_resolution: "MIT for original content; no external corpus incorporated"
 import_eligibility: review-required
-rationale: "0.7.1 candidate extends integrated assurance with independently specified payroll obligation and financing witness and seven targeted helper mutation challenges. Successor tests and review pending."
+rationale: "0.9.0 operational resilience candidate adds read-only dependency graph checks and interrupted engagement recovery. Historical 0.7.1 qualification retained; successor tests and review pending."

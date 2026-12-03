@@ -86,3 +86,39 @@ aggregate liabilities and statements tie. The arithmetic regressions also
 challenge selected false-green implementations using temporary mutated
 copies of the helper. A mutation caught by a test is evidence of that
 specific test's discrimination, not a claim of exhaustive mutation coverage.
+
+## Interrupted engagement recovery
+
+Recover only from the authorized private workspace and actual observed
+host state. Re-establish the current principal, entity/book/period,
+purpose and permitted actions; if these cannot be verified, do not
+load prior private records. Use the current requested outcome and an
+evidence-bound checkpoint listing artifact aliases, exact recorded
+revisions, dependencies, outstanding holds and the last observed action
+receipt. A checkpoint is a proposed record until private persistence
+and readback are verified. If storage or the prior record is unavailable,
+reconstruct from authorized evidence or mark affected work HOLD; do not
+invent a prior approval.
+
+For each required artifact compare the recorded reviewed revision with
+the current observed revision and independently check whether its
+dependency coverage is known and its evidence remains usable. Include
+revoked, previously held, expired or disputed evidence as unusable;
+unchanged bytes do not revive approval. Traverse all affected
+downstream dependencies, including multi-parent paths, before
+reusing a result. When the graph is incomplete, mark the affected
+coverage unknown rather than declaring a smaller graph complete.
+Use the optional [dependency_status](arithmetic.md) operation for
+this read-only graph check. A graph-consistent result permits further
+review only; it never establishes authorization or professional
+acceptance. If the helper is unavailable, apply the same conservative
+checks manually and HOLD any unverified dependency.
+
+For interrupted external actions, separately verify the provider's
+actual status and exact request identity. A timeout, missing receipt,
+changed payload, expired authorization or revoked approval never
+authorizes replay. Reconcile observed completed actions; obtain fresh
+approval where required before any new action. No automatic resume,
+write, filing or payment. Rebuild stale workpapers in dependency
+order, obtain required review and record newly verified evidence
+rather than editing stale revision fields to make checks pass.

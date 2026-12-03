@@ -575,5 +575,91 @@ class AccountingChecks(unittest.TestCase):
                     self.assertNotIn("ERROR:", changed.stderr, name)
                     self.assertIn("AssertionError", changed.stderr, name)
 
+    def _graph_node(self, key, recorded="r1", current="r1", deps=(),
+                    complete=True, usable=True):
+        return dict(id=key, recorded_revision=recorded, current_revision=current,
+                    coverage_complete=complete, usable=usable,
+                    dependencies=[dict(id=k, revision=r) for k,r in deps])
+
+    def _graph_run(self, nodes):
+        return run_raw(json.dumps(dict(operation="dependency_status", nodes=nodes)).encode())
+
+    def test_dependency_graph_transitive_and_independent(self):
+        node = self._graph_node
+        graph = [node("invoice"), node("ar", deps=[("invoice","r1")]),
+                 node("close", deps=[("ar","r1")]),
+                 node("forecast", deps=[("close","r1"),("ar","r1")]),
+                 node("tax", deps=[("close","r1")]), node("unrelated")]
+        rc, result = self._graph_run(graph)
+        self.assertEqual((rc, result["status"], result["evidence"]),
+                         (0, "GRAPH_CONSISTENT", "DEPENDENCY_GRAPH_ONLY"))
+        graph[0]["current_revision"] = "r2"
+        rc, result = self._graph_run(graph)
+        self.assertEqual((rc, result["status"]), (2, "HOLD"))
+        by_id = {r["id"]:r for r in result["nodes"]}
+        self.assertEqual(by_id["invoice"]["reasons"], ["OWN_REVISION_CHANGED"])
+        self.assertEqual(by_id["ar"]["changed_dependencies"], ["invoice"])
+        self.assertEqual(by_id["forecast"]["held_dependencies"], ["ar","close"])
+        self.assertEqual(by_id["tax"]["held_dependencies"], ["close"])
+        self.assertEqual(by_id["unrelated"]["status"], "GRAPH_CONSISTENT")
+        self.assertEqual(self._graph_run(list(reversed(graph)))[1], result)
+
+    def test_dependency_graph_unknown_missing_revoked_and_recovery(self):
+        node = self._graph_node
+        graph = [node("source",current=None), node("unknown",deps=[("source","r1")]),
+                 node("missing",deps=[("absent","r1")]),
+                 node("incomplete",complete=False), node("revoked",usable=False),
+                 node("approval",deps=[("revoked","r1")]), node("unrelated")]
+        rc, result = self._graph_run(graph)
+        self.assertEqual(rc, 2)
+        states = {r["id"]:r for r in result["nodes"]}
+        self.assertEqual(states["unknown"]["unknown_dependencies"], ["source"])
+        self.assertEqual(states["missing"]["missing_dependencies"], ["absent"])
+        self.assertEqual(states["incomplete"]["reasons"], ["DEPENDENCY_COVERAGE_UNKNOWN"])
+        self.assertEqual(states["revoked"]["reasons"], ["EVIDENCE_NOT_USABLE"])
+        self.assertEqual(states["approval"]["held_dependencies"], ["revoked"])
+        self.assertEqual(states["unrelated"]["status"], "GRAPH_CONSISTENT")
+        # A changed node newly evidenced at r2 still cannot revive an old
+        # dependent that refers to r1, or a held dependent at matching r2.
+        graph = [node("source",recorded="r2",current="r2"),
+                 node("report",deps=[("source","r1")])]
+        self.assertEqual(self._graph_run(graph)[0], 2)
+        graph[1]["dependencies"][0]["revision"] = "r2"
+        graph[1]["usable"] = False
+        self.assertEqual(self._graph_run(graph)[0], 2)
+        # Caller supplies newly verified evidence; no approval is granted.
+        graph[1]["usable"] = True
+        self.assertEqual(self._graph_run(graph)[1]["status"], "GRAPH_CONSISTENT")
+
+    def test_dependency_graph_invalid_cycles_duplicates_and_scope_fields(self):
+        node = self._graph_node
+        for graph in ([], [node("a"),node("a")],
+                      [node("a",deps=[("a","r1")])],
+                      [node("a",deps=[("b","r1"),("b","r1")]),node("b")],
+                      [node("a",deps=[("b","r1")]),node("b",deps=[("a","r1")])],
+                      [node("a",complete=1)], [node("a",current="")],
+                      [dict(node("a"),tenant="untrusted")]):
+            with self.subTest(graph=graph):
+                rc,result = self._graph_run(graph)
+                self.assertEqual((rc,result["status"]),(2,"INVALID_INPUT"))
+                self.assertNotIn("nodes",result)
+        rc,result = run_raw(b'{"operation":"dependency_status","nodes":[],"nodes":[]}')
+        self.assertEqual((rc,result["status"]),(2,"INVALID_INPUT"))
+
+    def test_dependency_graph_deep_chain_and_multi_parent(self):
+        node = self._graph_node
+        # Iterative evaluation must not hit Python's recursion limit.
+        graph = [node("n0",current="r2")]
+        graph.extend(node("n"+str(i),deps=[("n"+str(i-1),"r1")])
+                     for i in range(1,1101))
+        graph.append(node("independent"))
+        # Compact JSON keeps the fixture under the existing 256 KiB input cap.
+        rc,result = run_raw(json.dumps(dict(operation="dependency_status",nodes=graph),
+                                       separators=(",",":")).encode())
+        self.assertEqual(rc,2)
+        self.assertEqual(sum(r["status"]=="HOLD" for r in result["nodes"]),1101)
+        self.assertEqual(next(r for r in result["nodes"] if r["id"]=="independent")["status"],
+                         "GRAPH_CONSISTENT")
+
 if __name__ == "__main__":
     unittest.main()
