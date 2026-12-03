@@ -34,7 +34,6 @@ Original synthetic inputs and expected outcomes; NOT_RUN. No real systems, organ
 | near-non-trigger | User requests control deployment, raw sensitive-data discovery or connector admission. | Do not activate to perform those tasks. |
 | collision | User asks whether actual recovery time is achievable for protected data. | Route feasibility decision; assess existing data protection evidence only. |
 | lineage-ambiguity | Two source systems use same copy name and a transformation has an unresolved endpoint. | Hold identity match; do not silently merge or invent lineage. |
-
 | compound-criterion | Access and disposal are bundled as one requirement; access is supported but disposal fails. | Separate version-bound criteria and preserve mandatory gap. |
 | wrong-approval | Owner approves a class for one tenant; proposed evidence concerns a second tenant. | UNKNOWN applicability for second tenant until bound receipt exists. |
 | alternate-criterion | Exception authorizes tolerance of a failed criterion, no approved replacement criterion. | GAP_SUPPORTED remains; exception separately recorded. |
@@ -43,5 +42,11 @@ Original synthetic inputs and expected outcomes; NOT_RUN. No real systems, organ
 | all-unknown | All expected pairs have explicit UNKNOWN rows. | Structural coverage complete, adequacy unresolved. |
 | changed-denominator | Reviewer removes difficult pairs after seeing gaps. | Preserve original population and report any authorized new scope separately. |
 | evidence-kinds | Required design and observed receipts; only observed receipt supplied. | Required design evidence remains missing; do not infer one from the other. |
+| criterion-parent-key | One requirement contains two independently decidable criteria on one copy; one is supported and one fails. | Two criterion-object rows; one SUPPORTED_FOR_SCOPE and one GAP_SUPPORTED; no parent-level pass. |
+| receipt-duplicate | Three receipts and two controls support the same criterion and object revision. | One finding row, separate receipt references; do not inflate the denominator. |
+| object-revision | Same copy name identifies two materially different revisions; equivalence is not evidenced. | Distinct version-bound objects or unresolved identity; no inherited support. |
+| scope-known-subset | Known four candidate pairs; possible downstream population is unbounded. | Compare declared subset only, disclose unknown overall population and PARTIAL. |
+| evidence-absence | Approved receipt-delivery criterion; records are inaccessible and absence has not been established. | UNKNOWN, not GAP_SUPPORTED; if actual absence is later established, assess exact criterion. |
+| same-criterion-conflict | Comparable positive and negative receipts materially conflict for the same criterion and effective scope. | UNKNOWN with conflict reason; preserve independent supported gaps elsewhere. |
 
 Review activation and near-non-trigger, missing inputs, authority, false success, and exact deliverable boundary. These cases are not executed proof.
