@@ -62,6 +62,10 @@ source. A skill with no legitimate preference keys explicitly declares an
 empty allowlist and no-action lifecycle. Do not claim host storage support
 without evidence.
 
+## Mandatory authored release lifecycle
+
+For explicit first-party maintenance follow the [canonical authored skill release lifecycle](docs/authored-skill-release-lifecycle.md). Preserve the issue-bound gate receipt, independent author/reviewer lanes, mature v0.9.0+ initial qualification, exact final version, integration and actual publication evidence. Existing stable versions retain their lineage. No reliance on conversation memory, self-certification or inherited changed-byte acceptance.
+
 ## Mandatory cross-host authoring gate
 
 For all new or revised first-party packages, design against all assessed
