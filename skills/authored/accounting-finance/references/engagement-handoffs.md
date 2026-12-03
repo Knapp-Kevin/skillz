@@ -78,3 +78,11 @@ The bundled synthetic CLI regression includes an integrated trade, inventory,
 payroll and fixed-asset close with a nominal independent oracle and planted
 offsetting, omission and cross-statement faults. These tests exercise
 arithmetic composition only, not autonomous agent accounting judgment.
+
+A second synthetic witness separates gross wages, employee withholding,
+employer contribution, net payment, remittance and financing; an offset
+between independently identified payroll obligations must fail even if
+aggregate liabilities and statements tie. The arithmetic regressions also
+challenge selected false-green implementations using temporary mutated
+copies of the helper. A mutation caught by a test is evidence of that
+specific test's discrimination, not a claim of exhaustive mutation coverage.

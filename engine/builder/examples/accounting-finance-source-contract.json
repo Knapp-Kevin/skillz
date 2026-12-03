@@ -3,7 +3,7 @@
   "skill": "accounting-finance",
   "source_blobs": {
     "LICENSE": "ea84e9ee783e1abd4da4e4a65aaf7caffdb0c144",
-    "SKILL.md": "fbc7434ed037c769b3524b6ac9098ff1734e67e0",
+    "SKILL.md": "d6a45127f069e6f1f1dd9b5b2c34733fafa046ab",
     "components/close.md": "6939aa048c45db7e886d51f7ef8bb220099b78c8",
     "components/context.md": "3e27f0b8ce0d07758bdf13e1d37eda4439b1ea44",
     "components/controls.md": "f12afb8b367df7bff81db96333911d74906c3ace",
@@ -19,15 +19,15 @@
     "components/tax.md": "8c15939ab87c8746001fcb5ee05bf9e0cc3218ea",
     "components/treasury.md": "ce37a78637c95907b45e55cfb90ef0049580e9b6",
     "components/verification.md": "d5b38111eb3b53f5680f383560882170c524494b",
-    "examples/acceptance.md": "17bbbbd7b4b1e4dba13c45a572882db28d555cfa",
+    "examples/acceptance.md": "728feeb471cbeb0eaf43f745dfd95b91ad513520",
     "pack.json": "8eff4089fec8b6de4ce34a101d39a24f85e2cd98",
     "preferences/README.md": "34b4787dcb0ea6d2213067a427086efd1bd9fdb7",
-    "preferences/example.json": "2778b947c421d7d92fb3addddac62af73a9108d7",
-    "preferences/schema.json": "e7ff6710159112b09a23189b18bd4d6c54346c18",
+    "preferences/example.json": "b1b9033c5503cb1be1f779b3d156fb31b018956a",
+    "preferences/schema.json": "ee4609bb75fc29d5239111e36217e31ec3d6aef9",
     "references/advanced-financial-operations.md": "676894dcd4f3de40b1791fe4bdb4030dca7930c1",
     "references/arithmetic.md": "5ce998e3dfc9775c3544c90a94776862072f9c42",
     "references/assurance-investigations.md": "a8b64648a5dd587546d55e1adb2e984ae81d2e57",
-    "references/engagement-handoffs.md": "16a0fc7d83f3dd5720c78cfe04d9dd9566c01510",
+    "references/engagement-handoffs.md": "d79393735c9fa855e7edbeae5103cc0fd5996842",
     "references/management-advisory.md": "91b470672b4812418e14d0923ce6a5e73a5e92b1",
     "references/profile-and-routing.md": "d990947ff36f8c1706c3d687a96671887dbb57d8",
     "references/specialty-operations.md": "d127576136027ac8d58d84c46271a422c466d0c5",
@@ -37,7 +37,7 @@
     "references/tax-workpaper-contract.md": "d85add209da35ef8fb6b89f374a4820ece286c16",
     "references/technical-accounting.md": "2cf22a170b0f85f02c68f54a97ebd9cb5c86f7fa",
     "scripts/accounting_checks.py": "8d5a1be64892443776075852393c4f115e7d37a3",
-    "tests/test_accounting_checks.py": "09220059537ef2b34ba82711dfed0b8c703db901"
+    "tests/test_accounting_checks.py": "d13265372c1f271c5dac83e717efb07c79f85c29"
   },
   "cases": [
     {
@@ -744,6 +744,30 @@
       "anchor": "Record\nthe failed check, affected artifacts and actual evidence revision.",
       "setup": "Revenue corrected upward 10 with stale close and report.",
       "expected": "Affected account and statement checks fail; HOLD affected outputs and invalidate prior approval."
+    },
+    {
+      "id": "integrated-payroll-obligations",
+      "kind": "outcome",
+      "source": "references/engagement-handoffs.md",
+      "anchor": "A second synthetic witness separates gross wages",
+      "setup": "Opening cash/equity 500, gross wages 100, withholding 20, employer contribution 10, net pay 80, remittance 15, borrowing 50.",
+      "expected": "Cash 455, withholding 5, employer due 10, debt 50, equity 390, profit -110, next payment 65 leaves 390."
+    },
+    {
+      "id": "integrated-payroll-offset",
+      "kind": "false-green",
+      "source": "references/engagement-handoffs.md",
+      "anchor": "between independently identified payroll obligations must fail even if",
+      "setup": "Shift five of employee withholding to employer liability while total liabilities still tie.",
+      "expected": "Separate obligation rollforwards fail with +5 and -5; aggregate tie cannot establish reconciliation."
+    },
+    {
+      "id": "targeted-arithmetic-mutation-challenge",
+      "kind": "false-green",
+      "source": "references/engagement-handoffs.md",
+      "anchor": "specific test's discrimination, not a claim of exhaustive mutation coverage.",
+      "setup": "Replace one exact helper expression at a time with an aggregate, omitted tie, missing-side default, timing or rounding defect.",
+      "expected": "Each original selected regression passes; each temporary mutant is rejected by an assertion, not crash. No exhaustive or agent-behavior claim."
     }
   ]
 }
