@@ -7,9 +7,11 @@ from datetime import date
 import json
 from pathlib import Path
 import re
+import stat
 import sys
 
 MAX_SIZE = 1024 * 1024
+MAX_JSON_DEPTH = 64
 MAX_SOURCES = 200
 MAX_CLAIMS = 50
 MAX_REFS = 100
@@ -73,6 +75,30 @@ def nonfinite(value: str) -> object:
     raise InvalidInput("nonfinite JSON value")
 
 
+def check_json_depth(text: str) -> None:
+    """Bound nesting before JSON decoding; ignore escaped string content."""
+    depth = 0
+    quoted = False
+    escaped = False
+    for char in text:
+        if quoted:
+            if escaped:
+                escaped = False
+            elif char == "\\":
+                escaped = True
+            elif char == '"':
+                quoted = False
+        elif char == '"':
+            quoted = True
+        elif char in "[{":
+            depth += 1
+            check(depth <= MAX_JSON_DEPTH, "JSON nesting exceeds 64")
+        elif char in "]}":
+            depth -= 1
+            check(depth >= 0, "malformed JSON nesting")
+    # The decoder remains responsible for complete JSON grammar.
+
+
 def validate(doc: object) -> tuple[dict, dict, date]:
     root = fields(doc, {"schema_version", "reviewed_on", "sources", "claims"}, "input", {"schema_version", "reviewed_on", "sources", "claims"})
     check(type(root["schema_version"]) is int and root["schema_version"] == 1, "schema_version: expected 1")
@@ -102,10 +128,11 @@ def validate(doc: object) -> tuple[dict, dict, date]:
         if parents:
             check(src["origin_id"] is None, "derived source cannot claim a new independent root")
         else:
-            ident(src["origin_id"], "root origin_id")
+            if src["lineage_complete"] or src["origin_id"] is not None:
+                ident(src["origin_id"], "root origin_id")
         sources[sid] = {**src, "publication_date_parsed": publication, "start_parsed": start, "end_parsed": end, "parents": parents}
     for sid, src in sources.items():
-        check(all(p in sources for p in src["parents"]), f"source {sid}: missing upstream source")
+        check(all(p in sources for p in src["parents"]), "missing upstream source")
     # Reject any lineage cycle instead of manufacturing a root.
     traversing, completed = set(), set()
     def visit(sid: str) -> None:
@@ -135,7 +162,7 @@ def validate(doc: object) -> tuple[dict, dict, date]:
         check(isinstance(ev, list) and len(ev) <= MAX_REFS, "claim evidence: bounded list required")
         seen = set()
         for j, observation in enumerate(ev):
-            fields(observation, {"source_id", "stance", "locator_ref"}, f"claim {cid} evidence {j}", {"source_id", "stance", "locator_ref"})
+            fields(observation, {"source_id", "stance", "locator_ref"}, f"claim evidence {j}", {"source_id", "stance", "locator_ref"})
             sid = ident(observation["source_id"], "evidence source_id")
             check(sid in sources, "evidence points to unknown source")
             check(observation["stance"] in ("SUPPORT", "REFUTE", "CONTEXT"), "evidence stance invalid")
@@ -155,7 +182,8 @@ def audit(doc: object) -> dict:
             return root_cache[sid]
         src = sources[sid]
         if not src["parents"]:
-            result = ({src["origin_id"]}, src["lineage_complete"])
+            result = ({src["origin_id"]} if src["origin_id"] is not None else set(),
+                      src["lineage_complete"])
         else:
             upstream = [roots(pid) for pid in src["parents"]]
             result = (set().union(*(r for r, _ in upstream)), src["lineage_complete"] and all(ok for _, ok in upstream))
@@ -257,15 +285,23 @@ def main(argv: list[str] | None = None) -> int:
         source = args.input.absolute()
         if any(part.is_symlink() for part in (source, *source.parents)):
             raise InvalidInput("symlinked input path or ancestor")
-        if source.stat().st_size > MAX_SIZE:
+        info = source.stat()
+        if not stat.S_ISREG(info.st_mode):
+            raise InvalidInput("input must be a regular file")
+        if info.st_size > MAX_SIZE:
             raise InvalidInput("input exceeds 1MiB")
-        with source.open("r", encoding="utf-8") as file:
-            doc = json.load(file, object_pairs_hook=pairs, parse_constant=nonfinite)
+        with source.open("rb") as file:
+            raw = file.read(MAX_SIZE + 1)
+        if len(raw) > MAX_SIZE:
+            raise InvalidInput("input exceeds 1MiB")
+        text = raw.decode("utf-8")
+        check_json_depth(text)
+        doc = json.loads(text, object_pairs_hook=pairs, parse_constant=nonfinite)
         result = audit(doc)
     except InvalidInput as err:
         print("INVALID_INPUT: " + str(err), file=sys.stderr)
         return 2
-    except (OSError, UnicodeError, ValueError):
+    except (OSError, UnicodeError, ValueError, RecursionError):
         print("INVALID_INPUT: unable to read or parse supplied file", file=sys.stderr)
         return 2
     print(json.dumps(result, indent=2, ensure_ascii=True))
