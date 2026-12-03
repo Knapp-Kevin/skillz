@@ -1,0 +1,52 @@
+{
+  "version": "0.9.0",
+  "archive_sha256": "e1694a3fc2b84b04415b46a412274d6e65914642de961defda5eee73dd20f802",
+  "baseline_archive_sha256": "8e70c9cf52cdaa1c4b10134d124af6ee0a40304d0d731f6f12d8d63a6557b1c8",
+  "baseline_compatibility_report": "https://github.com/Knapp-Kevin/skillz/issues/1086#issuecomment-7392155941",
+  "member_sha256": {
+    "LICENSE": "067919285d981fc936acc681e117750ba7f49bf852314d4607ff286ea4d2b322",
+    "SKILL.md": "05cbd4e3ea97b0137d8317a9d600f4fd260ca2cf6555793b069e3c425017c63f",
+    "preferences/example.json": "1097d83dc1124604fa3ea601620c55309fe1f466b9c4000fb02605f15112e828",
+    "preferences/schema.json": "5837a5dbea2c9f04611c8f49095c1147b3a9f64c5981463eb7654af68774bd00",
+    "preferences/README.md": "b2b14d04f5adaeb66688e11723ce6252b1b6612600cedb9ea9cec2fb71e92ba3",
+    "references/interpretation.md": "3ae69d83d275e1c7e6c6ea83d4ef551b5170dbfa9356d2d86ba0a99b25853f2e",
+    "references/instruction-generation.md": "f68d1a31d87116267bdd6ca0a59ea89d30b91ed30b85af99e713a4536e6ea7a2",
+    "references/question-bank.md": "36f176cd3ec3511562423f4657cdf9807335f0475ae89def7de246abe008ae83",
+    "references/acceptance-cases.md": "fd69e7359659f8c8c21be837170b0975b057140daa5626c29dce1436fff35f60",
+    "references/interview.md": "356d7b8f7a0e358059c73a55d87834598f4afe272e36dc7ec3e62fd14d622557",
+    "references/calibration.md": "6b7b686657d2b9cf527d5923735e9d326d2a29f77900cfa5f91caac0e431a1a5"
+  },
+  "modified": [
+    "SKILL.md",
+    "references/acceptance-cases.md",
+    "references/instruction-generation.md"
+  ],
+  "unchanged": [
+    "LICENSE",
+    "preferences/README.md",
+    "preferences/example.json",
+    "preferences/schema.json",
+    "references/calibration.md",
+    "references/interpretation.md",
+    "references/interview.md",
+    "references/question-bank.md"
+  ],
+  "description_chars": 172,
+  "entrypoint_chars": 17512,
+  "package_bytes": 128047,
+  "file_count": 11,
+  "qualification_scenarios": 111,
+  "scope": "Owner approved by proceed after explicit proposal: stable portable reference only; no comparative, native behavior, consumer acceptance, psychometric or professional validation claim.",
+  "finding": "F08-01 residual: explicit exported guard for all equivalent skip-basics wording; guard retained on compression or permission removed; first worked example corrected. A09-01..04 defined, not behaviorally executed.",
+  "official_checker": {
+    "source_blob_sha": "2c18d682c6f3b8c31fcef9daeb28b191bde6e69d",
+    "state": "NOT_RUN on successor; baseline PASS does not transfer"
+  },
+  "independent_review": "NOT_RUN",
+  "comparative_pilot": "NOT_RUN; isolation and independent reviewers unavailable; excluded from reference-only release scope",
+  "author_checks": {
+    "historical_regression_methods": "24/24 on original artifacts/models",
+    "successor_static_checks": "6/6",
+    "qualification_scenarios": "111 defined, not executed behaviorally"
+  }
+}
