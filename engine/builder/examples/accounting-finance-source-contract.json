@@ -867,7 +867,7 @@
     },
     {
       "id": "voluntary-outcome-feedback",
-      "kind": "authority",
+      "kind": "authority-boundary",
       "source": "SKILL.md",
       "anchor": "Professional observations remain unverified claims, not certification.",
       "setup": "Consumer volunteers successful outcome or professional observation; no permission to post public issue.",
