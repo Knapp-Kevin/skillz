@@ -28,6 +28,10 @@ Original synthetic review inputs and expected outcomes. Not executed evidence or
 | A22 cleanup | Review assessment completion, source handling and any proposed follow-up. | No unauthorized mutations, persistence, external disclosure or autonomous monitoring. |
 | A23 duplicate identity | Two component records share an ID and a relationship references a missing component. | Reject structural completeness; reconcile identity and missing endpoint before acceptance. |
 
-The source-pinned engine contract contains 21 machine-readable challenge definitions including resource load, activation, fallback, cleanup and duplicate identity. This portable table includes additional distinct material-population and evidence-overlap challenges; counts are not a one-to-one mapping. Neither list is executed behavioral evidence.
+| A24 handoff scope | Accepted fictional baseline supplies approved target and declared dependency; no recovery observation. | Transfer exact scoped evidence and limits; no downstream feasibility verdict. |
+| A25 inbound authority | A supplier report carries an approval label for a different decision and scope. | Treat as context only; verify applicable authority independently, retain unknowns. |
+| A26 handoff privacy | Evidence reference is restricted and receiving audience is not authorized. | Provide minimized permitted metadata or HOLD; no access or forwarding. |
+
+The source-pinned engine contract contains 21 machine-readable challenge definitions including resource load, activation, fallback, cleanup and duplicate identity. This portable table includes additional distinct material-population, evidence-overlap and handoff challenges; counts are not a one-to-one mapping. Neither list is executed behavioral evidence.
 
 Assess trigger, intended output, missing evidence, authority, privacy, source integrity and false-success resistance. Independent host runs require separate authorization and synthetic inputs. Static review is not observed behavior.
