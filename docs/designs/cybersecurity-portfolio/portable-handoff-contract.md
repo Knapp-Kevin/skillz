@@ -20,8 +20,8 @@ For each package, inspect its existing local decision, input, output, authority 
 
 | Lane | Source decision retained | Example requested downstream decision (not automatic) | Status |
 | --- | --- | --- | --- |
-| C1 | Scoped business criticality/dependency baseline | C2 feasibility against approved target | Static local contract reconciled at 95bb6f0; seven checks passed, exact successor CI requires qualification |
-| C2 | Scenario/target feasibility | C1 review business dependency assumptions, not change criticality | Static local contract reconciled at d1286d8; eight checks passed, helper bytes unchanged |
+| C1 | Scoped business criticality/dependency baseline | C2 feasibility against approved target | Static local contract successor f6df9ead; explicit receiver-record separation and read-only boundary, 7/7 blob pins and 21/21 original anchors preserved; 27 planned cases NOT_RUN; exact CI required |
+| C2 | Scenario/target feasibility | C1 review business dependency assumptions, not change criticality | Static local contract successor cb57305b; explicit receiver-record separation, helper/test bytes unchanged; 26 planned cases NOT_RUN |
 | C3 | Baseline claim comparison and report scope | C4 assess protection of changed object | Static local contract reconciled at b18000e6; nine readback predicates passed, helper/test unchanged; 35 planned cases NOT_RUN |
 | C4 | Version-bound criterion-object finding | C5 verify specific reported technical condition | Static local contract reconciled at 18929497; nine readback predicates passed, helper/test unchanged; 49 planned cases NOT_RUN |
 | C5 | Condition-instance disposition and independent residual axes | C4 assess affected protection criterion | Static local contract reconciled at 0d864c9a; nine readback predicates passed, manual checklist unchanged; 58 planned cases NOT_RUN |

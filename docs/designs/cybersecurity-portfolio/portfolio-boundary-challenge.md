@@ -47,3 +47,49 @@ Selected exact entrypoint scope inspected: privilege-exposure-mapper a1c669e5a1b
 - OPEN: independent original-development disposition for all candidates; no market uniqueness or proven behavior claim.
 
 The first-pass routing matrix supports distinct intended decision objects, not proof that agents activate or adhere correctly. Keep all 28 behavioral collision cases NOT_RUN, alongside the 392 portable planned package cases (not additive without overlap analysis). No scope expansion to execution, no new delivery process, no merge/publication. Resume with the portable handoff contract and individual package conformance review. No behavioral or independent acceptance implied by static repairs.
+
+## Second author-side static pass: post-handoff reconciliation (2026-12-03)
+
+Reviewed the eight exact package entrypoints, local registers and acceptance definitions against the portable contract and the original 28 collision cases. This is author-side design review only, not executed activation, semantic behavior, independent acceptance or comparative originality. Source and receiver decisions remain namespaced; applicable evidence may be reused only after identity, scope, time, criterion, provenance, audience and authority reconciliation. No automatic status translation, source overwrite, execution, forwarding or sibling dependency.
+
+### Exact successor corrections
+
+- FIXED: C1 and C2 lacked an explicit separate receiver-decision record and no-overwrite requirement found in C3–C8. Their local registers now require the receiving disposition, accepted evidence, unresolved differences, owner and next verification independently. Each adds one fictional acceptance case; original cases retained. C1 also clarifies its read-only assessment boundary and separate operational execution task. C1 successor `f6df9eada03131b9c7369717ed46c20734561fd1`, package tree `b428dde809176b1c2d097809217a92a83cadbc9d`: all seven source blob pins, 21 unchanged source anchors, provenance/verification and authored index pins reconciled. C2 successor `cb57305b95ca97ac0f7e1663308ceff1045b47d8`, package tree `af85b1e5764e101aeb2bf2351523b1770e18264e`: two files changed, unchanged arithmetic helper/tests. Neither successor has behavioral evidence inherited from its predecessor.
+- The first-pass rows and findings above are historical, not current package identity claims. C3–C8 local handoff conformance has since completed. C8's comparative admission remains HOLD.
+
+### Bidirectional decision boundary review
+
+Each pair is a static routing determination: the evidence that can flow in each direction and the inference that must not follow. All 28 retain separate decision objects after the above corrections. Behavioral execution remains NOT_RUN for every row; these are not test receipts.
+
+| Pair (A/B) | A to B: permitted evidence / prohibited inference | B to A: permitted evidence / prohibited inference | Static routing | Behavior |
+| --- | --- | --- | --- | --- |
+| C1/C2 | Approved target and essential dependencies, not measured feasibility. | Scenario shortfall and constraints, not a revised criticality tier or target. | DISTINCT | NOT_RUN |
+| C1/C3 | Approved baseline and population, not proof of current observation. | Comparable changes or unobserved claims, not owner approval or automatic removal. | DISTINCT | NOT_RUN |
+| C1/C4 | Approved direct protection obligations and scoped objects, not control effectiveness. | Criterion-object gaps, not classification or revised essentiality. | DISTINCT | NOT_RUN |
+| C1/C5 | Business impact and instance relevance, not vulnerability or priority verdict. | Verified condition or correction, not criticality or risk ranking. | DISTINCT | NOT_RUN |
+| C1/C6 | Documented reliance and essential outcome, not supplier assurance. | Scoped dependency-obligation evidence, not essentiality or procurement approval. | DISTINCT | NOT_RUN |
+| C1/C7 | Accountable roles and business dependencies, not current delegation. | Scenario authority/coordination evidence, not business criticality approval. | DISTINCT | NOT_RUN |
+| C1/C8 | Essential workflow and dependencies, not tool permission or enforcement. | Bound invariant evidence and effect limits, not essentiality or owner approval. | DISTINCT | NOT_RUN |
+| C2/C3 | Recovery observations may be comparable claim evidence, not baseline revision. | Changed dependency/observation coverage, not measured recovery. | DISTINCT | NOT_RUN |
+| C2/C4 | Recovery and integrity observations only where applicable, not protection adequacy. | Protection gaps and safe-state constraints, not elapsed recovery feasibility. | DISTINCT | NOT_RUN |
+| C2/C5 | Measured capacity shortfall, not proof that a correction failed. | Exact condition retest and regression evidence, not recovery target attainment. | DISTINCT | NOT_RUN |
+| C2/C6 | Observed shortfall, not automatic supplier nonfulfillment. | Commitment or scoped operating evidence, not achievable service recovery. | DISTINCT | NOT_RUN |
+| C2/C7 | Measured recovery evidence for the approved scenario, not organizational decision readiness. | Rehearsed decision and delegation evidence, not functional service restoration. | DISTINCT | NOT_RUN |
+| C2/C8 | Recovery observations and unknown prerequisites, not agent authority/enforcement. | Bound execution/effect evidence, not recovery feasibility or permission to retry. | DISTINCT | NOT_RUN |
+| C3/C4 | Observed change and claim population, not data-protection adequacy. | Exact control receipt if comparable, not unchanged baseline or baseline approval. | DISTINCT | NOT_RUN |
+| C3/C5 | Source loss or scope difference, not technical removal or remediation. | Condition-specific current observation, not a complete current baseline. | DISTINCT | NOT_RUN |
+| C3/C6 | Observed region or dependency change, not supplier reapproval. | Scoped supplier change receipt, not evidence of all current baseline claims. | DISTINCT | NOT_RUN |
+| C3/C7 | Observed role changes, not current delegation or acknowledgement. | Current authority/role evidence if comparable, not approval of baseline revision. | DISTINCT | NOT_RUN |
+| C3/C8 | Tool/trace change and coverage, not invariant enforcement. | Workflow observation/effect receipt, not inventory completeness or absence from silence. | DISTINCT | NOT_RUN |
+| C4/C5 | Exact applicable protection gap, not local exploitability or correction. | Condition-specific evidence, not protection pass across required evidence kinds. | DISTINCT | NOT_RUN |
+| C4/C6 | Data-copy criterion gap, not supplier failure absent exact responsibility. | Supplier report scope and obligation, not copy-level protection effectiveness. | DISTINCT | NOT_RUN |
+| C4/C7 | Retention/hold conflict and applicable requirement, not operational custody or authority. | Authorized decision/custody readiness evidence, not disposal, classification or permission to purge. | DISTINCT | NOT_RUN |
+| C4/C8 | Applicable handling criterion and observed flow, not agent enforcement or action approval. | Bound influence/dispatch/effect evidence, not classification, lifecycle adequacy or unknown-effect erasure. | DISTINCT | NOT_RUN |
+| C5/C6 | Local technical presence/correction, not supplier contractual nonfulfillment. | Product-specific assertion or obligation, not active local correction. | DISTINCT | NOT_RUN |
+| C5/C7 | Condition-specific evidence for a rehearsal, not actual incident declaration. | Scenario decision/rehearsal observations, not verified technical remediation. | DISTINCT | NOT_RUN |
+| C5/C8 | Exact historical correction and current condition evidence, not every workflow invariant. | Current boundary observation if applicable, not original condition or independent retest by itself. | DISTINCT | NOT_RUN |
+| C6/C7 | Notification commitment and delivery evidence, not internal delegation or actual notice. | Organizational readiness finding, not supplier nonfulfillment or legal interpretation. | DISTINCT | NOT_RUN |
+| C6/C8 | Scoped assurance/attestation and limitations, not workflow enforcement or permission. | Exact deployment or effect observation, not supplier fulfillment without obligation mapping. | DISTINCT | NOT_RUN |
+| C7/C8 | Current organizational delegation or rehearsal gap, not action-specific permission or runtime bypass. | Scoped enforcement and uncertain effects, not actual incident, evidence custody or organizational readiness. | DISTINCT | NOT_RUN |
+
+Exact reviewed package identities and case counts are recorded in [candidate-index.md](candidate-index.md). 28/28 static routing pairs, 56 directional boundaries; no additional scope collision found in this bounded pass after the two local corrections. 427 planned package cases, none executed as behavioral qualification. The pairwise cases overlap with package challenges and are not added to that total. Independent review, comparative disposition, native activation/behavior and canonical delivery remain outstanding. No merge or publication.
