@@ -6,7 +6,7 @@ metadata:
   author: Skillz Maintainers
   category: Agent & MCP Development
   display-name: Skill Trial Evidence Auditor
-  version: 0.7.0
+  version: 0.9.0
   license: MIT
 ---
 
@@ -67,6 +67,10 @@ The optional offline `scripts/audit_design.py` compares the separately pinned de
 For a fixed, independently sampled paired binary outcome design, freeze a separate analysis plan before executing trials. Use [statistical assurance](references/statistical-assurance.md) and optional `scripts/audit_statistics.py`. It reruns advanced design checks, retains full assigned-population missingness bounds, and reports matched outcome counts, exact paired difference and discordant-pair test plus conservative simultaneous marginal-binomial confidence limits. No independence or authenticity is proven by a flag. Withhold conditional inference for any design hold, unknown outcome, repeated case/task/family or mixed configuration cohort. An interval lower bound must meet the predeclared material improvement threshold, not merely exclude zero. No claim of observed generalizable benefit.
 
 Report assigned and submitted-attempt resources separately: coverage, known sums, complete totals, median, p95, paired deltas and cost per known successful outcome only under complete evidence. Unknown telemetry is not zero; no pooling across currencies or inference from tokens to money. Resource summaries are descriptive even when design holds; no favorable cost claim from omitted attempts. Without Python report calculations NOT_RUN and retain the explicit evidence gap.
+
+## Cohort and longitudinal evidence continuity
+
+Use [cohort continuity](references/cohort-continuity.md) and optional `scripts/audit_cohorts.py` for a pinned collection of separately validated trial cohorts. Keep host/model/settings and currency strata separate; never pool or rank causal effects across them. Bind each epoch to its planned predecessor, design and analysis; retain failed, missing and interrupted epochs. A newer incomplete epoch cannot inherit a prior favorable verdict. Report comparable historical differences descriptively only, not a version effect. Reject reused run or receipt identities across cohorts. Recover from independently verified checkpoints and actual attempt records, never replay a run from an ambiguous state. No autonomous resumption, storage or execution. If the checker or tests are unavailable, reconcile manually and report calculations NOT_RUN.
 
 ## Delivery contract
 

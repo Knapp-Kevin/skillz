@@ -11,3 +11,5 @@ Version 0.3 adds [assignment and estimand design](references/assignment-design.m
 Version 0.5 adds the [advanced design and observation contract](references/advanced-design.md), optional offline [design checker](scripts/audit_design.py), and independent synthetic regressions. Historical schema-1 receipts remain supported by audit_trials.py; they cannot substitute for advanced design evidence.
 
 Version 0.7 adds [statistical assurance](references/statistical-assurance.md) and the optional [statistical checker](scripts/audit_statistics.py), which uses the same advanced design and observations plus a separately pinned analysis plan. It provides conditional calculations and descriptive resource accounting, not authenticated or observed agent performance.
+
+Version 0.9 adds [cohort and longitudinal continuity](references/cohort-continuity.md) and the optional [cohort checker](scripts/audit_cohorts.py). It reconciles separately pinned cohort designs and observations without pooling or authenticating effects.

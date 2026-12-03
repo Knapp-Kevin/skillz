@@ -43,3 +43,10 @@ Only record external `HOST_EXECUTED` results when the host actually ran tasks wi
 - All pairs concordant, or zero baseline passes: finite exact interval; relative ratio undefined when denominator zero.
 - Repeated family/task/case or mixed configurations, unknown grades or protected failure: no conditional confidence or significance claim; keep assigned bounds and resource coverage.
 - Omitted resource records or retries: no complete assigned savings claim; disclose attempted spend separately and do not treat missing telemetry as zero.
+
+## Cohort continuity falsification
+
+- Old cohort has a favorable signal, current successor is missing or interrupted: current evidence HOLD, no fallback to history.
+- Two host/model or currency strata give conflicting signals: report both separately; no pooled effect or causal ranking.
+- Reuse an attempt or receipt under a different cohort, change frozen analysis, omit a planned cohort or substitute a historical receipt: HOLD or invalid input; no new evidence claim.
+- Compare same task frame across skill versions: descriptive differences only, no inferred effect attributable to the version. Drift in task/oracle, configuration or rubric prevents like-for-like descriptive comparison.
