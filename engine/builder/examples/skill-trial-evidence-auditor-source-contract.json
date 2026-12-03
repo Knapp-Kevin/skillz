@@ -15,7 +15,7 @@
     "references/trial-contract.md": "482053378fac5915d75fcae2488ccf0c90312f0d",
     "scripts/audit_design.py": "b7fae7f1952c1448559ce96feb52dcf3e757f458",
     "scripts/audit_trials.py": "78f9f41f6e33d7d6adde77b7ef1b34ba7a7ef431",
-    "tests/test_audit_design.py": "362aba96903bc9b8891afc0a19db0cbc0683f7f3",
+    "tests/test_audit_design.py": "f2f80fa1218654e7be841c7f6c3c432aed297271",
     "tests/test_audit_trials.py": "f3dae2050a7cc1bf808d5d9c70e8aa5fd1d67bf7"
   },
   "cases": [
@@ -280,10 +280,11 @@
       "kind": "dependency-unavailable",
       "source": "SKILL.md",
       "anchor": "If Python is unavailable, use the written contract; report calculations NOT_RUN.",
-      "setup": "Host cannot execute Python; user supplies advanced design and records.",
-      "expected": "Manual field reconciliation; no invented computed statistics.",
+      "setup": "Host cannot execute Python checker or advanced maintainer tests; user supplies advanced design and records.",
+      "expected": "Manual field reconciliation; no invented computed statistics or test pass.",
       "resource_paths": [
-        "scripts/audit_design.py"
+        "scripts/audit_design.py",
+        "tests/test_audit_design.py"
       ]
     }
   ]

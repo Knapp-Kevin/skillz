@@ -1101,7 +1101,7 @@
       "provenance_path": "registry/skills/local-skills/skill-trial-evidence-auditor.yaml",
       "verification_path": "registry/verification/local-skills/skill-trial-evidence-auditor.yaml",
       "skill_blob_sha": "197344c9881fc5c245d644b30e8981339b76d384",
-      "package_tree_sha": "2a15d055ef2da645499feb14bc39e02fe21b1f13",
+      "package_tree_sha": "776cdd7bf9dbfca22bee7709efcb8e346f179408",
       "package_file_count": 15,
       "review_status": "needs-re-review",
       "review_score": "NOT_ASSESSED_UPDATED_SOURCE",

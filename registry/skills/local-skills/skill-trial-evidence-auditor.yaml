@@ -21,7 +21,7 @@ review_status: needs-re-review
 dependency_status: standalone-optional-python-stdlib
 dependencies: "15-file self-contained package; optional offline Python 3.10+ standard-library checkers; no external runner or storage dependency."
 content_blob_sha: 197344c9881fc5c245d644b30e8981339b76d384
-complete_package_tree_sha: 2a15d055ef2da645499feb14bc39e02fe21b1f13
+complete_package_tree_sha: 776cdd7bf9dbfca22bee7709efcb8e346f179408
 import_eligibility: review-required
 source_rights: "New independent MIT instructions, original Python checker and synthetic fixtures; no third-party candidate code or wording imported"
 rationale: "P0 #1052; v0.3.0 frozen-roster gate qualified in #1053. v0.5.0 adds advanced protocol, attempt and outcome evidence comparison without authenticating execution or inferring an effect."

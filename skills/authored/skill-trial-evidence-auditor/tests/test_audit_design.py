@@ -262,7 +262,7 @@ class DesignTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as td:
             plan,receipt=Path(td)/"plan.json",Path(td)/"observations.json"
             plan.write_bytes(raw);receipt.write_text(json.dumps(d),encoding="utf8")
-            cmd=[sys.executable,str(HERE/"scripts"/"audit_design.py"),"--design",str(plan),
+            cmd=[sys.executable,"-B",str(HERE/"scripts"/"audit_design.py"),"--design",str(plan),
                  "--design-sha256",pin,"--input",str(receipt)]
             x=subprocess.run(cmd,capture_output=True,text=True,timeout=5)
             self.assertEqual(x.returncode,0,x.stderr)
