@@ -14,10 +14,12 @@ import json
 from pathlib import Path
 import re
 import sys
+import stat
 
 MAX_BYTES = 1_048_576
 MAX_TOOLS = 256
 MAX_PAGES = 64
+MAX_JSON_DEPTH = 64
 SKEW_SECONDS = 300
 STAGES = ("backend_registry", "mcp_list", "host_visible")
 NAME = re.compile(r"^[A-Za-z0-9_][A-Za-z0-9_.:/-]{0,127}$")
@@ -65,15 +67,45 @@ def no_duplicates(pairs):
     return result
 
 
+def check_json_depth(text):
+    """Bound container nesting before decoding; quoted delimiters are inert."""
+    depth = 0
+    quoted = escaped = False
+    for char in text:
+        if quoted:
+            if escaped:
+                escaped = False
+            elif char == "\\":
+                escaped = True
+            elif char == '"':
+                quoted = False
+        elif char == '"':
+            quoted = True
+        elif char in "[{":
+            depth += 1
+            require(depth <= MAX_JSON_DEPTH, "JSON nesting exceeds local bound")
+        elif char in "]}":
+            depth -= 1
+            require(depth >= 0, "invalid JSON nesting")
+
+
 def load(path):
     path = Path(path).absolute()
-    require(path.is_file() and not any(p.is_symlink() for p in (path, *path.parents)),
+    # Lexical preflight is not race-proof; use a host-enforced stable snapshot.
+    require(not any(p.is_symlink() for p in (path, *path.parents)),
             "missing or symlinked input")
-    require(path.stat().st_size <= MAX_BYTES, "input exceeds one MiB")
+    try:
+        info = path.stat()
+    except OSError as err:
+        raise EvidenceHold("missing or unreadable input") from err
+    require(stat.S_ISREG(info.st_mode), "input must be a regular file")
+    require(info.st_size <= MAX_BYTES, "input exceeds one MiB")
     with path.open("rb") as stream:
         raw = stream.read(MAX_BYTES + 1)
         require(len(raw) <= MAX_BYTES, "input exceeds one MiB")
-        return json.loads(raw.decode("utf-8"), object_pairs_hook=no_duplicates,
+        text = raw.decode("utf-8")
+        check_json_depth(text)
+        return json.loads(text, object_pairs_hook=no_duplicates,
                          parse_constant=lambda _: (_ for _ in ()).throw(
                              EvidenceHold("nonfinite JSON value")))
 
@@ -89,7 +121,7 @@ def tool_map(tools):
         require(isinstance(tool["inputSchema"], dict),
                 "inputSchema must be a JSON object")
         output = tool.get("outputSchema")
-        require(output is None or isinstance(output, dict),
+        require("outputSchema" not in tool or isinstance(output, dict),
                 "outputSchema must be JSON object or absent")
         payload = {"inputSchema": tool["inputSchema"],
                    "outputSchema": output}
@@ -129,7 +161,7 @@ def mcp_pages(pages, modern):
                 "MCP pagination cursor chain mismatch at page " + str(i + 1))
         token = page["next_cursor"]
         require(token is None or
-                (isinstance(token, str) and 0 < len(token) <= 256),
+                (isinstance(token, str) and len(token) <= 256),
                 "invalid MCP next cursor")
         if modern:
             require("ttlMs" in page and "cacheScope" in page,
@@ -156,9 +188,8 @@ def mcp_pages(pages, modern):
             require(cursor is not None, "extra page after terminal MCP page")
     if cursor is not None:
         incomplete = True
-    require(len(set(scopes)) <= 1, "MCP page cacheScope drift")
-    return tool_map(all_tools), incomplete, (
-        scopes[0] if scopes else None)
+    # Mixed per-page scopes are not automatically a wire-protocol violation.
+    return tool_map(all_tools), incomplete, set(scopes)
 
 
 def diff(left, right, boundary):
@@ -183,7 +214,8 @@ def audit(data):
     require(type(data["schema_version"]) is int and data["schema_version"] == 1,
             "unsupported bundle schema")
     protocol = data["protocol_revision"]
-    require(protocol in PROTOCOLS, "unsupported protocol revision")
+    require(isinstance(protocol, str) and protocol in PROTOCOLS,
+            "unsupported protocol revision")
     revision = identifier(data["source_revision"], "revision", 128)
     context = identifier(data["context_tag"], "context", 128)
     observed = data["stages"]
@@ -211,11 +243,13 @@ def audit(data):
         if not context_match:
             reasons.append("AUTH_CONTEXT_DIFFERENCE:" + stage)
         if stage == "mcp_list":
-            mapping, unfinished, cache_scope = mcp_pages(
+            mapping, unfinished, cache_scopes = mcp_pages(
                 evidence["pages"], protocol == "2026-07-28")
             if unfinished:
                 reasons.append("INCOMPLETE_MCP_PAGINATION")
-            if cache_scope == "public":
+            if len(cache_scopes) > 1:
+                reasons.append("MIXED_PAGE_CACHE_SCOPES")
+            if "public" in cache_scopes:
                 advisories.append("REVIEW_PUBLIC_CACHE_SCOPE_FOR_AUTH_DEPENDENCE")
             complete[stage] = evidence["complete"] and not unfinished
         else:

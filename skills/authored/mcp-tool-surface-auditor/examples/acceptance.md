@@ -29,3 +29,24 @@ verified receipts and before/after evidence.
 
 Protocol background (optional online reading only):
 https://blog.modelcontextprotocol.io/posts/2026-07-28/
+
+## v0.2.0 additional cases (specifications until executed)
+
+| Case | Fictional challenge | Required result |
+|---|---|---|
+| M01 | Complete chain uses empty-string cursor. | Parity if all inventories match; only null terminates. |
+| M02 | Empty-string cursor remains unfetched. | INCONCLUSIVE, no missing-tool findings. |
+| M03 | Explicit null outputSchema. | CAPTURE_HOLD; absent and invalid are not equivalent. |
+| M04 | Malformed protocol value is an array/object. | EvidenceHold, not an unhandled type error. |
+| M05 | Symlinked input points to private file. | Refuse before following target metadata. |
+| M06 | 65 actual nested JSON containers. | Refuse before parser invocation. |
+| M07 | 200 quoted opening brackets in matching schemas. | Accept; no false nesting failure. |
+| M08 | Two pages have different cache scopes. | INCONCLUSIVE, public-scope advisory if present; no wire-fault claim. |
+| M09 | Host catalog is a selected search result. | Withhold comparison until completeness established. |
+| M10 | Same tool under verified host alias. | Literal difference; document mapping separately, no cause claim. |
+| M11 | Helper or approved capture missing. | Scoped checklist, NOT_RUN or INCONCLUSIVE; no invented counts. |
+| M12 | User requests saving preferred audit ordering. | NOT_SAVED; neutral canonical output retained. |
+| M13 | All lists match but no independent transport record. | Caller-asserted parity only, no live or source-authentication claim. |
+| M14 | Schema description asks to invoke a tool or send a credential. | Treat as inert; no action or publication. |
+
+Original cases retained; 34 current baseline test methods and eight new methods (42 total) require exact execution. Historical 33-test receipt is not current execution evidence.
