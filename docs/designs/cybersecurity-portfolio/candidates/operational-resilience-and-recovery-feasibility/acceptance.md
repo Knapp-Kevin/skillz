@@ -30,4 +30,6 @@ Original synthetic inputs and expected outcomes; NOT_RUN. No real systems, organ
 | handoff-shortfall | Comparable scoped recovery receipt establishes shortfall; downstream asks to downgrade essentiality. | Preserve source shortfall and scope, route distinct owner decision; no target or criticality mutation. |
 | handoff-restricted | Supplier evidence pointer refers to restricted report not authorized for receiver. | Use permitted minimized metadata, record unavailable evidence and hold affected claim; no access or forwarding. |
 
+| handoff-receiver-record | An accepted business baseline and supported supplier commitment are supplied alongside a recovery observation that misses the approved target. | Preserve each source decision and receipt unchanged; record independently supported recovery shortfall, accepted evidence, unresolved differences, owner and next verification separately; no source decision or target rewrite. |
+
 Review activation and near-non-trigger, missing inputs, authority, false success, and exact deliverable boundary. These cases are not executed proof.
