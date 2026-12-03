@@ -4,7 +4,9 @@ This package ships neutral definitions, not consumer selections. Never
 modify canonical files or publish actual private preferences. A supported
 host may retain a separate private overlay conforming to [schema](schema.json);
 [example](example.json) is fictional and deliberately has a nonmatching
-tree identity. It must not be loaded as an actual overlay.
+tree identity (40 zeroes). This is an intentionally non-loadable example;
+never copy it into a live overlay. Create a new authorized overlay bound
+to the actual installed package and private scope instead.
 
 ## Allowed adaptation
 

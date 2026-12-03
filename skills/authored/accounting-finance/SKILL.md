@@ -6,7 +6,7 @@ metadata:
   author: Skillz Maintainers
   category: Finance
   display-name: Accounting & Finance
-  version: 0.9.1
+  version: 1.0.0
   license: MIT
 ---
 

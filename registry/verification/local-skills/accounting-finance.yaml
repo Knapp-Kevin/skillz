@@ -1,19 +1,19 @@
 schema_version: 1
 skill_name: accounting-finance
-skill_version: "0.9.1"
+skill_version: "1.0.0"
 source_id: local-skills
 license_spdx: MIT
 license_evidence_path: skills/authored/accounting-finance/LICENSE
 copyright_holder: Kevin Knapp
 local_path: skills/authored/accounting-finance/SKILL.md
 fingerprint_algorithm: git-blob-sha1
-content_blob_sha: d0a0e7b0d74f485cb232d2726fe22d697f2e6f7b
-complete_package_tree_sha: 90186e5a61040cc6630a946e3c1257c7784308cf
+content_blob_sha: 67c8ef0fd51e3de883efab15a1a2712d64f3a155
+complete_package_tree_sha: 4eaac7099ef9b2a87f657441eca6041974a67b20
 characterized_at: "2026-12-02"
 verification_status: needs-re-review
 verification_basis: successor-source-review-pending
 validation_status: not-run
-validation_note: "0.9.1 candidate; successor execution and independent review pending. Historical 0.9.0 exact-head checks and Codex review in #1048. Native host, paired trials and professional validation NOT_RUN."
+validation_note: "Frozen 0.9.1 independent semantic/originality ACCEPT_SCOPE and 40 regression methods/45 subtests, 2000 NPV property cases; stable metadata/doc successor pending exact review and hosted checks. Native, paired and professional validation NOT_RUN."
 rubric: docs/skill-verification.md
 rubric_score: "NOT_ASSESSED_UPDATED_SOURCE"
 tags:
@@ -23,7 +23,7 @@ tags:
   authority: [external-side-effect]
   portability: [high]
 notes: >-
-  Original candidate for #1031. No actual ledger writes, account reads,
-  provider connections, tax return computations or submissions performed.
-  Core procedures recognize alternate entity profiles, but country-specific
-  form/rule qualification is outstanding. Expanded tax workpaper references are source candidate only; no return calculation or professional review. Historical integration packaging checks passed; successor integration and native execution are not established.
+  Independent frozen-tree acceptance: https://github.com/Knapp-Kevin/skillz/issues/1050#issuecomment-7365295283.
+  Exact successor package identity differs only by three version values and
+  a non-loadable example clarification. Do not inherit a rubric score or
+  claim native host, statutory engine, professional or comparative validation.
