@@ -99,7 +99,7 @@ Skillz separates *what is documented* from *what has actually been demonstrated*
 
 ## Recorded library snapshot
 
-**Review identity reconciliation (2026-12-03):** the [current name index](registry/governed-review-name-index.json) reconciles 1,082 paired companion identities: 43 current authored, 995 external governed, 44 historical retired. All are discoverable; actual reuse eligibility is determined from exact companions and rights. The table below preserves earlier snapshot measurements, not the current index denominator.
+**Review identity reconciliation (2026-12-03):** the [current name index](registry/governed-review-name-index.json) reconciles 1,083 paired companion identities: 44 current authored, 995 external governed, 44 historical retired. All are discoverable; actual reuse eligibility is determined from exact companions and rights. The table below preserves earlier snapshot measurements, not the current index denominator.
 
 <sub>Historical discovery counts checked November 20, 2026; authored download snapshot published November 24, 2026. These are distinct populations, not additive counts or claims of approved installations. For current numbers, follow the linked ledgers.</sub>
 
