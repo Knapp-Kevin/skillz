@@ -21,3 +21,7 @@ is `LIVE_RECHECK_CANDIDATE`, *never* an actual merge authorization.
 See [the skill](SKILL.md) and [adversarial tests](examples/acceptance.md).
 No host integration, network, credentials, sibling package or repository
 checkout is required for the offline example.
+
+## v0.3.0 bounded planner candidate
+
+Explicit 64-container JSON depth, typed enum/list checks, nonzero exact SHA identity and bounded numeric references. Reported changes requested cannot be hidden by optional-review policy. Overlap reporting uses bounded deterministic samples, exact known counts, truncation and coverage flags. See [private preferences](references/preference-lifecycle.md). Exact qualification pending.
