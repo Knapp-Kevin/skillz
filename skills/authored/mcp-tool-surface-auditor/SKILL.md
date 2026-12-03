@@ -1,9 +1,7 @@
 ---
 name: mcp-tool-surface-auditor
 description: >-
-  Locate evidence-bound differences between a backend tool registry, complete
-  MCP tools/list pages, and an agent host's visible tool inventory without
-  inventing root cause, host support, network observations or user authority.
+  Compare captured backend, complete MCP tools/list and host-visible inventories to locate tool or schema differences without inventing causes or permission.
 metadata:
   author: Skillz Maintainers
   category: Agent Systems & Software Engineering
