@@ -33,6 +33,15 @@ cannot retrieve or verify a necessary artifact, issue a bounded HOLD and
 complete independent supported work. No autonomous posting, scheduling,
 filing, payment, or external disclosure.
 
+For material downstream artifacts, record a private dependency list with
+opaque input ID, exact source/policy revision, affected entity/book/period,
+coverage and observed state. Trace changes through dependent artifacts until
+no affected successor remains; if dependency coverage is uncertain, HOLD
+that downstream outcome until rebuilt. A reconciled amount from an old
+revision is not transferable approval. Preserve independent unaffected
+artifacts with evidence of why they are unaffected. Do not disclose the
+private dependency list via canonical feedback.
+
 ## Coverage and adaptability
 
 When the user asks for comprehensive service, enumerate the material

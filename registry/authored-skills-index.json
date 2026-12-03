@@ -1454,23 +1454,25 @@
       "license_verified_at": "2026-12-01",
       "provenance_path": "registry/skills/local-skills/accounting-finance.yaml",
       "verification_path": "registry/verification/local-skills/accounting-finance.yaml",
-      "skill_blob_sha": "10a716cc77a3c7672ac0b3e60009c8bf3bffbacd",
-      "package_tree_sha": "7ce0dc0cbf138f76657cd14f0ed51f833e3857e2",
+      "skill_blob_sha": "d3d44556dd13610b680727a09d5ba7254baab0b9",
+      "package_tree_sha": "bcec8aa393411afea3f5b7b99cdaed4b0a995975",
       "package_file_count": 32,
       "review_status": "needs-re-review",
       "review_score": "NOT_ASSESSED_UPDATED_SOURCE",
       "behavioral_validation": "not-run",
       "host_authority": "external-side-effect",
       "publication_status": "reference-only-not-production-qualified",
-      "rights_note": "Original authored procedure and helper; issue #1031 identifies comparative sources only. No upstream code, prompts, rates or proprietary forms imported. Current independent 32-file scoped originality review recorded in docs/reviews/2026-12-01-accounting-finance-originality.md; 13/14 pinned sources inspected, no material rights finding. One source unexamined; no exhaustive legal clearance claimed.",
+      "rights_note": "Original authored procedures and helper; no upstream content incorporated in successor. Historical 0.1.0 scoped review inspected 13/14 sources (docs/reviews/2026-12-01-accounting-finance-originality.md); successor independent originality review pending.",
       "source_pr": "https://github.com/Knapp-Kevin/skillz/pull/1032",
-      "package_version": "0.1.0",
+      "package_version": "0.5.0",
       "capability_paths": [
         "finance/reporting",
         "finance/budgeting",
         "finance/financial-literacy"
       ],
-      "review_note": "Accounting #1031 / PR #1032, adaptation pilot for separate #1033. Exact package reviewed at 7291f83dd6cef857b250db2196c7742862bbea13; scoped originality, semantic and deterministic acceptance; integration packaging passed. Native and paired-trial evidence pending; professional validation NOT_RUN, optional downstream feedback. No rubric score assigned or promotion."
+      "review_note": "0.5.0 source candidate adds reciprocal claim arithmetic and explicit material dependency invalidation. Historical #1032/#1036 evidence pertains to 0.1.0; successor review and regression execution pending. Native, paired and professional validation not run; no promotion.",
+      "previous_reviewed_skill_blob_sha": "10a716cc77a3c7672ac0b3e60009c8bf3bffbacd",
+      "previous_reviewed_package_tree_sha": "7ce0dc0cbf138f76657cd14f0ed51f833e3857e2"
     }
   ]
 }

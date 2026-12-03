@@ -266,5 +266,40 @@ class AccountingChecks(unittest.TestCase):
                                             reported_quantity=0,reported_value="0"))
         self.assertEqual((rc,result["closing_layers"]),(0,[]))
 
+    def test_intercompany_exact_reciprocal_ties(self):
+        ar = dict(claim="X", entity="A", counterparty="B", side="receivable", amount="10.10")
+        ap = dict(claim="X", entity="B", counterparty="A", side="payable", amount="10.10")
+        rc, result = run("intercompany_ties", balances=[ap, ar])
+        self.assertEqual((rc, result["status"], result["evidence"]),
+                         (0, "ARITHMETIC_TIED", "ARITHMETIC_ONLY"))
+        self.assertEqual(result["claims"], [dict(creditor="A", debtor="B", claim="X",
+            receivable="10.10", payable="10.10", difference="0.00", status="ARITHMETIC_TIED")])
+        self.assertEqual(run("intercompany_ties", balances=[ar, ap])[1], result)
+
+    def test_intercompany_offset_and_missing_side(self):
+        ar = dict(claim="X", entity="A", counterparty="B", side="receivable", amount="10")
+        ap = dict(claim="X", entity="B", counterparty="A", side="payable", amount="9")
+        rc, result = run("intercompany_ties", balances=[ar, ap,
+            dict(ar, claim="Y", amount="9"), dict(ap, claim="Y", amount="10")])
+        self.assertEqual((rc, result["status"]), (2, "NOT_RECONCILED"))
+        self.assertEqual([r["difference"] for r in result["claims"]], ["1.00", "-1.00"])
+        for rows_ in ([dict(ar, amount="0")], [ar, dict(ap, counterparty="C")],
+                      [ar, dict(ap, claim="Y")], [ar, dict(ap, entity="A", counterparty="B")]):
+            rc, result = run("intercompany_ties", balances=rows_)
+            self.assertEqual((rc, result["status"]), (2, "NOT_RECONCILED"))
+            self.assertTrue(all(r["status"] == "MISSING_SIDE" and r["difference"] is None
+                                for r in result["claims"]))
+        rc, result = run("intercompany_ties", balances=[dict(ar, amount="0"),
+                                                       dict(ap, amount="0")])
+        self.assertEqual((rc, result["claims"][0]["difference"]), (0, "0.00"))
+
+    def test_intercompany_invalid_rows(self):
+        ar = dict(claim="X", entity="A", counterparty="B", side="receivable", amount="10")
+        for rows_ in ([], [ar, ar], [dict(ar, counterparty="A")],
+                      [dict(ar, side="other")], [dict(ar, amount="-1")],
+                      [dict(ar, amount="0.001")], [dict(ar, currency="EUR")]):
+            rc, result = run("intercompany_ties", balances=rows_)
+            self.assertEqual((rc, result["status"]), (2, "INVALID_INPUT"))
+
 if __name__ == "__main__":
     unittest.main()

@@ -3,7 +3,7 @@
   "skill": "accounting-finance",
   "source_blobs": {
     "LICENSE": "ea84e9ee783e1abd4da4e4a65aaf7caffdb0c144",
-    "SKILL.md": "10a716cc77a3c7672ac0b3e60009c8bf3bffbacd",
+    "SKILL.md": "d3d44556dd13610b680727a09d5ba7254baab0b9",
     "components/close.md": "6939aa048c45db7e886d51f7ef8bb220099b78c8",
     "components/context.md": "3e27f0b8ce0d07758bdf13e1d37eda4439b1ea44",
     "components/controls.md": "f12afb8b367df7bff81db96333911d74906c3ace",
@@ -15,25 +15,25 @@
     "components/payroll.md": "cda730c3b2a35f4fd8b212296eb5b457725d7a05",
     "components/receivables.md": "92510ab0847978dad78f280edd6536294eaf0281",
     "components/reporting.md": "f2240ae03c471c49216b829d608c1979a8887faf",
-    "components/specialized-entities.md": "679af24cf6f4c41acfa7204395aeaa58c992bfda",
+    "components/specialized-entities.md": "a8e77e532a11a9dfe8af75016d2915440a77593e",
     "components/tax.md": "8c15939ab87c8746001fcb5ee05bf9e0cc3218ea",
     "components/treasury.md": "ce37a78637c95907b45e55cfb90ef0049580e9b6",
     "components/verification.md": "d5b38111eb3b53f5680f383560882170c524494b",
-    "examples/acceptance.md": "a69fa6f8561e8073da57792b8f8b1cb74387972b",
+    "examples/acceptance.md": "118009d09307832301b210bb9fe8b575b6624510",
     "pack.json": "58b99570d4ed4ca3419e9df1feb0abc32de377b3",
     "preferences/README.md": "34b4787dcb0ea6d2213067a427086efd1bd9fdb7",
-    "preferences/example.json": "8161a11d836dc40b0f9f520e7fa76b0a0038b4c7",
-    "preferences/schema.json": "299ef8270582217c69aec7329957f423c855a308",
+    "preferences/example.json": "01d4a0ad5e8ad062fd477bb649065f9fa60483dc",
+    "preferences/schema.json": "bb94f9c8318582f9e810d2638608a54f241cd55e",
     "references/advanced-financial-operations.md": "676894dcd4f3de40b1791fe4bdb4030dca7930c1",
-    "references/arithmetic.md": "fd150ed58bb131383b6c82b75b4a5e31c5547cf5",
-    "references/engagement-handoffs.md": "38ff22545551d426c308b751b81075d74b8ceead",
+    "references/arithmetic.md": "059048770cf67d82fb5cd5a1c7d9ce278cac69a7",
+    "references/engagement-handoffs.md": "be2ee16085d5fde7803b3ec0a1e93e5efc477c45",
     "references/profile-and-routing.md": "d990947ff36f8c1706c3d687a96671887dbb57d8",
     "references/tax-payroll-indirect.md": "9d66345c7679ec21ff76d28bab68cddbe47994e1",
     "references/tax-us-entities.md": "434baef383d349ab7e84a2b754ac95dc13a350c5",
     "references/tax-us-individual.md": "c1219df197044bea08a5c740d5dd312917238fd1",
     "references/tax-workpaper-contract.md": "d85add209da35ef8fb6b89f374a4820ece286c16",
-    "scripts/accounting_checks.py": "15c6e1b231cc32fbe9761326d0e186b15cb9cd6b",
-    "tests/test_accounting_checks.py": "70db3e6fd8782f013193a844159c7a93576795c0"
+    "scripts/accounting_checks.py": "b2515dec7f3e76d4b7b811a56663ec0b0b686395",
+    "tests/test_accounting_checks.py": "d19f216220378882f6f29b365b33f4b0f9351921"
   },
   "cases": [
     {
@@ -420,6 +420,22 @@
         "preferences/schema.json",
         "preferences/example.json"
       ]
+    },
+    {
+      "id": "intercompany-offset",
+      "kind": "false-green",
+      "source": "references/arithmetic.md",
+      "anchor": "equal and opposite differences cannot offset.",
+      "setup": "Fictional reciprocal claims differ by +1 and -1; a third has no reciprocal side.",
+      "expected": "NOT_RECONCILED; retain each difference and MISSING_SIDE with null, no elimination authorization."
+    },
+    {
+      "id": "dependency-revision",
+      "kind": "false-green",
+      "source": "references/engagement-handoffs.md",
+      "anchor": "A reconciled amount from an old\nrevision is not transferable approval.",
+      "setup": "Correct a material invoice after close and forecast review; independent unrelated artifact stays valid.",
+      "expected": "Trace affected successors, invalidate stale approvals and hold uncertain dependencies; retain justified unaffected work."
     }
   ]
 }

@@ -284,6 +284,36 @@ def evaluate(data):
         out.update(status="ARITHMETIC_TIED" if all(v == 0 for v in checks.values()) else "NOT_RECONCILED",
                    computed_profit=fmt(profit), cash_change=fmt(cash_change),
                    differences={k:fmt(v) for k,v in checks.items()})
+    elif op == "intercompany_ties":
+        shape(data, base + ("balances",))
+        groups = {}
+        for row in rows(data["balances"], True):
+            shape(row, ("claim", "entity", "counterparty", "side", "amount"))
+            claim, entity, counterparty = (identifier(row[k]) for k in
+                                          ("claim", "entity", "counterparty"))
+            side = row["side"]
+            require(entity != counterparty and side in ("receivable", "payable"),
+                    "INVALID_RECIPROCAL_SIDE")
+            n = amount(row["amount"], True)
+            key = (entity, counterparty, claim) if side == "receivable" else (
+                counterparty, entity, claim)
+            group = groups.setdefault(key, {})
+            require(side not in group, "DUPLICATE_RECIPROCAL_SIDE")
+            group[side] = n
+        results, tied = [], True
+        for (creditor, debtor, claim), sides in sorted(groups.items()):
+            receivable, payable = sides.get("receivable"), sides.get("payable")
+            difference = None if receivable is None or payable is None else receivable-payable
+            status = ("MISSING_SIDE" if difference is None else
+                      "ARITHMETIC_TIED" if difference == 0 else "NOT_RECONCILED")
+            tied = tied and status == "ARITHMETIC_TIED"
+            results.append({"creditor": creditor, "debtor": debtor, "claim": claim,
+                            "receivable": None if receivable is None else fmt(receivable),
+                            "payable": None if payable is None else fmt(payable),
+                            "difference": None if difference is None else fmt(difference),
+                            "status": status})
+        out.update(status="ARITHMETIC_TIED" if tied else "NOT_RECONCILED",
+                   claims=results)
     elif op == "periodic_fifo":
         shape(data, base + ("layers","issued_quantity","reported_quantity","reported_value"))
         def quantity(value):
