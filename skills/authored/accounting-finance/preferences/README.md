@@ -89,3 +89,54 @@ checkout, shared directory or public archive. No telemetry, background
 sync, self-modification or extra skill required. Host-specific storage and
 tenant isolation require actual validation; this portable procedure and
 schema alone do not certify storage on every host.
+
+
+## Exact consent, concurrency and revocation
+
+Bind each approved mutation to the trusted host-authenticated principal,
+tenant, private namespace, scope, current nonreusable generation (including
+when absent), installed version and verified tree, exact action and complete
+proposed preference payload, and expiry. Consent for one scope, version,
+generation, action or payload cannot be reused for another. Treat expiry
+at or before the trusted current time as expired. No approval from a
+prior empty store survives a deletion or intervening change.
+
+Require host-native atomic compare-and-set or equivalent transaction
+against the observed generation for every mutation, including revoke,
+migration and a first save. Never use a reusable ABSENT sentinel as a
+generation. After every committed mutation, the host must issue a new
+generation that cannot recur, even if the values are identical or the
+record becomes absent. Revoke clears private preference values and
+invalidates outstanding consent, including when the record is already
+absent; retain only the minimum private host-owned revision metadata
+needed to reject stale operations, where permitted. If the host cannot
+establish a nonreusable absence generation, isolation, atomicity or
+authorized retention, do not attempt a persistent mutation: NOT_SAVED.
+A successful preflight is not authorization and does not close the
+time-of-check/time-of-use gap. Apply the atomic precondition at commit.
+
+For migration, inspect an authorized prior overlay without activating
+it, verify its exact old package and scope, compare the meaning of each
+allowed key under the new package and prepare an exact replacement
+payload. Obtain fresh consent for the new installed identity and
+observed generation. A revoked, absent or unreadable prior record is
+not a migration source. A malformed or stale record may be revoked
+without applying its values, subject to the same host authority and
+atomic generation checks. Never resurrect data from caches or backups.
+
+After a mutation, independently read the authoritative store and verify
+the new nonreused generation, exact committed values or verified
+absence, actual scope and package identity. Do not claim SAVED, MIGRATED
+or REVOKED from a request or a successful preflight alone. If a readback
+is missing, mismatched or ambiguous, report UNKNOWN and reconcile before
+retry; do not replay consent. A host that cannot read back its own
+changes must not be used for new persistent mutations. Keep private
+metadata out of feedback and canonical files.
+
+The optional read-only [preference_preflight](../references/arithmetic.md)
+compares supplied observations and consent for consistency. Use only
+opaque aliases and permitted preference values; actual authentication,
+consent, generation guarantees, compatibility review, policy authority,
+atomic persistence and readback must come from the trusted host.
+If no helper is available, compare the same fields manually; no
+mandatory Python or new storage service is required.

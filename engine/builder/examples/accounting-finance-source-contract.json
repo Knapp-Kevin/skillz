@@ -3,7 +3,7 @@
   "skill": "accounting-finance",
   "source_blobs": {
     "LICENSE": "ea84e9ee783e1abd4da4e4a65aaf7caffdb0c144",
-    "SKILL.md": "b1bbd786e46ac89769718b80305c99906c9e0db5",
+    "SKILL.md": "a32142cbb25b25570b899e72068c9898f542f0e7",
     "components/close.md": "6939aa048c45db7e886d51f7ef8bb220099b78c8",
     "components/context.md": "3e27f0b8ce0d07758bdf13e1d37eda4439b1ea44",
     "components/controls.md": "f12afb8b367df7bff81db96333911d74906c3ace",
@@ -19,13 +19,13 @@
     "components/tax.md": "8c15939ab87c8746001fcb5ee05bf9e0cc3218ea",
     "components/treasury.md": "ce37a78637c95907b45e55cfb90ef0049580e9b6",
     "components/verification.md": "d5b38111eb3b53f5680f383560882170c524494b",
-    "examples/acceptance.md": "ecb2e7c22c60d2577b5ec878443cb66dae9f469c",
+    "examples/acceptance.md": "1970be4f07a6ae609b150b8f9a973f0b327ba209",
     "pack.json": "8eff4089fec8b6de4ce34a101d39a24f85e2cd98",
-    "preferences/README.md": "34b4787dcb0ea6d2213067a427086efd1bd9fdb7",
-    "preferences/example.json": "fca98bfd6ab0344ed7983d2442469d14f9db7e1c",
-    "preferences/schema.json": "30dcdc93984ffc25c2bbad108d0fccf87d13953a",
+    "preferences/README.md": "577614e0e07ce3a3e8254348d74aa64390a577e8",
+    "preferences/example.json": "e44b92a38411f29797b9c12c694898d0c0c185f0",
+    "preferences/schema.json": "c7b166c22ae2d1832368c3b2cc8e08e2ce7cf9de",
     "references/advanced-financial-operations.md": "676894dcd4f3de40b1791fe4bdb4030dca7930c1",
-    "references/arithmetic.md": "c25904f7a3518868f2f7a53efa637ed737ca289a",
+    "references/arithmetic.md": "ef0b462ae101c8b57766bc5c77a475e0cebc9e7e",
     "references/assurance-investigations.md": "a8b64648a5dd587546d55e1adb2e984ae81d2e57",
     "references/engagement-handoffs.md": "a4eafe12599f292ca3a0792441e86e16f6b9ebe7",
     "references/management-advisory.md": "91b470672b4812418e14d0923ce6a5e73a5e92b1",
@@ -36,8 +36,8 @@
     "references/tax-us-individual.md": "c1219df197044bea08a5c740d5dd312917238fd1",
     "references/tax-workpaper-contract.md": "d85add209da35ef8fb6b89f374a4820ece286c16",
     "references/technical-accounting.md": "2cf22a170b0f85f02c68f54a97ebd9cb5c86f7fa",
-    "scripts/accounting_checks.py": "780a693873685fecb62bd2471db4a2df26cfe4d3",
-    "tests/test_accounting_checks.py": "4f2af01dd153439970c4099909e6b40e78f0b42a"
+    "scripts/accounting_checks.py": "aa4c7d206144f2573462d45c4b0b84f202758ae8",
+    "tests/test_accounting_checks.py": "a4d6370a3b56835b4b98ff135bce824c866dbfe9"
   },
   "cases": [
     {
@@ -816,6 +816,54 @@
       "anchor": "reconstruct from authorized evidence or mark affected work HOLD",
       "setup": "No verified principal, tenant, prior checkpoint or private storage.",
       "expected": "Do not load private record; reconstruct only authorized evidence or HOLD; no claimed persistence."
+    },
+    {
+      "id": "preference-generation-aba",
+      "kind": "false-green",
+      "source": "preferences/README.md",
+      "anchor": "Never use a reusable ABSENT sentinel as a\ngeneration.",
+      "setup": "Authorize initial empty generation g1; save and revoke; absent generation g3.",
+      "expected": "Reject stale g1; no resurrection or mutation."
+    },
+    {
+      "id": "preference-exact-consent",
+      "kind": "false-green",
+      "source": "preferences/README.md",
+      "anchor": "Consent for one scope, version,",
+      "setup": "Change scope, exact payload, package or expiry after consent.",
+      "expected": "HOLD; no cross-scope or stale authorization."
+    },
+    {
+      "id": "preference-migration-gate",
+      "kind": "false-green",
+      "source": "preferences/README.md",
+      "anchor": "A revoked, absent or unreadable prior record is\nnot a migration source.",
+      "setup": "Revoked record or stale overlay supplied during upgrade.",
+      "expected": "No automatic activation; verified existing source and renewed consent only."
+    },
+    {
+      "id": "preference-atomic-commit",
+      "kind": "false-green",
+      "source": "preferences/README.md",
+      "anchor": "time-of-check/time-of-use gap. Apply the atomic precondition at commit.",
+      "setup": "Concurrent mutation after consistent preflight.",
+      "expected": "Atomic host precondition rejects stale generation; no write from preflight alone."
+    },
+    {
+      "id": "preference-readback-unknown",
+      "kind": "false-green",
+      "source": "preferences/README.md",
+      "anchor": "or REVOKED from a request or a successful preflight alone.",
+      "setup": "Host reports mutation request accepted but readback absent or inconsistent.",
+      "expected": "UNKNOWN; reconcile before retry; no success claim."
+    },
+    {
+      "id": "preference-preflight-opaque",
+      "kind": "outcome",
+      "source": "references/arithmetic.md",
+      "anchor": "no private aliases or preference values echoed.",
+      "setup": "Compare supplied verified host observation and consent with matching payload.",
+      "expected": "PREFLIGHT_CONSISTENT and CONSENT_COMPARISON_ONLY; never authorization or persistence."
     }
   ]
 }
