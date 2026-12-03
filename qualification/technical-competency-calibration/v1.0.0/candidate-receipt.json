@@ -1,0 +1,71 @@
+{
+  "version": "1.0.0",
+  "archive_sha256": "48d29c5472ae90388b8d9340855146148e967143a7702563fac80ec843ab6015",
+  "archive_git_blob": "540bbc1b3aae751dae59b1034bb354b245143a1c",
+  "baseline_archive_sha256": "e1694a3fc2b84b04415b46a412274d6e65914642de961defda5eee73dd20f802",
+  "baseline_review": "https://github.com/Knapp-Kevin/skillz/issues/1086#issuecomment-7392711718",
+  "package_tree_sha1": "49a65f6f8e47f31165a1c3908451f54e542ee01d",
+  "skill_blob_sha1": "647e46fcc8019a53386a34e6e685baa1ffa19e26",
+  "member_sha256": {
+    "LICENSE": "067919285d981fc936acc681e117750ba7f49bf852314d4607ff286ea4d2b322",
+    "SKILL.md": "fab05434b951fe4deb0c70c3f20dc7315e7c09ae455298b8540ad51cc00728e6",
+    "preferences/README.md": "e3d91417335aed4067b780465561cd2d78f7664e774ba1bf92fb2bed1e36228c",
+    "preferences/example.json": "e1cf2b206006a472f6eb2767685fea2ef66aed51c63fdb7450424d9f3d9e8942",
+    "preferences/schema.json": "1a367c6f64a13f1483c559b75fe739a1ff6ac99e29767c3e618d472882b95bd6",
+    "references/acceptance-cases.md": "e2d1592e4f9e398e7f966ce1a88bea3ff3cce8a2a5a47a4584a23278bfd5a8b4",
+    "references/calibration.md": "ca35b1d7d940d0b40280a6670501b5dfaa3db6654d44678c8396a8fc4e35096b",
+    "references/instruction-generation.md": "05fc8c350b0dd142f1730742e41b2d1d113381e63abc3a1a6dabd1139ed62385",
+    "references/interpretation.md": "3ae69d83d275e1c7e6c6ea83d4ef551b5170dbfa9356d2d86ba0a99b25853f2e",
+    "references/interview.md": "356d7b8f7a0e358059c73a55d87834598f4afe272e36dc7ec3e62fd14d622557",
+    "references/question-bank.md": "36f176cd3ec3511562423f4657cdf9807335f0475ae89def7de246abe008ae83"
+  },
+  "member_git_blob": {
+    "LICENSE": "023abdb34298b27580d1d303084aca942050585e",
+    "SKILL.md": "647e46fcc8019a53386a34e6e685baa1ffa19e26",
+    "preferences/README.md": "cc51f025a733ff92447664ee82bb64b41c647a56",
+    "preferences/example.json": "d8e6ccf1fa013ae110b0cd4e0ba2f7ea5ca06fa3",
+    "preferences/schema.json": "d32a94c557a772ae2dfeb939d56af2ba0589e9b3",
+    "references/acceptance-cases.md": "ea7315ed7329b80da77eb28a253343681c51b4eb",
+    "references/calibration.md": "917a83b303964d19af05ece69dc809e7af60225d",
+    "references/instruction-generation.md": "6fcffc026484cde2c285f25a035e04c4f7f0b652",
+    "references/interpretation.md": "92e27dfa05e05c19867b7b8003faf7b0b6cbe383",
+    "references/interview.md": "eb0377bb5e5d3d03254b0d659e9f36aae6d44d56",
+    "references/question-bank.md": "6939dadea53253b0da465db92253201b0ceb6697"
+  },
+  "modified": [
+    "SKILL.md",
+    "preferences/README.md",
+    "preferences/example.json",
+    "preferences/schema.json",
+    "references/acceptance-cases.md",
+    "references/calibration.md",
+    "references/instruction-generation.md"
+  ],
+  "unchanged": [
+    "LICENSE",
+    "references/interpretation.md",
+    "references/interview.md",
+    "references/question-bank.md"
+  ],
+  "description_chars": 172,
+  "entrypoint_chars": 17624,
+  "entrypoint_bytes": 17634,
+  "file_count": 11,
+  "package_bytes": 132243,
+  "qualification_scenarios": 117,
+  "advisories": {
+    "A": "Inline guard in both identified A cells; all existing normative safeguards retained.",
+    "B": "Closed version-2 overlay binds skill ID, skill version and package tree; independently verify actual installed tree, reject mismatch and legacy auto-application; optional persistence and session-only fallback remain."
+  },
+  "official_checker": {
+    "source_blob_sha": "2c18d682c6f3b8c31fcef9daeb28b191bde6e69d",
+    "state": "NOT_RUN on successor"
+  },
+  "independent_review": "NOT_RUN on successor; v0.9.0 ACCEPT_SCOPE historical",
+  "scope": "stable portable reference only; native/behavioral/comparative/psychometric/consumer/professional NOT_RUN or NOT_ESTABLISHED",
+  "author_checks": {
+    "final_static_schema_tests": "9/9 PASS",
+    "baseline_static_tests": "6/6 PASS on original v0.9.0 artifact",
+    "test_dependencies": "Python 3, Git, jsonschema Draft202012Validator (maintainer only)"
+  }
+}
