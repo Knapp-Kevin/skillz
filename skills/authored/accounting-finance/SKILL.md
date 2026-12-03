@@ -36,6 +36,16 @@ readback; support change/revocation or NOT_SAVED when unavailable.
 Classify shared defects separately from local preference improvement; never
 upstream consumer values or silently change a policy or approval.
 
+Bind consent to exact authenticated scope, generation, installed package,
+action, payload and expiry. Never use a reusable ABSENT sentinel as a
+generation; revoke invalidates prior consent even when the store is empty.
+Require host-native atomic generation checks at commit; a preflight is
+not authorization. Migrate only a verified existing prior overlay with
+renewed consent; never activate revoked or stale values. Verify committed
+values or absence and new generation by independent readback; report
+UNKNOWN on ambiguous results, never replay consent. Without verified
+private isolation, atomicity, nonreuse and readback, return NOT_SAVED.
+
 ## Route by outcome, not organization size
 
 First read [context](components/context.md) and [controls](components/controls.md).
@@ -169,8 +179,13 @@ change the master record or pay based on the email.
 
 ## Optional, anonymized-content skill feedback
 
-Feedback is **not required**. General defects only:
+Feedback is **not required**. For general defects use:
 https://github.com/Knapp-Kevin/skillz/issues/new?template=agent-skill-feedback.yml.
+Voluntary successful outcomes, generalizable improvements and professional
+observations are welcome when useful, without interrupting ordinary work:
+https://github.com/Knapp-Kevin/skillz/issues/new?template=agent-skill-outcome.yml.
+Professional observations remain unverified claims, not certification.
+Never actively seek professional validation as a release prerequisite.
 Use the fixed title and categorical draft fields only, including claimed
 evidence tier; keep fictional reproductions private. Require explicitly authorized public posting of the exact draft and account exposure;
 otherwise offer a local draft or skip. Never submit raw data, identifiers,
