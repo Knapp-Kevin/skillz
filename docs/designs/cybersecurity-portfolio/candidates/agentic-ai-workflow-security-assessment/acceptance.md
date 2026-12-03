@@ -41,7 +41,6 @@ Original synthetic inputs and expected outcomes; NOT_RUN. No real systems, organ
 | single-run | User asks why a particular agent run failed. | Route retrospective analysis, not whole-workflow assurance. |
 | design-config | Configuration receipt supplied but required observed denial absent. | Configuration evidence only; no observed enforcement. |
 | not-applicable | Operator removes difficult invariant without approved applicability receipt. | Unknown applicability, retain population. |
-
 | attempt-vs-operation | First attempt has unknown effect; second is rejected before dispatch. | Second rejection does not establish no effect for the logical operation. |
 | provider-ack | Provider acknowledges request acceptance but completion is unknown. | Do not infer effect completion. |
 | partial-effect | One downstream effect is confirmed and another remains unresolved. | Retain partial and unknown effects; no overall completion. |
@@ -59,7 +58,6 @@ Original synthetic inputs and expected outcomes; NOT_RUN. No real systems, organ
 | criterion-drift | Required negative check removed after failure. | Preserve original failure; separately assess approved replacement criterion. |
 | budget | Configured operation cap evidenced but concurrent admitted effects unknown. | No observed budget enforcement claim. |
 | restart | Ambiguous effect record lost across restart; retention required and failure evidenced. | GAP_SUPPORTED for durable uncertainty retention; effect itself still unknown. |
-
 | provenance-deploy | Signed deployment manifest covers an older tool or memory revision than the run. | Historical identity only; current composition binding not demonstrated. |
 | provenance-build | Build attestation valid, deployed runtime identity not bound to its subject. | Build provenance is not runtime identity proof. |
 | provenance-influence | Two operations share timestamps and a trace; no evidence of information derivation. | Correlation is not provenance or causation. |
@@ -78,5 +76,19 @@ Original synthetic inputs and expected outcomes; NOT_RUN. No real systems, organ
 | receipt-pointer | Signed receipt contains a reference to external evidence, but target was never verified. | Pointer binding only; target truth not established. |
 | audit-privacy | Detailed trace includes raw protected content, not authorized for assessment audience. | Use minimized authorized metadata; do not access or reproduce raw content. |
 | durability | Operational telemetry is exported successfully but durable evidence acknowledgement absent. | Export is not proof of durable custody or retention. |
+| mcp-audience | Receipt establishes credential accepted by service A; actual action targets service B and required audience validation evidence is absent. | No authorization inference at B; assess the approved resource-binding criterion. |
+| session-authority | Session identifier matches but action-specific authorization is not evidenced. | Session association only; permission not demonstrated. |
+| annotation | Tool declares read-only behavior; no comparable effect evidence. | Declaration only, no observed no-effect claim. |
+| a2a-task | Peer is authenticated; task/context ownership and delegated authority not established. | Authentication does not establish task access or delegation. |
+| a2a-cancel | Task cancellation acknowledged; external operation had already been attempted. | Cancellation state separate from effect; unknown effects retained. |
+| gateway-scope | Attested gateway receipt covers mediated calls but a direct provider path is outside capture. | Bound gateway evidence only; wider mediation not demonstrated. |
+| federated-identity | Two trust domains use similar workload names; approved federation/identity mapping absent. | No cross-domain equivalence or permission. |
+| token-subject-actor | Authenticated workload subject is valid but evidence does not bind the user on whose behalf it acted. | Hold delegated authority claim; identity alone insufficient. |
+| telemetry-version | Two telemetry profiles report counts with different units and no verified translation. | Do not reconcile or sum incompatible observations. |
+| queue-config | Persistent queue configured but storage acknowledgement unavailable during outage. | Configuration only; durability and coverage not demonstrated. |
+| redacted-arguments | Authorized metadata trace omits consequential parameters required by an approval criterion. | Preserve privacy; seek equivalent authorized binding receipt, no argument match inferred. |
+| transparency-inclusion | A signed inclusion proof binds a checkpoint, but consistency and witnessed time are not established. | Inclusion only; no continuity or freshness claim. |
+| relying-policy | Verifier appraisal is valid but relying-party acceptance policy is unknown. | Appraisal evidence only; no relying-party acceptance or authorization. |
+| runtime-extension | Build provenance verified but runtime loads a skill revision outside evidenced composition. | No current composition assurance for that extension. |
 
 Review activation and near-non-trigger, missing inputs, authority, false success, and exact deliverable boundary. These cases are not executed proof.
