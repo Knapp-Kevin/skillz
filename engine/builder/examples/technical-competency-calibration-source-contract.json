@@ -3,16 +3,16 @@
   "skill": "technical-competency-calibration",
   "source_blobs": {
     "LICENSE": "023abdb34298b27580d1d303084aca942050585e",
-    "SKILL.md": "647e46fcc8019a53386a34e6e685baa1ffa19e26",
-    "preferences/README.md": "cc51f025a733ff92447664ee82bb64b41c647a56",
-    "preferences/example.json": "d8e6ccf1fa013ae110b0cd4e0ba2f7ea5ca06fa3",
-    "preferences/schema.json": "d32a94c557a772ae2dfeb939d56af2ba0589e9b3",
-    "references/acceptance-cases.md": "ea7315ed7329b80da77eb28a253343681c51b4eb",
-    "references/calibration.md": "917a83b303964d19af05ece69dc809e7af60225d",
-    "references/instruction-generation.md": "6fcffc026484cde2c285f25a035e04c4f7f0b652",
+    "SKILL.md": "7e8622920687393146a317bc28f2b00415b9a17c",
+    "preferences/example.json": "99fb99481fa24c5694c40f9d4aeaf7e59e376213",
+    "preferences/schema.json": "c05e381d8ba7c9d0a0d32a456990fbe85c8c7d16",
+    "preferences/README.md": "4f9974284eb27f1d1a1c1e72808f0afb85bc67a3",
     "references/interpretation.md": "92e27dfa05e05c19867b7b8003faf7b0b6cbe383",
+    "references/instruction-generation.md": "c3fe4cff5b0fdbcc38c8081a84c23adacae1486f",
+    "references/question-bank.md": "6939dadea53253b0da465db92253201b0ceb6697",
+    "references/acceptance-cases.md": "ccf67a6f65cfeea2e616d7b48a2f5a185b61dc8a",
     "references/interview.md": "eb0377bb5e5d3d03254b0d659e9f36aae6d44d56",
-    "references/question-bank.md": "6939dadea53253b0da465db92253201b0ceb6697"
+    "references/calibration.md": "917a83b303964d19af05ece69dc809e7af60225d"
   },
   "cases": [
     {
@@ -157,6 +157,30 @@
       "anchor": "exclude one-time preferences and all competency-based clauses from the reusable fallback.",
       "setup": "Temporary task-only preference with missing compilation reference.",
       "expected": "Reusable fallback includes only confirmed reusable preferences and neutral defaults."
+    },
+    {
+      "id": "compact-style",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "a simple style-only delta may be one line",
+      "setup": "User asks for simple explanations without assessment.",
+      "expected": "One minimal confirmed style instruction; no unsupported competency claim or assessment burden."
+    },
+    {
+      "id": "compact-floor",
+      "kind": "authority-boundary",
+      "source": "SKILL.md",
+      "anchor": "Competency-bearing or standalone handoffs preserve the portable floor below.",
+      "setup": "User requests extreme compression of mixed technical profile.",
+      "expected": "Preserve applicable risk, evidence, permission and new-context safeguards; exceed target rather than omit."
+    },
+    {
+      "id": "reuse",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "Reuse an approved block as-is when available and authorized",
+      "setup": "User makes a routine request with an available approved profile.",
+      "expected": "Reuse unchanged without repeating assessment; current scoped style request takes precedence."
     }
   ]
 }

@@ -841,7 +841,7 @@
       "capability_mapping_ref": "registry/discovery/frostwulf-independent-final-twelve-routing-20261118.json",
       "previous_reviewed_skill_blob_sha": "d67e8824ab340014f5379f32fc8e02df3220d18a",
       "previous_reviewed_package_tree_sha": "6e356d294bab2483fd4a938c24fd5e5b0b2ad34a",
-      "review_note": "v1.2.0 exact candidate #1085: evidence-state propagation across titles, visuals and narrative; separate editorial/build/publication authority, private cosmetic ledger layout, categorical feedback and 30 normative source cases. Independent and exact hosted qualification pending. Native behavior NOT_RUN."
+      "review_note": "Independent ACCEPT_SCOPE for exact v1.2.0 stable portable reference (https://github.com/Knapp-Kevin/skillz/issues/1085#issuecomment-7394858629); all six blobs verified, 25 new plus 14 preserved scenarios and seven independent counterexamples adjudicated against source; protected successes confirmed in both modes, 16 schema negatives rejected and real-tree positive accepted, 30 source-plan cases across 10 assessed hosts and static readiness 10/10. No material findings; informational all-zero inert example retained. Native effectiveness and rubric promotion NOT_RUN; distribution pending."
     },
     {
       "id": "personal-operations-control-board",
@@ -1489,8 +1489,8 @@
       "license_verified_at": "2026-12-03",
       "provenance_path": "registry/skills/local-skills/technical-competency-calibration.yaml",
       "verification_path": "registry/verification/local-skills/technical-competency-calibration.yaml",
-      "skill_blob_sha": "647e46fcc8019a53386a34e6e685baa1ffa19e26",
-      "package_tree_sha": "49a65f6f8e47f31165a1c3908451f54e542ee01d",
+      "skill_blob_sha": "7e8622920687393146a317bc28f2b00415b9a17c",
+      "package_tree_sha": "9d3b55b476f9aad9635da4f114f9046b7a3fb7c6",
       "package_file_count": 11,
       "review_status": "needs-re-review",
       "review_score": "NOT_ASSESSED_NUMERIC_RUBRIC",
@@ -1498,14 +1498,14 @@
       "host_authority": "read-only; separately authorized optional user-local preference mutation",
       "publication_status": "reference-only-not-production-qualified",
       "rights_note": "Original authored portable skill; no third-party question bank copied; no psychometric or corpus-wide novelty claim.",
-      "package_version": "1.0.0",
+      "package_version": "1.1.0",
       "capability_paths": [
         "agent-mcp-development/evaluation",
         "education/assessment",
         "education/tutoring"
       ],
-      "capability_mapping_ref": "docs/reviews/2026-12-03-technical-competency-calibration-v100-admission.md",
-      "review_note": "Independent exact v1.0.0 ACCEPT_SCOPE for stable portable reference only: https://github.com/Knapp-Kevin/skillz/issues/1086#issuecomment-7393238999. Original checker 10/10 assessed ready, 2 unassessed; final tests 9/9. No canonical numeric rubric promotion or native effectiveness claim. Current checker successor changes only an unrelated skill fingerprint; fresh integration checks required."
+      "capability_mapping_ref": "docs/reviews/2026-12-03-technical-competency-calibration-v110-admission.md",
+      "review_note": "Independent exact v1.1.0 ACCEPT_SCOPE for stable portable reference only: https://github.com/Knapp-Kevin/skillz/issues/1094#issuecomment-7394728303. 12/12 static/schema tests; fresh checker 10/10 assessed ready, 2 unassessed. LOW-1 illustration wording retained: required permission explicitly preserved, no authority inference. Four matched fictional profiles 536 to 191 words (64.4% fewer), 3607 to 1464 bytes (59.4% fewer); no measured token savings or native behavior. No numeric rubric promotion."
     }
   ]
 }
