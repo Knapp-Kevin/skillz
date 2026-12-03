@@ -327,6 +327,36 @@ class QualityProfileTests(unittest.TestCase):
         self.write_readme(BASE.replace("Expected result: the program prints a small example report.", ""))
         self.assertEqual(self.gate("first-success")[0]["status"], "FAIL")
 
+    def test_explicit_output_only_does_not_count_as_use(self):
+        self.write_readme(BASE.replace("~~~sh\npython -m example_kit demo\n~~~", "~~~output\nExample report created\n~~~"))
+        self.assertEqual(self.gate("first-success")[0]["status"], "FAIL")
+    def test_plain_text_under_expected_output_label_is_not_input(self):
+        self.write_readme(BASE.replace("~~~sh\npython -m example_kit demo\n~~~", "Expected output:\n\n~~~text\nExample report created\n~~~"))
+        self.assertEqual(self.gate("first-success")[0]["status"], "FAIL")
+    def test_generic_setup_plus_output_does_not_count_as_use(self):
+        self.write_readme(BASE.replace("python -m example_kit demo", "python -m pip install example-kit").replace("Expected result:", "Expected output:\n~~~output\nReport\n~~~\nExpected result:"))
+        self.assertEqual(self.gate("first-success")[0]["status"], "FAIL")
+    def test_unlabelled_fence_is_ambiguous_not_command_evidence(self):
+        self.write_readme(BASE.replace("~~~sh\npython -m example_kit demo", "~~~\npython -m example_kit demo"))
+        report = self.evaluate()
+        self.assertEqual(self.gate("first-success")[0]["status"], "HOLD")
+        self.assertEqual(report["first_use_block_observations"][0]["kind"], "AMBIGUOUS_LANGUAGE_OR_TRANSCRIPT")
+        self.assertFalse(report["first_use_execution_observed"])
+    def test_console_transcript_remains_ambiguous(self):
+        self.write_readme(BASE.replace("~~~sh\npython -m example_kit demo", "~~~console\n$ python -m example_kit demo\nReport"))
+        self.assertEqual(self.evaluate()["first_use_block_observations"][0]["kind"], "AMBIGUOUS_LANGUAGE_OR_TRANSCRIPT")
+    def test_unclosed_fence_is_not_input_evidence(self):
+        self.assertEqual(profile._first_use_blocks("~~~sh\npython -m example_kit demo")[0]["kind"], "AMBIGUOUS_UNCLOSED")
+    def test_code_api_example_is_candidate_not_verified_execution(self):
+        self.write_readme(BASE.replace("~~~sh\npython -m example_kit demo", "~~~python\nfrom example_kit import demo\ndemo()"))
+        report=self.evaluate()
+        self.assertEqual(report["first_use_block_observations"][0]["kind"], "INPUT_SYNTAX_CANDIDATE")
+        self.assertFalse(report["first_use_execution_observed"])
+        self.assertEqual(self.gate("first-success")[0]["status"], "HOLD")
+    def test_fence_with_trailing_info_is_not_closer(self):
+        result=profile._first_use_blocks("~~~sh\ncommand\n~~~not-close\noutput\n~~~")
+        self.assertEqual(len(result),1)
+        self.assertEqual(result[0]["end_line_in_section"],5)
     def test_document_first_journey_must_have_next_action(self):
         self.contract["journey_mode"] = "read"
         self.write_readme(BASE.replace("Run this example to create a visible demonstration:", "Study the material:")

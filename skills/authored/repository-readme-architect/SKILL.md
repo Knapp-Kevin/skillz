@@ -6,7 +6,7 @@ metadata:
   author: Skillz Maintainers
   category: Technical Writing
   display-name: Repository README Architect
-  version: 0.6.0
+  version: 0.7.0
   license: MIT
 ---
 
@@ -65,6 +65,8 @@ A bounded **platinum-grade acceptance** means all applicable material
 truth, reader-first-success, navigation, source-integrity, safety and
 maintainability conditions have evidence. It is not a self-awarded number,
 a universal section template, or an excuse to add decorative content.
+
+For portable claim and acceptance receipts, see [evidence receipt](references/evidence-receipt.md). It is an optional aid; consistency is not authentication or reader acceptance.
 
 ## Required procedure contract and quality profile
 

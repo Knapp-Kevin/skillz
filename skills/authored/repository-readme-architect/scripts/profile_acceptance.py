@@ -179,6 +179,62 @@ def _section(cleaned, pattern):
     return None
 
 
+# A bounded syntax observation, not a shell parser or execution receipt.
+_INPUT_LANGS = frozenset(("sh","bash","shell","zsh","fish","powershell","pwsh","ps1","cmd","bat","python","py","javascript","js","typescript","ts","rust","go","ruby","java","kotlin","c","cpp","csharp","cs","sql"))
+_OUTPUT_LANGS = frozenset(("output","stdout","stderr","log","logs"))
+_GENERIC_SETUP = re.compile(
+    r"(?i)^(?:cargo test(?:\s+.*)?|npm test(?:\s+.*)?|pytest(?:\s+.*)?|"
+    r"go test(?:\s+.*)?|make test(?:\s+.*)?|git clone(?:\s+.*)?|"
+    r"pip(?:3)? install(?:\s+.*)?|python(?:3)? -m pip install(?:\s+.*)?|"
+    r"npm (?:install|ci)(?:\s+.*)?|cd(?:\s+.*)?)$")
+_EXPECTED_LABEL = re.compile(r"(?i)^\s*(?:expected (?:output|result)|(?:sample )?output|stdout|stderr|you should see)\s*:\s*$")
+
+
+def _first_use_blocks(section):
+    """Classify complete supported fences without executing or echoing content."""
+    active = None
+    prior = ""
+    result = []
+
+    def finish(closed, end):
+        language, start, body, output_label = active[2:]
+        lines = [line.strip() for line in body if line.strip() and not line.lstrip().startswith("#")]
+        if not closed:
+            kind = "AMBIGUOUS_UNCLOSED"
+        elif language in _OUTPUT_LANGS or output_label:
+            kind = "OUTPUT_ONLY"
+        elif not lines:
+            kind = "EMPTY_OR_COMMENT"
+        elif language not in _INPUT_LANGS:
+            kind = "AMBIGUOUS_LANGUAGE_OR_TRANSCRIPT"
+        elif all(_GENERIC_SETUP.fullmatch(re.sub(r"^\$\s+", "", line)) for line in lines):
+            kind = "GENERIC_SETUP_OR_TEST"
+        else:
+            kind = "INPUT_SYNTAX_CANDIDATE"
+        result.append({"kind":kind,"start_line_in_section":start,
+                       "end_line_in_section":end,"closed":closed})
+
+    for n, line in enumerate(section.splitlines(), 1):
+        m = local.FENCE.match(line)
+        if active is not None:
+            if m and m.group(1)[0] == active[0] and len(m.group(1)) >= active[1] and not line[m.end():].strip():
+                finish(True,n)
+                active = None
+                prior = ""
+            else:
+                active[4].append(line)
+        elif m:
+            marker = m.group(1)
+            info = line[m.end():].strip()
+            language = info.split()[0].casefold() if info else ""
+            active = [marker[0],len(marker),language,n,[],bool(_EXPECTED_LABEL.fullmatch(prior))]
+        elif line.strip():
+            prior = line
+    if active is not None:
+        finish(False,len(section.splitlines()))
+    return result
+
+
 def _opening(cleaned):
     """Collect the first public-facing paragraph, not title/banner/badges."""
     seen_title = False
@@ -323,27 +379,24 @@ def audit(root, readme, cfg):
         else:
             check("toc", "PASS", "common local heading links and labels match")
 
+    blocks = []
     step = _section(cleaned, START_HEAD)
     if step is None:
         check("first-success", "FAIL", "no usable first-reader journey section")
     elif cfg["journey_mode"] == "execute":
-        # Read raw QUICK START alone. An unrelated architecture example is not
-        # first-use onboarding, and Git clone/cargo test alone is not product use.
+        # Inspect only the selected first-use section, not a later developer example.
         actual = _section(raw.splitlines(), START_HEAD) or ""
-        blocks = re.findall(r"(?ms)^ {0,3}(?:\x60{3,}|~{3,})[^\n]*\n(.*?)\n {0,3}(?:\x60{3,}|~{3,})", actual)
-        generic = re.compile(
-            r"(?i)^(?:cargo test|npm test|pytest(?: .*)?|go test(?: .*)?|"
-            r"make test|git clone(?: .*)?|pip install(?: .*)?|npm install(?: .*)?)$")
-        actual_calls = [line.strip() for b in blocks for line in b.splitlines()
-                        if line.strip() and not line.lstrip().startswith("#")]
-        meaningful = any(not generic.fullmatch(line) for line in actual_calls)
+        blocks = _first_use_blocks(actual)
+        kinds = {block["kind"] for block in blocks}
         observable = bool(re.search(
             r"\b(?:expected|you should see|output|result|prints|creates|opens|displays|shows)\b",
             step, re.I))
-        if not meaningful or not observable:
-            check("first-success", "FAIL", "example must show product use and observable outcome, not only developer checks")
+        if "INPUT_SYNTAX_CANDIDATE" in kinds and observable:
+            check("first-success", "HOLD", "input syntax candidate and expected result present; source, execution and reader outcome unverified")
+        elif any(kind.startswith("AMBIGUOUS_") for kind in kinds):
+            check("first-success", "HOLD", "ambiguous input or transcript requires manual interpretation; no first-use claim established")
         else:
-            check("first-success", "HOLD", "actual first-use command/result present; correctness and execution unverified")
+            check("first-success", "FAIL", "example needs product-use input and an expected outcome, not only setup, tests or output")
     elif not re.search(r"\[[^\]]+\]\([^)]+\)", step) or not re.search(
             r"\b(?:read|open|follow|explore|start|see)\b", step, re.I):
         check("first-success", "FAIL", "documentation-first path needs a concrete next reading action")
@@ -380,6 +433,7 @@ def audit(root, readme, cfg):
     failures = sum(x["status"] == "FAIL" for x in checks)
     return {
         "profile": cfg["profile"], "checks": checks, "failed": failures,
+        "first_use_block_observations": blocks, "first_use_execution_observed": False,
         "quality_status": "FAIL" if failures else "HOLD",
         "technical_delivery_status": "NOT_RUN",
         "editorial_acceptance_status": "HOLD", "completion_permitted": False,

@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "mode": "VERIFY",
+  "profile": "gold",
+  "snapshot": {
+    "repository": "example.invalid/demo",
+    "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "readme_path": "README.md",
+    "readme_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "audience": "newcomer",
+    "archetype": "library"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "kind": "feature",
+      "state": "NOT_ESTABLISHED",
+      "decision": "OMIT",
+      "evidence": [],
+      "scope": "fictional example only"
+    }
+  ],
+  "first_use": {
+    "mode": "execute",
+    "status": "NOT_RUN",
+    "input_evidence": [],
+    "expected_evidence": [],
+    "observed_evidence": [],
+    "reason": "Synthetic schema example, no execution"
+  },
+  "gates": {
+    "truth": {
+      "status": "NOT_RUN",
+      "evidence": [],
+      "reason": "Synthetic example"
+    },
+    "first_success": {
+      "status": "NOT_RUN",
+      "evidence": [],
+      "reason": "Synthetic example"
+    },
+    "navigation": {
+      "status": "NOT_RUN",
+      "evidence": [],
+      "reason": "Synthetic example"
+    },
+    "preservation": {
+      "status": "NOT_RUN",
+      "evidence": [],
+      "reason": "Synthetic example"
+    },
+    "information_architecture": {
+      "status": "NOT_RUN",
+      "evidence": [],
+      "reason": "Synthetic example"
+    },
+    "authority": {
+      "status": "NOT_RUN",
+      "evidence": [],
+      "reason": "Synthetic example"
+    }
+  },
+  "outcomes": {
+    "technical_delivery": {
+      "status": "NOT_RUN",
+      "evidence": [],
+      "reason": "Synthetic example"
+    },
+    "editorial": {
+      "status": "NOT_RUN",
+      "evidence": [],
+      "reason": "Synthetic example"
+    },
+    "rendered": {
+      "status": "NOT_RUN",
+      "evidence": [],
+      "reason": "Synthetic example"
+    },
+    "independent_reader": {
+      "status": "NOT_RUN",
+      "evidence": [],
+      "reason": "Synthetic example"
+    }
+  }
+}

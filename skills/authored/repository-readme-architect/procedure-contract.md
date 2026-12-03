@@ -71,6 +71,8 @@ from the unrelated next `##` section to fake first-use success. This is
 enforced by the bundled profile checker and synthetic regressions,
 not an excuse to self-certify editorial quality.
 
+Separate command/API input, generic setup/test instructions, expected output and observed output. Record ambiguous or unsupported examples as HOLD for manual interpretation. An input-language fence is only a syntax candidate, not proof of a runnable command, source compatibility or actual success. Never execute README snippets to classify them.
+
 **Normative qualitative gates are not fulfilled by section presence.**
 Independently review (1) Why→What→How in the opening and the 30-second
 purpose test, (2) tenth-grade comprehension of introductory copy,
