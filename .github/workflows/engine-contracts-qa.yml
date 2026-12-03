@@ -61,6 +61,7 @@ jobs:
           python3 -B skills/authored/accounting-finance/tests/test_accounting_checks.py -v
           python3 -B skills/authored/skill-trial-evidence-auditor/tests/test_audit_trials.py -v
           python3 -B skills/authored/skill-trial-evidence-auditor/tests/test_audit_design.py -v
+          python3 -B skills/authored/skill-trial-evidence-auditor/tests/test_audit_statistics.py -v
           python3 -B scripts/qa/test-engine-builder.py
           python3 -B scripts/qa/test-engine-builder-design.py
           python3 -B scripts/qa/test-session-design.py

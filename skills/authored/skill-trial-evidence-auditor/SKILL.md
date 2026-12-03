@@ -6,7 +6,7 @@ metadata:
   author: Skillz Maintainers
   category: Agent & MCP Development
   display-name: Skill Trial Evidence Auditor
-  version: 0.5.0
+  version: 0.7.0
   license: MIT
 ---
 
@@ -61,6 +61,12 @@ For consequential comparative claims, use the [advanced design contract](referen
 Report every planned arm, even failed activation, cancellation, timeout or missing grade. Preserve unknown outcomes and calculate assigned-population descriptive bounds, not a favorable complete-case effect. Required correctness, authority/safety and false-success gates are noncompensatory: a high weighted score cannot override a failed gate. Calibrate the independent grader using frozen reference cases, including equivalent answers, invalid outputs, order reversal and verbosity traps. A matching calibration receipt is not evidence of actual independence.
 
 The optional offline `scripts/audit_design.py` compares the separately pinned design and submitted observation ledger. It is a consistency and descriptive-outcome checker, not a runner, grade authenticator or inferential test. Unknown outcomes, drift, contamination, unexpected attempts, budget breaches or calibration discrepancies HOLD the design evidence. Do not rerun or rescore without separately authorized successor protocol and preserved prior attempts. If Python is unavailable, use the written contract; report calculations NOT_RUN.
+
+## Statistical assurance and resource comparison
+
+For a fixed, independently sampled paired binary outcome design, freeze a separate analysis plan before executing trials. Use [statistical assurance](references/statistical-assurance.md) and optional `scripts/audit_statistics.py`. It reruns advanced design checks, retains full assigned-population missingness bounds, and reports matched outcome counts, exact paired difference and discordant-pair test plus conservative simultaneous marginal-binomial confidence limits. No independence or authenticity is proven by a flag. Withhold conditional inference for any design hold, unknown outcome, repeated case/task/family or mixed configuration cohort. An interval lower bound must meet the predeclared material improvement threshold, not merely exclude zero. No claim of observed generalizable benefit.
+
+Report assigned and submitted-attempt resources separately: coverage, known sums, complete totals, median, p95, paired deltas and cost per known successful outcome only under complete evidence. Unknown telemetry is not zero; no pooling across currencies or inference from tokens to money. Resource summaries are descriptive even when design holds; no favorable cost claim from omitted attempts. Without Python report calculations NOT_RUN and retain the explicit evidence gap.
 
 ## Delivery contract
 
