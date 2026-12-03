@@ -1454,25 +1454,25 @@
       "license_verified_at": "2026-12-01",
       "provenance_path": "registry/skills/local-skills/accounting-finance.yaml",
       "verification_path": "registry/verification/local-skills/accounting-finance.yaml",
-      "skill_blob_sha": "d0a0e7b0d74f485cb232d2726fe22d697f2e6f7b",
-      "package_tree_sha": "90186e5a61040cc6630a946e3c1257c7784308cf",
+      "skill_blob_sha": "67c8ef0fd51e3de883efab15a1a2712d64f3a155",
+      "package_tree_sha": "4eaac7099ef9b2a87f657441eca6041974a67b20",
       "package_file_count": 36,
       "review_status": "needs-re-review",
       "review_score": "NOT_ASSESSED_UPDATED_SOURCE",
       "behavioral_validation": "not-run",
       "host_authority": "external-side-effect",
       "publication_status": "reference-only-not-production-qualified",
-      "rights_note": "Original authored procedures and helper; no upstream content incorporated. Historical 0.1.0 scoped originality review inspected 13/14 sources; 0.5.0 Codex code review passed, not exhaustive comparative review. Independent 0.6.0 review pending.",
+      "rights_note": "Independent ACCEPT_SCOPE_ORIGINALITY at frozen 0.9.1: 15 changed files compared across 28,585 upstream files, previously unexamined openaccountants included; no substantive overlap reported. MIT unchanged; stable version/doc delta pending exact review. No legal clearance. https://github.com/Knapp-Kevin/skillz/issues/1050#issuecomment-7365295283",
       "source_pr": "https://github.com/Knapp-Kevin/skillz/pull/1032",
-      "package_version": "0.9.1",
+      "package_version": "1.0.0",
       "capability_paths": [
         "finance/reporting",
         "finance/budgeting",
         "finance/financial-literacy"
       ],
-      "review_note": "0.9.1 preference lifecycle candidate: read-only consent comparison and host-native atomic revision, migration, revocation and readback contract. Historical 0.9.0 qualification in #1048. Successor review and tests pending; no native, paired or professional validation or promotion.",
-      "previous_reviewed_skill_blob_sha": "b1bbd786e46ac89769718b80305c99906c9e0db5",
-      "previous_reviewed_package_tree_sha": "4280a1cd2a00004d7fb27832db4f6d7cfa92319d"
+      "review_note": "Stable reference contract candidate; independent frozen-tree ACCEPT_SCOPE, no high/medium findings, two advisory notes dispositioned. Exact successor checks and review pending; no native, paired or professional validation or promotion. https://github.com/Knapp-Kevin/skillz/issues/1050#issuecomment-7365295283",
+      "previous_reviewed_skill_blob_sha": "d0a0e7b0d74f485cb232d2726fe22d697f2e6f7b",
+      "previous_reviewed_package_tree_sha": "90186e5a61040cc6630a946e3c1257c7784308cf"
     }
   ]
 }

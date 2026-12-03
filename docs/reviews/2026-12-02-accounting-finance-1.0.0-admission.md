@@ -1,0 +1,12 @@
+# Accounting & Finance v1.0.0 stable admission candidate
+
+Frozen baseline de0818032b84bffaacd0d64d7af335591c3628e9, package 90186e5a61040cc6630a946e3c1257c7784308cf, reviewed head f35098bded105f7b993eadf045f330ba5a51f64f. Candidate package 4eaac7099ef9b2a87f657441eca6041974a67b20, entrypoint 67c8ef0fd51e3de883efab15a1a2712d64f3a155. [Independent Claude receipt](https://github.com/Knapp-Kevin/skillz/issues/1050#issuecomment-7365295283) reports ACCEPT_SCOPE for stable portable reference contract, no HIGH/MEDIUM findings; two LOW advisory notes. All 36 reviewed files, 21 unchanged/11 modified/four added since original review; 40 methods plus 45 subtests passed; 51/51 historical oracle values recomputed; 2000 NPV cases (1895 exact, 105 correct limit holds, zero mismatches); 15 changed files compared against 28,585 upstream files, including openaccountants, no substantive overlap reported. These are reviewer-reported exact predecessor evidence, not independently rerun here. No legal clearance or professional certification.
+
+## Advisory dispositions
+
+- LOW example: strict JSON schema rejects extra keys; preserve zero-tree sentinel and explicitly clarify intentionally non-loadable example in preferences/README.md. Do not add comments to JSON or change its allowed fields.
+- LOW version: SKILL.md metadata, schema base_skill_version and example base_skill_version synchronized to 1.0.0. Actual frozen pack.json has no version field; keep its exact reviewed bytes, module definitions and file membership unchanged. Registry versions and source fingerprints updated. Fictional test versions remain explicit historical synthetic inputs, not claims of actual host migration.
+
+Only four shipped files changed: three version values and one example-documentation clarification; other 32 files byte-identical, including helper, tests, manifest, license, all specialty references. No capability expansion or changed safety rules. 100 source cases retained, 36 files. Existing reference-only disposition, behavioral not-run, review status needs-re-review pending exact stable successor review; do not silently inherit predecessor score. No new dependencies, live trials, professional solicitation or automatic authority. #1033/#1036 remain separate; comparative execution DESIGNED_NOT_RUN.
+
+Exact successor CI and independent delta review required before merge, then publication verification and #1050 closure. No actual consumer data or provider activity.
