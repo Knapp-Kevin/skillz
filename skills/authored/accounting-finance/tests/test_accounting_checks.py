@@ -4,6 +4,7 @@ from decimal import Decimal
 from pathlib import Path
 import subprocess
 import sys
+import tempfile
 import unittest
 
 SCRIPT = Path(__file__).resolve().parent / "accounting_checks.py"
@@ -470,6 +471,109 @@ class AccountingChecks(unittest.TestCase):
         rc, result = run("statement_ties", **statements)
         self.assertEqual(rc, 2)
         self.assertEqual(result["differences"]["income_statement"], "10.00")
+
+    def test_integrated_payroll_liability_and_funding(self):
+        # Fictional opening cash/equity 500, no other assets/liabilities.
+        # Gross wages 100, worker withholding 20, employer contribution 10,
+        # cash paid to workers 80; later remit 15 and borrow 50.
+        journals = [
+            dict(journal_id="payroll", account="wages", debit="100", credit="0"),
+            dict(journal_id="payroll", account="employer_cost", debit="10", credit="0"),
+            dict(journal_id="payroll", account="cash", debit="0", credit="80"),
+            dict(journal_id="payroll", account="withholding", debit="0", credit="20"),
+            dict(journal_id="payroll", account="employer_due", debit="0", credit="10"),
+            dict(journal_id="remit", account="withholding", debit="15", credit="0"),
+            dict(journal_id="remit", account="cash", debit="0", credit="15"),
+            dict(journal_id="loan", account="cash", debit="50", credit="0"),
+            dict(journal_id="loan", account="debt", debit="0", credit="50"),
+        ]
+        self.assertEqual(run("journal", lines=journals)[0], 0)
+        movements = {}
+        for row in journals:
+            k = row["account"]
+            movements[k] = movements.get(k, Decimal(0)) + Decimal(row["debit"]) - Decimal(row["credit"])
+        opening = {"cash": Decimal(500), "equity": Decimal(-500)}
+        closing = {k: opening.get(k, Decimal(0)) + movements.get(k, Decimal(0))
+                   for k in ("cash", "withholding", "employer_due", "debt")}
+        closing["equity"] = opening["equity"] + movements["wages"] + movements["employer_cost"]
+        oracle = [dict(id=k, amount=v) for k,v in
+                  (("cash","455"),("withholding","-5"),("employer_due","-10"),
+                   ("debt","-50"),("equity","-390"))]
+        target = [dict(id=k, amount=str(v)) for k,v in closing.items()]
+        rc, result = run("population_ties", source=oracle, target=target)
+        self.assertEqual((rc, result["status"], result["source_total"]), (0, "ARITHMETIC_TIED", "0.00"))
+        args = dict(opening=dict(assets="500",liabilities="0",equity="500",cash="500"),
+                    closing=dict(assets="455",liabilities="65",equity="390",cash="455"),
+                    income=[], expenses=["100","10"], reported_profit="-110",
+                    other_equity_movements=[],
+                    cash_flows=dict(operating=["-80","-15"], investing=[], financing=["50"], other=[]),
+                    cash_statement_open="500",cash_statement_close="455")
+        self.assertEqual(run("statement_ties", **args)[0], 0)
+        liabilities = [
+            dict(id="withholding",opening="0",increases=["20"],decreases=["15"],reported_closing="5"),
+            dict(id="employer_due",opening="0",increases=["10"],decreases=[],reported_closing="10")]
+        self.assertEqual(run("balance_rollforward", accounts=liabilities)[0], 0)
+        # Reclassifying five across distinct obligation identities keeps the
+        # total liability and statement equations green but must fail.
+        liabilities[0]["reported_closing"] = "0"
+        liabilities[1]["reported_closing"] = "15"
+        rc, result = run("balance_rollforward", accounts=liabilities)
+        self.assertEqual((rc, [r["difference"] for r in result["accounts"]]), (2, ["5.00","-5.00"]))
+        self.assertEqual(run("statement_ties", **args)[0], 0)
+        # Next-period independently evidenced remittance 15 and debt 50.
+        rc, result = run("cash_forecast", opening="455", periods=[
+            dict(id="next",inflow="0",outflow="65")])
+        self.assertEqual((rc,result["periods"][0]["closing"]), (0,"390.00"))
+
+    def test_targeted_mutations_are_rejected_by_regressions(self):
+        # Trusted local source only. Mutate temporary copies, never the
+        # installed helper. Each selected test must pass on the original
+        # and fail by assertion (not crash/import failure) on its mutant.
+        source = SCRIPT.read_text(encoding="utf-8")
+        tests = Path(__file__).read_text(encoding="utf-8")
+        mutants = [
+            ("journal_aggregate", "all(a == b for a,b in groups.values())",
+             "sum(a-b for a,b in groups.values()) == 0",
+             "test_net_zero_cannot_mask_separate_unbalanced_journals"),
+            ("rollforward_aggregate", '        out.update(status="ARITHMETIC_TIED" if tied else "NOT_RECONCILED",\n                   accounts=results)',
+             '        out.update(status="ARITHMETIC_TIED" if sum(D(r["difference"]) for r in results) == 0 else "NOT_RECONCILED",\n                   accounts=results)',
+             "test_balance_rollforward_individual_ties"),
+            ("statement_cross_tie_removed", 'cf_close-closing["cash"]',
+             'D(0)', "test_statement_independent_ties"),
+            ("missing_intercompany_zero", 'difference = None if receivable is None or payable is None else receivable-payable',
+             'difference = (receivable or D(0))-(payable or D(0))',
+             "test_intercompany_offset_and_missing_side"),
+            ("npv_period_zero", 'discounted += units * factor ** period',
+             'discounted += units * factor ** (period - 1)',
+             "test_discounted_cash_flows_exact_and_signed"),
+            ("npv_ties_away", '2 * r == discounted.denominator and q % 2',
+             '2 * r == discounted.denominator',
+             "test_discounted_cash_flows_round_once_half_even"),
+            ("population_aggregate", '        out.update(status="ARITHMETIC_TIED" if tied else "NOT_RECONCILED",\n                   source_count=len(source)',
+             '        out.update(status="ARITHMETIC_TIED" if sum(source.values(), D(0)) == sum(target.values(), D(0)) else "NOT_RECONCILED",\n                   source_count=len(source)',
+             "test_population_ties_preserve_identity_and_missing_zero"),
+        ]
+        with tempfile.TemporaryDirectory(prefix="accounting-mutations-") as directory:
+            root = Path(directory)
+            helper = root / "accounting_checks.py"
+            test_file = root / "test_accounting_checks.py"
+            test_file.write_text(tests, encoding="utf-8")
+            for name, anchor, replacement, method in mutants:
+                with self.subTest(mutant=name):
+                    self.assertEqual(source.count(anchor), 1, name)
+                    mutant = source.replace(anchor, replacement, 1)
+                    self.assertNotEqual(mutant, source)
+                    compile(mutant, str(helper), "exec")
+                    helper.write_text(source, encoding="utf-8")
+                    command = [sys.executable, "-B", str(test_file), "AccountingChecks." + method]
+                    baseline = subprocess.run(command, capture_output=True, text=True, timeout=15, check=False)
+                    self.assertEqual(baseline.returncode, 0, name)
+                    helper.write_text(mutant, encoding="utf-8")
+                    changed = subprocess.run(command, capture_output=True, text=True, timeout=15, check=False)
+                    self.assertEqual(changed.returncode, 1, name)
+                    self.assertIn("FAIL: " + method, changed.stderr, name)
+                    self.assertNotIn("ERROR:", changed.stderr, name)
+                    self.assertIn("AssertionError", changed.stderr, name)
 
 if __name__ == "__main__":
     unittest.main()

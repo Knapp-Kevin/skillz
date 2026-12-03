@@ -123,3 +123,8 @@ Designed cases only; no native execution claimed.
 - Equity-method workpaper: investee results, rights and measurement policy verified; reconcile supported share, distributions and investment carrying amount. Remove investee evidence or change control classification: HOLD affected measurement, no double recognition in consolidated results.
 
 The first two cases are implemented as synthetic CLI arithmetic regressions; agent behavior and approval invalidation are designed cases, not executed native tests.
+
+## Integrated liability and targeted mutation assurance (0.7.1 candidate)
+
+- Opening cash/equity 500; gross wages 100, employee withholding 20, employer contribution 10, net pay 80, remittance 15 and borrowing 50. Expected cash 455, withholding 5, employer due 10, debt 50, equity 390, profit -110; next payment 65 leaves 390. Shift withholding 5 to employer due: individual obligations fail while total liability remains 65. No jurisdictional rates are inferred; supplied synthetic amounts are assumed verified.
+- Seven named temporary helper mutants challenge aggregate journal, account and population checks, missing intercompany sides, independent statement ties, NPV period timing and half-even rounding. Require the selected original regression to pass and the mutated regression to fail by assertion, not crash. No claim of exhaustive mutation coverage or agent execution.
