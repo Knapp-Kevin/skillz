@@ -33,3 +33,7 @@ Read [SKILL.md](SKILL.md) and [synthetic cases](examples/acceptance.md).
 Aggregate measured artifact reads are capped at 256 MiB; each occurrence consumes budget even if an attempted comparison later fails. Malformed enum types, deep JSON and oversized actual manifest reads fail closed. Schema 1 reports `target_context_bound: false`; its local byte match cannot establish platform-specific installation coverage. See [private presentation preferences](references/preference-lifecycle.md). Exact qualification pending.
 
 The manifest parser enforces a 64-container nesting limit before decoding; quoted delimiters and escaped quotes do not contribute to depth. This is independent of Python decoder recursion behavior.
+
+## v0.5.0 target-context candidate
+
+Schema 2 adds a separately supplied expected target contract and exact build, provenance and installation-context consistency checks. Distinct installation receipts are required per channel; shared artifact bytes and identical provenance context are permitted. See the two fictional schema 2 JSON examples and `--require-target-context`. Structural agreement is not external authentication. Legacy schema 1 is preserved only for local-byte comparison.

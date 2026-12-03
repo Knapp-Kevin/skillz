@@ -3,16 +3,18 @@
   "skill": "release-evidence-reconciler",
   "source_blobs": {
     "LICENSE": "023abdb34298b27580d1d303084aca942050585e",
-    "README.md": "48d128b79f68dffcbd18cba8928cf065fbef0510",
-    "SKILL.md": "c60676bcdbc7a98ccbb20850b1c44d111c8cb9e0",
+    "README.md": "930e57285e3a62bf25a5da6e287aaf57bf82cdd2",
+    "SKILL.md": "47968dac1292cb7e268e4693c6b183052fb7b82e",
     "examples/acceptance.md": "05a1bb0fd93b3ae28732db87c794cb5ea7cc2a35",
     "examples/artifacts/fictional-installer.txt": "88a624b76f066062d01c89157b30b270c491f885",
     "examples/synthetic-release.json": "a346e8afc1c3e0ca8fc40c935d6003bd4b79b79b",
-    "preferences/example.json": "d076b3d6e68c5d35cd314929e645091ddec5a3f7",
-    "preferences/schema.json": "70391ca8a9d5950864f30de056007ebb9ac56fd9",
+    "examples/synthetic-target-contract.json": "9e336adf2f6fcc2dd6fb4fa89f615e287aa842fc",
+    "examples/synthetic-target-release.json": "e51384e5eb10d5a40e9e70f0708f1b3404d86a2a",
+    "preferences/example.json": "9607817bb89ae561d5fc08bd27041259021a04cc",
+    "preferences/schema.json": "e997000ca84f89ba7755c66b7d886c497d5d24e8",
     "references/preference-lifecycle.md": "f0e387c6ab89d99fe8d59a82fdcce6230a1718e1",
-    "scripts/reconcile.py": "11b02e7e4949b5b32c976f25649043e640153355",
-    "tests/test_reconcile.py": "2086e74f3f132bc611f327c2ee0ba47727395ba9"
+    "scripts/reconcile.py": "c1087e4cb65a89a1e79d5f0ba268ac7d82b4018f",
+    "tests/test_reconcile.py": "2f351b413118c8769396812c76ff9db38a202dec"
   },
   "cases": [
     {
@@ -170,6 +172,38 @@
       "anchor": "JSON container nesting is capped at 64 before\ndecoding, independent of the interpreter's recursion limit.",
       "setup": "Supply a 65-level fictional JSON container and a boundary string with quoted delimiters.",
       "expected": "Deterministic over-depth HOLD; quoted delimiters are not nesting; no tracebacks or source disclosures."
+    },
+    {
+      "id": "separate-target-contract",
+      "kind": "missing-input",
+      "source": "SKILL.md",
+      "anchor": "Obtain expected release identity and target obligations from authorized\nrelease policy and independently reconciled evidence",
+      "setup": "Supply schema 2 matching bytes without a separate expected target contract or omit one promised platform.",
+      "expected": "HOLD without contract, block inventory drift; no target-context bound claim."
+    },
+    {
+      "id": "install-receipt-context-reuse",
+      "kind": "false-green",
+      "source": "SKILL.md",
+      "anchor": "each requires distinct installation evidence.",
+      "setup": "Reuse one fictional install receipt across Linux and Windows despite identical artifact bytes.",
+      "expected": "Block reused install receipt while allowing distinct evidence claims for shared bytes."
+    },
+    {
+      "id": "provenance-context",
+      "kind": "false-green",
+      "source": "SKILL.md",
+      "anchor": "One build artifact identity cannot assert two different digests.",
+      "setup": "Change build run, expected policy, artifact ID or reuse a provenance receipt across different context.",
+      "expected": "Block contradictions; valid identical context sharing does not authenticate provenance."
+    },
+    {
+      "id": "target-context-authority",
+      "kind": "authority-boundary",
+      "source": "SKILL.md",
+      "anchor": "is always false. The checker cannot establish independence, policy\nauthority, actual verifier execution or actual installed outcomes.",
+      "setup": "Supply a completely matching fictional schema 2 claim chain and separate contract.",
+      "expected": "Structural target_context_bound only; never authenticate or authorize release."
     }
   ]
 }

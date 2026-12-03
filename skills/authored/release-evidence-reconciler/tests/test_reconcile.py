@@ -585,6 +585,163 @@ class ReleaseEvidenceTests(unittest.TestCase):
         self.assertNotIn(str(p), process.stderr)
         self.assertNotIn("Traceback", process.stderr)
 
+    def target_fixture(self):
+        data = m.read_json(ROOT / "examples" / "synthetic-target-release.json")
+        contract = m.read_json(ROOT / "examples" / "synthetic-target-contract.json")
+        return data, contract
+
+    def two_targets(self):
+        data, contract = self.target_fixture()
+        second = copy.deepcopy(data["channels"][0])
+        second.update(id="windows_x64", platform="windows")
+        second["install"].update(channel_id="windows_x64", platform="windows",
+                                 environment_id="fictional-windows-clean",
+                                 receipt="fictional-windows-install")
+        data["expected_channels"].append(second["id"])
+        data["channels"].append(second)
+        target = copy.deepcopy(contract["targets"][0])
+        target.update(id=second["id"], platform="windows",
+                      environment_id="fictional-windows-clean")
+        contract["targets"].append(target)
+        return data, contract
+
+    def test_v2_exact_target_contract_positive_never_authenticates(self):
+        data, contract = self.target_fixture()
+        result = m.inspect(data, self.root, contract)
+        self.assertTrue(result["target_context_bound"])
+        self.assertEqual(result["status"], "LOCAL_BYTE_CHAIN_MATCHED_UNTRUSTED_RECEIPTS")
+        for name in ("target_contract_authenticated", "release_authorized",
+                     "installed_product_accepted", "installer_execution_observed_by_this_tool",
+                     "external_attestation_signature_verified_by_this_tool"):
+            self.assertFalse(result[name])
+
+    def test_v2_absent_separate_contract_holds(self):
+        data, _ = self.target_fixture()
+        result = m.inspect(data, self.root)
+        self.assertIn("EXPECTED_TARGET_CONTRACT_MISSING", result["holds"])
+        self.assertFalse(result["target_context_bound"])
+
+    def test_v2_wrong_expected_release_identity_blocks(self):
+        for name in ("repository", "commit", "tag", "build_run_id"):
+            with self.subTest(name=name):
+                data, contract = self.target_fixture()
+                contract[name] = OTHER if name == "commit" else "fictional-other"
+                result = m.inspect(data, self.root, contract)
+                self.assertIn("TARGET_CONTRACT_RELEASE_IDENTITY_DIFFERS:" + name,
+                              result["blockers"])
+                self.assertFalse(result["target_context_bound"])
+
+    def test_v2_expected_target_inventory_cannot_be_shrunk(self):
+        data, contract = self.two_targets()
+        data["expected_channels"].pop()
+        data["channels"].pop()
+        result = m.inspect(data, self.root, contract)
+        self.assertIn("EXPECTED_CHANNELS_DIFFER_FROM_TARGET_CONTRACT", result["blockers"])
+
+    def test_v2_target_platform_architecture_and_artifact_drift_blocks(self):
+        for name in ("platform", "architecture", "artifact_id"):
+            with self.subTest(name=name):
+                data, contract = self.target_fixture()
+                data["channels"][0][name] = "fictional-other"
+                result = m.inspect(data, self.root, contract)
+                self.assertIn("CHANNEL_TARGET_DIFFERS:linux_x64", result["blockers"])
+
+    def test_v2_install_target_context_drift_blocks(self):
+        for name in m.TARGET_FIELDS:
+            with self.subTest(name=name):
+                data, contract = self.target_fixture()
+                data["channels"][0]["install"][name] = "fictional-other"
+                result = m.inspect(data, self.root, contract)
+                self.assertIn("INSTALL_EXPECTED_TARGET_DIFFERS:linux_x64", result["blockers"])
+
+    def test_v2_install_release_context_drift_blocks(self):
+        for name in ("repository", "source_commit", "build_run_id", "channel_id"):
+            with self.subTest(name=name):
+                data, contract = self.target_fixture()
+                data["channels"][0]["install"][name] = OTHER if name == "source_commit" else "other"
+                result = m.inspect(data, self.root, contract)
+                self.assertIn("INSTALL_RELEASE_CONTEXT_DIFFERS:linux_x64", result["blockers"])
+
+    def test_v2_valid_shared_artifact_requires_distinct_install_receipts(self):
+        data, contract = self.two_targets()
+        result = m.inspect(data, self.root, contract)
+        self.assertTrue(result["target_context_bound"])
+        self.assertEqual(result["measured_artifact_bytes"], 2 * len(PAYLOAD))
+        data["channels"][1]["install"]["receipt"] = data["channels"][0]["install"]["receipt"]
+        result = m.inspect(data, self.root, contract)
+        self.assertIn("INSTALL_RECEIPT_REUSED:windows_x64", result["blockers"])
+        self.assertFalse(result["target_context_bound"])
+
+    def test_v2_provenance_reuse_with_changed_context_blocks(self):
+        data, contract = self.two_targets()
+        second = data["channels"][1]
+        second["artifact_id"] = "fictional-other-artifact"
+        second["install"]["artifact_id"] = second["artifact_id"]
+        second["provenance"]["artifact_id"] = second["artifact_id"]
+        contract["targets"][1]["artifact_id"] = second["artifact_id"]
+        result = m.inspect(data, self.root, contract)
+        self.assertIn("PROVENANCE_RECEIPT_CONTEXT_REUSED:windows_x64", result["blockers"])
+        second["provenance"]["verifier_receipt"] = "fictional-other-verifier"
+        self.assertTrue(m.inspect(data, self.root, contract)["target_context_bound"])
+
+    def test_v2_provenance_build_and_policy_drift_blocks(self):
+        for name in ("build_run_id", "artifact_id", "builder_id", "verification_policy_id"):
+            with self.subTest(name=name):
+                data, contract = self.target_fixture()
+                data["channels"][0]["provenance"][name] = "fictional-other"
+                result = m.inspect(data, self.root, contract)
+                expected = ("PROVENANCE_BUILD_CONTEXT_DIFFERS:" if name in
+                            ("build_run_id", "artifact_id") else "PROVENANCE_EXPECTED_POLICY_DIFFERS:")
+                self.assertIn(expected + "linux_x64", result["blockers"])
+
+    def test_v2_build_artifact_id_cannot_claim_different_digests(self):
+        data, contract = self.two_targets()
+        data["channels"][1]["build_sha256"] = DIFFERENT
+        result = m.inspect(data, self.root, contract)
+        self.assertIn("BUILD_ARTIFACT_ID_DIGEST_CONFLICT:windows_x64", result["blockers"])
+
+    def test_v2_duplicate_target_contract_ids_refused(self):
+        data, contract = self.target_fixture()
+        contract["targets"].append(copy.deepcopy(contract["targets"][0]))
+        with self.assertRaisesRegex(m.Invalid, "DUPLICATE_TARGET_CONTRACT_ID"):
+            m.inspect(data, self.root, contract)
+
+    def test_v2_missing_install_binding_is_invalid(self):
+        data, contract = self.target_fixture()
+        del data["channels"][0]["install"]["environment_id"]
+        with self.assertRaisesRegex(m.Invalid, "missing required fields"):
+            m.inspect(data, self.root, contract)
+
+    def test_v2_contract_rejects_extra_fields_and_legacy_use(self):
+        data, contract = self.target_fixture()
+        with self.assertRaisesRegex(m.Invalid, "LEGACY_SCHEMA_TARGET_CONTRACT_UNSUPPORTED"):
+            m.inspect(fixture(), self.root, contract)
+        contract["authorize_release"] = True
+        with self.assertRaisesRegex(m.Invalid, "unexpected field"):
+            m.inspect(data, self.root, contract)
+
+    def test_cli_require_target_context_refuses_legacy_match(self):
+        p = self.root / "legacy.json"
+        p.write_text(json.dumps(fixture()), encoding="utf-8")
+        result = subprocess.run(
+            [sys.executable, str(SCRIPT), "--manifest", str(p),
+             "--artifact-root", str(self.root), "--require-target-context"],
+            capture_output=True, text=True)
+        self.assertEqual(result.returncode, 3, result.stderr)
+        self.assertFalse(json.loads(result.stdout)["target_context_bound"])
+
+    def test_cli_v2_exact_separate_contract(self):
+        data, contract = self.target_fixture()
+        p, c = self.root / "release.json", self.root / "target.json"
+        p.write_text(json.dumps(data), encoding="utf-8")
+        c.write_text(json.dumps(contract), encoding="utf-8")
+        result = subprocess.run(
+            [sys.executable, str(SCRIPT), "--manifest", str(p),
+             "--artifact-root", str(self.root), "--target-contract", str(c),
+             "--require-target-context"], capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertTrue(json.loads(result.stdout)["target_context_bound"])
+
     def test_example_manifest_and_bytes_match(self):
         manifest = m.read_json(ROOT / "examples" / "synthetic-release.json")
         result = m.inspect(manifest, ROOT / "examples" / "artifacts")
