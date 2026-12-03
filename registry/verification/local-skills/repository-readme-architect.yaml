@@ -1,20 +1,20 @@
 schema_version: 1
 skill_name: repository-readme-architect
-skill_version: "0.5.2"
+skill_version: "0.6.0"
 source_id: local-skills
 license_spdx: MIT
 license_evidence_path: skills/authored/repository-readme-architect/LICENSE
 copyright_holder: Kevin Knapp
 local_path: skills/authored/repository-readme-architect/SKILL.md
 fingerprint_algorithm: git-blob-sha1
-content_blob_sha: fae8ef92b4c95127842f303e214caec055ea3821
-complete_package_tree_sha: 51c9e49a6ac8c15c0e2fd0f957b544773f0fa5bf
+content_blob_sha: b49bcffec9b95d6015d1bc831a138299e2a35862
+complete_package_tree_sha: dba9278078becb6e0cb9b7f4a44663f7e541e630
 characterized_at: "2026-11-20"
 reviewed_at: "2026-11-20"
 verification_status: needs-re-review
-verification_basis: security-refinement-source-revision-pending-tests
+verification_basis: integrity-refinement-source-revision-pending-tests
 validation_status: not-run
-validation_note: "Required procedure text preserved verbatim in package; structural preflight and regression tests pending. Real host behavior and user outcomes NOT_RUN."
+validation_note: "v0.6.0 exact-head regression and source review pending. Native and reader outcomes NOT_RUN."
 rubric: docs/skill-verification.md
 rubric_score: "NOT_ASSESSED_UPDATED_SOURCE"
 tags:
@@ -24,8 +24,5 @@ tags:
   authority: [read-only-default, user-authorized-focused-write]
   portability: high
 notes: >-
-  The first complete package QA exposed a dormant test that edited only an
-  in-memory PNG and asserted a nonexistent asset-digest check. Replaced it
-  with a valid, written narrow PNG and matching SHA digest; all 190 source
-  methods passed. Exact metadata head pending. Editorial advisory remains
-  nonblocking and does not certify reader comprehension or host adoption.
+  Historical 190-method v0.5.2 receipt is not current qualification.
+  Reconcile exact candidate regressions and admission before publication.

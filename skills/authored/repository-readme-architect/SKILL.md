@@ -6,7 +6,7 @@ metadata:
   author: Skillz Maintainers
   category: Technical Writing
   display-name: Repository README Architect
-  version: 0.5.2
+  version: 0.6.0
   license: MIT
 ---
 
@@ -93,7 +93,9 @@ The detailed contract includes the original binding qualitative requirements, ne
 
 ## Release gates and failure dispositions
 
-Include four additional explicit gates before claiming delivery readiness: (A) applicable formatter rules discovered and locally checked where possible, (B) all changed/removed substantive baseline sections accounted for with verified disposition evidence, (C) generated-file/region ownership respected, and (D) candidate HEAD and required CI/review gates adjudicated without bypass. Unknown or unexecuted gates are NOT_RUN, not PASS. Do not publish a destructive UPLIFT with missing section dispositions or an unverified generated-owner source. Keep any machine report and human evidence separate.\n\nBefore calling any output "platinum", "production-ready" or fully
+Include four additional explicit gates before claiming delivery readiness: (A) applicable formatter rules discovered and locally checked where possible, (B) all changed/removed substantive baseline sections accounted for with verified disposition evidence, (C) generated-file/region ownership respected, and (D) candidate HEAD and required CI/review gates adjudicated without bypass. Unknown or unexecuted gates are NOT_RUN, not PASS. Do not publish a destructive UPLIFT with missing section dispositions or an unverified generated-owner source. Keep any machine report and human evidence separate.
+
+Before calling any output "platinum", "production-ready" or fully
 verified, report the six applicable gates: (1) factual truth and
 published-artifact authority, (2) reader first-success, (3) internal
 navigation/accessibility and verified external links where authorized,

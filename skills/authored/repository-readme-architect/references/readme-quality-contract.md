@@ -188,7 +188,7 @@ approved working area. Example:
 Optional bounded offline check:
 
 ~~~sh
-python3 scripts/profile_acceptance.py --root /approved/project \
+python3 -B scripts/profile_acceptance.py --root /approved/project \
   --readme README.md --profile gold \
   --contract .review/readme-gold-contract.json
 ~~~
@@ -250,8 +250,8 @@ Use two adversarial reader perspectives even when there is no independent consum
 The bundled `scripts/check_readme.py` performs bounded local links, common GitHub-style heading anchors, reference definitions and generated markers. It supports only common Markdown forms, is **not** a full CommonMark/GFM parser and has no network access or claim validator. Use it on a *separately authorized local repository snapshot*:
 
 ```sh
-python3 scripts/check_readme.py --root /approved/repository --readme README.md
-python3 scripts/check_readme.py --root /approved/repository --readme README.md --baseline .review/old-README.md
+python3 -B scripts/check_readme.py --root /approved/repository --readme README.md
+python3 -B scripts/check_readme.py --root /approved/repository --readme README.md --baseline .review/old-README.md
 ```
 
 `--baseline` must point to a normal non-symlink file inside the approved root and is used only to compare explicit `<!-- generated:begin -->` / `<!-- generated:end -->` spans. The baseline should not be committed into the target repository without separate authorization. Result is JSON on stdout; return `0` means *no blockers among supported local checks*, `1` means an identified local blocker, and `2` means invalid input. Any unsupported complex Markdown, non-Markdown anchors, link syntax or remote destination stays **not checked**. The helper never rewrites the README, calls GitHub, runs user commands, or verifies product outcomes. If Python is unavailable, execute the equivalent source-bound inspection manually, mark unverified cases and do not pretend the helper ran.
@@ -291,12 +291,11 @@ scope; prefer check-only modes and record unavoidable changes.
 Before altering a baseline, record every substantive ATX/Setext
 heading section, introductory text, nested content, code examples,
 technical limits and footnotes. Use a stable *baseline-bound*
-section ID and normalized digest of heading level, title and body. Include
+section ID and exact UTF-8 digest of the original heading line and body. Include
 heading-only sections, including warnings like `Experimental` or
 `Not production-ready`. A change in prose, semantics, code or caveat
 is NOT automatically preserved because the heading survived.
-A normalized text match only proves some bytes remain, not that
-they have the same meaning or prominence.
+An exact section match establishes a single retained occurrence, not its semantic meaning, hierarchy or prominence. Review context and order independently.
 
 Disposition vocabulary and validation obligations:
 
@@ -317,7 +316,7 @@ Optional machine manifest for
   "sections": [
     {
       "section_id": "s1",
-      "original_sha256": "SHA256_OF_NORMALIZED_HEADING_LEVEL_TITLE_AND_BODY",
+      "original_sha256": "SHA256_OF_EXACT_UTF8_HEADING_AND_BODY",
       "disposition": "SUPERSEDED",
       "evidence_ref": "AUTHORIZED_PINNED_REPLACEMENT_EVIDENCE"
     }
@@ -332,9 +331,8 @@ Obtain each real \`original_sha256\` from the preflight's
 baseline's ATX-heading blocks (including heading-only sections) and
 preamble, fingerprints full heading-plus-body sections, reports changes
 and checks manifest identity, file existence for relocation, and
-whether a complete normalized section appears at the destination.
-Existing v0.3.0 body-only manifest hashes become stale under v0.3.1 and
-must be recomputed from the original baseline before any disposition is accepted.
+whether a complete exact section appears at the destination.
+Legacy normalized and body-only manifest hashes are stale under the exact-byte method; recompute from the original baseline before accepting a disposition. Do not use a candidate to reconstruct the baseline.
 It does **not** authenticate a disposition's source evidence or
 understand all Markdown structure, tables and semantic changes.
 Setext headings, generated footers and special project-specific
@@ -450,11 +448,11 @@ ruleset stays \`REQUIRED_CHECKS_UNVERIFIED\`.
 ### Script output and claim boundary
 
 ~~~text
-python3 scripts/delivery_preflight.py --root /approved/repository \
+python3 -B scripts/delivery_preflight.py --root /approved/repository \
   --mode UPLIFT --readme README.md \
   --baseline .review/README-before.md \
   --dispositions .review/section-dispositions.json
-python3 scripts/check_readme.py --root /approved/repository \
+python3 -B scripts/check_readme.py --root /approved/repository \
   --readme README.md --baseline .review/README-before.md
 ~~~
 

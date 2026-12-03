@@ -1066,8 +1066,8 @@
       "license_verified_at": "2026-11-20",
       "provenance_path": "registry/skills/local-skills/repository-readme-architect.yaml",
       "verification_path": "registry/verification/local-skills/repository-readme-architect.yaml",
-      "skill_blob_sha": "fae8ef92b4c95127842f303e214caec055ea3821",
-      "package_tree_sha": "51c9e49a6ac8c15c0e2fd0f957b544773f0fa5bf",
+      "skill_blob_sha": "b49bcffec9b95d6015d1bc831a138299e2a35862",
+      "package_tree_sha": "dba9278078becb6e0cb9b7f4a44663f7e541e630",
       "package_file_count": 18,
       "review_status": "needs-re-review",
       "review_score": "NOT_ASSESSED_UPDATED_SOURCE",
@@ -1075,7 +1075,7 @@
       "host_authority": "read-only; focused repository write on explicit user request",
       "publication_status": "reference-only-not-production-qualified",
       "rights_note": "First-party MIT complete README skill with optional local-only checker and in-package evidence contract; external source and source rights never imported. Focused repo writes only on explicit owner action, no automatic CI or publication.",
-      "package_version": "0.5.2",
+      "package_version": "0.6.0",
       "capability_paths": [
         "technical-writing/documentation-ia",
         "software-engineering/developer-experience",
@@ -1083,7 +1083,7 @@
       ],
       "previous_reviewed_skill_blob_sha": "f9824eda1efb5df463ec46c77256edcd96d10b57",
       "previous_reviewed_package_tree_sha": "84bac1b6e2dd01ab568669f2ab7508c268fce983",
-      "review_note": "Portable entrypoint refactor; original binding quality, safeguards and five-step method preserved verbatim in required procedure-contract.md. Exact-head tests pending; host behavior and user acceptance not run. Version unchanged. Current source update: domain-specific injection challenge, categorical feedback, private preference routing and bounded recursive improvement. Prior receipts historical; host behavior NOT_RUN. Version unchanged.",
+      "review_note": "Integrity refinement #1060: exact UTF-8 section preservation, duplicate occurrence accounting, first-reference precedence, fence closing, generated newline identity and baseline ownership, full HEAD identifiers. Candidate tests pending; native/reader outcomes NOT_RUN.",
       "source_pr": "https://github.com/Knapp-Kevin/skillz/pull/873"
     },
     {
