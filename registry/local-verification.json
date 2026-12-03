@@ -315,7 +315,7 @@
           "high"
         ]
       },
-      "notes": "v1.2.2 exact candidate #1084: bounded file read and JSON depth, incomplete lineage handling, evidence-logic and preference safeguards; 58 regression specifications, 25 normative acceptance cases. Exact executable, independent and host qualification pending. Native behavior NOT_RUN. Historical reviewed tree 4f1576d8c8170e1b14f97e761a2dcfd4a8bcd0c4, blob 524507190260732cb28ac40ad0865672de5c2980, score 18/20: Exact v1.1 source and three-element package re-pinned after source-level research-claim parity repairs; five offline synthetic cases for historical Fact Check, no independent agent-host A/B or 1.5x gain.",
+      "notes": "Independent ACCEPT_SCOPE for exact v1.2.2 stable portable reference (https://github.com/Knapp-Kevin/skillz/issues/1084#issuecomment-7394200640); 58/58 independently and hosted, 18 oracle scenarios zero mismatches, 7/8 targeted mutations caught, 16 schema negatives rejected and real-tree positive accepted, 25 source-plan cases across 10 assessed hosts and static readiness 10/10. Three LOW nonblocking advisories retained in candidate review; no rubric promotion or native validation. Distribution pending. v1.2.2 exact candidate #1084: bounded file read and JSON depth, incomplete lineage handling, evidence-logic and preference safeguards; 58 regression specifications, 25 normative acceptance cases. Exact executable, independent and host qualification pending. Native behavior NOT_RUN. Historical reviewed tree 4f1576d8c8170e1b14f97e761a2dcfd4a8bcd0c4, blob 524507190260732cb28ac40ad0865672de5c2980, score 18/20: Exact v1.1 source and three-element package re-pinned after source-level research-claim parity repairs; five offline synthetic cases for historical Fact Check, no independent agent-host A/B or 1.5x gain.",
       "previous_content_blob_sha": "524507190260732cb28ac40ad0865672de5c2980",
       "previous_package_tree_sha": "4f1576d8c8170e1b14f97e761a2dcfd4a8bcd0c4",
       "reviewed_at": "2026-12-03"
@@ -1013,6 +1013,40 @@
       "previous_content_blob_sha": "29de6cb583efaca3edac1ea39fa557909b17807b",
       "previous_package_tree_sha": "6c9075636b92c6bddd601bcfdb8f975131a93ec1",
       "reviewed_at": "2026-11-19"
+    },
+    {
+      "skill_name": "technical-competency-calibration",
+      "local_path": "skills/authored/technical-competency-calibration/SKILL.md",
+      "fingerprint_algorithm": "git-blob-sha1",
+      "content_blob_sha": "647e46fcc8019a53386a34e6e685baa1ffa19e26",
+      "complete_package_tree_sha": "49a65f6f8e47f31165a1c3908451f54e542ee01d",
+      "verification_status": "unverified",
+      "validation_status": "not-run",
+      "rubric_score": "NOT_ASSESSED_NUMERIC_RUBRIC",
+      "tags": {
+        "use_case": [
+          "evaluation",
+          "communication",
+          "education"
+        ],
+        "lifecycle": [
+          "discovery",
+          "evaluation"
+        ],
+        "characteristic": [
+          "evidence-first",
+          "traceable",
+          "safety-bounded"
+        ],
+        "authority": [
+          "read-only"
+        ],
+        "portability": [
+          "high"
+        ]
+      },
+      "notes": "Independent exact v1.0.0 ACCEPT_SCOPE for stable portable reference only: https://github.com/Knapp-Kevin/skillz/issues/1086#issuecomment-7393238999. Original checker 10/10 assessed ready, 2 unassessed; final tests 9/9. No canonical numeric rubric promotion or native effectiveness claim. Current checker successor changes only an unrelated skill fingerprint; fresh integration checks required.",
+      "reviewed_at": "2026-12-03"
     }
   ],
   "retired_legacy_records": [

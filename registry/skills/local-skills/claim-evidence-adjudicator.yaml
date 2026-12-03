@@ -33,3 +33,5 @@ review_note_20261119: "Historical v1.1 source pin documented in docs/reviews/202
 # exact current source review pending; native behavior NOT_RUN. Historical receipts retained.
 
 review_20261203: "v1.2.2 exact candidate #1084: bounded file read and JSON depth, incomplete lineage handling, evidence-logic and preference safeguards; 58 regression specifications, 25 normative acceptance cases. Exact executable, independent and host qualification pending. Native behavior NOT_RUN."
+
+review_admission_20261203: "Independent ACCEPT_SCOPE for exact v1.2.2 stable portable reference (https://github.com/Knapp-Kevin/skillz/issues/1084#issuecomment-7394200640); 58/58 independently and hosted, 18 oracle scenarios zero mismatches, 7/8 targeted mutations caught, 16 schema negatives rejected and real-tree positive accepted, 25 source-plan cases across 10 assessed hosts and static readiness 10/10. Three LOW nonblocking advisories retained in candidate review; no rubric promotion or native validation. Distribution pending."

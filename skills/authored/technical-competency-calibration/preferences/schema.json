@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "skill_id",
+    "base_skill_version",
+    "base_package_tree_sha1"
+  ],
+  "properties": {
+    "version": {
+      "const": 2
+    },
+    "skill_id": {
+      "const": "technical-competency-calibration"
+    },
+    "base_skill_version": {
+      "const": "1.0.0"
+    },
+    "base_package_tree_sha1": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{40}$",
+      "not": {
+        "const": "0000000000000000000000000000000000000000"
+      }
+    },
+    "interview_mode": {
+      "enum": [
+        "quick",
+        "standard",
+        "focused"
+      ]
+    },
+    "question_pacing": {
+      "enum": [
+        "one-at-a-time",
+        "batch"
+      ]
+    },
+    "verbosity": {
+      "enum": [
+        "brief",
+        "balanced",
+        "detailed"
+      ]
+    },
+    "terminology": {
+      "enum": [
+        "plain-first",
+        "technical-with-definitions",
+        "domain-adaptive"
+      ]
+    },
+    "examples": {
+      "enum": [
+        "when-needed",
+        "frequent",
+        "minimal"
+      ]
+    },
+    "presentation": {
+      "enum": [
+        "result-first",
+        "step-by-step",
+        "context-first"
+      ]
+    },
+    "collaboration": {
+      "enum": [
+        "teach-first",
+        "delivery-first",
+        "balanced"
+      ]
+    }
+  }
+}
