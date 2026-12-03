@@ -28,6 +28,12 @@ function normalize(a,g,proof={}){
   if(typeof id!=="string"||seen.has(id)||retired.has(id))continue;seen.add(id);
   rows.push({id,title:id.split("/").slice(1).join("/").replace(/-/g," "),family:id.split("/")[0],tags:[],type:"lead",rights_status:"REFERENCE_ONLY_UNVERIFIED_UPSTREAM_RIGHTS"});
  }
+ for(const record of g.retired_legacy_ids||[]){
+  const id=record.id;
+  if(typeof id!=="string"||seen.has(id))continue;
+  seen.add(id);
+  rows.push({id,title:id.split("/").slice(1).join("/").replace(/-/g," "),family:id.split("/")[0],tags:[],type:"historical",rights_status:"RETIRED_HISTORICAL_REFERENCE_ONLY",replacement_id:record.replacement_id||null});
+ }
  return rows;
 }
 const stop=new Set(["the","and","with","for","my","our","want","need","help","into","from","that","this","work","using","can","would","like","more","better","how","to","of","in","on","a","an","is","it"]);
@@ -36,13 +42,13 @@ const unique=a=>[...new Set(a)];
 function search(rows,query,domain,source){
  const terms=unique(words(query)); const domainTerms=words(domain);
  return rows.map(row=>{
-  const hay=words([row.title,row.id,...row.tags,row.benefit,row.evidence_example].join(" "));const title=words(row.title);
+  const hay=words([row.title,row.id].join(" "));const title=words(row.title);
   const matched=terms.filter(t=>hay.some(w=>w===t||w.startsWith(t)));const matches=matched.length;
-  const domainMatch=!domain||row.tags.some(t=>t===domain||t.startsWith(domain+"/"))||domainTerms.every(t=>hay.includes(t));
+  const domainMatch=!domain||row.tags.some(t=>t===domain||t.startsWith(domain+"/"))||row.type!=="authored"&&row.tags.length===0||domainTerms.every(t=>hay.includes(t));
   const score=matches*3+terms.filter(t=>title.includes(t)).length;
   return {row,score,domainMatch,matched};
  }).filter(x=>(!source||x.row.type===source)&&x.domainMatch&&(!terms.length||x.score>0))
- .sort((a,b)=>b.score-a.score||(a.row.type==="authored"?0:1)-(b.row.type==="authored"?0:1)||a.row.title.localeCompare(b.row.title)||a.row.id.localeCompare(b.row.id)).map(x=>({...x.row,matched_terms:x.matched}));
+ .sort((a,b)=>b.score-a.score||a.row.title.localeCompare(b.row.title)||a.row.id.localeCompare(b.row.id)).map(x=>({...x.row,matched_terms:x.matched}));
 }
 function nonnegative(value){const n=Number(value);return Number.isFinite(n)&&n>=0?n:0;}
 function estimate(x,weeks=13){
@@ -86,7 +92,7 @@ function blueprint(fields,steps){
  return {errors:[],blueprint:{schema_version:1,kind,name,description:fields.description.trim(),outcome:fields.outcome.trim(),trigger:fields.trigger.trim(),non_trigger:fields.non_trigger.trim(),inputs:fields.inputs.trim(),verification:fields.verification.trim(),failure_handling:fields.failure_handling.trim(),authority:fields.authority,copyright_holder:fields.copyright_holder.trim(),rights_declaration:"caller-asserts-original-content",steps:normalized,modules:[],preference_slots:[]}};
 }
 function handoff({need,host,items,weeks,rate,build,capabilities}){
- return {schema_version:1,kind:"skillz-workbench-handoff",status:"USER_AUTHORED_PLAN_NOT_INSTALLED",source:repo,bootstrap:repo+"/blob/main/engine/skills/skill-bootstrap/SKILL.md",discovery_contract:repo+"/blob/main/docs/discovery/full-corpus-search-contract.md",need,host:host||"other",capabilities,selection:items.map(({row,...x})=>({candidate:row,...x})),estimate:{assumptions:"User estimates, no observed improvement or guaranteed ROI. Group estimates by recurring task to avoid obvious duplication.",...portfolio(items,weeks,rate),weeks,rate},custom_skill:build||null,required_agent_actions:["Reconfirm host, scope and permission; model name is not the host.","Expand discovery across accessible source families by outcome and mechanism. Treat the shortlist as leads only.","Review exact upstream source, revision, package-level license, NOTICE and security/dependencies. Reference identifiers do not grant copying, adaptation, commercial use, redistribution or installation rights. If any applicable rights are unknown or prohibited, HOLD that action; compare lawful alternatives and decide USE_EXISTING, ADAPT, CREATE, COMPOSE or HOLD.","Run shared host compatibility preflight on the entire candidate; resolve blockers or provide portable handoff.","Challenge positive and negative triggers, unavailable capabilities, authority and false success. Never imply install or execution from a static pass.","Install only with explicit authorization and supported host mechanism; otherwise supply complete package and user instructions."]};
+ return {schema_version:1,kind:"skillz-workbench-handoff",status:"USER_AUTHORED_PLAN_NOT_INSTALLED",source:repo,bootstrap:repo+"/blob/main/engine/skills/skill-bootstrap/SKILL.md",discovery_contract:repo+"/blob/main/docs/discovery/full-corpus-search-contract.md",need,host:host||"other",capabilities,selection:items.filter(x=>x.row.type!=="historical").map(({row,...x})=>({candidate:row,...x})),estimate:{assumptions:"User estimates, no observed improvement or guaranteed ROI. Group estimates by recurring task to avoid obvious duplication.",...portfolio(items,weeks,rate),weeks,rate},custom_skill:build||null,required_agent_actions:["Reconfirm host, scope and permission; model name is not the host.","Expand discovery across accessible source families by outcome and mechanism. Treat the shortlist as leads only.","Review exact upstream source, revision, package-level license, NOTICE and security/dependencies. Reference identifiers do not grant copying, adaptation, commercial use, redistribution or installation rights. If any applicable rights are unknown or prohibited, HOLD that action; compare lawful alternatives and decide USE_EXISTING, ADAPT, CREATE, COMPOSE or HOLD.","Run shared host compatibility preflight on the entire candidate; resolve blockers or provide portable handoff.","Challenge positive and negative triggers, unavailable capabilities, authority and false success. Never imply install or execution from a static pass.","Install only with explicit authorization and supported host mechanism; otherwise supply complete package and user instructions."]};
 }
 const api={profiles,domains,normalize,search,estimate,portfolio,blueprint,handoff};if(typeof module!=="undefined"&&module.exports)module.exports=api;else root.SkillzCore=api;
 })(globalThis);
