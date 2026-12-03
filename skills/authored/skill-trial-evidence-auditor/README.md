@@ -7,3 +7,5 @@ Start with [SKILL.md](SKILL.md). The [receipt contract](references/trial-contrac
 Without Python, follow the complete main procedure and clearly label calculations not executed. External benchmarking runners and vendor links are optional, not dependencies. No host access, scheduling, persistence, installation, model calls or evaluation credits are granted by reading this package.
 
 Version 0.3 adds [assignment and estimand design](references/assignment-design.md) and a separate pinned roster comparison. Historical receipts remain readable but cannot establish a recorded positive signal without a matching roster. [Private presentation preferences](references/preference-lifecycle.md) are optional and cannot alter evaluation criteria.
+
+Version 0.5 adds the [advanced design and observation contract](references/advanced-design.md), optional offline [design checker](scripts/audit_design.py), and independent synthetic regressions. Historical schema-1 receipts remain supported by audit_trials.py; they cannot substitute for advanced design evidence.

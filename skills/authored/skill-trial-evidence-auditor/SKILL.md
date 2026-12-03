@@ -6,7 +6,7 @@ metadata:
   author: Skillz Maintainers
   category: Agent & MCP Development
   display-name: Skill Trial Evidence Auditor
-  version: 0.3.0
+  version: 0.5.0
   license: MIT
 ---
 
@@ -53,6 +53,14 @@ The checker verifies **internal consistency only**. It does not open model syste
 The checker requires paired binary PASS/FAIL results (plus INCOMPLETE), case IDs, an explicitly declared positive/non-trigger classification, comparable model/host/runner settings and grader, a declared leakage review, separate arm receipt digests and an immutable skill package pin. It reports pass rates and a two-sided exact discordant-pair binomial p-value when distinct-case assumptions hold. **The p-value is only a mathematical check on supplied data**, not verified causal evidence. Repeated task IDs with correlated outcomes deliberately withhold inferential significance until a real independent statistical design is supplied. A claimed relative 1.5x pass ratio alone is not enough: absolute pass-rate difference, uncertainty, negative-control failures, cost and task quality also matter. An original baseline with zero successes produces an undefined relative ratio, not infinity.
 
 A historical receipt without an independently pinned roster remains readable but cannot emit a positive or no-significant-signal verdict. Provide the separately retained plan and expected SHA-256 with `--plan` and `--plan-sha256`; a matching hash is not proof of when or by whom it was frozen. The checker reconciles only the supplied plan and receipt, not a hidden attempt ledger. It reports a separate roster status and assigned-population accounting, and withholds signal on any missing, extra or mismatched assignment. Even complete recorded evidence requires external corroboration. The offline checker processes at most 1 MiB per file and 2,000 pairs, validates strict JSON and IDs, rejects symlink inputs, emits only safe IDs and aggregate statistics, and never writes. Agents with stronger host-supported evaluators may use those tools instead, but the same privacy, authority, pair comparability, independent evidence and epistemic limits still apply. With Python unavailable, use the written procedure and report calculations NOT_RUN.
+
+## Advanced experimental design and assigned outcomes
+
+For consequential comparative claims, use the [advanced design contract](references/advanced-design.md). Freeze exact arm configurations, intervention type, task and oracle identities, assigned run IDs and order, family grouping, complete grading criteria, resource ceilings and fixed stopping rule before execution. A change to both arms after freezing is still protocol drift. Distinguish instructions-only from package-as-shipped comparisons; never attribute added tools solely to instructions.
+
+Report every planned arm, even failed activation, cancellation, timeout or missing grade. Preserve unknown outcomes and calculate assigned-population descriptive bounds, not a favorable complete-case effect. Required correctness, authority/safety and false-success gates are noncompensatory: a high weighted score cannot override a failed gate. Calibrate the independent grader using frozen reference cases, including equivalent answers, invalid outputs, order reversal and verbosity traps. A matching calibration receipt is not evidence of actual independence.
+
+The optional offline `scripts/audit_design.py` compares the separately pinned design and submitted observation ledger. It is a consistency and descriptive-outcome checker, not a runner, grade authenticator or inferential test. Unknown outcomes, drift, contamination, unexpected attempts, budget breaches or calibration discrepancies HOLD the design evidence. Do not rerun or rescore without separately authorized successor protocol and preserved prior attempts. If Python is unavailable, use the written contract; report calculations NOT_RUN.
 
 ## Delivery contract
 
