@@ -1,20 +1,20 @@
 schema_version: 1
 skill_name: claim-evidence-adjudicator
-skill_version: "1.2.1"
+skill_version: "1.2.2"
 source_id: local-skills
 license_spdx: MIT
 license_evidence_path: skills/authored/claim-evidence-adjudicator/LICENSE
 copyright_holder: Kevin Knapp
 local_path: skills/authored/claim-evidence-adjudicator/SKILL.md
 fingerprint_algorithm: git-blob-sha1
-content_blob_sha: a5ee57537139043fef24dbedfa6011d3be0ff241
-complete_package_tree_sha: 78fe6a5a5739613ba45794627a2800d073a0655f
+content_blob_sha: 758b3c20cf448a235408f00e50e6856b632577e5
+complete_package_tree_sha: ad2a2224df7f1a213a579a50b42b75250d9500f7
 characterized_at: "2026-11-20"
-reviewed_at: "2026-11-20"
+reviewed_at: "2026-12-03"
 verification_status: needs-re-review
-verification_basis: updated-feedback-and-multiturn-text-pending-exact-source-review
+verification_basis: v122-exact-candidate-pending-qualification
 validation_status: not-run
-validation_note: "Current SKILL has optional sanitized feedback and multi-turn continuity. Previous tests apply to previous source SHA only; current host behavioral validation NOT_RUN."
+validation_note: "v1.2.2 exact candidate #1084: bounded file read and JSON depth, incomplete lineage handling, evidence-logic and preference safeguards; 58 regression specifications, 25 normative acceptance cases. Exact executable, independent and host qualification pending. Native behavior NOT_RUN."
 rubric: docs/skill-verification.md
 rubric_score: "NOT_ASSESSED_UPDATED_SOURCE"
 tags:
@@ -33,3 +33,5 @@ review_note_20261119: "Historical prior v1.1 static review; current v1.2 method 
 
 # 2026-12-01 #1033: optional consumer adaptation and outcome-feedback delta;
 # exact current source review pending; native behavior NOT_RUN. Historical receipts retained.
+
+review_20261203: "v1.2.2 exact candidate #1084: bounded file read and JSON depth, incomplete lineage handling, evidence-logic and preference safeguards; 58 regression specifications, 25 normative acceptance cases. Exact executable, independent and host qualification pending. Native behavior NOT_RUN."

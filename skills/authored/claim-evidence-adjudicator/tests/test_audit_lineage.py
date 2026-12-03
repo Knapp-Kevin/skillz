@@ -2,6 +2,9 @@
 from __future__ import annotations
 
 import copy
+import contextlib
+import io
+import os
 import importlib.util
 import json
 from pathlib import Path
@@ -9,6 +12,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 HERE = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location("lineage_method", HERE / "scripts/audit_lineage.py")
@@ -289,6 +293,88 @@ class MethodTests(unittest.TestCase):
         r=engine.audit(d)
         self.assertFalse(r["source_authenticity_verified"])
         self.assertEqual(r["claims"][0]["status"],"HUMAN_OR_HOST_ADJUDICATION_REQUIRED")
+
+    @unittest.skipUnless(hasattr(os, "mkfifo"), "POSIX FIFO required")
+    def test_cli_refuses_fifo_without_blocking(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            inp = Path(tmp) / "pipe.json"
+            os.mkfifo(inp)
+            proc = subprocess.run(
+                [sys.executable, str(HERE / "scripts/audit_lineage.py"),
+                 "--input", str(inp)], capture_output=True, text=True, timeout=5)
+            self.assertEqual(proc.returncode, 2)
+            self.assertIn("regular file", proc.stderr)
+            self.assertFalse(proc.stdout)
+
+    def test_cli_enforces_actual_read_limit_after_stat(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            inp = Path(tmp) / "growing.json"
+            inp.write_text("{}", encoding="utf-8")
+            oversized = b" " * engine.MAX_SIZE + b"{}"
+            out, err = io.StringIO(), io.StringIO()
+            with mock.patch.object(Path, "open", return_value=io.BytesIO(oversized)):
+                with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+                    rc = engine.main(["--input", str(inp)])
+            self.assertEqual(rc, 2)
+            self.assertIn("1MiB", err.getvalue())
+            self.assertFalse(out.getvalue())
+
+    def test_cli_rejects_excessive_json_depth_without_traceback(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            inp = Path(tmp) / "deep.json"
+            inp.write_text("[" * 2000 + "0" + "]" * 2000, encoding="utf-8")
+            proc = subprocess.run(
+                [sys.executable, str(HERE / "scripts/audit_lineage.py"),
+                 "--input", str(inp)], capture_output=True, text=True, timeout=5)
+            self.assertEqual(proc.returncode, 2)
+            self.assertIn("nesting", proc.stderr)
+            self.assertNotIn("Traceback", proc.stderr)
+            self.assertFalse(proc.stdout)
+
+    def test_cli_quoted_delimiters_do_not_count_as_nesting(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            inp = Path(tmp) / "quoted.json"
+            d = example()
+            d["claims"][0]["proposition"] = 'quoted [{{] " \\\\ ' * 25
+            inp.write_text(json.dumps(d), encoding="utf-8")
+            proc = subprocess.run(
+                [sys.executable, str(HERE / "scripts/audit_lineage.py"),
+                 "--input", str(inp)], capture_output=True, text=True, timeout=5)
+            self.assertEqual(proc.returncode, 0, proc.stderr)
+            self.assertFalse(json.loads(proc.stdout)["source_authenticity_verified"])
+
+    def test_cli_missing_parent_does_not_echo_supplied_source_id(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            inp = Path(tmp) / "bad.json"
+            d = example()
+            d["sources"][2]["id"] = "opaque_private_marker"
+            d["sources"][2]["derived_from"] = ["unknown_parent"]
+            inp.write_text(json.dumps(d), encoding="utf-8")
+            proc = subprocess.run(
+                [sys.executable, str(HERE / "scripts/audit_lineage.py"),
+                 "--input", str(inp)], capture_output=True, text=True, timeout=5)
+            self.assertEqual(proc.returncode, 2)
+            self.assertIn("missing upstream source", proc.stderr)
+            self.assertNotIn("opaque_private_marker", proc.stderr)
+            self.assertFalse(proc.stdout)
+
+    def test_incomplete_unknown_root_needs_no_fabricated_id(self):
+        d = example()
+        d["sources"][0]["origin_id"] = None
+        d["sources"][0]["lineage_complete"] = False
+        r = self.result(d)
+        self.assertIn("LINEAGE_INCOMPLETE", r["source_checks"][0]["exclusions"])
+        self.assertEqual(r["source_checks"][0]["recorded_origin_ids"], [])
+        self.assertFalse(r["source_checks"][2]["eligible"])
+        self.assertEqual(r["source_checks"][2]["recorded_origin_ids"], [])
+
+    def test_complete_root_still_requires_origin_id(self):
+        self.bad(lambda d: d["sources"][0].update(origin_id=None))
+
+    def test_json_depth_boundary(self):
+        self.assertIsNone(engine.check_json_depth("[" * 64 + "0" + "]" * 64))
+        with self.assertRaises(engine.InvalidInput):
+            engine.check_json_depth("[" * 65 + "0" + "]" * 65)
 
     def test_bool_load_bearing_required(self):
         self.bad(lambda d:d["claims"][0].update(load_bearing=1))

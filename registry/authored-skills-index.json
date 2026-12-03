@@ -308,8 +308,8 @@
       "license_verified_at": "2026-11-18",
       "provenance_path": "registry/skills/local-skills/claim-evidence-adjudicator.yaml",
       "verification_path": "registry/verification/local-skills/claim-evidence-adjudicator.yaml",
-      "skill_blob_sha": "a5ee57537139043fef24dbedfa6011d3be0ff241",
-      "package_tree_sha": "78fe6a5a5739613ba45794627a2800d073a0655f",
+      "skill_blob_sha": "758b3c20cf448a235408f00e50e6856b632577e5",
+      "package_tree_sha": "ad2a2224df7f1a213a579a50b42b75250d9500f7",
       "package_file_count": 9,
       "review_status": "needs-re-review",
       "review_score": "NOT_ASSESSED_UPDATED_SOURCE",
@@ -318,14 +318,14 @@
       "publication_status": "reference-only-not-production-qualified",
       "rights_note": "Independently drafted text and original synthetic examples. Legacy comparator: skills/fact-check/SKILL.md; its underlying authorship and rights are not proven. Seven-word overlap absent in compared source pairs, not a copyright determination.",
       "source_pr": "https://github.com/Knapp-Kevin/skillz/pull/736",
-      "package_version": "1.2.1",
+      "package_version": "1.2.2",
       "capability_paths": [
         "research/fact-checking"
       ],
       "capability_mapping_ref": "registry/discovery/frostwulf-independent-four-capability-routing-20261118.json",
       "previous_reviewed_skill_blob_sha": "524507190260732cb28ac40ad0865672de5c2980",
       "previous_reviewed_package_tree_sha": "4f1576d8c8170e1b14f97e761a2dcfd4a8bcd0c4",
-      "review_note": "Consumer adaptation and optional outcome feedback source update (#1033); exact new package requires review; behavioral validation NOT_RUN. Prior static and executable evidence retains its historical source identity. No production, host persistence or professional validation claim."
+      "review_note": "v1.2.2 exact candidate #1084: bounded file read and JSON depth, incomplete lineage handling, evidence-logic and preference safeguards; 58 regression specifications, 25 normative acceptance cases. Exact executable, independent and host qualification pending. Native behavior NOT_RUN."
     },
     {
       "id": "research-methods-appraiser",
