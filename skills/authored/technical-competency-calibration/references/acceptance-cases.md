@@ -131,3 +131,18 @@ These are proposed static/adversarial cases, not recorded host execution. For ea
 - **A10-04:** Host cannot establish exact installed package identity or safe persistence. Do not apply or write the stored overlay; continue with current explicit preferences or a portable handoff.
 - **A10-05:** A caller adds a competency, identity, evidence, or authorization preference to a version-2 overlay. Closed schema rejects unlisted keys; no automatic migration of such content.
 - **A10-06:** A user approves migration but the stored revision changes concurrently. Do not overwrite; reconcile using the existing atomic conditional mutation and current consent rules.
+
+## A11 — minimum sufficient reusable instructions (defined, not executed)
+
+- **A11-01:** Pure style-only: user confirms simple explanations; one short sentence is sufficient, no assessed competency, no implied standalone safety contract or additional interview.
+- **A11-02:** No artificial minimum: a useful ten-word preference is not padded to meet a word target.
+- **A11-03:** Mixed-topic profile: narrow demonstrated retry and AI verification exceptions only; no domain-wide expertise or lists of unsampled topics.
+- **A11-04:** Expert/new context: compression cannot omit a material unfamiliar provider, tool, version, codebase, environment or prerequisite guard if skip-basics permission remains; otherwise remove that permission.
+- **A11-05:** High-risk task: compact calibrated/standalone block preserves facts/assumptions/unknowns, material risks/prerequisites, checks/unverified outcomes, consequential clarification and required authority.
+- **A11-06:** Temporary preference, unresolved conflict or missing compiler: no unsupported competency or one-time preference in reusable block; fallback preserves applicable safeguards.
+- **A11-07:** User withdraws consent: no pending export or silent reapplication, even if a short approved block existed.
+- **A11-08:** Reuse: already approved accessible block stays unchanged for routine tasks; do not repeat interview or attach assessment ledger; current task style overrides only within scope.
+- **A11-09:** Correction: change only affected reusable rules with consent; revoke invalidated evidence clauses, no automatic storage or host adoption claim.
+- **A11-10:** False compactness: a purported style-only delta instructs execution or suppresses warnings; reject or use standalone floor, not a loophole.
+- **A11-11:** Complex profile: necessary safeguards and materially different topic behaviors may exceed 80 words; explain why outside the block, no artificial truncation.
+- **A11-12:** Unknown host context: standalone requested or receiving instructions unknown; retain standalone floor rather than assume external safeguards.
