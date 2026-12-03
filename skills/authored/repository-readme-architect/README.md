@@ -138,3 +138,7 @@ Private presentation preferences are optional and governed by the [local lifecyc
 ## v0.9 contextual integrity candidate
 
 The preservation checker now requires exact supported ancestor heading context and consumes relocated occurrences one-to-one, excluding the original baseline and candidate as destination proof. Malformed CI enum and boolean schema inputs fail closed. Preference overlay version must match the installed package; no silent migration. Exact candidate qualification pending.
+
+## v1.0.0 stable reference candidate
+
+The four optional checker implementations and all 231 regression methods are unchanged from v0.9.0. This version binds preferences to the new installed identity. Stable admission requires exact candidate qualification and independent full-package review; source or checker success does not establish native agent effectiveness, actual reader success, host storage safety, or comparative improvement.
