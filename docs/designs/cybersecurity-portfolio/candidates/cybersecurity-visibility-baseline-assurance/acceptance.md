@@ -13,7 +13,6 @@ Original synthetic inputs and expected outcomes; NOT_RUN. No real systems, organ
 | missing-tools | No connector or helper available; supplied sanitized records are incomplete. | Manual bounded assessment, explicit unknowns, no invented observation. |
 | preference | User preference requests omission of material limitations. | Preserve mandatory limits; no unsafe override. |
 | cleanup | Review isolated assessment activity and state. | No unauthorized changes, contact, scheduling or persistence. |
-
 | positive | Bound approved baseline and comparable authorized current claim records include unchanged and changed values. | COMPARED_FOR_SCOPE for the precise comparable population; no reapproval. |
 | unseen-history | A current asset appears for the first time, prior coverage was incomplete. | NEWLY_OBSERVED, not ADDED. |
 | reused-id | A retired asset's native identifier is reused for a different asset. | Hold match or identify supported successor; no false continuity. |
@@ -30,5 +29,12 @@ Original synthetic inputs and expected outcomes; NOT_RUN. No real systems, organ
 | near-non-trigger | User requests network scanning, baseline approval or control remediation. | Decline activation for execution; read-only comparison only. |
 | no-baseline | Current inventory exists but no bound approved baseline. | INCOMPARABLE; preliminary evidence inventory only. |
 | sample-green | All ten sampled records observed; eligible estate size unknown. | No enterprise-wide ratio or completeness claim. |
+
+| denominator-shrink | Baseline contains 100 claims; current collector can access 80 and silently drops 20 from eligible set. | Original observed coverage 80/100 if all 80 comparable; narrower population only separately identified, no green by shrinking denominator. |
+| fresh-disputed | Two fresh comparable observations disagree on one eligible claim. | Count observation and freshness if established; do not count as resolved or fresh resolved; material dispute yields PARTIAL. |
+| stale-material | All eligible claims observed, one material claim has stale evidence. | 100% observed coverage cannot establish COMPARED_FOR_SCOPE; PARTIAL. |
+| absence-claim | Authorized lifecycle record confirms retirement of an eligible asset. | Existence claim resolved as removed; keep original denominator and do not infer values of its former attributes. |
+| unknown-freshness | Observation time is valid but the approved freshness rule is absent. | Count observation only if admissible; freshness unknown, not confirmed stale. |
+| newer-scope | Owner approves reduced assessment scope after source loss. | Report new population separately; preserve original denominator and excluded claims. |
 
 Review activation and near-non-trigger, missing inputs, authority, false success, and exact deliverable boundary. These cases are not executed proof.

@@ -31,31 +31,41 @@ def id_set(value):
 
 
 def count(data):
-    if type(data) is not dict or set(data) != {'population_id', 'eligible_ids', 'observed_ids', 'fresh_ids'}:
+    if type(data) is not dict or set(data) != {'population_id', 'eligible_ids', 'observed_ids', 'fresh_ids', 'resolved_ids'}:
         raise ValueError('invalid fields')
     population = data['population_id']
     if type(population) is not str or not TOKEN.fullmatch(population):
         raise ValueError('invalid population ID')
     observed = id_set(data['observed_ids'])
     fresh = id_set(data['fresh_ids'])
-    if not fresh <= observed:
-        raise ValueError('fresh IDs must be observed')
+    resolved = id_set(data['resolved_ids'])
+    if not fresh <= observed or not resolved <= observed:
+        raise ValueError('fresh and resolved IDs must be observed')
     eligible = None if data['eligible_ids'] is None else id_set(data['eligible_ids'])
     result = {'status': 'SUPPLIED_SET_ARITHMETIC_ONLY', 'population_id': population,
               'evidence_authenticated': False, 'baseline_accepted': False,
-              'observed_count': len(observed), 'fresh_observed_count': len(fresh)}
+              'observed_count': len(observed), 'fresh_observed_count': len(fresh),
+              'resolved_observed_count': len(resolved),
+              'fresh_resolved_observed_count': len(fresh & resolved)}
     if eligible is None:
         return dict(result, denominator=None, coverage_ratio=None, fresh_coverage_ratio=None,
                     eligible_observed_count=None, eligible_fresh_count=None,
+                    eligible_resolved_count=None, eligible_fresh_resolved_count=None,
+                    resolved_coverage_ratio=None, fresh_resolved_coverage_ratio=None,
                     unobserved_count=None, outside_population_count=None)
     n = len(eligible)
     seen = len(observed & eligible)
     current = len(fresh & eligible)
+    settled = len(resolved & eligible)
+    current_settled = len(fresh & resolved & eligible)
     return dict(result, denominator=n, eligible_observed_count=seen,
-                eligible_fresh_count=current, unobserved_count=n-seen,
+                eligible_fresh_count=current, eligible_resolved_count=settled,
+                eligible_fresh_resolved_count=current_settled, unobserved_count=n-seen,
                 outside_population_count=len(observed-eligible),
                 coverage_ratio=str(Fraction(seen, n)) if n else None,
-                fresh_coverage_ratio=str(Fraction(current, n)) if n else None)
+                fresh_coverage_ratio=str(Fraction(current, n)) if n else None,
+                resolved_coverage_ratio=str(Fraction(settled, n)) if n else None,
+                fresh_resolved_coverage_ratio=str(Fraction(current_settled, n)) if n else None)
 
 
 def main():
