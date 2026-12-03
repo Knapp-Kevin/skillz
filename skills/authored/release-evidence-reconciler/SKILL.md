@@ -8,7 +8,7 @@ metadata:
   author: Skillz Maintainers
   category: Software Engineering & Supply Chain
   display-name: Release Evidence Reconciler
-  version: 0.3.0
+  version: 0.5.0
   license: MIT
 ---
 
@@ -139,6 +139,38 @@ use a separately authorized, appropriate trusted verifier; do not
 weaken bounds. **Concurrent directory writers can race filesystem
 inspection:** the host must provide an isolated stable snapshot for
 security-relevant reliance. This tool is not a sandbox.
+
+## Separate expected target contract (schema 2)
+
+For target-context reconciliation, use the [fictional schema 2 manifest](examples/synthetic-target-release.json) and [separate expected target contract](examples/synthetic-target-contract.json):
+
+```sh
+python3 scripts/reconcile.py --manifest examples/synthetic-target-release.json \
+  --artifact-root examples/artifacts --target-contract examples/synthetic-target-contract.json \
+  --require-target-context
+```
+
+Obtain expected release identity and target obligations from authorized
+release policy and independently reconciled evidence, not by copying the
+candidate's assertions. The separate contract binds repository, source
+commit, tag, build run, builder, verification policy and each channel's
+platform, architecture, artifact ID, installation environment and
+acceptance profile. Schema 2 rejects target drift, reduced channel
+inventory, build/provenance context mismatch and reused installation
+receipts. Identical bytes may legitimately serve distinct channels;
+each requires distinct installation evidence. A provenance receipt may
+be shared only for identical asserted provenance context, including
+subject, source, build run, artifact, builder and verification policy.
+One build artifact identity cannot assert two different digests.
+
+A true `target_context_bound` means only that all supplied schema 2
+claims agree with the separately supplied contract and local measured
+bytes, without other holds or contradictions. `target_contract_authenticated`
+is always false. The checker cannot establish independence, policy
+authority, actual verifier execution or actual installed outcomes.
+Use `--require-target-context` to reject legacy matches, missing targets
+or inconsistent evidence with exit 3. A malformed input exits 2.
+Schema 1 remains a compatibility-only local byte comparison.
 
 ## Verification and decision report
 

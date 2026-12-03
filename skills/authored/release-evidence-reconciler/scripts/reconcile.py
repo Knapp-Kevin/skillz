@@ -182,11 +182,44 @@ def local_digest(root, relative, budget=None):
         os.close(fd)
 
 
-def inspect(data, root):
+TARGET_FIELDS = ("platform", "architecture", "environment_id",
+                 "acceptance_profile_id", "artifact_id")
+CONTRACT_FIELDS = ("schema_version", "repository", "commit", "tag",
+                   "build_run_id", "builder_id", "verification_policy_id",
+                   "targets")
+
+
+def target_contract_index(contract):
+    fields(contract, CONTRACT_FIELDS, where="target contract")
+    need(type(contract["schema_version"]) is int and
+         contract["schema_version"] == 1, "UNSUPPORTED_TARGET_CONTRACT_SCHEMA")
+    for name in ("repository", "tag", "build_run_id", "builder_id",
+                 "verification_policy_id"):
+        ident(contract[name], "target contract " + name)
+    sha(contract["commit"], SHA1, "target contract commit")
+    targets = contract["targets"]
+    need(isinstance(targets, list) and 0 < len(targets) <= MAX_CHANNELS,
+         "INVALID_TARGET_CONTRACT_COUNT")
+    index = {}
+    for target in targets:
+        fields(target, ("id", *TARGET_FIELDS), where="target")
+        key = ident(target["id"], "target channel")
+        need(key not in index, "DUPLICATE_TARGET_CONTRACT_ID")
+        for name in TARGET_FIELDS:
+            ident(target[name], "target " + name)
+        index[key] = target
+    return index
+
+
+def inspect(data, root, target_contract=None):
     fields(data, ("schema_version", "source", "build", "expected_channels",
                   "channels"), where="release")
-    need(type(data["schema_version"]) is int and data["schema_version"] == 1,
+    need(type(data["schema_version"]) is int and data["schema_version"] in (1, 2),
          "UNSUPPORTED_SCHEMA")
+    v2 = data["schema_version"] == 2
+    need(v2 or target_contract is None, "LEGACY_SCHEMA_TARGET_CONTRACT_UNSUPPORTED")
+    target_index = (target_contract_index(target_contract)
+                    if target_contract is not None else {})
     source = data["source"]
     fields(source, ("repository", "commit", "tag", "tag_target"), where="source")
     ident(source["repository"], "repository")
@@ -222,6 +255,14 @@ def inspect(data, root):
 
     blocked = []
     holds = []
+    if v2 and target_contract is None:
+        holds.append("EXPECTED_TARGET_CONTRACT_MISSING")
+    if target_contract is not None:
+        for contract_field, actual in (
+                ("repository", source["repository"]), ("commit", source["commit"]),
+                ("tag", source["tag"]), ("build_run_id", build["run_id"])):
+            if target_contract[contract_field] != actual:
+                blocked.append("TARGET_CONTRACT_RELEASE_IDENTITY_DIFFERS:" + contract_field)
     if source["tag_target"] != source["commit"]:
         blocked.append("TAG_TARGET_DIFFERS_FROM_SOURCE")
     if build["source_commit"] != source["commit"]:
@@ -253,29 +294,49 @@ def inspect(data, root):
         key = ident(item_id, "expected channel")
         need(key not in declared_expected, "DUPLICATE_EXPECTED_CHANNEL_ID")
         declared_expected.add(key)
+    if target_contract is not None and declared_expected != set(target_index):
+        blocked.append("EXPECTED_CHANNELS_DIFFER_FROM_TARGET_CONTRACT")
     channels = data["channels"]
     need(isinstance(channels, list) and len(channels) <= MAX_CHANNELS,
          "INVALID_CHANNEL_COUNT")
     seen = set()
     output = []
     budget = {"remaining": MAX_TOTAL_ARTIFACT_BYTES, "measured": 0}
+    used_install_receipts = set()
+    provenance_receipts = {}
+    artifact_claims = {}
     for item in channels:
         fields(item, ("id", "platform", "architecture", "filename",
                       "build_sha256", "published_sha256_claim",
-                      "provenance", "install"), where="channel")
+                      "provenance", "install") + (("artifact_id",) if v2 else ()),
+               where="channel")
         key = ident(item["id"], "channel")
         need(key not in seen, "DUPLICATE_CHANNEL_ID")
         seen.add(key)
         ident(item["platform"], "platform")
         ident(item["architecture"], "architecture")
         safe_filename(item["filename"])
+        target = target_index.get(key)
+        if v2:
+            ident(item["artifact_id"], "build artifact ID")
+            if target is None:
+                holds.append("EXPECTED_TARGET_NOT_BOUND:" + key)
+            elif any(item[name] != target[name] for name in
+                     ("platform", "architecture", "artifact_id")):
+                blocked.append("CHANNEL_TARGET_DIFFERS:" + key)
         for field_name in ("build_sha256", "published_sha256_claim"):
             sha(item[field_name], SHA256, field_name)
+        if v2:
+            previous_digest = artifact_claims.setdefault(item["artifact_id"], item["build_sha256"])
+            if previous_digest != item["build_sha256"]:
+                blocked.append("BUILD_ARTIFACT_ID_DIGEST_CONFLICT:" + key)
         if item["build_sha256"] != item["published_sha256_claim"]:
             blocked.append("DECLARED_BUILD_PUBLISH_DIGEST_DIFFER:" + key)
         provenance = item["provenance"]
         fields(provenance, ("status", "subject_sha256", "source_commit",
-                           "repository", "verifier_receipt"), where="provenance")
+                           "repository", "verifier_receipt") +
+               (("build_run_id", "artifact_id", "builder_id", "verification_policy_id")
+                if v2 else ()), where="provenance")
         need(isinstance(provenance["status"], str) and provenance["status"] in ATTEST_STATES, "INVALID_ATTEST_STATUS")
         sha(provenance["subject_sha256"], SHA256, "provenance subject digest")
         sha(provenance["source_commit"], SHA1, "provenance source")
@@ -293,8 +354,27 @@ def inspect(data, root):
         if provenance["source_commit"] != source["commit"] or (
                 provenance["repository"] != source["repository"]):
             blocked.append("ATTESTATION_SOURCE_OR_REPO_DIFFERS:" + key)
+        if v2:
+            for name in ("build_run_id", "artifact_id", "builder_id", "verification_policy_id"):
+                ident(provenance[name], "provenance " + name)
+            if (provenance["build_run_id"] != build["run_id"] or
+                    provenance["artifact_id"] != item["artifact_id"]):
+                blocked.append("PROVENANCE_BUILD_CONTEXT_DIFFERS:" + key)
+            if target_contract is not None and any(
+                    provenance[name] != target_contract[name]
+                    for name in ("builder_id", "verification_policy_id")):
+                blocked.append("PROVENANCE_EXPECTED_POLICY_DIFFERS:" + key)
+            if provenance["verifier_receipt"] is not None:
+                receipt_context = tuple(provenance[name] for name in (
+                    "status", "subject_sha256", "source_commit", "repository",
+                    "build_run_id", "artifact_id", "builder_id", "verification_policy_id"))
+                prior = provenance_receipts.setdefault(provenance["verifier_receipt"], receipt_context)
+                if prior != receipt_context:
+                    blocked.append("PROVENANCE_RECEIPT_CONTEXT_REUSED:" + key)
         install = item["install"]
-        fields(install, ("status", "artifact_sha256", "receipt"), where="install")
+        fields(install, ("status", "artifact_sha256", "receipt") +
+               (("channel_id", "repository", "source_commit", "build_run_id",
+                 *TARGET_FIELDS) if v2 else ()), where="install")
         need(isinstance(install["status"], str) and install["status"] in INSTALL_STATES, "INVALID_INSTALL_STATUS")
         sha(install["artifact_sha256"], SHA256, "install artifact digest")
         if install["artifact_sha256"] != item["build_sha256"]:
@@ -307,6 +387,23 @@ def inspect(data, root):
             holds.append("INSTALL_RECEIPT_MISSING:" + key)
         else:
             ident(install["receipt"], "install receipt")
+        if v2:
+            for name in ("channel_id", "repository", "build_run_id", *TARGET_FIELDS):
+                ident(install[name], "install " + name)
+            sha(install["source_commit"], SHA1, "install source commit")
+            if (install["channel_id"] != key or
+                    install["repository"] != source["repository"] or
+                    install["source_commit"] != source["commit"] or
+                    install["build_run_id"] != build["run_id"] or
+                    any(install[name] != item[name] for name in
+                        ("platform", "architecture", "artifact_id"))):
+                blocked.append("INSTALL_RELEASE_CONTEXT_DIFFERS:" + key)
+            if target is not None and any(install[name] != target[name] for name in TARGET_FIELDS):
+                blocked.append("INSTALL_EXPECTED_TARGET_DIFFERS:" + key)
+            if install["receipt"] is not None:
+                if install["receipt"] in used_install_receipts:
+                    blocked.append("INSTALL_RECEIPT_REUSED:" + key)
+                used_install_receipts.add(install["receipt"])
         local = None
         try:
             local, size = local_digest(root, item["filename"], budget)
@@ -330,7 +427,7 @@ def inspect(data, root):
     status = ("BLOCKED_CONTRADICTORY_EVIDENCE" if blocked else
               "HOLD_INCOMPLETE_EVIDENCE" if holds else
               "LOCAL_BYTE_CHAIN_MATCHED_UNTRUSTED_RECEIPTS")
-    return {"schema_version": 1, "status": status,
+    return {"schema_version": data["schema_version"], "status": status,
             "claimed_repository": source["repository"],
             "claimed_source_commit": source["commit"],
             "declared_channel_count": len(channels),
@@ -338,7 +435,9 @@ def inspect(data, root):
             "local_artifacts": output,
             "measured_artifact_bytes": budget["measured"],
             "aggregate_artifact_byte_limit": MAX_TOTAL_ARTIFACT_BYTES,
-            "target_context_bound": False,
+            "target_context_bound": bool(v2 and target_contract is not None and
+                                         not blocked and not holds),
+            "target_contract_authenticated": False,
             "blockers": sorted(set(blocked)),
             "holds": sorted(set(holds)),
             "build_provider_authenticated": False,
@@ -355,10 +454,17 @@ def main():
     p.add_argument("--manifest", required=True)
     p.add_argument("--artifact-root", required=True)
     p.add_argument("--require-local-match", action="store_true")
+    p.add_argument("--target-contract", help="Separately supplied expected target contract JSON")
+    p.add_argument("--require-target-context", action="store_true")
     args = p.parse_args()
     try:
-        result = inspect(read_json(args.manifest), args.artifact_root)
+        contract = read_json(args.target_contract) if args.target_contract else None
+        if args.target_contract and contract is None:
+            raise Invalid("INVALID_TARGET_CONTRACT")
+        result = inspect(read_json(args.manifest), args.artifact_root, contract)
         print(json.dumps(result, sort_keys=True, indent=2))
+        if args.require_target_context and not result["target_context_bound"]:
+            return 3
         return 3 if args.require_local_match and result["status"] != (
             "LOCAL_BYTE_CHAIN_MATCHED_UNTRUSTED_RECEIPTS") else 0
     except Invalid as exc:
