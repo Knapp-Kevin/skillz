@@ -49,8 +49,12 @@ CV stores, work inboxes or profiles as a default.
    otherwise report FIT_NOT_ASSESSED.
    An absent skill on a CV does not prove the person lacks it.
 8. Rank concrete opportunities by hard eligibility, recency and user
-   goals. Separate market observations from a positioning hypothesis
-   and identify sample bias or employer-status uncertainty.
+   goals. Distinguish ELIGIBLE, INELIGIBLE and ELIGIBILITY_UNESTABLISHED;
+   an undocumented mandatory qualification belongs to the last category,
+   not a confirmed match or demonstrated absence. Keep unknown and failed
+   hard constraints out of confirmed-eligible rankings. Without a profile,
+   do not infer individual eligibility. Separate market observations from
+   positioning hypotheses, sample bias and employer-status uncertainty.
 
 ## Listing identity and status
 
@@ -74,7 +78,10 @@ aggregators and inaccessible employer pages alone cannot establish an open
 vacancy. A stale mirror cannot override a newer employer closure. Retain
 conflicting employer evidence when its effective order is unknown.
 Distinguish observed date, posting date and status effective date; mark
-unknown dates as unknown. Never rank unverified status as confirmed live.
+unknown dates as unknown. Verified status is as of the dated evidence,
+not a guarantee of continued availability. If evidence is stale relative
+to the stated review window, preserve last-known status and mark current
+status STATUS_UNKNOWN. Never rank unverified status as confirmed live.
 
 ## Compensation comparability
 
