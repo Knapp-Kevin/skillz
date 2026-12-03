@@ -228,5 +228,58 @@ class DesignCases(unittest.TestCase):
                     self.assertIn("SKILL_DESIGN_HOLD", p.stderr)
 
 
+class CybersecurityPortfolioDossierCases(unittest.TestCase):
+    def test_seven_portfolio_dossiers_preflight_and_write(self):
+        import hashlib
+        import base64
+        expected = {
+            "operational-resilience-and-recovery-feasibility": 6,
+            "cybersecurity-visibility-baseline-assurance": 5,
+            "data-protection-architecture-assessment": 5,
+            "exposure-and-remediation-evidence-assurance": 5,
+            "third-party-cybersecurity-dependency-assurance": 5,
+            "cyber-incident-readiness-assessment": 5,
+            "agentic-ai-workflow-security-assessment": 5,
+        }
+        directory = ROOT / "docs" / "designs" / "cybersecurity-portfolio"
+        self.assertEqual({p.stem for p in directory.glob("*.json")}, set(expected))
+        for name, phases in sorted(expected.items()):
+            with self.subTest(skill=name), tempfile.TemporaryDirectory(prefix="skillz-portfolio-") as tmp:
+                dossier = design.builder.read_json(directory / (name + ".json"))
+                self.assertEqual(dossier["blueprint"]["name"], name)
+                self.assertEqual(dossier["blueprint"]["authority"], "read-only")
+                dry = design.design_build(dossier)
+                self.assertEqual(dry["status"], "RENDERED_DRAFT_PLAN_NOT_INSTALLED")
+                self.assertEqual(dry["design_gate"]["mapped_obligations"], phases + 7)
+                self.assertEqual(len(dry["sequence"]), phases)
+                self.assertEqual(len(dry["design_gate"]["planned_adversarial_probes"]), 5)
+                self.assertFalse(dry["design_gate"]["probes_executed"])
+                self.assertEqual(dry["host_compatibility"]["assessed_not_selected"], [])
+                target = Path(tmp) / name
+                written = design.design_build(dossier, str(target), write=True)
+                self.assertEqual(written["status"], "WRITTEN_DRAFT_REVIEW_REQUIRED")
+                self.assertEqual(written["sha256"], dry["sha256"])
+                self.assertEqual(written["design_gate"], dry["design_gate"])
+                self.assertFalse(written["installed_or_published"])
+                self.assertFalse(written["host_execution_observed"])
+                self.assertFalse(written["consumer_outcome_accepted"])
+                actual = sorted(p.relative_to(target).as_posix()
+                                for p in target.rglob("*") if p.is_file())
+                self.assertEqual(actual, written["files"])
+                for rel in actual:
+                    data = (target / rel).read_bytes()
+                    self.assertEqual(hashlib.sha256(data).hexdigest(), written["sha256"][rel])
+                    # Public original draft bytes only; temporary transfer for candidate staging.
+                    encoded = base64.b64encode(data).decode("ascii")
+                    for offset in range(0, len(encoded), 2000):
+                        print("SKILLZ_PORTFOLIO_FILE " + json.dumps({
+                            "skill": name, "name": rel, "offset": offset,
+                            "base64": encoded[offset:offset+2000]}))
+                print("SKILLZ_PORTFOLIO_RECEIPT " + json.dumps({
+                    "skill": name, "files": actual, "sha256": written["sha256"],
+                    "status": written["status"], "design_gate": written["design_gate"],
+                    "host_compatibility": written["host_compatibility"]}, sort_keys=True))
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
