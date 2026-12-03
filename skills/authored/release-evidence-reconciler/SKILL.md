@@ -8,7 +8,7 @@ metadata:
   author: Skillz Maintainers
   category: Software Engineering & Supply Chain
   display-name: Release Evidence Reconciler
-  version: 0.9.0
+  version: 1.0.0
   license: MIT
 ---
 
