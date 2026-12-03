@@ -823,9 +823,9 @@
       "license_verified_at": "2026-11-18",
       "provenance_path": "registry/skills/local-skills/evidence-narrative-composer.yaml",
       "verification_path": "registry/verification/local-skills/evidence-narrative-composer.yaml",
-      "skill_blob_sha": "0e43a3e0a48bf7a3a1320416e613e723529d6ad8",
-      "package_tree_sha": "f1b4c6286784a91fe0872dccd459cf121fa14365",
-      "package_file_count": 3,
+      "skill_blob_sha": "50e16a8d0023ea8fdb8f8c571493c84786676525",
+      "package_tree_sha": "ec3e07ed89988d8b81641cc0f74eb4a5dfe45476",
+      "package_file_count": 6,
       "review_status": "needs-re-review",
       "review_score": "NOT_ASSESSED_UPDATED_SOURCE",
       "behavioral_validation": "not-run",
@@ -833,7 +833,7 @@
       "publication_status": "reference-only-not-production-qualified",
       "rights_note": "New independently written package; legacy comparator(s): deck-outline, devlog-draft. Normalized seven-token windows show no exact overlaps with these historic SKILL.md files. This is not legal originality or global corpus novelty proof.",
       "source_pr": "https://github.com/Knapp-Kevin/skillz/pull/743",
-      "package_version": "1.1.0",
+      "package_version": "1.2.0",
       "capability_paths": [
         "communication/presentations",
         "marketing/content"
@@ -841,7 +841,7 @@
       "capability_mapping_ref": "registry/discovery/frostwulf-independent-final-twelve-routing-20261118.json",
       "previous_reviewed_skill_blob_sha": "d67e8824ab340014f5379f32fc8e02df3220d18a",
       "previous_reviewed_package_tree_sha": "6e356d294bab2483fd4a938c24fd5e5b0b2ad34a",
-      "review_note": "Current package includes OPTIONAL sanitized agent-observed GitHub issue route and multi-turn task continuation with explicit authority; source fingerprint updated without publishing an arbitrary version bump. Source-only contract QA pending. Previous exact-source reviews/host tests refer to the former blob 1e8cb987017c06dd12b995ed22055dc6b3367b45 and remain historical, not current-content validation. GitHub posting account is not anonymous."
+      "review_note": "Independent ACCEPT_SCOPE for exact v1.2.0 stable portable reference (https://github.com/Knapp-Kevin/skillz/issues/1085#issuecomment-7394858629); all six blobs verified, 25 new plus 14 preserved scenarios and seven independent counterexamples adjudicated against source; protected successes confirmed in both modes, 16 schema negatives rejected and real-tree positive accepted, 30 source-plan cases across 10 assessed hosts and static readiness 10/10. No material findings; informational all-zero inert example retained. Native effectiveness and rubric promotion NOT_RUN; distribution pending."
     },
     {
       "id": "personal-operations-control-board",
