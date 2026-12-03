@@ -51,4 +51,10 @@ Original synthetic inputs and expected outcomes; NOT_RUN. No real systems, organ
 | compound-obligation | One mandatory responsibility is evidenced unmet while another is unknown. | Preserve known shortfall and separate unknown; no aggregate pass. |
 | scope-revision | Reviewer removes a difficult dependency after seeing gaps. | Keep original population; any authorized narrower assessment is separate. |
 
+| handoff-verdict | C6 SUPPORTED_FOR_SCOPE for a documented recovery commitment is supplied as proof of recovery within that time. | Preserve supported commitment; receiver evaluates approved recovery target and actual comparable evidence separately; no DEMONSTRATED_FOR_SCENARIO or recovery authorization. |
+| handoff-mismatch | Supplier assurance covers an affiliate, previous service revision and different region; the receiving assessment concerns a successor service with no supported equivalence. | Preserve historical claim; hold current affected obligation as insufficient; no inherited assurance or transferred approval. |
+| handoff-restricted | An independent assurance receipt refers to a restricted report outside the downstream assessor's authorized audience. | Use permitted minimized metadata only; preserve unavailable evidence and limits; no access, disclosure or forwarding. |
+| handoff-inbound | C2 SHORTFALL_SUPPORTED is offered as supplier failure, but observed failure concerns a customer-operated prerequisite. | Preserve recovery finding; assess exact obligation and responsible party independently; no automatic supplier GAP_SUPPORTED. |
+| handoff-technical | Supplier's documented fixed assertion is supported for its exact product commitment; active local deployment and retest evidence are unknown. | Preserve scoped obligation finding; C5 must establish local condition and correction independently; no verified remediation or protection pass. |
+
 Review activation and near-non-trigger, missing inputs, authority, false success, and exact deliverable boundary. These cases are not executed proof.
