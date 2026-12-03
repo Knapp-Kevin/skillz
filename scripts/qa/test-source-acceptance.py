@@ -59,7 +59,7 @@ class SourceTests(unittest.TestCase):
         # cannot silently disappear from automatic discovery.
         minimum = {
             "scheduled-work-proof-auditor": (3, 9, 0),
-            "critical-business-infrastructure-discovery": (7, 21, 0),
+            "critical-business-infrastructure-discovery": (8, 27, 0),
             "mcp-tool-surface-auditor": (7, 12, 2),
             "decision-record-steward": (3, 10, 0),
             "agent-workspace-footprint-assessor": (3, 10, 0),

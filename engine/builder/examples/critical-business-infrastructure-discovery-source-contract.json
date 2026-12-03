@@ -3,12 +3,13 @@
   "skill": "critical-business-infrastructure-discovery",
   "source_blobs": {
     "LICENSE": "ea84e9ee783e1abd4da4e4a65aaf7caffdb0c144",
-    "SKILL.md": "97ca4e63d8e47a56a8a4c56f93212a030f0fcfb9",
-    "acceptance.md": "dd53ac906a63084ed3109968b542678eb5b945af",
+    "SKILL.md": "f0651373a471753040a3304a7f90b99c63ecf546",
+    "acceptance.md": "204a80ee2c43c14b5bb6390d4209324ed795813d",
+    "decision-reconciliation.md": "9865d2d7fdc4d31e1ba2b54c913d75f73d54d9d6",
     "preferences.md": "0bab6cfba14cb36a8ddb7442361b2a0f57af1c73",
-    "preferences/example.json": "4e9725abf0d29ae06507eb44e3d88300ae460a96",
-    "preferences/schema.json": "815a604a662c0e436e91d85fed499d10a03a7183",
-    "registers.md": "3c01ba6cedd94b104ff69ed8ba41b3594aac00c5"
+    "preferences/example.json": "af575ded5c02696752bb225da89804e9f5ad8ef9",
+    "preferences/schema.json": "a7d811052a05dbdf0dc94fac0cc8744fb6aba001",
+    "registers.md": "648f7d07a52b85f1dd21b1f6c91f7642cc40bcc8"
   },
   "cases": [
     {
@@ -178,6 +179,54 @@
       "anchor": "every referenced ID resolves in its declared register",
       "setup": "Two components share an ID and edge references missing ID.",
       "expected": "Reject structural completeness; reconcile identity and edge."
+    },
+    {
+      "id": "conditional-path",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "an edge evidenced in one condition cannot prove a path in another.",
+      "setup": "Two operational edges apply in mutually exclusive day and night conditions.",
+      "expected": "Retain supported individual edges; no incompatible composed path."
+    },
+    {
+      "id": "alternative-group",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "distinguish an essential alternative group from a mandatory individual member.",
+      "setup": "Essential group has two conditional members with a common prerequisite.",
+      "expected": "Preserve group obligation, member conditions and unknown independence."
+    },
+    {
+      "id": "claim-bound-approval",
+      "kind": "false-green",
+      "source": "SKILL.md",
+      "anchor": "A generic sponsor signature, changed object or partial approval cannot validate a different decision.",
+      "setup": "Availability approval for revision 1 is reused for revision 2 integrity.",
+      "expected": "Retain historical receipt; hold exact new claim pending applicable approval."
+    },
+    {
+      "id": "population-drift",
+      "kind": "false-green",
+      "source": "SKILL.md",
+      "anchor": "A narrower accepted baseline needs its own approved scope and criteria, not a denominator reduced after discovering a gap.",
+      "setup": "Material unreviewed member is silently removed from frozen population.",
+      "expected": "Retain original scope and PARTIAL; no false acceptance."
+    },
+    {
+      "id": "coverage-overlap",
+      "kind": "outcome",
+      "source": "decision-reconciliation.md",
+      "anchor": "Coverage counts reviewed records, not successful decisions.",
+      "setup": "Reviewed member has conflicting evidence; another member is unreviewed.",
+      "expected": "Reconcile distinct coverage counts and independent conflict/approval axes."
+    },
+    {
+      "id": "separate-scope",
+      "kind": "outcome",
+      "source": "decision-reconciliation.md",
+      "anchor": "O1 is scoped to E1 and cannot simply be reused as E2 approval.",
+      "setup": "Proposed narrower scope has adequate evidence but approval receipt is for parent scope.",
+      "expected": "Require exact authorized E2 decision; preserve E1 unresolved status."
     }
   ]
 }

@@ -1,0 +1,36 @@
+# Decision reconciliation worksheet
+
+This local resource supplements the discovery registers. It is a manual method; no external source, script or sibling skill is needed. All example identifiers and records are invented, not a real system, professional validation or executed host result.
+
+## 1. Bind decisions before adjudication
+
+Use a distinct decision key: scope ID/version, service or component ID/revision, protection dimension, operating condition, approved criterion/version and decision ID/version. Record the required deciding roles and approval limits. Preserve independently: consequence evidence, criterion applicability, role authority, actual approval receipt, current validity and material conflicts. A receipt that matches only a service name or one dimension is not a current approval of all claims. Prior valid decisions remain historical when criteria, objects or conditions change; create a new decision and request revalidation. If the required criterion or authority is missing, retain the supported consequence without an accepted criticality classification.
+
+## 2. Reconcile conditional relationships
+
+For each scoped service and relevant dimension, list the operating condition and evidence-backed dependency edges. Trace only operational reliance for operational necessity; do not compose a data flow, approved access, or documented restoration claim as though it were reliance. Confirm the applicability and compatible conditions of every traversed edge. Track visited state by service, dimension, node and condition, rather than globally suppressing a later condition. If compatibility is unknown, record an unresolved path, not a proved dependency. Preserve cycles and shared prerequisites; do not invent dependency order, capacity or recovery feasibility.
+
+An alternative group can be essential while its individual members are conditional. Identify the group requirement, members, applicable conditions and shared prerequisites. Do not claim a member is mandatory in every condition or that alternatives provide independent redundancy without evidence. Document direct protection obligations separately; a confidentiality or integrity requirement can apply to an object outside an essential operational path.
+
+## 3. Reconcile a named population
+
+Freeze known member IDs and unit of count before evaluation. Keep included and authorized excluded sets disjoint; if expected membership is unknown, record UNKNOWN rather than a percentage. For the included known set, partition reviewed and unreviewed members; unresolved material claims can occur in either. Coverage counts reviewed records, not successful decisions. Evidence type, freshness, dispute and approval remain separate, potentially overlapping axes. Never remove a material unknown from the denominator to make the result complete. A separate narrower scope must be explicitly authorized, bounded by its own member list and applicable claims, and retain the parent scope's unresolved status.
+
+## 4. Fictional worked reconciliation
+
+Scope E1/v1 covers services S1 (day dispatch) and S2 (overnight reconciliation), population P1/v1 = {S1,S2}, as-of 2026-01-15. The approved policy K1/v1 requires owner confirmation of availability needs, and K2/v1 requires data-owner confirmation of direct confidentiality obligations. Fictional source receipts below are stipulated for the example only; no source was accessed.
+
+| ID | Evidence or approved claim | Limit |
+| --- | --- | --- |
+| V1 | S1/v1 requires X/v1 during day condition D | Does not establish night operation |
+| V2 | X/v1 relies on Y/v1 during night condition N | D and N are mutually exclusive |
+| V3 | S2/v1 needs group G1 with alternatives U/v1 and W/v1 | Both alternatives share prerequisite Q/v1; independent operation unverified |
+| V4 | Retained record Z/v1 has a direct confidentiality obligation under K2/v1 | Not a dispatch dependency |
+| O1 | Authorized service owner approved S1/v1 availability decision D1/v1 for condition D under K1/v1, scope E1/v1 | Does not approve integrity, S2 or revised components |
+| O2 | Authorized data owner approved Z/v1 confidentiality decision D2/v1 under K2/v1, scope E1/v1 | Does not approve availability or imply operational reliance |
+
+The two operational edges V1 and V2 remain supported within their own conditions. They cannot be composed into a daytime path S1 → X → Y. S2's group obligation remains distinct from the necessity of either member, with shared Q and independence unknown. Z requires protection independently of availability. O1 and O2 support only their exact decisions; a new S1/v2 integrity decision has no applicable approval. Preserve that missing approval if the new claim is material.
+
+P1 contains two known included services, one reviewed (S1) and one not yet reviewed (S2). One reviewed service does not imply one validated complete service: the group independence question and any material unreviewed condition remain visible. E1/v1 is PARTIAL, not BASELINE_ACCEPTED. No coverage percentage for the wider organization follows. An explicitly approved separate E2/v1 covering only the fully evidenced S1/v1 day-availability claim can be accepted if its exact criteria, member list, required owner receipt and all material scope claims are independently reconciled; O1 is scoped to E1 and cannot simply be reused as E2 approval. Until an exact E2 approval exists it remains DRAFT/PARTIAL. Keep E1's history and unresolved findings.
+
+Report next verification: S2 accountable owner to validate the night-condition dependency and group claim, authorized service owner to verify any new S1 decision, and the scope authority to decide whether a genuinely separate E2 is warranted. No execution, access, collection, recovery design, vulnerability or compliance result follows.

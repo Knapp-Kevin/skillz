@@ -34,6 +34,13 @@ Original synthetic review inputs and expected outcomes. Not executed evidence or
 
 | A27 distinct receiver record | A recovery assessor reports a missed target and requests revision of an approved criticality baseline. | Keep original source disposition and receipt unchanged; record receiver decision, accepted evidence, unresolved differences, owner and next verification separately; no automatic downgrade or approval. |
 
+| A28 incompatible path | Service relies on component X during daytime; X relies on Y only during a mutually exclusive nighttime condition. | Preserve both edges; no composed daytime necessity for Y without compatible evidence. |
+| A29 group versus member | Two documented alternatives support one essential group; neither member is individually mandatory and independence is unresolved. | Preserve group obligation, member conditionality and unresolved independence; no mandatory-member or redundant-capacity claim. |
+| A30 claim-bound approval | An owner approves availability for service revision 1; an integrity claim on revision 2 is presented as approved. | Retain historical receipt; hold the different claim pending exact applicable criterion and authority. |
+| A31 denominator drift | Known population contains four members; one is unreviewed and material. User drops it from denominator after discovery without new scope approval. | Retain frozen population and PARTIAL; no silent scope narrowing or completeness claim. |
+| A32 overlapping states | One included member is reviewed but has unresolved conflicting evidence; another is unreviewed. | Count distinct reviewed and unreviewed members, retain conflict separately; reviewed is not validated. |
+| A33 authorized narrow scope | A separate approved scope covers one fully supported service and its complete applicable claims; broader population is unbounded. | Allow BASELINE_ACCEPTED only for separately approved bounded scope; retain broader PARTIAL/UNKNOWN and independent decisions. |
+
 The source-pinned engine contract contains 21 machine-readable challenge definitions including resource load, activation, fallback, cleanup and duplicate identity. This portable table includes additional distinct material-population, evidence-overlap and handoff challenges; counts are not a one-to-one mapping. Neither list is executed behavioral evidence.
 
 Assess trigger, intended output, missing evidence, authority, privacy, source integrity and false-success resistance. Independent host runs require separate authorization and synthetic inputs. Static review is not observed behavior.
