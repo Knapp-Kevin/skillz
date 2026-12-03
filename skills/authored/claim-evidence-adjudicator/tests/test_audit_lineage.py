@@ -358,6 +358,24 @@ class MethodTests(unittest.TestCase):
             self.assertNotIn("opaque_private_marker", proc.stderr)
             self.assertFalse(proc.stdout)
 
+    def test_incomplete_unknown_root_needs_no_fabricated_id(self):
+        d = example()
+        d["sources"][0]["origin_id"] = None
+        d["sources"][0]["lineage_complete"] = False
+        r = self.result(d)
+        self.assertIn("LINEAGE_INCOMPLETE", r["source_checks"][0]["exclusions"])
+        self.assertEqual(r["source_checks"][0]["recorded_origin_ids"], [])
+        self.assertFalse(r["source_checks"][2]["eligible"])
+        self.assertEqual(r["source_checks"][2]["recorded_origin_ids"], [])
+
+    def test_complete_root_still_requires_origin_id(self):
+        self.bad(lambda d: d["sources"][0].update(origin_id=None))
+
+    def test_json_depth_boundary(self):
+        self.assertIsNone(engine.check_json_depth("[" * 64 + "0" + "]" * 64))
+        with self.assertRaises(engine.InvalidInput):
+            engine.check_json_depth("[" * 65 + "0" + "]" * 65)
+
     def test_bool_load_bearing_required(self):
         self.bad(lambda d:d["claims"][0].update(load_bearing=1))
 
