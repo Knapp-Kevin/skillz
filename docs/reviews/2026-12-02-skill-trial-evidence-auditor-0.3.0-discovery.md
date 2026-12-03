@@ -36,3 +36,7 @@ Next: qualify candidate, independent exact review, merge, then v0.5 design. Pres
 ## Hosted admission correction
 
 Initial head e2d207548cdd48fedad0eb68a8ae91e80b007102: download and input-boundary workflows passed, feedback gate rejected missing explicit entrypoint revocation term and engine gate rejected stale exact-blob curated Claude summary. Both corrected: explicit revocation restored and summary re-reviewed/rebound to actual successor entrypoint, no compatibility or feedback gate weakened. Helper/test bytes unchanged; actual successor tests and review pending. Entrypoint 15692 characters; 192-char canonical description. 
+
+## Executable qualification coverage correction
+
+All four hosted workflows and exact-head Codex review passed at 33a7428ce438d2022579d49039273d38ac347ddb, zero unexpected static host holds. Inspection of actual engine job 143994233507 shows that it invokes accounting tests and engine-level trial tests, but not the authored auditor's standalone suite. Add the explicit offline stdlib suite invocation to the existing focused engine step; no new workflow, permission, network action or gate relaxation. Package bytes unchanged. Do not claim 55/55 until the actual successor job log records execution. Successor CI and review pending.
