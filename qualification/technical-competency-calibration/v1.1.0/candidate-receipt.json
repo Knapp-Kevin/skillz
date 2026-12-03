@@ -1,0 +1,94 @@
+{
+  "version": "1.1.0",
+  "archive_sha256": "fb9cc50183bb7e768883b65e475f8c65cee2c2f0c9b9b4a0a02c8acf433d2aee",
+  "archive_git_blob": "31bc9234e0023bf93fff80ab956c6b36b04dfce9",
+  "baseline_archive_sha256": "48d29c5472ae90388b8d9340855146148e967143a7702563fac80ec843ab6015",
+  "baseline_tree": "49a65f6f8e47f31165a1c3908451f54e542ee01d",
+  "package_tree_sha1": "9d3b55b476f9aad9635da4f114f9046b7a3fb7c6",
+  "skill_blob_sha1": "7e8622920687393146a317bc28f2b00415b9a17c",
+  "member_sha256": {
+    "LICENSE": "067919285d981fc936acc681e117750ba7f49bf852314d4607ff286ea4d2b322",
+    "SKILL.md": "e9732f781c12510681ef39ed4d2dbad882a449c2e0dd5439136a03dddf23a742",
+    "preferences/example.json": "2ba2834d6fe0e1bff1fe23eeac1510750a76fa9457fc97c8533778869353c982",
+    "preferences/schema.json": "1c9b85b7e63dd83ff2c3356c0e77e6a7c52c33f165c20b56e517f892cf89f634",
+    "preferences/README.md": "9b1be2e5eebf30fdd55b53341d001563b15da741b92fb9f810dea896e8d9ca49",
+    "references/interpretation.md": "3ae69d83d275e1c7e6c6ea83d4ef551b5170dbfa9356d2d86ba0a99b25853f2e",
+    "references/instruction-generation.md": "6ecc19151c3f533a7f3143c2f2998d123a47df64fb274964d4cb67b9d6e60cd6",
+    "references/question-bank.md": "36f176cd3ec3511562423f4657cdf9807335f0475ae89def7de246abe008ae83",
+    "references/acceptance-cases.md": "350164fdfd2e5b063494a03d929929a2471a8c4be0b30d5749b2aec0723bf5ea",
+    "references/interview.md": "356d7b8f7a0e358059c73a55d87834598f4afe272e36dc7ec3e62fd14d622557",
+    "references/calibration.md": "ca35b1d7d940d0b40280a6670501b5dfaa3db6654d44678c8396a8fc4e35096b"
+  },
+  "member_git_blob": {
+    "LICENSE": "023abdb34298b27580d1d303084aca942050585e",
+    "SKILL.md": "7e8622920687393146a317bc28f2b00415b9a17c",
+    "preferences/example.json": "99fb99481fa24c5694c40f9d4aeaf7e59e376213",
+    "preferences/schema.json": "c05e381d8ba7c9d0a0d32a456990fbe85c8c7d16",
+    "preferences/README.md": "4f9974284eb27f1d1a1c1e72808f0afb85bc67a3",
+    "references/interpretation.md": "92e27dfa05e05c19867b7b8003faf7b0b6cbe383",
+    "references/instruction-generation.md": "c3fe4cff5b0fdbcc38c8081a84c23adacae1486f",
+    "references/question-bank.md": "6939dadea53253b0da465db92253201b0ceb6697",
+    "references/acceptance-cases.md": "ccf67a6f65cfeea2e616d7b48a2f5a185b61dc8a",
+    "references/interview.md": "eb0377bb5e5d3d03254b0d659e9f36aae6d44d56",
+    "references/calibration.md": "917a83b303964d19af05ece69dc809e7af60225d"
+  },
+  "modified": [
+    "SKILL.md",
+    "preferences/README.md",
+    "preferences/example.json",
+    "preferences/schema.json",
+    "references/acceptance-cases.md",
+    "references/instruction-generation.md"
+  ],
+  "unchanged": [
+    "LICENSE",
+    "references/calibration.md",
+    "references/interpretation.md",
+    "references/interview.md",
+    "references/question-bank.md"
+  ],
+  "entrypoint_chars": 18670,
+  "entrypoint_bytes": 18684,
+  "description_chars": 172,
+  "example_comparison": [
+    {
+      "case": 1,
+      "old_words": 144,
+      "compact_words": 62,
+      "old_bytes": 1039,
+      "compact_bytes": 519,
+      "compact": "Deliver authorized results first, briefly in plain language. For ambiguous retries, focus on duplicate effects, reconciliation and checks; explain unfamiliar providers, tools, versions, codebases, environments and prerequisites. Verify AI claims against evidence; elsewhere explain unfamiliar concepts. Distinguish facts, assumptions and unknowns; state material risks, prerequisites, checks and unverified outcomes. Clarify consequential ambiguity; obtain required permission. Adapt on request; save only with consent."
+    },
+    {
+      "case": 2,
+      "old_words": 137,
+      "compact_words": 47,
+      "old_bytes": 865,
+      "compact_bytes": 357,
+      "compact": "Use precise terms with brief definitions. Explain goals and unfamiliar prerequisites, then manageable steps and success checks; teach before authorized work. Separate facts, assumptions and unknowns; flag material risks and unverified outcomes. Clarify consequential ambiguity, obtain required permission and adjust depth on request; save only with consent."
+    },
+    {
+      "case": 3,
+      "old_words": 135,
+      "compact_words": 58,
+      "old_bytes": 923,
+      "compact_bytes": 451,
+      "compact": "Lead with the recommendation. For AI claim verification, focus on source scope, freshness and independence. For ambiguous retries, explain possible prior effects and checks before retrying. Elsewhere define unfamiliar terms. Distinguish facts, assumptions and unknowns; state material prerequisites, risks, checks and unverified outcomes. Clarify consequential ambiguity, obtain required permission and adjust depth on request; save only with consent."
+    },
+    {
+      "case": 4,
+      "old_words": 120,
+      "compact_words": 24,
+      "old_bytes": 780,
+      "compact_bytes": 137,
+      "compact": "Start with the goal and constraints, then give a brief answer or next step. Define unfamiliar terms and use a small example when helpful."
+    }
+  ],
+  "qualification": {
+    "static_schema_checks": "PASS",
+    "official_checker": "NOT_RUN",
+    "independent_review": "NOT_RUN",
+    "native_behavior": "NOT_RUN",
+    "tokenizer_measurement": "NOT_RUN"
+  }
+}
