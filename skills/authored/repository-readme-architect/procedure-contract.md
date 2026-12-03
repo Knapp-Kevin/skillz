@@ -146,7 +146,7 @@ every substantive section, including code examples, compatibility and
 platform limits, diagrams, tables, badges with provenance, security or
 release caveats, historical signer identities and operational guidance.
 Record a before/after correspondence, not just matching headings.
-Include heading level and title in preservation fingerprints. A heading-only
+Include the exact heading line and body bytes in preservation fingerprints; consume each retained occurrence once. Independently verify hierarchy and prominence. Legacy normalized hashes must be recomputed from the original baseline. A heading-only
 section such as `Experimental` or `Not production-ready` can be a critical
 qualification even without body text. Unchanged paragraph content under a
 changed safety heading does not prove retention; require a disposition.
@@ -426,7 +426,7 @@ generated-document ownership and evaluate **host-supplied** exact-head
 CI receipts without running a workflow:
 
 ~~~text
-python3 scripts/delivery_preflight.py --root /approved/repository --mode UPLIFT --readme README.md --baseline .review/README-before.md --dispositions .review/section-dispositions.json
+python3 -B scripts/delivery_preflight.py --root /approved/repository --mode UPLIFT --readme README.md --baseline .review/README-before.md --dispositions .review/section-dispositions.json
 ~~~
 
 Pass \`--mode CREATE\`, \`AUDIT\` or \`VERIFY\` for the other paths;
@@ -448,8 +448,8 @@ and explicit generated-region markers against a supplied authorized
 local repository snapshot. For a normal checkout:
 
 ~~~text
-python3 scripts/check_readme.py --root /approved/repository --readme README.md
-python3 -m unittest discover -s tests -v
+python3 -B scripts/check_readme.py --root /approved/repository --readme README.md
+python3 -B -m unittest discover -s tests -v
 ~~~
 
 For a generated block comparison, additionally pass

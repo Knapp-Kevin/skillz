@@ -6,6 +6,7 @@ ownership hints, and exact-head CI receipt consistency. Never runs commands,
 formats source, authenticates receipts or asserts merge permission.
 """
 import argparse
+from collections import Counter
 import hashlib
 import json
 from pathlib import Path
@@ -49,7 +50,7 @@ def _constant(v):
 
 def _read(path):
     if path.stat().st_size>MAX_BYTES: raise Invalid('input exceeds 1MiB')
-    try: return path.read_text(encoding='utf-8')
+    try: return path.read_bytes().decode('utf-8')
     except (UnicodeError,OSError) as exc: raise Invalid('cannot read UTF-8 source') from exc
 
 
@@ -153,12 +154,12 @@ def _sections(markdown):
         if m:
             tag=m.group(1)
             if fence is None: fence=(tag[0],len(tag))
-            elif tag[0]==fence[0] and len(tag)>=fence[1]: fence=None
+            elif tag[0]==fence[0] and len(tag)>=fence[1] and not line[m.end():].strip(): fence=None
         h=HEADING.match(line) if fence is None and not m else None
         if h:
             if current is not None: out.append(current)
             elif ''.join(pre).strip():out.append({'id':'preamble','heading':'Preamble','body':''.join(pre)})
-            current={'id':f's{1+sum(x["id"].startswith("s") for x in out)}','heading':h.group(2).strip(),'level':len(h.group(1)),'body':''}
+            current={'id':f's{1+sum(x["id"].startswith("s") for x in out)}','heading':h.group(2).strip(),'level':len(h.group(1)),'heading_raw':line,'body':''}
         elif current is None:pre.append(line)
         else:current['body']+=line
         if len(out)>MAX_SECTIONS:raise Invalid('too many sections')
@@ -173,10 +174,8 @@ def _norm(text):
 
 
 def _section_text(section):
-    """Normalized heading depth and title plus body, or authored preamble."""
-    if section['id'] == 'preamble':
-        return _norm(section['body'])
-    return _norm('#' * section['level'] + ' ' + section['heading'] + '\n' + section['body'])
+    """Exact UTF-8 heading and body (including original line endings)."""
+    return section.get('heading_raw', '') + section['body']
 
 
 def _hash(text):
@@ -196,6 +195,7 @@ def _scan_formatter(root):
     if pkg.is_file() and not pkg.is_symlink():
         try:
             p=_json(root,'package.json')
+            if not isinstance(p,dict):raise Invalid('package.json must be an object')
             scripts=p.get('scripts',{})
             if isinstance(scripts,dict):
                 names=[n for n,v in scripts.items() if isinstance(n,str) and isinstance(v,str) and any(w in n.casefold() for w in ('format','lint','docs','markdown','vale','prettier'))]
@@ -212,7 +212,7 @@ def _owner(root,raw):
         if match:
             marker=match.group(1)
             if fence is None: fence=(marker[0],len(marker))
-            elif marker[0]==fence[0] and len(marker)>=fence[1]: fence=None
+            elif marker[0]==fence[0] and len(marker)>=fence[1] and not line[match.end():].strip(): fence=None
             continue
         if fence is None and GEN_OWNER.search(line):
             indications.append({'line':n,'kind':'EXPLICIT_GENERATED_FILE_MARKER'})
@@ -224,7 +224,8 @@ def _owner(root,raw):
 
 def _preservation(root, before, after, disposition_path=None):
     old=_sections(before); new=_sections(after)
-    normalized={_section_text(x) for x in new}
+    # Consume each exact occurrence at most once; equal sections are not a set.
+    remaining=Counter(_section_text(x) for x in new)
     records={}
     if disposition_path:
         j=_json(root,disposition_path)
@@ -242,8 +243,8 @@ def _preservation(root, before, after, disposition_path=None):
     findings=[]; missing=0; holds=0; review=0
     for s in old:
         text=_section_text(s); digest=_hash(text)
-        unchanged=text in normalized
-        if unchanged:
+        if remaining[text] > 0:
+            remaining[text]-=1
             findings.append({'section_id':s['id'],'heading':s['heading'],'source_sha256':digest,'state':'RETAINED_EXACT_SECTION'})
             continue
         rec=records.get(s['id'])
@@ -267,7 +268,7 @@ def _preservation(root, before, after, disposition_path=None):
                 else:state='EVIDENCE_REVIEW_REQUIRED'
                 review+=1
         findings.append({'section_id':s['id'],'heading':s['heading'],'source_sha256':digest,'state':state,'disposition':decision})
-    return {'baseline_sections':len(old),'fingerprint_scope':'normalized-heading-level-title-and-body',
+    return {'baseline_sections':len(old),'fingerprint_scope':'exact-utf8-heading-and-body',
             'section_findings':findings,'missing_dispositions':missing,
             'unresolved_removals':holds,'manual_evidence_reviews':review,
             'semantic_preservation_authenticated':False}
@@ -278,10 +279,10 @@ def _ci(receipt, head):
         return {'state':'NOT_VERIFIED','required_checks_known':False,'head_match':None,'blockers':['REQUIRED_GATE_INVENTORY_NOT_PROVIDED'],'advisories':[]}
     if not isinstance(receipt,dict) or set(receipt)!={'schema_version','head_sha','required_checks_known','checks'} or receipt['schema_version']!=1 or not isinstance(receipt['head_sha'],str) or not isinstance(receipt['required_checks_known'],bool) or not isinstance(receipt['checks'],list):
         raise Invalid('invalid CI receipt')
-    if not SLUG.fullmatch(receipt['head_sha']):raise Invalid('invalid commit identifier')
+    if not FULL_SHA.fullmatch(receipt['head_sha']):raise Invalid('full commit identifier required')
     if len(receipt['checks'])>200:raise Invalid('CI receipt too large')
     blockers=[];advisories=[];seen=set()
-    same=bool(head and receipt['head_sha']==head)
+    same=bool(isinstance(head,str) and FULL_SHA.fullmatch(head) and receipt['head_sha']==head)
     if not same:blockers.append('HEAD_SHA_NOT_BOUND_TO_CURRENT_CANDIDATE')
     if not receipt['required_checks_known']:blockers.append('REQUIRED_GATE_INVENTORY_UNVERIFIED')
     for row in receipt['checks']:
@@ -320,7 +321,11 @@ def audit(root,readme,mode,baseline=None,dispositions=None,ci_receipt=None,head_
         elif _path(root,baseline)==_path(root,readme):
             raise Invalid('baseline and candidate README must be distinct')
         else:
-            p=_preservation(root,_read(_path(root,baseline)),raw,dispositions)
+            baseline_raw=_read(_path(root,baseline))
+            if (_owner(root,baseline_raw)['owner_status']=='GENERATED_OWNERSHIP_HOLD'
+                    and owners['owner_status']=='NO_EXPLICIT_GENERATOR_MARKER_FOUND'):
+                blockers.append('BASELINE_GENERATED_OWNERSHIP_MARKER_REMOVED')
+            p=_preservation(root,baseline_raw,raw,dispositions)
             if p['missing_dispositions']:blockers.append('MISSING_OR_STALE_SECTION_DISPOSITIONS')
             if p['unresolved_removals']:blockers.append('UNVERIFIED_SECTION_REMOVAL')
     return {'schema_version':1,'mode':mode,'formatter_preflight':{'discovered':formatters,'local_validation':'NOT_RUN','configs_executed':False},
@@ -338,7 +343,7 @@ def main(argv=None):
     p.add_argument('--generated-evidence',help='source/template fingerprints and drift-check receipt for human review')
     a=p.parse_args(argv)
     try:
-        if a.head_sha and not SLUG.fullmatch(a.head_sha):raise Invalid('invalid HEAD SHA')
+        if a.head_sha and not FULL_SHA.fullmatch(a.head_sha):raise Invalid('full HEAD SHA required')
         result=audit(_root(a.root),a.readme,a.mode,a.baseline,a.dispositions,a.ci_receipt,a.head_sha,a.generated_evidence)
     except (Invalid,OSError) as exc:
         print('INVALID_INPUT: '+str(exc),file=sys.stderr);return 2

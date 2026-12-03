@@ -27,14 +27,14 @@ For deeper or repeatable work, this *optional in-package* material is available:
 On a **separately authorized local repository snapshot**, using Python 3.9+:
 
 ```text
-python3 scripts/check_readme.py --root /approved/project --readme README.md
-python3 -m unittest discover -s tests -v
+python3 -B scripts/check_readme.py --root /approved/project --readme README.md
+python3 -B -m unittest discover -s tests -v
 ```
 
 Before UPLIFT, follow the [four mandatory delivery safeguards](SKILL.md#four-mandatory-readme-delivery-safeguards) and, when a safe local Python interpreter is available, inspect the candidate with:
 
 ```text
-python3 scripts/delivery_preflight.py --root /approved/project --mode UPLIFT --readme README.md --baseline .review/README-before.md
+python3 -B scripts/delivery_preflight.py --root /approved/project --mode UPLIFT --readme README.md --baseline .review/README-before.md
 ```
 
 A UPLIFT that removes or substantively changes original content, including safety-critical headings and heading-only sections, requires an evidence-bound section disposition manifest; generated READMEs must be modified through their authorized generator, not by hand. Local documentation formatters should be identified before editing, then executed safely when available and authorized. Required CI gates must never be bypassed, and CI receipts must match the candidate commit.
@@ -98,7 +98,7 @@ From this standalone skill package, exercise the 48 synthetic negative
 and boundary cases with no network, provider or GitHub Actions budget:
 
 ~~~sh
-python3 -m unittest discover -s tests -p 'test_profile_acceptance.py' -v
+python3 -B -m unittest discover -s tests -p 'test_profile_acceptance.py' -v
 ~~~
 
 This is the **test command**, not a claim that the current v0.4.1 suite
@@ -122,3 +122,7 @@ methods are included in `tests/test_profile_acceptance.py`. A bounded
 local method reproduction covered four cases, but the complete updated
 package Python suite and any independent README reader acceptance are
 **NOT_RUN**; historical v0.3 results cannot qualify new bytes.
+
+## v0.6.0 integrity candidate
+
+Preservation now fingerprints exact UTF-8 section bytes and consumes retained occurrences individually. Recompute legacy disposition hashes from the original baseline. Reference precedence, fence closing syntax, generated-region newline identity, baseline generator ownership and full commit identifiers have targeted regression cases. Exact candidate qualification is required; semantic and native reader evidence remain separate. Run helpers with `python3 -B` to suppress import bytecode caches.

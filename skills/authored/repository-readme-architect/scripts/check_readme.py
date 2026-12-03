@@ -42,7 +42,7 @@ def clean_lines(text):
         if m:
             ch=m.group(1)[0]; width=len(m.group(1))
             if fenced is None: fenced=(ch,width)
-            elif ch==fenced[0] and width>=fenced[1]: fenced=None
+            elif ch==fenced[0] and width>=fenced[1] and not line[m.end():].strip(): fenced=None
             result.append(''); continue
         if fenced is not None: result.append(''); continue
         # Conservative: code spans will not be parsed as links.
@@ -116,7 +116,7 @@ def generated_regions(text):
         if m:
             ch=m.group(1)[0];width=len(m.group(1))
             if fenced is None:fenced=(ch,width)
-            elif ch==fenced[0] and width>=fenced[1]:fenced=None
+            elif ch==fenced[0] and width>=fenced[1] and not line[m.end():].strip():fenced=None
             mask.append(' '*len(line));continue
         mask.append(' '*len(line) if fenced else line)
     markers=[(x.group(1).lower(),x.start(),x.end()) for x in GENERATED.finditer(''.join(mask))]
@@ -163,12 +163,12 @@ def audit(root, readme, baseline=None):
     def emit(line,status,kind):
         findings.append({'line':line,'status':status,'kind':kind})
         counts[status]=counts.get(status,0)+1
-    raw=readme.read_text('utf-8'); lines=clean_lines(raw)
+    raw=readme.read_bytes().decode('utf-8'); lines=clean_lines(raw)
     definitions={}
     for line_no,line in enumerate(lines,1):
         for m in DEFINITION.finditer(line):
             key=' '.join(m.group(1).casefold().split())
-            definitions[key]=m.group(2) or m.group(3)
+            definitions.setdefault(key,m.group(2) or m.group(3))
     for line_no,line in enumerate(lines,1):
         links=[(m.group(1),'inline') for m in INLINE.finditer(line)]
         remainder=INLINE.sub('',line)
@@ -195,7 +195,7 @@ def audit(root, readme, baseline=None):
     regions,malformed=generated_regions(raw)
     if malformed:emit(0,malformed,'generated')
     if baseline is not None:
-        prior,prior_malformed=generated_regions(baseline.read_text('utf-8'))
+        prior,prior_malformed=generated_regions(baseline.read_bytes().decode('utf-8'))
         if prior_malformed:emit(0,'BASELINE_GENERATED_MARKERS_MALFORMED','generated')
         elif prior!=regions:emit(0,'GENERATED_REGIONS_CHANGED','generated')
         else:emit(0,'GENERATED_REGIONS_UNCHANGED','generated')

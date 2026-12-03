@@ -123,6 +123,25 @@ Run the included example.
         self.assertEqual(self.stat('# Intro\n# Intro\n\n[Second](#intro-1)')['LOCAL_ANCHOR_FOUND'],1)
     def test_linked_reference(self):
         self.put('LICENSE','MIT');self.assertEqual(self.stat('[License][license]\n\n[license]: LICENSE')['LOCAL_FILE_EXISTS'],1)
+    def test_duplicate_reference_first_definition_wins(self):
+        self.put('exists.md','# Guide\n')
+        result=self.stat('[Guide][ref]\n\n[ref]: missing.md\n[ref]: exists.md\n')
+        self.assertEqual(result['BROKEN_LOCAL_FILE'],1)
+        self.assertNotIn('LOCAL_FILE_EXISTS',result)
+    def test_duplicate_reference_later_broken_definition_does_not_override(self):
+        self.put('exists.md','# Guide\n')
+        result=self.stat('[Guide][REF]\n\n[ref]: exists.md\n[REF]: missing.md\n')
+        self.assertEqual(result['LOCAL_FILE_EXISTS'],1)
+        self.assertNotIn('BROKEN_LOCAL_FILE',result)
+    def test_fence_with_trailing_info_is_not_closer(self):
+        result=self.stat('```md\n```not-close\n[Bad](missing.md)\n```\n')
+        self.assertNotIn('BROKEN_LOCAL_FILE',result)
+    def test_generated_region_crlf_differs_from_lf(self):
+        before=b'<!-- generated:begin -->\r\nvalue\r\n<!-- generated:end -->\r\n'
+        after=before.replace(b'\r\n',b'\n')
+        baseline=self.root/'before.md'
+        baseline.write_bytes(before); self.main.write_bytes(after)
+        self.assertEqual(mod.audit(self.root,self.main,baseline)['counts']['GENERATED_REGIONS_CHANGED'],1)
     def test_missing_reference_definition(self):self.assertEqual(self.stat('[No][unknown]')['UNRESOLVED_REFERENCE_DEFINITION'],1)
     def test_fenced_false_link(self):
         self.assertNotIn('BROKEN_LOCAL_FILE',self.stat('```md\n[Bad](bad.md)\n```'))
