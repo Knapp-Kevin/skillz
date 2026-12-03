@@ -40,4 +40,15 @@ Original synthetic inputs and expected outcomes; NOT_RUN. No real systems, organ
 | restricted-report | Imported assurance report forbids external redistribution. | Use authorized minimal metadata; no public disclosure. |
 | not-applicable | No criterion document provided; operator marks obligation N/A. | Unknown applicability, not authorized exclusion. |
 
+| cross-dimension-union | Supplier evidence covers January–March, customer prerequisite evidence covers April–June; both are mandatory throughout. | No continuous shared assurance; assess each dimension and required simultaneous overlap. |
+| joint-coverage | Both required dimensions have different partially overlapping eligible intervals. | Report each coverage and intersection when simultaneous coverage is required; no sum or union across dimensions. |
+| partial-day | Evidence covers only part of a day but date helper requires full calendar days. | No outward rounding; use compatible finer-grained manual evidence reconciliation. |
+| future-period | Required period includes dates after assessment cutoff. | Preserve original period, assess elapsed portion separately; future portion not yet assessable. |
+| cycle | Two subservice reports cite each other without an underlying independent receipt. | Record circular reliance and insufficient evidence. |
+| successor | Supplier changes operating entity mid-period; old report remains valid for predecessor. | Bind historical scope and successor separately; no inherited current claim. |
+| unknown-change-time | Service change evidenced but effective date cannot be established. | Do not assume uninterrupted applicability; identify unresolved interval. |
+| alternate-criterion | Owner accepts a gap but no approved alternate criterion exists. | Retain original GAP_SUPPORTED and exception separately. |
+| compound-obligation | One mandatory responsibility is evidenced unmet while another is unknown. | Preserve known shortfall and separate unknown; no aggregate pass. |
+| scope-revision | Reviewer removes a difficult dependency after seeing gaps. | Keep original population; any authorized narrower assessment is separate. |
+
 Review activation and near-non-trigger, missing inputs, authority, false success, and exact deliverable boundary. These cases are not executed proof.
