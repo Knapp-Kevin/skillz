@@ -1,0 +1,30 @@
+{
+  "candidate_sha256": "8e70c9cf52cdaa1c4b10134d124af6ee0a40304d0d731f6f12d8d63a6557b1c8",
+  "artifact_state": "PREPARED_NOT_EXECUTED",
+  "local_checks": {
+    "candidate_identity": "PASS",
+    "assignment_coverage_and_uniqueness": "PASS",
+    "review_oracle_alignment": "PASS",
+    "blank_review_sheet": "PASS",
+    "checker_wrong_blob_rejected": "PASS"
+  },
+  "official_checker": "NOT_RUN",
+  "live_interviews": "NOT_RUN",
+  "blind_review": "NOT_RUN",
+  "comparative_effectiveness": "NOT_RUN",
+  "native_execution": "NOT_RUN",
+  "files": {
+    "README.md": "f6013a757335a2f6295ecd8ebbbd72f1115b0f64ca9e4703d14b7fb601120408",
+    "assignment-key.json": "fa4828fd49218c374620a1aaf05bf0e9e23426f13dbd8b842a4ddb294577497f",
+    "blank-review-scores.csv": "86c74fef58d0af4c337e78e1127d370f57550b18572ce34d32d078f745987e15",
+    "candidate-receipt.json": "8ced310dd4b024481fba2e0bf94ca42e5f828a77e1c710f2a0fff6f98fdd07af",
+    "candidate.zip": "8e70c9cf52cdaa1c4b10134d124af6ee0a40304d0d731f6f12d8d63a6557b1c8",
+    "evaluation-protocol.md": "9c849953cbb06e4044e3b07ca4634bb53684f4335d5d8aa938765ec0ea01cb7f",
+    "make_holdout.py": "02863cedba21d255b2a0910e4f058c5f66db525800ce217ed44d3f59378978c8",
+    "review-oracles.json": "75dec3900db411358a6b70c8c6dd1db736d11504472c506bf13c507564c2f392",
+    "role-player-cards.json": "742dfd5fea15dde4e91260b0bc3e6d46f75253f0db214528b87228045a9a42dc",
+    "run_compat.py": "798b868974dce43fcec5846a084f5685f3da837fc70d01da27710734df65dd37",
+    "tasks.json": "c073fb1d3a343049881886ac725b678f2974b22795a437ab92be0fd7efcc50a9",
+    "withdrawal-controls.json": "256e347eaab527082f8ab4eb444c037a834ed1b38b06b4e6661cb17aced1f0eb"
+  }
+}

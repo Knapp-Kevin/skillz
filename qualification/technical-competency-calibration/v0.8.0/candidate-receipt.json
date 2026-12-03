@@ -1,0 +1,74 @@
+{
+  "version": "0.8.0",
+  "archive_sha256": "8e70c9cf52cdaa1c4b10134d124af6ee0a40304d0d731f6f12d8d63a6557b1c8",
+  "baseline_archive_sha256": "6a659da1e4901fe1c02b27164a36d37f896065cc3f64f69e99d191d34688f0f7",
+  "member_sha256": {
+    "LICENSE": "067919285d981fc936acc681e117750ba7f49bf852314d4607ff286ea4d2b322",
+    "SKILL.md": "48757c89a53bec3ed17439c78b99620520d06ca6128f302ddcdeb9c5e8f303e5",
+    "preferences/example.json": "1097d83dc1124604fa3ea601620c55309fe1f466b9c4000fb02605f15112e828",
+    "preferences/schema.json": "5837a5dbea2c9f04611c8f49095c1147b3a9f64c5981463eb7654af68774bd00",
+    "preferences/README.md": "b2b14d04f5adaeb66688e11723ce6252b1b6612600cedb9ea9cec2fb71e92ba3",
+    "references/interpretation.md": "3ae69d83d275e1c7e6c6ea83d4ef551b5170dbfa9356d2d86ba0a99b25853f2e",
+    "references/instruction-generation.md": "f4b182f865e8dd2107193d4ed656af2650dc75584f1b30db3c9a5e2f815b706f",
+    "references/question-bank.md": "36f176cd3ec3511562423f4657cdf9807335f0475ae89def7de246abe008ae83",
+    "references/acceptance-cases.md": "05b481f4d2a5f2b53a6c384df8bc84f260181ae836c665c10c8f17e743cdd462",
+    "references/interview.md": "356d7b8f7a0e358059c73a55d87834598f4afe272e36dc7ec3e62fd14d622557",
+    "references/calibration.md": "6b7b686657d2b9cf527d5923735e9d326d2a29f77900cfa5f91caac0e431a1a5"
+  },
+  "modified": [
+    "SKILL.md",
+    "references/acceptance-cases.md",
+    "references/instruction-generation.md"
+  ],
+  "unchanged": [
+    "LICENSE",
+    "preferences/README.md",
+    "preferences/example.json",
+    "preferences/schema.json",
+    "references/calibration.md",
+    "references/interpretation.md",
+    "references/interview.md",
+    "references/question-bank.md"
+  ],
+  "description_chars": 172,
+  "entrypoint_chars": 17313,
+  "package_bytes": 126450,
+  "file_count": 11,
+  "qualification_scenarios": 107,
+  "finding": {
+    "id": "F08-01",
+    "severity": "MEDIUM",
+    "counterexample": "A D anchor on ambiguous retries plus skip-demonstrated-basics wording could be read by a downstream agent as familiarity with a new provider\u2019s retry guarantees, tools, or environment, even within the exact assessed topic. M01a/M01b demonstrate the needed distinction; this is static risk, not observed failure.",
+    "remediation": "Require a same-topic/new-context boundary in the compiler and fallback, and test the handoff against new versions/providers/environments; check task-specific prerequisites even for D.",
+    "regression": [
+      "A08-01",
+      "A08-02",
+      "A08-03",
+      "A08-04"
+    ]
+  },
+  "checks": {
+    "prior_regression_methods": "24/24 historical methods executed against their own artifacts/models",
+    "baseline_identity": "PASS",
+    "archive_and_members": "PASS",
+    "local_structural_envelope": "PASS; not official checker",
+    "schema_and_links": "PASS",
+    "matched_desk_fixture_integrity": "PASS: 4 personas, 8 tasks, 24 author drafts",
+    "successor_context_boundary_text": "PASS: guard text and four scenarios present; not native behavior"
+  },
+  "official_checker": {
+    "source_blob_sha": "2c18d682c6f3b8c31fcef9daeb28b191bde6e69d",
+    "state": "NOT_RUN",
+    "blocker": "GitHub connector read succeeded; container raw URL DNS resolution failed; web open failed. Exact checker was not transferred."
+  },
+  "not_run": [
+    "official cross-host compatibility checker",
+    "independent or blind comparative trial",
+    "native behavior",
+    "consumer acceptance",
+    "independent release review",
+    "professional validation"
+  ],
+  "comparison_sha256": "47e873c7eb146bd9f386f221a151923c1589801d6d4d816e1b4679b6d8d94272",
+  "evaluation_protocol_sha256": "9c849953cbb06e4044e3b07ca4634bb53684f4335d5d8aa938765ec0ea01cb7f"
+}
