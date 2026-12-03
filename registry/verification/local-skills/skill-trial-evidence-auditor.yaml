@@ -1,20 +1,20 @@
 schema_version: 1
 skill_name: skill-trial-evidence-auditor
-skill_version: "0.9.0"
+skill_version: "1.0.0"
 source_id: local-skills
 license_spdx: MIT
 license_evidence_path: skills/authored/skill-trial-evidence-auditor/LICENSE
 copyright_holder: Kevin Knapp
 local_path: skills/authored/skill-trial-evidence-auditor/SKILL.md
 fingerprint_algorithm: git-blob-sha1
-content_blob_sha: 27a68770377df646ad9752afd34ad806494f23cf
-complete_package_tree_sha: 217d6ad28a46048ab9904fa04981d7a82deccbbc
+content_blob_sha: 7a7869a1f52beeaeaadd3bbf17e4de10d274620e
+complete_package_tree_sha: 6b0367f88c37e7427aa906eeb099cdbbb30f7035
 characterized_at: "2026-11-20"
 reviewed_at: "2026-11-20"
 verification_status: needs-re-review
 verification_basis: successor-source-review-pending
 validation_status: not-run
-validation_note: "v0.9.0 candidate; 11 new synthetic cohort tests. Exact successor tests/review pending; v0.7.0 89/89 historical, four mutants. Actual host and comparative effectiveness NOT_RUN."
+validation_note: "Independent v0.9.0 ACCEPT_SCOPE: 100/100 scratch-copy methods, four suite and seven independent mutation detections; exact v1.0.0 successor qualification pending. Native host and comparative effectiveness NOT_RUN."
 rubric: docs/skill-verification.md
 rubric_score: "NOT_ASSESSED_UPDATED_SOURCE"
 tags:

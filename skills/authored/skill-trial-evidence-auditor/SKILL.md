@@ -6,7 +6,7 @@ metadata:
   author: Skillz Maintainers
   category: Agent & MCP Development
   display-name: Skill Trial Evidence Auditor
-  version: 0.9.0
+  version: 1.0.0
   license: MIT
 ---
 
@@ -44,15 +44,15 @@ Do not run model calls, spend evaluation credits, download model output, install
 For bounded, offline JSON receipts, run the bundled standard-library Python 3.10+ checker from the **single downloaded skill directory**:
 
 ```text
-python3 scripts/audit_trials.py --input examples/synthetic-trial-receipt.json
-python3 -m unittest discover -s tests -v
+python3 -B scripts/audit_trials.py --input examples/synthetic-trial-receipt.json
+python3 -B -m unittest discover -s tests -v
 ```
 
 The checker verifies **internal consistency only**. It does not open model systems, execute agents, fetch URLs or authenticate a receipt's claimed `observed_execution`, `holdout_isolated`, `verifier_independent` or other flags. The [receipt schema and interpretation guide](references/trial-contract.md) defines every input field and output limitation. The bundled [scenario tests](examples/acceptance.md) give adversarial trial designs, not host acceptance evidence. Its synthetic fixture is deliberately labeled `CONTROLLED_EMULATION`; its output must never become `validated` in a skill registry.
 
 The checker requires paired binary PASS/FAIL results (plus INCOMPLETE), case IDs, an explicitly declared positive/non-trigger classification, comparable model/host/runner settings and grader, a declared leakage review, separate arm receipt digests and an immutable skill package pin. It reports pass rates and a two-sided exact discordant-pair binomial p-value when distinct-case assumptions hold. **The p-value is only a mathematical check on supplied data**, not verified causal evidence. Repeated task IDs with correlated outcomes deliberately withhold inferential significance until a real independent statistical design is supplied. A claimed relative 1.5x pass ratio alone is not enough: absolute pass-rate difference, uncertainty, negative-control failures, cost and task quality also matter. An original baseline with zero successes produces an undefined relative ratio, not infinity.
 
-A historical receipt without an independently pinned roster remains readable but cannot emit a positive or no-significant-signal verdict. Provide the separately retained plan and expected SHA-256 with `--plan` and `--plan-sha256`; a matching hash is not proof of when or by whom it was frozen. The checker reconciles only the supplied plan and receipt, not a hidden attempt ledger. It reports a separate roster status and assigned-population accounting, and withholds signal on any missing, extra or mismatched assignment. Even complete recorded evidence requires external corroboration. The offline checker processes at most 1 MiB per file and 2,000 pairs, validates strict JSON and IDs, rejects symlink inputs, emits only safe IDs and aggregate statistics, and never writes. Agents with stronger host-supported evaluators may use those tools instead, but the same privacy, authority, pair comparability, independent evidence and epistemic limits still apply. With Python unavailable, use the written procedure and report calculations NOT_RUN.
+A historical receipt without an independently pinned roster remains readable but cannot emit a positive or no-significant-signal verdict. Provide the separately retained plan and expected SHA-256 with `--plan` and `--plan-sha256`; a matching hash is not proof of when or by whom it was frozen. The checker reconciles only the supplied plan and receipt, not a hidden attempt ledger. It reports a separate roster status and assigned-population accounting, and withholds signal on any missing, extra or mismatched assignment. Even complete recorded evidence requires external corroboration. The offline checker processes at most 1 MiB per file and 2,000 pairs, validates strict JSON and IDs, rejects symlink inputs, emits only safe IDs and aggregate statistics, and writes no evidence/output files. Use -B for all checker and test commands to suppress Python bytecode caches; tests may create temporary fixtures. Agents with stronger host-supported evaluators may use those tools instead, but the same privacy, authority, pair comparability, independent evidence and epistemic limits still apply. With Python unavailable, use the written procedure and report calculations NOT_RUN.
 
 ## Advanced experimental design and assigned outcomes
 

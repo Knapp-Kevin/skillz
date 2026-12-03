@@ -13,3 +13,5 @@ Version 0.5 adds the [advanced design and observation contract](references/advan
 Version 0.7 adds [statistical assurance](references/statistical-assurance.md) and the optional [statistical checker](scripts/audit_statistics.py), which uses the same advanced design and observations plus a separately pinned analysis plan. It provides conditional calculations and descriptive resource accounting, not authenticated or observed agent performance.
 
 Version 0.9 adds [cohort and longitudinal continuity](references/cohort-continuity.md) and the optional [cohort checker](scripts/audit_cohorts.py). It reconciles separately pinned cohort designs and observations without pooling or authenticating effects.
+
+Version 1.0.0 stabilizes the portable reference contract without changing the reviewed checker or test algorithms. Run all checker and test commands with `python3 -B` to avoid in-package bytecode caches. Checkers do not write evidence/output files; synthetic tests use temporary fixtures. Independent source and mathematical review do not establish actual agent effectiveness or native host behavior.

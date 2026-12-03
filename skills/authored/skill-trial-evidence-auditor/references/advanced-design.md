@@ -14,7 +14,7 @@ or proof of pre-execution timing.
 ## Optional bounded offline comparison
 
 Use Python 3.10+ standard library from the downloaded package:
-`python3 scripts/audit_design.py --design DESIGN.json --design-sha256 PIN --input OBSERVATIONS.json`.
+`python3 -B scripts/audit_design.py --design DESIGN.json --design-sha256 PIN --input OBSERVATIONS.json`.
 The expected 64-character lowercase SHA-256 is independently retained
 before trials; the checker measures raw design bytes. Both files are
 regular, non-symlink inputs bounded to 1 MiB each. Up to 2,000 planned
