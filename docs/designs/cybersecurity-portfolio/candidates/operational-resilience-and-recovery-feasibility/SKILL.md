@@ -5,7 +5,7 @@ metadata:
   version: 0.1.0
 ---
 
-# Operational Resilience And Recovery Feasibility
+# Operational Resilience and Recovery Feasibility
 
 **Outcome:** Deliver a scenario-bound assessment of continuity and recovery feasibility against approved tolerances, with constraints, evidence gaps and owner-directed verification requests.
 
@@ -27,25 +27,25 @@ Use [assessment registers](registers.md) for evidence and output contracts and [
 
 ### 1. Bind service objectives and disruption conditions
 
-Record approved service tolerances, recovery time and data-loss targets separately, safe-state owner, scope, affected resource conditions, scenario onset and time basis. Distinguish acceptable business interruption from technical restoration objectives. Unknown targets remain unknown; no default hours or frequency.
+Record approved service tolerances, recovery time and data-loss targets separately, safe-state owner, scope, affected resource conditions, scenario onset and time basis. Identify the required outcome and clock start/end for each target; distinguish maximum tolerable disruption, time to minimum service, time to full service, recovery time objective and recovery point objective. Do not assume these are interchangeable. Bind each target to policy version, decision receipt, owner and applicable operating condition; unresolved contradictions block affected conclusions. Distinguish acceptable business interruption from technical restoration objectives. Unknown targets remain unknown; no default hours or frequency.
 
 **Handoff:** Scenario and target ledger.
 
 ### 2. Trace recovery prerequisites
 
-Use supplied operational and restoration dependencies separately. Include shared services, offline instructions, authorized credential availability metadata, compatible equipment/software, trained staff, supplier availability, and common-mode constraints. Do not access secret values or query production. Preserve cycles as feasibility gaps unless an evidenced bootstrap resolves them.
+Use supplied operational and restoration dependencies separately. Include shared services, offline instructions, authorized credential availability metadata, compatible equipment/software, trained staff, supplier availability, and common-mode constraints. Do not access secret values or query production. Preserve cycles as feasibility gaps unless an evidenced bootstrap resolves them. Identify precedence and duration evidence for each necessary prerequisite, and identify exclusive versus shareable resource claims. A path length is not elapsed recovery time unless concurrency, start conditions, resource availability and verification work are evidenced. An alternative that depends on the failed resource is not an independent fallback.
 
 **Handoff:** Prerequisite and constraint register.
 
 ### 3. Assess degraded service endurance
 
-Evaluate existing fallback safe-state evidence, throughput versus approved demand, staffing, consumables and duration. Consider simultaneous disruptions and shared capacity. For compatible units, compare sustained capacity with minimum demand; model backlog growth as demand minus delivered throughput over intervals, bounded at zero. Treat assumptions as estimates and do not imply safe operation from arithmetic.
+Evaluate existing fallback safe-state evidence, throughput versus approved demand, staffing, consumables and duration. Consider simultaneous disruptions and shared capacity. For each interval compare delivered service and separately evidenced potential capacity with the approved minimum service in identical units and time basis. Model backlog using prior backlog plus arrivals minus completed work, bounded at zero; do not confuse demand, capacity and delivered throughput. Use the optional local [capacity arithmetic helper](capacity_model.py) only for the bounded fluid-work estimate defined in the registers; manual arithmetic is equivalent. Never present potential service as observed delivery. Consider time-varying demand, handoff constraints, shift coverage, consumables and the first time evidence no longer supports safe fallback. Unmeasured duration is unknown. Do not infer sustainable throughput or safe operation from arithmetic.
 
 **Handoff:** Conditional capacity and endurance assessment.
 
 ### 4. Assess restoration and reconciliation evidence
 
-Separate service restoration, data freshness, integrity verification, safe restart and backlog reconciliation. Bind observed exercise scope, date, duration, data volume, failure conditions, participants and independent evidence; distinguish discussion-only exercises from functional recovery. Compare recovery prerequisites and resource contention; do not write operational runbooks or execute recovery.
+Separate service restoration, data freshness, integrity verification, safe restart and backlog reconciliation. Bind observed exercise scope, exact environment and plan revision, date, clock start/end, load and data volume, failure conditions, participants, independent evidence, measurement units and exclusions; distinguish discussion-only exercises from functional recovery. A recovery point is acceptable only if the restored state is evidenced as usable, internally consistent and suitable under approved integrity criteria; backup timestamp alone is not a recovery point. Record data loss and unprocessed or unreconciled work separately. Do not assume a restored component establishes minimum service or full service. Compare recovery prerequisites and resource contention; do not write operational runbooks or execute recovery.
 
 **Handoff:** Scenario recovery evidence ledger.
 
@@ -57,14 +57,14 @@ Check target comparability, shared dependencies, missing specialist skills, outd
 
 ### 6. Deliver bounded feasibility finding
 
-Report DEMONSTRATED_FOR_SCENARIO only if comparable observed evidence meets all applicable targets and authorized safe-state criteria; otherwise NOT_DEMONSTRATED or INCONCLUSIVE, explicitly distinguish known shortfalls. Record target source, observed or estimated values, affected service, assumptions, unresolved constraints and accountable owner. No risk acceptance or recovery instructions.
+Report per-target outcomes before aggregating. DEMONSTRATED_FOR_SCENARIO requires applicable approved targets, comparable observed evidence meeting each mandatory target, all material dependencies resolved and qualified safe-state evidence. SHORTFALL_SUPPORTED requires comparable evidence of a missed mandatory target or breached safety constraint. NOT_DEMONSTRATED means the claim lacks sufficient observed support (for example, design or tabletop only); INCONCLUSIVE means evidence or applicability cannot be reconciled. A supported shortfall remains visible even when other targets are unknown. Never average away a missed mandatory target or declare an overall pass with an unresolved material gap. Record target source, observed or estimated values, affected service, assumptions, unresolved constraints and accountable owner. No risk acceptance or recovery instructions.
 
 **Handoff:** Feasibility matrix and handoff.
 
 
 ## Verify the actual result
 
-Each feasibility conclusion binds a specific scenario, target, dependency assumptions, safe-state constraints and comparable observation. Distinguish estimated, tabletop, functional exercise and observed operational outcomes. Never call an untested fallback demonstrated.
+Each feasibility conclusion binds a specific scenario, target, dependency assumptions, safe-state constraints and comparable observation. Verify exact scope, time origin, units, load, revision, available resources, evidence independence and freshness; reconcile discrepancies and retain limitations. A scenario-specific result cannot be generalized to untested concurrent failures, operating periods or other services. Distinguish estimated, tabletop, functional exercise and observed operational outcomes. Never call an untested fallback demonstrated.
 
 A completed checklist without the requested outcome is not success. Distinguish `STATIC_REVIEW`, `LOCAL_TEST`, `HOST_OBSERVED`, `CONSUMER_ACCEPTED` and `NOT_TESTED`. Do not claim any unperformed test or installation.
 
