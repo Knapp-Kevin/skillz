@@ -7,8 +7,8 @@ license_evidence_path: skills/authored/release-evidence-reconciler/LICENSE
 copyright_holder: Kevin Knapp
 local_path: skills/authored/release-evidence-reconciler/SKILL.md
 fingerprint_algorithm: git-blob-sha1
-content_blob_sha: 41d9e58647d2a88b33c13a36a074ff9b99153da2
-complete_package_tree_sha: 8336e49227daf0994633f26d16b2e1e9cea6b230
+content_blob_sha: c60676bcdbc7a98ccbb20850b1c44d111c8cb9e0
+complete_package_tree_sha: 676c328f9370c8b525ea07874ab52734e95968df
 characterized_at: "2026-11-23"
 reviewed_at: "2026-11-23"
 verification_status: needs-re-review

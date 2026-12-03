@@ -17,6 +17,7 @@ import stat
 import sys
 
 MAX_JSON = 1_048_576
+MAX_JSON_DEPTH = 64
 MAX_ARTIFACT_BYTES = 134_217_728
 MAX_CHANNELS = 32
 MAX_TOTAL_ARTIFACT_BYTES = 268_435_456
@@ -82,6 +83,34 @@ def unique_json_keys(pairs):
     return obj
 
 
+def check_json_depth(text):
+    """Bound container nesting before decoding, independently of Python version.
+
+    Only unquoted brackets/braces count. The JSON decoder still validates
+    grammar, delimiter matching, escapes and duplicate keys.
+    """
+    depth = 0
+    in_string = False
+    escaped = False
+    for char in text:
+        if in_string:
+            if escaped:
+                escaped = False
+            elif char == "\\":
+                escaped = True
+            elif char == '"':
+                in_string = False
+        elif char == '"':
+            in_string = True
+        elif char in "[{":
+            depth += 1
+            need(depth <= MAX_JSON_DEPTH, "INPUT_JSON_TOO_DEEP")
+        elif char in "]}":
+            depth -= 1
+            need(depth >= 0, "INVALID_JSON_NESTING")
+    need(depth == 0 and not in_string, "INVALID_JSON_NESTING")
+
+
 def read_json(path):
     p = Path(path).absolute()
     need(p.is_file() and not any(a.is_symlink() for a in (p, *p.parents)),
@@ -90,8 +119,10 @@ def read_json(path):
     with p.open("rb") as stream:
         raw = stream.read(MAX_JSON + 1)
     need(len(raw) <= MAX_JSON, "INPUT_JSON_TOO_LARGE")
+    text = raw.decode("utf-8")
+    check_json_depth(text)
     try:
-        return json.loads(raw.decode("utf-8"), object_pairs_hook=unique_json_keys,
+        return json.loads(text, object_pairs_hook=unique_json_keys,
                           parse_constant=lambda _: (_ for _ in ()).throw(
                               Invalid("NONFINITE_JSON")))
     except RecursionError as exc:

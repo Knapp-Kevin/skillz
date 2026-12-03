@@ -130,7 +130,9 @@ uses `O_NOFOLLOW` for the actual file open, limits a manifest to 1 MiB,
 each artifact to 128 MiB, and at most 32 channels. A shared 256 MiB
 aggregate read budget counts each measured occurrence, including bytes read
 before an unsuccessful check. Exhaustion holds the remaining evidence; do not
-reset the budget per channel. Deep/malformed JSON is a controlled input HOLD. It never executes
+reset the budget per channel. JSON container nesting is capped at 64 before
+decoding, independent of the interpreter's recursion limit. Deep/malformed
+JSON is a controlled input HOLD. It never executes
 an installer, unpacks untrusted archives, runs source scripts, contacts
 GitHub, fetches keys or installs dependencies. For larger artifacts,
 use a separately authorized, appropriate trusted verifier; do not

@@ -531,7 +531,7 @@ class ReleaseEvidenceTests(unittest.TestCase):
 
     def test_deep_json_controlled_hold(self):
         p = self.root / "deep.json"
-        p.write_text("[" * 10000 + "0" + "]" * 10000)
+        p.write_text("[" * (m.MAX_JSON_DEPTH + 1) + "0" + "]" * (m.MAX_JSON_DEPTH + 1))
         with self.assertRaisesRegex(m.Invalid, "INPUT_JSON_TOO_DEEP"):
             m.read_json(p)
         process = subprocess.run(
@@ -540,6 +540,31 @@ class ReleaseEvidenceTests(unittest.TestCase):
         self.assertEqual(process.returncode, 2)
         self.assertIn("RELEASE_HOLD: INPUT_JSON_TOO_DEEP", process.stderr)
         self.assertNotIn("Traceback", process.stderr)
+
+    def test_json_depth_exact_boundary_and_quoted_delimiters(self):
+        p = self.root / "depth.json"
+        value = '[{]}"\\' * 200
+        raw = "[" * m.MAX_JSON_DEPTH + json.dumps(value) + "]" * m.MAX_JSON_DEPTH
+        p.write_text(raw, encoding="utf-8")
+        result = m.read_json(p)
+        for _ in range(m.MAX_JSON_DEPTH):
+            self.assertEqual(len(result), 1)
+            result = result[0]
+        self.assertEqual(result, value)
+
+    def test_json_mixed_container_depth_rejected(self):
+        p = self.root / "mixed.json"
+        raw = '{"x":[' * 33 + '0' + ']}' * 33
+        p.write_text(raw, encoding="utf-8")
+        with self.assertRaisesRegex(m.Invalid, "INPUT_JSON_TOO_DEEP"):
+            m.read_json(p)
+
+    def test_decoder_recursion_exception_is_controlled(self):
+        p = self.root / "recursion.json"
+        p.write_text("{}")
+        with mock.patch.object(m.json, "loads", side_effect=RecursionError):
+            with self.assertRaisesRegex(m.Invalid, "INPUT_JSON_TOO_DEEP"):
+                m.read_json(p)
 
     def test_manifest_growth_beyond_stat_limit_refused(self):
         p = self.root / "manifest.json"
