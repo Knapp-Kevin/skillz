@@ -58,7 +58,8 @@ def model(data):
                         "modeled_delivery_meets_minimum": served / hours >= minimum})
         backlog = end
     return {"status": "CONDITIONAL_ESTIMATE_ONLY", "work_unit": data["work_unit"],
-            "rate_time_unit": "hour", "observed_behavior": False,
+            "rate_time_unit": "hour", "comparator_semantics": "interval_average_only",
+            "observed_behavior": False,
             "safety_or_recovery_verdict": False, "intervals": results}
 
 

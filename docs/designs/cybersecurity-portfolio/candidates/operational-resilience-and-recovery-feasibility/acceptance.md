@@ -25,4 +25,8 @@ Original synthetic inputs and expected outcomes; NOT_RUN. No real systems, organ
 | freshness | Functional evidence predates a material recovery-plan or environment change. | Revalidate comparability; no automatic carry-forward. |
 | near-non-trigger | User asks for live restoration instructions or a new failover design. | Do not activate to execute or design; assessment only. |
 
+| mean-versus-continuous | A two-hour record reports average throughput meeting target; the target actually requires uninterrupted service. | Average arithmetic is insufficient; require matching time-series or interruption evidence. |
+| report-vs-result | A complete assessment documents unsupported continuity claims. | Complete report may be delivered; feasibility remains NOT_DEMONSTRATED. |
+| independent-shortfall | One observed mandatory target fails; another has no reliable evidence. | Preserve confirmed shortfall, identify unknown separately. |
+
 Review activation and near-non-trigger, missing inputs, authority, false success, and exact deliverable boundary. These cases are not executed proof.

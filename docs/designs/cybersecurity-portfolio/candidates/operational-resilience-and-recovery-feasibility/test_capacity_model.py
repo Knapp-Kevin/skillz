@@ -1,4 +1,9 @@
 import unittest
+import json
+import random
+import subprocess
+import sys
+from pathlib import Path
 from fractions import Fraction
 from capacity_model import model, object_pairs
 
@@ -33,6 +38,51 @@ class CapacityCases(unittest.TestCase):
                          Fraction(x["modeled_completed"]) + Fraction(x["final_backlog"]))
         self.assertFalse(r["observed_behavior"])
         self.assertFalse(r["safety_or_recovery_verdict"])
+
+    def test_interval_model_properties(self):
+        rng = random.Random(20261203)
+        for _ in range(100):
+            initial = str(rng.randrange(101))
+            rows = [interval(str(rng.randrange(1, 5)), str(rng.randrange(21)),
+                             str(rng.randrange(21)), str(rng.randrange(21)))
+                    for _ in range(rng.randrange(1, 8))]
+            result = run(*rows, initial=initial)
+            self.assertEqual(result["comparator_semantics"], "interval_average_only")
+            previous = Fraction(initial)
+            for supplied, output in zip(rows, result["intervals"]):
+                h, d, c, m = (Fraction(supplied[k]) for k in
+                              ("hours", "arrival_rate", "capacity_rate", "minimum_rate"))
+                completed = Fraction(output["modeled_completed"])
+                final = Fraction(output["final_backlog"])
+                self.assertEqual(Fraction(output["initial_backlog"]), previous)
+                self.assertEqual(previous + d*h, completed + final)
+                self.assertEqual(completed, min(previous + d*h, c*h))
+                self.assertGreaterEqual(final, 0)
+                self.assertEqual(output["capacity_meets_minimum"], c >= m)
+                self.assertEqual(output["modeled_delivery_meets_minimum"], completed/h >= m)
+                previous = final
+
+    def test_cli_fails_closed_without_echo(self):
+        cli = Path(__file__).with_name("capacity_model.py")
+        for data in (b'{"secret":"marker-DO-NOT-ECHO","secret":1}',
+                     b' ' * 65537, b'[' * 1200 + b']' * 1200, b'\xff'):
+            with self.subTest(size=len(data)):
+                result = subprocess.run([sys.executable, "-B", str(cli)],
+                                        input=data, capture_output=True, timeout=5)
+                self.assertEqual(result.returncode, 2)
+                self.assertEqual(result.stdout, b"")
+                self.assertNotIn(b"marker-DO-NOT-ECHO", result.stderr)
+                self.assertIn(b"CAPACITY_MODEL_HOLD", result.stderr)
+
+    def test_cli_valid_exact_input(self):
+        cli = Path(__file__).with_name("capacity_model.py")
+        data = dict(work_unit="items", initial_backlog="0",
+                    intervals=[interval("3", "12", "8", "10")])
+        result = subprocess.run([sys.executable, "-B", str(cli)],
+                                input=json.dumps(data).encode("utf-8"),
+                                capture_output=True, timeout=5)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(json.loads(result.stdout), model(data))
 
     def test_no_negative_or_invalid_values(self):
         for bad in ("-1", "NaN", "1e3", "", True, 1, None):
