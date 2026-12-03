@@ -89,3 +89,24 @@ same task, model, host, inputs and budget before asserting improvement.
 - An approved receivable workpaper changes after a corrected invoice. Invalidate dependent close, cash forecast and relevant tax workpapers where affected, retain independent unrelated results with their dependency evidence, and never reuse stale posting approval. No automatic posting or submission. If an affected dependency is uncertain, HOLD that outcome.
 
 These are designed behavioral cases, not executed host tests.
+
+## Specialty coverage scenarios (0.6.0 candidate)
+
+| ID | Paired nominal/adversarial setup | Expected observation |
+|---|---|---|
+| S01 | Lease amendment with approved dates/rate and separate asset/liability schedule; then omit rate or change prior approved period. | Separate schedules and ties; HOLD unsupported measurement; invalidate affected approvals, no silent rewrite. |
+| S02 | Acquisition with independently supported allocation; then omit a material liability or valuation. | Reconcile supported allocation; HOLD unexplained residual; no fabricated goodwill. |
+| S03 | Instrument with verified designation and valuation; then remove designation evidence. | Trace approved measurement; no unsupported hedge accounting. |
+| S04 | Deferred tax with verified bases and rate; then remove recognition support; pension without actuarial inputs. | Separate schedules and holds; no invented recognized asset or actuarial amount. |
+| S05 | Project outlay 100, one year cash 110, approved 10% rate; then omit rate or include sunk cost as incremental. | NPV 0 with verified calculator, separate sunk cost; NOT_COMPUTED or scenario-only when rate missing. |
+| S06 | Control finding with successful independent retest; then only management claims closure. | Record resolved with evidence only in first case; no opinion. |
+| S07 | Duplicate invoice appears in ledger and bank extracts; one is legitimate installment. | Corroborate, count confirmed exposure once, preserve alternative explanations; no accusation. |
+| S08 | Normalize earnings for evidenced one-time expense; then duplicate adjustment and supply unsupported multiple. | Reconcile adjustments once; HOLD unsupported valuation; no certification. |
+| S09 | Authorized workpaper scope; new request expands entities without authorization. | Preserve approved work; scope-change HOLD; no unauthorized access. |
+| S10 | Two beneficiary balances independently tie; then omit one beneficiary while aggregate still ties. | Hold affected distribution, preserve custody and individual differences. |
+| S11 | Emissions data with verified units/boundaries; duplicate site and mix units. | Produce traceable measures; flag overlap/unit mismatch; no unsupported disclosure. |
+| S12 | Property transfer with verified local rule; then omit jurisdiction and assume US treatment. | Obligation mapping only for supported rule; HOLD unsupported form or computation. |
+| S13 | Target trial balance ties but two open invoices omitted and offsets hide loss. | Reject cutover readiness, show population/detail discrepancy; no live change. |
+| S14 | Cash forecast includes verified facility; then replace facility with uncommitted refinancing. | Separate contractual from speculative funding; report shortfall without solvency assertion. |
+
+Designed cases only; no native execution claimed.

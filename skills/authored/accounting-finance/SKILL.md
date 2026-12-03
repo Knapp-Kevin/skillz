@@ -6,7 +6,7 @@ metadata:
   author: Skillz Maintainers
   category: Finance
   display-name: Accounting & Finance
-  version: 0.5.0
+  version: 0.6.0
   license: MIT
 ---
 
@@ -67,6 +67,16 @@ not by user preference when an accounting obligation requires them.
 | Nonprofit, public-sector, pass-through, group, fiduciary | [Specialized entities](components/specialized-entities.md) |
 | Tax obligations, workpapers, return drafts | [Tax](components/tax.md) |
 | Review, submission readiness, acceptance, notices | [Filing](components/filing.md) |
+
+For specialty outcomes, load the appropriate reference in addition to the
+relevant core modules; do not load all specialties for routine work.
+
+| Specialty outcome | Read |
+|---|---|
+| Leases, impairment, corrections, acquisitions, instruments, pensions, equity awards, deferred tax | [Technical accounting](references/technical-accounting.md) |
+| Capital decisions, diligence, valuation, distress | [Management advisory](references/management-advisory.md) |
+| Audit support, investigations, practice engagements | [Assurance and investigations](references/assurance-investigations.md) |
+| Sector/fiduciary, sustainability, specialized tax, system migration | [Specialty operations](references/specialty-operations.md) |
 
 Cross-component dependencies are evidence obligations: for example tax
 prep needs relevant reconciled books or a documented direct-source

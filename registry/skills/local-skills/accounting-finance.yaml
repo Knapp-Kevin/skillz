@@ -1,7 +1,7 @@
 schema_version: 1
 skill_name: accounting-finance
 display_name: "Accounting & Finance"
-skill_version: "0.5.0"
+skill_version: "0.6.0"
 source_id: local-skills
 source_repository: https://github.com/Knapp-Kevin/skillz
 source_path: skills/authored/accounting-finance/SKILL.md
@@ -18,10 +18,10 @@ permission_tier: external-side-effect
 portability: high
 review_status: needs-re-review
 dependency_status: standalone-optional-python-stdlib
-dependencies: "32-file original skill pack; optional Python 3.9+ local arithmetic; authoritative jurisdiction rules and approved host systems as needed; no bundled tax or payroll engine."
-content_blob_sha: d3d44556dd13610b680727a09d5ba7254baab0b9
-complete_package_tree_sha: bcec8aa393411afea3f5b7b99cdaed4b0a995975
+dependencies: "36-file original skill pack; optional Python 3.9+ local arithmetic; authoritative jurisdiction rules and approved host systems as needed; no bundled tax or payroll engine."
+content_blob_sha: ee2df3be6af5ce735ac4df307900642b6abaf596
+complete_package_tree_sha: 6869a025ebc71cad32a060e68488e13ea37d4e51
 historical_origin_status: "Original independently authored; external discovery #1031 comparison only"
 rights_resolution: "MIT for original content; no external corpus incorporated"
 import_eligibility: review-required
-rationale: "0.5.0 source candidate extends #1031 / #1032 with reciprocal-claim arithmetic and dependency evidence. Historical 0.1.0 exact-tree review retained; successor independent review and tests pending. No native, professional or comparative promotion."
+rationale: "0.6.0 candidate for #1043 expands fourteen specialty outcome families through four original workpaper references; existing core routes and arithmetic preserved. Independent successor review and qualification pending; no native, professional or comparative promotion."
