@@ -109,10 +109,17 @@ class DeliveryPreflightTests(unittest.TestCase):
         self.assertEqual(p['baseline_sections'],2)
         self.assertEqual(p['missing_dispositions'],0)
         self.assertEqual(p['section_findings'][1]['state'],'RETAINED_EXACT_SECTION')
-        self.put('README.md','# Product\n')
+        # Preserve the preceding section's exact blank line; isolate warning deletion.
+        self.put('README.md','# Product\n\n')
         p=self.run_audit(baseline='before.md')['preservation_audit']
         self.assertEqual(p['baseline_sections'],2)
         self.assertEqual(p['missing_dispositions'],1)
+        self.assertEqual(p['section_findings'][0]['state'],'RETAINED_EXACT_SECTION')
+        self.assertEqual(p['section_findings'][1]['state'],'MISSING_DISPOSITION')
+        # A second edit removes the blank line as well. Both dispositions are required.
+        self.put('README.md','# Product\n')
+        p=self.run_audit(baseline='before.md')['preservation_audit']
+        self.assertEqual(p['missing_dispositions'],2)
 
     def test_heading_level_change_requires_disposition(self):
         self.put('before.md','# Example\n\n## Experimental\n\nLimited preview.\n')

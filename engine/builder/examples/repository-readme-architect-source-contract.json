@@ -17,7 +17,7 @@
     "examples/abstraction-portfolio-example.md": "2f1aefd2353894ba02903625169bf2cf762028c1",
     "examples/gold-quality-profile.json": "512e45300abe9af6d25aa296c309963184e231f0",
     "tests/test_check_readme.py": "3d8371422f06cd1f7d639c730c6a226585eccfa6",
-    "tests/test_delivery_preflight.py": "d6ac96a687451a333c0e8d5da11c85ba58168ad3",
+    "tests/test_delivery_preflight.py": "8692f085a269801baec7a5c526469b18e64d3498",
     "tests/test_profile_acceptance.py": "a2cd1a1afd69f18816f33cbe7b213c0cee52e9bb",
     "tests/test_abstraction_portfolio.py": "67a18c7248cc7137555671aa59d4a0d026690b6c"
   },

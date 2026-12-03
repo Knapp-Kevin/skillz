@@ -21,7 +21,7 @@ review_status: needs-re-review
 dependency_status: self-contained-eighteen-file-optional-python-stdlib
 dependencies: "Standalone 18-file MIT README Architect package with three optional offline stdlib checkers and tests; compatible history-log advisory, no new runtime dependencies. Repo-local QA workflow is not packaged."
 content_blob_sha: b49bcffec9b95d6015d1bc831a138299e2a35862
-complete_package_tree_sha: 586ca1de64813607e563d7ab2c6bddebdffcaa77
+complete_package_tree_sha: dba9278078becb6e0cb9b7f4a44663f7e541e630
 import_eligibility: review-required
 source_rights: "Independently authored original MIT skill; no external skill text or assets copied"
 rationale: "Exact-byte preservation, first-reference precedence, fence and generated ownership corrections, full HEAD binding. Historical v0.5.2 tests not inherited; current candidate qualification pending; native and reader evidence NOT_RUN."

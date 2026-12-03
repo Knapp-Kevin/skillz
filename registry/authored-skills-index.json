@@ -1067,7 +1067,7 @@
       "provenance_path": "registry/skills/local-skills/repository-readme-architect.yaml",
       "verification_path": "registry/verification/local-skills/repository-readme-architect.yaml",
       "skill_blob_sha": "b49bcffec9b95d6015d1bc831a138299e2a35862",
-      "package_tree_sha": "586ca1de64813607e563d7ab2c6bddebdffcaa77",
+      "package_tree_sha": "dba9278078becb6e0cb9b7f4a44663f7e541e630",
       "package_file_count": 18,
       "review_status": "needs-re-review",
       "review_score": "NOT_ASSESSED_UPDATED_SOURCE",
