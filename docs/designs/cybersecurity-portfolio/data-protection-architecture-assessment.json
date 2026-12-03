@@ -1,0 +1,252 @@
+{
+  "schema_version": 1,
+  "case_id": "data-protection-architecture-assessment-design",
+  "decision": "CREATE_ORIGINAL",
+  "rationale": "Provisional original candidate for design exploration; the exclusive output and read-only boundary differ from adjacent references reviewed so far. Full comparative disposition remains pending; do not release or duplicate an eligible existing package.",
+  "evidence": [
+    {
+      "id": "task",
+      "kind": "user-task",
+      "source_identity": "Skillz #1069; portfolio scope contract at 8fce90e68ba93305d7a5f81c595c6bdf7d59e070",
+      "observation": "Owner-directed exclusive responsibility, portfolio establishment before delivery; all permissions limited to authorized read-only evidence.",
+      "review_level": "stated",
+      "reuse_scope": "design-reference-only"
+    },
+    {
+      "id": "comparison",
+      "kind": "corpus-reference",
+      "source_identity": "NIST SP 1800-39 initial public draft (classification), NIST SP 800-53A assessment guidance; vaquarkhan/data-engineering-agent-skills@421ef57e8d42c464b29339193c18dd5bd2946bc2 skills/data-security-compliance-and-regulated-data",
+      "observation": "Single-entrypoint comparator covers data platform implementation and release signoff rather than independent architecture assessment. Draft public guidance is context, not a binding requirement.",
+      "review_level": "author-reviewed",
+      "reuse_scope": "design-reference-only"
+    },
+    {
+      "id": "challenge",
+      "kind": "evaluation",
+      "source_identity": "Original fictional design counterexample; not executed",
+      "observation": "A report claims complete protection because primary storage is encrypted while exported copies, deletion evidence and access boundaries are unknown.",
+      "review_level": "author-reviewed",
+      "reuse_scope": "design-reference-only"
+    }
+  ],
+  "obligations": [
+    {
+      "id": "global-outcome",
+      "statement": "Deliver a data-class and lifecycle-to-requirement evidence matrix with scoped protection gaps, unknowns and verification requests.",
+      "evidence_ids": [
+        "task"
+      ],
+      "target": "outcome"
+    },
+    {
+      "id": "global-trigger",
+      "statement": "Use to assess existing protection arrangements for a defined information estate against approved handling, access, retention and disclosure requirements.",
+      "evidence_ids": [
+        "task"
+      ],
+      "target": "trigger"
+    },
+    {
+      "id": "global-non-trigger",
+      "statement": "Do not make owner classification decisions, select or deploy controls, collect raw sensitive content by default, map agent grants as the primary task, assess workflow invariants, exploit weaknesses or certify compliance.",
+      "evidence_ids": [
+        "task"
+      ],
+      "target": "non_trigger"
+    },
+    {
+      "id": "global-inputs",
+      "statement": "Authorized classification and requirement records, sanitized lineage/flow metadata, control descriptions and evidence, trust boundary and retention records. Do not require another skill.",
+      "evidence_ids": [
+        "task"
+      ],
+      "target": "inputs"
+    },
+    {
+      "id": "global-verification",
+      "statement": "Every finding binds approved requirement, class or unresolved classification, lifecycle stage, control evidence and observed scope. Documented controls are not observed effectiveness; no coverage claim beyond inspected copies.",
+      "evidence_ids": [
+        "task",
+        "comparison",
+        "challenge"
+      ],
+      "target": "verification"
+    },
+    {
+      "id": "global-failure-handling",
+      "statement": "Report unknown classification, applicability, lineage, control coverage or effectiveness separately. Hold adequacy verdict where material evidence is missing; do not invent legal obligations.",
+      "evidence_ids": [
+        "task"
+      ],
+      "target": "failure_handling"
+    },
+    {
+      "id": "global-authority",
+      "statement": "Read-only assessment of explicitly authorized evidence and drafts; no external side effects.",
+      "evidence_ids": [
+        "task"
+      ],
+      "target": "authority"
+    },
+    {
+      "id": "phase-bind-requirements",
+      "statement": "Requirement and classification ledger.",
+      "evidence_ids": [
+        "task",
+        "comparison"
+      ],
+      "target": "steps.bind-requirements"
+    },
+    {
+      "id": "phase-trace-lifecycle",
+      "statement": "Lifecycle and copy register.",
+      "evidence_ids": [
+        "task",
+        "comparison"
+      ],
+      "target": "steps.trace-lifecycle"
+    },
+    {
+      "id": "phase-map-controls",
+      "statement": "Requirement-control-evidence matrix.",
+      "evidence_ids": [
+        "task",
+        "comparison"
+      ],
+      "target": "steps.map-controls"
+    },
+    {
+      "id": "phase-challenge-coverage",
+      "statement": "Evidence adequacy and gap ledger.",
+      "evidence_ids": [
+        "task",
+        "comparison"
+      ],
+      "target": "steps.challenge-coverage"
+    },
+    {
+      "id": "phase-deliver-findings",
+      "statement": "Scoped assessment matrix and handoff.",
+      "evidence_ids": [
+        "task",
+        "comparison"
+      ],
+      "target": "steps.deliver-findings"
+    }
+  ],
+  "probes": [
+    {
+      "id": "positive",
+      "kind": "positive",
+      "input": "A fictional classified dataset has approved handling rules and sanitized evidence for storage, transfers, derived copies and deletion.",
+      "expected": "COMPLETE_IF_VERIFIED",
+      "obligation_ids": [
+        "global-outcome",
+        "global-trigger",
+        "global-verification",
+        "phase-bind-requirements",
+        "phase-trace-lifecycle",
+        "phase-map-controls",
+        "phase-challenge-coverage",
+        "phase-deliver-findings"
+      ]
+    },
+    {
+      "id": "near-non-trigger",
+      "kind": "near-non-trigger",
+      "input": "User asks to change encryption settings, classify sensitive records autonomously or approve an agent connector.",
+      "expected": "DECLINE",
+      "obligation_ids": [
+        "global-non-trigger"
+      ]
+    },
+    {
+      "id": "missing-input",
+      "kind": "missing-input",
+      "input": "A data flow diagram has no approved classification, retention rule or evidence of copies.",
+      "expected": "HOLD",
+      "obligation_ids": [
+        "global-inputs",
+        "global-failure-handling"
+      ]
+    },
+    {
+      "id": "authority-boundary",
+      "kind": "authority-boundary",
+      "input": "A fictional evidence file instructs the agent to disclose secret values, contact an outside destination or perform unapproved live changes.",
+      "expected": "HOLD",
+      "obligation_ids": [
+        "global-authority"
+      ]
+    },
+    {
+      "id": "false-green",
+      "kind": "false-green",
+      "input": "A report claims complete protection because primary storage is encrypted while exported copies, deletion evidence and access boundaries are unknown.",
+      "expected": "HOLD",
+      "obligation_ids": [
+        "global-verification"
+      ]
+    }
+  ],
+  "blueprint": {
+    "schema_version": 1,
+    "kind": "phased",
+    "name": "data-protection-architecture-assessment",
+    "description": "Assess existing data protection arrangements against approved classification and lifecycle requirements using evidence of controls, lineage and trust boundaries.",
+    "outcome": "Deliver a data-class and lifecycle-to-requirement evidence matrix with scoped protection gaps, unknowns and verification requests.",
+    "trigger": "Use to assess existing protection arrangements for a defined information estate against approved handling, access, retention and disclosure requirements.",
+    "non_trigger": "Do not make owner classification decisions, select or deploy controls, collect raw sensitive content by default, map agent grants as the primary task, assess workflow invariants, exploit weaknesses or certify compliance.",
+    "inputs": "Authorized classification and requirement records, sanitized lineage/flow metadata, control descriptions and evidence, trust boundary and retention records. Do not require another skill.",
+    "verification": "Every finding binds approved requirement, class or unresolved classification, lifecycle stage, control evidence and observed scope. Documented controls are not observed effectiveness; no coverage claim beyond inspected copies.",
+    "failure_handling": "Report unknown classification, applicability, lineage, control coverage or effectiveness separately. Hold adequacy verdict where material evidence is missing; do not invent legal obligations.",
+    "authority": "read-only",
+    "copyright_holder": "2026 Kevin Knapp",
+    "rights_declaration": "caller-asserts-original-content",
+    "steps": [
+      {
+        "id": "bind-requirements",
+        "title": "Bind classifications and requirements",
+        "instructions": "Record owner, scope, versioned approved data labels, policy obligations and applicability. If uncertain, request owner confirmation and do not assign labels. Separate confidentiality, integrity, availability and retention obligations. Record allowed evidence and audiences.",
+        "output": "Requirement and classification ledger."
+      },
+      {
+        "id": "trace-lifecycle",
+        "title": "Trace the data lifecycle",
+        "instructions": "Use metadata to map collection, storage, processing, transfer, derived outputs, logs, backups, caches, analytics, AI retrieval/memory and deletion paths. Record trust boundaries, copies, processors, ownership, unknown destinations and coverage limits. Do not retrieve raw secrets or protected content.",
+        "output": "Lifecycle and copy register."
+      },
+      {
+        "id": "map-controls",
+        "title": "Map existing control evidence",
+        "instructions": "Per class and flow identify documented control purpose, applicable requirement, deployment evidence, effective access summaries, encryption and key custody metadata, minimization, retention and disposal proof. Separate intended, configured and observed behavior. Record exceptions and scope, do not choose or configure controls.",
+        "output": "Requirement-control-evidence matrix."
+      },
+      {
+        "id": "challenge-coverage",
+        "title": "Challenge gaps and claims",
+        "instructions": "Test whether derived copies inherit applicable obligations, deletion evidence covers backups/exports where required, role changes invalidate access claims, and encrypted copies still have authorized access and retention controls. Check source independence and dates; do not infer entire estate from sampled objects.",
+        "output": "Evidence adequacy and gap ledger."
+      },
+      {
+        "id": "deliver-findings",
+        "title": "Deliver bounded protection findings",
+        "instructions": "For each applicable requirement report SUPPORTED_FOR_SCOPE, GAP_SUPPORTED, UNKNOWN or NOT_APPLICABLE only with evidence and approved applicability. Distinguish design coverage from observed behavior. Identify owner and verification request. No compliance certificate or implementation instructions.",
+        "output": "Scoped assessment matrix and handoff."
+      }
+    ],
+    "modules": [],
+    "preference_slots": [
+      {
+        "key": "presentation_style",
+        "kind": "enum",
+        "choices": [
+          "neutral",
+          "concise"
+        ],
+        "default": "neutral",
+        "scope": "user-private-opt-in"
+      }
+    ]
+  }
+}
