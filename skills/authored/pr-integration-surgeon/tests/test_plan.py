@@ -309,6 +309,102 @@ class IntegrationTest(unittest.TestCase):
         d["policy"]["observed_complete"] = 1
         self.hold("nonboolean policy completeness", d)
 
+    def test_optional_review_does_not_hide_reported_changes_requested(self):
+        d = data(pr(1, review={"state": "changes_requested", "head_sha": B}))
+        d["policy"]["review_required"] = False
+        row = self.result(d)["prs"][0]
+        self.assertEqual(row["state"], "BLOCKED")
+        self.assertIn("REVIEW_CHANGES_REQUESTED", row["blocking_reasons"])
+
+    def test_optional_stale_negative_review_requires_refresh(self):
+        d = data(pr(1, review={"state": "changes_requested", "head_sha": C}))
+        d["policy"]["review_required"] = False
+        row = self.result(d)["prs"][0]
+        self.assertIn("REVIEW_CHANGES_REQUESTED", row["blocking_reasons"])
+        self.assertIn("REVIEW_NOT_BOUND_TO_CURRENT_HEAD", row["unverified_requirements"])
+
+    def test_overlap_samples_bounded_with_exact_counts_and_stable_order(self):
+        paths = ["src/shared_%02d.py" % i for i in range(20)]
+        prs = [pr(n, touched_paths=list(reversed(paths))) for n in range(1, 22)]
+        result = self.result(data(*reversed(prs)))
+        row = result["prs"][0]
+        self.assertEqual(row["overlap_peer_count"], 20)
+        self.assertEqual(row["overlap_path_occurrence_count"], 400)
+        self.assertTrue(row["overlap_advisory_truncated"])
+        self.assertEqual(len(row["overlapping_paths_advisory"]), mod.MAX_OVERLAP_PEERS)
+        self.assertEqual(row["overlapping_paths_advisory"][0],
+                         {"with_pr": 2, "paths": sorted(paths)[:mod.MAX_OVERLAP_PATHS]})
+        self.assertEqual(result, self.result(data(*prs)))
+        self.assertEqual(row["state"], "LIVE_RECHECK_CANDIDATE")
+        self.assertFalse(result["actual_merge_eligibility_verified"])
+
+    def test_overlap_exact_sample_boundary_not_truncated(self):
+        paths = ["src/x%d.py" % i for i in range(mod.MAX_OVERLAP_PATHS)]
+        prs = [pr(n, touched_paths=paths) for n in range(1, mod.MAX_OVERLAP_PEERS + 2)]
+        row = self.result(data(*prs))["prs"][0]
+        self.assertFalse(row["overlap_advisory_truncated"])
+        self.assertEqual(row["overlap_peer_count"], mod.MAX_OVERLAP_PEERS)
+
+    def test_other_incomplete_inventory_explicitly_disclaims_overlap_coverage(self):
+        rows = self.result(data(pr(1), pr(2, paths_complete=False)))["prs"]
+        self.assertFalse(rows[0]["overlap_inventory_complete"])
+        self.assertFalse(rows[1]["overlap_inventory_complete"])
+        self.assertEqual(rows[0]["overlap_peer_count"], 0)
+        self.assertIn("CHANGED_PATH_INVENTORY_INCOMPLETE", rows[1]["unverified_requirements"])
+
+    def test_malformed_enum_types_hold_directly(self):
+        for field in ("merge_queue", "mergeability", "review", "check"):
+            for bad in ([], {}, None, True):
+                with self.subTest(field=field, bad=bad):
+                    d = data()
+                    target, key = {
+                        "merge_queue": (d["policy"], "merge_queue"),
+                        "mergeability": (d["prs"][0], "mergeability"),
+                        "review": (d["prs"][0]["review"], "state"),
+                        "check": (d["prs"][0]["checks"][0], "state"),
+                    }[field]
+                    target[key] = bad
+                    self.hold("invalid", d)
+
+    def test_unhashable_or_boolean_list_items_hold_directly(self):
+        for field in ("depends_on", "touched_paths", "issue_refs"):
+            for bad in ({}, [], True, None):
+                with self.subTest(field=field, bad=bad):
+                    self.hold("invalid item type", data(pr(1, **{field: [bad]})))
+
+    def test_number_bounds_for_dependencies_and_issue_refs(self):
+        self.hold("invalid/self PR dependency", data(pr(1, depends_on=[mod.MAX_NUMBER + 1])))
+        self.hold("invalid issue reference", data(pr(1, issue_refs=[mod.MAX_NUMBER + 1])))
+
+    def test_zero_sha_not_identity_at_all_bindings(self):
+        for field in ("base", "head", "review", "check"):
+            with self.subTest(field=field):
+                d = data()
+                if field == "base":
+                    d["base_sha"] = "0" * 40
+                elif field == "head":
+                    d["prs"][0]["head_sha"] = "0" * 40
+                elif field == "review":
+                    d["prs"][0]["review"]["head_sha"] = "0" * 40
+                else:
+                    d["prs"][0]["checks"][0]["head_sha"] = "0" * 40
+                self.hold("zero SHA is not an identity", d)
+
+    def test_explicit_depth_boundary_and_quoted_delimiters(self):
+        with tempfile.TemporaryDirectory() as td:
+            path = Path(td) / "depth.json"
+            value = '[{]}"\\' * 100
+            path.write_text("[" * mod.MAX_JSON_DEPTH + json.dumps(value) +
+                            "]" * mod.MAX_JSON_DEPTH, encoding="utf8")
+            actual = mod.read_json(path)
+            for _ in range(mod.MAX_JSON_DEPTH):
+                actual = actual[0]
+            self.assertEqual(actual, value)
+            path.write_text("[" * (mod.MAX_JSON_DEPTH + 1) + "0" +
+                            "]" * (mod.MAX_JSON_DEPTH + 1), encoding="utf8")
+            with self.assertRaisesRegex(mod.Hold, "nesting exceeds"):
+                mod.read_json(path)
+
     def test_normalized_fictional_fixture(self):
         fixture = mod.read_json(ROOT / "examples" / "synthetic-backlog.json")
         r = mod.plan(fixture)
