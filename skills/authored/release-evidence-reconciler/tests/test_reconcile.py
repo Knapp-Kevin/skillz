@@ -8,6 +8,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "scripts" / "reconcile.py"
@@ -488,6 +489,101 @@ class ReleaseEvidenceTests(unittest.TestCase):
              "--artifact-root", str(self.root), "--require-local-match"],
             capture_output=True, text=True)
         self.assertEqual(process.returncode, 2)
+
+    def test_aggregate_budget_counts_each_measured_occurrence(self):
+        data = fixture()
+        data["expected_channels"].append("second")
+        second = copy.deepcopy(data["channels"][0])
+        second["id"] = "second"
+        data["channels"].append(second)
+        with mock.patch.object(m, "MAX_TOTAL_ARTIFACT_BYTES", len(PAYLOAD)):
+            result = self.inspect(data)
+        self.assertEqual(result["measured_artifact_bytes"], len(PAYLOAD))
+        self.assertIn("AGGREGATE_ARTIFACT_BUDGET_EXHAUSTED:second", result["holds"])
+        self.assertEqual(result["status"], "HOLD_INCOMPLETE_EVIDENCE")
+        self.assertIsNone(result["local_artifacts"][1]["actual_local_sha256"])
+
+    def test_aggregate_exact_boundary_accepts_two_reads(self):
+        data = fixture()
+        data["expected_channels"].append("second")
+        second = copy.deepcopy(data["channels"][0])
+        second["id"] = "second"
+        data["channels"].append(second)
+        with mock.patch.object(m, "MAX_TOTAL_ARTIFACT_BYTES", 2 * len(PAYLOAD)):
+            result = self.inspect(data)
+        self.assertEqual(result["measured_artifact_bytes"], 2 * len(PAYLOAD))
+        self.assertEqual(result["status"], "LOCAL_BYTE_CHAIN_MATCHED_UNTRUSTED_RECEIPTS")
+        self.assertFalse(result["target_context_bound"])
+        self.assertFalse(result["installed_product_accepted"])
+
+    def test_malformed_enum_containers_refused(self):
+        for stage, field, error in (
+                ("check", "state", "INVALID_CHECK_STATE"),
+                ("provenance", "status", "INVALID_ATTEST_STATUS"),
+                ("install", "status", "INVALID_INSTALL_STATUS")):
+            for value in ([], {}, True, None):
+                with self.subTest(stage=stage, value=value):
+                    data = fixture()
+                    record = (data["build"]["checks"][0] if stage == "check"
+                              else data["channels"][0][stage])
+                    record[field] = value
+                    self.hold(error, data)
+
+    def test_deep_json_controlled_hold(self):
+        p = self.root / "deep.json"
+        p.write_text("[" * (m.MAX_JSON_DEPTH + 1) + "0" + "]" * (m.MAX_JSON_DEPTH + 1))
+        with self.assertRaisesRegex(m.Invalid, "INPUT_JSON_TOO_DEEP"):
+            m.read_json(p)
+        process = subprocess.run(
+            [sys.executable, str(SCRIPT), "--manifest", str(p),
+             "--artifact-root", str(self.root)], capture_output=True, text=True)
+        self.assertEqual(process.returncode, 2)
+        self.assertIn("RELEASE_HOLD: INPUT_JSON_TOO_DEEP", process.stderr)
+        self.assertNotIn("Traceback", process.stderr)
+
+    def test_json_depth_exact_boundary_and_quoted_delimiters(self):
+        p = self.root / "depth.json"
+        value = '[{]}"\\' * 200
+        raw = "[" * m.MAX_JSON_DEPTH + json.dumps(value) + "]" * m.MAX_JSON_DEPTH
+        p.write_text(raw, encoding="utf-8")
+        result = m.read_json(p)
+        for _ in range(m.MAX_JSON_DEPTH):
+            self.assertEqual(len(result), 1)
+            result = result[0]
+        self.assertEqual(result, value)
+
+    def test_json_mixed_container_depth_rejected(self):
+        p = self.root / "mixed.json"
+        raw = '{"x":[' * 33 + '0' + ']}' * 33
+        p.write_text(raw, encoding="utf-8")
+        with self.assertRaisesRegex(m.Invalid, "INPUT_JSON_TOO_DEEP"):
+            m.read_json(p)
+
+    def test_decoder_recursion_exception_is_controlled(self):
+        p = self.root / "recursion.json"
+        p.write_text("{}")
+        with mock.patch.object(m.json, "loads", side_effect=RecursionError):
+            with self.assertRaisesRegex(m.Invalid, "INPUT_JSON_TOO_DEEP"):
+                m.read_json(p)
+
+    def test_manifest_growth_beyond_stat_limit_refused(self):
+        p = self.root / "manifest.json"
+        p.write_text("{}")
+        with mock.patch.object(m, "MAX_JSON", 8), mock.patch.object(
+                Path, "open", return_value=__import__("io").BytesIO(b" " * 9)):
+            with self.assertRaisesRegex(m.Invalid, "INPUT_JSON_TOO_LARGE"):
+                m.read_json(p)
+
+    def test_cli_invalid_utf8_does_not_echo_source_path(self):
+        p = self.root / "fictional-private-manifest.json"
+        p.write_bytes(b"\xff")
+        process = subprocess.run(
+            [sys.executable, str(SCRIPT), "--manifest", str(p),
+             "--artifact-root", str(self.root)], capture_output=True, text=True)
+        self.assertEqual(process.returncode, 2)
+        self.assertIn("RELEASE_HOLD: INVALID_OR_UNAVAILABLE_INPUT", process.stderr)
+        self.assertNotIn(str(p), process.stderr)
+        self.assertNotIn("Traceback", process.stderr)
 
     def test_example_manifest_and_bytes_match(self):
         manifest = m.read_json(ROOT / "examples" / "synthetic-release.json")

@@ -1262,22 +1262,22 @@
       "license_verified_at": "2026-11-23",
       "provenance_path": "registry/skills/local-skills/release-evidence-reconciler.yaml",
       "verification_path": "registry/verification/local-skills/release-evidence-reconciler.yaml",
-      "skill_blob_sha": "ee023e06a4d43331eaae9cb0a034cdbe35292320",
-      "package_tree_sha": "229be4106460ac6d72bc00778e088d2bf6a646a2",
-      "package_file_count": 8,
+      "skill_blob_sha": "c60676bcdbc7a98ccbb20850b1c44d111c8cb9e0",
+      "package_tree_sha": "676c328f9370c8b525ea07874ab52734e95968df",
+      "package_file_count": 11,
       "review_status": "needs-re-review",
       "review_score": "NOT_ASSESSED_EXACT_V0_1_0",
       "behavioral_validation": "not-run",
       "host_authority": "read-only optional local file hashing of caller-authorized stable directory; no network, installation, publication, trust-store access or GitHub operations",
       "publication_status": "reference-only-not-production-qualified",
       "rights_note": "Original first-party MIT package. Published third-party GitHub/SLSA documentation factual reference only; no licenses, secrets, software installer binaries or external snippets imported.",
-      "package_version": "0.1.0",
+      "package_version": "0.3.0",
       "capability_paths": [
         "software-engineering/maintenance",
         "security/supply-chain",
         "cloud-devops/ci-cd"
       ],
-      "review_note": "First-party 8-file source package release byte-chain/auditor. Actions #45123071252 PASS 55/55 synthetic offline Python tests at PR #883 source HEAD 0561bb4abf7d9260b5de105d184d1978fcc6ecea. Authored QA Actions #45123071291 PASS 11/11; both Socket checks SUCCESS. Local actual fixture byte SHA-256 measured, explicit expected-channel drift guards qualified. No real external provenance signature, publication origin, genuine installation, consuming-agent host or customer outcome tested; semantic re-review still pending. Current source update: domain-specific injection challenge, categorical feedback, private preference routing and bounded recursive improvement. Prior receipts historical; host behavior NOT_RUN. Version unchanged. Fixture filename corrected from .bin to .txt; identical bytes and digest; exact-head requalification pending. Exact provider check display names preserve interior spaces, punctuation and printable Unicode; neutral checks remain holds. Prior receipts historical; native behavior not run."
+      "review_note": "v0.3 bounded-integrity candidate #1072; actual aggregate read budget, malformed input holds, legacy target-context limitation, private preference lifecycle and voluntary outcome feedback. Exact successor QA pending; native behavior NOT_RUN."
     },
     {
       "id": "first-run-experience-validator",

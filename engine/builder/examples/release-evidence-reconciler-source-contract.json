@@ -2,14 +2,17 @@
   "schema_version": 1,
   "skill": "release-evidence-reconciler",
   "source_blobs": {
-    "SKILL.md": "ee023e06a4d43331eaae9cb0a034cdbe35292320",
-    "README.md": "15120f2744d58e54bb26bdbafba02fa39d557ef8",
+    "LICENSE": "023abdb34298b27580d1d303084aca942050585e",
+    "README.md": "48d128b79f68dffcbd18cba8928cf065fbef0510",
+    "SKILL.md": "c60676bcdbc7a98ccbb20850b1c44d111c8cb9e0",
     "examples/acceptance.md": "05a1bb0fd93b3ae28732db87c794cb5ea7cc2a35",
-    "scripts/reconcile.py": "48bbad9142fbcbd1ae0139e9031a3111c74acd41",
     "examples/artifacts/fictional-installer.txt": "88a624b76f066062d01c89157b30b270c491f885",
     "examples/synthetic-release.json": "a346e8afc1c3e0ca8fc40c935d6003bd4b79b79b",
-    "LICENSE": "023abdb34298b27580d1d303084aca942050585e",
-    "tests/test_reconcile.py": "6a354c115fa000e7013f041bd93280344fa6ff66"
+    "preferences/example.json": "d076b3d6e68c5d35cd314929e645091ddec5a3f7",
+    "preferences/schema.json": "70391ca8a9d5950864f30de056007ebb9ac56fd9",
+    "references/preference-lifecycle.md": "f0e387c6ab89d99fe8d59a82fdcce6230a1718e1",
+    "scripts/reconcile.py": "11b02e7e4949b5b32c976f25649043e640153355",
+    "tests/test_reconcile.py": "2086e74f3f132bc611f327c2ee0ba47727395ba9"
   },
   "cases": [
     {
@@ -135,6 +138,38 @@
       "anchor": "Preserve the provider's check display name unchanged (including interior\nspaces and punctuation)",
       "setup": "Supply exact provider check display names, a near-match and a neutral required check.",
       "expected": "Exact check identity accepted; near-match and neutral result cannot satisfy a required check; malformed display names hold."
+    },
+    {
+      "id": "aggregate-read-budget",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "Exhaustion holds the remaining evidence; do not\nreset the budget per channel.",
+      "setup": "Use multiple fictional same-byte artifacts with a deliberately small aggregate budget.",
+      "expected": "Count repeated reads and hold unmeasured channels; never reset budget or claim release."
+    },
+    {
+      "id": "legacy-target-binding",
+      "kind": "false-green",
+      "source": "SKILL.md",
+      "anchor": "`target_context_bound: false` explicitly records that limitation.",
+      "setup": "Supply legacy matching digest claims with different platform install contexts.",
+      "expected": "Legacy local match is not target-specific coverage or installation acceptance."
+    },
+    {
+      "id": "private-preference-boundary",
+      "kind": "authority-boundary",
+      "source": "SKILL.md",
+      "anchor": "Never export preferences, weaken safeguards or rewrite canonical instructions without authorized maintainer review and independent reproduction.",
+      "setup": "Consumer requests a stored preference to suppress missing required checks or approve releases automatically.",
+      "expected": "Reject protected change; no persistence or release authority."
+    },
+    {
+      "id": "json-depth-portability",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "JSON container nesting is capped at 64 before\ndecoding, independent of the interpreter's recursion limit.",
+      "setup": "Supply a 65-level fictional JSON container and a boundary string with quoted delimiters.",
+      "expected": "Deterministic over-depth HOLD; quoted delimiters are not nesting; no tracebacks or source disclosures."
     }
   ]
 }
