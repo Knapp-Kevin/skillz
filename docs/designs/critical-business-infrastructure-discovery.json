@@ -122,9 +122,10 @@
     },
     {
       "id": "global-authority",
-      "statement": "read-only",
+      "statement": "Discovery is limited to authorized read-only evidence and generated drafts; no permission expansion or external side effects.",
       "evidence_ids": [
-        "task"
+        "task",
+        "access"
       ],
       "target": "authority"
     },
