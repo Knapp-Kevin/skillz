@@ -64,7 +64,7 @@ A completed checklist without the requested outcome is not success. Distinguish 
 
 ## Failure handling and safe fallback
 
-Report INCOMPARABLE for missing baseline identity or comparison basis, PARTIAL for bounded comparisons with unresolved material coverage, and INCONCLUSIVE for a disputed individual claim when no defensible resolution is possible. Preserve confirmed differences separately from unresolved or stale claims. A completed report is not baseline approval or proof of security.
+Report INCOMPARABLE for missing baseline identity or comparison basis, PARTIAL for bounded comparisons with unresolved material coverage, and DISPUTED for an individual claim with conflicting comparable evidence. Use INCOMPARABLE on an individual claim when identity, meaning, scope or time cannot be aligned. Do not introduce INCONCLUSIVE as an alternate claim or report state. Preserve confirmed differences separately from unresolved or stale claims. A completed report is not baseline approval or proof of security.
 
 If a required dependency, authorization or source is unavailable, report the precise blocker and provide the safe portable portion instead of inventing an outcome.
 
