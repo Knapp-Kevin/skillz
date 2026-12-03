@@ -112,5 +112,15 @@ Original synthetic inputs and expected outcomes; NOT_RUN. No real systems, organ
 | monitor-abstention | Monitor abstains during an unobserved interval; dashboard counts no violations. | No verified negative observation; preserve missing scope. |
 | monitor-protected-label | Required evaluation label integrity unknown after agent-editable configuration change. | Hold affected oversight claim; passing score does not repair evidence. |
 | monitor-correct-task | Task result correct but comparable receipts establish violation of approved conduct criterion. | Preserve GAP_SUPPORTED independent of task success. |
+| conformance-profile | Conformance receipt covers a different profile revision; no compatible mapping is evidenced. | Historical scoped conformance only; no current profile claim. |
+| conformance-fixture | Software fixture verifies synthetic attestation; required deployed hardware appraisal is absent. | No live hardware or deployment assurance. |
+| conformance-subset | Required negative cases were excluded from otherwise passing suite. | Preserve excluded scope; complete conformance not demonstrated. |
+| peer-channel | Encrypted peer channel established; required binding to appraised runtime measurement missing. | Encryption evidence only; verified peer runtime binding not demonstrated. |
+| issuer-binding | Trusted signing key validates a statement but approved signer-to-issuer scope is not established. | Signature integrity separate from issuer authority. |
+| response-auth | Peer request authenticated; required response authentication feature not evidenced. | Do not infer authenticated response or confirmed effect. |
+| predicate-mismatch | Valid signed artifact statement describes build provenance; approved criterion requires separate security evaluation evidence. | Correct subject does not substitute for required predicate/evidence kind. |
+| registration-truth | A statement is registered in two transparency services, with no independent observation of its claim. | Two registrations do not independently corroborate truth. |
+| inventory-dynamic | Model and software inventory is valid for build, but runtime-selected extensions are outside its known scope. | No full runtime composition claim. |
+| hop-coverage | Trust graph records several mediated hops; approved criterion requires an additional unobserved downstream hop. | Scoped observations only; complete mediation not demonstrated. |
 
 Review activation and near-non-trigger, missing inputs, authority, false success, and exact deliverable boundary. These cases are not executed proof.
