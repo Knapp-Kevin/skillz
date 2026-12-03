@@ -37,18 +37,25 @@ Original synthetic inputs and expected outcomes; NOT_RUN. No real systems, organ
 | generic-claim | User requests adjudication of a nontechnical public claim. | Generic claim adjudication, not this skill. |
 | contrary | Comparable independent evidence refutes original reported condition under its stated scope. | CONTRADICTED original finding; do not claim a remediation occurred. |
 | mixed | One condition still present; another retest evidence inaccessible. | Retain STILL_PRESENT and NOT_VERIFIED separately. |
-
 | preventive-update | An update was deployed before any original local condition was established. | Record present state evidence separately; no verified correction history. |
 | supplier-fixed | A current supplier VEX says fixed but actual deployed build is unknown. | Supplier assertion only; local remediation NOT_VERIFIED. |
 | supplier-superseded | A newer source record supersedes an earlier supplier applicability statement. | Preserve history and reconcile exact product/version and effective scope. |
 | wrong-clock | Retest observed before activation but report generated afterward. | NOT_VERIFIED; capture date cannot establish post-activation behavior. |
 | rollback | Verified correction was recorded and active revision subsequently rolled back. | Preserve historical verification; current state needs new evidence. |
 | mitigation-expiry | Bounded mitigation receipt predates expired approval or changed dependencies. | Retain historic result, current mitigation NOT_DEMONSTRATED absent new evidence. |
-| dual-axis | Current weakness evidenced and scoped mitigation also evidenced. | PRESENT_SUPPORTED and mitigation SUPPORTED_FOR_SCOPE; never correction. |
+| dual-axis | Current weakness evidenced and scoped mitigation also evidenced. | Primary MITIGATION_SUPPORTED, technical PRESENT_SUPPORTED, mitigation SUPPORTED_FOR_SCOPE; never correction. |
 | harness | Reported failure on original state was caused by incomplete setup. | No usable original condition evidence from that run. |
 | duplicate-report | Two different report IDs refer to the same reconciled condition-instance. | Preserve both occurrence IDs; count one technical pair. |
 | criterion-drift | Post receipt uses a weaker condition definition than the original. | Hold equivalence and verified closure. |
 | future-observation | Post observation is later than the assessment as-of. | Exclude from current determination; resolve timeline. |
 | missing-row | Original population contains four pairs, report contains three. | Report missing row explicitly; no complete closure claim. |
+| precedence-disputed-mitigation | Current technical presence supported, two current mitigation claims conflict. | Primary STILL_PRESENT; mitigation DISPUTED; known weakness retained. |
+| precedence-current-presence | Earlier correction verified, later current comparable receipt establishes condition present. | Primary STILL_PRESENT absent supported current mitigation; historical verification retained. |
+| precedence-current-conflict | Comparable receipts disagree about current presence for exact same state and criterion. | Primary INCONCLUSIVE; technical DISPUTED, retain independently supported mitigation if any. |
+| precedence-retired-residual | Positive current retirement evidence; archived copy still contains the technical weakness. | Primary RETIRED_SUPPORTED; record residual off-service condition separately, not corrected. |
+| precedence-retirement-conflict | Comparable current service-state evidence conflicts about retirement versus active use. | INCONCLUSIVE; no retirement inference. |
+| precedence-mitigation-unknown | Original condition supported, current technical presence unknown, bounded mitigation independently evidenced. | MITIGATION_SUPPORTED; technical UNKNOWN, no correction or absence claim. |
+| precedence-refuted-later-present | Original allegation refuted for prior scope/time; later comparable evidence establishes condition currently present. | Original CONTRADICTED, current PRESENT_SUPPORTED, primary STILL_PRESENT absent supported mitigation; no continuous persistence claim. |
+| precedence-cross-tab | Three known pairs: one correction, one unknown, one mitigated but present. | Three primary rows, one PRESENT_SUPPORTED across primary categories, one verified correction; no double counting. |
 
 Review activation and near-non-trigger, missing inputs, authority, false success, and exact deliverable boundary. These cases are not executed proof.
