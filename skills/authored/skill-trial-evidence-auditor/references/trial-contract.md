@@ -71,3 +71,7 @@ results. The planned positive/nontrigger counts and submitted/excluded
 pairs expose omissions; do not call that diagnostic subset an assigned-arm
 effect. Full assigned-outcome and missingness analysis is a separate
 method; report NOT_ESTABLISHED when actual assignment outcomes are absent.
+
+## Advanced design successor
+
+For v0.5 consequential comparisons, use the separate [advanced design contract](advanced-design.md). This legacy receipt checker remains available for historical diagnostic comparisons; its recorded signal is not advanced design admission, an assigned-population effect, or authenticated host evidence.

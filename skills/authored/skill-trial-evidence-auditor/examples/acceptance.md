@@ -28,3 +28,11 @@ Only record external `HOST_EXECUTED` results when the host actually ran tasks wi
   attempt; report the exclusion and planned denominator, not assigned-arm
   improvement. A freshly computed digest from a cherry-picked receipt is
   not independent pre-execution custody.
+
+## Advanced experimental design falsification
+
+- Change both arm configurations after the plan is frozen. Equal arms are not sufficient; HOLD exact protocol drift.
+- A treatment fails activation yet has an independently graded outcome. Keep the assigned outcome and flag activation failure; do not select a flattering triggered subset.
+- Omit a cancelled or timed-out assignment, replace it with a retry, or provide a completed arm without a grade. Preserve the planned denominator and mark unknown; never impute success.
+- A high weighted score with failed authority/safety, correctness or truthful-completion gate is FAIL. No compensatory score or budget advantage overrides it.
+- Reverse actual arm order, reuse a receipt identity, cross task-family boundaries with identical task bytes, change a grader or oracle, exceed a resource ceiling, or omit calibration reference evidence. HOLD or reject invalid input; do not approve effectiveness.

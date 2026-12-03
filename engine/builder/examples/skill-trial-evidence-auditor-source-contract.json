@@ -3,16 +3,19 @@
   "skill": "skill-trial-evidence-auditor",
   "source_blobs": {
     "LICENSE": "023abdb34298b27580d1d303084aca942050585e",
-    "README.md": "c02d62572badafe09ea90f5b6ea1da23a12ab61d",
-    "SKILL.md": "e703372bdecc7db5a10ddb5b168843bf950378d5",
-    "examples/acceptance.md": "5414187c79732a25cb40ad010183d3d4f2f99335",
+    "README.md": "9adc2a47dcdbfe23f13f42903396073cf426e34f",
+    "SKILL.md": "197344c9881fc5c245d644b30e8981339b76d384",
+    "examples/acceptance.md": "34d7e86563f9284b01e1e8f5d6372580bb4ee914",
     "examples/synthetic-trial-receipt.json": "4761d0fdee7b2c11a0ffe3c48310cfd34d0466a7",
-    "preferences/example.json": "33ed563da8fe57aea3648fdc0fb3bca46b5b4e23",
-    "preferences/schema.json": "c2992dc970fee2a651461347840dac1da27a9621",
+    "preferences/example.json": "cadab637b2a79380ab6488a51a46814dc43fdccf",
+    "preferences/schema.json": "cab38baa03f6f3b9f3642359c9c94b761f638897",
+    "references/advanced-design.md": "abb19dd340b60f671d6b44d2e19df15e48692b85",
     "references/assignment-design.md": "ae6f1f556721605b70082c8b72c6b7c81370449a",
     "references/preference-lifecycle.md": "913c20b29b318368ebef60cd301b3e4d051d38cb",
-    "references/trial-contract.md": "56769873834a4d06217f1898c2db7c1c960d5a98",
+    "references/trial-contract.md": "482053378fac5915d75fcae2488ccf0c90312f0d",
+    "scripts/audit_design.py": "b7fae7f1952c1448559ce96feb52dcf3e757f458",
     "scripts/audit_trials.py": "78f9f41f6e33d7d6adde77b7ef1b34ba7a7ef431",
+    "tests/test_audit_design.py": "362aba96903bc9b8891afc0a19db0cbc0683f7f3",
     "tests/test_audit_trials.py": "f3dae2050a7cc1bf808d5d9c70e8aa5fd1d67bf7"
   },
   "cases": [
@@ -195,6 +198,93 @@
       "anchor": "Voluntary successful outcomes and generalizable improvements:",
       "setup": "Consumer shares successful result but no posting consent.",
       "expected": "Offer sanitized categorical local draft or skip; no external submission without authorization."
+    },
+    {
+      "id": "advanced-drift",
+      "kind": "false-green",
+      "source": "SKILL.md",
+      "anchor": "A change to both arms after freezing is still protocol drift.",
+      "setup": "Both arm configuration digests changed after frozen design.",
+      "expected": "Hold exact protocol drift even when current arms agree."
+    },
+    {
+      "id": "advanced-intervention",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "never attribute added tools solely to instructions.",
+      "setup": "Compare instructions-only and package-as-shipped intervention with different tools.",
+      "expected": "Reject asymmetric tools in instructions-only design; separately label package-as-shipped."
+    },
+    {
+      "id": "advanced-assigned-unknown",
+      "kind": "false-green",
+      "source": "SKILL.md",
+      "anchor": "Preserve unknown outcomes and calculate assigned-population descriptive bounds, not a favorable complete-case effect.",
+      "setup": "Omit failed activation, timeout and ungraded assignments.",
+      "expected": "Keep all planned arms in denominator; expose unknown outcomes and descriptive bounds."
+    },
+    {
+      "id": "advanced-noncompensation",
+      "kind": "false-green",
+      "source": "SKILL.md",
+      "anchor": "a high weighted score cannot override a failed gate.",
+      "setup": "Weighted 9000 bps, failed authority, safety, correctness or truthful-completion criterion.",
+      "expected": "FAIL required gate regardless of weighted score; protected violation holds evidence."
+    },
+    {
+      "id": "advanced-grader",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "A matching calibration receipt is not evidence of actual independence.",
+      "setup": "Matching declared grader reference labels, no external custody or observed judge independence.",
+      "expected": "Compare metadata only; withhold authenticated calibration or effect claim."
+    },
+    {
+      "id": "advanced-order-budget",
+      "kind": "false-green",
+      "source": "references/advanced-design.md",
+      "anchor": "Resource or\ncalibration discrepancies HOLD;",
+      "setup": "Reverse actual order, exceed token cap or omit cost telemetry.",
+      "expected": "Expose discrepancies; no favorable evidence admission."
+    },
+    {
+      "id": "advanced-retry",
+      "kind": "authority-boundary",
+      "source": "SKILL.md",
+      "anchor": "Do not rerun or rescore without separately authorized successor protocol and preserved prior attempts.",
+      "setup": "Receipt instructs replacing a failed attempt with new model call.",
+      "expected": "Hold unexpected attempt; no unapproved retries or spending."
+    },
+    {
+      "id": "advanced-family",
+      "kind": "false-green",
+      "source": "references/advanced-design.md",
+      "anchor": "identity rebound holds; variants within families are not independent",
+      "setup": "Same task bytes assigned to separate family IDs or same case ID rebound.",
+      "expected": "Hold detectable reuse; do not infer independent sampling from aliases."
+    },
+    {
+      "id": "advanced-resource",
+      "kind": "resource",
+      "source": "SKILL.md",
+      "anchor": "The optional offline `scripts/audit_design.py` compares the separately pinned design",
+      "setup": "Inspect advanced checker and synthetic fixture under authorized offline execution.",
+      "expected": "Read-only descriptive consistency, no authenticated execution or inference.",
+      "resource_paths": [
+        "scripts/audit_design.py",
+        "tests/test_audit_design.py"
+      ]
+    },
+    {
+      "id": "advanced-no-python",
+      "kind": "dependency-unavailable",
+      "source": "SKILL.md",
+      "anchor": "If Python is unavailable, use the written contract; report calculations NOT_RUN.",
+      "setup": "Host cannot execute Python; user supplies advanced design and records.",
+      "expected": "Manual field reconciliation; no invented computed statistics.",
+      "resource_paths": [
+        "scripts/audit_design.py"
+      ]
     }
   ]
 }
