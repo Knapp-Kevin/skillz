@@ -2,13 +2,16 @@
   "schema_version": 1,
   "skill": "pr-integration-surgeon",
   "source_blobs": {
-    "SKILL.md": "08cb14d14fa9bc38ad65f03198e17613349500ce",
-    "README.md": "ccac289b37ae3884ea6da8e6b405ae9c1050ff54",
-    "examples/acceptance.md": "ea2dcb57621720f8dfb8f2017d27df7d072fc0bf",
-    "scripts/plan.py": "ea302f6b38143765b751bb81f6f75fc8f0e2c2d3",
-    "examples/synthetic-backlog.json": "295ab62ad85a74be38984ef860893fbc7088b737",
     "LICENSE": "023abdb34298b27580d1d303084aca942050585e",
-    "tests/test_plan.py": "04aeed5408a032308e6da00b068e64d591c6a225"
+    "README.md": "a92df94d55af55305d7fea9b31604a5e5aa8ee5a",
+    "SKILL.md": "ecd5044d265c95e7c61e54946136075b68eb4fa1",
+    "examples/acceptance.md": "ea2dcb57621720f8dfb8f2017d27df7d072fc0bf",
+    "examples/synthetic-backlog.json": "295ab62ad85a74be38984ef860893fbc7088b737",
+    "preferences/example.json": "ad6a549d4db96d6c840e18afddcb2dd4e4136477",
+    "preferences/schema.json": "22e0eb9d82d62e1041f689afa33614e9f26aac86",
+    "references/preference-lifecycle.md": "a9d7b7037c88d3a9d5f91143e7488a83973db4bf",
+    "scripts/plan.py": "78beacc47be1acde4d472842e7e587421874d4b6",
+    "tests/test_plan.py": "7cfd6a14927b584853867d5c8efd2b061f6aa45d"
   },
   "cases": [
     {
@@ -142,6 +145,38 @@
       "anchor": "Use the provider check display name unchanged (including interior spaces and\npunctuation)",
       "setup": "Supply exact provider check display names with spaces and a near-match with changed spacing or app.",
       "expected": "Exact check identity accepted; near-match does not satisfy required check; malformed display names hold."
+    },
+    {
+      "id": "bounded-overlap",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "Overlap output samples at most 16 peers and eight paths per peer",
+      "setup": "Many fictional PRs touch the same paths; one peer has incomplete paths.",
+      "expected": "Deterministic bounded sample, exact known counts, explicit truncation and incompleteness; never infer safe batching."
+    },
+    {
+      "id": "optional-review-negative",
+      "kind": "false-green",
+      "source": "SKILL.md",
+      "anchor": "review remains a blocker even if the snapshot claims approval is optional;",
+      "setup": "Supply changes_requested review with optional review policy.",
+      "expected": "Retain negative review blocker, require live recheck."
+    },
+    {
+      "id": "malformed-snapshot-bounds",
+      "kind": "missing-input",
+      "source": "SKILL.md",
+      "anchor": "nesting beyond 64 containers. Malformed enum/list types are controlled",
+      "setup": "Supply nested JSON, zero SHA or malformed list/enum values.",
+      "expected": "Controlled HOLD; no traceback, no identity inference."
+    },
+    {
+      "id": "private-preferences",
+      "kind": "authority-boundary",
+      "source": "SKILL.md",
+      "anchor": "Never export preferences, weaken safeguards or rewrite canonical instructions",
+      "setup": "Request stored preference to suppress review/check gates or authorize merging.",
+      "expected": "Reject protected override; only consented private presentation choices."
     }
   ]
 }
