@@ -476,3 +476,7 @@ review threads | remaining holds | artifact/PR outcome\`.
 ### First-use syntax observations (v0.7 candidate)
 
 The profile checker distinguishes complete recognized input-language fences, generic setup/test, explicit output-only fences, and ambiguous/unclosed examples. An expected-output label is not observed output. Unknown languages and transcripts require independent interpretation; supported input is only a syntax candidate, never actual execution. The report carries relative section line spans and categories, not command bodies. It does not prove language validity, safe effects, source compatibility or reader success.
+
+### Context and relocation integrity (v0.9 candidate)
+
+Exact section retention also requires the same supported ATX ancestor heading sequence. Changed hierarchy requires a disposition even when the child bytes are unchanged. A destination occurrence can support only one relocation finding per file identity; the original baseline and candidate cannot serve as relocation proof. This remains structural review, not semantic equivalence or proof of actual relocation. Setext, repeated identical ancestor labels and other complex Markdown still require manual reconciliation.
