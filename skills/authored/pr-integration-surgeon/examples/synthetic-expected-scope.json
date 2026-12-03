@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "repository": "fictional/example",
+  "base_branch": "main",
+  "base_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "policy": {
+    "merge_queue": "none",
+    "review_required": true,
+    "required_checks": [
+      {
+        "name": "unit",
+        "app": "actions"
+      },
+      {
+        "name": "security",
+        "app": "security"
+      }
+    ]
+  },
+  "prs": [
+    {
+      "number": 101,
+      "head_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "depends_on": [],
+      "issue_refs": [
+        401
+      ]
+    },
+    {
+      "number": 102,
+      "head_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "depends_on": [
+        101
+      ],
+      "issue_refs": [
+        402
+      ]
+    },
+    {
+      "number": 103,
+      "head_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "depends_on": [],
+      "issue_refs": [
+        403
+      ]
+    },
+    {
+      "number": 104,
+      "head_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "depends_on": [],
+      "issue_refs": [
+        404
+      ]
+    },
+    {
+      "number": 105,
+      "head_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "depends_on": [],
+      "issue_refs": [
+        405
+      ]
+    },
+    {
+      "number": 106,
+      "head_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "depends_on": [],
+      "issue_refs": [
+        406
+      ]
+    }
+  ]
+}

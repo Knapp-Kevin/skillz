@@ -1,20 +1,20 @@
 schema_version: 1
 skill_name: pr-integration-surgeon
-skill_version: "0.3.0"
+skill_version: "1.0.0"
 source_id: local-skills
 license_spdx: MIT
 license_evidence_path: skills/authored/pr-integration-surgeon/LICENSE
 copyright_holder: Kevin Knapp
 local_path: skills/authored/pr-integration-surgeon/SKILL.md
 fingerprint_algorithm: git-blob-sha1
-content_blob_sha: ecd5044d265c95e7c61e54946136075b68eb4fa1
-complete_package_tree_sha: 4d7f79a2a3b9eff394b36eb0283c2ec158b81028
+content_blob_sha: 5437a2a6b4a5e435919c398acd808cf03c5cb588
+complete_package_tree_sha: c028dfb8b24a5bed858d6a0d29c8ea936eb32f8f
 characterized_at: "2026-11-22"
 reviewed_at: "2026-11-22"
 verification_status: needs-re-review
-verification_basis: bounded-planner-successor-pending-tests
+verification_basis: mature-accepted-final-version-review-pending
 validation_status: not-run
-validation_note: "Historical exact package 0edb66e6 passed 54/54 (#1020). v0.3.0 successor tests pending. Native, actual GitHub provider, merge, issue closure and user outcomes NOT_RUN."
+validation_note: "v0.9.0 independently accepted (7395076073), 96/96 twice, 10/10 mutations and 10/10 assessed hosts; v1.0.0 exact delta review pending. Native, live provider, merge, closure and user outcomes NOT_RUN."
 rubric: docs/skill-verification.md
 rubric_score: "NOT_ASSESSED_UPDATED_SOURCE"
 tags:

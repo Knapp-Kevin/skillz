@@ -1231,21 +1231,21 @@
       "license_verified_at": "2026-11-22",
       "provenance_path": "registry/skills/local-skills/pr-integration-surgeon.yaml",
       "verification_path": "registry/verification/local-skills/pr-integration-surgeon.yaml",
-      "skill_blob_sha": "ecd5044d265c95e7c61e54946136075b68eb4fa1",
-      "package_tree_sha": "4d7f79a2a3b9eff394b36eb0283c2ec158b81028",
-      "package_file_count": 10,
+      "skill_blob_sha": "5437a2a6b4a5e435919c398acd808cf03c5cb588",
+      "package_tree_sha": "c028dfb8b24a5bed858d6a0d29c8ea936eb32f8f",
+      "package_file_count": 14,
       "review_status": "needs-re-review",
       "review_score": "NOT_ASSESSED_UPDATED_SOURCE",
       "behavioral_validation": "not-run",
       "host_authority": "read-only by default; caller-supplied sanitized local snapshot, no network or merge; mutations only through independent current GitHub authorization and actual checks",
       "publication_status": "reference-only-not-production-qualified",
       "rights_note": "Original MIT package; external GitHub API docs used as factual provider context, not copied instructions. No private GitHub data, credentials or real customer source.",
-      "package_version": "0.3.0",
+      "package_version": "1.0.0",
       "capability_paths": [
         "software-engineering/maintenance",
         "cloud-devops/ci-cd"
       ],
-      "review_note": "v0.3.0 bounded planner candidate #1082: typed inputs, explicit depth, nonzero SHA, bounded overlap output, negative review retention, private preferences. Prior 54/54 historical; exact successor tests and review pending; native outcomes NOT_RUN."
+      "review_note": "v1.0.0 final-version candidate #1082; independent mature v0.9.0 ACCEPT_SCOPE (7395076073): 96/96 tests twice, 10/10 mutations caught, 28/28 oracle comparisons, 10/10 assessed hosts. Five-file version/documentation delta; final exact review pending. Native and live outcomes NOT_RUN."
     },
     {
       "id": "release-evidence-reconciler",

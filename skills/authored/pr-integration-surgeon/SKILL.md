@@ -8,7 +8,7 @@ metadata:
   author: Skillz Maintainers
   category: Software Engineering
   display-name: PR Integration Surgeon
-  version: 0.3.0
+  version: 1.0.0
   license: MIT
 ---
 
@@ -133,6 +133,94 @@ inventories; missing paths or truncated samples never prove no collision.
 The planner requires an authorized stable input snapshot, not a sandbox.
 It never executes repository code,
 reads credentials, makes a network request or creates a background task.
+
+## Separate expected scope (snapshot schema 2)
+
+Use the [fictional bound backlog](examples/synthetic-bound-backlog.json)
+and [separate expected scope](examples/synthetic-expected-scope.json):
+
+```sh
+python3 scripts/plan.py --input examples/synthetic-bound-backlog.json \
+  --expected-scope examples/synthetic-expected-scope.json --require-bound-scope
+```
+
+Obtain the expected repository, target branch/commit, required check
+name/app set, review and queue obligations, and in-scope PR numbers,
+HEADs, dependency and issue references independently from authorized
+scope and provider evidence. Never derive the expected scope from the
+candidate merely to make it pass. Schema 2 also identifies each PR's
+base repository and branch; equal base SHA alone is insufficient.
+
+The planner compares exact policy and PR inventories, preserves expected
+required checks even if omitted by the candidate, and retains expected
+review obligations. A legitimate separately confirmed empty check set or
+empty PR inventory is allowed. Scope mismatch or missing/incomplete
+contract evidence suppresses every recheck candidate, while preserving
+individual diagnostics. All open parents still require integration and
+refresh; a declared issue link never authorizes closure. Queue-required
+targets still require actual provider queue/merge-group verification.
+
+`expected_scope_bound: true` means structural agreement of supplied
+claims, not that a PR is ready, the provider evidence is authentic or
+the snapshot is current. `expected_scope_authenticated` is always false.
+Use `--require-bound-scope` to refuse schema 1 and incomplete or
+contradictory scope with exit 3. Malformed input exits 2. The optional
+`--require-candidate` separately tests whether a recheck candidate exists.
+Schema 1 remains a compatibility-only local triage plan. Even matching
+schema 2 inputs may be fabricated; independently refresh current source,
+policy, checks, approvals and queue state before any authorized action.
+
+The planner deliberately requires successful check evidence for its
+conservative triage; it does not emulate every provider eligibility rule.
+GitHub's actual required status checks and queue rules are documented in
+[protected branches](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches)
+and [required checks troubleshooting](https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/troubleshooting-required-status-checks).
+Unsupported or ambiguous provider conditions require live recheck; do
+not silently rewrite check identities or bypass policy.
+
+## Freshness-bound snapshot (schema 3 / expected scope schema 2)
+
+Use the [fictional fresh backlog](examples/synthetic-fresh-backlog.json)
+and [fresh expected scope](examples/synthetic-fresh-scope.json):
+
+```sh
+python3 scripts/plan.py --input examples/synthetic-fresh-backlog.json \
+  --expected-scope examples/synthetic-fresh-scope.json --require-fresh-scope
+```
+
+The separately supplied scope defines the evaluation instant (`as_of`),
+the maximum age in seconds (positive, no greater than 86400) and the
+expected policy revision ID. Choose the window from actual authorized
+operational needs, not the candidate's timestamps. The snapshot records
+capture time for policy, each PR, review and check observation. These
+are observation times, not the original commit, approval or check-run
+creation times. Compare timezone-aware instants; the exact maximum-age
+boundary is inclusive. Evidence after its enclosing capture or the
+evaluation instant, or older than the allowed window, suppresses every
+candidate. A policy revision mismatch also suppresses every candidate.
+A changed base, head or policy requires recapture, not edited timestamps.
+
+`capture_window_bound: true` means only that the separately supplied
+scope agrees and all supplied capture times satisfy its claimed window.
+It does not authenticate the time, establish current time or prove that
+the observations actually occurred. No ambient clock or network is read.
+An independently obtained current as-of and fresh live provider evidence
+are mandatory before an authorized action. `--require-fresh-scope`
+exits 3 on schemas 1/2 or incomplete/contradictory/stale schema 3 evidence.
+The independent candidate-existence flag remains separate.
+
+For a missing or previously merged parent, the offline planner deliberately
+retains HOLD rather than accepting an opaque receipt or a claimed merged
+flag. Establish actual parent repository, PR number, reviewed head,
+integration identity, merge mode and current target reachability through
+authorized live provider and repository evidence. Squash/rebase integration
+can change commit identity: do not require original parent HEAD ancestry
+as a universal proof. Reconcile the dependency obligation only after the
+actual integration and recapture child HEAD, target, policy and checks.
+Never silently delete a dependency just to turn a plan green. Unknown
+reachability, conflicting receipts or unavailable provider evidence stay
+HOLD. The planner does not authenticate ancestry, queue admission or
+issue outcomes; `parent_integration_independently_verified` is always false.
 
 ## Evidence and work reporting
 

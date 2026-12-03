@@ -37,7 +37,7 @@ merge changes the target branch, so previously green PRs must be rechecked.
 - Green local simulation cannot merge anything and cannot prove product
   functionality, publisher safety, customer acceptance or issue closure.
 
-The 49 local Python tests are structural, not an independently observed
+The local Python regression tests are structural, not an independently observed
 agent-host trial. A real trial would need an approved provider principal,
 complete read-only capture, current ruleset and check receipts, separately
 authorized merge action, verified merged commit, and evidence that each

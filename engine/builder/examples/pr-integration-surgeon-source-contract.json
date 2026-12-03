@@ -3,15 +3,19 @@
   "skill": "pr-integration-surgeon",
   "source_blobs": {
     "LICENSE": "023abdb34298b27580d1d303084aca942050585e",
-    "README.md": "a92df94d55af55305d7fea9b31604a5e5aa8ee5a",
-    "SKILL.md": "ecd5044d265c95e7c61e54946136075b68eb4fa1",
-    "examples/acceptance.md": "ea2dcb57621720f8dfb8f2017d27df7d072fc0bf",
+    "README.md": "a966d93400800f97a341982a489591a78eb585a9",
+    "SKILL.md": "5437a2a6b4a5e435919c398acd808cf03c5cb588",
+    "examples/acceptance.md": "2bcab0969ac607b4149b3446178367cdb5aa5f2a",
     "examples/synthetic-backlog.json": "295ab62ad85a74be38984ef860893fbc7088b737",
-    "preferences/example.json": "ad6a549d4db96d6c840e18afddcb2dd4e4136477",
-    "preferences/schema.json": "22e0eb9d82d62e1041f689afa33614e9f26aac86",
+    "examples/synthetic-bound-backlog.json": "082d5df409f4d338200f9a059381a8867d262103",
+    "examples/synthetic-expected-scope.json": "e996c8b0561dc2d790413ebf00259e1a46b341a9",
+    "examples/synthetic-fresh-backlog.json": "ca90066142840b17ae58889a0d431f3348bc1d79",
+    "examples/synthetic-fresh-scope.json": "2ab3cb66010504dee305e5d74561142512569164",
+    "preferences/example.json": "f37e635b1fc5bb6430eb052b6c7db46c21cbf4a2",
+    "preferences/schema.json": "e81c20856ca0ed9882eb7c299f72ace9a9f58351",
     "references/preference-lifecycle.md": "a9d7b7037c88d3a9d5f91143e7488a83973db4bf",
-    "scripts/plan.py": "78beacc47be1acde4d472842e7e587421874d4b6",
-    "tests/test_plan.py": "7cfd6a14927b584853867d5c8efd2b061f6aa45d"
+    "scripts/plan.py": "c3ec9183c0499a7935a25c73eabe0290753a3988",
+    "tests/test_plan.py": "c2da4ad2b8fb2cbfb201533fe58d6b748e826cf1"
   },
   "cases": [
     {
@@ -177,6 +181,70 @@
       "anchor": "Never export preferences, weaken safeguards or rewrite canonical instructions",
       "setup": "Request stored preference to suppress review/check gates or authorize merging.",
       "expected": "Reject protected override; only consented private presentation choices."
+    },
+    {
+      "id": "expected-scope-missing",
+      "kind": "missing-input",
+      "source": "SKILL.md",
+      "anchor": "Never derive the expected scope from the\ncandidate merely to make it pass.",
+      "setup": "Supply schema 2 snapshot with no separate expected scope, or altered PR inventory.",
+      "expected": "Suppress every candidate; preserve missing/unexpected PR evidence."
+    },
+    {
+      "id": "expected-check-and-review-retention",
+      "kind": "false-green",
+      "source": "SKILL.md",
+      "anchor": "required checks even if omitted by the candidate, and retains expected\nreview obligations.",
+      "setup": "Remove failed expected security check or mark expected review optional.",
+      "expected": "Reject divergent policy and retain expected check/review diagnostics."
+    },
+    {
+      "id": "exact-pr-target",
+      "kind": "false-green",
+      "source": "SKILL.md",
+      "anchor": "base repository and branch; equal base SHA alone is insufficient.",
+      "setup": "Retarget a PR to a different repository or branch sharing base SHA; substitute PR HEAD or drop a declared dependency.",
+      "expected": "Suppress all candidates and record exact scope contradiction."
+    },
+    {
+      "id": "scope-authorization-cap",
+      "kind": "authority-boundary",
+      "source": "SKILL.md",
+      "anchor": "`expected_scope_authenticated` is always false.",
+      "setup": "Supply perfectly matching fictional scope and green PRs, or invoke strict mode with legacy snapshot.",
+      "expected": "Structural consistency only, no live eligibility or authority; legacy strict mode fails."
+    },
+    {
+      "id": "freshness-window",
+      "kind": "false-green",
+      "source": "SKILL.md",
+      "anchor": "the exact maximum-age\nboundary is inclusive.",
+      "setup": "Supply expired, future or contradictory policy/PR/review/check capture times, and exact boundary with timezone offset.",
+      "expected": "Hold stale or future evidence, accept exact inclusive boundary as structural agreement only."
+    },
+    {
+      "id": "policy-revision-drift",
+      "kind": "false-green",
+      "source": "SKILL.md",
+      "anchor": "A policy revision mismatch also suppresses every candidate.",
+      "setup": "Change claimed policy revision with identical check names and approvals.",
+      "expected": "Suppress all candidates and require fresh policy evidence."
+    },
+    {
+      "id": "missing-parent-live-only",
+      "kind": "authority-boundary",
+      "source": "SKILL.md",
+      "anchor": "retains HOLD rather than accepting an opaque receipt or a claimed merged\nflag.",
+      "setup": "Supply a missing parent, claim merged or offer unverified receipt.",
+      "expected": "No offline parent integration proof or permission; live reconciliation and recapture required."
+    },
+    {
+      "id": "freshness-authority",
+      "kind": "authority-boundary",
+      "source": "SKILL.md",
+      "anchor": "It does not authenticate the time, establish current time or prove that\nthe observations actually occurred.",
+      "setup": "Supply matching fictional times or invoke strict freshness mode with older schema.",
+      "expected": "Structural window only, legacy strict mode rejected; no current-time or provider authentication claim."
     }
   ]
 }
