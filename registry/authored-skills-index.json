@@ -1100,8 +1100,8 @@
       "license_verified_at": "2026-11-20",
       "provenance_path": "registry/skills/local-skills/skill-trial-evidence-auditor.yaml",
       "verification_path": "registry/verification/local-skills/skill-trial-evidence-auditor.yaml",
-      "skill_blob_sha": "27a68770377df646ad9752afd34ad806494f23cf",
-      "package_tree_sha": "217d6ad28a46048ab9904fa04981d7a82deccbbc",
+      "skill_blob_sha": "7a7869a1f52beeaeaadd3bbf17e4de10d274620e",
+      "package_tree_sha": "6b0367f88c37e7427aa906eeb099cdbbb30f7035",
       "package_file_count": 21,
       "review_status": "needs-re-review",
       "review_score": "NOT_ASSESSED_UPDATED_SOURCE",
@@ -1109,14 +1109,14 @@
       "host_authority": "read-only; actual model/agent trials require separately authorized external hosts",
       "publication_status": "reference-only-not-production-qualified",
       "rights_note": "New original MIT package. Read-only pair-trial receipt consistency; cannot authenticate real host activity or prove efficacy.",
-      "package_version": "0.9.0",
+      "package_version": "1.0.0",
       "capability_paths": [
         "agent-mcp-development/evaluation",
         "research/reproducibility"
       ],
-      "review_note": "P0 #1052 v0.9.0 candidate: separately pinned cohort roster, lineage continuity, local statistics, descriptive matched-frame transitions, incomplete current epochs and reused-run/receipt holds. Historical #1055 89/89 and four mutants; successor tests/review pending. Native/paired effectiveness NOT_RUN.",
-      "previous_reviewed_skill_blob_sha": "5fca284374d88cc7399c0b9c15dd0ec0e22efb62",
-      "previous_reviewed_package_tree_sha": "a63072b25109056e120f0bffc8dc2482b98ce8f2"
+      "review_note": "P0 #1052 stable reference candidate: independent #1057 ACCEPT_SCOPE on exact v0.9.0, 100/100 scratch-copy tests, four suite plus seven independent mutants, mathematical oracle and scoped originality. Five documentation/version files changed; all helper/test bytes unchanged. Exact successor qualification pending; native/paired behavior NOT_RUN.",
+      "previous_reviewed_skill_blob_sha": "27a68770377df646ad9752afd34ad806494f23cf",
+      "previous_reviewed_package_tree_sha": "217d6ad28a46048ab9904fa04981d7a82deccbbc"
     },
     {
       "id": "recursive-refinement-trace",
