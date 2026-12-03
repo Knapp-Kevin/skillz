@@ -20,6 +20,14 @@ specialized schedules and reconciliation to the reporting ledger.
   retained earnings, shareholder/related-party balances, intercompany
   positions, consolidation entries and statutory books separately.
   Entity-level approval and jurisdiction obligations remain distinct.
+  Reconcile reciprocal monetary positions by directed legal-entity pair,
+  claim, reporting currency and cutoff before proposing eliminations.
+  Require independently evidenced balances from both entities; absence is
+  not zero. Do not net unrelated claims, reverse-direction exposures or
+  offsetting differences. Preserve local-currency amounts and supported
+  translation bridge; use intercompany_ties in the optional arithmetic
+  helper only for its documented scope. Escalate missing or disputed sides,
+  unverified mapping and FX differences; no invented elimination plug.
 - Nonprofits and exempt organizations: establish actual exemption
   determination, effective period, reporting obligations, donor terms,
   grants and restrictions, board-approved budget and allocation policy.

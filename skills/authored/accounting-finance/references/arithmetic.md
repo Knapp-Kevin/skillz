@@ -85,6 +85,18 @@ currency/approved precision, not a default assumption.
   FX as applicable); never plug an unexplained difference. This operation
   is not statement construction or a completeness/recognition audit.
 
+- intercompany_ties: balances [{claim, entity, counterparty, side, amount}].
+  One verified common reporting currency, book mapping and cutoff per call;
+  use opaque aliases, one independently sourced nonnegative amount per side
+  (receivable or payable) per directed creditor/debtor and claim. Aggregate
+  source rows only with documented lineage before use. Match reciprocal sides
+  by directed pair and claim, not by equal amount. Missing side remains null
+  and MISSING_SIDE even when the other side is explicitly zero; reject
+  duplicates and self-counterparties. Every pair/claim must tie independently;
+  equal and opposite differences cannot offset. ARITHMETIC_ONLY: not proof
+  of source completeness, FX, recognition, elimination eligibility, or approval.
+  Use verified alternative procedures for nonmonetary, signed or unmapped claims.
+
 - periodic_fifo: layers [{id, date, quantity, unit_cost}], issued_quantity,
   reported_quantity and reported_value. One homogeneous item and one
   period, verified earliest-first opening/receipt layers (same-day order
@@ -104,7 +116,7 @@ Examples:
 
 Run by passing that JSON through stdin to python3 scripts/accounting_checks.py.
 Exit 0 means arithmetic operation completed, not professional acceptance.
-Exit 2 means invalid input or failed journal/reconciliation/rollforward/statement/inventory tie (inspect
+Exit 2 means invalid input or failed journal/reconciliation/rollforward/statement/intercompany/inventory tie (inspect
 result; no success claim). An unavailable tool is NOT_COMPUTED; use an
 equivalent verified host calculator instead if available. Keep personal
 identifiers out of data and output. No financial or legal reliance solely
