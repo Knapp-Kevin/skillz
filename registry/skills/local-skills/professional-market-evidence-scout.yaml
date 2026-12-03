@@ -11,7 +11,7 @@ relationship: newly-authored-original
 copyright_holder: Kevin Knapp
 license_evidence_path: skills/authored/professional-market-evidence-scout/LICENSE
 curated_at: "2026-11-19"
-last_checked_at: "2026-11-19"
+last_checked_at: "2026-12-03"
 availability: in-repo
 local_path: skills/authored/professional-market-evidence-scout/SKILL.md
 permission_tier: read-only
@@ -31,3 +31,5 @@ review_20261119: "Exact new v1.2 package pinned and source-level review under is
 
 # 2026-12-03 #1083: v1.3.0 exact candidate; no independent admission yet.
 # 2026-12-03: F1/F2 remediation; successor needs independent re-review.
+
+review_20261203: "Independent ACCEPT_SCOPE stable portable reference only; https://github.com/Knapp-Kevin/skillz/issues/1083#issuecomment-7392951071. Exact tree c5024b2b2dc9c03b8ff0d8fc84eb69c2bde039e4; rubric-based promotion not assessed; distribution pending."

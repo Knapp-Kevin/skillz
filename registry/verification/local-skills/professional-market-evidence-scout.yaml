@@ -10,11 +10,11 @@ fingerprint_algorithm: git-blob-sha1
 content_blob_sha: 6807b0b6826cc51d8d024d1973d1be2f56fe94df
 complete_package_tree_sha: c5024b2b2dc9c03b8ff0d8fc84eb69c2bde039e4
 characterized_at: "2026-11-19"
-reviewed_at: "2026-11-19"
+reviewed_at: "2026-12-03"
 verification_status: needs-re-review
-verification_basis: v130-f1-f2-remediation-pending-independent-exact-rereview
+verification_basis: v130-independent-accept-scope-stable-portable-reference
 validation_status: not-run
-validation_note: "Prior tree independently reviewed HOLD; normative anchors and zero-tree schema guard remediated; successor formal checker and independent re-review pending. Native behavior NOT_RUN."
+validation_note: "Independent exact-tree ACCEPT_SCOPE; F1/F2 resolved; 10/10 assessed static host preflights and 42-case DESIGNED_NOT_RUN plans across 10 hosts, 14/14 schema checks. Native behavior NOT_RUN; rubric score not reassessed."
 rubric: docs/skill-verification.md
 rubric_score: "NOT_ASSESSED_UPDATED_SOURCE"
 tags:
@@ -30,3 +30,5 @@ notes: >-
   1.5x effectiveness remains unproven.
 
 review_20261119: "Exact new v1.2 package pinned and source-level review under issue #738. Five offline emulations and no independent host A/B or measured 1.5x gain."
+
+review_20261203: "https://github.com/Knapp-Kevin/skillz/issues/1083#issuecomment-7392951071; accepted scope stable portable reference only; distribution pending."

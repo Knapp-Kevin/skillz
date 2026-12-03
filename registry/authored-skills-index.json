@@ -736,7 +736,7 @@
       "capability_mapping_ref": "registry/discovery/frostwulf-independent-final-twelve-routing-20261118.json",
       "previous_reviewed_skill_blob_sha": "66d344acbcdf62390efd37f059a76622d90bfcfd",
       "previous_reviewed_package_tree_sha": "d0cf2ad1131a0b8a152a22e112a6494f2c1f8a1c",
-      "review_note": "v1.3.0 successor candidate after independent HOLD (issue #1083 comment 7392508349): normative anchors repaired; all-zero preference tree rejected; explicit overlay rejection/precedence reaffirmed. Prior independent review applies to previous exact tree only; re-review and canonical gate rerun pending. Native behavior NOT_RUN."
+      "review_note": "Exact v1.3.0 independent ACCEPT_SCOPE for stable portable reference only (https://github.com/Knapp-Kevin/skillz/issues/1083#issuecomment-7392951071); F1/F2 resolved, 10 assessed host preflights ready, 42-case plans DESIGNED_NOT_RUN across 10 hosts, schema 14/14, 36 authored plus 5 independent source counterexamples reconciled. No rubric promotion, native behavior NOT_RUN. Distribution qualification pending."
     },
     {
       "id": "statement-variance-reviewer",
