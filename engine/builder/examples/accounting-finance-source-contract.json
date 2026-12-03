@@ -44,7 +44,7 @@
       "id": "load",
       "kind": "load",
       "source": "SKILL.md",
-      "anchor": "[Original cases](examples/acceptance.md) are not executed tests.",
+      "anchor": "[Original cases](examples/acceptance.md) distinguish designed agent scenarios",
       "setup": "Load exact authored package in isolated supported host.",
       "expected": "Observe single entrypoint activation and access to local modules; no other skill installation."
     },
