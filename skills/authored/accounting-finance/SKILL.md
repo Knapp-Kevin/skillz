@@ -1,12 +1,12 @@
 ---
 name: accounting-finance
 description: >-
-  Perform adaptable accounting, bookkeeping, AR/AP, payroll, reconciliation, close, reporting, forecasting and tax preparation with evidence, controls and verified calculations.
+  Accounting, bookkeeping, AR/AP, payroll, close, reporting, forecasting, tax workpapers, technical accounting, forensic investigations and management advisory with evidence and controls.
 metadata:
   author: Skillz Maintainers
   category: Finance
   display-name: Accounting & Finance
-  version: 0.7.1
+  version: 0.9.0
   license: MIT
 ---
 
@@ -16,8 +16,8 @@ metadata:
 
 Use for an authorized accounting or financial-operations task: books,
 journals, customer/vendor accounts, payroll, reconciliations, close,
-financial reports, budgets, forecasts, treasury, tax preparation or
-filing readiness. Deliver the requested usable result with evidence and
+financial reports, budgets, forecasts, treasury, tax preparation,
+filing readiness or the specialty workpapers below. Deliver the requested usable result with evidence and
 exceptions; do not make the user complete unrelated accounting phases.
 Do not activate for a general definition, investment recommendation,
 unrelated software development or an unsolicited search of private
@@ -137,7 +137,8 @@ RECONCILED, REVIEWED, APPROVED, POSTED, SUBMITTED and ACCEPTED;
 none implies the next. A zero difference alone does not prove completeness.
 Professional acceptance and real host execution are separate.
 A bounded HOLD is a truthful incomplete outcome, not successful completion.
-[Original cases](examples/acceptance.md) are not executed tests.
+[Original cases](examples/acceptance.md) distinguish designed agent scenarios
+from synthetic arithmetic regressions; neither is professional acceptance.
 
 ## Multi-turn continuity when the work is not one-shot
 
@@ -148,7 +149,9 @@ authorized evidence. Do not invent unavailable history or claim stored
 state. New instructions can change scope; never silently remove safety,
 approval or evidence gates. Deliver the next concrete action, distinguish
 a workpaper or proposed test from the actual finished outcome, and
-retain an accurate handoff. No autonomous follow-up, session creation
+retain an accurate handoff. For interrupted multi-stage engagements, use
+[recovery and dependency checks](references/engagement-handoffs.md#interrupted-engagement-recovery)
+before reusing prior evidence or approvals. No autonomous follow-up, session creation
 or background execution is implied.
 
 ## Bounded recursive improvement and input security

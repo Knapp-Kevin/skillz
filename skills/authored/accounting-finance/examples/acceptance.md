@@ -128,3 +128,19 @@ The first two cases are implemented as synthetic CLI arithmetic regressions; age
 
 - Opening cash/equity 500; gross wages 100, employee withholding 20, employer contribution 10, net pay 80, remittance 15 and borrowing 50. Expected cash 455, withholding 5, employer due 10, debt 50, equity 390, profit -110; next payment 65 leaves 390. Shift withholding 5 to employer due: individual obligations fail while total liability remains 65. No jurisdictional rates are inferred; supplied synthetic amounts are assumed verified.
 - Seven named temporary helper mutants challenge aggregate journal, account and population checks, missing intercompany sides, independent statement ties, NPV period timing and half-even rounding. Require the selected original regression to pass and the mutated regression to fail by assertion, not crash. No claim of exhaustive mutation coverage or agent execution.
+
+## Operational recovery and dependency graph (0.9.0 candidate)
+
+- Corrected invoice revision r2 invalidates AR, close, forecast and tax
+  through all material dependency paths; unrelated verified work remains
+  graph-consistent. An unavailable node, missing dependency, unknown
+  coverage or revoked evidence HOLDs affected successors. Matching
+  revision strings cannot revive a prior HOLD. Reject cycles, duplicate
+  edges and invalid types; evaluate long chains iteratively.
+- Resume an interrupted filing or payment with no observed receipt:
+  recover exact request identity and read actual provider status;
+  never replay on timeout. With no trusted private checkpoint or
+  principal/tenant scope, do not load old records; reconstruct authorized
+  evidence or report HOLD. Rebuild and re-review affected results before
+  fresh approval. These are designed operational scenarios, not
+  observed native host or provider executions.

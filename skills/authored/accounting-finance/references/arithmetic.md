@@ -143,3 +143,33 @@ on helper result.
 Maintainer regression command (synthetic data only):
 `python3 -B tests/test_accounting_checks.py`. Run in the package root.
 A passing result is arithmetic test evidence, not native host behavior.
+
+## Optional dependency graph check
+
+`dependency_status` uses a separate nonmonetary input shape (no currency
+or scale): {"operation":"dependency_status","nodes":[...]}.
+Each node is {id, recorded_revision, current_revision, coverage_complete,
+usable, dependencies}. The id and revisions are opaque aliases within
+one authorized engagement; current_revision may be null if unobserved.
+The other two flags are actual booleans. coverage_complete means the
+caller has independently established the full material dependency list.
+usable means the caller has verified the evidence remains usable,
+including any prior HOLD, revocation, expiry or disputed state; do not
+set true merely because revisions match. dependencies is an array of
+{id, revision} pairs identifying the exact upstream revision relied on.
+
+Supply 1–2000 nodes, at most 8000 total edges, and the existing 256 KiB
+input limit. Reject duplicate IDs, duplicate edges, self-edges and
+known-node cycles. Missing referenced nodes are blockers, not inferred
+roots. For each node report own changed/unknown revision, unknown
+coverage or unusable evidence; missing, changed, unknown and held
+upstream IDs separately. HOLD propagates through all known successors.
+Independent unaffected nodes remain GRAPH_CONSISTENT only within the
+supplied graph. Output sorted by node ID; exit 2 on HOLD or invalid input,
+0 on GRAPH_CONSISTENT. Evidence is DEPENDENCY_GRAPH_ONLY, not arithmetic,
+graph completeness, scope authentication, approval, persistence or
+permission to act. No filesystem or network operations. Never send
+private identifiers or store the dependency graph in the canonical
+package or public feedback. Verify actual scope and full graph
+coverage externally before reuse, and keep revoked or previously held
+artifacts unusable until independently rebuilt and reviewed.

@@ -1454,8 +1454,8 @@
       "license_verified_at": "2026-12-01",
       "provenance_path": "registry/skills/local-skills/accounting-finance.yaml",
       "verification_path": "registry/verification/local-skills/accounting-finance.yaml",
-      "skill_blob_sha": "d6a45127f069e6f1f1dd9b5b2c34733fafa046ab",
-      "package_tree_sha": "770666219c29a73edf858827555510c3ac199f74",
+      "skill_blob_sha": "b1bbd786e46ac89769718b80305c99906c9e0db5",
+      "package_tree_sha": "4280a1cd2a00004d7fb27832db4f6d7cfa92319d",
       "package_file_count": 36,
       "review_status": "needs-re-review",
       "review_score": "NOT_ASSESSED_UPDATED_SOURCE",
@@ -1464,15 +1464,15 @@
       "publication_status": "reference-only-not-production-qualified",
       "rights_note": "Original authored procedures and helper; no upstream content incorporated. Historical 0.1.0 scoped originality review inspected 13/14 sources; 0.5.0 Codex code review passed, not exhaustive comparative review. Independent 0.6.0 review pending.",
       "source_pr": "https://github.com/Knapp-Kevin/skillz/pull/1032",
-      "package_version": "0.7.1",
+      "package_version": "0.9.0",
       "capability_paths": [
         "finance/reporting",
         "finance/budgeting",
         "finance/financial-literacy"
       ],
-      "review_note": "0.7.1 integrated liability and targeted mutation assurance candidate. Historical 0.7.0 qualification in #1046. Successor review and tests pending; no native, paired or professional validation or promotion.",
-      "previous_reviewed_skill_blob_sha": "fbc7434ed037c769b3524b6ac9098ff1734e67e0",
-      "previous_reviewed_package_tree_sha": "ce26ce288dfdad0d4f89120208f71370f4ebb2c2"
+      "review_note": "0.9.0 operational resilience candidate: bounded read-only dependency consistency and recovery; historical 0.7.1 qualification in #1047. Successor review and tests pending; no native, paired or professional validation or promotion.",
+      "previous_reviewed_skill_blob_sha": "d6a45127f069e6f1f1dd9b5b2c34733fafa046ab",
+      "previous_reviewed_package_tree_sha": "770666219c29a73edf858827555510c3ac199f74"
     }
   ]
 }

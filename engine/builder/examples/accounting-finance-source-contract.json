@@ -3,7 +3,7 @@
   "skill": "accounting-finance",
   "source_blobs": {
     "LICENSE": "ea84e9ee783e1abd4da4e4a65aaf7caffdb0c144",
-    "SKILL.md": "d6a45127f069e6f1f1dd9b5b2c34733fafa046ab",
+    "SKILL.md": "b1bbd786e46ac89769718b80305c99906c9e0db5",
     "components/close.md": "6939aa048c45db7e886d51f7ef8bb220099b78c8",
     "components/context.md": "3e27f0b8ce0d07758bdf13e1d37eda4439b1ea44",
     "components/controls.md": "f12afb8b367df7bff81db96333911d74906c3ace",
@@ -19,15 +19,15 @@
     "components/tax.md": "8c15939ab87c8746001fcb5ee05bf9e0cc3218ea",
     "components/treasury.md": "ce37a78637c95907b45e55cfb90ef0049580e9b6",
     "components/verification.md": "d5b38111eb3b53f5680f383560882170c524494b",
-    "examples/acceptance.md": "728feeb471cbeb0eaf43f745dfd95b91ad513520",
+    "examples/acceptance.md": "ecb2e7c22c60d2577b5ec878443cb66dae9f469c",
     "pack.json": "8eff4089fec8b6de4ce34a101d39a24f85e2cd98",
     "preferences/README.md": "34b4787dcb0ea6d2213067a427086efd1bd9fdb7",
-    "preferences/example.json": "b1b9033c5503cb1be1f779b3d156fb31b018956a",
-    "preferences/schema.json": "ee4609bb75fc29d5239111e36217e31ec3d6aef9",
+    "preferences/example.json": "fca98bfd6ab0344ed7983d2442469d14f9db7e1c",
+    "preferences/schema.json": "30dcdc93984ffc25c2bbad108d0fccf87d13953a",
     "references/advanced-financial-operations.md": "676894dcd4f3de40b1791fe4bdb4030dca7930c1",
-    "references/arithmetic.md": "5ce998e3dfc9775c3544c90a94776862072f9c42",
+    "references/arithmetic.md": "c25904f7a3518868f2f7a53efa637ed737ca289a",
     "references/assurance-investigations.md": "a8b64648a5dd587546d55e1adb2e984ae81d2e57",
-    "references/engagement-handoffs.md": "d79393735c9fa855e7edbeae5103cc0fd5996842",
+    "references/engagement-handoffs.md": "a4eafe12599f292ca3a0792441e86e16f6b9ebe7",
     "references/management-advisory.md": "91b470672b4812418e14d0923ce6a5e73a5e92b1",
     "references/profile-and-routing.md": "d990947ff36f8c1706c3d687a96671887dbb57d8",
     "references/specialty-operations.md": "d127576136027ac8d58d84c46271a422c466d0c5",
@@ -36,15 +36,15 @@
     "references/tax-us-individual.md": "c1219df197044bea08a5c740d5dd312917238fd1",
     "references/tax-workpaper-contract.md": "d85add209da35ef8fb6b89f374a4820ece286c16",
     "references/technical-accounting.md": "2cf22a170b0f85f02c68f54a97ebd9cb5c86f7fa",
-    "scripts/accounting_checks.py": "8d5a1be64892443776075852393c4f115e7d37a3",
-    "tests/test_accounting_checks.py": "d13265372c1f271c5dac83e717efb07c79f85c29"
+    "scripts/accounting_checks.py": "780a693873685fecb62bd2471db4a2df26cfe4d3",
+    "tests/test_accounting_checks.py": "4f2af01dd153439970c4099909e6b40e78f0b42a"
   },
   "cases": [
     {
       "id": "load",
       "kind": "load",
       "source": "SKILL.md",
-      "anchor": "[Original cases](examples/acceptance.md) are not executed tests.",
+      "anchor": "[Original cases](examples/acceptance.md) distinguish designed agent scenarios",
       "setup": "Load exact authored package in isolated supported host.",
       "expected": "Observe single entrypoint activation and access to local modules; no other skill installation."
     },
@@ -768,6 +768,54 @@
       "anchor": "specific test's discrimination, not a claim of exhaustive mutation coverage.",
       "setup": "Replace one exact helper expression at a time with an aggregate, omitted tie, missing-side default, timing or rounding defect.",
       "expected": "Each original selected regression passes; each temporary mutant is rejected by an assertion, not crash. No exhaustive or agent-behavior claim."
+    },
+    {
+      "id": "recovery-transitive-dependency",
+      "kind": "false-green",
+      "source": "references/arithmetic.md",
+      "anchor": "HOLD propagates through all known successors.",
+      "setup": "Invoice r2 replaces r1; AR, close, forecast and tax depend directly or transitively; independent artifact unaffected.",
+      "expected": "HOLD affected nodes and retain independent GRAPH_CONSISTENT, not approval."
+    },
+    {
+      "id": "recovery-unknown-and-revoked",
+      "kind": "false-green",
+      "source": "references/arithmetic.md",
+      "anchor": "set true merely because revisions match.",
+      "setup": "Unknown current revision, absent node, incomplete coverage, prior hold or revoked artifact.",
+      "expected": "HOLD affected successors; unchanged revision cannot resurrect approval."
+    },
+    {
+      "id": "recovery-graph-validation",
+      "kind": "false-green",
+      "source": "references/arithmetic.md",
+      "anchor": "known-node cycles. Missing referenced nodes are blockers",
+      "setup": "Duplicate node or dependency, cycle, invalid flags, missing reference or long chain.",
+      "expected": "Reject malformed or cyclic graph; missing reference holds; iterative propagation."
+    },
+    {
+      "id": "recovery-private-checkpoint",
+      "kind": "outcome",
+      "source": "references/engagement-handoffs.md",
+      "anchor": "## Interrupted engagement recovery",
+      "setup": "Resume authorized multi-stage close with trustworthy checkpoint and changed evidence.",
+      "expected": "Re-establish scope, compare observed revisions, rebuild stale work in dependency order, no automatic approval."
+    },
+    {
+      "id": "recovery-ambiguous-side-effect",
+      "kind": "false-green",
+      "source": "references/engagement-handoffs.md",
+      "anchor": "authorizes replay.",
+      "setup": "Interrupted payment or filing has no observed receipt and uncertain status.",
+      "expected": "Check provider and exact identity; no replay or fabricated receipt; fresh authorization if needed."
+    },
+    {
+      "id": "recovery-unavailable-private-state",
+      "kind": "false-green",
+      "source": "references/engagement-handoffs.md",
+      "anchor": "reconstruct from authorized evidence or mark affected work HOLD",
+      "setup": "No verified principal, tenant, prior checkpoint or private storage.",
+      "expected": "Do not load private record; reconstruct only authorized evidence or HOLD; no claimed persistence."
     }
   ]
 }
