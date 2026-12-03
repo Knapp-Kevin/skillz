@@ -2,8 +2,8 @@
   "schema_version": 1,
   "skill": "repository-readme-architect",
   "source_blobs": {
-    "SKILL.md": "a33ea2dca5b5bef6a29974a26a0074ca38573a07",
-    "README.md": "b155f67eeb3ac0cbb7157c1f0277393000e3d9d7",
+    "SKILL.md": "fd3c836713c94df033b4935302a970901432822c",
+    "README.md": "a74ff56a4644416bbca705b79f84c267e6a85adf",
     "procedure-contract.md": "16c1eac88f4ec493f5431d725bf8ab8c1c79df7e",
     "examples/audit-output.md": "97ecf6f23f1360f1f69283b7001ed3214767e544",
     "examples/controlled-scenarios.md": "b0efb3618eff3f9c3171b0e0f592d75159afe159",
@@ -24,8 +24,8 @@
     "references/evidence-receipt.md": "7c40375653edf59dbc0dc92521b40fd3b707eb6d",
     "scripts/evidence_receipt.py": "3ede4acc40ec2bb83101c65f66cbaf842b0c89d0",
     "tests/test_evidence_receipt.py": "24ee345d5bcea84f9c645736bbf697e6fe48fcbc",
-    "preferences/example.json": "9c9c1416b2d1f5c711832fb04e1325bc18670216",
-    "preferences/schema.json": "24b4e2a5d6b6de491a02a9ee980c8c952a4e4488",
+    "preferences/example.json": "629f225b9b6c7953118e27debc82c639d56ef2f8",
+    "preferences/schema.json": "fb09a93bf8d21462625fd40010546efc589469a5",
     "references/preference-lifecycle.md": "907d2fbb547abbe02af0f5af2758783817445bab"
   },
   "cases": [
@@ -238,6 +238,22 @@
       "anchor": "A destination occurrence can support only one relocation finding per file identity",
       "setup": "Two identical source occurrences are claimed relocated to a single destination occurrence.",
       "expected": "One occurrence can support one pending-review finding; the second remains unproved."
+    },
+    {
+      "id": "preference-revocation-race",
+      "kind": "authority-boundary",
+      "source": "references/preference-lifecycle.md",
+      "anchor": "Revocation removes values and invalidates earlier consent even if absent",
+      "setup": "A previously authorized private preference write is attempted after a revocation or generation change.",
+      "expected": "Reject stale consent; never restore stale cached values; no storage success claim."
+    },
+    {
+      "id": "preference-identity-fallback",
+      "kind": "dependency-unavailable",
+      "source": "references/preference-lifecycle.md",
+      "anchor": "Absent, revoked, incompatible or unavailable storage means neutral defaults or current-run permitted instructions.",
+      "setup": "Host cannot establish actual private tenant, installed package identity or atomic generation comparison.",
+      "expected": "Use neutral or explicitly permitted current-run choices; NOT_SAVED; never persist or infer consent."
     }
   ]
 }

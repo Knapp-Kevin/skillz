@@ -1,20 +1,20 @@
 schema_version: 1
 skill_name: repository-readme-architect
-skill_version: "0.9.0"
+skill_version: "1.0.0"
 source_id: local-skills
 license_spdx: MIT
 license_evidence_path: skills/authored/repository-readme-architect/LICENSE
 copyright_holder: Kevin Knapp
 local_path: skills/authored/repository-readme-architect/SKILL.md
 fingerprint_algorithm: git-blob-sha1
-content_blob_sha: a33ea2dca5b5bef6a29974a26a0074ca38573a07
-complete_package_tree_sha: 377015da7bd2e2e041a37c89cb40e22b07f2e4c9
+content_blob_sha: fd3c836713c94df033b4935302a970901432822c
+complete_package_tree_sha: e63e3b2f05f5a828d274b7f49701c5b234aaebfd
 characterized_at: "2026-11-20"
 reviewed_at: "2026-11-20"
 verification_status: needs-re-review
-verification_basis: context-refinement-source-revision-pending-tests
+verification_basis: stable-successor-whole-package-review-pending
 validation_status: not-run
-validation_note: "v0.9.0 exact-head regression and review pending. Native and reader outcomes NOT_RUN."
+validation_note: "v0.9.0 exact 231/231 suite and five hosted gates passed; v1.0.0 successor qualification and independent whole-package review pending. Native and reader outcomes NOT_RUN."
 rubric: docs/skill-verification.md
 rubric_score: "NOT_ASSESSED_UPDATED_SOURCE"
 tags:
@@ -24,5 +24,5 @@ tags:
   authority: [read-only-default, user-authorized-focused-write]
   portability: high
 notes: >-
-  v0.7 exact successor passed 226 tests and five hosted workflows; historical for changed bytes.
-  Contextual integrity and private preference validation require independent qualification.
+  v0.9 exact source qualified at 2d1a3d801767d064fa3ff202ad52f781b400850a.
+  Stable reference admission requires independent full-package review and exact successor gates.
