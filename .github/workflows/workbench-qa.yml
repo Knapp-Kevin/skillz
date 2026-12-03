@@ -28,3 +28,63 @@ jobs:
           node docs/workbench/test.js
           node --check scripts/qa/test-workbench-browser.cjs
           node scripts/qa/test-workbench-browser.cjs
+
+  public-readback:
+    if: ${{ !github.event.pull_request.draft }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 9d50aad2daaccd041cf21533666c1991aa7839a8
+          persist-credentials: false
+      - name: Read anonymous deployed Pages bytes
+        shell: bash
+        run: |
+          set -euo pipefail
+          base=https://knapp-kevin.github.io/skillz
+          dest="$(mktemp -d)"
+          trap 'rm -rf "$dest"' EXIT
+          mkdir -p "$dest/docs/workbench" "$dest/scripts/qa"
+          fetch() {
+            local url="$1" out="$2" expected="$3" actual
+            actual="$(curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --connect-timeout 10 --max-time 30 --output "$out" --write-out '%{http_code} %{url_effective}' "$url")"
+            printf '%s\n' "$actual"
+            test "$actual" = "200 $url"
+            cmp "$expected" "$out"
+            printf 'Verified served bytes: %s %s\n' "$(git hash-object "$out")" "$url"
+          }
+          fetch "$base/" "$dest/docs/index.html" docs/index.html
+          fetch "$base/workbench/" "$dest/docs/workbench/index.html" docs/workbench/index.html
+          for f in catalog.js core.js app.js workbench.css; do
+            fetch "$base/workbench/$f" "$dest/docs/workbench/$f" "docs/workbench/$f"
+          done
+          node - "$dest" <<'NODE'
+          const assert = require('node:assert/strict');
+          const root = process.argv[2] + '/docs/workbench/';
+          const C = require(root + 'core.js');
+          require(root + 'catalog.js');
+          const D = globalThis.SKILLZ_SNAPSHOT;
+          const rows = C.normalize(D.authored,D.governed,{revision:D.revision,cards:D.value_cards});
+          assert.deepEqual([D.authored.skills.length,D.governed.third_party_ids.length,D.governed.retired_legacy_ids.length],[44,995,44]);
+          const id = 'local-skills/technical-competency-calibration';
+          const t = D.authored.skills.find(x=>x.id==='technical-competency-calibration');
+          assert.equal(t.package_version,'1.1.0');
+          assert.equal(t.package_tree_sha,'9d3b55b476f9aad9635da4f114f9046b7a3fb7c6');
+          assert.equal(t.skill_blob_sha,'7e8622920687393146a317bc28f2b00415b9a17c');
+          assert.equal(rows.find(x=>x.id===id).type,'authored');
+          assert(C.search(rows,'technical competency','','').some(x=>x.id===id));
+          console.log('Public catalog identity, inventory 44/995/44 and TCC search PASS');
+          NODE
+          cp scripts/qa/test-workbench-browser.cjs "$dest/scripts/qa/"
+          node - "$dest/scripts/qa/test-workbench-browser.cjs" <<'NODE'
+          const fs = require('node:fs');
+          const p = process.argv[2];
+          const s = fs.readFileSync(p,'utf8');
+          const marker = 'document.documentElement.dataset.smoke=\\"pass\\";';
+          if (!s.includes(marker) || s.split(marker).length!==2) throw Error('browser test marker drift');
+          const tcc = 'document.querySelector(\'[data-view="discover"]\').click();set("search","technical competency");const tcc=[...$("results").querySelectorAll("article")].find(x=>x.querySelector(".identity")?.textContent==="local-skills/technical-competency-calibration");assert(tcc,"TCC missing in live-source browser search");tcc.querySelector("button").click();assert($("cart-count").textContent==="2","TCC not selectable");';
+          fs.writeFileSync(p,s.replace(marker,JSON.stringify(tcc).slice(1,-1)+marker));
+          NODE
+          node "$dest/scripts/qa/test-workbench-browser.cjs"
+          echo 'Actual anonymous served HTML/assets plus browser search/selectability PASS'
