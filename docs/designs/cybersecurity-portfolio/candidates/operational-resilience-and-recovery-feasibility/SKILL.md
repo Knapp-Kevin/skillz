@@ -59,7 +59,7 @@ Check target comparability, shared dependencies, missing specialist skills, outd
 
 Report per-target outcomes before aggregating. DEMONSTRATED_FOR_SCENARIO requires applicable approved targets, comparable observed evidence meeting each mandatory target, all material dependencies resolved and qualified safe-state evidence. SHORTFALL_SUPPORTED requires comparable evidence of a missed mandatory target or breached safety constraint. NOT_DEMONSTRATED means the claim lacks sufficient observed support (for example, design or tabletop only); INCONCLUSIVE means evidence or applicability cannot be reconciled. A supported shortfall remains visible even when other targets are unknown. Never average away a missed mandatory target or declare an overall pass with an unresolved material gap. Record target source, observed or estimated values, affected service, assumptions, unresolved constraints and accountable owner. No risk acceptance or recovery instructions.
 
-**Handoff:** Feasibility matrix and handoff.
+**Handoff:** Feasibility matrix and handoff. Use the portable handoff record in registers.md to preserve source decision, version, scope, time, evidence and authority limits. Accept equivalent authorized evidence without requiring another skill or format. A criticality approval or supplier recovery commitment is not observed feasibility; a supported shortfall cannot revise an approved target, transfer authority or authorize recovery.
 
 
 ## Verify the actual result

@@ -1,0 +1,32 @@
+# Portable cybersecurity assessment handoff contract v1
+
+Author-side portfolio reconciliation, 2026-12-03. This is a design contract, not a new skill, an orchestration protocol, operational authority, or an admission gate replacing existing delivery. Each standalone package carries its own local contract so equivalent evidence is usable with no sibling or external reference dependency.
+
+Use this local contract or equivalent authorized records. One handoff identifies one source decision or claim; multiple records may share receipts. Required fields (explicit UNKNOWN when unavailable): record ID and contract version; source skill/package revision or other source identity; source decision type, ID/version and original disposition; scope ID/version, affected object IDs/revisions and conditions, as-of and relevant observation period; approved criterion and authority receipt or unresolved authority; minimized evidence references, kinds, provenance, freshness and conflicting/unknown limitations; known population and exclusions where material; requested downstream decision and accountable owner; authorized audience and revalidation conditions. Keep source approval separate from evidence quality. Do not copy secret values, restricted payloads or sensitive topology. A reference does not authorize access to its target.
+
+For an incoming handoff, reconcile actual source identity, scope, time, criterion, receipt and authority against this skill's own decision. Do not translate status labels automatically. Treat incompatible, missing or disputed evidence as unresolved; retain independently supported claims. A source verdict may be context but cannot satisfy a different decision's criteria without independent applicable evidence. No sibling installation, invocation, automatic forwarding or authority transfer.
+
+## Binding and receiver semantics
+
+- A source disposition is namespaced by source decision type and version; preserve its literal value. UNKNOWN means missing or unresolved and never authorizes action. A receiving skill applies its own criterion and vocabulary, not a status translation table.
+- Bind exact population and object identities, condition, observation interval and effective assessment time. Preserve historical evidence separately from current applicability. Unresolved scope or identity prevents an unsupported conclusion, not necessarily a bounded report.
+- A source authority receipt proves only its evidenced decision and scope. An audience restriction or missing access is not permission to obtain the original material; withhold or hold as appropriate. Use minimized references and fictional examples, no automatic network, publication, persistence or forwarding.
+- Record receiver disposition, accepted evidence references, unresolved differences, accountable owner and next verification as a distinct decision record. The incoming source record is not overwritten. A handoff cannot close either issue, accept risk, change policy, alter classification, authorize recovery or attest production security.
+- The 28 pairwise collision cases remain planned behavioral challenges; exact source and receiving package reviews must check both directions as relevant. No claim of behavior from a static contract.
+
+## Individual conformance checklist
+
+For each package, inspect its existing local decision, input, output, authority and register contracts. Preserve all outcome/evidence states and existing safeguards; bind inbound and outbound evidence without introducing another decision. Include at least one fictional boundary-specific source/receiver example and negative challenges for false verdict inheritance, mismatched scope/authority and restricted evidence. Verify local links, exact package identity, case uniqueness, unchanged siblings and registry/source pins where applicable. Native activation and semantic cases remain NOT_RUN until separately qualified.
+
+| Lane | Source decision retained | Example requested downstream decision (not automatic) | Status |
+| --- | --- | --- | --- |
+| C1 | Scoped business criticality/dependency baseline | C2 feasibility against approved target | Static local contract reconciled at 95bb6f0; successor CI pending |
+| C2 | Scenario/target feasibility | C1 review business dependency assumptions, not change criticality | Local contract candidate; readback pending |
+| C3 | Baseline claim comparison and report scope | C4 assess protection of changed object | Pending individual conformance |
+| C4 | Version-bound criterion-object finding | C5 verify specific reported technical condition | Pending individual conformance |
+| C5 | Condition-instance disposition and independent residual axes | C4 assess affected protection criterion | Pending individual conformance |
+| C6 | Dependency-obligation evidence | C2 assess achievable recovery, not infer from commitment | Pending individual conformance |
+| C7 | Scenario-specific decision/coordination readiness | C8 assess agent execution boundary | Pending individual conformance |
+| C8 | Workflow invariant/boundary evidence and effect scope | C7 review organizational decision readiness, not assume authority | Pending individual conformance; admission HOLD |
+
+All local conformance findings are author-side. Existing delivery gates, independent differentiation/originality review, native behavior and qualification remain outstanding. No merge or publication.
