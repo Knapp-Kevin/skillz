@@ -22,8 +22,8 @@ For each package, inspect its existing local decision, input, output, authority 
 | --- | --- | --- | --- |
 | C1 | Scoped business criticality/dependency baseline | C2 feasibility against approved target | Static local contract reconciled at 95bb6f0; seven checks passed, exact successor CI requires qualification |
 | C2 | Scenario/target feasibility | C1 review business dependency assumptions, not change criticality | Static local contract reconciled at d1286d8; eight checks passed, helper bytes unchanged |
-| C3 | Baseline claim comparison and report scope | C4 assess protection of changed object | Pending individual conformance |
-| C4 | Version-bound criterion-object finding | C5 verify specific reported technical condition | Pending individual conformance |
+| C3 | Baseline claim comparison and report scope | C4 assess protection of changed object | Static local contract reconciled at b18000e6; nine readback predicates passed, helper/test unchanged; 35 planned cases NOT_RUN |
+| C4 | Version-bound criterion-object finding | C5 verify specific reported technical condition | Static local contract reconciled at 18929497; nine readback predicates passed, helper/test unchanged; 49 planned cases NOT_RUN |
 | C5 | Condition-instance disposition and independent residual axes | C4 assess affected protection criterion | Pending individual conformance |
 | C6 | Dependency-obligation evidence | C2 assess achievable recovery, not infer from commitment | Pending individual conformance |
 | C7 | Scenario-specific decision/coordination readiness | C8 assess agent execution boundary | Pending individual conformance |
