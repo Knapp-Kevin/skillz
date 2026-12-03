@@ -6,7 +6,9 @@
 
 **Start with [`AGENT_START_HERE.md`](AGENT_START_HERE.md).** A generic “look at this repository” request uses [agent value discovery](docs/agent-value-discovery.md) and the host agent's own accessible memory/relevant task history to assess the user's recurring needs before deciding whether a full personal bootstrap is warranted. `skillz` does not process that memory. External connector access and skill installation remain subject to their own permissions.
 
-**Install or use a selected skill:** Read the [authored download catalog](skills/authored/README.md) and [host-specific manual installation guide](docs/getting-started-with-skills.md#manual-installation-steps-by-environment) before preparing an installation. Confirm the exact host, source revision, complete package and applicable authorization; consult the [published manifest](https://github.com/Knapp-Kevin/skillz/releases/latest/download/authored-download-manifest.json) for archive checksums and host-specific holds. Use the [source-pinned download steps](docs/getting-started-with-skills.md#download-your-skill) to select the exact host asset from the same release; do not substitute an archive from a different moving `latest` snapshot. Prepare a manual upload or portable handoff if the actual host cannot install it. Verify discovery and actual behavior separately; never treat a download as installation.
+**Discover before selecting:** The [full-corpus search contract](docs/discovery/full-corpus-search-contract.md), [capability directory](registry/capability-directory.json) and [governed review index](registry/governed-review-name-index.json) are the entry route for capability discovery across all reviewed and relevant wider source families. Search authored and external identities without ownership priority. Include unmapped and relevant historical/rejected evidence with restrictions; inaccessible lanes are explicit limitations. A first-party match is not a stopping condition.
+
+**Install or use a selected skill:** Resolve exact source class, package and eligibility through the [consumer contract](docs/consumer-discovery-and-installation.md). For an authored selection only, use the [authored download catalog](skills/authored/README.md), [published manifest](https://github.com/Knapp-Kevin/skillz/releases/latest/download/authored-download-manifest.json) and [source-pinned download steps](docs/getting-started-with-skills.md#download-your-skill). For external selections inspect the complete pinned upstream source, rights and evidence; the authored manifest does not govern them. Confirm exact host, authority and [host-specific manual installation](docs/getting-started-with-skills.md#manual-installation-steps-by-environment). Verify discovery and behavior separately; a download is not installation.
 
 For normal first-visit or returning-user work, use one canonical orchestrator:
 
@@ -61,6 +63,10 @@ and the existing qualification checks. Do not modify licensed third-party
 source. A skill with no legitimate preference keys explicitly declares an
 empty allowlist and no-action lifecycle. Do not claim host storage support
 without evidence.
+
+## Mandatory authored release lifecycle
+
+For explicit first-party maintenance follow the [canonical authored skill release lifecycle](docs/authored-skill-release-lifecycle.md). Preserve the issue-bound gate receipt, independent author/reviewer lanes, mature v0.9.0+ initial qualification, exact final version, integration and actual publication evidence. Existing stable versions retain their lineage. No reliance on conversation memory, self-certification or inherited changed-byte acceptance.
 
 ## Mandatory cross-host authoring gate
 

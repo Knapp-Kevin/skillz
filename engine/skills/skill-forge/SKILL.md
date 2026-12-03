@@ -21,6 +21,8 @@ Use this only when the active route is `REPOSITORY_MAINTENANCE` and the user exp
 
 For normal FIRST_VISIT or RETURNING_USER synthesis, use `engine/skills/skill-bootstrap/SKILL.md` and create or hand off artifacts for the user's actual environment instead.
 
+Follow the [canonical authored release lifecycle](../../../docs/authored-skill-release-lifecycle.md) from intake to publication. Skill Forge supplies authoring detail within that lifecycle, not early independent acceptance or release authority.
+
 ## Procedure
 
 1. Confirm explicit `REPOSITORY_MAINTENANCE` authority for the proposed repository change, including the canonical `skills/authored/<slug>/` destination and affected paths. A general request to create a skill for a user's own agent does not authorize a repository write.

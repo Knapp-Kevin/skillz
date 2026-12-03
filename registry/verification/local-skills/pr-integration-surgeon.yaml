@@ -1,20 +1,20 @@
 schema_version: 1
 skill_name: pr-integration-surgeon
-skill_version: "0.5.0"
+skill_version: "0.9.0"
 source_id: local-skills
 license_spdx: MIT
 license_evidence_path: skills/authored/pr-integration-surgeon/LICENSE
 copyright_holder: Kevin Knapp
 local_path: skills/authored/pr-integration-surgeon/SKILL.md
 fingerprint_algorithm: git-blob-sha1
-content_blob_sha: 95dc228001d91d2eabe7ae88d4b9a143e63734db
-complete_package_tree_sha: 4f0a3bc41c4cc8f30fa1d9b64d75657a08bda734
+content_blob_sha: 9955f3fd0d3a0e2307ab9772932d1e246521682d
+complete_package_tree_sha: 23c0517a6ae084c7c20d702ccd9cb68c4011a3e5
 characterized_at: "2026-11-22"
 reviewed_at: "2026-11-22"
 verification_status: needs-re-review
-verification_basis: expected-scope-successor-pending-tests
+verification_basis: mature-candidate-pending-independent-review
 validation_status: not-run
-validation_note: "v0.3.0 exact 64/64 regression, four hosted workflows and zero Codex findings. v0.5.0 successor pending. Native, actual provider, merge, issue closure and user outcomes NOT_RUN."
+validation_note: "v0.5.0 exact 83/83 and integrated-head four gates, zero Codex findings; v0.9.0 pending mature qualification. Native, live provider, merge, closure and user outcomes NOT_RUN."
 rubric: docs/skill-verification.md
 rubric_score: "NOT_ASSESSED_UPDATED_SOURCE"
 tags:

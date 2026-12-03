@@ -3,17 +3,19 @@
   "skill": "pr-integration-surgeon",
   "source_blobs": {
     "LICENSE": "023abdb34298b27580d1d303084aca942050585e",
-    "README.md": "a3ea84d0d1fc053b65a849edb962080b8839c09c",
-    "SKILL.md": "95dc228001d91d2eabe7ae88d4b9a143e63734db",
+    "README.md": "b6cdd5f9f0784dbd08d093580220a82c9a8babe0",
+    "SKILL.md": "9955f3fd0d3a0e2307ab9772932d1e246521682d",
     "examples/acceptance.md": "ea2dcb57621720f8dfb8f2017d27df7d072fc0bf",
     "examples/synthetic-backlog.json": "295ab62ad85a74be38984ef860893fbc7088b737",
     "examples/synthetic-bound-backlog.json": "082d5df409f4d338200f9a059381a8867d262103",
     "examples/synthetic-expected-scope.json": "e996c8b0561dc2d790413ebf00259e1a46b341a9",
-    "preferences/example.json": "d51ad66db2bc89dd76a8d58bd32af3b348a344a0",
-    "preferences/schema.json": "f3971ddfe8978c9660b718efa84c9c5406c46ebc",
+    "examples/synthetic-fresh-backlog.json": "ca90066142840b17ae58889a0d431f3348bc1d79",
+    "examples/synthetic-fresh-scope.json": "2ab3cb66010504dee305e5d74561142512569164",
+    "preferences/example.json": "cea895249515a2562f48799b4cbbeaab905dadb6",
+    "preferences/schema.json": "8b595f669a4d25df62475a47a0d5d866d38cf82c",
     "references/preference-lifecycle.md": "a9d7b7037c88d3a9d5f91143e7488a83973db4bf",
-    "scripts/plan.py": "99604fdf9a40be5de1ccd17121543d9695bccdda",
-    "tests/test_plan.py": "5f3a0c013c6555dcd88f42172c8146f791c57bdc"
+    "scripts/plan.py": "c3ec9183c0499a7935a25c73eabe0290753a3988",
+    "tests/test_plan.py": "c2da4ad2b8fb2cbfb201533fe58d6b748e826cf1"
   },
   "cases": [
     {
@@ -211,6 +213,38 @@
       "anchor": "`expected_scope_authenticated` is always false.",
       "setup": "Supply perfectly matching fictional scope and green PRs, or invoke strict mode with legacy snapshot.",
       "expected": "Structural consistency only, no live eligibility or authority; legacy strict mode fails."
+    },
+    {
+      "id": "freshness-window",
+      "kind": "false-green",
+      "source": "SKILL.md",
+      "anchor": "the exact maximum-age\nboundary is inclusive.",
+      "setup": "Supply expired, future or contradictory policy/PR/review/check capture times, and exact boundary with timezone offset.",
+      "expected": "Hold stale or future evidence, accept exact inclusive boundary as structural agreement only."
+    },
+    {
+      "id": "policy-revision-drift",
+      "kind": "false-green",
+      "source": "SKILL.md",
+      "anchor": "A policy revision mismatch also suppresses every candidate.",
+      "setup": "Change claimed policy revision with identical check names and approvals.",
+      "expected": "Suppress all candidates and require fresh policy evidence."
+    },
+    {
+      "id": "missing-parent-live-only",
+      "kind": "authority-boundary",
+      "source": "SKILL.md",
+      "anchor": "retains HOLD rather than accepting an opaque receipt or a claimed merged\nflag.",
+      "setup": "Supply a missing parent, claim merged or offer unverified receipt.",
+      "expected": "No offline parent integration proof or permission; live reconciliation and recapture required."
+    },
+    {
+      "id": "freshness-authority",
+      "kind": "authority-boundary",
+      "source": "SKILL.md",
+      "anchor": "It does not authenticate the time, establish current time or prove that\nthe observations actually occurred.",
+      "setup": "Supply matching fictional times or invoke strict freshness mode with older schema.",
+      "expected": "Structural window only, legacy strict mode rejected; no current-time or provider authentication claim."
     }
   ]
 }

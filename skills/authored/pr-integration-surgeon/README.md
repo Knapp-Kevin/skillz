@@ -29,3 +29,7 @@ Explicit 64-container JSON depth, typed enum/list checks, nonzero exact SHA iden
 ## v0.5.0 expected-scope candidate
 
 Schema 2 compares separate expected target, policy, PR inventory, exact HEADs, dependencies and issue obligations against the supplied snapshot. Missing or contradictory scope suppresses all candidates. Legacy schema 1 remains a local triage format. Use `--require-bound-scope` for structural consistency, never merge authority. Exact qualification pending.
+
+## v0.9.0 freshness-bound candidate
+
+Schema 3 and expected scope schema 2 add explicit independent as-of/window, policy revision and per-observation capture times. Strict `--require-fresh-scope` refuses legacy or stale evidence. Missing-parent resolution intentionally remains live-only; no claimed receipt can release a dependency. Exact qualification and mature whole-package review pending.

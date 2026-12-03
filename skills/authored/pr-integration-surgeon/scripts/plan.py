@@ -19,6 +19,7 @@ MAX_JSON_DEPTH = 64
 MAX_OVERLAP_PEERS = 16
 MAX_OVERLAP_PATHS = 8
 MAX_NUMBER = 1_000_000_000
+MAX_FRESHNESS_SECONDS = 86_400
 SHA = re.compile(r"^[0-9a-f]{40}$")
 LABEL = re.compile(r"^[A-Za-z0-9_.:/-]{1,128}$")
 PATH = re.compile(r"^[A-Za-z0-9_.@+ -][A-Za-z0-9_.@+ /-]{0,255}$")
@@ -75,6 +76,7 @@ def timestamp(value):
         raise Hold("invalid observed_at") from exc
     need(parsed.tzinfo is not None and parsed.utcoffset() is not None,
          "observed_at requires timezone")
+    return parsed
 
 
 def unique(seq, limit, label, item_type):
@@ -152,9 +154,15 @@ def required_check_keys(checks):
     return required
 
 
-def policy_requirements(policy, observed=False):
+def policy_requirements(policy, observed=False, fresh=False):
     fields(policy, ("merge_queue", "review_required", "required_checks") +
-           (("observed_complete",) if observed else ()), label="policy")
+           (("observed_complete",) if observed else ()) +
+           (("revision_id",) if fresh else ()) +
+           (("captured_at",) if fresh and observed else ()), label="policy")
+    if fresh:
+        safe_label(policy["revision_id"], "policy revision")
+        if observed:
+            timestamp(policy["captured_at"])
     if observed:
         need(type(policy["observed_complete"]) is bool, "nonboolean policy completeness")
     need(isinstance(policy["merge_queue"], str) and policy["merge_queue"] in QUEUE,
@@ -163,15 +171,21 @@ def policy_requirements(policy, observed=False):
     return required_check_keys(policy["required_checks"])
 
 
-def expected_scope(contract):
+def expected_scope(contract, fresh=False):
     fields(contract, ("schema_version", "repository", "base_branch", "base_sha",
-                      "policy", "prs"), label="expected scope")
-    need(type(contract["schema_version"]) is int and contract["schema_version"] == 1,
+                      "policy", "prs") +
+           (("as_of", "max_age_seconds") if fresh else ()), label="expected scope")
+    need(type(contract["schema_version"]) is int and contract["schema_version"] == (2 if fresh else 1),
          "unsupported expected scope schema")
+    if fresh:
+        timestamp(contract["as_of"])
+        need(type(contract["max_age_seconds"]) is int and
+             0 < contract["max_age_seconds"] <= MAX_FRESHNESS_SECONDS,
+             "invalid freshness window")
     safe_label(contract["repository"], "expected repository")
     safe_label(contract["base_branch"], "expected base branch")
     sha(contract["base_sha"], "expected base SHA")
-    required = policy_requirements(contract["policy"])
+    required = policy_requirements(contract["policy"], fresh=fresh)
     need(contract["policy"]["merge_queue"] != "unknown", "expected queue policy unknown")
     prs = contract["prs"]
     need(isinstance(prs, list) and len(prs) <= MAX_PRS, "invalid expected PR inventory")
@@ -195,15 +209,16 @@ def expected_scope(contract):
 def parse(data):
     fields(data, ("schema_version", "repository", "observed_at", "base_branch",
                   "base_sha", "policy", "prs"), label="snapshot")
-    need(type(data["schema_version"]) is int and data["schema_version"] in (1, 2),
+    need(type(data["schema_version"]) is int and data["schema_version"] in (1, 2, 3),
          "unsupported snapshot schema")
-    v2 = data["schema_version"] == 2
+    v2 = data["schema_version"] >= 2
+    fresh = data["schema_version"] == 3
     safe_label(data["repository"], "repository")
     safe_label(data["base_branch"], "base branch")
     timestamp(data["observed_at"])
     sha(data["base_sha"], "base SHA")
     policy = data["policy"]
-    required = policy_requirements(policy, observed=True)
+    required = policy_requirements(policy, observed=True, fresh=fresh)
     prs = data["prs"]
     need(isinstance(prs, list) and len(prs) <= MAX_PRS, "too many PRs")
     by_num = {}
@@ -211,7 +226,10 @@ def parse(data):
         fields(pr, ("number", "head_sha", "base_sha", "draft", "mergeability",
                     "review", "checks", "depends_on", "touched_paths",
                     "paths_complete", "issue_refs") +
-               (("base_repository", "base_branch") if v2 else ()), label="PR")
+               (("base_repository", "base_branch") if v2 else ()) +
+               (("captured_at",) if fresh else ()), label="PR")
+        if fresh:
+            timestamp(pr["captured_at"])
         n = pr["number"]
         need(type(n) is int and n > 0 and n <= MAX_NUMBER, "invalid PR number")
         need(n not in by_num, "duplicate PR number")
@@ -223,7 +241,10 @@ def parse(data):
         need(type(pr["draft"]) is bool, "nonboolean draft")
         need(isinstance(pr["mergeability"], str) and pr["mergeability"] in MERGEABILITY, "invalid mergeability")
         review = pr["review"]
-        fields(review, ("state", "head_sha"), label="review")
+        fields(review, ("state", "head_sha") + (("captured_at",) if fresh else ()),
+               label="review")
+        if fresh:
+            timestamp(review["captured_at"])
         need(isinstance(review["state"], str) and review["state"] in REVIEW, "invalid review state")
         need(review["head_sha"] is None or isinstance(review["head_sha"], str),
              "invalid review SHA")
@@ -233,7 +254,10 @@ def parse(data):
              "unbounded/invalid check list")
         seen = set()
         for check in pr["checks"]:
-            fields(check, ("name", "app", "state", "head_sha"), label="check")
+            fields(check, ("name", "app", "state", "head_sha") +
+                   (("captured_at",) if fresh else ()), label="check")
+            if fresh:
+                timestamp(check["captured_at"])
             pair = (check_name(check["name"]),
                     safe_label(check["app"], "check app"))
             need(pair not in seen, "duplicate check identity in PR " + str(n))
@@ -276,18 +300,50 @@ def topological(by_num):
     return order
 
 
+def freshness_holds(data, contract, by_num):
+    """Evaluate asserted capture times, not event creation times or live clock."""
+    as_of = timestamp(contract["as_of"])
+    observed = timestamp(data["observed_at"])
+    limit = contract["max_age_seconds"]
+    holds = []
+
+    def check(value, label, latest):
+        captured = timestamp(value)
+        if captured > as_of or captured > latest:
+            holds.append("EVIDENCE_CAPTURE_AFTER_BOUNDARY:" + label)
+        elif (as_of - captured).total_seconds() > limit:
+            holds.append("EVIDENCE_CAPTURE_EXPIRED:" + label)
+
+    check(data["observed_at"], "snapshot", as_of)
+    check(data["policy"]["captured_at"], "policy", observed)
+    for n, pr in sorted(by_num.items()):
+        prefix = "PR#" + str(n)
+        check(pr["captured_at"], prefix, observed)
+        latest = min(observed, timestamp(pr["captured_at"]))
+        check(pr["review"]["captured_at"], prefix + ":review", latest)
+        for item in pr["checks"]:
+            check(item["captured_at"], prefix + ":check:" + item["name"] + "@" + item["app"], latest)
+    return sorted(set(holds))
+
+
 def plan(data, contract=None):
     policy, required, by_num = parse(data)
-    v2 = data["schema_version"] == 2
+    v2 = data["schema_version"] >= 2
+    fresh = data["schema_version"] == 3
     need(v2 or contract is None, "legacy snapshot cannot bind expected scope")
     scope_holds = []
     scope_blockers = []
+    capture_holds = []
     expected_by_num = {}
     review_required = policy["review_required"]
     if v2 and contract is None:
         scope_holds.append("EXPECTED_SCOPE_MISSING")
     if contract is not None:
-        expected_required, expected_by_num = expected_scope(contract)
+        expected_required, expected_by_num = expected_scope(contract, fresh=fresh)
+        if fresh:
+            capture_holds = freshness_holds(data, contract, by_num)
+            if policy["revision_id"] != contract["policy"]["revision_id"]:
+                scope_blockers.append("POLICY_REVISION_DIFFERS_FROM_EXPECTED_SCOPE")
         for name in ("repository", "base_branch", "base_sha"):
             if data[name] != contract[name]:
                 scope_blockers.append("EXPECTED_SCOPE_DIFFERS:" + name)
@@ -320,6 +376,7 @@ def plan(data, contract=None):
     # A contradictory or incomplete scope invalidates the whole candidate
     # ordering; retain individual diagnostics, but do not rank a subset.
     scope_bound = bool(v2 and contract is not None and not scope_blockers and not scope_holds)
+    fresh_bound = bool(fresh and scope_bound and not capture_holds)
     order = topological(by_num)
     rows = []
     candidate_numbers = []
@@ -335,6 +392,8 @@ def plan(data, contract=None):
             holds.append("EXPECTED_SCOPE_CONTRADICTORY")
         if scope_holds:
             holds.append("EXPECTED_SCOPE_INCOMPLETE")
+        if capture_holds:
+            holds.append("CAPTURE_WINDOW_NOT_SATISFIED")
         if not policy["observed_complete"]:
             holds.append("BRANCH_POLICY_NOT_COMPLETELY_OBSERVED")
         if policy["merge_queue"] == "unknown":
@@ -421,6 +480,12 @@ def plan(data, contract=None):
     return {"schema_version": data["schema_version"], "status": "STATIC_INTEGRATION_PLAN_ONLY",
             "expected_scope_bound": scope_bound,
             "expected_scope_authenticated": False,
+            "capture_window_bound": fresh_bound,
+            "capture_times_authenticated": False,
+            "capture_window_holds": capture_holds,
+            "claimed_as_of": contract["as_of"] if fresh and contract is not None else None,
+            "claimed_max_age_seconds": contract["max_age_seconds"] if fresh and contract is not None else None,
+            "parent_integration_independently_verified": False,
             "scope_blockers": sorted(scope_blockers),
             "scope_holds": sorted(scope_holds),
             "missing_expected_prs": sorted(set(expected_by_num) - set(by_num)),
@@ -449,6 +514,7 @@ def main():
     parser.add_argument("--require-candidate", action="store_true")
     parser.add_argument("--expected-scope", help="Separate expected scope JSON")
     parser.add_argument("--require-bound-scope", action="store_true")
+    parser.add_argument("--require-fresh-scope", action="store_true")
     args = parser.parse_args()
     try:
         contract = read_json(args.expected_scope) if args.expected_scope else None
@@ -456,6 +522,8 @@ def main():
             raise Hold("invalid expected scope")
         output = plan(read_json(args.input), contract)
         print(json.dumps(output, sort_keys=True, indent=2))
+        if args.require_fresh_scope and not output["capture_window_bound"]:
+            return 3
         if args.require_bound_scope and not output["expected_scope_bound"]:
             return 3
         return (3 if args.require_candidate and output["first_recheck_candidate"] is None else 0)

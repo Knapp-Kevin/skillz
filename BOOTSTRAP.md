@@ -2,7 +2,7 @@
 
 You do not need to understand skills, write code, clone repositories, or browse hundreds of files.
 
-**Give your AI the GitHub link to this repository. That is enough to start discovery, not permission to install or execute anything.** See the [consumer discovery and installation contract](docs/consumer-discovery-and-installation.md).
+**Give your AI the GitHub link to this repository. That is enough to start discovery, not permission to install or execute anything.** See the [consumer discovery and installation contract](docs/consumer-discovery-and-installation.md) and [full-corpus discovery contract](docs/discovery/full-corpus-search-contract.md). Search all relevant evaluated authored and external identities and wider indexed sources before ranking; the authored download shelf is not the discovery universe.
 
 `skillz` is entirely passive for normal users **and repository maintenance**. The host agent reads the repository, reasons over legitimately available context, and creates or hands off a fitted skill system using capabilities it already has.
 

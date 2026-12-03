@@ -4,6 +4,8 @@ Use this as a **starting point** when an authorized maintainer adds or revises a
 
 **First-party destination:** place complete new packages only under `skills/authored/<slug>/`, record source/license/complete tree and governed review links, and keep legacy or rights-uncertain files outside the authored collection until independently rebuilt. This template is not authority to move-and-relabel another author's text. See [the 2026-11-18 historical-origin migration audit](reviews/2026-11-18-frostwulf-replacement-equivalence-and-retirement-gates.md).
 
+**Required maintainer sequence:** follow the [canonical authored release lifecycle](authored-skill-release-lifecycle.md) and its exact-version issue receipt. This template is not an independent qualification or publication procedure.
+
 ## Deterministic build after the real skill is authored
 
 For original-content candidates, the optional

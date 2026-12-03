@@ -308,8 +308,8 @@
       "license_verified_at": "2026-11-18",
       "provenance_path": "registry/skills/local-skills/claim-evidence-adjudicator.yaml",
       "verification_path": "registry/verification/local-skills/claim-evidence-adjudicator.yaml",
-      "skill_blob_sha": "a5ee57537139043fef24dbedfa6011d3be0ff241",
-      "package_tree_sha": "78fe6a5a5739613ba45794627a2800d073a0655f",
+      "skill_blob_sha": "758b3c20cf448a235408f00e50e6856b632577e5",
+      "package_tree_sha": "ad2a2224df7f1a213a579a50b42b75250d9500f7",
       "package_file_count": 9,
       "review_status": "needs-re-review",
       "review_score": "NOT_ASSESSED_UPDATED_SOURCE",
@@ -318,14 +318,14 @@
       "publication_status": "reference-only-not-production-qualified",
       "rights_note": "Independently drafted text and original synthetic examples. Legacy comparator: skills/fact-check/SKILL.md; its underlying authorship and rights are not proven. Seven-word overlap absent in compared source pairs, not a copyright determination.",
       "source_pr": "https://github.com/Knapp-Kevin/skillz/pull/736",
-      "package_version": "1.2.1",
+      "package_version": "1.2.2",
       "capability_paths": [
         "research/fact-checking"
       ],
       "capability_mapping_ref": "registry/discovery/frostwulf-independent-four-capability-routing-20261118.json",
       "previous_reviewed_skill_blob_sha": "524507190260732cb28ac40ad0865672de5c2980",
       "previous_reviewed_package_tree_sha": "4f1576d8c8170e1b14f97e761a2dcfd4a8bcd0c4",
-      "review_note": "Consumer adaptation and optional outcome feedback source update (#1033); exact new package requires review; behavioral validation NOT_RUN. Prior static and executable evidence retains its historical source identity. No production, host persistence or professional validation claim."
+      "review_note": "Independent ACCEPT_SCOPE for exact v1.2.2 stable portable reference (https://github.com/Knapp-Kevin/skillz/issues/1084#issuecomment-7394200640); 58/58 independently and hosted, 18 oracle scenarios zero mismatches, 7/8 targeted mutations caught, 16 schema negatives rejected and real-tree positive accepted, 25 source-plan cases across 10 assessed hosts and static readiness 10/10. Three LOW nonblocking advisories retained in candidate review; no rubric promotion or native validation. Distribution pending."
     },
     {
       "id": "research-methods-appraiser",
@@ -1231,21 +1231,21 @@
       "license_verified_at": "2026-11-22",
       "provenance_path": "registry/skills/local-skills/pr-integration-surgeon.yaml",
       "verification_path": "registry/verification/local-skills/pr-integration-surgeon.yaml",
-      "skill_blob_sha": "95dc228001d91d2eabe7ae88d4b9a143e63734db",
-      "package_tree_sha": "4f0a3bc41c4cc8f30fa1d9b64d75657a08bda734",
-      "package_file_count": 12,
+      "skill_blob_sha": "9955f3fd0d3a0e2307ab9772932d1e246521682d",
+      "package_tree_sha": "23c0517a6ae084c7c20d702ccd9cb68c4011a3e5",
+      "package_file_count": 14,
       "review_status": "needs-re-review",
       "review_score": "NOT_ASSESSED_UPDATED_SOURCE",
       "behavioral_validation": "not-run",
       "host_authority": "read-only by default; caller-supplied sanitized local snapshot, no network or merge; mutations only through independent current GitHub authorization and actual checks",
       "publication_status": "reference-only-not-production-qualified",
       "rights_note": "Original MIT package; external GitHub API docs used as factual provider context, not copied instructions. No private GitHub data, credentials or real customer source.",
-      "package_version": "0.5.0",
+      "package_version": "0.9.0",
       "capability_paths": [
         "software-engineering/maintenance",
         "cloud-devops/ci-cd"
       ],
-      "review_note": "v0.5.0 expected-scope candidate #1082: independent expected repository/base/policy/PR inventory and obligations, exact per-PR target, required check union, strict scope gate. v0.3.0 historical 64/64 exact tests; successor qualification pending; native outcomes NOT_RUN."
+      "review_note": "v0.9.0 mature candidate #1082: expected scope, policy revision and time-bound observations; missing parent live-only. v0.5.0 exact 83/83, integrated gates passed; mature qualification pending; native outcomes NOT_RUN."
     },
     {
       "id": "release-evidence-reconciler",
@@ -1473,6 +1473,39 @@
       "review_note": "Stable reference contract candidate; independent frozen-tree ACCEPT_SCOPE, no high/medium findings, two advisory notes dispositioned. Exact successor checks and review pending; no native, paired or professional validation or promotion. https://github.com/Knapp-Kevin/skillz/issues/1050#issuecomment-7365295283",
       "previous_reviewed_skill_blob_sha": "d0a0e7b0d74f485cb232d2726fe22d697f2e6f7b",
       "previous_reviewed_package_tree_sha": "90186e5a61040cc6630a946e3c1257c7784308cf"
+    },
+    {
+      "id": "technical-competency-calibration",
+      "display_name": "AI & Technical Competency Calibration",
+      "source_class": "first-party-authored",
+      "origin_issue": "https://github.com/Knapp-Kevin/skillz/issues/1086",
+      "package_path": "skills/authored/technical-competency-calibration",
+      "entrypoint": "skills/authored/technical-competency-calibration/SKILL.md",
+      "source_repository": "https://github.com/Knapp-Kevin/skillz",
+      "license_spdx": "MIT",
+      "license_file": "skills/authored/technical-competency-calibration/LICENSE",
+      "license_inheritance": "Original independently authored instructions and fictional probes; bundled MIT license.",
+      "copyright_holder": "Kevin Knapp",
+      "license_verified_at": "2026-12-03",
+      "provenance_path": "registry/skills/local-skills/technical-competency-calibration.yaml",
+      "verification_path": "registry/verification/local-skills/technical-competency-calibration.yaml",
+      "skill_blob_sha": "647e46fcc8019a53386a34e6e685baa1ffa19e26",
+      "package_tree_sha": "49a65f6f8e47f31165a1c3908451f54e542ee01d",
+      "package_file_count": 11,
+      "review_status": "needs-re-review",
+      "review_score": "NOT_ASSESSED_NUMERIC_RUBRIC",
+      "behavioral_validation": "not-run",
+      "host_authority": "read-only; separately authorized optional user-local preference mutation",
+      "publication_status": "reference-only-not-production-qualified",
+      "rights_note": "Original authored portable skill; no third-party question bank copied; no psychometric or corpus-wide novelty claim.",
+      "package_version": "1.0.0",
+      "capability_paths": [
+        "agent-mcp-development/evaluation",
+        "education/assessment",
+        "education/tutoring"
+      ],
+      "capability_mapping_ref": "docs/reviews/2026-12-03-technical-competency-calibration-v100-admission.md",
+      "review_note": "Independent exact v1.0.0 ACCEPT_SCOPE for stable portable reference only: https://github.com/Knapp-Kevin/skillz/issues/1086#issuecomment-7393238999. Original checker 10/10 assessed ready, 2 unassessed; final tests 9/9. No canonical numeric rubric promotion or native effectiveness claim. Current checker successor changes only an unrelated skill fingerprint; fresh integration checks required."
     }
   ]
 }

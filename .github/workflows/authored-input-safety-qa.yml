@@ -4,6 +4,7 @@ on:
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
     paths:
+      - 'skills/authored/claim-evidence-adjudicator/**'
       - 'skills/authored/source-debt-triage/**'
       - 'skills/authored/skill-trial-evidence-auditor/**'
       - 'skills/authored/reference-integrity-auditor/**'
@@ -35,6 +36,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          python3 -B -m unittest discover -s skills/authored/claim-evidence-adjudicator/tests -p 'test_*.py' -v
           python3 -B -m unittest discover -s skills/authored/source-debt-triage/examples -p 'test_*.py' -v
           python3 -B -m unittest discover -s skills/authored/skill-trial-evidence-auditor/tests -p 'test_*.py' -v
           python3 -B -m unittest discover -s skills/authored/reference-integrity-auditor/tests -p 'test_*.py' -v

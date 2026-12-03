@@ -579,6 +579,145 @@ class IntegrationTest(unittest.TestCase):
         self.assertTrue(r["expected_scope_bound"])
         self.assertIsNone(r["first_recheck_candidate"])
 
+    def fresh_fixture(self):
+        return (mod.read_json(ROOT / "examples" / "synthetic-fresh-backlog.json"),
+                mod.read_json(ROOT / "examples" / "synthetic-fresh-scope.json"))
+
+    def test_v3_fresh_scope_positive_never_authenticates(self):
+        d, c = self.fresh_fixture()
+        r = mod.plan(d, c)
+        self.assertTrue(r["expected_scope_bound"])
+        self.assertTrue(r["capture_window_bound"])
+        self.assertEqual(r["capture_window_holds"], [])
+        self.assertEqual(r["first_recheck_candidate"], 101)
+        for key in ("capture_times_authenticated", "expected_scope_authenticated",
+                    "parent_integration_independently_verified", "live_provider_verified",
+                    "actual_merge_eligibility_verified", "merge_performed", "issues_closed"):
+            self.assertFalse(r[key])
+
+    def test_v3_expired_snapshot_suppresses_all_candidates(self):
+        d, c = self.fresh_fixture()
+        c["as_of"] = "2026-11-22T21:03:00Z"
+        r = mod.plan(d, c)
+        self.assertIn("EVIDENCE_CAPTURE_EXPIRED:snapshot", r["capture_window_holds"])
+        self.assertTrue(r["expected_scope_bound"])
+        self.assertFalse(r["capture_window_bound"])
+        self.assertIsNone(r["first_recheck_candidate"])
+
+    def test_v3_exact_age_boundary_and_timezone_equivalence(self):
+        d, c = self.fresh_fixture()
+        c["as_of"] = "2026-11-22T16:01:30-05:00"
+        r = mod.plan(d, c)
+        self.assertTrue(r["capture_window_bound"])
+        c["as_of"] = "2026-11-22T21:01:30.001Z"
+        r = mod.plan(d, c)
+        self.assertIn("EVIDENCE_CAPTURE_EXPIRED:policy", r["capture_window_holds"])
+        self.assertFalse(r["capture_window_bound"])
+
+    def test_v3_future_snapshot_or_later_component_holds(self):
+        d, c = self.fresh_fixture()
+        d["observed_at"] = "2026-11-22T21:01:01Z"
+        r = mod.plan(d, c)
+        self.assertIn("EVIDENCE_CAPTURE_AFTER_BOUNDARY:snapshot", r["capture_window_holds"])
+        d, c = self.fresh_fixture()
+        d["policy"]["captured_at"] = "2026-11-22T21:00:01Z"
+        r = mod.plan(d, c)
+        self.assertIn("EVIDENCE_CAPTURE_AFTER_BOUNDARY:policy", r["capture_window_holds"])
+        self.assertIsNone(r["first_recheck_candidate"])
+
+    def test_v3_stale_policy_pr_review_and_check_captures_hold(self):
+        for field, expected in (("policy", "policy"), ("pr", "PR#101"),
+                                ("review", "PR#101:review"), ("check", "PR#101:check:unit@actions")):
+            with self.subTest(field=field):
+                d, c = self.fresh_fixture()
+                target = {"policy": d["policy"], "pr": d["prs"][0],
+                          "review": d["prs"][0]["review"], "check": d["prs"][0]["checks"][0]}[field]
+                target["captured_at"] = "2026-11-22T20:58:59Z"
+                r = mod.plan(d, c)
+                self.assertIn("EVIDENCE_CAPTURE_EXPIRED:" + expected, r["capture_window_holds"])
+                self.assertFalse(r["capture_window_bound"])
+                self.assertIsNone(r["first_recheck_candidate"])
+
+    def test_v3_review_or_check_capture_after_pr_capture_holds(self):
+        for field, expected in (("review", "review"), ("check", "check:unit@actions")):
+            with self.subTest(field=field):
+                d, c = self.fresh_fixture()
+                pr = d["prs"][0]
+                target = pr["review"] if field == "review" else pr["checks"][0]
+                target["captured_at"] = "2026-11-22T20:59:31Z"
+                r = mod.plan(d, c)
+                self.assertIn("EVIDENCE_CAPTURE_AFTER_BOUNDARY:PR#101:" + expected,
+                              r["capture_window_holds"])
+                self.assertFalse(r["capture_window_bound"])
+
+    def test_v3_policy_revision_drift_holds_scope(self):
+        d, c = self.fresh_fixture()
+        d["policy"]["revision_id"] = "other-revision"
+        r = mod.plan(d, c)
+        self.assertIn("POLICY_REVISION_DIFFERS_FROM_EXPECTED_SCOPE", r["scope_blockers"])
+        self.assertFalse(r["capture_window_bound"])
+        self.assertIsNone(r["first_recheck_candidate"])
+
+    def test_v3_invalid_window_or_naive_timestamp_refused(self):
+        for value in (0, -1, True, 1.5, mod.MAX_FRESHNESS_SECONDS + 1, "120"):
+            with self.subTest(value=value):
+                d, c = self.fresh_fixture()
+                c["max_age_seconds"] = value
+                with self.assertRaisesRegex(mod.Hold, "invalid freshness window"):
+                    mod.plan(d, c)
+        d, c = self.fresh_fixture()
+        c["as_of"] = "2026-11-22T21:01:00"
+        with self.assertRaisesRegex(mod.Hold, "requires timezone"):
+            mod.plan(d, c)
+
+    def test_v3_missing_capture_fields_or_malformed_scope_refused(self):
+        d, c = self.fresh_fixture()
+        del d["prs"][0]["review"]["captured_at"]
+        with self.assertRaisesRegex(mod.Hold, "missing required fields"):
+            mod.plan(d, c)
+        d, c = self.fresh_fixture()
+        c["schema_version"] = 1
+        with self.assertRaisesRegex(mod.Hold, "unsupported expected scope schema"):
+            mod.plan(d, c)
+
+    def test_v3_absent_contract_cannot_be_fresh(self):
+        d, _ = self.fresh_fixture()
+        r = mod.plan(d)
+        self.assertFalse(r["capture_window_bound"])
+        self.assertIsNone(r["first_recheck_candidate"])
+
+    def test_v3_missing_parent_never_resolved_by_matching_fresh_scope(self):
+        d, c = self.fresh_fixture()
+        d["prs"][0]["depends_on"] = c["prs"][0]["depends_on"] = [999]
+        r = mod.plan(d, c)
+        self.assertTrue(r["capture_window_bound"])
+        self.assertIsNone(r["first_recheck_candidate"])
+        self.assertIn("DEPENDENCY_NOT_IN_OPEN_SNAPSHOT_OR_PROVEN_MERGED:#999",
+                      r["prs"][0]["unverified_requirements"])
+        self.assertFalse(r["parent_integration_independently_verified"])
+        d["prs"][0]["parent_merged"] = True
+        with self.assertRaisesRegex(mod.Hold, "unexpected fields"):
+            mod.plan(d, c)
+
+    def test_v3_new_base_without_recapture_never_passes(self):
+        d, c = self.fresh_fixture()
+        d["base_sha"] = c["base_sha"] = C
+        r = mod.plan(d, c)
+        self.assertIn("PR_BASE_TARGET_DIFFERS:#101", r["scope_blockers"])
+        self.assertFalse(r["capture_window_bound"])
+
+    def test_v3_strict_mode_refuses_older_scope_and_accepts_fresh(self):
+        cases = (("synthetic-bound-backlog.json", "synthetic-expected-scope.json", 3),
+                 ("synthetic-fresh-backlog.json", "synthetic-fresh-scope.json", 0))
+        for snapshot, contract, expected in cases:
+            with self.subTest(snapshot=snapshot):
+                p = subprocess.run([sys.executable, str(SCRIPT), "--input",
+                                    str(ROOT / "examples" / snapshot), "--expected-scope",
+                                    str(ROOT / "examples" / contract), "--require-fresh-scope"],
+                                   capture_output=True, text=True)
+                self.assertEqual(p.returncode, expected, p.stderr)
+                self.assertEqual(json.loads(p.stdout)["capture_window_bound"], expected == 0)
+
     def test_normalized_fictional_fixture(self):
         fixture = mod.read_json(ROOT / "examples" / "synthetic-backlog.json")
         r = mod.plan(fixture)

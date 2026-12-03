@@ -1,0 +1,247 @@
+{
+  "schema_version": 3,
+  "repository": "fictional/example",
+  "observed_at": "2026-11-22T21:00:00Z",
+  "base_branch": "main",
+  "base_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "policy": {
+    "observed_complete": true,
+    "merge_queue": "none",
+    "review_required": true,
+    "required_checks": [
+      {
+        "name": "unit",
+        "app": "actions"
+      },
+      {
+        "name": "security",
+        "app": "security"
+      }
+    ],
+    "revision_id": "fictional-policy-revision-1",
+    "captured_at": "2026-11-22T20:59:30Z"
+  },
+  "prs": [
+    {
+      "number": 101,
+      "head_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "base_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "draft": false,
+      "mergeability": "clean",
+      "review": {
+        "state": "approved",
+        "head_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "captured_at": "2026-11-22T20:59:30Z"
+      },
+      "checks": [
+        {
+          "name": "unit",
+          "app": "actions",
+          "state": "success",
+          "head_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "captured_at": "2026-11-22T20:59:30Z"
+        },
+        {
+          "name": "security",
+          "app": "security",
+          "state": "success",
+          "head_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "captured_at": "2026-11-22T20:59:30Z"
+        }
+      ],
+      "depends_on": [],
+      "touched_paths": [
+        "src/core.py"
+      ],
+      "paths_complete": true,
+      "issue_refs": [
+        401
+      ],
+      "base_repository": "fictional/example",
+      "base_branch": "main",
+      "captured_at": "2026-11-22T20:59:30Z"
+    },
+    {
+      "number": 102,
+      "head_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "base_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "draft": false,
+      "mergeability": "clean",
+      "review": {
+        "state": "approved",
+        "head_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "captured_at": "2026-11-22T20:59:30Z"
+      },
+      "checks": [
+        {
+          "name": "unit",
+          "app": "actions",
+          "state": "success",
+          "head_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "captured_at": "2026-11-22T20:59:30Z"
+        },
+        {
+          "name": "security",
+          "app": "security",
+          "state": "success",
+          "head_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "captured_at": "2026-11-22T20:59:30Z"
+        }
+      ],
+      "depends_on": [
+        101
+      ],
+      "touched_paths": [
+        "src/core.py"
+      ],
+      "paths_complete": true,
+      "issue_refs": [
+        402
+      ],
+      "base_repository": "fictional/example",
+      "base_branch": "main",
+      "captured_at": "2026-11-22T20:59:30Z"
+    },
+    {
+      "number": 103,
+      "head_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "base_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "draft": true,
+      "mergeability": "clean",
+      "review": {
+        "state": "approved",
+        "head_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "captured_at": "2026-11-22T20:59:30Z"
+      },
+      "checks": [
+        {
+          "name": "unit",
+          "app": "actions",
+          "state": "success",
+          "head_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "captured_at": "2026-11-22T20:59:30Z"
+        },
+        {
+          "name": "security",
+          "app": "security",
+          "state": "success",
+          "head_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "captured_at": "2026-11-22T20:59:30Z"
+        }
+      ],
+      "depends_on": [],
+      "touched_paths": [
+        "src/component_103.py"
+      ],
+      "paths_complete": true,
+      "issue_refs": [
+        403
+      ],
+      "base_repository": "fictional/example",
+      "base_branch": "main",
+      "captured_at": "2026-11-22T20:59:30Z"
+    },
+    {
+      "number": 104,
+      "head_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "base_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "draft": false,
+      "mergeability": "conflicting",
+      "review": {
+        "state": "approved",
+        "head_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "captured_at": "2026-11-22T20:59:30Z"
+      },
+      "checks": [
+        {
+          "name": "unit",
+          "app": "actions",
+          "state": "success",
+          "head_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "captured_at": "2026-11-22T20:59:30Z"
+        },
+        {
+          "name": "security",
+          "app": "security",
+          "state": "success",
+          "head_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "captured_at": "2026-11-22T20:59:30Z"
+        }
+      ],
+      "depends_on": [],
+      "touched_paths": [
+        "src/component_104.py"
+      ],
+      "paths_complete": true,
+      "issue_refs": [
+        404
+      ],
+      "base_repository": "fictional/example",
+      "base_branch": "main",
+      "captured_at": "2026-11-22T20:59:30Z"
+    },
+    {
+      "number": 105,
+      "head_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "base_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "draft": false,
+      "mergeability": "clean",
+      "review": {
+        "state": "unknown",
+        "head_sha": null,
+        "captured_at": "2026-11-22T20:59:30Z"
+      },
+      "checks": [
+        {
+          "name": "unit",
+          "app": "actions",
+          "state": "success",
+          "head_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "captured_at": "2026-11-22T20:59:30Z"
+        },
+        {
+          "name": "security",
+          "app": "security",
+          "state": "success",
+          "head_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "captured_at": "2026-11-22T20:59:30Z"
+        }
+      ],
+      "depends_on": [],
+      "touched_paths": [
+        "src/component_105.py"
+      ],
+      "paths_complete": true,
+      "issue_refs": [
+        405
+      ],
+      "base_repository": "fictional/example",
+      "base_branch": "main",
+      "captured_at": "2026-11-22T20:59:30Z"
+    },
+    {
+      "number": 106,
+      "head_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "base_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "draft": false,
+      "mergeability": "clean",
+      "review": {
+        "state": "approved",
+        "head_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "captured_at": "2026-11-22T20:59:30Z"
+      },
+      "checks": [],
+      "depends_on": [],
+      "touched_paths": [
+        "src/component_106.py"
+      ],
+      "paths_complete": true,
+      "issue_refs": [
+        406
+      ],
+      "base_repository": "fictional/example",
+      "base_branch": "main",
+      "captured_at": "2026-11-22T20:59:30Z"
+    }
+  ]
+}

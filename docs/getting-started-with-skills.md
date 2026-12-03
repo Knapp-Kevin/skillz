@@ -12,7 +12,13 @@ surface (for example, GitHub Copilot in VS Code, not just "Claude model").
 5. Verify discovery. 6. Try a real task and verify its output.
 
 
+## Select the source before download
+
+If the user has not selected an exact package, search the [source-neutral discovery contract](discovery/full-corpus-search-contract.md), [capability directory](../registry/capability-directory.json) and [governed review index](../registry/governed-review-name-index.json), including both current source classes and relevant wider pinned lanes. Prefer fit, rights, exact evidence, safety and host support, not first-party status. For an external selection inspect the full exact upstream source and license/notices and establish reuse eligibility via the [consumer contract](consumer-discovery-and-installation.md). Obtain it from its authoritative pinned source, not authored releases; host packaging or upload requires its own evidence. Historical, held and rejected material is not install-approved.
+
 ## Download your skill
+
+The following source-pinned manifest procedure applies **only to a selected first-party authored Skillz package**. It is not an external discovery path.
 
 1. Open the [authored skills catalog](../skills/authored/README.md), choose a skill and identify your exact host from the installation sections below. The catalog ZIP is the canonical source archive, not necessarily an uploadable host variant.
 2. Open the [published download manifest](https://github.com/Knapp-Kevin/skillz/releases/latest/download/authored-download-manifest.json). Locate the skill slug, `source_commit`, exact package tree, and `hosts` entry for your target. A `PACKAGE_READY` entry specifies its `asset` and `sha256`; a HOLD, absent entry or null asset is not an installable host selection.

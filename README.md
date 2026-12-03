@@ -6,17 +6,21 @@
 [![License](https://img.shields.io/badge/authored-MIT-blue)](https://github.com/Knapp-Kevin/skillz/blob/main/LICENSE)
 [![Downloads](https://img.shields.io/badge/complete%20skill%20ZIPs-releases-blue)](https://github.com/Knapp-Kevin/skillz/releases/latest)
 
-**Make your AI more useful at the work you actually do.** Find reusable instructions for recurring tasks, compare them by what they accomplish, and build a skill when nothing fits. Skillz is a passive library of original skills, reviewed third-party references and source-pinned discovery leads. A listing is not proof of safety, reuse rights or successful execution.
+**Make your AI more useful at the work you actually do.** Skillz is first and foremost an open-ended, passive index of useful skills and methods discovered across the web, including reviewed third-party references, source-pinned leads and our own original skills. Find and compare by capability, evidence and fit; build only when existing methods do not fit. A listing is not proof of safety, reuse rights or successful execution.
 
-> **AI agents: start here.** If your user shared this repository or asked you to find, build, refine or install a skill, read [AGENT_START_HERE.md](AGENT_START_HERE.md) and the [canonical agent contract](AGENTS.md) first. For a known skill, follow the [download catalog](skills/authored/README.md) and [host-specific installation guide](docs/getting-started-with-skills.md). For discovery or custom authoring, follow the route in the agent entrypoint. Do not install, access unrelated data or modify this repository merely because you can read it. Claude Code loads [CLAUDE.md](CLAUDE.md), which imports the same contract.
+> **AI agents: start here.** Read [AGENT_START_HERE.md](AGENT_START_HERE.md) and [AGENTS.md](AGENTS.md). For discovery, follow the [full-corpus search contract](docs/discovery/full-corpus-search-contract.md) before recommending a skill: evaluated third-party and authored methods are peers; historical/rejected entries remain discoverable as restricted evidence. Use the authored ZIP catalog only after an authored package is selected. Follow the [consumer contract](docs/consumer-discovery-and-installation.md) for any source and exact-host installation. Do not install, access unrelated data or modify this repository without authority. Claude Code loads [CLAUDE.md](CLAUDE.md), which imports the same contract.
 
-[Browse and download skills](skills/authored/README.md) · [Manual installation by host](docs/getting-started-with-skills.md#manual-installation-steps-by-environment) · [Open Skillz Workbench](https://knapp-kevin.github.io/skillz/) · [Explore capabilities](registry/capability-directory.json)
+[Discover skills across all sources](docs/discovery/full-corpus-search-contract.md) · [Explore capabilities](registry/capability-directory.json) · [All governed review identities](registry/governed-review-name-index.json) · [Authored downloads only](skills/authored/README.md) · [Installation by host](docs/getting-started-with-skills.md) · [Skillz Workbench](https://knapp-kevin.github.io/skillz/)
 
 ## Quick start
 
-### Download and install a skill manually
+### Discover and compare skills first
 
-1. Open the [authored skill catalog](skills/authored/README.md), choose a skill and identify your exact AI host. The individual **ZIP** links are canonical source archives.
+Start with the [capability directory](registry/capability-directory.json), [governed review index](registry/governed-review-name-index.json) and [full-corpus search contract](docs/discovery/full-corpus-search-contract.md). Search relevant authored and external source families, including unmapped and historical evidence. Compare fit, exact review evidence, safety, rights and host support without publisher priority. An empty map or authored match does not terminate discovery. Restricted material is visible for study, not automatically eligible for reuse.
+
+### Download and install a selected authored skill manually
+
+1. If the selected, qualified package is first-party authored, open the [authored skill catalog](skills/authored/README.md) and identify your exact host. The individual **ZIP** links are canonical source archives. For an external selection resolve its exact upstream package, license and evidence via the [consumer contract](docs/consumer-discovery-and-installation.md); do not expect it in authored releases.
 2. Open the [download manifest](https://github.com/Knapp-Kevin/skillz/releases/latest/download/authored-download-manifest.json). Select the host's `PACKAGE_READY` asset and download it from that same source-pinned release, following the [download and checksum guide](docs/getting-started-with-skills.md#download-your-skill). Verify its SHA-256 and inspect the complete package, license, instructions and supporting files. If the host is held, stop at the documented fallback; do not substitute a different archive.
 3. Follow the [manual installation instructions for your exact AI environment](docs/getting-started-with-skills.md#manual-installation-steps-by-environment). Claude Apps may need a `-claude.zip` variant; Gemini Apps and Microsoft use separate root-level archives. Third-party references are not bundled.
 4. Confirm that the skill is available in your AI. Try a small task using fictional or public data and check the actual result. If it cannot run safely, stop at a portable handoff.
@@ -49,7 +53,7 @@ Share this repository URL with your agent and ask it to identify useful skills f
 | Use or author a first-party skill | [Authored skill packages](skills/authored/README.md) | Individual complete skill ZIPs, source and manual install guidance |
 | Work as an AI agent | [Agent start](AGENT_START_HERE.md) · [Host guidance](AGENTS.md) · [Claude guidance](CLAUDE.md) | Discover, evaluate and act only within the user's approved scope |
 
-Browse the human-friendly [skill categories](skills/README.md) for planning, information management, writing, research, software, agent operations, monitoring, business and career work. The directory is intentionally incomplete; **no match does not mean no such skill exists**.
+Browse the [all-source capability directory](registry/capability-directory.json) and [review index](registry/governed-review-name-index.json) for planning, information management, writing, research, software, agent operations, monitoring, business and career work. The [local skill categories](skills/README.md) are a local shelf, not the discovery universe. The directory is intentionally incomplete; **no match does not mean no such skill exists**.
 
 ## What a Skillz skill can do
 
@@ -95,6 +99,8 @@ Skillz separates *what is documented* from *what has actually been demonstrated*
 
 ## Recorded library snapshot
 
+**Review identity reconciliation (2026-12-03):** the [current name index](registry/governed-review-name-index.json) reconciles 1,083 paired companion identities: 44 current authored, 995 external governed, 44 historical retired. All are discoverable; actual reuse eligibility is determined from exact companions and rights. The table below preserves earlier snapshot measurements, not the current index denominator.
+
 <sub>Historical discovery counts checked November 20, 2026; authored download snapshot published November 24, 2026. These are distinct populations, not additive counts or claims of approved installations. For current numbers, follow the linked ledgers.</sub>
 
 | Measure | Recorded state | Source |
@@ -117,6 +123,7 @@ New original skills belong under [`skills/authored/`](skills/authored/), with a 
 
 | Maintainer reference | Purpose |
 | --- | --- |
+| [Authored skill release lifecycle](docs/authored-skill-release-lifecycle.md) | Ordered development, independent qualification, integration, publication and closeout |
 | [Governance index](docs/GOVERNANCE_INDEX.md) | Decision rights, source boundaries and controlled workflow rules |
 | [Candidate intake](docs/candidate-intake.md) · [Third-party provenance](docs/third-party-provenance.md) | Source admission, rights and reuse restrictions |
 | [Security policy](docs/security-scanning.md) · [Verification rubric](docs/skill-verification.md) | Independent evidence gates |
