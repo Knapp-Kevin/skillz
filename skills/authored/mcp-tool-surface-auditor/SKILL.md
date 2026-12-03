@@ -164,7 +164,7 @@ never persist it or mutate audit output. Do not load an overlay for this
 skill. A requested durable preference is NOT_SAVED. Verified mandatory
 policy is separate from preferences; conflict or missing authority means
 HOLD affected work. Do not migrate or resurrect historical overlays; handle
-authorized deletion through verified private storage and verify absence.
+authorized revocation or deletion through verified private storage and verify absence.
 No valid store means no read/write or claimed removal. Never export
 preferences, weaken safeguards or rewrite canonical instructions without
 authorized maintainer review and independent reproduction. Successful work

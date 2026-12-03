@@ -7,14 +7,14 @@ license_evidence_path: skills/authored/mcp-tool-surface-auditor/LICENSE
 copyright_holder: Kevin Knapp
 local_path: skills/authored/mcp-tool-surface-auditor/SKILL.md
 fingerprint_algorithm: git-blob-sha1
-content_blob_sha: 2f282298bab2d6e1e0b9ed9bc08698041f112236
-complete_package_tree_sha: 3904bfa9698809b494f00759f6eec910c61bd4c3
+content_blob_sha: 671ad20e1ea3270e42bb4aee74124ae6512c3cef
+complete_package_tree_sha: b0edca15e60a8e058520725269b20b51d3aa68be
 characterized_at: "2026-11-22"
 reviewed_at: "2026-12-03"
 verification_status: needs-re-review
 verification_basis: exact-v020-isolated-qualification-pending
-validation_status: not-run
-validation_note: "Isolated v0.2.0 qualification candidate #1097; 46 test methods (34 retained, 12 new), 24 normative source cases; exact execution and independent qualification pending. Stable admission and native outcomes NOT_RUN. Prior v0.1.0 test receipts are historical."
+validation_status: passed-offline-contract-tests
+validation_note: "Offline 46/46 passed on 6af825c1 (run 47228252689 job 144688159177); script, fixture and test bytes identical on successor. Revocation wording clarified; original 12 cases retained plus 24 new cases in existing canonical contract. Exact successor gate and independent review pending. No real MCP transport or host was inspected; native outcomes NOT_RUN."
 rubric: docs/skill-verification.md
 rubric_score: "NOT_ASSESSED_UPDATED_SOURCE"
 tags:
