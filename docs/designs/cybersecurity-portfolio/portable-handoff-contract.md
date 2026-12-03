@@ -26,7 +26,7 @@ For each package, inspect its existing local decision, input, output, authority 
 | C4 | Version-bound criterion-object finding | C5 verify specific reported technical condition | Static local contract reconciled at 18929497; nine readback predicates passed, helper/test unchanged; 49 planned cases NOT_RUN |
 | C5 | Condition-instance disposition and independent residual axes | C4 assess affected protection criterion | Static local contract reconciled at 0d864c9a; nine readback predicates passed, manual checklist unchanged; 58 planned cases NOT_RUN |
 | C6 | Dependency-obligation evidence | C2 assess achievable recovery, not infer from commitment | Static local contract reconciled at 3b5d6c31; nine readback predicates passed, helper/test unchanged; 50 planned cases NOT_RUN |
-| C7 | Scenario-specific decision/coordination readiness | C8 assess agent execution boundary | Pending individual conformance |
-| C8 | Workflow invariant/boundary evidence and effect scope | C7 review organizational decision readiness, not assume authority | Pending individual conformance; admission HOLD |
+| C7 | Scenario-specific decision/coordination readiness | C8 assess agent execution boundary | Static local contract reconciled at d4bec0fa; nine readback predicates passed, worksheets unchanged; 56 planned cases NOT_RUN |
+| C8 | Workflow invariant/boundary evidence and effect scope | C7 review organizational decision readiness, not assume authority | Static local contract reconciled at 2a079676; nine readback predicates passed, evidence lenses unchanged; 126 planned cases NOT_RUN; admission HOLD |
 
 All local conformance findings are author-side. Existing delivery gates, independent differentiation/originality review, native behavior and qualification remain outstanding. No merge or publication.
