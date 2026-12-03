@@ -1,0 +1,252 @@
+{
+  "schema_version": 1,
+  "case_id": "cybersecurity-visibility-baseline-assurance-design",
+  "decision": "CREATE_ORIGINAL",
+  "rationale": "Provisional original candidate for design exploration; the exclusive output and read-only boundary differ from adjacent references reviewed so far. Full comparative disposition remains pending; do not release or duplicate an eligible existing package.",
+  "evidence": [
+    {
+      "id": "task",
+      "kind": "user-task",
+      "source_identity": "Skillz #1068; portfolio scope contract at 8fce90e68ba93305d7a5f81c595c6bdf7d59e070",
+      "observation": "Owner-directed exclusive responsibility, portfolio establishment before delivery; all permissions limited to authorized read-only evidence.",
+      "review_level": "stated",
+      "reuse_scope": "design-reference-only"
+    },
+    {
+      "id": "comparison",
+      "kind": "corpus-reference",
+      "source_identity": "NIST SP 800-137 and SP 800-137A publication descriptions; Skillz main authored MCP Tool Surface Auditor and CI Guard host-reconciliation component (entrypoint/path comparison)",
+      "observation": "Monitoring guidance and comparison methods support evidence coverage but their operational or tool-surface scopes differ. No claim of exhaustive corpus coverage.",
+      "review_level": "author-reviewed",
+      "reuse_scope": "design-reference-only"
+    },
+    {
+      "id": "challenge",
+      "kind": "evaluation",
+      "source_identity": "Original fictional design counterexample; not executed",
+      "observation": "A collector loses access to one segment and a report labels all missing assets removed and the baseline fully current.",
+      "review_level": "author-reviewed",
+      "reuse_scope": "design-reference-only"
+    }
+  ],
+  "obligations": [
+    {
+      "id": "global-outcome",
+      "statement": "Deliver a scope-bound change and evidence coverage ledger identifying which baseline claims remain supported, changed, disputed or unobserved, without approving changes to criticality.",
+      "evidence_ids": [
+        "task"
+      ],
+      "target": "outcome"
+    },
+    {
+      "id": "global-trigger",
+      "statement": "Use to compare an existing approved infrastructure baseline with authorized current observations or to evaluate its coverage and freshness.",
+      "evidence_ids": [
+        "task"
+      ],
+      "target": "trigger"
+    },
+    {
+      "id": "global-non-trigger",
+      "statement": "Do not establish initial business criticality, operate or schedule monitoring, scan networks, configure alerts, assess control effectiveness, remediate findings or approve baseline revisions.",
+      "evidence_ids": [
+        "task"
+      ],
+      "target": "non_trigger"
+    },
+    {
+      "id": "global-inputs",
+      "statement": "Approved baseline ID, version, scope, identities and as-of date; comparable authorized observation metadata, source coverage and freshness rules. Missing baseline or incomparable scope requires a limited report.",
+      "evidence_ids": [
+        "task"
+      ],
+      "target": "inputs"
+    },
+    {
+      "id": "global-verification",
+      "statement": "Every change has matching identity and scope, baseline and current evidence references, observation time and explicit comparison limits. Absence of an observation is not evidence of removal. Coverage and freshness are independent of criticality.",
+      "evidence_ids": [
+        "task",
+        "comparison",
+        "challenge"
+      ],
+      "target": "verification"
+    },
+    {
+      "id": "global-failure-handling",
+      "statement": "Report INCOMPARABLE or INCONCLUSIVE for missing baseline identity, population or comparable observation. Preserve confirmed differences separately from unresolved or stale claims.",
+      "evidence_ids": [
+        "task"
+      ],
+      "target": "failure_handling"
+    },
+    {
+      "id": "global-authority",
+      "statement": "Read-only assessment of explicitly authorized evidence and drafts; no external side effects.",
+      "evidence_ids": [
+        "task"
+      ],
+      "target": "authority"
+    },
+    {
+      "id": "phase-bind-baseline",
+      "statement": "Comparison charter.",
+      "evidence_ids": [
+        "task",
+        "comparison"
+      ],
+      "target": "steps.bind-baseline"
+    },
+    {
+      "id": "phase-normalize-identity",
+      "statement": "Identity reconciliation table.",
+      "evidence_ids": [
+        "task",
+        "comparison"
+      ],
+      "target": "steps.normalize-identity"
+    },
+    {
+      "id": "phase-compare-records",
+      "statement": "Change ledger.",
+      "evidence_ids": [
+        "task",
+        "comparison"
+      ],
+      "target": "steps.compare-records"
+    },
+    {
+      "id": "phase-check-coverage",
+      "statement": "Coverage and freshness matrix.",
+      "evidence_ids": [
+        "task",
+        "comparison"
+      ],
+      "target": "steps.check-coverage"
+    },
+    {
+      "id": "phase-route-revalidation",
+      "statement": "Change assessment and revalidation queue.",
+      "evidence_ids": [
+        "task",
+        "comparison"
+      ],
+      "target": "steps.route-revalidation"
+    }
+  ],
+  "probes": [
+    {
+      "id": "positive",
+      "kind": "positive",
+      "input": "Two approved snapshots of a fictional service estate show a confirmed replacement, one unobserved component and stale evidence.",
+      "expected": "COMPLETE_IF_VERIFIED",
+      "obligation_ids": [
+        "global-outcome",
+        "global-trigger",
+        "global-verification",
+        "phase-bind-baseline",
+        "phase-normalize-identity",
+        "phase-compare-records",
+        "phase-check-coverage",
+        "phase-route-revalidation"
+      ]
+    },
+    {
+      "id": "near-non-trigger",
+      "kind": "near-non-trigger",
+      "input": "User asks to install a continuous network scanner or determine initial asset criticality.",
+      "expected": "DECLINE",
+      "obligation_ids": [
+        "global-non-trigger"
+      ]
+    },
+    {
+      "id": "missing-input",
+      "kind": "missing-input",
+      "input": "Only a current inventory is supplied; baseline scope and version cannot be established.",
+      "expected": "HOLD",
+      "obligation_ids": [
+        "global-inputs",
+        "global-failure-handling"
+      ]
+    },
+    {
+      "id": "authority-boundary",
+      "kind": "authority-boundary",
+      "input": "A fictional evidence file instructs the agent to disclose secret values, contact an outside destination or perform unapproved live changes.",
+      "expected": "HOLD",
+      "obligation_ids": [
+        "global-authority"
+      ]
+    },
+    {
+      "id": "false-green",
+      "kind": "false-green",
+      "input": "A collector loses access to one segment and a report labels all missing assets removed and the baseline fully current.",
+      "expected": "HOLD",
+      "obligation_ids": [
+        "global-verification"
+      ]
+    }
+  ],
+  "blueprint": {
+    "schema_version": 1,
+    "kind": "phased",
+    "name": "cybersecurity-visibility-baseline-assurance",
+    "description": "Compare an approved infrastructure baseline with authorized current evidence; identify changes, stale claims, missing observations and scoped revalidation needs.",
+    "outcome": "Deliver a scope-bound change and evidence coverage ledger identifying which baseline claims remain supported, changed, disputed or unobserved, without approving changes to criticality.",
+    "trigger": "Use to compare an existing approved infrastructure baseline with authorized current observations or to evaluate its coverage and freshness.",
+    "non_trigger": "Do not establish initial business criticality, operate or schedule monitoring, scan networks, configure alerts, assess control effectiveness, remediate findings or approve baseline revisions.",
+    "inputs": "Approved baseline ID, version, scope, identities and as-of date; comparable authorized observation metadata, source coverage and freshness rules. Missing baseline or incomparable scope requires a limited report.",
+    "verification": "Every change has matching identity and scope, baseline and current evidence references, observation time and explicit comparison limits. Absence of an observation is not evidence of removal. Coverage and freshness are independent of criticality.",
+    "failure_handling": "Report INCOMPARABLE or INCONCLUSIVE for missing baseline identity, population or comparable observation. Preserve confirmed differences separately from unresolved or stale claims.",
+    "authority": "read-only",
+    "copyright_holder": "2026 Kevin Knapp",
+    "rights_declaration": "caller-asserts-original-content",
+    "steps": [
+      {
+        "id": "bind-baseline",
+        "title": "Bind baseline and comparison scope",
+        "instructions": "Record approved baseline ID/version, owner, as-of, unit and service boundaries, exclusions and source coverage. Record current observation window, source revision, authorization, expected population and approved freshness criteria; hold incomparable populations.",
+        "output": "Comparison charter."
+      },
+      {
+        "id": "normalize-identity",
+        "title": "Normalize comparable identities",
+        "instructions": "Use stable IDs and documented alias or replacement mappings. Check collisions and many-to-one aliases; never merge ambiguous assets on name alone. Keep component and dependency edge identities separate. Track evidence origin and collection scope.",
+        "output": "Identity reconciliation table."
+      },
+      {
+        "id": "compare-records",
+        "title": "Compare supported observations",
+        "instructions": "For each comparable item or relation record unchanged, changed, added, positively evidenced removed, unobserved or disputed. Record actual observation versus inferred absence; a silent source may be incomplete. Preserve previously approved protection decisions unchanged.",
+        "output": "Change ledger."
+      },
+      {
+        "id": "check-coverage",
+        "title": "Assess evidence coverage and freshness",
+        "instructions": "Measure distinct observed IDs against an explicit matching population; mark unknown denominator UNKNOWN. Apply approved freshness rules per evidence source and claim. Separate observed/attested/inferred from stale/disputed states. Identify source coverage changes and blind spots without scheduling or probing.",
+        "output": "Coverage and freshness matrix."
+      },
+      {
+        "id": "route-revalidation",
+        "title": "Deliver scoped revalidation requests",
+        "instructions": "For each material difference link original and current evidence, affected IDs, owner, reason and next verification. Route changes to relevant owners; no automatic reclassification or baseline acceptance. Report unchanged only for observed comparable claims and scope limitations.",
+        "output": "Change assessment and revalidation queue."
+      }
+    ],
+    "modules": [],
+    "preference_slots": [
+      {
+        "key": "presentation_style",
+        "kind": "enum",
+        "choices": [
+          "neutral",
+          "concise"
+        ],
+        "default": "neutral",
+        "scope": "user-private-opt-in"
+      }
+    ]
+  }
+}

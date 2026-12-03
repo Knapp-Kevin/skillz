@@ -66,19 +66,28 @@ packages or historical repo-bound procedures that we do not own.
 | [Reference Integrity Auditor](reference-integrity-auditor/SKILL.md) | Audit document references and scoped dependency impact | [ZIP](https://github.com/Knapp-Kevin/skillz/releases/latest/download/reference-integrity-auditor.zip) |
 | [Agent Workspace Footprint Assessor](agent-workspace-footprint-assessor/SKILL.md) | Inspect agent workspace storage and protected artifacts | [ZIP](https://github.com/Knapp-Kevin/skillz/releases/latest/download/agent-workspace-footprint-assessor.zip) |
 
-## Agent systems, security, and trustworthy execution
+## Agent systems and trustworthy execution
+
+For agent access and integration security, see [Cybersecurity & Resilience](#cybersecurity--resilience).
 
 | Skill | What it helps you accomplish | Download |
 | --- | --- | --- |
 | [Skill Trial Evidence Auditor](skill-trial-evidence-auditor/SKILL.md) | Check paired skill-trial evidence and withheld effect claims | [ZIP](https://github.com/Knapp-Kevin/skillz/releases/latest/download/skill-trial-evidence-auditor.zip) |
 | [Agent Failure Boundary Analysis](agent-failure-boundary-analysis/SKILL.md) | Reconstruct agent failure causes and falsifiable boundaries | [ZIP](https://github.com/Knapp-Kevin/skillz/releases/latest/download/agent-failure-boundary-analysis.zip) |
-| [Connector Capability Risk Review](connector-capability-risk-review/SKILL.md) | Assess tool effects and connector security/authority | [ZIP](https://github.com/Knapp-Kevin/skillz/releases/latest/download/connector-capability-risk-review.zip) |
 | [MCP Tool Surface Auditor](mcp-tool-surface-auditor/SKILL.md) | Compare claimed backend, MCP, and host-visible tool lists without inventing a root cause | [ZIP](https://github.com/Knapp-Kevin/skillz/releases/latest/download/mcp-tool-surface-auditor.zip) |
-| [Privilege Exposure Mapper](privilege-exposure-mapper/SKILL.md) | Map effective permissions and least-privilege change risk | [ZIP](https://github.com/Knapp-Kevin/skillz/releases/latest/download/privilege-exposure-mapper.zip) |
 | [Scheduled Work Proof Auditor](scheduled-work-proof-auditor/SKILL.md) | Distinguish scheduled jobs from observed delivery | [ZIP](https://github.com/Knapp-Kevin/skillz/releases/latest/download/scheduled-work-proof-auditor.zip) |
 | [Context Continuation Contract](context-continuation-contract/SKILL.md) | Carry verified context across agents and sessions | [ZIP](https://github.com/Knapp-Kevin/skillz/releases/latest/download/context-continuation-contract.zip) |
 | [Evidence-Driven Refinement Loop](evidence-driven-refinement-loop/SKILL.md) | Challenge real task outcomes, route supported improvements and keep personal preferences separate | [ZIP](https://github.com/Knapp-Kevin/skillz/releases/latest/download/evidence-driven-refinement-loop.zip) |
 | [Recursive Refinement Trace](recursive-refinement-trace/SKILL.md) | Opt-in host-local trace capture and observed-only replay of recorded refinement attempts | [ZIP](https://github.com/Knapp-Kevin/skillz/releases/latest/download/recursive-refinement-trace.zip) |
+
+## Cybersecurity & Resilience
+
+Understand and protect essential business operations, data, access and dependencies. Each skill has a distinct task and can be used independently. The existing agent-focused security references below retain their original scope and qualification limits; this category is navigation, not a new assurance claim.
+
+| Skill | What it helps you accomplish | Download |
+| --- | --- | --- |
+| [Connector Capability Risk Review](connector-capability-risk-review/SKILL.md) | Assess tool effects and connector security/authority; reference-only, current source re-review pending | [ZIP](https://github.com/Knapp-Kevin/skillz/releases/latest/download/connector-capability-risk-review.zip) |
+| [Privilege Exposure Mapper](privilege-exposure-mapper/SKILL.md) | Map effective permissions and least-privilege change risk; reference-only, current source re-review pending | [ZIP](https://github.com/Knapp-Kevin/skillz/releases/latest/download/privilege-exposure-mapper.zip) |
 
 ## Research, evidence, and information management
 
