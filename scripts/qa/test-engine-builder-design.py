@@ -241,7 +241,8 @@ class CybersecurityPortfolioDossierCases(unittest.TestCase):
             "agentic-ai-workflow-security-assessment": 5,
         }
         directory = ROOT / "docs" / "designs" / "cybersecurity-portfolio"
-        self.assertEqual({p.stem for p in directory.glob("*.json")}, set(expected))
+        self.assertEqual({p.stem for p in directory.glob("*.json")
+                          if p.name != "build-receipts.json"}, set(expected))
         for name, phases in sorted(expected.items()):
             with self.subTest(skill=name), tempfile.TemporaryDirectory(prefix="skillz-portfolio-") as tmp:
                 dossier = design.builder.read_json(directory / (name + ".json"))
