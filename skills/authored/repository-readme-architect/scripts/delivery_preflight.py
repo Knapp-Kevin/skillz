@@ -77,7 +77,7 @@ def _path(root,relative, must_exist=True):
 def _json(root, relative):
     text=_read(_path(root,relative))
     try: return json.loads(text,object_pairs_hook=_json_pairs,parse_constant=_constant)
-    except (json.JSONDecodeError,TypeError) as exc: raise Invalid('invalid JSON') from exc
+    except (json.JSONDecodeError,TypeError,RecursionError) as exc: raise Invalid('invalid JSON') from exc
 
 
 def _sha256_file(path):
@@ -148,7 +148,7 @@ def _generated_evidence(root, readme, evidence_path, receipt, ci, head):
 
 def _sections(markdown):
     lines=markdown.splitlines(keepends=True)
-    out=[]; current=None; fence=None; pre=[]
+    out=[]; current=None; fence=None; pre=[]; ancestors=[]
     for line in lines:
         m=FENCE.match(line)
         if m:
@@ -159,7 +159,10 @@ def _sections(markdown):
         if h:
             if current is not None: out.append(current)
             elif ''.join(pre).strip():out.append({'id':'preamble','heading':'Preamble','body':''.join(pre)})
-            current={'id':f's{1+sum(x["id"].startswith("s") for x in out)}','heading':h.group(2).strip(),'level':len(h.group(1)),'heading_raw':line,'body':''}
+            level=len(h.group(1))
+            while ancestors and ancestors[-1][0]>=level: ancestors.pop()
+            current={'id':f's{1+sum(x["id"].startswith("s") for x in out)}','heading':h.group(2).strip(),'level':level,'heading_raw':line,'body':'','ancestor_headings':tuple(x[1] for x in ancestors)}
+            ancestors.append((level,line))
         elif current is None:pre.append(line)
         else:current['body']+=line
         if len(out)>MAX_SECTIONS:raise Invalid('too many sections')
@@ -176,6 +179,10 @@ def _norm(text):
 def _section_text(section):
     """Exact UTF-8 heading and body (including original line endings)."""
     return section.get('heading_raw', '') + section['body']
+
+
+def _context_key(section):
+    return (section.get('ancestor_headings',()),_section_text(section))
 
 
 def _hash(text):
@@ -222,14 +229,15 @@ def _owner(root,raw):
             'indications':indications,'generator_source_verified':False}
 
 
-def _preservation(root, before, after, disposition_path=None):
+def _preservation(root, before, after, disposition_path=None, candidate=None, baseline=None):
     old=_sections(before); new=_sections(after)
     # Consume each exact occurrence at most once; equal sections are not a set.
-    remaining=Counter(_section_text(x) for x in new)
+    remaining=Counter(_context_key(x) for x in new)
+    relocation_remaining={}
     records={}
     if disposition_path:
         j=_json(root,disposition_path)
-        if not isinstance(j,dict) or set(j)!={'schema_version','sections'} or j['schema_version']!=1 or not isinstance(j['sections'],list):
+        if not isinstance(j,dict) or set(j)!={'schema_version','sections'} or type(j['schema_version']) is not int or j['schema_version']!=1 or not isinstance(j['sections'],list) or len(j['sections'])>MAX_SECTIONS:
             raise Invalid('invalid section disposition manifest')
         for item in j['sections']:
             if not isinstance(item,dict) or set(item)-{'section_id','original_sha256','disposition','evidence_ref','destination'} or not {'section_id','original_sha256','disposition','evidence_ref'} <= set(item):
@@ -243,8 +251,9 @@ def _preservation(root, before, after, disposition_path=None):
     findings=[]; missing=0; holds=0; review=0
     for s in old:
         text=_section_text(s); digest=_hash(text)
-        if remaining[text] > 0:
-            remaining[text]-=1
+        key=_context_key(s)
+        if remaining[key] > 0:
+            remaining[key]-=1
             findings.append({'section_id':s['id'],'heading':s['heading'],'source_sha256':digest,'state':'RETAINED_EXACT_SECTION'})
             continue
         rec=records.get(s['id'])
@@ -260,9 +269,18 @@ def _preservation(root, before, after, disposition_path=None):
                     if 'destination' not in rec:raise Invalid('relocation destination required')
                     target=_path(root,rec['destination'])
                     if not target.is_file():raise Invalid('relocation destination missing')
-                    if text in {_section_text(x) for x in _sections(_read(target))}:
-                        state='RELOCATION_SECTION_PRESENT_REVIEW_REQUIRED'
-                    else:state='RELOCATION_NOT_PROVEN';holds+=1
+                    identity=target.stat()
+                    target_key=(identity.st_dev,identity.st_ino)
+                    if any(target.samefile(other) for other in (candidate,baseline) if other is not None):
+                        state='RELOCATION_NOT_PROVEN';holds+=1
+                    else:
+                        if target_key not in relocation_remaining:
+                            relocation_remaining[target_key]=Counter(_section_text(x) for x in _sections(_read(target)))
+                        available=relocation_remaining[target_key]
+                        if available[text]>0:
+                            available[text]-=1
+                            state='RELOCATION_SECTION_PRESENT_REVIEW_REQUIRED'
+                        else:state='RELOCATION_NOT_PROVEN';holds+=1
                 elif decision=='RETAINED':
                     state='RETENTION_NOT_PROVEN';holds+=1
                 else:state='EVIDENCE_REVIEW_REQUIRED'
@@ -277,7 +295,7 @@ def _preservation(root, before, after, disposition_path=None):
 def _ci(receipt, head):
     if receipt is None:
         return {'state':'NOT_VERIFIED','required_checks_known':False,'head_match':None,'blockers':['REQUIRED_GATE_INVENTORY_NOT_PROVIDED'],'advisories':[]}
-    if not isinstance(receipt,dict) or set(receipt)!={'schema_version','head_sha','required_checks_known','checks'} or receipt['schema_version']!=1 or not isinstance(receipt['head_sha'],str) or not isinstance(receipt['required_checks_known'],bool) or not isinstance(receipt['checks'],list):
+    if not isinstance(receipt,dict) or set(receipt)!={'schema_version','head_sha','required_checks_known','checks'} or type(receipt['schema_version']) is not int or receipt['schema_version']!=1 or not isinstance(receipt['head_sha'],str) or not isinstance(receipt['required_checks_known'],bool) or not isinstance(receipt['checks'],list):
         raise Invalid('invalid CI receipt')
     if not FULL_SHA.fullmatch(receipt['head_sha']):raise Invalid('full commit identifier required')
     if len(receipt['checks'])>200:raise Invalid('CI receipt too large')
@@ -286,7 +304,7 @@ def _ci(receipt, head):
     if not same:blockers.append('HEAD_SHA_NOT_BOUND_TO_CURRENT_CANDIDATE')
     if not receipt['required_checks_known']:blockers.append('REQUIRED_GATE_INVENTORY_UNVERIFIED')
     for row in receipt['checks']:
-        if not isinstance(row,dict) or set(row)!={'name','required','status','conclusion','category'} or not isinstance(row['name'],str) or not row['name'] or not isinstance(row['required'],bool) or row['status'] not in CHECK_STATUSES or row['conclusion'] not in CHECK_CONCLUSIONS or row['category'] not in ('documentation','repository','unknown'):
+        if not isinstance(row,dict) or set(row)!={'name','required','status','conclusion','category'} or not isinstance(row['name'],str) or not row['name'] or not isinstance(row['required'],bool) or not isinstance(row['status'],str) or row['status'] not in CHECK_STATUSES or (row['conclusion'] is not None and not isinstance(row['conclusion'],str)) or row['conclusion'] not in CHECK_CONCLUSIONS or row['category'] not in ('documentation','repository','unknown'):
             raise Invalid('invalid CI check row')
         if row['name'] in seen:raise Invalid('duplicate CI check name')
         seen.add(row['name'])
@@ -318,14 +336,14 @@ def audit(root,readme,mode,baseline=None,dispositions=None,ci_receipt=None,head_
     p=None
     if mode=='UPLIFT':
         if not baseline:blockers.append('BASELINE_REQUIRED_FOR_UPLIFT')
-        elif _path(root,baseline)==_path(root,readme):
+        elif _path(root,baseline).samefile(_path(root,readme)):
             raise Invalid('baseline and candidate README must be distinct')
         else:
             baseline_raw=_read(_path(root,baseline))
             if (_owner(root,baseline_raw)['owner_status']=='GENERATED_OWNERSHIP_HOLD'
                     and owners['owner_status']=='NO_EXPLICIT_GENERATOR_MARKER_FOUND'):
                 blockers.append('BASELINE_GENERATED_OWNERSHIP_MARKER_REMOVED')
-            p=_preservation(root,baseline_raw,raw,dispositions)
+            p=_preservation(root,baseline_raw,raw,dispositions,candidate=_path(root,readme),baseline=_path(root,baseline))
             if p['missing_dispositions']:blockers.append('MISSING_OR_STALE_SECTION_DISPOSITIONS')
             if p['unresolved_removals']:blockers.append('UNVERIFIED_SECTION_REMOVAL')
     return {'schema_version':1,'mode':mode,'formatter_preflight':{'discovered':formatters,'local_validation':'NOT_RUN','configs_executed':False},

@@ -134,3 +134,7 @@ The first-use checker now distinguishes syntax candidates, output-only blocks, s
 The optional [portable evidence receipt](references/evidence-receipt.md) binds the exact README snapshot, claim decisions, first-use evidence and separate acceptance gates. The checker reports consistency only; independent evidence authentication remains required.
 
 Private presentation preferences are optional and governed by the [local lifecycle](references/preference-lifecycle.md). Neither stored preferences nor outcome feedback can waive a protected quality or authority gate.
+
+## v0.9 contextual integrity candidate
+
+The preservation checker now requires exact supported ancestor heading context and consumes relocated occurrences one-to-one, excluding the original baseline and candidate as destination proof. Malformed CI enum and boolean schema inputs fail closed. Preference overlay version must match the installed package; no silent migration. Exact candidate qualification pending.

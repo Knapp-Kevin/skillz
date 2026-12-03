@@ -476,3 +476,5 @@ script check as executed if the host did not actually run it.
 
 If writing is authorized, deliver the actual README or a focused PR; avoid blocking on embellishments. State concrete artifact/reference, edits made, verified tests, not-run checks and blockers. Respect repository acceptance gates; a green unrelated workflow is not proof of README usability.
 
+
+For supported ATX sections, an unchanged child under a changed ancestor is not retained in context; require a disposition. Consume relocation occurrences one-to-one across each actual destination file, not the original baseline or candidate. Preserve the existing baseline section-byte digest; independently inspect hierarchy, prominence and actual destination maintenance.

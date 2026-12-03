@@ -136,9 +136,39 @@ class DeliveryPreflightTests(unittest.TestCase):
         self.put('README.md','# Product\n\n## Stable\n### Linux\n\nAvailable.\n')
         p=self.run_audit(baseline='before.md')['preservation_audit']
         self.assertEqual(p['baseline_sections'],3)
-        self.assertEqual(p['missing_dispositions'],1)
-        self.assertEqual(p['section_findings'][2]['state'],'RETAINED_EXACT_SECTION')
+        self.assertEqual(p['missing_dispositions'],2)
+        self.assertEqual(p['section_findings'][1]['state'],'MISSING_DISPOSITION')
+        self.assertEqual(p['section_findings'][2]['state'],'MISSING_DISPOSITION')
 
+    def test_unchanged_nested_context_retains_exact_sections(self):
+        old='# Product\n\n## Experimental\n### Linux\n\nAvailable.\n'
+        self.put('before.md',old);self.put('README.md',old)
+        self.assertEqual(self.run_audit(baseline='before.md')['preservation_audit']['missing_dispositions'],0)
+    def test_duplicate_relocation_occurrence_cannot_be_reused(self):
+        part='# Guide\n\nSame instructions.\n'
+        self.put('before.md',part+part)
+        self.put('docs/guide.md',part)
+        records=[{'section_id':s['id'],'original_sha256':mod._hash(mod._section_text(s)),
+                  'disposition':'RELOCATED','evidence_ref':'review','destination':'docs/guide.md'}
+                 for s in mod._sections(part+part)]
+        self.obj('plan.json',{'schema_version':1,'sections':records})
+        report=self.run_audit(baseline='before.md',dispositions='plan.json')['preservation_audit']
+        self.assertEqual(report['unresolved_removals'],1)
+        self.assertEqual([s['state'] for s in report['section_findings']],['RELOCATION_SECTION_PRESENT_REVIEW_REQUIRED','RELOCATION_NOT_PROVEN'])
+    def test_relocation_to_baseline_is_not_proof(self):
+        old='# Guide\n\nOriginal source.\n'
+        self.put('before.md',old)
+        self.obj('plan.json',{'schema_version':1,'sections':[{'section_id':'s1','original_sha256':mod._hash(mod._section_text(mod._sections(old)[0])),'disposition':'RELOCATED','evidence_ref':'review','destination':'before.md'}]})
+        self.assertEqual(self.run_audit(baseline='before.md',dispositions='plan.json')['preservation_audit']['unresolved_removals'],1)
+    def test_boolean_schema_version_refused(self):
+        self.obj('ci.json',{'schema_version':True,'head_sha':HEAD,'required_checks_known':True,'checks':[]})
+        with self.assertRaises(mod.Invalid):self.run_audit('AUDIT',ci_receipt='ci.json',head_sha=HEAD)
+    def test_malformed_ci_enums_refused(self):
+        for field,value in [('status',[]),('conclusion',{})]:
+            row={'name':'docs','required':True,'status':'completed','conclusion':'success','category':'documentation'}
+            row[field]=value
+            self.obj('ci.json',{'schema_version':1,'head_sha':HEAD,'required_checks_known':True,'checks':[row]})
+            with self.assertRaises(mod.Invalid):self.run_audit('AUDIT',ci_receipt='ci.json',head_sha=HEAD)
     def test_body_only_legacy_manifest_hash_is_stale(self):
         old='# Experimental\n\nNot production-ready.\n'
         self.put('before.md',old)
