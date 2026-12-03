@@ -32,4 +32,8 @@ Schema 2 compares separate expected target, policy, PR inventory, exact HEADs, d
 
 ## v0.9.0 freshness-bound candidate
 
-Schema 3 and expected scope schema 2 add explicit independent as-of/window, policy revision and per-observation capture times. Strict `--require-fresh-scope` refuses legacy or stale evidence. Missing-parent resolution intentionally remains live-only; no claimed receipt can release a dependency. Exact qualification and mature whole-package review pending.
+Schema 3 and expected scope schema 2 add explicit independent as-of/window, policy revision and per-observation capture times. Strict `--require-fresh-scope` refuses legacy or stale evidence. Missing-parent resolution intentionally remains live-only; no claimed receipt can release a dependency. Mature v0.9.0 qualification completed; see [independent G4 acceptance](https://github.com/Knapp-Kevin/skillz/issues/1082#issuecomment-7395076073).
+
+## v1.0.0 stable portable reference candidate
+
+Version-bound metadata and private preference identity updated; planner, regression suite, fixtures and authority safeguards are unchanged. The final-version review is pending. Native host behavior, actual provider verification, merge eligibility, merge execution, issue closure and comparative outcomes remain NOT_RUN.

@@ -1,0 +1,12 @@
+# Technical Competency Calibration v1.1.0 — stable portable reference qualification
+
+Issue [#1094](https://github.com/Knapp-Kevin/skillz/issues/1094), independent [ACCEPT_SCOPE](https://github.com/Knapp-Kevin/skillz/issues/1094#issuecomment-7394728303). Exact candidate c6e3684a27228731ad5a91f85acddaab1f7d277d, package tree 9d3b55b476f9aad9635da4f114f9046b7a3fb7c6, SKILL blob 7e8622920687393146a317bc28f2b00415b9a17c, staged archive SHA-256 fb9cc50183bb7e768883b65e475f8c65cee2c2f0c9b9b4a0a02c8acf433d2aee. 11 members, 6 modified / 5 unchanged vs v1.0.0 tree 49a65f6f8e47f31165a1c3908451f54e542ee01d; see [baseline review](2026-12-03-technical-competency-calibration-v100-admission.md). No accepted source bytes changed during integration.
+
+## Qualification
+12/12 successor static/schema tests independently pass; official checker re-executed with both 7550e4731844a4c3e0ff55cca5fffb57ada89d13 and 474f6000f947b2ab525361c8ae3eeea5215389e3, identical TCC rows (10/10 ready, 0 assessed holds, 2 unassessed). Current integration base uses the first checker; unrelated claim-evidence-adjudicator discovery fingerprint is the sole delta. No inherited changed-byte pass. No material findings. LOW-1 retained as nonblocking illustration wording: obtain required permission meets existing floor and no-authority-inference rule. No gratuitous source edit.
+
+## Output change
+Minimum sufficient reusable delta, one line when style-only, typically 30–60 words for competency-bearing handoffs, soft targets; never drop essential safeguards. Four fictional paired examples: 144→62, 137→47, 135→58, 120→24 words; aggregate 536→191 (64.4% fewer), 3607→1464 bytes (59.4% fewer). Independently reproduced word/byte counts, not measured tokens. 12 added scenario definitions, not observed behavioral tests. Reuse approved block; no routine reinterview. Seven preference enums and consent controls preserved; explicit version-bound reconfirmation rather than silent migration. Existing capability paths remain supported by unchanged assessment and revised instruction generation.
+
+## Scope
+Stable portable reference only. No numerical unchanged-use rubric score; retain review-required status and MIT rights. Native installation, behavioral effectiveness, measured token savings, comparative superiority, consumer/professional validation and psychometric validity NOT_RUN/NOT_ESTABLISHED. Fresh repository qualification and actual public delivery readback required before issue closure. Prior v1.0.0 publication remains immutable; shared Pages readback tracked #1089.
