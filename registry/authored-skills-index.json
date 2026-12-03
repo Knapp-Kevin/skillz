@@ -1066,9 +1066,9 @@
       "license_verified_at": "2026-11-20",
       "provenance_path": "registry/skills/local-skills/repository-readme-architect.yaml",
       "verification_path": "registry/verification/local-skills/repository-readme-architect.yaml",
-      "skill_blob_sha": "8d42b260b783a7dbb8f536c915828e50af07dcfc",
-      "package_tree_sha": "56273d3c55fd072bf3215081d279340b796c50af",
-      "package_file_count": 22,
+      "skill_blob_sha": "1605afec64f3d33e10fa853dc1725759a15e092c",
+      "package_tree_sha": "de0f77ffa3b048ac9297a0a845ec67c0640b9f60",
+      "package_file_count": 25,
       "review_status": "needs-re-review",
       "review_score": "NOT_ASSESSED_UPDATED_SOURCE",
       "behavioral_validation": "not-run",
@@ -1083,7 +1083,7 @@
       ],
       "previous_reviewed_skill_blob_sha": "f9824eda1efb5df463ec46c77256edcd96d10b57",
       "previous_reviewed_package_tree_sha": "84bac1b6e2dd01ab568669f2ab7508c268fce983",
-      "review_note": "v0.7 evidence candidate #1060: first-use syntax classifications and optional private evidence receipt consistency checker. Exact current qualification pending; native and reader outcomes NOT_RUN.",
+      "review_note": "v0.7 evidence and portable preference candidate #1060; current qualification pending; native and reader outcomes NOT_RUN.",
       "source_pr": "https://github.com/Knapp-Kevin/skillz/pull/873"
     },
     {

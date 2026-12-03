@@ -235,7 +235,7 @@ CLAUDE_DISCOVERY = {
         "Audit authorized cross-document references, citations, paths and dependency edges for broken, stale, inaccessible or changed targets and impact. No private target leaks or writes.",
     ),
     "repository-readme-architect": (
-        "8d42b260b783a7dbb8f536c915828e50af07dcfc",
+        "1605afec64f3d33e10fa853dc1725759a15e092c",
         "Create, improve or audit repository READMEs, onboarding, badges, navigation, links and evidence-backed claims. Not for changing product features, governance or releases.",
     ),
     "research-methods-appraiser": (

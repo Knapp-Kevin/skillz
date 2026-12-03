@@ -357,6 +357,15 @@ class QualityProfileTests(unittest.TestCase):
         result=profile._first_use_blocks("~~~sh\ncommand\n~~~not-close\noutput\n~~~")
         self.assertEqual(len(result),1)
         self.assertEqual(result[0]["end_line_in_section"],5)
+    def test_compound_setup_and_product_use_held_not_failed(self):
+        for command in ("cd examples && python demo.py", "cargo test && ./target/debug/demo", "npm install; npm run demo", "git clone example | custom"):
+            with self.subTest(command=command):
+                self.write_readme(BASE.replace("python -m example_kit demo", command))
+                self.assertEqual(self.gate("first-success")[0]["status"], "HOLD")
+                self.assertEqual(self.evaluate()["first_use_block_observations"][0]["kind"], "AMBIGUOUS_COMPOUND_COMMAND")
+    def test_simple_setup_still_not_product_use(self):
+        self.write_readme(BASE.replace("python -m example_kit demo", "cd examples"))
+        self.assertEqual(self.gate("first-success")[0]["status"], "FAIL")
     def test_document_first_journey_must_have_next_action(self):
         self.contract["journey_mode"] = "read"
         self.write_readme(BASE.replace("Run this example to create a visible demonstration:", "Study the material:")

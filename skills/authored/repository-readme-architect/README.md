@@ -132,3 +132,5 @@ Preservation now fingerprints exact UTF-8 section bytes and consumes retained oc
 The first-use checker now distinguishes syntax candidates, output-only blocks, setup/test blocks and ambiguous examples. It never executes commands or claims observed reader success. Exact-hosted qualification pending.
 
 The optional [portable evidence receipt](references/evidence-receipt.md) binds the exact README snapshot, claim decisions, first-use evidence and separate acceptance gates. The checker reports consistency only; independent evidence authentication remains required.
+
+Private presentation preferences are optional and governed by the [local lifecycle](references/preference-lifecycle.md). Neither stored preferences nor outcome feedback can waive a protected quality or authority gate.

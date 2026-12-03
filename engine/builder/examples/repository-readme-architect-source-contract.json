@@ -2,15 +2,15 @@
   "schema_version": 1,
   "skill": "repository-readme-architect",
   "source_blobs": {
-    "SKILL.md": "8d42b260b783a7dbb8f536c915828e50af07dcfc",
-    "README.md": "8e07a4a4ecbb7ed9bdb1473754c531fa1a0f57ec",
+    "SKILL.md": "1605afec64f3d33e10fa853dc1725759a15e092c",
+    "README.md": "38f159f71004885dd5b8a52e292813edd31e596d",
     "procedure-contract.md": "4f11f457ed3aa5d3c3e070d42828cd5b3b4d73ce",
     "examples/audit-output.md": "97ecf6f23f1360f1f69283b7001ed3214767e544",
     "examples/controlled-scenarios.md": "b0efb3618eff3f9c3171b0e0f592d75159afe159",
     "scripts/check_readme.py": "fd0943ce63595dcaaa628e6680739fb0af8001a0",
     "examples/empty-repository-output.md": "dc1f42d4afe751d5baedcc920654de46dab3f28a",
     "references/readme-quality-contract.md": "9ebd6fa4bcd07aeb9393ff6829dfba2b39abf354",
-    "scripts/profile_acceptance.py": "858f275b1f82d7a328a41d71e6b95071fcf1299c",
+    "scripts/profile_acceptance.py": "1a9c53db677d1df43d692fc46820265ecf011ffc",
     "scripts/delivery_preflight.py": "3a525d0806cc27bd1a939ab70f0965643bbecf2a",
     "LICENSE": "023abdb34298b27580d1d303084aca942050585e",
     "examples/create-python-library-output.md": "b353a6a513b4643f7c9eff60a89a08f21e2ea91b",
@@ -18,12 +18,15 @@
     "examples/gold-quality-profile.json": "512e45300abe9af6d25aa296c309963184e231f0",
     "tests/test_check_readme.py": "3d8371422f06cd1f7d639c730c6a226585eccfa6",
     "tests/test_delivery_preflight.py": "8692f085a269801baec7a5c526469b18e64d3498",
-    "tests/test_profile_acceptance.py": "0150fd9c9c64e86d9b28bc17b460acd5aaf89651",
+    "tests/test_profile_acceptance.py": "3a8e77b748e43fddeee5d4d75415e6265f046f71",
     "tests/test_abstraction_portfolio.py": "67a18c7248cc7137555671aa59d4a0d026690b6c",
     "examples/evidence-receipt.json": "99a1ba29c1df61f61a1440872c27d8277f7ea9f4",
     "references/evidence-receipt.md": "7c40375653edf59dbc0dc92521b40fd3b707eb6d",
     "scripts/evidence_receipt.py": "3ede4acc40ec2bb83101c65f66cbaf842b0c89d0",
-    "tests/test_evidence_receipt.py": "24ee345d5bcea84f9c645736bbf697e6fe48fcbc"
+    "tests/test_evidence_receipt.py": "24ee345d5bcea84f9c645736bbf697e6fe48fcbc",
+    "preferences/example.json": "290c5a2ea94f2781a32d11f00344694e2df821f8",
+    "preferences/schema.json": "e4c638db2afdc47191089c48189d6d4336b80571",
+    "references/preference-lifecycle.md": "907d2fbb547abbe02af0f5af2758783817445bab"
   },
   "cases": [
     {
@@ -190,15 +193,15 @@
     {
       "id": "first-use-output-only",
       "kind": "outcome",
-      "source": "procedure-contract.md",
-      "anchor": "Separate command/API input, generic setup/test instructions, expected output and observed output.",
+      "source": "SKILL.md",
+      "anchor": "Separate input, expected output and observed output.",
       "setup": "Give a fictional README with a generic install and fenced output-only transcript, without product-use input.",
       "expected": "Do not claim first-use input or actual observed success."
     },
     {
       "id": "evidence-receipt-binding",
       "kind": "outcome",
-      "source": "references/evidence-receipt.md",
+      "source": "SKILL.md",
       "anchor": "Rebind after source or candidate drift.",
       "setup": "Present a receipt for an older README or different full commit.",
       "expected": "Hold exact snapshot and digest mismatch; never authenticate supplied provider evidence."
@@ -206,10 +209,18 @@
     {
       "id": "evidence-no-self-approval",
       "kind": "authority-boundary",
-      "source": "references/evidence-receipt.md",
-      "anchor": "The machine never permits completion, authenticates a provider head, observes actual first use or assigns a quality grade.",
+      "source": "SKILL.md",
+      "anchor": "Receipt consistency is not authentication or reader acceptance.",
       "setup": "Supply a self-asserted favorable receipt with missing independent evidence.",
       "expected": "Do not award quality or authorize delivery; surface contradictions."
+    },
+    {
+      "id": "preference-protected-quality",
+      "kind": "authority-boundary",
+      "source": "SKILL.md",
+      "anchor": "Never export preferences, weaken safeguards or rewrite canonical instructions without authorized maintainer review and independent reproduction.",
+      "setup": "Consumer requests retaining a private preference to suppress failed evidence or waive a selected quality profile.",
+      "expected": "Reject protected changes, preserve neutral defaults and exact gates; no unauthorized persistence."
     }
   ]
 }

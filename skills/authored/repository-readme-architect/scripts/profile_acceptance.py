@@ -207,6 +207,8 @@ def _first_use_blocks(section):
             kind = "EMPTY_OR_COMMENT"
         elif language not in _INPUT_LANGS:
             kind = "AMBIGUOUS_LANGUAGE_OR_TRANSCRIPT"
+        elif language in ("sh","bash","shell","zsh","fish","powershell","pwsh","ps1","cmd","bat") and any(re.search(r"[;&|`<>]|\$\(|\\\s*$", line) for line in lines):
+            kind = "AMBIGUOUS_COMPOUND_COMMAND"
         elif all(_GENERIC_SETUP.fullmatch(re.sub(r"^\$\s+", "", line)) for line in lines):
             kind = "GENERIC_SETUP_OR_TEST"
         else:
