@@ -223,7 +223,7 @@ CLAUDE_DISCOVERY = {
         "Audit supplied story outlines or scenes for causal gaps, missing setup/payoff, continuity, character decisions and unresolved threads. Do not rewrite or modify the manuscript.",
     ),
     "pr-integration-surgeon": (
-        "ecd5044d265c95e7c61e54946136075b68eb4fa1",
+        "95dc228001d91d2eabe7ae88d4b9a143e63734db",
         "Plan dependency-safe PR backlog recovery using exact-head evidence, conflicts, stale checks, review holds, stacks and postmerge proof. A snapshot grants no merge authority.",
     ),
     "recursive-refinement-trace": (

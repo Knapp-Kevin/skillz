@@ -141,22 +141,7 @@ def unique_keys(pairs):
     return out
 
 
-def parse(data):
-    fields(data, ("schema_version", "repository", "observed_at", "base_branch",
-                  "base_sha", "policy", "prs"), label="snapshot")
-    need(type(data["schema_version"]) is int and data["schema_version"] == 1,
-         "unsupported snapshot schema")
-    safe_label(data["repository"], "repository")
-    safe_label(data["base_branch"], "base branch")
-    timestamp(data["observed_at"])
-    sha(data["base_sha"], "base SHA")
-    policy = data["policy"]
-    fields(policy, ("observed_complete", "merge_queue", "review_required",
-                    "required_checks"), label="policy")
-    need(type(policy["observed_complete"]) is bool, "nonboolean policy completeness")
-    need(isinstance(policy["merge_queue"], str) and policy["merge_queue"] in QUEUE, "invalid merge queue mode")
-    need(type(policy["review_required"]) is bool, "nonboolean review requirement")
-    checks = policy["required_checks"]
+def required_check_keys(checks):
     need(isinstance(checks, list) and len(checks) <= 64, "invalid required checks")
     required = set()
     for item in checks:
@@ -164,18 +149,77 @@ def parse(data):
         pair = (check_name(item["name"]), safe_label(item["app"], "check app"))
         need(pair not in required, "duplicate required check identity")
         required.add(pair)
+    return required
+
+
+def policy_requirements(policy, observed=False):
+    fields(policy, ("merge_queue", "review_required", "required_checks") +
+           (("observed_complete",) if observed else ()), label="policy")
+    if observed:
+        need(type(policy["observed_complete"]) is bool, "nonboolean policy completeness")
+    need(isinstance(policy["merge_queue"], str) and policy["merge_queue"] in QUEUE,
+         "invalid merge queue mode")
+    need(type(policy["review_required"]) is bool, "nonboolean review requirement")
+    return required_check_keys(policy["required_checks"])
+
+
+def expected_scope(contract):
+    fields(contract, ("schema_version", "repository", "base_branch", "base_sha",
+                      "policy", "prs"), label="expected scope")
+    need(type(contract["schema_version"]) is int and contract["schema_version"] == 1,
+         "unsupported expected scope schema")
+    safe_label(contract["repository"], "expected repository")
+    safe_label(contract["base_branch"], "expected base branch")
+    sha(contract["base_sha"], "expected base SHA")
+    required = policy_requirements(contract["policy"])
+    need(contract["policy"]["merge_queue"] != "unknown", "expected queue policy unknown")
+    prs = contract["prs"]
+    need(isinstance(prs, list) and len(prs) <= MAX_PRS, "invalid expected PR inventory")
+    by_num = {}
+    for pr in prs:
+        fields(pr, ("number", "head_sha", "depends_on", "issue_refs"), label="expected PR")
+        n = pr["number"]
+        need(type(n) is int and 0 < n <= MAX_NUMBER, "invalid expected PR number")
+        need(n not in by_num, "duplicate expected PR number")
+        sha(pr["head_sha"], "expected PR HEAD")
+        unique(pr["depends_on"], MAX_PRS, "expected dependencies", int)
+        need(all(0 < dep <= MAX_NUMBER and dep != n for dep in pr["depends_on"]),
+             "invalid/self expected PR dependency")
+        unique(pr["issue_refs"], 128, "expected issue references", int)
+        need(all(0 < issue <= MAX_NUMBER for issue in pr["issue_refs"]),
+             "invalid expected issue reference")
+        by_num[n] = pr
+    return required, by_num
+
+
+def parse(data):
+    fields(data, ("schema_version", "repository", "observed_at", "base_branch",
+                  "base_sha", "policy", "prs"), label="snapshot")
+    need(type(data["schema_version"]) is int and data["schema_version"] in (1, 2),
+         "unsupported snapshot schema")
+    v2 = data["schema_version"] == 2
+    safe_label(data["repository"], "repository")
+    safe_label(data["base_branch"], "base branch")
+    timestamp(data["observed_at"])
+    sha(data["base_sha"], "base SHA")
+    policy = data["policy"]
+    required = policy_requirements(policy, observed=True)
     prs = data["prs"]
     need(isinstance(prs, list) and len(prs) <= MAX_PRS, "too many PRs")
     by_num = {}
     for pr in prs:
         fields(pr, ("number", "head_sha", "base_sha", "draft", "mergeability",
                     "review", "checks", "depends_on", "touched_paths",
-                    "paths_complete", "issue_refs"), label="PR")
+                    "paths_complete", "issue_refs") +
+               (("base_repository", "base_branch") if v2 else ()), label="PR")
         n = pr["number"]
         need(type(n) is int and n > 0 and n <= MAX_NUMBER, "invalid PR number")
         need(n not in by_num, "duplicate PR number")
         sha(pr["head_sha"], "PR HEAD")
         sha(pr["base_sha"], "PR base SHA")
+        if v2:
+            safe_label(pr["base_repository"], "PR base repository")
+            safe_label(pr["base_branch"], "PR base branch")
         need(type(pr["draft"]) is bool, "nonboolean draft")
         need(isinstance(pr["mergeability"], str) and pr["mergeability"] in MERGEABILITY, "invalid mergeability")
         review = pr["review"]
@@ -232,8 +276,50 @@ def topological(by_num):
     return order
 
 
-def plan(data):
+def plan(data, contract=None):
     policy, required, by_num = parse(data)
+    v2 = data["schema_version"] == 2
+    need(v2 or contract is None, "legacy snapshot cannot bind expected scope")
+    scope_holds = []
+    scope_blockers = []
+    expected_by_num = {}
+    review_required = policy["review_required"]
+    if v2 and contract is None:
+        scope_holds.append("EXPECTED_SCOPE_MISSING")
+    if contract is not None:
+        expected_required, expected_by_num = expected_scope(contract)
+        for name in ("repository", "base_branch", "base_sha"):
+            if data[name] != contract[name]:
+                scope_blockers.append("EXPECTED_SCOPE_DIFFERS:" + name)
+        if required != expected_required:
+            scope_blockers.append("REQUIRED_CHECKS_DIFFER_FROM_EXPECTED_SCOPE")
+        required |= expected_required
+        for name in ("merge_queue", "review_required"):
+            if policy[name] != contract["policy"][name]:
+                scope_blockers.append("POLICY_DIFFERS_FROM_EXPECTED_SCOPE:" + name)
+        review_required = review_required or contract["policy"]["review_required"]
+        if set(by_num) != set(expected_by_num):
+            scope_blockers.append("PR_INVENTORY_DIFFERS_FROM_EXPECTED_SCOPE")
+        for n in sorted(set(by_num) & set(expected_by_num)):
+            pr, expected = by_num[n], expected_by_num[n]
+            if pr["head_sha"] != expected["head_sha"]:
+                scope_blockers.append("PR_HEAD_DIFFERS_FROM_EXPECTED_SCOPE:#" + str(n))
+            for name in ("depends_on", "issue_refs"):
+                if set(pr[name]) != set(expected[name]):
+                    scope_blockers.append("PR_OBLIGATIONS_DIFFER_FROM_EXPECTED_SCOPE:#" + str(n) + ":" + name)
+    if v2:
+        if not policy["observed_complete"]:
+            scope_holds.append("BRANCH_POLICY_NOT_COMPLETELY_OBSERVED")
+        if policy["merge_queue"] == "unknown":
+            scope_holds.append("MERGE_QUEUE_POLICY_UNKNOWN")
+        for n, pr in sorted(by_num.items()):
+            if (pr["base_repository"] != data["repository"] or
+                    pr["base_branch"] != data["base_branch"] or
+                    pr["base_sha"] != data["base_sha"]):
+                scope_blockers.append("PR_BASE_TARGET_DIFFERS:#" + str(n))
+    # A contradictory or incomplete scope invalidates the whole candidate
+    # ordering; retain individual diagnostics, but do not rank a subset.
+    scope_bound = bool(v2 and contract is not None and not scope_blockers and not scope_holds)
     order = topological(by_num)
     rows = []
     candidate_numbers = []
@@ -245,6 +331,10 @@ def plan(data):
         pr = by_num[n]
         reasons = []
         holds = []
+        if scope_blockers:
+            holds.append("EXPECTED_SCOPE_CONTRADICTORY")
+        if scope_holds:
+            holds.append("EXPECTED_SCOPE_INCOMPLETE")
         if not policy["observed_complete"]:
             holds.append("BRANCH_POLICY_NOT_COMPLETELY_OBSERVED")
         if policy["merge_queue"] == "unknown":
@@ -265,9 +355,9 @@ def plan(data):
         # may resolve it; this offline planner never dismisses reviews.
         if review["state"] == "changes_requested":
             reasons.append("REVIEW_CHANGES_REQUESTED")
-        elif policy["review_required"] and review["state"] != "approved":
+        elif review_required and review["state"] != "approved":
             holds.append("REQUIRED_REVIEW_NOT_APPROVED")
-        if (policy["review_required"] or review["state"] == "changes_requested") and (
+        if (review_required or review["state"] == "changes_requested") and (
                 review["head_sha"] != pr["head_sha"]):
             holds.append("REVIEW_NOT_BOUND_TO_CURRENT_HEAD")
         observed = {(c["name"], c["app"]): c for c in pr["checks"]}
@@ -328,7 +418,13 @@ def plan(data):
                          "FIX_BLOCKERS_AND_RECAPTURE" if reasons else
                          "GATHER_MISSING_OR_UPDATED_EVIDENCE" if holds else
                          "FETCH_LIVE_PR_HEAD_RULESETS_CHECKS_REVIEWS_AND_MERGE_QUEUE")})
-    return {"schema_version": 1, "status": "STATIC_INTEGRATION_PLAN_ONLY",
+    return {"schema_version": data["schema_version"], "status": "STATIC_INTEGRATION_PLAN_ONLY",
+            "expected_scope_bound": scope_bound,
+            "expected_scope_authenticated": False,
+            "scope_blockers": sorted(scope_blockers),
+            "scope_holds": sorted(scope_holds),
+            "missing_expected_prs": sorted(set(expected_by_num) - set(by_num)),
+            "unexpected_prs": sorted(set(by_num) - set(expected_by_num)) if contract is not None else [],
             "claimed_repository": data["repository"],
             "claimed_base_sha": data["base_sha"],
             "claimed_base_branch": data["base_branch"],
@@ -351,10 +447,17 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input", required=True)
     parser.add_argument("--require-candidate", action="store_true")
+    parser.add_argument("--expected-scope", help="Separate expected scope JSON")
+    parser.add_argument("--require-bound-scope", action="store_true")
     args = parser.parse_args()
     try:
-        output = plan(read_json(args.input))
+        contract = read_json(args.expected_scope) if args.expected_scope else None
+        if args.expected_scope and contract is None:
+            raise Hold("invalid expected scope")
+        output = plan(read_json(args.input), contract)
         print(json.dumps(output, sort_keys=True, indent=2))
+        if args.require_bound_scope and not output["expected_scope_bound"]:
+            return 3
         return (3 if args.require_candidate and output["first_recheck_candidate"] is None else 0)
     except Hold as err:
         print("INTEGRATION_HOLD: " + str(err), file=sys.stderr)

@@ -1,8 +1,8 @@
-current_change_note: "v0.3.0 bounded planner candidate #1082; exact tests pending."
+current_change_note: "v0.5.0 expected-scope candidate #1082; exact qualification pending."
 schema_version: 1
 skill_name: pr-integration-surgeon
 display_name: "PR Integration Surgeon"
-skill_version: "0.3.0"
+skill_version: "0.5.0"
 source_id: local-skills
 source_repository: https://github.com/Knapp-Kevin/skillz
 source_path: skills/authored/pr-integration-surgeon/SKILL.md
@@ -19,9 +19,9 @@ permission_tier: read-only
 portability: high
 review_status: needs-re-review
 dependency_status: self-contained-optional-python-stdlib
-dependencies: "Standalone 10-file MIT package; optional offline Python 3.9+ stdlib planner, synthetic tests; no network, credentials or sibling skill."
-content_blob_sha: ecd5044d265c95e7c61e54946136075b68eb4fa1
-complete_package_tree_sha: 4d7f79a2a3b9eff394b36eb0283c2ec158b81028
+dependencies: "Standalone 12-file MIT package; optional offline Python 3.9+ stdlib planner, fictional tests and scope fixtures; no network, credentials or sibling skill."
+content_blob_sha: 95dc228001d91d2eabe7ae88d4b9a143e63734db
+complete_package_tree_sha: 4f0a3bc41c4cc8f30fa1d9b64d75657a08bda734
 import_eligibility: review-required
 source_rights: "Original authored MIT text, Python script, tests and fixture. GitHub documentation consulted for factual semantics only; no third-party skill implementation imported."
-rationale: "Bound overlap sampling with exact known counts, explicit truncation/coverage, typed malformed input holds and negative review retention. Private report preferences and voluntary outcomes; no merge or native claims."
+rationale: "Separate expected target/policy/PR inventory, exact target repository/branch/commit and head, retained required check/review obligations, strict scope gate; structural agreement only, no provider or merge authority."

@@ -25,3 +25,7 @@ checkout is required for the offline example.
 ## v0.3.0 bounded planner candidate
 
 Explicit 64-container JSON depth, typed enum/list checks, nonzero exact SHA identity and bounded numeric references. Reported changes requested cannot be hidden by optional-review policy. Overlap reporting uses bounded deterministic samples, exact known counts, truncation and coverage flags. See [private preferences](references/preference-lifecycle.md). Exact qualification pending.
+
+## v0.5.0 expected-scope candidate
+
+Schema 2 compares separate expected target, policy, PR inventory, exact HEADs, dependencies and issue obligations against the supplied snapshot. Missing or contradictory scope suppresses all candidates. Legacy schema 1 remains a local triage format. Use `--require-bound-scope` for structural consistency, never merge authority. Exact qualification pending.

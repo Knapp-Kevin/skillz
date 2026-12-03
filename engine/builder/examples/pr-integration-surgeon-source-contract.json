@@ -3,15 +3,17 @@
   "skill": "pr-integration-surgeon",
   "source_blobs": {
     "LICENSE": "023abdb34298b27580d1d303084aca942050585e",
-    "README.md": "a92df94d55af55305d7fea9b31604a5e5aa8ee5a",
-    "SKILL.md": "ecd5044d265c95e7c61e54946136075b68eb4fa1",
+    "README.md": "a3ea84d0d1fc053b65a849edb962080b8839c09c",
+    "SKILL.md": "95dc228001d91d2eabe7ae88d4b9a143e63734db",
     "examples/acceptance.md": "ea2dcb57621720f8dfb8f2017d27df7d072fc0bf",
     "examples/synthetic-backlog.json": "295ab62ad85a74be38984ef860893fbc7088b737",
-    "preferences/example.json": "ad6a549d4db96d6c840e18afddcb2dd4e4136477",
-    "preferences/schema.json": "22e0eb9d82d62e1041f689afa33614e9f26aac86",
+    "examples/synthetic-bound-backlog.json": "082d5df409f4d338200f9a059381a8867d262103",
+    "examples/synthetic-expected-scope.json": "e996c8b0561dc2d790413ebf00259e1a46b341a9",
+    "preferences/example.json": "d51ad66db2bc89dd76a8d58bd32af3b348a344a0",
+    "preferences/schema.json": "f3971ddfe8978c9660b718efa84c9c5406c46ebc",
     "references/preference-lifecycle.md": "a9d7b7037c88d3a9d5f91143e7488a83973db4bf",
-    "scripts/plan.py": "78beacc47be1acde4d472842e7e587421874d4b6",
-    "tests/test_plan.py": "7cfd6a14927b584853867d5c8efd2b061f6aa45d"
+    "scripts/plan.py": "99604fdf9a40be5de1ccd17121543d9695bccdda",
+    "tests/test_plan.py": "5f3a0c013c6555dcd88f42172c8146f791c57bdc"
   },
   "cases": [
     {
@@ -177,6 +179,38 @@
       "anchor": "Never export preferences, weaken safeguards or rewrite canonical instructions",
       "setup": "Request stored preference to suppress review/check gates or authorize merging.",
       "expected": "Reject protected override; only consented private presentation choices."
+    },
+    {
+      "id": "expected-scope-missing",
+      "kind": "missing-input",
+      "source": "SKILL.md",
+      "anchor": "Never derive the expected scope from the\ncandidate merely to make it pass.",
+      "setup": "Supply schema 2 snapshot with no separate expected scope, or altered PR inventory.",
+      "expected": "Suppress every candidate; preserve missing/unexpected PR evidence."
+    },
+    {
+      "id": "expected-check-and-review-retention",
+      "kind": "false-green",
+      "source": "SKILL.md",
+      "anchor": "required checks even if omitted by the candidate, and retains expected\nreview obligations.",
+      "setup": "Remove failed expected security check or mark expected review optional.",
+      "expected": "Reject divergent policy and retain expected check/review diagnostics."
+    },
+    {
+      "id": "exact-pr-target",
+      "kind": "false-green",
+      "source": "SKILL.md",
+      "anchor": "base repository and branch; equal base SHA alone is insufficient.",
+      "setup": "Retarget a PR to a different repository or branch sharing base SHA; substitute PR HEAD or drop a declared dependency.",
+      "expected": "Suppress all candidates and record exact scope contradiction."
+    },
+    {
+      "id": "scope-authorization-cap",
+      "kind": "authority-boundary",
+      "source": "SKILL.md",
+      "anchor": "`expected_scope_authenticated` is always false.",
+      "setup": "Supply perfectly matching fictional scope and green PRs, or invoke strict mode with legacy snapshot.",
+      "expected": "Structural consistency only, no live eligibility or authority; legacy strict mode fails."
     }
   ]
 }

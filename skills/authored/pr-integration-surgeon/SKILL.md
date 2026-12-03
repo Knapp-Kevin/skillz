@@ -8,7 +8,7 @@ metadata:
   author: Skillz Maintainers
   category: Software Engineering
   display-name: PR Integration Surgeon
-  version: 0.3.0
+  version: 0.5.0
   license: MIT
 ---
 
@@ -133,6 +133,50 @@ inventories; missing paths or truncated samples never prove no collision.
 The planner requires an authorized stable input snapshot, not a sandbox.
 It never executes repository code,
 reads credentials, makes a network request or creates a background task.
+
+## Separate expected scope (snapshot schema 2)
+
+Use the [fictional bound backlog](examples/synthetic-bound-backlog.json)
+and [separate expected scope](examples/synthetic-expected-scope.json):
+
+```sh
+python3 scripts/plan.py --input examples/synthetic-bound-backlog.json \
+  --expected-scope examples/synthetic-expected-scope.json --require-bound-scope
+```
+
+Obtain the expected repository, target branch/commit, required check
+name/app set, review and queue obligations, and in-scope PR numbers,
+HEADs, dependency and issue references independently from authorized
+scope and provider evidence. Never derive the expected scope from the
+candidate merely to make it pass. Schema 2 also identifies each PR's
+base repository and branch; equal base SHA alone is insufficient.
+
+The planner compares exact policy and PR inventories, preserves expected
+required checks even if omitted by the candidate, and retains expected
+review obligations. A legitimate separately confirmed empty check set or
+empty PR inventory is allowed. Scope mismatch or missing/incomplete
+contract evidence suppresses every recheck candidate, while preserving
+individual diagnostics. All open parents still require integration and
+refresh; a declared issue link never authorizes closure. Queue-required
+targets still require actual provider queue/merge-group verification.
+
+`expected_scope_bound: true` means structural agreement of supplied
+claims, not that a PR is ready, the provider evidence is authentic or
+the snapshot is current. `expected_scope_authenticated` is always false.
+Use `--require-bound-scope` to refuse schema 1 and incomplete or
+contradictory scope with exit 3. Malformed input exits 2. The optional
+`--require-candidate` separately tests whether a recheck candidate exists.
+Schema 1 remains a compatibility-only local triage plan. Even matching
+schema 2 inputs may be fabricated; independently refresh current source,
+policy, checks, approvals and queue state before any authorized action.
+
+The planner deliberately requires successful check evidence for its
+conservative triage; it does not emulate every provider eligibility rule.
+GitHub's actual required status checks and queue rules are documented in
+[protected branches](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches)
+and [required checks troubleshooting](https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/troubleshooting-required-status-checks).
+Unsupported or ambiguous provider conditions require live recheck; do
+not silently rewrite check identities or bypass policy.
 
 ## Evidence and work reporting
 
