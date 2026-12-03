@@ -20,8 +20,8 @@ portability: high
 review_status: needs-re-review
 dependency_status: standalone-optional-python-stdlib
 dependencies: "12-file self-contained package; optional offline Python 3.10+ standard-library checker; no external runner or storage dependency."
-content_blob_sha: 1f910eb5c826622f508b5daa664b37d4905d1df5
-complete_package_tree_sha: 067fcb9cc1aaf28c6cda367affad831274d5f125
+content_blob_sha: e703372bdecc7db5a10ddb5b168843bf950378d5
+complete_package_tree_sha: 4d6934d50ae0074521200ec2eb43c89a40a6e33a
 import_eligibility: review-required
 source_rights: "New independent MIT instructions, original Python checker and synthetic fixtures; no third-party candidate code or wording imported"
 rationale: "P0 #1052; legacy supplied-pair signal cannot establish frozen population. Adds separately pinned roster comparison and distinguishes selected diagnostic subset from assigned effect. No host effectiveness established."

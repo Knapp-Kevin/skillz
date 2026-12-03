@@ -247,8 +247,8 @@ CLAUDE_DISCOVERY = {
         "Coach ethical Sandler-aligned buyer conversations: meeting outcomes, discovery, investment, decisions, objections and follow-through. Independent guidance, not licensed training or CRM automation.",
     ),
     "skill-trial-evidence-auditor": (
-        "dbfd874c69dec19a04fc0f8d35bc7ed598275d87",
-        "Audit claimed skill effectiveness using comparable paired trials, verified outcomes, trigger controls, leakage, configurations and uncertainty. Not a benchmark runner or host proof.",
+        "e703372bdecc7db5a10ddb5b168843bf950378d5",
+        "Audit paired skill trials for comparable conditions, frozen assignments, independent grading, leakage, outcomes and resource evidence. Not a benchmark runner or proof of host execution.",
     ),
     "source-debt-triage": (
         "e7a20e87ec8b5514e4eafc0658ab23b71c60b1c7",

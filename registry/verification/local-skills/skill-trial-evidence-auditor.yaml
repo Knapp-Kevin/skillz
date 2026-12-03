@@ -7,8 +7,8 @@ license_evidence_path: skills/authored/skill-trial-evidence-auditor/LICENSE
 copyright_holder: Kevin Knapp
 local_path: skills/authored/skill-trial-evidence-auditor/SKILL.md
 fingerprint_algorithm: git-blob-sha1
-content_blob_sha: 1f910eb5c826622f508b5daa664b37d4905d1df5
-complete_package_tree_sha: 067fcb9cc1aaf28c6cda367affad831274d5f125
+content_blob_sha: e703372bdecc7db5a10ddb5b168843bf950378d5
+complete_package_tree_sha: 4d6934d50ae0074521200ec2eb43c89a40a6e33a
 characterized_at: "2026-11-20"
 reviewed_at: "2026-11-20"
 verification_status: needs-re-review
