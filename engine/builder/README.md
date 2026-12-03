@@ -14,6 +14,8 @@ author failed to supply. A generated package is a **draft for review**.
 It is never called \`validated\`, \`installed\` or consumer accepted on the
 strength of scaffolding alone.
 
+For explicit first-party repository maintenance follow the [canonical authored release lifecycle](../../docs/authored-skill-release-lifecycle.md). Builder output is an implementation artifact, not independent acceptance or published delivery.
+
 ## Choose the smallest shape
 
 | Outcome architecture | \`kind\` | Emitted files |
