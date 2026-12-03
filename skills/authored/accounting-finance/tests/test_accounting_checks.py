@@ -661,5 +661,114 @@ class AccountingChecks(unittest.TestCase):
         self.assertEqual(next(r for r in result["nodes"] if r["id"]=="independent")["status"],
                          "GRAPH_CONSISTENT")
 
+    def _preference_fixture(self):
+        binding = dict(principal="user-a", tenant="tenant-a", namespace="overlay-a",
+                       scope="user-local")
+        request = dict(binding=binding, expected_generation="g1", target_version="0.9.1",
+                       target_tree="a"*40, action="set",
+                       preferences={"report-detail":"concise"}, expires_at=200)
+        observed = dict(binding=dict(binding), generation="g1", installed_version="0.9.1",
+                        installed_tree="a"*40, state="ABSENT",
+                        overlay_version=None, overlay_tree=None)
+        return dict(operation="preference_preflight", observed=observed,
+                    request=request, approved=json.loads(json.dumps(request)), now=100)
+
+    def _preference_run(self, data):
+        return run_raw(json.dumps(data).encode())
+
+    def test_preference_consent_exact_payload_scope_and_expiry(self):
+        data = self._preference_fixture()
+        rc,result = self._preference_run(data)
+        self.assertEqual((rc,result["status"],result["evidence"]),
+                         (0,"PREFLIGHT_CONSISTENT","CONSENT_COMPARISON_ONLY"))
+        self.assertNotIn("concise",json.dumps(result))
+        self.assertNotIn("tenant-a",json.dumps(result))
+        for field,value,reason in (
+                ("preferences",{"report-detail":"detailed"},"CONSENT_PAYLOAD_MISMATCH"),
+                ("binding",dict(data["request"]["binding"],tenant="tenant-b"),"SCOPE_MISMATCH"),
+                ("binding",dict(data["request"]["binding"],scope="organization-local"),"SCOPE_MISMATCH"),
+                ("target_tree","b"*40,"TARGET_PACKAGE_CHANGED")):
+            case=self._preference_fixture()
+            case["request"][field]=value
+            rc,result=self._preference_run(case)
+            self.assertEqual(rc,2)
+            self.assertIn(reason,result["reasons"])
+        case=self._preference_fixture()
+        case["now"]=200
+        self.assertIn("CONSENT_EXPIRED",self._preference_run(case)[1]["reasons"])
+        case["approved"]=None
+        self.assertIn("CONSENT_NOT_ESTABLISHED",self._preference_run(case)[1]["reasons"])
+
+    def test_preference_stale_absence_and_concurrent_update(self):
+        case=self._preference_fixture()
+        # Save then revoke, leaving an absent state with a new generation.
+        case["observed"]["generation"]="g3"
+        rc,result=self._preference_run(case)
+        self.assertEqual((rc,result["reasons"]),(2,["STALE_GENERATION"]))
+        case["observed"].update(state="PRESENT",overlay_version="0.9.1",
+                                overlay_tree="a"*40,generation="g4")
+        self.assertIn("STALE_GENERATION",self._preference_run(case)[1]["reasons"])
+        case["request"]["expected_generation"]="g4"
+        self.assertIn("CONSENT_PAYLOAD_MISMATCH",self._preference_run(case)[1]["reasons"])
+        case["approved"]=json.loads(json.dumps(case["request"]))
+        self.assertEqual(self._preference_run(case)[0],0)
+        case["observed"]["generation"]="ABSENT"
+        self.assertEqual(self._preference_run(case)[1]["status"],"INVALID_INPUT")
+
+    def test_preference_migration_and_revocation(self):
+        case=self._preference_fixture()
+        case["observed"].update(state="PRESENT",overlay_version="0.9.0",overlay_tree="b"*40)
+        self.assertIn("RECONCILIATION_REQUIRED",self._preference_run(case)[1]["reasons"])
+        case["request"]["action"]="migrate"
+        self.assertIn("CONSENT_PAYLOAD_MISMATCH",self._preference_run(case)[1]["reasons"])
+        case["approved"]=json.loads(json.dumps(case["request"]))
+        self.assertEqual(self._preference_run(case)[0],0)
+        case["observed"].update(state="ABSENT",overlay_version=None,overlay_tree=None,generation="g2")
+        self.assertIn("MIGRATION_SOURCE_NOT_ESTABLISHED",self._preference_run(case)[1]["reasons"])
+        case["observed"]["state"]="INVALID"
+        case["request"].update(action="revoke",preferences=None,expected_generation="g2")
+        case["approved"]=json.loads(json.dumps(case["request"]))
+        self.assertEqual(self._preference_run(case)[0],0)
+        case["observed"]=None
+        self.assertIn("PRIVATE_STATE_NOT_ESTABLISHED",self._preference_run(case)[1]["reasons"])
+
+    def test_preference_invalid_values_and_types(self):
+        for fields in (dict(preferences={"approval-limit":"100"}),
+                       dict(preferences={"report-detail":True}),
+                       dict(preferences={"report-detail":"unsafe"}),
+                       dict(target_tree="0"*40),dict(expires_at=True),
+                       dict(expected_generation="ABSENT"),dict(action="revoke"),
+                       dict(action="unsupported")):
+            case=self._preference_fixture()
+            case["request"].update(fields)
+            self.assertEqual(self._preference_run(case)[1]["status"],"INVALID_INPUT")
+        rc,result=run_raw(b'{"operation":"preference_preflight","operation":"journal"}')
+        self.assertEqual((rc,result["status"]),(2,"INVALID_INPUT"))
+
+    def test_preference_schema_manifest_and_helper_allowlist_agree(self):
+        # Actual packaged schema and manifest, not an invented host.
+        root=Path(__file__).resolve().parents[1]
+        schema=json.loads((root/"preferences/schema.json").read_text(encoding="utf-8"))
+        manifest=json.loads((root/"pack.json").read_text(encoding="utf-8"))
+        example=json.loads((root/"preferences/example.json").read_text(encoding="utf-8"))
+        properties=schema["properties"]["preferences"]["properties"]
+        self.assertEqual(set(properties),{s["key"] for s in manifest["preference_slots"]})
+        self.assertEqual(example["base_skill_version"],schema["properties"]["base_skill_version"]["const"])
+        self.assertEqual(example["base_package_tree_sha1"],"0"*40)
+        for slot in manifest["preference_slots"]:
+            key=slot["key"]
+            self.assertEqual(set(slot["choices"]),set(properties[key]["enum"]))
+            self.assertIn(slot["default"],slot["choices"])
+            for value in slot["choices"]:
+                case=self._preference_fixture()
+                case["request"]["preferences"]={key:value}
+                case["approved"]=json.loads(json.dumps(case["request"]))
+                self.assertEqual(self._preference_run(case)[0],0)
+        # Check the code-level allowlist contains no undeclared choices.
+        import runpy
+        code=runpy.run_path(str(SCRIPT))["PREFERENCE_VALUES"]
+        self.assertEqual({k:set(v) for k,v in code.items()},
+                         {k:set(v["enum"]) for k,v in properties.items()})
+
 if __name__ == "__main__":
     unittest.main()

@@ -1,0 +1,17 @@
+# Accounting & Finance v0.9.1: bounded preference lifecycle assurance
+
+Date 2026-12-02. Baseline main 6f40129be6536f360d1b2bcc8d4127c0091e4cd9, package 4280a1cd2a00004d7fb27832db4f6d7cfa92319d; candidate 90186e5a61040cc6630a946e3c1257c7784308cf. #1048 merged after 35/35 CLI methods, three hosted workflows and exact-head Codex no findings; Claude metadata correction retained (185 characters). #1033 is corpus-wide, not closed by this package.
+
+## Gap and remediation
+
+Existing schema/manifest and instructions separated preferences from organization policy, required consent and discouraged stale writes, but did not explicitly require a unique generation even in absent state. An ABA pattern (absent, saved, revoked, absent) could otherwise revive stale consent. New explicit contract binds consent to authenticated scope, private namespace, generation, exact installed version/tree, action, complete proposed payload and expiry. Require atomic host conditional mutation, nonreusable generation after every mutation, minimal revocation metadata without old values, independently observed readback, no replay of uncertain operation. No storage or generation guarantees means NOT_SAVED. Actual permission and compatibility are independently verified; a matching record is not authorization.
+
+Optional preference_preflight uses the existing stdin/stdout helper, strict input shapes and fixed enum allowlist, compares supplied request to approved and observed records, rejects stale or invalid states, scopes, expiry, migration source and package mismatch. No write, network, access, consent authentication or persistence; no private aliases or preference values echoed. Caller must independently establish host state, authority, atomicity and nonreuse. Matching fields are PREFLIGHT_CONSISTENT only, not evidence of actual consent or saved state. No runtime service or extra dependency.
+
+Five new regression methods test exact payload/scope/expiry, stale initial absence and concurrent generations, migration/revocation, invalid inputs and actual schema/manifest/helper enum parity. Six source cases added, 99 total. Existing 36 files retained, description 185 chars, entrypoint 10,403. Schema and example version updated; fictional tree unchanged. No user data or externally imported content. Execution and independent review pending. Reference-only status unchanged; native persistence, concurrent real host actions, comparative effectiveness, final independent originality and professional validation not established.
+
+Next: exact-head qualification and merge; freeze candidate for semantic/rights review and rebind optional comparative protocol, not transfer old evidence. Avoid further feature expansion unless review exposes material defects. See #1033 and #1036.
+
+## Qualification correction
+
+Initial head 962955199be88ebd825f29f8fc823db99171f376: all 40 CLI methods passed including five preference methods. Hosted source acceptance and release handoff rejected five core cases anchored outside permitted normative locations (CORE_CASE_REQUIRES_NORMATIVE_SOURCE). Codex found missing portable voluntary outcome feedback route required by AGENTS.md. Both corrected in SKILL.md: compact normative generation, consent, migration, atomicity and readback rules, cases rebound to those rules, both issue routes present with existing privacy/authorization boundaries; added outcome feedback authority case. No helper/test changes or weakened builder gate. Successor qualification pending.

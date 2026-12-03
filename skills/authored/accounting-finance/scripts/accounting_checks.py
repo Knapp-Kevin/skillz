@@ -126,8 +126,105 @@ def dependency_status(data):
             "nodes": ordered}
 
 
+PREFERENCE_VALUES = {
+    "report-detail": ("concise", "standard", "detailed"),
+    "report-format": ("narrative", "table", "workpaper"),
+    "review-order": ("process-order", "exception-first", "evidence-first"),
+    "review-cadence": ("task-based", "weekly", "monthly", "quarterly"),
+}
+
+
+def preference_preflight(data):
+    """Compare supplied consent and observed state; never authorize or save."""
+    shape(data, ("operation", "observed", "request", "approved", "now"))
+
+    def binding(value):
+        shape(value, ("principal", "tenant", "namespace", "scope"))
+        for key in ("principal", "tenant", "namespace"):
+            identifier(value[key])
+        require(value["scope"] in ("user-local", "organization-local"), "INVALID_SCOPE")
+
+    def generation(value):
+        identifier(value)
+        require(value.upper() != "ABSENT", "REUSABLE_ABSENCE_GENERATION")
+
+    def package(version, tree):
+        require(type(version) is str and re.fullmatch(r"[0-9]{1,6}\.[0-9]{1,6}\.[0-9]{1,6}", version)
+                is not None, "INVALID_VERSION")
+        require(type(tree) is str and re.fullmatch(r"[a-f0-9]{40}", tree)
+                is not None and tree != "0" * 40, "INVALID_TREE")
+
+    def timestamp(value):
+        require(type(value) is int and 0 <= value <= 253402300799, "INVALID_TIME")
+
+    def proposal(value):
+        shape(value, ("binding", "expected_generation", "target_version",
+                      "target_tree", "action", "preferences", "expires_at"))
+        binding(value["binding"])
+        generation(value["expected_generation"])
+        package(value["target_version"], value["target_tree"])
+        timestamp(value["expires_at"])
+        action, prefs = value["action"], value["preferences"]
+        require(action in ("set", "migrate", "revoke"), "INVALID_ACTION")
+        if action == "revoke":
+            require(prefs is None, "REVOCATION_HAS_VALUES")
+        else:
+            require(type(prefs) is dict and set(prefs) <= set(PREFERENCE_VALUES),
+                    "INVALID_PREFERENCES")
+            for key, item in prefs.items():
+                require(type(item) is str and item in PREFERENCE_VALUES[key],
+                        "INVALID_PREFERENCE_VALUE")
+
+    timestamp(data["now"])
+    request, approved, observed = data["request"], data["approved"], data["observed"]
+    proposal(request)
+    if approved is not None:
+        proposal(approved)
+    reasons = []
+    if approved is None:
+        reasons.append("CONSENT_NOT_ESTABLISHED")
+    elif request != approved:
+        reasons.append("CONSENT_PAYLOAD_MISMATCH")
+    if data["now"] >= request["expires_at"]:
+        reasons.append("CONSENT_EXPIRED")
+    if observed is None:
+        reasons.append("PRIVATE_STATE_NOT_ESTABLISHED")
+    else:
+        shape(observed, ("binding", "generation", "installed_version",
+                         "installed_tree", "state", "overlay_version", "overlay_tree"))
+        binding(observed["binding"])
+        generation(observed["generation"])
+        package(observed["installed_version"], observed["installed_tree"])
+        state = observed["state"]
+        require(state in ("ABSENT", "PRESENT", "INVALID"), "INVALID_OVERLAY_STATE")
+        if state == "PRESENT":
+            package(observed["overlay_version"], observed["overlay_tree"])
+        else:
+            require(observed["overlay_version"] is None and observed["overlay_tree"] is None,
+                    "UNVERIFIED_OVERLAY_IDENTITY")
+        if request["binding"] != observed["binding"]:
+            reasons.append("SCOPE_MISMATCH")
+        if request["expected_generation"] != observed["generation"]:
+            reasons.append("STALE_GENERATION")
+        target = (request["target_version"], request["target_tree"])
+        installed = (observed["installed_version"], observed["installed_tree"])
+        prior = (observed["overlay_version"], observed["overlay_tree"])
+        if target != installed:
+            reasons.append("TARGET_PACKAGE_CHANGED")
+        if request["action"] == "set" and (state == "INVALID" or
+                                             (state == "PRESENT" and prior != installed)):
+            reasons.append("RECONCILIATION_REQUIRED")
+        if request["action"] == "migrate" and (state != "PRESENT" or prior == installed):
+            reasons.append("MIGRATION_SOURCE_NOT_ESTABLISHED")
+    return {"operation": "preference_preflight", "evidence": "CONSENT_COMPARISON_ONLY",
+            "status": "HOLD" if reasons else "PREFLIGHT_CONSISTENT",
+            "reasons": reasons}
+
+
 def evaluate(data):
     require(type(data) is dict, "INVALID_OBJECT")
+    if data.get("operation") == "preference_preflight":
+        return preference_preflight(data)
     if data.get("operation") == "dependency_status":
         return dependency_status(data)
     op, currency, scale = (data.get(k) for k in ("operation", "currency", "scale"))

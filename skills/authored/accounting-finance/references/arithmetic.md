@@ -173,3 +173,39 @@ private identifiers or store the dependency graph in the canonical
 package or public feedback. Verify actual scope and full graph
 coverage externally before reuse, and keep revoked or previously held
 artifacts unusable until independently rebuilt and reviewed.
+
+
+## Optional preference consent comparison
+
+`preference_preflight` is a nonmonetary operation. Input exactly
+{operation, observed, request, approved, now}; no currency or scale.
+now and expires_at are trusted-host-supplied integer UTC epoch seconds.
+Both request and approved (or null for unestablished consent) have
+{binding, expected_generation, target_version, target_tree, action,
+preferences, expires_at}. Binding is {principal, tenant, namespace, scope}
+with opaque aliases and scope user-local or organization-local.
+Generation is an opaque nonreusable host-issued identifier, not ABSENT;
+target_version and target_tree identify the exact installed package.
+Action set/migrate requires an allowlisted complete preferences object;
+revoke requires null. The helper compares the validated JSON values,
+not a signature or raw byte identity. The host must bind the exact
+reviewed payload and authentic consent separately.
+
+observed is null when trusted private state is unavailable, otherwise
+{binding, generation, installed_version, installed_tree, state,
+overlay_version, overlay_tree}. state is ABSENT, PRESENT or INVALID.
+Only PRESENT has a verified overlay version and tree; other states use
+null for both. A set cannot overwrite a stale or invalid overlay.
+Migration requires a present prior identity different from the installed
+identity, plus independently established compatibility and renewed consent.
+Revocation does not require applying prior values.
+
+Returns only status, reason codes and CONSENT_COMPARISON_ONLY evidence;
+no private aliases or preference values echoed. Exit 0 means supplied
+fields are PREFLIGHT_CONSISTENT, not approved, persisted or verified
+against the host; exit 2 means HOLD or INVALID_INPUT. The host must
+establish the authentic observations, principal and role authorization,
+clock, nonreusable generations including absent state, actual compatibility,
+atomic compare-and-set and independent readback. If these cannot be
+established, no persistent mutation; NOT_SAVED or UNKNOWN as appropriate.
+No filesystem, network or state mutation; no authorization by flags.

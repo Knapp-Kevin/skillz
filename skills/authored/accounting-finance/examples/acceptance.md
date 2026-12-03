@@ -144,3 +144,20 @@ The first two cases are implemented as synthetic CLI arithmetic regressions; age
   evidence or report HOLD. Rebuild and re-review affected results before
   fresh approval. These are designed operational scenarios, not
   observed native host or provider executions.
+
+
+## Preference consent and revocation (0.9.1 candidate)
+
+- Approve a first save at generation g1; a later save and revoke leave
+  the store absent at g3. Reject the g1 approval. A concurrent writer
+  at g4 also invalidates earlier authorization, even for identical values.
+- Change tenant, namespace, scope, exact proposed values, expiration or
+  installed package after consent. HOLD the mutation; no public write.
+- Migrate only a verified existing prior overlay with renewed consent,
+  compatible values and actual current package identity. Never activate
+  stale or revoked data. Permit a separately authorized revoke of an
+  invalid record without applying its contents.
+- If host isolation, nonreusable generation, atomic compare-and-set or
+  readback is unavailable, no new persistent change; NOT_SAVED. If an
+  attempted authorized mutation's readback is ambiguous, UNKNOWN and
+  reconcile, never replay. No actual host persistence is claimed.
