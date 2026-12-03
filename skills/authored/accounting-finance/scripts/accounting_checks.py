@@ -2,6 +2,7 @@
 """Bounded local decimal checks; no external data access or mutations."""
 import datetime as dt
 import decimal
+from fractions import Fraction
 import json
 import re
 import sys
@@ -314,6 +315,61 @@ def evaluate(data):
                             "status": status})
         out.update(status="ARITHMETIC_TIED" if tied else "NOT_RECONCILED",
                    claims=results)
+    elif op == "discounted_cash_flows":
+        shape(data, base + ("initial", "flows", "rate_bps", "rounding_policy"))
+        rate = data["rate_bps"]
+        require(type(rate) is int and -9000 <= rate <= 100000, "INVALID_RATE")
+        require(data["rounding_policy"] == "total_half_even", "UNSUPPORTED_ROUNDING")
+        flows = rows(data["flows"], True)
+        require(len(flows) <= 120, "INVALID_PERIOD_COUNT")
+        initial = amount(data["initial"])
+        require(initial <= 0, "POSITIVE_INITIAL_FLOW")
+        initial_units = int(initial.scaleb(scale))
+        factor = Fraction(10000, 10000 + rate)
+        discounted = Fraction(initial_units)
+        undiscounted = initial_units
+        for period, value in enumerate(flows, 1):
+            units = int(amount(value).scaleb(scale))
+            discounted += units * factor ** period
+            undiscounted += units
+        # Round the exact rational total once, never each individual flow.
+        q, r = divmod(abs(discounted.numerator), discounted.denominator)
+        if 2 * r > discounted.denominator or (2 * r == discounted.denominator and q % 2):
+            q += 1
+        units = -q if discounted < 0 else q
+        require(abs(units) <= int(MAX_AMOUNT.scaleb(scale)), "NPV_RESULT_LIMIT")
+        out.update(status="COMPUTED", rate_bps=rate, periods=len(flows),
+                   rounding_policy=data["rounding_policy"],
+                   npv=fmt(D(units).scaleb(-scale)),
+                   undiscounted_total=fmt(D(undiscounted).scaleb(-scale)))
+    elif op == "population_ties":
+        shape(data, base + ("source", "target"))
+        populations = {}
+        for side in ("source", "target"):
+            entries = {}
+            for row in rows(data[side]):
+                shape(row, ("id", "amount"))
+                key = identifier(row["id"])
+                require(key not in entries, "DUPLICATE_POPULATION_ID")
+                entries[key] = amount(row["amount"])
+            populations[side] = entries
+        source, target = populations["source"], populations["target"]
+        require(source or target, "EMPTY_POPULATIONS")
+        result, tied = [], True
+        for key in sorted(source.keys() | target.keys()):
+            a, b = source.get(key), target.get(key)
+            difference = None if a is None or b is None else a-b
+            status = ("MISSING_SOURCE" if a is None else "MISSING_TARGET" if b is None else
+                      "ARITHMETIC_TIED" if difference == 0 else "NOT_RECONCILED")
+            tied = tied and status == "ARITHMETIC_TIED"
+            result.append({"id": key, "source": None if a is None else fmt(a),
+                           "target": None if b is None else fmt(b),
+                           "difference": None if difference is None else fmt(difference),
+                           "status": status})
+        out.update(status="ARITHMETIC_TIED" if tied else "NOT_RECONCILED",
+                   source_count=len(source), target_count=len(target),
+                   source_total=fmt(sum(source.values(), D(0))),
+                   target_total=fmt(sum(target.values(), D(0))), items=result)
     elif op == "periodic_fifo":
         shape(data, base + ("layers","issued_quantity","reported_quantity","reported_value"))
         def quantity(value):

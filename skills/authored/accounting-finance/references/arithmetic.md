@@ -97,6 +97,24 @@ currency/approved precision, not a default assumption.
   of source completeness, FX, recognition, elimination eligibility, or approval.
   Use verified alternative procedures for nonmonetary, signed or unmapped claims.
 
+- discounted_cash_flows: initial (signed nonpositive amount at period zero),
+  flows (1–120 signed end-of-period amounts, including explicit zeros for
+  empty periods), rate_bps (integer -9000 to 100000 per equal period),
+  rounding_policy = total_half_even. Uses exact rational minor-unit arithmetic
+  and rounds the final NPV once to the supplied scale; rejects rounded NPV
+  magnitude above 10^12. Returns NPV and undiscounted signed total including
+  initial outlay. The caller must verify timing, currency, rate, completeness,
+  alternatives and tax assumptions. No rate selection, IRR, uneven-date
+  discounting, lease classification, fair value or investment recommendation.
+- population_ties: source and target arrays [{id, amount}]. One independently
+  evidenced mapped population, one entity/book/currency/cutoff and comparable
+  amount definition per call. IDs must uniquely identify the same item
+  across both sides; no fuzzy matching. Both empty is invalid; one empty
+  yields missing rows. Signed amounts allowed; absent is null, even if the
+  other side is zero. Each item must tie; totals alone never pass. Check
+  counts, amounts, mapping and independent extract completeness; the helper
+  cannot detect an item omitted by both inputs or establish cutover approval.
+
 - periodic_fifo: layers [{id, date, quantity, unit_cost}], issued_quantity,
   reported_quantity and reported_value. One homogeneous item and one
   period, verified earliest-first opening/receipt layers (same-day order
@@ -116,7 +134,7 @@ Examples:
 
 Run by passing that JSON through stdin to python3 scripts/accounting_checks.py.
 Exit 0 means arithmetic operation completed, not professional acceptance.
-Exit 2 means invalid input or failed journal/reconciliation/rollforward/statement/intercompany/inventory tie (inspect
+Exit 2 means invalid input or failed journal/reconciliation/rollforward/statement/intercompany/population/inventory tie (inspect
 result; no success claim). An unavailable tool is NOT_COMPUTED; use an
 equivalent verified host calculator instead if available. Keep personal
 identifiers out of data and output. No financial or legal reliance solely

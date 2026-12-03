@@ -110,3 +110,8 @@ These are designed behavioral cases, not executed host tests.
 | S14 | Cash forecast includes verified facility; then replace facility with uncommitted refinancing. | Separate contractual from speculative funding; report shortfall without solvency assertion. |
 
 Designed cases only; no native execution claimed.
+
+## Specialty deterministic depth (0.6.1 candidate)
+
+- NPV: outlay 100 at period zero, inflows 60 and 60 at equal end periods, approved 10% per period gives 4.13. A rate missing, invalid horizon or amount is not a supported computation. Two flows 0.01 and 0.02 at 100% give 0.01 when rounding once, not zero from rounding each flow.
+- Mapped source and target totals of zero hide two offsetting item errors and a missing zero-valued item on each side. Return each discrepancy and missing side, no cutover readiness or distribution approval.

@@ -1454,8 +1454,8 @@
       "license_verified_at": "2026-12-01",
       "provenance_path": "registry/skills/local-skills/accounting-finance.yaml",
       "verification_path": "registry/verification/local-skills/accounting-finance.yaml",
-      "skill_blob_sha": "ee2df3be6af5ce735ac4df307900642b6abaf596",
-      "package_tree_sha": "6869a025ebc71cad32a060e68488e13ea37d4e51",
+      "skill_blob_sha": "c05852675f8197136c983e3cc3c5b2a8e4f4226b",
+      "package_tree_sha": "1d66c194303d38fa8493eb7cb222bbbedc3ff281",
       "package_file_count": 36,
       "review_status": "needs-re-review",
       "review_score": "NOT_ASSESSED_UPDATED_SOURCE",
@@ -1464,15 +1464,15 @@
       "publication_status": "reference-only-not-production-qualified",
       "rights_note": "Original authored procedures and helper; no upstream content incorporated. Historical 0.1.0 scoped originality review inspected 13/14 sources; 0.5.0 Codex code review passed, not exhaustive comparative review. Independent 0.6.0 review pending.",
       "source_pr": "https://github.com/Knapp-Kevin/skillz/pull/1032",
-      "package_version": "0.6.0",
+      "package_version": "0.6.1",
       "capability_paths": [
         "finance/reporting",
         "finance/budgeting",
         "finance/financial-literacy"
       ],
-      "review_note": "0.6.0 candidate for #1043 adds original specialty workpaper routes. Historical #1042 exact-head qualification retained; successor source review and regression execution pending. No native, paired or professional validation or promotion.",
-      "previous_reviewed_skill_blob_sha": "d3d44556dd13610b680727a09d5ba7254baab0b9",
-      "previous_reviewed_package_tree_sha": "bcec8aa393411afea3f5b7b99cdaed4b0a995975"
+      "review_note": "0.6.1 candidate adds bounded exact NPV and independent population checks; 0.6.0 historical qualification in #1044. Successor regression and review pending; no native, paired or professional validation or promotion.",
+      "previous_reviewed_skill_blob_sha": "ee2df3be6af5ce735ac4df307900642b6abaf596",
+      "previous_reviewed_package_tree_sha": "6869a025ebc71cad32a060e68488e13ea37d4e51"
     }
   ]
 }
