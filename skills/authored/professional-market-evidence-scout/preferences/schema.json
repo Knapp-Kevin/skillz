@@ -22,7 +22,10 @@
     },
     "base_package_tree_sha1": {
       "type": "string",
-      "pattern": "^[a-f0-9]{40}$"
+      "pattern": "^[a-f0-9]{40}$",
+      "not": {
+        "const": "0000000000000000000000000000000000000000"
+      }
     },
     "scope": {
       "enum": [

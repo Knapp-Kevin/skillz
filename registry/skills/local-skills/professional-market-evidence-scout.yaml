@@ -19,8 +19,8 @@ portability: high
 review_status: needs-re-review
 dependency_status: self-contained-text-package
 dependencies: "Six-file text package; optional scoped host access, no bundled runtime"
-content_blob_sha: 0e745e5af590ceed0d15f6e36f07a88247d266bb
-complete_package_tree_sha: 21dc5a57d4cc19271ac9ade272f784748a58f713
+content_blob_sha: 6807b0b6826cc51d8d024d1973d1be2f56fe94df
+complete_package_tree_sha: c5024b2b2dc9c03b8ff0d8fc84eb69c2bde039e4
 historical_comparators: "skills/career-radar/SKILL.md"
 historical_origin_status: "Historical author marker/account ownership known, underlying authorship and rights not proven"
 rights_resolution: "Only new independently drafted content MIT; legacy files unchanged"
@@ -30,3 +30,4 @@ rationale: "Historical v1.1 three-file static review 18/20; docs/reviews/2026-11
 review_20261119: "Exact new v1.2 package pinned and source-level review under issue #738. Five offline emulations and no independent host A/B or measured 1.5x gain."
 
 # 2026-12-03 #1083: v1.3.0 exact candidate; no independent admission yet.
+# 2026-12-03: F1/F2 remediation; successor needs independent re-review.

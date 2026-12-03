@@ -718,8 +718,8 @@
       "license_verified_at": "2026-11-18",
       "provenance_path": "registry/skills/local-skills/professional-market-evidence-scout.yaml",
       "verification_path": "registry/verification/local-skills/professional-market-evidence-scout.yaml",
-      "skill_blob_sha": "0e745e5af590ceed0d15f6e36f07a88247d266bb",
-      "package_tree_sha": "21dc5a57d4cc19271ac9ade272f784748a58f713",
+      "skill_blob_sha": "6807b0b6826cc51d8d024d1973d1be2f56fe94df",
+      "package_tree_sha": "c5024b2b2dc9c03b8ff0d8fc84eb69c2bde039e4",
       "package_file_count": 6,
       "review_status": "needs-re-review",
       "review_score": "NOT_ASSESSED_UPDATED_SOURCE",
@@ -736,7 +736,7 @@
       "capability_mapping_ref": "registry/discovery/frostwulf-independent-final-twelve-routing-20261118.json",
       "previous_reviewed_skill_blob_sha": "66d344acbcdf62390efd37f059a76622d90bfcfd",
       "previous_reviewed_package_tree_sha": "d0cf2ad1131a0b8a152a22e112a6494f2c1f8a1c",
-      "review_note": "Exact v1.3.0 candidate under #1083; 36 authored falsification specifications, internal source challenge and structural assertions only. Independent review and host qualification pending; native behavior NOT_RUN. Historical receipts retained."
+      "review_note": "v1.3.0 successor candidate after independent HOLD (issue #1083 comment 7392508349): normative anchors repaired; all-zero preference tree rejected; explicit overlay rejection/precedence reaffirmed. Prior independent review applies to previous exact tree only; re-review and canonical gate rerun pending. Native behavior NOT_RUN."
     },
     {
       "id": "statement-variance-reviewer",

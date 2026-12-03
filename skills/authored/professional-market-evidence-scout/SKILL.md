@@ -270,6 +270,10 @@ before using or proposing durable preferences. The sole allowed key,
 `report-order`, changes completed role-cluster presentation order only,
 not inclusion, search, ranking, eligibility, counts, limitations or evidence.
 Never store profiles, employers, compensation or policy in preferences.
+Reject the entire overlay on extra keys, incompatible tree/version or
+unverified scope; use current permitted choices or neutral defaults.
+When organization and personal defaults conflict and override authority
+is unverified, use neutral presentation or HOLD the affected preference.
 At meaningful closeout distinguish CANONICAL_CANDIDATE, LOCAL_PREFERENCE,
 MIXED, NO_ACTION and HOLD. Never weaken protected outcomes or treat mandatory
 organization policy as a preference. No verified private store means
