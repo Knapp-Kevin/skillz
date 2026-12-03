@@ -15,6 +15,10 @@ import sys
 
 MAX_BYTES = 1_048_576
 MAX_PRS = 256
+MAX_JSON_DEPTH = 64
+MAX_OVERLAP_PEERS = 16
+MAX_OVERLAP_PATHS = 8
+MAX_NUMBER = 1_000_000_000
 SHA = re.compile(r"^[0-9a-f]{40}$")
 LABEL = re.compile(r"^[A-Za-z0-9_.:/-]{1,128}$")
 PATH = re.compile(r"^[A-Za-z0-9_.@+ -][A-Za-z0-9_.@+ /-]{0,255}$")
@@ -59,6 +63,7 @@ def check_name(value):
 def sha(value, what):
     need(isinstance(value, str) and SHA.fullmatch(value) is not None,
          what + ": exact 40-char lowercase SHA required")
+    need(value != "0" * 40, what + ": zero SHA is not an identity")
     return value
 
 
@@ -72,8 +77,9 @@ def timestamp(value):
          "observed_at requires timezone")
 
 
-def unique(seq, limit, label):
+def unique(seq, limit, label, item_type):
     need(isinstance(seq, list) and len(seq) <= limit, label + ": invalid/oversize list")
+    need(all(type(item) is item_type for item in seq), label + ": invalid item type")
     need(len(seq) == len(set(seq)), label + ": duplicate entries")
 
 
@@ -86,6 +92,30 @@ def normalized_path(path):
     return path
 
 
+def check_json_depth(text):
+    # Lexical container bound, independent of interpreter decoder recursion.
+    depth = 0
+    quoted = False
+    escaped = False
+    for char in text:
+        if quoted:
+            if escaped:
+                escaped = False
+            elif char == "\\":
+                escaped = True
+            elif char == '"':
+                quoted = False
+        elif char == '"':
+            quoted = True
+        elif char in "[{":
+            depth += 1
+            need(depth <= MAX_JSON_DEPTH, "JSON nesting exceeds limit")
+        elif char in "]}":
+            depth -= 1
+            need(depth >= 0, "invalid JSON nesting")
+    need(depth == 0 and not quoted, "invalid JSON nesting")
+
+
 def read_json(path):
     p = Path(path).absolute()
     need(p.is_file() and not any(x.is_symlink() for x in (p, *p.parents)),
@@ -94,8 +124,13 @@ def read_json(path):
     with p.open("rb") as f:
         raw = f.read(MAX_BYTES + 1)
         need(len(raw) <= MAX_BYTES, "input exceeds one MiB")
-        return json.loads(raw.decode("utf-8"), object_pairs_hook=unique_keys,
-                         parse_constant=lambda _: (_ for _ in ()).throw(Hold("nonfinite JSON")))
+        text = raw.decode("utf-8")
+        check_json_depth(text)
+        try:
+            return json.loads(text, object_pairs_hook=unique_keys,
+                              parse_constant=lambda _: (_ for _ in ()).throw(Hold("nonfinite JSON")))
+        except RecursionError as exc:
+            raise Hold("JSON decoder recursion limit") from exc
 
 
 def unique_keys(pairs):
@@ -119,7 +154,7 @@ def parse(data):
     fields(policy, ("observed_complete", "merge_queue", "review_required",
                     "required_checks"), label="policy")
     need(type(policy["observed_complete"]) is bool, "nonboolean policy completeness")
-    need(policy["merge_queue"] in QUEUE, "invalid merge queue mode")
+    need(isinstance(policy["merge_queue"], str) and policy["merge_queue"] in QUEUE, "invalid merge queue mode")
     need(type(policy["review_required"]) is bool, "nonboolean review requirement")
     checks = policy["required_checks"]
     need(isinstance(checks, list) and len(checks) <= 64, "invalid required checks")
@@ -137,15 +172,15 @@ def parse(data):
                     "review", "checks", "depends_on", "touched_paths",
                     "paths_complete", "issue_refs"), label="PR")
         n = pr["number"]
-        need(type(n) is int and n > 0 and n <= 1_000_000_000, "invalid PR number")
+        need(type(n) is int and n > 0 and n <= MAX_NUMBER, "invalid PR number")
         need(n not in by_num, "duplicate PR number")
         sha(pr["head_sha"], "PR HEAD")
         sha(pr["base_sha"], "PR base SHA")
         need(type(pr["draft"]) is bool, "nonboolean draft")
-        need(pr["mergeability"] in MERGEABILITY, "invalid mergeability")
+        need(isinstance(pr["mergeability"], str) and pr["mergeability"] in MERGEABILITY, "invalid mergeability")
         review = pr["review"]
         fields(review, ("state", "head_sha"), label="review")
-        need(review["state"] in REVIEW, "invalid review state")
+        need(isinstance(review["state"], str) and review["state"] in REVIEW, "invalid review state")
         need(review["head_sha"] is None or isinstance(review["head_sha"], str),
              "invalid review SHA")
         if review["head_sha"] is not None:
@@ -159,19 +194,19 @@ def parse(data):
                     safe_label(check["app"], "check app"))
             need(pair not in seen, "duplicate check identity in PR " + str(n))
             seen.add(pair)
-            need(check["state"] in CHECK, "invalid check state")
+            need(isinstance(check["state"], str) and check["state"] in CHECK, "invalid check state")
             sha(check["head_sha"], "check HEAD")
-        unique(pr["depends_on"], MAX_PRS, "dependencies")
+        unique(pr["depends_on"], MAX_PRS, "dependencies", int)
         for dep in pr["depends_on"]:
-            need(type(dep) is int and dep > 0 and dep != n,
+            need(type(dep) is int and 0 < dep <= MAX_NUMBER and dep != n,
                  "invalid/self PR dependency")
-        unique(pr["touched_paths"], 256, "touched paths")
+        unique(pr["touched_paths"], 256, "touched paths", str)
         for path in pr["touched_paths"]:
             normalized_path(path)
         need(type(pr["paths_complete"]) is bool, "nonboolean path completeness")
-        unique(pr["issue_refs"], 128, "issue references")
+        unique(pr["issue_refs"], 128, "issue references", int)
         for i in pr["issue_refs"]:
-            need(type(i) is int and i > 0, "invalid issue reference")
+            need(type(i) is int and 0 < i <= MAX_NUMBER, "invalid issue reference")
         by_num[n] = pr
     return policy, required, by_num
 
@@ -202,6 +237,10 @@ def plan(data):
     order = topological(by_num)
     rows = []
     candidate_numbers = []
+    # Precompute immutable path sets; at most MAX_PRS squared intersections.
+    path_sets = {n: set(pr["touched_paths"]) for n, pr in by_num.items()
+                 if pr["paths_complete"]}
+    complete_numbers = sorted(path_sets)
     for n in order:
         pr = by_num[n]
         reasons = []
@@ -220,14 +259,17 @@ def plan(data):
             reasons.append("PROVIDER_REPORTED_BLOCKED")
         elif pr["mergeability"] == "unknown":
             holds.append("MERGEABILITY_NOT_ESTABLISHED")
-        if policy["review_required"]:
-            review = pr["review"]
-            if review["state"] == "changes_requested":
-                reasons.append("REVIEW_CHANGES_REQUESTED")
-            elif review["state"] != "approved":
-                holds.append("REQUIRED_REVIEW_NOT_APPROVED")
-            if review["head_sha"] != pr["head_sha"]:
-                holds.append("REVIEW_NOT_BOUND_TO_CURRENT_HEAD")
+        review = pr["review"]
+        # A reported negative review must not disappear merely because the
+        # supplied policy does not require an approval. Live policy recheck
+        # may resolve it; this offline planner never dismisses reviews.
+        if review["state"] == "changes_requested":
+            reasons.append("REVIEW_CHANGES_REQUESTED")
+        elif policy["review_required"] and review["state"] != "approved":
+            holds.append("REQUIRED_REVIEW_NOT_APPROVED")
+        if (policy["review_required"] or review["state"] == "changes_requested") and (
+                review["head_sha"] != pr["head_sha"]):
+            holds.append("REVIEW_NOT_BOUND_TO_CURRENT_HEAD")
         observed = {(c["name"], c["app"]): c for c in pr["checks"]}
         for name, app in sorted(required):
             check = observed.get((name, app))
@@ -249,12 +291,23 @@ def plan(data):
         if not pr["paths_complete"]:
             holds.append("CHANGED_PATH_INVENTORY_INCOMPLETE")
         overlapping = []
-        for other_n, other in sorted(by_num.items()):
-            if other_n == n or not (pr["paths_complete"] and other["paths_complete"]):
-                continue
-            common = sorted(set(pr["touched_paths"]) & set(other["touched_paths"]))
-            if common:
-                overlapping.append({"with_pr": other_n, "paths": common})
+        overlap_peer_count = 0
+        overlap_path_count = 0
+        overlap_truncated = False
+        if n in path_sets:
+            for other_n in complete_numbers:
+                if other_n == n:
+                    continue
+                common = path_sets[n] & path_sets[other_n]
+                if not common:
+                    continue
+                overlap_peer_count += 1
+                overlap_path_count += len(common)
+                if len(overlapping) < MAX_OVERLAP_PEERS:
+                    overlapping.append({"with_pr": other_n,
+                                        "paths": sorted(common)[:MAX_OVERLAP_PATHS]})
+                if overlap_peer_count > MAX_OVERLAP_PEERS or len(common) > MAX_OVERLAP_PATHS:
+                    overlap_truncated = True
         if reasons:
             state = "BLOCKED"
         elif holds:
@@ -266,6 +319,10 @@ def plan(data):
                      "state": state, "blocking_reasons": sorted(set(reasons)),
                      "unverified_requirements": sorted(set(holds)),
                      "overlapping_paths_advisory": overlapping,
+                     "overlap_peer_count": overlap_peer_count,
+                     "overlap_path_occurrence_count": overlap_path_count,
+                     "overlap_advisory_truncated": overlap_truncated,
+                     "overlap_inventory_complete": len(path_sets) == len(by_num),
                      "declared_issue_refs_not_closed": sorted(pr["issue_refs"]),
                      "next_required_action": (
                          "FIX_BLOCKERS_AND_RECAPTURE" if reasons else
@@ -274,6 +331,9 @@ def plan(data):
     return {"schema_version": 1, "status": "STATIC_INTEGRATION_PLAN_ONLY",
             "claimed_repository": data["repository"],
             "claimed_base_sha": data["base_sha"],
+            "claimed_base_branch": data["base_branch"],
+            "overlap_peer_sample_limit": MAX_OVERLAP_PEERS,
+            "overlap_path_sample_limit": MAX_OVERLAP_PATHS,
             "claimed_observed_at": data["observed_at"],
             "declared_merge_queue_mode": policy["merge_queue"],
             "plan_order": order, "first_recheck_candidate": (
