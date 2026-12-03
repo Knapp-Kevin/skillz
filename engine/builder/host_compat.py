@@ -167,7 +167,7 @@ CLAUDE_DISCOVERY = {
         "Audit, repair or optimize CI reliability, cost and workflow obligations; preserve proven safeguards and validate evidence before changing merge requirements.",
     ),
     "claim-evidence-adjudicator": (
-        "a5ee57537139043fef24dbedfa6011d3be0ff241",
+        "758b3c20cf448a235408f00e50e6856b632577e5",
         "Adjudicate contested factual claims with falsifiable subclaims, independently identified sources, contradictions and explicit confidence. Not for publishing corrections.",
     ),
     "decision-record-steward": (

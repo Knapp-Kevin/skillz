@@ -289,11 +289,11 @@
       "skill_name": "claim-evidence-adjudicator",
       "local_path": "skills/authored/claim-evidence-adjudicator/SKILL.md",
       "fingerprint_algorithm": "git-blob-sha1",
-      "content_blob_sha": "524507190260732cb28ac40ad0865672de5c2980",
-      "complete_package_tree_sha": "4f1576d8c8170e1b14f97e761a2dcfd4a8bcd0c4",
-      "verification_status": "verified",
+      "content_blob_sha": "758b3c20cf448a235408f00e50e6856b632577e5",
+      "complete_package_tree_sha": "ad2a2224df7f1a213a579a50b42b75250d9500f7",
+      "verification_status": "unverified",
       "validation_status": "not-run",
-      "rubric_score": "18/20",
+      "rubric_score": "NOT_ASSESSED_UPDATED_SOURCE",
       "tags": {
         "use_case": [
           "research",
@@ -315,10 +315,10 @@
           "high"
         ]
       },
-      "notes": "Exact v1.1 source and three-element package re-pinned after source-level research-claim parity repairs; five offline synthetic cases for historical Fact Check, no independent agent-host A/B or 1.5x gain.",
-      "previous_content_blob_sha": "63864e5ed30deee2be15c3044ddb87fd641145a0",
-      "previous_package_tree_sha": "f4fbdc7847e5e045b7ba298e84f31013b2d4fef7",
-      "reviewed_at": "2026-11-19"
+      "notes": "Independent ACCEPT_SCOPE for exact v1.2.2 stable portable reference (https://github.com/Knapp-Kevin/skillz/issues/1084#issuecomment-7394200640); 58/58 independently and hosted, 18 oracle scenarios zero mismatches, 7/8 targeted mutations caught, 16 schema negatives rejected and real-tree positive accepted, 25 source-plan cases across 10 assessed hosts and static readiness 10/10. Three LOW nonblocking advisories retained in candidate review; no rubric promotion or native validation. Distribution pending. v1.2.2 exact candidate #1084: bounded file read and JSON depth, incomplete lineage handling, evidence-logic and preference safeguards; 58 regression specifications, 25 normative acceptance cases. Exact executable, independent and host qualification pending. Native behavior NOT_RUN. Historical reviewed tree 4f1576d8c8170e1b14f97e761a2dcfd4a8bcd0c4, blob 524507190260732cb28ac40ad0865672de5c2980, score 18/20: Exact v1.1 source and three-element package re-pinned after source-level research-claim parity repairs; five offline synthetic cases for historical Fact Check, no independent agent-host A/B or 1.5x gain.",
+      "previous_content_blob_sha": "524507190260732cb28ac40ad0865672de5c2980",
+      "previous_package_tree_sha": "4f1576d8c8170e1b14f97e761a2dcfd4a8bcd0c4",
+      "reviewed_at": "2026-12-03"
     },
     {
       "skill_name": "research-methods-appraiser",

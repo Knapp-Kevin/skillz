@@ -11,9 +11,10 @@ identities, source locators, private policy, free text or instructions here.
 Resolve applicable rules, host constraints, canonical correctness and verified
 mandatory organization policy before preferences. Treat authoritative policy
 as separately scoped requirements with verified owner, effective period and
-source; conflicting mandatory policy means HOLD affected work. Current permitted
-user choice supersedes older personal choice; organization defaults may be
-overridden only where allowed. Resolve the trusted installed version/tree
+source; conflicting mandatory policy means HOLD affected work. Resolve organization defaults before personal defaults, then the current
+permitted request. Personal/current choices override organization defaults
+only where allowed; mandatory policy is not an overlay. If precedence is
+unverified, use neutral presentation or HOLD the affected preference. Resolve the trusted installed version/tree
 and authenticated principal, tenant and skill before any authorized private
 read. Separate personal and organization namespaces; organization writes need
 actual policy-owner/role authority. Never infer identity from file contents.
