@@ -1,22 +1,22 @@
 schema_version: 1
 skill_name: release-evidence-reconciler
-skill_version: "0.1.0"
+skill_version: "0.3.0"
 source_id: local-skills
 license_spdx: MIT
 license_evidence_path: skills/authored/release-evidence-reconciler/LICENSE
 copyright_holder: Kevin Knapp
 local_path: skills/authored/release-evidence-reconciler/SKILL.md
 fingerprint_algorithm: git-blob-sha1
-content_blob_sha: ee023e06a4d43331eaae9cb0a034cdbe35292320
-complete_package_tree_sha: 229be4106460ac6d72bc00778e088d2bf6a646a2
+content_blob_sha: 41d9e58647d2a88b33c13a36a074ff9b99153da2
+complete_package_tree_sha: 8336e49227daf0994633f26d16b2e1e9cea6b230
 characterized_at: "2026-11-23"
 reviewed_at: "2026-11-23"
 verification_status: needs-re-review
-verification_basis: exact-provider-display-name-correction-pending-tests
+verification_basis: bounded-integrity-successor-pending-tests
 validation_status: not-run
-validation_note: "Actions #45123071252 PASS 55/55 synthetic Python tests at PR #883 source HEAD 0561bb4abf7d9260b5de105d184d1978fcc6ecea. Authored provenance/feedback #45123071291 PASS 11/11, Socket Security SUCCESS. No real GitHub build or publishing origin, cryptographic attestation trust verification, actual installation, user outcome or consuming agent. Exact provider check display names preserve interior spaces, punctuation and printable Unicode; neutral checks remain holds. Prior receipts historical; native behavior not run."
+validation_note: "Previous tree 229be410 passed 59/59 tests at #1021; v0.3.0 exact tests and review pending. Actual provenance, install and host behavior NOT_RUN."
 rubric: docs/skill-verification.md
-rubric_score: "NOT_ASSESSED_EXACT_V0_1_0"
+rubric_score: "NOT_ASSESSED_UPDATED_SOURCE"
 tags:
   use_case: [release-integrity, published-artifact-drift, provenance]
   lifecycle: [verification, publication, assurance]

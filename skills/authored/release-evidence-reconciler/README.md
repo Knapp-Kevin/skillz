@@ -27,3 +27,7 @@ cryptographic attestation verification, actual installation and
 user acceptance require separate authorized host evidence.
 
 Read [SKILL.md](SKILL.md) and [synthetic cases](examples/acceptance.md).
+
+## v0.3.0 bounded integrity candidate
+
+Aggregate measured artifact reads are capped at 256 MiB; each occurrence consumes budget even if an attempted comparison later fails. Malformed enum types, deep JSON and oversized actual manifest reads fail closed. Schema 1 reports `target_context_bound: false`; its local byte match cannot establish platform-specific installation coverage. See [private presentation preferences](references/preference-lifecycle.md). Exact qualification pending.

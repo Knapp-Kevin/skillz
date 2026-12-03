@@ -19,6 +19,7 @@ import sys
 MAX_JSON = 1_048_576
 MAX_ARTIFACT_BYTES = 134_217_728
 MAX_CHANNELS = 32
+MAX_TOTAL_ARTIFACT_BYTES = 268_435_456
 SHA1 = re.compile(r"^[0-9a-f]{40}$")
 SHA256 = re.compile(r"^[0-9a-f]{64}$")
 IDENT = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_+./:@-]{0,127}$")
@@ -86,13 +87,18 @@ def read_json(path):
     need(p.is_file() and not any(a.is_symlink() for a in (p, *p.parents)),
          "JSON_PATH_MISSING_OR_SYMLINKED")
     need(p.stat().st_size <= MAX_JSON, "INPUT_JSON_TOO_LARGE")
-    with p.open(encoding="utf-8") as stream:
-        return json.load(stream, object_pairs_hook=unique_json_keys,
-                         parse_constant=lambda _: (_ for _ in ()).throw(
-                             Invalid("NONFINITE_JSON")))
+    with p.open("rb") as stream:
+        raw = stream.read(MAX_JSON + 1)
+    need(len(raw) <= MAX_JSON, "INPUT_JSON_TOO_LARGE")
+    try:
+        return json.loads(raw.decode("utf-8"), object_pairs_hook=unique_json_keys,
+                          parse_constant=lambda _: (_ for _ in ()).throw(
+                              Invalid("NONFINITE_JSON")))
+    except RecursionError as exc:
+        raise Invalid("INPUT_JSON_TOO_DEEP") from exc
 
 
-def local_digest(root, relative):
+def local_digest(root, relative, budget=None):
     """Hash regular local bytes from a non-symlinked bounded directory.
 
     Not a sandbox: callers must provide an authorized *stable/isolated*
@@ -121,17 +127,25 @@ def local_digest(root, relative):
         need(stat.S_ISREG(info.st_mode), "ARTIFACT_NOT_REGULAR_FILE")
         need(0 <= info.st_size <= MAX_ARTIFACT_BYTES,
              "ARTIFACT_TOO_LARGE")
+        if budget is None:
+            budget = {"remaining": MAX_TOTAL_ARTIFACT_BYTES, "measured": 0}
+        need(info.st_size <= budget["remaining"], "AGGREGATE_ARTIFACT_BUDGET_EXHAUSTED")
         digest = hashlib.sha256()
         size = 0
-        with os.fdopen(os.dup(fd), "rb", closefd=True) as f:
-            while True:
-                chunk = f.read(min(1 << 20, MAX_ARTIFACT_BYTES + 1 - size))
+        with os.fdopen(os.dup(fd), "rb", buffering=0, closefd=True) as f:
+            while size < info.st_size:
+                chunk = f.read(min(1 << 20, info.st_size - size))
                 if not chunk:
                     break
                 size += len(chunk)
-                need(size <= MAX_ARTIFACT_BYTES, "ARTIFACT_TOO_LARGE")
+                budget["remaining"] -= len(chunk)
+                budget["measured"] += len(chunk)
                 digest.update(chunk)
-        need(size == info.st_size, "ARTIFACT_SIZE_CHANGED_DURING_READ")
+        final = os.fstat(fd)
+        need(size == info.st_size == final.st_size and
+             info.st_mtime_ns == final.st_mtime_ns and
+             info.st_ctime_ns == final.st_ctime_ns,
+             "ARTIFACT_CHANGED_DURING_READ")
         return digest.hexdigest(), size
     finally:
         os.close(fd)
@@ -171,7 +185,7 @@ def inspect(data, root):
         fields(check, ("name", "app", "state", "head_sha"), where="observed check")
         key = (check_name(check["name"]), ident(check["app"], "check app"))
         need(key not in observed, "DUPLICATE_OBSERVED_CHECK")
-        need(check["state"] in CHECK_STATES, "INVALID_CHECK_STATE")
+        need(isinstance(check["state"], str) and check["state"] in CHECK_STATES, "INVALID_CHECK_STATE")
         sha(check["head_sha"], SHA1, "check HEAD")
         observed[key] = check
 
@@ -213,6 +227,7 @@ def inspect(data, root):
          "INVALID_CHANNEL_COUNT")
     seen = set()
     output = []
+    budget = {"remaining": MAX_TOTAL_ARTIFACT_BYTES, "measured": 0}
     for item in channels:
         fields(item, ("id", "platform", "architecture", "filename",
                       "build_sha256", "published_sha256_claim",
@@ -230,7 +245,7 @@ def inspect(data, root):
         provenance = item["provenance"]
         fields(provenance, ("status", "subject_sha256", "source_commit",
                            "repository", "verifier_receipt"), where="provenance")
-        need(provenance["status"] in ATTEST_STATES, "INVALID_ATTEST_STATUS")
+        need(isinstance(provenance["status"], str) and provenance["status"] in ATTEST_STATES, "INVALID_ATTEST_STATUS")
         sha(provenance["subject_sha256"], SHA256, "provenance subject digest")
         sha(provenance["source_commit"], SHA1, "provenance source")
         ident(provenance["repository"], "provenance repository")
@@ -249,7 +264,7 @@ def inspect(data, root):
             blocked.append("ATTESTATION_SOURCE_OR_REPO_DIFFERS:" + key)
         install = item["install"]
         fields(install, ("status", "artifact_sha256", "receipt"), where="install")
-        need(install["status"] in INSTALL_STATES, "INVALID_INSTALL_STATUS")
+        need(isinstance(install["status"], str) and install["status"] in INSTALL_STATES, "INVALID_INSTALL_STATUS")
         sha(install["artifact_sha256"], SHA256, "install artifact digest")
         if install["artifact_sha256"] != item["build_sha256"]:
             blocked.append("INSTALL_ARTIFACT_DIGEST_DIFFERS:" + key)
@@ -263,7 +278,7 @@ def inspect(data, root):
             ident(install["receipt"], "install receipt")
         local = None
         try:
-            local, size = local_digest(root, item["filename"])
+            local, size = local_digest(root, item["filename"], budget)
             if local != item["published_sha256_claim"]:
                 blocked.append("LOCAL_PUBLISHED_BYTES_DIGEST_DIFFERS:" + key)
             output.append({"id": key, "file_size": size,
@@ -271,6 +286,8 @@ def inspect(data, root):
                            "matches_published_claim": (
                                local == item["published_sha256_claim"])})
         except (Invalid, OSError) as exc:
+            if isinstance(exc, Invalid) and str(exc) == "AGGREGATE_ARTIFACT_BUDGET_EXHAUSTED":
+                holds.append("AGGREGATE_ARTIFACT_BUDGET_EXHAUSTED:" + key)
             holds.append("LOCAL_ARTIFACT_UNAVAILABLE_OR_UNSAFE:" + key)
             output.append({"id": key, "file_size": None,
                            "actual_local_sha256": None,
@@ -288,6 +305,9 @@ def inspect(data, root):
             "declared_channel_count": len(channels),
             "expected_channel_count": len(declared_expected),
             "local_artifacts": output,
+            "measured_artifact_bytes": budget["measured"],
+            "aggregate_artifact_byte_limit": MAX_TOTAL_ARTIFACT_BYTES,
+            "target_context_bound": False,
             "blockers": sorted(set(blocked)),
             "holds": sorted(set(holds)),
             "build_provider_authenticated": False,
@@ -310,8 +330,11 @@ def main():
         print(json.dumps(result, sort_keys=True, indent=2))
         return 3 if args.require_local_match and result["status"] != (
             "LOCAL_BYTE_CHAIN_MATCHED_UNTRUSTED_RECEIPTS") else 0
-    except (Invalid, ValueError, TypeError, KeyError, OSError, UnicodeError) as exc:
+    except Invalid as exc:
         print("RELEASE_HOLD: " + str(exc), file=sys.stderr)
+        return 2
+    except (ValueError, TypeError, KeyError, OSError, UnicodeError, RecursionError):
+        print("RELEASE_HOLD: INVALID_OR_UNAVAILABLE_INPUT", file=sys.stderr)
         return 2
 
 
