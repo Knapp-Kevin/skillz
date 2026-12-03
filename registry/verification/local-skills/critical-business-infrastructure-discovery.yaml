@@ -5,7 +5,7 @@ source_id: local-skills
 copyright_holder: Kevin Knapp
 local_path: skills/authored/critical-business-infrastructure-discovery/SKILL.md
 content_blob_sha: 4cae01f56a049b48aebc3a82fb0d9d6871b80754
-complete_package_tree_sha: db738653d7030869ccbfac7196da149bc753904e
+complete_package_tree_sha: 64e91d725f5b168adc72dad35ce4a1edbc657f44
 license_spdx: MIT
 license_evidence_path: skills/authored/critical-business-infrastructure-discovery/LICENSE
 fingerprint_algorithm: git-blob-sha1

@@ -1489,7 +1489,7 @@
       "provenance_path": "registry/skills/local-skills/critical-business-infrastructure-discovery.yaml",
       "verification_path": "registry/verification/local-skills/critical-business-infrastructure-discovery.yaml",
       "skill_blob_sha": "4cae01f56a049b48aebc3a82fb0d9d6871b80754",
-      "package_tree_sha": "db738653d7030869ccbfac7196da149bc753904e",
+      "package_tree_sha": "64e91d725f5b168adc72dad35ce4a1edbc657f44",
       "package_file_count": 7,
       "review_status": "needs-re-review",
       "review_score": "NOT_ASSESSED_UPDATED_SOURCE",
