@@ -228,5 +228,53 @@ class DesignCases(unittest.TestCase):
                     self.assertIn("SKILL_DESIGN_HOLD", p.stderr)
 
 
+class CriticalInfrastructureDossierCases(unittest.TestCase):
+    def test_exact_dossier_preflight_and_write(self):
+        # Candidate-specific build qualification; no installation or live infrastructure access.
+        import base64
+        import hashlib
+        dossier = design.builder.read_json(
+            ROOT / "docs" / "designs" / "critical-business-infrastructure-discovery.json")
+        dry = design.design_build(dossier)
+        self.assertEqual(dry["status"], "RENDERED_DRAFT_PLAN_NOT_INSTALLED")
+        self.assertEqual(dry["design_gate"]["mapped_obligations"], 14)
+        self.assertEqual(len(dry["sequence"]), 7)
+        self.assertEqual(len(dry["design_gate"]["planned_adversarial_probes"]), 5)
+        self.assertFalse(dry["design_gate"]["probes_executed"])
+        self.assertEqual(dry["host_compatibility"]["assessed_not_selected"], [])
+        with tempfile.TemporaryDirectory(prefix="skillz-1065-") as tmp:
+            target = Path(tmp) / dossier["blueprint"]["name"]
+            written = design.design_build(dossier, str(target), write=True)
+            self.assertEqual(written["status"], "WRITTEN_DRAFT_REVIEW_REQUIRED")
+            self.assertEqual(written["sha256"], dry["sha256"])
+            self.assertEqual(written["design_gate"], dry["design_gate"])
+            self.assertFalse(written["installed_or_published"])
+            self.assertFalse(written["host_execution_observed"])
+            self.assertFalse(written["consumer_outcome_accepted"])
+            actual = sorted(p.relative_to(target).as_posix()
+                            for p in target.rglob("*") if p.is_file())
+            self.assertEqual(actual, written["files"])
+            for name in actual:
+                data = (target / name).read_bytes()
+                self.assertEqual(hashlib.sha256(data).hexdigest(), written["sha256"][name])
+            # Transfer only canonical public draft bytes and a minimal receipt via
+            # the existing read-only QA log. No user evidence or private input.
+            print("SKILLZ1065_RECEIPT " + json.dumps({
+                "dry_status": dry["status"],
+                "write_status": written["status"],
+                "design_gate": written["design_gate"],
+                "profiles": [x["host"] for x in written["host_compatibility"]["profiles"]],
+                "sha256": written["sha256"],
+                "sequence": written["sequence"],
+            }, sort_keys=True), flush=True)
+            for name in actual:
+                encoded = base64.b64encode((target / name).read_bytes()).decode("ascii")
+                for offset in range(0, len(encoded), 2000):
+                    print("SKILLZ1065_FILE " + json.dumps({
+                        "name": name, "offset": offset,
+                        "base64": encoded[offset:offset + 2000]
+                    }, sort_keys=True), flush=True)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
