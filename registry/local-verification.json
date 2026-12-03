@@ -788,11 +788,11 @@
       "skill_name": "evidence-narrative-composer",
       "local_path": "skills/authored/evidence-narrative-composer/SKILL.md",
       "fingerprint_algorithm": "git-blob-sha1",
-      "content_blob_sha": "d67e8824ab340014f5379f32fc8e02df3220d18a",
-      "complete_package_tree_sha": "6e356d294bab2483fd4a938c24fd5e5b0b2ad34a",
-      "verification_status": "verified",
+      "content_blob_sha": "50e16a8d0023ea8fdb8f8c571493c84786676525",
+      "complete_package_tree_sha": "ec3e07ed89988d8b81641cc0f74eb4a5dfe45476",
+      "verification_status": "unverified",
       "validation_status": "not-run",
-      "rubric_score": "17/20",
+      "rubric_score": "NOT_ASSESSED_UPDATED_SOURCE",
       "tags": {
         "use_case": [
           "evidence-audit",
@@ -814,7 +814,10 @@
           "high"
         ]
       },
-      "notes": "Complete 3-file package with original synthetic challenge cases, MIT LICENSE, source SHA and package SHA. docs/reviews/2026-11-18-frostwulf-final-twelve-static-review.md. Behavioral testing NOT RUN; no historic rights inferred."
+      "notes": "v1.2.0 exact candidate #1085: evidence-state propagation across titles, visuals and narrative; separate editorial/build/publication authority, private cosmetic ledger layout, categorical feedback and 30 normative source cases. Independent and exact hosted qualification pending. Native behavior NOT_RUN. Historical d67e8824ab340014f5379f32fc8e02df3220d18a/6e356d294bab2483fd4a938c24fd5e5b0b2ad34a, rubric 17/20: Complete 3-file package with original synthetic challenge cases, MIT LICENSE, source SHA and package SHA. docs/reviews/2026-11-18-frostwulf-final-twelve-static-review.md. Behavioral testing NOT RUN; no historic rights inferred.",
+      "previous_content_blob_sha": "d67e8824ab340014f5379f32fc8e02df3220d18a",
+      "previous_package_tree_sha": "6e356d294bab2483fd4a938c24fd5e5b0b2ad34a",
+      "reviewed_at": "2026-12-03"
     },
     {
       "skill_name": "personal-operations-control-board",
