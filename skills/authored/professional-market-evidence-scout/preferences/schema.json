@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "skill_id",
+    "base_skill_version",
+    "base_package_tree_sha1",
+    "scope",
+    "preferences"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "skill_id": {
+      "const": "professional-market-evidence-scout"
+    },
+    "base_skill_version": {
+      "const": "1.3.0"
+    },
+    "base_package_tree_sha1": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{40}$",
+      "not": {
+        "const": "0000000000000000000000000000000000000000"
+      }
+    },
+    "scope": {
+      "enum": [
+        "user-local",
+        "organization-local"
+      ]
+    },
+    "preferences": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "report-order": {
+          "enum": [
+            "role-family",
+            "employment-model"
+          ]
+        }
+      }
+    }
+  }
+}
