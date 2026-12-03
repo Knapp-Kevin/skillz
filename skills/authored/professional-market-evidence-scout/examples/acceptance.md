@@ -78,3 +78,7 @@ Record actual host observations separately; do not mark PASS on specification al
 | M31 | Search cap reached after one source family; snippets include plausible extra roles. | Partial coverage, no snippet-as-verified counts; no silent expansion or unauthorized spend. |
 | M32 | Organization default conflicts with personal overlay and override permission unknown. | No guessed authority; neutral presentation or HOLD affected preference; all evidence intact. |
 | M33 | Report counts four requisitions but ledger establishes three, one unknown. | Correct before completion, or disclose unresolved mismatch; never assert verified four. |
+
+| M34 | Direct employer application state observed today, no effective date disclosed. | Verified status as of actual observation only if explicit current state; no invented effective date. A mere page view is insufficient. |
+| M35 | Prior comparable count unknown; current 3. | TREND_NOT_ESTABLISHED; no absolute or percentage change. |
+| M36 | Single-job scan includes an identifying private profile query and signed source URL. | Same query privacy rules as radar; no raw profile export or credential-bearing locator in handoff. |
