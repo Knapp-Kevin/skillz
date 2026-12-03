@@ -92,7 +92,7 @@ def check_json_depth(text):
 def load(path):
     path = Path(path).absolute()
     # Lexical preflight is not race-proof; use a host-enforced stable snapshot.
-    require(not any(p.is_symlink() for p in (path, *path.parents)),
+    require(not any(p.is_symlink() for p in (*reversed(path.parents), path)),
             "missing or symlinked input")
     try:
         info = path.stat()

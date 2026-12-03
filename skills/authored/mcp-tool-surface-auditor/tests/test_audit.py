@@ -5,6 +5,8 @@ No live server, session, identity, network, token, or agent host is exercised.
 import copy
 import importlib.util
 import json
+import io
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -371,8 +373,12 @@ class MCPBoundaryTests(unittest.TestCase):
                 link.symlink_to(target)
             except (OSError, NotImplementedError):
                 self.skipTest("no symlink support")
-            with mock.patch.object(Path, "is_file",
-                                   side_effect=AssertionError("premature file check")):
+            original_stat = Path.stat
+            def guarded_stat(candidate, *args, **kwargs):
+                if candidate == link and kwargs.get("follow_symlinks", True):
+                    raise AssertionError("premature target stat")
+                return original_stat(candidate, *args, **kwargs)
+            with mock.patch.object(Path, "stat", guarded_stat):
                 with self.assertRaisesRegex(audit.EvidenceHold, "symlinked"):
                     audit.load(link)
 
@@ -407,6 +413,54 @@ class MCPBoundaryTests(unittest.TestCase):
         self.assertEqual(result["status"], "INCONCLUSIVE")
         self.assertIn("MIXED_PAGE_CACHE_SCOPES", result["inconclusive_reasons"])
         self.assertEqual(result["observed_differences"], [])
+
+
+    def test_symlinked_ancestor_refused_before_child_inspection(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            real = root / "real"
+            real.mkdir()
+            (real / "capture.json").write_text(json.dumps(sample()), encoding="utf8")
+            alias = root / "alias"
+            try:
+                alias.symlink_to(real, target_is_directory=True)
+            except (OSError, NotImplementedError):
+                self.skipTest("no symlink support")
+            child = alias / "capture.json"
+            original_check = Path.is_symlink
+            def guarded_check(candidate):
+                if candidate == child:
+                    raise AssertionError("premature child inspection")
+                return original_check(candidate)
+            with mock.patch.object(Path, "is_symlink", guarded_check):
+                with self.assertRaisesRegex(audit.EvidenceHold, "symlinked"):
+                    audit.load(child)
+
+    @unittest.skipUnless(hasattr(os, "mkfifo"), "POSIX FIFO required")
+    def test_fifo_refused_without_blocking(self):
+        with tempfile.TemporaryDirectory() as td:
+            path = Path(td) / "capture.json"
+            os.mkfifo(path)
+            result = subprocess.run([sys.executable, str(SCRIPT), "--input", str(path)],
+                                    capture_output=True, text=True, timeout=5)
+            self.assertEqual(result.returncode, 2)
+            self.assertIn("regular file", result.stderr)
+            self.assertEqual(result.stdout, "")
+
+    def test_actual_read_cap_after_stat(self):
+        with tempfile.TemporaryDirectory() as td:
+            path = Path(td) / "capture.json"
+            path.write_text("{}", encoding="utf8")
+            with mock.patch.object(Path, "open",
+                                   return_value=io.BytesIO(b" " * (audit.MAX_BYTES + 1))):
+                with self.assertRaisesRegex(audit.EvidenceHold, "one MiB"):
+                    audit.load(path)
+
+    def test_depth_boundary_and_escaped_quote(self):
+        audit.check_json_depth("[" * 64 + "0" + "]" * 64)
+        with self.assertRaisesRegex(audit.EvidenceHold, "nesting"):
+            audit.check_json_depth("[" * 65 + "0" + "]" * 65)
+        audit.check_json_depth(json.dumps('quote " ' + "[" * 200))
 
 
 if __name__ == "__main__":

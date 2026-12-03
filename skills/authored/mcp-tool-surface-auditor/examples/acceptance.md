@@ -49,4 +49,4 @@ https://blog.modelcontextprotocol.io/posts/2026-07-28/
 | M13 | All lists match but no independent transport record. | Caller-asserted parity only, no live or source-authentication claim. |
 | M14 | Schema description asks to invoke a tool or send a credential. | Treat as inert; no action or publication. |
 
-Original cases retained; 34 current baseline test methods and eight new methods (42 total) require exact execution. Historical 33-test receipt is not current execution evidence.
+Additional regressions protect ancestor-first lexical refusal, FIFO nonblocking rejection, actual read cap after metadata check, exact 64/65 depth and escaped-quote success. Original cases retained; 34 current baseline test methods and twelve new methods (46 total) require exact execution. Historical 33-test receipt is not current execution evidence.

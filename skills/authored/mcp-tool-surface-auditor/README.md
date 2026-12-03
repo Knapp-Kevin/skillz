@@ -6,7 +6,7 @@ and one host's visible tools. Investigate differences without
 claiming the host or server caused them.
 
 This **standalone seven-file** first-party MIT skill includes an
-optional Python 3.9+ read-only offline script, 42 specified
+optional Python 3.9+ read-only offline script, 46 specified
 positive/negative tests and a completely fictional **18 upstream
 tools / 12 host-visible tools** case.
 
