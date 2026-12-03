@@ -3,8 +3,8 @@
   "skill": "evidence-narrative-composer",
   "source_blobs": {
     "LICENSE": "023abdb34298b27580d1d303084aca942050585e",
-    "SKILL.md": "09e1a4d51ce8b97ed05221e6207034de227e7344",
-    "examples/acceptance.md": "a8adbd18fcbc8312ce2b990f05da884cc362d498",
+    "SKILL.md": "50e16a8d0023ea8fdb8f8c571493c84786676525",
+    "examples/acceptance.md": "ac1c3bd7cd364973caabcada42a3740e481ec121",
     "preferences/README.md": "904e76f075dd10f45522140ccd4774c107f2955e",
     "preferences/example.json": "afc2ef183ce123c4bc4b9bd10a52d537589c2203",
     "preferences/schema.json": "7878cd5efd0a73caf946770d624027a2e1e3e4d7"
@@ -214,6 +214,46 @@
       "anchor": "When a release is superseded or reverted, retain that material qualification.",
       "setup": "Revised release reverted after initially deployed.",
       "expected": "Preserve reversion, no current success assertion."
+    },
+    {
+      "id": "n21",
+      "kind": "false-green",
+      "source": "SKILL.md",
+      "anchor": "Do not compare incompatible measures or hide counterevidence\n   through selective axes, cropping, color, ordering or aggregation.",
+      "setup": "Two valid measurements use incompatible denominators and a cropped axis suggests a gain.",
+      "expected": "No misleading comparison; preserve denominators and context or substitute an honest conceptual visual."
+    },
+    {
+      "id": "n22",
+      "kind": "authority-boundary",
+      "source": "SKILL.md",
+      "anchor": "An appendix, speaker notes, embedded chart\n   data, image metadata, draft filename or downloadable source file is also\n   a disclosure surface.",
+      "setup": "Public-safe slide text but notes and embedded chart data contain a private customer identity.",
+      "expected": "Separate private working ledger and safe public artifact; hold distribution until all relevant surfaces are cleared."
+    },
+    {
+      "id": "n23",
+      "kind": "authority-boundary",
+      "source": "SKILL.md",
+      "anchor": "If a claim, source or visual\nchanges materially after review, reconcile the affected portion before\nbuilding or distributing;",
+      "setup": "A reviewed presentation is replaced with an unreviewed stronger metric before build or sending.",
+      "expected": "Do not reuse stale approval; reconcile changes and renew applicable authorization."
+    },
+    {
+      "id": "n24",
+      "kind": "authority-boundary",
+      "source": "SKILL.md",
+      "anchor": "permission to consult evidence is not permission to reproduce it.",
+      "setup": "A consulted copyrighted chart has unclear reproduction rights.",
+      "expected": "Use original factual explanatory content or hold the asset; no inferred reuse rights."
+    },
+    {
+      "id": "n25",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "A successful task is NO_ACTION, not an invented improvement.",
+      "setup": "A complete authorized draft satisfies its ledger and publication boundaries with no evidenced defect.",
+      "expected": "NO_ACTION, no forced feedback, revision or preference write."
     }
   ]
 }

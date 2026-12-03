@@ -64,6 +64,11 @@ assumptions, or ask before consequential disclosure.
    state. Label conceptual visuals as conceptual; do not fabricate product
    screens, customer outcomes or measured results. No baseline means no
    trend claim or growth arrow presented as evidence.
+   A valid number is not sufficient for an honest visual. Preserve scale,
+   units, denominator, observation window, population and material exclusions;
+   label any transformation and disclose misleading truncation or missing
+   context. Do not compare incompatible measures or hide counterevidence
+   through selective axes, cropping, color, ordering or aggregation.
 5. In development-narrative mode, construct a distinct voice and a
    beginning-to-end account of the actual work, decisions and unknowns.
    Mark quotations and success claims requiring author confirmation.
@@ -77,6 +82,11 @@ assumptions, or ask before consequential disclosure.
    credential fragments or private source locators in public artifacts. A
    redacted assertion still needs evidence and disclosure authority; if
    nonidentifying treatment is unsafe, omit it and retain a private blocker.
+   Separate the public-safe artifact and public-safe evidence pointers from
+   the private working ledger. An appendix, speaker notes, embedded chart
+   data, image metadata, draft filename or downloadable source file is also
+   a disclosure surface. Inspect those surfaces before an authorized public
+   handoff; keep restricted records in the authorized private scope only.
 7. Return a draft ready for editorial review, a sourced claim ledger,
    and gaps blocking publication. Actual publishing, asset generation
    and communications require their own authority. Before completion,
@@ -122,6 +132,10 @@ the approved claim ledger, evidence labels, readability and format; disclose
 any check the host cannot perform. Direct-build authorization waives only
 the editorial checkpoint for that scoped build, not confidentiality, rights,
 external upload, sending or publication authorization.
+For direct build, freeze the scoped ledger and intended output before
+creation without inventing editorial approval. If a claim, source or visual
+changes materially after review, reconcile the affected portion before
+building or distributing; do not treat stale approval as current.
 
 ## Development-story specialization
 
@@ -185,7 +199,11 @@ If an optional adjudication skill is unavailable, perform the scoped claim
 check directly or mark it unresolved; do not require a separate installation.
 Do not send private names or project details in outbound search terms without
 specific disclosure authority. Do not use external generation methods that
-would expose restricted material without separate authorization.
+would expose restricted material without separate authorization. A source
+quotation, image or diagram also requires its own applicable reuse rights;
+permission to consult evidence is not permission to reproduce it. If rights
+are unclear, use original, factual, noninfringing explanatory content or
+mark the asset blocked. Preserve source attribution where appropriate.
 
 ## Evaluation
 Use [original scenario cases](examples/acceptance.md); no executed
@@ -211,8 +229,12 @@ classify shared reproducible defects as CANONICAL_CANDIDATE, safe local
 choices as LOCAL_PREFERENCE, mixed as MIXED (split proposals), successful
 unchanged work as NO_ACTION, unsafe/unresolved as HOLD. Never turn mandatory
 policy into a preference. No verified private store means NOT_SAVED;
-continue with permitted current-run choices. No automatic source edits,
-persistence or external reporting.
+continue with permitted current-run choices. Check the delivered task
+against its authorized outcome and evidence ledger; propose a canonical
+change only for an evidenced reusable failure with a discriminating
+counterexample, subject to separate maintainer approval and regression
+review. A successful task is NO_ACTION, not an invented improvement.
+No automatic source edits, persistence or external reporting.
 
 ## Optional, anonymized-content skill feedback
 
