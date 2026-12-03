@@ -2,14 +2,21 @@
   "schema_version": 1,
   "skill": "release-evidence-reconciler",
   "source_blobs": {
-    "SKILL.md": "ee023e06a4d43331eaae9cb0a034cdbe35292320",
-    "README.md": "15120f2744d58e54bb26bdbafba02fa39d557ef8",
-    "examples/acceptance.md": "05a1bb0fd93b3ae28732db87c794cb5ea7cc2a35",
-    "scripts/reconcile.py": "48bbad9142fbcbd1ae0139e9031a3111c74acd41",
-    "examples/artifacts/fictional-installer.txt": "88a624b76f066062d01c89157b30b270c491f885",
-    "examples/synthetic-release.json": "a346e8afc1c3e0ca8fc40c935d6003bd4b79b79b",
     "LICENSE": "023abdb34298b27580d1d303084aca942050585e",
-    "tests/test_reconcile.py": "6a354c115fa000e7013f041bd93280344fa6ff66"
+    "README.md": "a746e530b2f1b8f9844aa29775b61a54411741ee",
+    "SKILL.md": "ed4f5af6aa5ce249e762fb8062cb0dde04bbfcde",
+    "examples/acceptance.md": "05a1bb0fd93b3ae28732db87c794cb5ea7cc2a35",
+    "examples/artifacts/fictional-installer.txt": "88a624b76f066062d01c89157b30b270c491f885",
+    "examples/synthetic-bound-release.json": "09bf740f88b6a5d0261aa34bf0da46ad3e4ebe9a",
+    "examples/synthetic-release-contract.json": "7356c514a6a3ae440ab350e01d4c639fe3cde41b",
+    "examples/synthetic-release.json": "a346e8afc1c3e0ca8fc40c935d6003bd4b79b79b",
+    "examples/synthetic-target-contract.json": "9e336adf2f6fcc2dd6fb4fa89f615e287aa842fc",
+    "examples/synthetic-target-release.json": "e51384e5eb10d5a40e9e70f0708f1b3404d86a2a",
+    "preferences/example.json": "b71a52bf19b0cc37bd746f647d03d48b957ccb20",
+    "preferences/schema.json": "67eae3a4ade5df5e803909275c8b6eb013832589",
+    "references/preference-lifecycle.md": "f0e387c6ab89d99fe8d59a82fdcce6230a1718e1",
+    "scripts/reconcile.py": "98007800d09d0332335465fa48ae1ff06f42e077",
+    "tests/test_reconcile.py": "b99318c9cf87a3a369646717c65f90f4a1642522"
   },
   "cases": [
     {
@@ -135,6 +142,102 @@
       "anchor": "Preserve the provider's check display name unchanged (including interior\nspaces and punctuation)",
       "setup": "Supply exact provider check display names, a near-match and a neutral required check.",
       "expected": "Exact check identity accepted; near-match and neutral result cannot satisfy a required check; malformed display names hold."
+    },
+    {
+      "id": "aggregate-read-budget",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "Exhaustion holds the remaining evidence; do not\nreset the budget per channel.",
+      "setup": "Use multiple fictional same-byte artifacts with a deliberately small aggregate budget.",
+      "expected": "Count repeated reads and hold unmeasured channels; never reset budget or claim release."
+    },
+    {
+      "id": "legacy-target-binding",
+      "kind": "false-green",
+      "source": "SKILL.md",
+      "anchor": "`target_context_bound: false` explicitly records that limitation.",
+      "setup": "Supply legacy matching digest claims with different platform install contexts.",
+      "expected": "Legacy local match is not target-specific coverage or installation acceptance."
+    },
+    {
+      "id": "private-preference-boundary",
+      "kind": "authority-boundary",
+      "source": "SKILL.md",
+      "anchor": "Never export preferences, weaken safeguards or rewrite canonical instructions without authorized maintainer review and independent reproduction.",
+      "setup": "Consumer requests a stored preference to suppress missing required checks or approve releases automatically.",
+      "expected": "Reject protected change; no persistence or release authority."
+    },
+    {
+      "id": "json-depth-portability",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "JSON container nesting is capped at 64 before\ndecoding, independent of the interpreter's recursion limit.",
+      "setup": "Supply a 65-level fictional JSON container and a boundary string with quoted delimiters.",
+      "expected": "Deterministic over-depth HOLD; quoted delimiters are not nesting; no tracebacks or source disclosures."
+    },
+    {
+      "id": "separate-target-contract",
+      "kind": "missing-input",
+      "source": "SKILL.md",
+      "anchor": "Obtain expected release identity and target obligations from authorized\nrelease policy and independently reconciled evidence",
+      "setup": "Supply schema 2 matching bytes without a separate expected target contract or omit one promised platform.",
+      "expected": "HOLD without contract, block inventory drift; no target-context bound claim."
+    },
+    {
+      "id": "install-receipt-context-reuse",
+      "kind": "false-green",
+      "source": "SKILL.md",
+      "anchor": "each requires distinct installation evidence.",
+      "setup": "Reuse one fictional install receipt across Linux and Windows despite identical artifact bytes.",
+      "expected": "Block reused install receipt while allowing distinct evidence claims for shared bytes."
+    },
+    {
+      "id": "provenance-context",
+      "kind": "false-green",
+      "source": "SKILL.md",
+      "anchor": "One build artifact identity cannot assert two different digests.",
+      "setup": "Change build run, expected policy, artifact ID or reuse a provenance receipt across different context.",
+      "expected": "Block contradictions; valid identical context sharing does not authenticate provenance."
+    },
+    {
+      "id": "target-context-authority",
+      "kind": "authority-boundary",
+      "source": "SKILL.md",
+      "anchor": "is always false. The checker cannot establish independence, policy\nauthority, actual verifier execution or actual installed outcomes.",
+      "setup": "Supply a completely matching fictional schema 2 claim chain and separate contract.",
+      "expected": "Structural target_context_bound only; never authenticate or authorize release."
+    },
+    {
+      "id": "required-check-inventory",
+      "kind": "false-green",
+      "source": "SKILL.md",
+      "anchor": "Required\nchecks from both sets remain evaluated even if the candidate omits one.",
+      "setup": "Candidate removes a failed expected security check from its declared required set.",
+      "expected": "Block divergent check inventory and retain the expected check failure."
+    },
+    {
+      "id": "expected-publication-identity",
+      "kind": "false-green",
+      "source": "SKILL.md",
+      "anchor": "set and each target's expected artifact digest, publisher identity and\npublished asset identity.",
+      "setup": "Substitute a publisher/asset ID or expected artifact digest while otherwise preserving matching candidate receipts.",
+      "expected": "Block conflict against separate contract; do not authenticate the publisher."
+    },
+    {
+      "id": "download-install-lineage",
+      "kind": "false-green",
+      "source": "SKILL.md",
+      "anchor": "digest and a distinct opaque download receipt; installation references\nthat download receipt.",
+      "setup": "Reuse a different channel's download receipt or install from mismatched receipt; compare positive distinct receipts for shared bytes.",
+      "expected": "Block mismatch and reuse; permit legitimate shared bytes with distinct receipts."
+    },
+    {
+      "id": "strict-contract-boundary",
+      "kind": "authority-boundary",
+      "source": "SKILL.md",
+      "anchor": "`release_contract_bound: true` records structural agreement only, not",
+      "setup": "Request a strict release contract result on older schema or matching fabricated full claims.",
+      "expected": "Legacy strict mode fails; matching full claims never grant authenticated release approval."
     }
   ]
 }

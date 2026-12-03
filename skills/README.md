@@ -13,7 +13,7 @@ This directory contains Skillz's first-party user-facing packages and capability
 - [Monitoring & Intelligence](categories/monitoring-intelligence/)
 - [Business & Career](categories/business-career/)
 
-The category shelves are navigation aids, not approval lists. Search the [full capability directory](../registry/capability-directory.json) and [governed review index](../registry/governed-review-name-index.json) when a task is not represented here.
+The category shelves are local navigation aids, not approval lists or the discovery universe. For every capability search use the [full capability directory](../registry/capability-directory.json), [governed review index](../registry/governed-review-name-index.json) and [full-corpus contract](../docs/discovery/full-corpus-search-contract.md) across authored, evaluated external and relevant wider source families, even if a local match exists.
 
 ## Active original skills
 

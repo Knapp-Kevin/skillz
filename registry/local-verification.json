@@ -289,11 +289,11 @@
       "skill_name": "claim-evidence-adjudicator",
       "local_path": "skills/authored/claim-evidence-adjudicator/SKILL.md",
       "fingerprint_algorithm": "git-blob-sha1",
-      "content_blob_sha": "524507190260732cb28ac40ad0865672de5c2980",
-      "complete_package_tree_sha": "4f1576d8c8170e1b14f97e761a2dcfd4a8bcd0c4",
-      "verification_status": "verified",
+      "content_blob_sha": "758b3c20cf448a235408f00e50e6856b632577e5",
+      "complete_package_tree_sha": "ad2a2224df7f1a213a579a50b42b75250d9500f7",
+      "verification_status": "unverified",
       "validation_status": "not-run",
-      "rubric_score": "18/20",
+      "rubric_score": "NOT_ASSESSED_UPDATED_SOURCE",
       "tags": {
         "use_case": [
           "research",
@@ -315,10 +315,10 @@
           "high"
         ]
       },
-      "notes": "Exact v1.1 source and three-element package re-pinned after source-level research-claim parity repairs; five offline synthetic cases for historical Fact Check, no independent agent-host A/B or 1.5x gain.",
-      "previous_content_blob_sha": "63864e5ed30deee2be15c3044ddb87fd641145a0",
-      "previous_package_tree_sha": "f4fbdc7847e5e045b7ba298e84f31013b2d4fef7",
-      "reviewed_at": "2026-11-19"
+      "notes": "Independent ACCEPT_SCOPE for exact v1.2.2 stable portable reference (https://github.com/Knapp-Kevin/skillz/issues/1084#issuecomment-7394200640); 58/58 independently and hosted, 18 oracle scenarios zero mismatches, 7/8 targeted mutations caught, 16 schema negatives rejected and real-tree positive accepted, 25 source-plan cases across 10 assessed hosts and static readiness 10/10. Three LOW nonblocking advisories retained in candidate review; no rubric promotion or native validation. Distribution pending. v1.2.2 exact candidate #1084: bounded file read and JSON depth, incomplete lineage handling, evidence-logic and preference safeguards; 58 regression specifications, 25 normative acceptance cases. Exact executable, independent and host qualification pending. Native behavior NOT_RUN. Historical reviewed tree 4f1576d8c8170e1b14f97e761a2dcfd4a8bcd0c4, blob 524507190260732cb28ac40ad0865672de5c2980, score 18/20: Exact v1.1 source and three-element package re-pinned after source-level research-claim parity repairs; five offline synthetic cases for historical Fact Check, no independent agent-host A/B or 1.5x gain.",
+      "previous_content_blob_sha": "524507190260732cb28ac40ad0865672de5c2980",
+      "previous_package_tree_sha": "4f1576d8c8170e1b14f97e761a2dcfd4a8bcd0c4",
+      "reviewed_at": "2026-12-03"
     },
     {
       "skill_name": "research-methods-appraiser",
@@ -686,11 +686,11 @@
       "skill_name": "professional-market-evidence-scout",
       "local_path": "skills/authored/professional-market-evidence-scout/SKILL.md",
       "fingerprint_algorithm": "git-blob-sha1",
-      "content_blob_sha": "5c1003c2bd3d13d972eff6fd52dd47ec03d327d2",
-      "complete_package_tree_sha": "4c7fe969e2c9d181d46924c570e2653a7c067fc1",
-      "verification_status": "verified",
+      "content_blob_sha": "cc42e7dc368ca534fda31e965fc0b5a997e1eda3",
+      "complete_package_tree_sha": "8b56b13dcf7267ac5b0f58cbea397969ebf955e2",
+      "verification_status": "unverified",
       "validation_status": "not-run",
-      "rubric_score": "17/20",
+      "rubric_score": "NOT_ASSESSED_UPDATED_SOURCE",
       "tags": {
         "use_case": [
           "evidence-audit",
@@ -712,10 +712,10 @@
           "high"
         ]
       },
-      "notes": "Exact v1.2 source and complete package verified after crosswalk for career-radar. Controlled synthetic case record docs/evals/receipts/2026-11-19-career-handoff-controlled.json; no independent host A/B or 1.5x evidence.",
-      "previous_content_blob_sha": "266072c0044c023674718c3775b50104b95b3a66",
-      "previous_package_tree_sha": "d001d19ebd8231042b0bcb24a7af58b991be7aee",
-      "reviewed_at": "2026-11-19"
+      "notes": "Whitespace-only feedback footer reflow after hosted feedback QA failure 47209444420 on metadata head 1a7f730c31c4ffd11b51ad48b50c049baea5e8d1; previous exact ACCEPT_SCOPE c5024b2b2dc9c03b8ff0d8fc84eb69c2bde039e4 retained as historical receipt; new exact-tree delta review pending. Exact v1.3.0 package independently ACCEPT_SCOPE for stable portable reference only, https://github.com/Knapp-Kevin/skillz/issues/1083#issuecomment-7392951071; 10 assessed host profiles ready, 2 unassessed holds, source contract DESIGNED_NOT_RUN on 10 hosts, schema 14/14. No new rubric score or native behavior; unverified for separate rubric-based unchanged selection. Historical 2026-11-19: 5c1003c2bd3d13d972eff6fd52dd47ec03d327d2, tree 4c7fe969e2c9d181d46924c570e2653a7c067fc1, rubric 17/20. Exact v1.2 source and complete package verified after crosswalk for career-radar. Controlled synthetic case record docs/evals/receipts/2026-11-19-career-handoff-controlled.json; no independent host A/B or 1.5x evidence.",
+      "previous_content_blob_sha": "5c1003c2bd3d13d972eff6fd52dd47ec03d327d2",
+      "previous_package_tree_sha": "4c7fe969e2c9d181d46924c570e2653a7c067fc1",
+      "reviewed_at": "2026-12-03"
     },
     {
       "skill_name": "statement-variance-reviewer",
@@ -788,11 +788,11 @@
       "skill_name": "evidence-narrative-composer",
       "local_path": "skills/authored/evidence-narrative-composer/SKILL.md",
       "fingerprint_algorithm": "git-blob-sha1",
-      "content_blob_sha": "d67e8824ab340014f5379f32fc8e02df3220d18a",
-      "complete_package_tree_sha": "6e356d294bab2483fd4a938c24fd5e5b0b2ad34a",
-      "verification_status": "verified",
+      "content_blob_sha": "50e16a8d0023ea8fdb8f8c571493c84786676525",
+      "complete_package_tree_sha": "ec3e07ed89988d8b81641cc0f74eb4a5dfe45476",
+      "verification_status": "unverified",
       "validation_status": "not-run",
-      "rubric_score": "17/20",
+      "rubric_score": "NOT_ASSESSED_UPDATED_SOURCE",
       "tags": {
         "use_case": [
           "evidence-audit",
@@ -814,7 +814,10 @@
           "high"
         ]
       },
-      "notes": "Complete 3-file package with original synthetic challenge cases, MIT LICENSE, source SHA and package SHA. docs/reviews/2026-11-18-frostwulf-final-twelve-static-review.md. Behavioral testing NOT RUN; no historic rights inferred."
+      "notes": "Independent ACCEPT_SCOPE for exact v1.2.0 stable portable reference (https://github.com/Knapp-Kevin/skillz/issues/1085#issuecomment-7394858629); all six blobs verified, 25 new plus 14 preserved scenarios and seven independent counterexamples adjudicated against source; protected successes confirmed in both modes, 16 schema negatives rejected and real-tree positive accepted, 30 source-plan cases across 10 assessed hosts and static readiness 10/10. No material findings; informational all-zero inert example retained. Native effectiveness and rubric promotion NOT_RUN; distribution pending. v1.2.0 exact candidate #1085: evidence-state propagation across titles, visuals and narrative; separate editorial/build/publication authority, private cosmetic ledger layout, categorical feedback and 30 normative source cases. Independent and exact hosted qualification pending. Native behavior NOT_RUN. Historical d67e8824ab340014f5379f32fc8e02df3220d18a/6e356d294bab2483fd4a938c24fd5e5b0b2ad34a, rubric 17/20: Complete 3-file package with original synthetic challenge cases, MIT LICENSE, source SHA and package SHA. docs/reviews/2026-11-18-frostwulf-final-twelve-static-review.md. Behavioral testing NOT RUN; no historic rights inferred.",
+      "previous_content_blob_sha": "d67e8824ab340014f5379f32fc8e02df3220d18a",
+      "previous_package_tree_sha": "6e356d294bab2483fd4a938c24fd5e5b0b2ad34a",
+      "reviewed_at": "2026-12-03"
     },
     {
       "skill_name": "personal-operations-control-board",
@@ -1013,6 +1016,40 @@
       "previous_content_blob_sha": "29de6cb583efaca3edac1ea39fa557909b17807b",
       "previous_package_tree_sha": "6c9075636b92c6bddd601bcfdb8f975131a93ec1",
       "reviewed_at": "2026-11-19"
+    },
+    {
+      "skill_name": "technical-competency-calibration",
+      "local_path": "skills/authored/technical-competency-calibration/SKILL.md",
+      "fingerprint_algorithm": "git-blob-sha1",
+      "content_blob_sha": "7e8622920687393146a317bc28f2b00415b9a17c",
+      "complete_package_tree_sha": "9d3b55b476f9aad9635da4f114f9046b7a3fb7c6",
+      "verification_status": "unverified",
+      "validation_status": "not-run",
+      "rubric_score": "NOT_ASSESSED_NUMERIC_RUBRIC",
+      "tags": {
+        "use_case": [
+          "evaluation",
+          "communication",
+          "education"
+        ],
+        "lifecycle": [
+          "discovery",
+          "evaluation"
+        ],
+        "characteristic": [
+          "evidence-first",
+          "traceable",
+          "safety-bounded"
+        ],
+        "authority": [
+          "read-only"
+        ],
+        "portability": [
+          "high"
+        ]
+      },
+      "notes": "Independent exact v1.1.0 ACCEPT_SCOPE for stable portable reference only: https://github.com/Knapp-Kevin/skillz/issues/1094#issuecomment-7394728303. 12/12 static/schema tests; fresh checker 10/10 assessed ready, 2 unassessed. LOW-1 illustration wording retained: required permission explicitly preserved, no authority inference. Four matched fictional profiles 536 to 191 words (64.4% fewer), 3607 to 1464 bytes (59.4% fewer); no measured token savings or native behavior. No numeric rubric promotion.",
+      "reviewed_at": "2026-12-03"
     }
   ],
   "retired_legacy_records": [

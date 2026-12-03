@@ -62,6 +62,7 @@ body:
         - "skill-trial-evidence-auditor"
         - "source-debt-triage"
         - "statement-variance-reviewer"
+        - "technical-competency-calibration"
         - "technology-change-intelligence"
         - "work-period-evidence-reporter"
     validations:

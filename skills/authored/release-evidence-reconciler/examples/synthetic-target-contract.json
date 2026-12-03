@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "repository": "fictional/release",
+  "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "tag": "v0.1.0",
+  "build_run_id": "synthetic_run_101",
+  "builder_id": "fictional-builder",
+  "verification_policy_id": "fictional-policy",
+  "targets": [
+    {
+      "id": "linux_x64",
+      "platform": "linux",
+      "architecture": "x86_64",
+      "artifact_id": "fictional-build-artifact-101",
+      "environment_id": "fictional-linux-clean",
+      "acceptance_profile_id": "fictional-smoke-v1"
+    }
+  ]
+}

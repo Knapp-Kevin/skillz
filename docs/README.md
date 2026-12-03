@@ -1,5 +1,7 @@
 # skillz Documentation
 
+**Current normative entry points:** [all-source discovery](discovery/full-corpus-search-contract.md), [consumer discovery and installation](consumer-discovery-and-installation.md) and [authored development-to-publication lifecycle](authored-skill-release-lifecycle.md). The dated status narrative below is not authority to bypass exact-version maintainer gates.
+
 ## Current status
 
 **Core implementation is complete. The repository is in governed curation mode.**

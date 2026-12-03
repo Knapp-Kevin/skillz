@@ -11,3 +11,5 @@ Skills for keeping agent environments understandable, bounded, recoverable, and 
 Repository-internal bootstrap, forge, audit, sync, and source-vetting mechanics live separately under [`engine/skills/`](../../../engine/skills/) and are not library inventory.
 
 - [Context Continuation Contract](../../authored/context-continuation-contract/SKILL.md) — bounded capture/resume and separately authorized durable continuity. The [historical Session Continuity](https://github.com/Knapp-Kevin/skillz/tree/bc0f660d87b2d6a8462d6fb28e077e81af222428/skills/session-continuity) package is retained in immutable Git for provenance, not installation.
+
+- [AI & Technical Competency Calibration](../../authored/technical-competency-calibration/SKILL.md) — consent-based technical reasoning interview and portable communication instructions; not a psychometric test or authority grant.
