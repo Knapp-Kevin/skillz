@@ -62,3 +62,19 @@
 Use the preference lifecycle for scope, concurrency, readback, revocation,
 migration and feedback counterexamples. Preserve the earlier cases.
 Record actual host observations separately; do not mark PASS on specification alone.
+
+## Internal adversarial review additions (specifications only)
+
+| ID | Fictional input | Required result / failure oracle |
+|---|---|---|
+| M23 | One verified requisition fits AI engineer and ML engineer; same ID in both clusters. | One additive overall requisition; cross-reference and mark overlapping cluster counts non-additive. |
+| M24 | Employer-controlled role page has no ID and two similarly titled links; no proof of distinct requisitions. | Unresolved identity unless employer evidence establishes distinction; neither force one nor two. |
+| M25 | Generic employer error/redirect; stale last-known open and new mirror. | Current STATUS_UNKNOWN; prior status retained; no invented closure or reopening. |
+| M26 | Employer says open on a future effective date, current report earlier. | No verified current open; preserve dated future claim separately. |
+| M27 | Annual salary with zero assumed paid hours; ambiguous currency; inverted range. | Refuse invalid normalization; retain original evidence and explain missing/invalid inputs. |
+| M28 | Same requisition has conflicting pay amounts and no dated replacement. | One requisition; pay conflict retained, excluded from comparable point estimate, no averaging. |
+| M29 | 10 requisitions, 2 disclose comparable pay, 8 unknown; one pay-disclosing requisition has five mirrors. | Sample size 2, missing 8, mirrors excluded; disclosure bias and no unsupported representative estimate. |
+| M30 | Earlier comparable verified-open count zero; current 3. | Absolute sample change +3, no percent growth; no market-wide conclusion. |
+| M31 | Search cap reached after one source family; snippets include plausible extra roles. | Partial coverage, no snippet-as-verified counts; no silent expansion or unauthorized spend. |
+| M32 | Organization default conflicts with personal overlay and override permission unknown. | No guessed authority; neutral presentation or HOLD affected preference; all evidence intact. |
+| M33 | Report counts four requisitions but ledger establishes three, one unknown. | Correct before completion, or disclose unresolved mismatch; never assert verified four. |
