@@ -301,5 +301,52 @@ class AccountingChecks(unittest.TestCase):
             rc, result = run("intercompany_ties", balances=rows_)
             self.assertEqual((rc, result["status"]), (2, "INVALID_INPUT"))
 
+    def test_discounted_cash_flows_exact_and_signed(self):
+        args = dict(initial="-100", flows=["110"], rate_bps=1000,
+                    rounding_policy="total_half_even")
+        rc, result = run("discounted_cash_flows", **args)
+        self.assertEqual((rc, result["npv"], result["undiscounted_total"]),
+                         (0, "0.00", "10.00"))
+        for changes, expected in ((dict(initial="-100", flows=["60", "60"]), "4.13"),
+                                  (dict(initial="-100", flows=["-10", "100"], rate_bps=0), "-10.00"),
+                                  (dict(initial="-100", flows=["90"], rate_bps=-1000), "0.00")):
+            self.assertEqual(run("discounted_cash_flows", **dict(args, **changes))[1]["npv"], expected)
+
+    def test_discounted_cash_flows_round_once_half_even(self):
+        args = dict(initial="0", rate_bps=10000, rounding_policy="total_half_even")
+        for flows, expected in ((["0.01"], "0.00"), (["0.03"], "0.02"),
+                                (["-0.03"], "-0.02"), (["0.01", "0.02"], "0.01")):
+            self.assertEqual(run("discounted_cash_flows", **dict(args, flows=flows))[1]["npv"], expected)
+
+    def test_discounted_cash_flows_invalid_and_bounds(self):
+        args = dict(initial="-100", flows=["110"], rate_bps=1000,
+                    rounding_policy="total_half_even")
+        for changes in (dict(initial="1"), dict(rate_bps=True), dict(rate_bps=-10000),
+                        dict(rate_bps=100001), dict(flows=[]), dict(flows=["1"]*121),
+                        dict(flows=[1]), dict(flows=["0.001"]), dict(rounding_policy="each"),
+                        dict(rate_bps=-9000, flows=["1000000000000"]*120)):
+            self.assertEqual(run("discounted_cash_flows", **dict(args, **changes))[1]["status"],
+                             "INVALID_INPUT")
+
+    def test_population_ties_preserve_identity_and_missing_zero(self):
+        a = [dict(id="a", amount="10"), dict(id="b", amount="-10"), dict(id="z", amount="0")]
+        rc, result = run("population_ties", source=a, target=list(reversed(a)))
+        self.assertEqual((rc, result["status"], result["source_total"]), (0, "ARITHMETIC_TIED", "0.00"))
+        rc, result = run("population_ties", source=a, target=[dict(id="a", amount="9"),
+                                      dict(id="b", amount="-9"), dict(id="other", amount="0")])
+        self.assertEqual((rc, result["source_total"], result["target_total"]), (2, "0.00", "0.00"))
+        self.assertEqual([r["status"] for r in result["items"]],
+                         ["NOT_RECONCILED", "NOT_RECONCILED", "MISSING_SOURCE", "MISSING_TARGET"])
+        self.assertEqual([r["difference"] for r in result["items"]], ["1.00", "-1.00", None, None])
+
+    def test_population_ties_invalid_and_one_sided(self):
+        a = [dict(id="a", amount="0")]
+        for source, target in (([], []), (a+a, a), (a, a+a),
+                               ([dict(id="a", amount=True)], a)):
+            self.assertEqual(run("population_ties", source=source, target=target)[1]["status"],
+                             "INVALID_INPUT")
+        rc, result = run("population_ties", source=[], target=a)
+        self.assertEqual((rc, result["items"][0]["status"]), (2, "MISSING_SOURCE"))
+
 if __name__ == "__main__":
     unittest.main()

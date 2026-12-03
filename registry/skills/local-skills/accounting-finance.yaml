@@ -1,7 +1,7 @@
 schema_version: 1
 skill_name: accounting-finance
 display_name: "Accounting & Finance"
-skill_version: "0.6.0"
+skill_version: "0.6.1"
 source_id: local-skills
 source_repository: https://github.com/Knapp-Kevin/skillz
 source_path: skills/authored/accounting-finance/SKILL.md
@@ -19,9 +19,9 @@ portability: high
 review_status: needs-re-review
 dependency_status: standalone-optional-python-stdlib
 dependencies: "36-file original skill pack; optional Python 3.9+ local arithmetic; authoritative jurisdiction rules and approved host systems as needed; no bundled tax or payroll engine."
-content_blob_sha: ee2df3be6af5ce735ac4df307900642b6abaf596
-complete_package_tree_sha: 6869a025ebc71cad32a060e68488e13ea37d4e51
+content_blob_sha: c05852675f8197136c983e3cc3c5b2a8e4f4226b
+complete_package_tree_sha: 1d66c194303d38fa8493eb7cb222bbbedc3ff281
 historical_origin_status: "Original independently authored; external discovery #1031 comparison only"
 rights_resolution: "MIT for original content; no external corpus incorporated"
 import_eligibility: review-required
-rationale: "0.6.0 candidate for #1043 expands fourteen specialty outcome families through four original workpaper references; existing core routes and arithmetic preserved. Independent successor review and qualification pending; no native, professional or comparative promotion."
+rationale: "0.6.1 candidate for #1043 deepens management advisory and specialty reconciliations with bounded exact NPV and item-population arithmetic. Historical 0.6.0 qualification retained; successor review and tests pending."

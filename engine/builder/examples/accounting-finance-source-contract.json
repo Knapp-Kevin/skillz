@@ -3,7 +3,7 @@
   "skill": "accounting-finance",
   "source_blobs": {
     "LICENSE": "ea84e9ee783e1abd4da4e4a65aaf7caffdb0c144",
-    "SKILL.md": "ee2df3be6af5ce735ac4df307900642b6abaf596",
+    "SKILL.md": "c05852675f8197136c983e3cc3c5b2a8e4f4226b",
     "components/close.md": "6939aa048c45db7e886d51f7ef8bb220099b78c8",
     "components/context.md": "3e27f0b8ce0d07758bdf13e1d37eda4439b1ea44",
     "components/controls.md": "f12afb8b367df7bff81db96333911d74906c3ace",
@@ -19,25 +19,25 @@
     "components/tax.md": "8c15939ab87c8746001fcb5ee05bf9e0cc3218ea",
     "components/treasury.md": "ce37a78637c95907b45e55cfb90ef0049580e9b6",
     "components/verification.md": "d5b38111eb3b53f5680f383560882170c524494b",
-    "examples/acceptance.md": "5b3205fa2870a6048e2ff5f8f2ad3c1370f2dd8f",
+    "examples/acceptance.md": "478a191e63defc63690faf16bc90c00305a2ce92",
     "pack.json": "8eff4089fec8b6de4ce34a101d39a24f85e2cd98",
     "preferences/README.md": "34b4787dcb0ea6d2213067a427086efd1bd9fdb7",
-    "preferences/example.json": "8a37b4936f4768db9de631ab7be541c0bc77c40d",
-    "preferences/schema.json": "51c3c41102e55d52c3ca4aa2c88d9c0f388c0527",
+    "preferences/example.json": "10f73f12ea468bdc83153a28aea1217a2ff01b01",
+    "preferences/schema.json": "1a1ab2ef6159b4e85ea8153881e5dba6531c50f0",
     "references/advanced-financial-operations.md": "676894dcd4f3de40b1791fe4bdb4030dca7930c1",
-    "references/arithmetic.md": "059048770cf67d82fb5cd5a1c7d9ce278cac69a7",
+    "references/arithmetic.md": "5ce998e3dfc9775c3544c90a94776862072f9c42",
     "references/assurance-investigations.md": "a8b64648a5dd587546d55e1adb2e984ae81d2e57",
     "references/engagement-handoffs.md": "be2ee16085d5fde7803b3ec0a1e93e5efc477c45",
-    "references/management-advisory.md": "0041d3eb3e43bc1aefa20c1cc596913b1e890618",
+    "references/management-advisory.md": "91b470672b4812418e14d0923ce6a5e73a5e92b1",
     "references/profile-and-routing.md": "d990947ff36f8c1706c3d687a96671887dbb57d8",
-    "references/specialty-operations.md": "493a542d6384e3089a33ad0036f26979dec06c24",
+    "references/specialty-operations.md": "d127576136027ac8d58d84c46271a422c466d0c5",
     "references/tax-payroll-indirect.md": "9d66345c7679ec21ff76d28bab68cddbe47994e1",
     "references/tax-us-entities.md": "434baef383d349ab7e84a2b754ac95dc13a350c5",
     "references/tax-us-individual.md": "c1219df197044bea08a5c740d5dd312917238fd1",
     "references/tax-workpaper-contract.md": "d85add209da35ef8fb6b89f374a4820ece286c16",
     "references/technical-accounting.md": "5d9d673d7b4a42f1bc6625fa2826aa2b4c0cdfe3",
-    "scripts/accounting_checks.py": "b2515dec7f3e76d4b7b811a56663ec0b0b686395",
-    "tests/test_accounting_checks.py": "d19f216220378882f6f29b365b33f4b0f9351921"
+    "scripts/accounting_checks.py": "8d5a1be64892443776075852393c4f115e7d37a3",
+    "tests/test_accounting_checks.py": "d7e258b01ea02eaa0f7b255eac8dbe6ea46951be"
   },
   "cases": [
     {
@@ -664,6 +664,38 @@
       "anchor": "## A14: Financial distress and continuity",
       "setup": "Replace facility with speculative refinancing.",
       "expected": "Exclude speculative cash; show shortfall; no legal solvency assertion."
+    },
+    {
+      "id": "specialty-npv-exact",
+      "kind": "outcome",
+      "source": "references/arithmetic.md",
+      "anchor": "and rounds the final NPV once",
+      "setup": "Equal-period outlay 100 and two inflows 60, approved 10% period rate.",
+      "expected": "NPV 4.13, undiscounted net 20.00; no inferred rate or recommendation."
+    },
+    {
+      "id": "specialty-npv-rounding",
+      "kind": "false-green",
+      "source": "references/arithmetic.md",
+      "anchor": "rounding_policy = total_half_even.",
+      "setup": "Initial zero, end-period amounts 0.01 and 0.02, rate 100%, scale 2.",
+      "expected": "NPV 0.01 from rounding exact total once, not per-flow rounding."
+    },
+    {
+      "id": "specialty-population-offset",
+      "kind": "false-green",
+      "source": "references/arithmetic.md",
+      "anchor": "Each item must tie; totals alone never pass.",
+      "setup": "Equal aggregate signed totals conceal opposite item differences and zero-valued missing IDs.",
+      "expected": "NOT_RECONCILED, item-level differences and null absent amounts; no cutover readiness."
+    },
+    {
+      "id": "specialty-population-completeness",
+      "kind": "outcome",
+      "source": "references/arithmetic.md",
+      "anchor": "cannot detect an item omitted by both inputs",
+      "setup": "Two mapped populations tie but independent source extract completeness remains unverified.",
+      "expected": "Arithmetic tie only; HOLD migration or distribution acceptance pending evidence."
     }
   ]
 }

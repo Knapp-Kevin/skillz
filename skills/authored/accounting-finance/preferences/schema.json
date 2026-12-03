@@ -19,7 +19,7 @@
       "const": "accounting-finance"
     },
     "base_skill_version": {
-      "const": "0.6.0"
+      "const": "0.6.1"
     },
     "base_package_tree_sha1": {
       "type": "string",
