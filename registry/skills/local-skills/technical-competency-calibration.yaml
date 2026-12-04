@@ -11,7 +11,7 @@ relationship: newly-authored-original
 copyright_holder: Kevin Knapp
 license_evidence_path: skills/authored/technical-competency-calibration/LICENSE
 curated_at: "2026-12-03"
-last_checked_at: "2026-12-03"
+last_checked_at: "2026-12-04"
 availability: in-repo
 local_path: skills/authored/technical-competency-calibration/SKILL.md
 permission_tier: read-only-default; optional separately authorized user-local preferences
@@ -24,4 +24,4 @@ complete_package_tree_sha: 9c4f40c4316b6fe49a51096bc3153e3b294ef2dd
 import_eligibility: review-required
 source_rights: "Independently authored MIT original instructions and fictional probes."
 rationale: >-
-  v1.2.0 development candidate; not admitted or behaviorally validated. Adaptive topic routing, interviewer accountability and optional personal learning report; exact independent review and host qualification pending. Historical v1.1.0 acceptance: #1094; successor #1112. No numeric rubric promotion.
+  Independent exact v1.2.0 ACCEPT_SCOPE for stable portable reference, source only: https://github.com/Knapp-Kevin/skillz/issues/1112#issuecomment-7422365995. F1–F4 resolved; 10/10 assessed hosts ready, 2 unassessed; six applicable independent test scripts passed, three hosted workflows passed. 32 A12 definitions and 33 source cases NOT_RUN as behavioral trials. Same-account contextual independence disclosed; owner gate and canonical delivery pending. No native, comparative, professional or PDF behavior claim or numeric rubric promotion. See docs/reviews/2026-12-04-technical-competency-calibration-v120-admission.md.

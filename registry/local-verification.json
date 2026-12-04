@@ -1048,8 +1048,8 @@
           "high"
         ]
       },
-      "notes": "v1.2.0 development candidate; not admitted or behaviorally validated. Adaptive topic routing, interviewer accountability and optional personal learning report; exact independent review and host qualification pending. Historical v1.1.0 acceptance: #1094; successor #1112. No numeric rubric promotion.",
-      "reviewed_at": "2026-12-03",
+      "notes": "Independent exact v1.2.0 ACCEPT_SCOPE for stable portable reference, source only: https://github.com/Knapp-Kevin/skillz/issues/1112#issuecomment-7422365995. F1–F4 resolved; 10/10 assessed hosts ready, 2 unassessed; six applicable independent test scripts passed, three hosted workflows passed. 32 A12 definitions and 33 source cases NOT_RUN as behavioral trials. Same-account contextual independence disclosed; owner gate and canonical delivery pending. No native, comparative, professional or PDF behavior claim or numeric rubric promotion. See docs/reviews/2026-12-04-technical-competency-calibration-v120-admission.md.",
+      "reviewed_at": "2026-12-04",
       "previous_content_blob_sha": "7e8622920687393146a317bc28f2b00415b9a17c",
       "previous_package_tree_sha": "9d3b55b476f9aad9635da4f114f9046b7a3fb7c6"
     },
