@@ -1,8 +1,8 @@
-current_change_note: "Issue #738 operational source corrections; exact-head qualification pending, independent host behavior NOT_RUN, version unchanged."
+current_change_note: "v1.3.0 bounded remediation #1117 after exact baseline 67/67 plus four reproduced defects; 77 test methods specified, 19 designed source cases. Receipt-reference revision binding, explicit gap resolution, actual field length and bounded JSON reads/depth. Exact successor tests and independent review pending. No authenticated proof, native behavior, memory write or comparative outcome claim."
 schema_version: 1
 skill_name: context-continuation-contract
 display_name: "Context Continuation Contract"
-skill_version: "1.2.0"
+skill_version: "1.3.0"
 source_id: local-skills
 source_repository: https://github.com/Knapp-Kevin/skillz
 source_path: skills/authored/context-continuation-contract/SKILL.md
@@ -22,12 +22,12 @@ portability: high
 review_status: needs-re-review
 dependency_status: self-contained-optional-python-stdlib
 dependencies: "Standalone 11-file package with offline optional Python standard-library two-state/chain checker and fictional examples; ordinary handoff needs no script, service, account, GitHub or sibling skill."
-content_blob_sha: 7e43bab6496c9b1856c096124285d59ba6e29868
-complete_package_tree_sha: 4fcb5feb150e7f43defa4d0b315c1a721a271486
+content_blob_sha: 75e3b5e714662e68068500d6429a38d03bd91e82
+complete_package_tree_sha: d4796b92852ea59e74eab704561849ea99c64cce
 historical_comparators: "skills/handoff-writer/SKILL.md; skills/session-continuity/SKILL.md"
 historical_origin_status: "Historical author marker/account ownership known, underlying authorship and rights not proven"
 rights_resolution: "Only new independently drafted content MIT; legacy files unchanged"
 import_eligibility: review-required
-rationale: "Exact three-file v1.1 static review 18/20. Default read-only; optional separately authorized memory mutation with readback. docs/reviews/2026-11-19-context-continuation-parity-v1-1.md. Behavior NOT RUN."
+rationale: "v1.3.0 bounded remediation #1117 after exact baseline 67/67 plus four reproduced defects; 77 test methods specified, 19 designed source cases. Receipt-reference revision binding, explicit gap resolution, actual field length and bounded JSON reads/depth. Exact successor tests and independent review pending. No authenticated proof, native behavior, memory write or comparative outcome claim."
 
 review_20261119: "Exact new v1.2 package pinned and source-level review under issue #738. Five offline emulations and no independent host A/B or measured 1.5x gain."

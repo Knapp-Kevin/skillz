@@ -6,7 +6,7 @@ metadata:
   author: Skillz Maintainers
   category: Memory & Agent Operations
   display-name: Context Continuation Contract
-  version: 1.2.0
+  version: 1.3.0
   license: MIT
 ---
 
@@ -190,6 +190,13 @@ JSON. It compares the exact workstream objective, sequence, permissions,
 decisions, safeguards, preserved acceptance obligations, proof categories,
 source revisions and executable next action. Missing prior context must
 remain UNKNOWN rather than silently reconstructed.
+An initiated gap may clear only with a bounded `context_gap_resolution_ref`
+in the continuation route; this reference is not authenticated evidence.
+Completion receipts cannot reuse the same trimmed reference at a different
+source revision, even under a different obligation or receipt category.
+Use distinct revision-bound references; the check does not authenticate them.
+The helper bounds input bytes (1 MiB), container depth (64), and actual text
+length including whitespace; malformed or excessive input returns HOLD.
 
 A `STATIC_TRANSITION_RECONCILED` result **does not** validate real model
 behavior, authenticate a claimed source SHA, verify GitHub checks,
@@ -218,6 +225,9 @@ exactly one declared route for each adjacent pair. The checker validates
 **every step in order**. A dropped or rewritten safeguard, obligation,
 decision, user authority or source-bound proof at *any* step fails
 closed, even if the final caller-supplied checkpoint looks normal.
+Within the supplied chain, receipt-reference revision bindings survive
+reopening and later completion. Separate triplets cannot establish unseen
+history; do not infer protection beyond the submitted chain.
 The result reports `STATIC_CHAIN_RECONCILED`, the number of
 structurally qualified steps, and the last unresolved next action.
 Declared user scope changes produce `HOLD` with the last qualified

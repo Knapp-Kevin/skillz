@@ -13,6 +13,7 @@ import re
 import sys
 
 MAX_BYTES = 1_048_576
+MAX_DEPTH = 64
 ID = re.compile(r"^[A-Za-z][A-Za-z0-9_.-]{0,79}$")
 SHA = re.compile(r"^(?:[0-9a-f]{40}|[0-9a-f]{64}|UNKNOWN)$")
 STATES = {"remaining", "current", "blocked", "completed"}
@@ -37,7 +38,7 @@ def keys(obj, required, optional=(), label="record"):
 
 
 def atom(value, label, size=1000):
-    need(isinstance(value, str) and 0 < len(value.strip()) <= size,
+    need(isinstance(value, str) and bool(value.strip()) and len(value) <= size,
          label + ": nonempty bounded text required")
     return value
 
@@ -139,11 +140,24 @@ def checkpoint(value):
             "permissions": set(perms)}
 
 
+def bind_proof_refs(work, seen):
+    """One supplied receipt reference cannot be rebound to another revision."""
+    for key, obligation in work.items():
+        if obligation["state"] == "completed":
+            proof = obligation["proof"]
+            ref = proof["ref"].strip()
+            revision = proof["source_revision"]
+            need(ref not in seen or seen[ref] == revision,
+                 "SOURCE_CHANGED_BUT_OLD_PROOF_REUSED:" + key)
+            seen[ref] = revision
+
+
 def reconcile(previous, updated, transition):
     """Reconcile supplied snapshots; NEVER authenticate their evidence or actor."""
     before = checkpoint(previous)
     after = checkpoint(updated)
-    keys(transition, ("change_type", "change_ref"), label="transition")
+    keys(transition, ("change_type", "change_ref"),
+         ("context_gap_resolution_ref",), label="transition")
     need(transition["change_type"] in CHANGE, "unknown change kind")
     if transition["change_type"] == "user_scope_change_declared":
         atom(transition["change_ref"], "declared change source")
@@ -154,6 +168,13 @@ def reconcile(previous, updated, transition):
                 "model_agent_behavior_observed": False,
                 "automatic_side_effect_authorized": False}
     need(transition["change_ref"] is None, "UNEXPECTED_SCOPE_CHANGE_RECEIPT")
+    if previous["context_gap"] and not updated["context_gap"]:
+        need("context_gap_resolution_ref" in transition,
+             "CONTEXT_GAP_CLEARED_WITHOUT_RESOLUTION")
+        atom(transition["context_gap_resolution_ref"], "gap resolution reference", 250)
+    else:
+        need("context_gap_resolution_ref" not in transition,
+             "UNEXPECTED_CONTEXT_GAP_RESOLUTION")
     need(previous["workstream_id"] == updated["workstream_id"],
          "WORKSTREAM_ID_CHANGED")
     need(updated["revision"] == previous["revision"] + 1,
@@ -180,14 +201,11 @@ def reconcile(previous, updated, transition):
             need("unblocked_ref" in new, "UNBLOCKED_WITHOUT_EVIDENCE:" + key)
         if old["state"] != new["state"]:
             changes.append(key)
-    # Proofs are structural claims from the caller, not independently
-    # authenticated; a moved revision cannot silently keep stale proof.
-    if previous["source_revision"] != updated["source_revision"]:
-        for key, old in before["work"].items():
-            new = after["work"][key]
-            if old["state"] == "completed" and new["state"] == "completed":
-                need(old["proof"] != new["proof"],
-                     "SOURCE_CHANGED_BUT_OLD_PROOF_REUSED:" + key)
+    # Receipt identity, not the caller's mutable revision label, controls reuse.
+    # References are still unauthenticated caller-supplied claims.
+    seen = {}
+    bind_proof_refs(before["work"], seen)
+    bind_proof_refs(after["work"], seen)
     return {"schema_version": 1, "status": "STATIC_TRANSITION_RECONCILED",
             "claimed_workstream": updated["workstream_id"],
             "previous_revision": previous["revision"],
@@ -221,9 +239,14 @@ def reconcile_chain(payload):
          "CHAIN_LENGTH_OUT_OF_BOUNDS: 2..32 checkpoints required")
     need(isinstance(routes, list) and len(routes) == len(states) - 1,
          "CHAIN_ROUTE_COUNT_MISMATCH")
+    seen = {}
     for i, route in enumerate(routes):
         try:
             outcome = reconcile(states[i], states[i + 1], route)
+            if outcome["status"] == "STATIC_TRANSITION_RECONCILED":
+                if i == 0:
+                    bind_proof_refs(checkpoint(states[0])["work"], seen)
+                bind_proof_refs(checkpoint(states[i + 1])["work"], seen)
         except (Hold, TypeError, KeyError, ValueError) as exc:
             raise Hold("CHAIN_STEP_%d: %s" % (i + 1, exc)) from exc
         if outcome["status"] != "STATIC_TRANSITION_RECONCILED":
@@ -261,9 +284,36 @@ def read_json(path):
     need(src.is_file() and not any(p.is_symlink() for p in (src, *src.parents)),
          "input missing or symlinked")
     need(src.stat().st_size <= MAX_BYTES, "input too large")
-    with src.open(encoding="utf-8") as stream:
-        return json.load(stream, object_pairs_hook=no_dupes,
-                         parse_constant=lambda _: (_ for _ in ()).throw(Hold("nonfinite JSON")))
+    with src.open("rb") as stream:
+        raw = stream.read(MAX_BYTES + 1)
+    need(len(raw) <= MAX_BYTES, "input too large")
+    data = raw.decode("utf-8")
+    check_depth(data)
+    return json.loads(data, object_pairs_hook=no_dupes,
+                      parse_constant=lambda _: (_ for _ in ()).throw(Hold("nonfinite JSON")))
+
+
+def check_depth(data):
+    """Bound container nesting before decoding; ignore delimiters inside strings."""
+    depth = 0
+    quoted = False
+    escaped = False
+    for ch in data:
+        if quoted:
+            if escaped:
+                escaped = False
+            elif ch == "\\":
+                escaped = True
+            elif ch == '"':
+                quoted = False
+        elif ch == '"':
+            quoted = True
+        elif ch in "[{":
+            depth += 1
+            need(depth <= MAX_DEPTH, "JSON_NESTING_LIMIT")
+        elif ch in "]}":
+            depth -= 1
+            need(depth >= 0, "invalid JSON nesting")
 
 
 def no_dupes(pairs):
@@ -298,7 +348,7 @@ def main():
         passed = outcome["status"] in (
             "STATIC_TRANSITION_RECONCILED", "STATIC_CHAIN_RECONCILED")
         return 3 if args.require_pass and not passed else 0
-    except (Hold, TypeError, KeyError, ValueError, OSError, UnicodeError) as exc:
+    except (Hold, TypeError, KeyError, ValueError, OSError, UnicodeError, RecursionError) as exc:
         print("CONTINUATION_HOLD: " + str(exc), file=sys.stderr)
         return 2
 

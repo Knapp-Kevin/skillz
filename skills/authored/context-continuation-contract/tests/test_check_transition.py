@@ -224,6 +224,7 @@ class TransitionTests(unittest.TestCase):
         new = after()
         new["source_revision"] = NEXT
         new["obligations"][0]["proof"]["source_revision"] = NEXT
+        new["obligations"][0]["proof"]["ref"] = "fictional-new-local-check"
         result = self.check(new=new)
         self.assertEqual(result["status"], "STATIC_TRANSITION_RECONCILED")
         self.assertFalse(result["source_and_proofs_authenticated"])
@@ -616,6 +617,105 @@ class MultiTurnChainTests(unittest.TestCase):
         self.assertFalse(result["claimed_complete"])
         self.assertFalse(result["model_agent_behavior_observed"])
         self.assertFalse(result["provider_or_merge_outcome_verified"])
+
+class ReceiptAndInputBoundaryTests(unittest.TestCase):
+    def test_changed_revision_relabel_holds(self):
+        new = after()
+        new["source_revision"] = NEXT
+        new["obligations"][0]["proof"]["source_revision"] = NEXT
+        for ref in ("fictional-local-check", " fictional-local-check "):
+            new["obligations"][0]["proof"]["ref"] = ref
+            with self.subTest(ref=ref), self.assertRaisesRegex(
+                    mod.Hold, "SOURCE_CHANGED_BUT_OLD_PROOF_REUSED"):
+                mod.reconcile(before(), new, transition())
+
+    def test_relabel_across_obligation_and_kind_holds(self):
+        new = after()
+        new["source_revision"] = NEXT
+        new["obligations"][0]["proof"].update(
+            source_revision=NEXT, ref="fictional-new-local-check")
+        complete(new)
+        new["obligations"][1]["proof"]["ref"] = "fictional-local-check"
+        with self.assertRaisesRegex(mod.Hold, "SOURCE_CHANGED_BUT_OLD_PROOF_REUSED"):
+            mod.reconcile(before(), new, transition())
+
+    def test_same_revision_shared_reference_remains_structural(self):
+        new = complete(after())
+        new["obligations"][1]["proof"]["ref"] = "fictional-local-check"
+        result = mod.reconcile(before(), new, transition())
+        self.assertEqual(result["status"], "STATIC_TRANSITION_RECONCILED")
+        self.assertFalse(result["source_and_proofs_authenticated"])
+
+    def test_chain_reopened_receipt_cannot_be_rebound(self):
+        data = chain_fixture()
+        mid, last = data["checkpoints"][1:]
+        mid["source_revision"] = NEXT
+        mid["obligations"][0].update(state="remaining", proof=None,
+                                    reopened_reason="fictional changed source")
+        last["source_revision"] = NEXT
+        last["obligations"][0]["proof"]["source_revision"] = NEXT
+        with self.assertRaisesRegex(mod.Hold,
+                                    "CHAIN_STEP_2: SOURCE_CHANGED_BUT_OLD_PROOF_REUSED"):
+            mod.reconcile_chain(data)
+        last["obligations"][0]["proof"]["ref"] = "fictional-new-local-check"
+        self.assertEqual(mod.reconcile_chain(data)["status"], "STATIC_CHAIN_RECONCILED")
+
+    def test_gap_clear_requires_explicit_reference(self):
+        old = before()
+        old["context_gap"] = True
+        new = complete(after())
+        with self.assertRaisesRegex(mod.Hold, "CONTEXT_GAP_CLEARED_WITHOUT_RESOLUTION"):
+            mod.reconcile(old, new, transition())
+        route = dict(transition(), context_gap_resolution_ref="fictional-readback")
+        outcome = mod.reconcile(old, new, route)
+        self.assertTrue(outcome["claimed_complete"])
+        self.assertFalse(outcome["source_and_proofs_authenticated"])
+        for bad in ("", " ", "x" * 251):
+            route["context_gap_resolution_ref"] = bad
+            with self.assertRaisesRegex(mod.Hold, "bounded text"):
+                mod.reconcile(old, new, route)
+
+    def test_gap_resolution_not_accepted_without_gap_clear(self):
+        route = dict(transition(), context_gap_resolution_ref="fictional-readback")
+        with self.assertRaisesRegex(mod.Hold, "UNEXPECTED_CONTEXT_GAP_RESOLUTION"):
+            mod.reconcile(before(), after(), route)
+
+    def test_scope_change_cannot_be_authorized_by_gap_receipt(self):
+        route = {"change_type": "user_scope_change_declared",
+                 "change_ref": "fictional-new-scope",
+                 "context_gap_resolution_ref": "fictional-readback"}
+        result = mod.reconcile(before(), after(), route)
+        self.assertEqual(result["status"], "HOLD")
+        self.assertFalse(result["automatic_side_effect_authorized"])
+
+    def test_actual_field_length_includes_padding(self):
+        with self.assertRaisesRegex(mod.Hold, "bounded text"):
+            mod.atom(" " * 1000 + "x", "objective")
+        self.assertEqual(mod.atom(" " * 999 + "x", "objective"), " " * 999 + "x")
+
+    def test_depth_limit_and_quoted_delimiters(self):
+        with tempfile.TemporaryDirectory() as td:
+            path = Path(td) / "input.json"
+            path.write_text("[" * 64 + "0" + "]" * 64, encoding="utf-8")
+            self.assertIsInstance(mod.read_json(path), list)
+            path.write_text("[" * 65 + "0" + "]" * 65, encoding="utf-8")
+            with self.assertRaisesRegex(mod.Hold, "JSON_NESTING_LIMIT"):
+                mod.read_json(path)
+            text = "[{" * 100 + '\\"' + "]}" * 100
+            path.write_text(json.dumps({"quoted": text}), encoding="utf-8")
+            self.assertEqual(mod.read_json(path)["quoted"], text)
+
+    def test_deep_json_cli_clean_hold(self):
+        with tempfile.TemporaryDirectory() as td:
+            path = Path(td) / "chain.json"
+            path.write_text("[" * 10000 + "0" + "]" * 10000, encoding="utf-8")
+            result = subprocess.run([sys.executable, str(SRC), "--chain", str(path),
+                                     "--require-pass"], capture_output=True, text=True,
+                                    timeout=5)
+            self.assertEqual(result.returncode, 2)
+            self.assertIn("CONTINUATION_HOLD: JSON_NESTING_LIMIT", result.stderr)
+            self.assertNotIn("Traceback", result.stderr)
+
 
 if __name__ == "__main__":
     unittest.main()

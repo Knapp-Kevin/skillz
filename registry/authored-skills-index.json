@@ -787,8 +787,8 @@
       "license_verified_at": "2026-11-18",
       "provenance_path": "registry/skills/local-skills/context-continuation-contract.yaml",
       "verification_path": "registry/verification/local-skills/context-continuation-contract.yaml",
-      "skill_blob_sha": "7e43bab6496c9b1856c096124285d59ba6e29868",
-      "package_tree_sha": "4fcb5feb150e7f43defa4d0b315c1a721a271486",
+      "skill_blob_sha": "75e3b5e714662e68068500d6429a38d03bd91e82",
+      "package_tree_sha": "d4796b92852ea59e74eab704561849ea99c64cce",
       "package_file_count": 11,
       "review_status": "needs-re-review",
       "review_score": "NOT_ASSESSED_UPDATED_SOURCE",
@@ -797,7 +797,7 @@
       "publication_status": "reference-only-not-production-qualified",
       "rights_note": "New independently written package; legacy comparator(s): handoff-writer, session-continuity. Normalized seven-token windows show no exact overlaps with these historic SKILL.md files. This is not legal originality or global corpus novelty proof.",
       "source_pr": "https://github.com/Knapp-Kevin/skillz/pull/744",
-      "package_version": "1.2.0",
+      "package_version": "1.3.0",
       "capability_paths": [
         "memory-context/context-compression",
         "agent-mcp-development/multi-agent-collaboration"
@@ -807,7 +807,7 @@
       "previous_reviewed_package_tree_sha": "c779e8414ea60ae28d7942b0311e518485e480f0",
       "default_authority": "read-only",
       "authority_note": "An optional durable-continuity record write is allowed only after verifying current or applicable standing destination-specific user authorization; no automatic writes.",
-      "review_note": "Optional bounded 2..32 step chain replay detects intermediate acceptance/permission drift and false completion, with 67 synthetic tests in Context Continuation Contract package. Exact-current package source/tree pinned, PR QA pending. Published version remains 1.2.0; host agent behavior, source/receipt authenticity, and consumer outcomes NOT_RUN. Current source update: categorical feedback, private preferences, bounded recursive improvement and tailored injection challenge. Prior receipts historical; actual host behavior NOT_RUN. Version unchanged."
+      "review_note": "v1.3.0 bounded remediation #1117 after exact baseline 67/67 plus four reproduced defects; 77 test methods specified, 19 designed source cases. Receipt-reference revision binding, explicit gap resolution, actual field length and bounded JSON reads/depth. Exact successor tests and independent review pending. No authenticated proof, native behavior, memory write or comparative outcome claim."
     },
     {
       "id": "evidence-narrative-composer",

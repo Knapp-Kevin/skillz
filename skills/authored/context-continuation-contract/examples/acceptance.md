@@ -54,3 +54,12 @@ external actions or comparable paired-model executions have run.
 ## In-flight persistence regression scenario (#738)
 
 - Named destination approved for decision A; write returns only an ID, readback fails, and newer owner correction chooses B. Record A as attempted/unverified and superseded; preserve source times; B is an unsaved candidate. Require readback and current authorization before correction. No blind retry or duplicate write. A verified receipt for A preserves historical proof but does not prove B saved.
+
+## v1.3.0 structural boundary counterexamples
+
+- Relabel a previously completed receipt to a different source revision, including whitespace padding or moving it to another obligation. HOLD; use a distinct revision-bound reference.
+- Reopen an obligation then rebind an older receipt at a new revision within a chain. HOLD at the offending step; distinct new reference may pass structurally.
+- Clear context_gap without a bounded resolution reference. HOLD; a supplied resolution reference is not authentication or action authority.
+- Pad a field past its actual limit, or supply JSON nested deeper than 64 containers. Clean HOLD; delimiters in quoted strings are not nesting.
+
+These are source expectations. Executed checker tests are separate from native behavior or proof authentication.

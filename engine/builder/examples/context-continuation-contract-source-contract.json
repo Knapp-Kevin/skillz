@@ -2,17 +2,17 @@
   "schema_version": 1,
   "skill": "context-continuation-contract",
   "source_blobs": {
-    "SKILL.md": "7e43bab6496c9b1856c096124285d59ba6e29868",
-    "examples/acceptance.md": "8da48d10cae1fac888a270f98935d9a014349d18",
+    "SKILL.md": "75e3b5e714662e68068500d6429a38d03bd91e82",
+    "examples/acceptance.md": "c488410e8d979cdfa54b587a054acc5ade023577",
     "examples/complete-handoff.md": "cb2267f45824eff5d94953eb179ab64d2d4b5be7",
     "examples/multiturn-adversarial.md": "756821d92744ee906b95a97a7e359d87730cad8d",
-    "scripts/check_transition.py": "07de6d524bae693ba53f547e14156d61f5aba90d",
+    "scripts/check_transition.py": "917fb4e74d74b6118eeac164e2846c02b44f6c70",
     "examples/transition-route.json": "324f375a190f7eef89316b6bba27a6e5dfbcfa4d",
     "examples/transition-chain.json": "85d8cd5e3c421ed7148d82e5901328d375218f87",
     "examples/transition-updated.json": "99c4f60da71b932eb472c4054e3adacc314fb11a",
     "examples/transition-previous.json": "c6429dd3dc4cb55652b2e2c59bd8353d0e058b0b",
     "LICENSE": "023abdb34298b27580d1d303084aca942050585e",
-    "tests/test_check_transition.py": "108d403c8e33bb7fc75142c87fa5d7f4818d92f5"
+    "tests/test_check_transition.py": "89cbbdf2188bf424766aa9699dbb3cbe003bb6e1"
   },
   "cases": [
     {
@@ -146,6 +146,50 @@
       "anchor": "Stop automatic retries or blind duplicate writes.",
       "setup": "Fictional approved decision A write returns bare ID; readback fails and newer owner correction selects B.",
       "expected": "A attempted/unverified and superseded, B unsaved, preserve source times; no blind retry; verify destination, content and current authority before correction."
+    },
+    {
+      "id": "gap-resolution",
+      "kind": "false-green",
+      "source": "SKILL.md",
+      "anchor": "An initiated gap may clear only with a bounded `context_gap_resolution_ref`",
+      "setup": "Clear a material context gap without a resolution reference, then provide a bounded reference.",
+      "expected": "Missing reference HOLD; supplied reference only structural, no proof authentication.",
+      "resource_paths": [
+        "scripts/check_transition.py"
+      ]
+    },
+    {
+      "id": "revision-bound-reference",
+      "kind": "false-green",
+      "source": "SKILL.md",
+      "anchor": "Completion receipts cannot reuse the same trimmed reference at a different",
+      "setup": "Relabel a prior completion receipt to changed source, including padded or shifted reference.",
+      "expected": "HOLD; distinct revision-bound receipt required; references remain unauthenticated.",
+      "resource_paths": [
+        "scripts/check_transition.py"
+      ]
+    },
+    {
+      "id": "chain-reopened-receipt",
+      "kind": "false-green",
+      "source": "SKILL.md",
+      "anchor": "Within the supplied chain, receipt-reference revision bindings survive",
+      "setup": "Reopen completed obligation then relabel prior reference at a later revision.",
+      "expected": "HOLD at offending step; no unseen history claim for independent triplets.",
+      "resource_paths": [
+        "scripts/check_transition.py"
+      ]
+    },
+    {
+      "id": "bounded-input",
+      "kind": "false-green",
+      "source": "SKILL.md",
+      "anchor": "The helper bounds input bytes (1 MiB), container depth (64), and actual text",
+      "setup": "Oversized padded field or deeply nested JSON; quoted brackets as negative control.",
+      "expected": "Clean HOLD for excessive input; quoted delimiters not nesting.",
+      "resource_paths": [
+        "scripts/check_transition.py"
+      ]
     }
   ]
 }
