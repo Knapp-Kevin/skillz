@@ -109,7 +109,21 @@ jobs:
             sleep 10
           done
           test "$matched" = true || { echo 'Exact canonical latest manifest not available'; exit 1; }
-          for asset in authored-download-manifest.json mcp-tool-surface-auditor.zip mcp-tool-surface-auditor-claude.zip mcp-tool-surface-auditor-gemini.zip mcp-tool-surface-auditor-m365.zip; do
+          # Claude Apps uses the canonical asset when no adapter changes bytes.
+          python3 - "$dest/expected/authored-download-manifest.json" <<'PY'
+          import json, sys
+          data = json.load(open(sys.argv[1], encoding="utf-8"))
+          entry = next(x for x in data["skills"] if x["id"] == "mcp-tool-surface-auditor")
+          assert data["source_commit"] == "fdfbbe3a45a9acdfb21c5d0918671356e552aa96"
+          hosts = entry["hosts"]
+          ready = {name: row["asset"] for name, row in hosts.items() if row["status"] == "PACKAGE_READY"}
+          assert len(ready) == 10, ready
+          assert ready["claude-apps"] == "mcp-tool-surface-auditor.zip"
+          assert set(ready.values()) == {"mcp-tool-surface-auditor.zip", "mcp-tool-surface-auditor-gemini.zip", "mcp-tool-surface-auditor-m365.zip"}
+          assert hosts["chatgpt"]["status"] == hosts["openclaude-other"]["status"] == "HOLD"
+          print("All ten assessed host routes bound to three actual assets; Claude Apps canonical fallback verified")
+          PY
+          for asset in authored-download-manifest.json mcp-tool-surface-auditor.zip mcp-tool-surface-auditor-gemini.zip mcp-tool-surface-auditor-m365.zip; do
             for route in "download/$tag" latest/download; do
               curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --connect-timeout 10 --max-time 30 --output "$dest/actual" "$repo/$route/$asset"
               cmp "$dest/expected/$asset" "$dest/actual"
@@ -118,4 +132,4 @@ jobs:
             done
           done
           python3 -B scripts/qa/test-authored-release-handoff.py "$dest/expected"
-          echo 'Selected pinned and latest manifests and all four MCP Auditor ZIPs byte-identical to exact canonical builder output'
+          echo 'Selected pinned and latest manifests and all three manifest-selected MCP Auditor ZIPs byte-identical to exact canonical builder output'
