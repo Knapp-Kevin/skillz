@@ -163,6 +163,24 @@ class MatrixCases(unittest.TestCase):
             self.assertEqual(bad.stdout, b'')
             self.assertEqual(bad.stderr.strip(), b'MATRIX_HOLD: invalid or unsupported input')
 
+    def test_worked_example_structure(self):
+        source = Path(__file__).with_name('worked-example.md').read_text(encoding='utf-8')
+        blocks = re.findall(r'```json\n(.*?)\n```', source, re.DOTALL)
+        self.assertEqual(len(blocks), 1)
+        fixture = json.loads(blocks[0])
+        result = check(fixture)
+        self.assertEqual(result['population_id'], 'example-v1')
+        self.assertEqual(result['expected_count'], 6)
+        self.assertEqual(result['counted_row_count'], 6)
+        self.assertEqual((result['missing_count'], result['unexpected_count']), (0, 0))
+        self.assertEqual(result['counts'], {'SUPPORTED_FOR_SCOPE': 2, 'GAP_SUPPORTED': 1,
+                                            'UNKNOWN': 3, 'NOT_APPLICABLE': 0})
+        self.assertEqual(result['applicability_counts'], {'APPLICABLE': 6, 'UNKNOWN': 0,
+                                                          'NOT_APPLICABLE': 0})
+        self.assertTrue(result['pair_coverage_complete'])
+        self.assertFalse(result['evidence_authenticated'])
+        self.assertFalse(result['protection_adequacy_determined'])
+
     def test_preference_version_binding(self):
         package = Path(__file__).parent
         frontmatter = (package / 'SKILL.md').read_text(encoding='utf-8').split('---', 2)[1]

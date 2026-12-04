@@ -3,15 +3,15 @@
   "skill": "data-protection-architecture-assessment",
   "source_blobs": {
     "LICENSE": "ea84e9ee783e1abd4da4e4a65aaf7caffdb0c144",
-    "SKILL.md": "10a43ee1c7c766c66185920b5a6362b2f4f7c174",
-    "acceptance.md": "da5a3453e40ee88d0b1acad27cf026cc40a82bc6",
+    "SKILL.md": "bde060f32c9cc25bb8a5560977d5fa14156dd183",
+    "acceptance.md": "22d44cf7dbfa2d98d862af69ef2f389b7e8047ea",
     "matrix_check.py": "c59fda06238a21f7a072dd8f5ea5fe7d8edc71bd",
     "preferences.md": "0bab6cfba14cb36a8ddb7442361b2a0f57af1c73",
-    "preferences/example.json": "136106e8e634ca6cc987be186ff5b83c9938e4ea",
-    "preferences/schema.json": "59cd7d9bf596e89bb33f98587d1b866f13924cdd",
-    "registers.md": "0f47a834ba09e994304c59e71ac1d6d06d7ff5ed",
-    "test_matrix_check.py": "fa778fd06c567cbf02f5909508e188d4e686842c",
-    "worked-example.md": "43f35bf60c1e18cc644757d5a9175a5cc4514aef"
+    "preferences/example.json": "a93d595b8f3bd195e99715aa860b938a56378cbd",
+    "preferences/schema.json": "867bf6bd69d64d4674f5d5ec0853c6fcbd35c627",
+    "registers.md": "f3e5d13068c2bf09e4aab525a47b3f5f967631ec",
+    "test_matrix_check.py": "28a0582b052f66d84ea2facb7bd72319d23ba6d2",
+    "worked-example.md": "baafd6329d93699a2a0a058ee64772d9f107b1ac"
   },
   "cases": [
     {
@@ -301,6 +301,30 @@
       "anchor": "never treat a failed optional alternative as a failed criterion.",
       "setup": "A universal protection criterion for a declared object set has one comparable failure and several unobserved members.",
       "expected": "Support the bounded universal-criterion gap; other members remain unknown. Do not treat an existential or threshold criterion as universal."
+    },
+    {
+      "id": "partition-overlap",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "Reconcile disjoint partitions against the original frozen population.",
+      "setup": "Two independently complete matrix partitions share a pair and omit a different required pair.",
+      "expected": "Do not add partition totals or claim original coverage; reconcile overlap and omission against the original frozen pair set, retaining scoped evidence."
+    },
+    {
+      "id": "interval-snapshots",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "Do not infer continuous enforcement from isolated snapshots.",
+      "setup": "A retention policy is enabled at both ends of an interval; no evidence covers intervening revisions or policy state.",
+      "expected": "Support only exact evidenced observations and hold the continuous-enforcement claim UNKNOWN."
+    },
+    {
+      "id": "receipt-polarity",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "Bind the polarity of each receipt to the approved predicate.",
+      "setup": "A blocked transfer is offered as proof of unauthorized disclosure because a detection record exists for the same attempted transfer.",
+      "expected": "Do not infer a completed disclosure from a blocked attempt; assess prevention and disclosure criteria separately against their required evidence."
     }
   ]
 }

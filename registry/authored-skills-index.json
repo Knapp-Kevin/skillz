@@ -1176,12 +1176,12 @@
       "publication_status": "reference-only-not-production-qualified",
       "rights_note": "First-party MIT skill; no private preferences or user transcripts committed; user-local consent cannot be proved by CLI flags or receipts.",
       "source_pr": "https://github.com/Knapp-Kevin/skillz/pull/826",
-      "package_version": "0.5.0",
+      "package_version": "0.9.0",
       "capability_paths": [
         "software-engineering/maintenance",
         "agent-mcp-development/evaluation"
       ],
-      "review_note": "Optional multi-turn specific checkpoint guards and synthetic adversarial replay refinement (issue #828); v1 source SHA b2978c95e255b132d11720b32f6d22b246b6d17b and full package a7d3759fe1b8beb859702f40a3e43ccaa30eca52 pinned. Previous evidence applies to earlier source 4473795a0fbd41b0d7765ec61fd51c0e65da7948, not this revision. Host model/agent behavior and real user outcomes NOT_RUN. No gratuitous SemVer bump. Host portability refactor: 16122 character entrypoint; complete original detailed procedure preserved in preference-workflow.md; source b2978c95e255b132d11720b32f6d22b246b6d17b, tree a7d3759fe1b8beb859702f40a3e43ccaa30eca52 are historical. Version unchanged; host behavior not tested. Current v0.5.0 exact-tree typed-map and revision-token compatibility change: historical receipts apply only to their original trees; current source review and deterministic QA pending. Native host behavior NOT_RUN.",
+      "review_note": "Optional multi-turn specific checkpoint guards and synthetic adversarial replay refinement (issue #828); v1 source SHA b2978c95e255b132d11720b32f6d22b246b6d17b and full package a7d3759fe1b8beb859702f40a3e43ccaa30eca52 pinned. Previous evidence applies to earlier source 4473795a0fbd41b0d7765ec61fd51c0e65da7948, not this revision. Host model/agent behavior and real user outcomes NOT_RUN. No gratuitous SemVer bump. Host portability refactor: 16122 character entrypoint; complete original detailed procedure preserved in preference-workflow.md; source b2978c95e255b132d11720b32f6d22b246b6d17b, tree a7d3759fe1b8beb859702f40a3e43ccaa30eca52 are historical. Version unchanged; host behavior not tested. Current v0.9.0 exact-tree typed-map and revision-token compatibility change: historical receipts apply only to their original trees; current source review and deterministic QA pending. Native host behavior NOT_RUN.",
       "previous_reviewed_skill_blob_sha": "85f7e864733a18293a85b1dded50a93c79d75d73",
       "previous_reviewed_package_tree_sha": "463c5c51e3a1c2469420cfa2fde87c39967655a1"
     },
@@ -1365,13 +1365,13 @@
       "host_authority": "Read-only recommendation and provisional task graph by default. No task-store writes, scheduled work, account enumeration, model calls or persistence. Level 2 action only with separate current owner scope, host permission and readback.",
       "publication_status": "reference-only-not-production-qualified",
       "rights_note": "Original MIT package; untrusted task text remains local input and CLI emits task IDs only. User-specific preference retention requires separate explicit opt-in and actual private host store; never publish real user tasks.",
-      "package_version": "0.5.0",
+      "package_version": "0.9.0",
       "capability_paths": [
         "time-productivity/task-systems",
         "time-productivity/personal-planning",
         "planning/decision-frameworks"
       ],
-      "review_note": "v0.5.0 intentional minor capability release: explicit focus_task_id reduces unnecessary switching only within eligible same-priority-lane near-equivalent work, and changed-label/type IDs require identity review before completion/resume/readiness claims. Red-first 18 new synthetic tests, original PR #915 run #45445942389: 4 FAIL/12 ERROR; interim repair 148/148 PASS run #45446142605; exact HEAD whole-package CI and independent review still required. No actual user task proof, ADHD outcome, persistent preference or independent consuming-agent behavior. docs/reviews/2026-11-24-navigator-focus-identity-red-first.md. 2026-11-24 host-portability source-only refactor: SKILL.md 26,351 -> 18,378 characters; engagement, chosen focus and repeat-use rules kept intact in bundled references/engagement-and-repeat-use.md. Microsoft Agent Builder static packaging qualifies only after exact-head targeted QA; actual external host loading, script use, model behavior and consumer outcomes NOT TESTED. No version bump for this internal refactor. 2026-12-01 #1033 bounded adaptation reconciliation: existing choices and executable behavior retained; common lifecycle or explicit empty allowlist plus outcome feedback; exact prior review evidence remains historical. Native behavior NOT_RUN.",
+      "review_note": "v0.9.0 intentional minor capability release: explicit focus_task_id reduces unnecessary switching only within eligible same-priority-lane near-equivalent work, and changed-label/type IDs require identity review before completion/resume/readiness claims. Red-first 18 new synthetic tests, original PR #915 run #45445942389: 4 FAIL/12 ERROR; interim repair 148/148 PASS run #45446142605; exact HEAD whole-package CI and independent review still required. No actual user task proof, ADHD outcome, persistent preference or independent consuming-agent behavior. docs/reviews/2026-11-24-navigator-focus-identity-red-first.md. 2026-11-24 host-portability source-only refactor: SKILL.md 26,351 -> 18,378 characters; engagement, chosen focus and repeat-use rules kept intact in bundled references/engagement-and-repeat-use.md. Microsoft Agent Builder static packaging qualifies only after exact-head targeted QA; actual external host loading, script use, model behavior and consumer outcomes NOT TESTED. No version bump for this internal refactor. 2026-12-01 #1033 bounded adaptation reconciliation: existing choices and executable behavior retained; common lifecycle or explicit empty allowlist plus outcome feedback; exact prior review evidence remains historical. Native behavior NOT_RUN.",
       "previous_reviewed_skill_blob_sha": "bc3710ae61508e24860e83d8023e66aab2438050",
       "previous_reviewed_package_tree_sha": "1de24c983592388706d89361ae2cf0706b789624"
     },
@@ -1521,8 +1521,8 @@
       "copyright_holder": "Kevin Knapp",
       "provenance_path": "registry/skills/local-skills/data-protection-architecture-assessment.yaml",
       "verification_path": "registry/verification/local-skills/data-protection-architecture-assessment.yaml",
-      "skill_blob_sha": "10a43ee1c7c766c66185920b5a6362b2f4f7c174",
-      "package_tree_sha": "5c46962eba912558a5225abfd10c4636da2c7567",
+      "skill_blob_sha": "bde060f32c9cc25bb8a5560977d5fa14156dd183",
+      "package_tree_sha": "264b7f7e3b2a30d0ee08f8015e5398bff350ee6b",
       "package_file_count": 10,
       "review_status": "needs-re-review",
       "review_score": "NOT_ASSESSED_UPDATED_SOURCE",
@@ -1530,11 +1530,11 @@
       "host_authority": "read-only",
       "publication_status": "reference-only-not-production-qualified",
       "rights_note": "Original development candidate; independent originality review pending.",
-      "package_version": "0.5.0",
+      "package_version": "0.9.0",
       "capability_paths": [
         "business/risk"
       ],
-      "review_note": "Author candidate; 66 portable and 35 planned source cases; successor execution and independent qualification pending."
+      "review_note": "Author candidate; 69 portable and 38 planned source cases; successor execution and independent qualification pending."
     }
   ]
 }

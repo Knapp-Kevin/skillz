@@ -100,7 +100,7 @@ class SourceTests(unittest.TestCase):
             "sandler-conversation-strategist": (6, 12, 0),
             "meddpicc-opportunity-assurance": (6, 12, 0),
             "offline-hyperv-qual-vm": (10, 17, 5),
-            "data-protection-architecture-assessment": (10, 35, 2),
+            "data-protection-architecture-assessment": (10, 38, 2),
         }
         registry = json.loads((ROOT / "registry/authored-skills-index.json").read_text(encoding="utf-8"))
         authored = {row["id"]: row for row in registry["skills"]}
@@ -257,7 +257,7 @@ class SourceTests(unittest.TestCase):
         run = subprocess.run([sys.executable, "-B", "-m", "unittest",
                               "test_matrix_check"], cwd=package,
                              capture_output=True, text=True, timeout=30, check=True)
-        self.assertIn("Ran 12 tests", run.stderr)
+        self.assertIn("Ran 13 tests", run.stderr)
         self.assertIn("OK", run.stderr)
 
     def test_ci_guard_offline_nested_overlap_oracle(self):
