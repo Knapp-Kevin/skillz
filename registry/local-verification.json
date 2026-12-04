@@ -1021,8 +1021,8 @@
       "skill_name": "technical-competency-calibration",
       "local_path": "skills/authored/technical-competency-calibration/SKILL.md",
       "fingerprint_algorithm": "git-blob-sha1",
-      "content_blob_sha": "a0ee6e047d87f7bcffb2109b5645786393e98410",
-      "complete_package_tree_sha": "212f87153f80d21a1049a03d59be4031b9e7d324",
+      "content_blob_sha": "65fbe1f10b50b2f7861b79ad7c4fd47a6d6ac8f3",
+      "complete_package_tree_sha": "4ded519e8e50b051a0618b1f52381d5098942473",
       "verification_status": "unverified",
       "validation_status": "not-run",
       "rubric_score": "NOT_ASSESSED_NUMERIC_RUBRIC",
@@ -1048,7 +1048,7 @@
           "high"
         ]
       },
-      "notes": "Author development candidate v1.3.0 (#1129), not admitted or independently reviewed. Intent-led user journeys, optional profile/host projections, nonengineering scenarios; 27 new A13 acceptance definitions NOT_RUN. v1.2.0 historical exact admission/delivery #1112 comment 7423726572. New candidate qualification and owner publication gate pending; no native or comparative outcome claim.",
+      "notes": "Author development candidate v1.3.0 (#1129), not admitted or independently reviewed. Intent-led user journeys, optional profile/host projections, nonengineering scenarios; 31 new A13 acceptance definitions NOT_RUN. v1.2.0 historical exact admission/delivery #1112 comment 7423726572. New candidate qualification and owner publication gate pending; no native or comparative outcome claim.",
       "reviewed_at": "2026-12-04",
       "previous_content_blob_sha": "b4cb6b94e4089d371cce12014111d6cbe8f8ab55",
       "previous_package_tree_sha": "9c4f40c4316b6fe49a51096bc3153e3b294ef2dd"

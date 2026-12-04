@@ -10,7 +10,7 @@ Select topic routes according to current goals, using the following as suggestio
 
 | Goal | Candidate routes |
 |---|---|
-| Everyday AI use, writing, research | AI01, AI02, AI03, SE01, SE02, GV01 as relevant; use nonengineering variants |
+| Everyday AI use, writing, research | AI01, AI02, AI03, AI04, SE01, SE02, GV01 as relevant; use nonengineering variants |
 | Creative or professional application | AI01, AI02, AI03, AI04, SE01, SE02, GV01 as relevant; no domain credential inference |
 | Workflow delegation without software development | AI02, AI03, SE02, GV01, SE01 as relevant; use ordinary task and failure scenarios |
 | AI engineering, agents or automation | AI01–AI05, SE02, GV01, DA01, AR01/AR02 as relevant |

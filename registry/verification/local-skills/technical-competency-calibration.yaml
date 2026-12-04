@@ -7,8 +7,8 @@ license_evidence_path: skills/authored/technical-competency-calibration/LICENSE
 copyright_holder: Kevin Knapp
 local_path: skills/authored/technical-competency-calibration/SKILL.md
 fingerprint_algorithm: git-blob-sha1
-content_blob_sha: a0ee6e047d87f7bcffb2109b5645786393e98410
-complete_package_tree_sha: 212f87153f80d21a1049a03d59be4031b9e7d324
+content_blob_sha: 65fbe1f10b50b2f7861b79ad7c4fd47a6d6ac8f3
+complete_package_tree_sha: 4ded519e8e50b051a0618b1f52381d5098942473
 characterized_at: "2026-12-03"
 reviewed_at: "2026-12-04"
 verification_status: needs-re-review
@@ -24,4 +24,4 @@ tags:
   authority: [read-only]
   portability: high
 notes: >-
-  Author development candidate v1.3.0 (#1129), not admitted or independently reviewed. Intent-led user journeys, optional profile/host projections, nonengineering scenarios; 27 new A13 acceptance definitions NOT_RUN. v1.2.0 historical exact admission/delivery #1112 comment 7423726572. New candidate qualification and owner publication gate pending; no native or comparative outcome claim.
+  Author development candidate v1.3.0 (#1129), not admitted or independently reviewed. Intent-led user journeys, optional profile/host projections, nonengineering scenarios; 31 new A13 acceptance definitions NOT_RUN. v1.2.0 historical exact admission/delivery #1112 comment 7423726572. New candidate qualification and owner publication gate pending; no native or comparative outcome claim.
