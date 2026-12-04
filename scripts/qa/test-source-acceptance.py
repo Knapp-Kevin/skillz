@@ -58,6 +58,7 @@ class SourceTests(unittest.TestCase):
         # Minimum reviewed coverage floor. A missing contract or removed case
         # cannot silently disappear from automatic discovery.
         minimum = {
+            "cyber-incident-readiness-assessment": (9, 30, 0),
             "scheduled-work-proof-auditor": (3, 9, 0),
             "mcp-tool-surface-auditor": (7, 12, 2),
             "decision-record-steward": (3, 10, 0),
