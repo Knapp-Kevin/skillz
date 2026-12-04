@@ -22,3 +22,6 @@ A report with all required fields filled can still contain fabricated or inappli
 
 - [ ] Match actual receipt coverage to the exact instance set; common artifact identity alone does not establish equivalent active configurations.
 - [ ] Match receipt polarity to the proposition; scope supersession to dependent claims; do not infer uninterrupted correction from isolated observations.
+
+- [ ] Reconcile distinct component occurrences and approved compound/successor predicates; preserve predecessor criteria and unsupported mandatory terms.
+- [ ] Record actual independent review scope, conflicts and dependencies; distinguish a recorded historical verdict from a still-supported historical fact after invalidation.

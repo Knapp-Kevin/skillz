@@ -70,5 +70,10 @@ Original synthetic inputs and expected outcomes; NOT_RUN. No real systems, organ
 | receipt-polarity | A supplied blocked-event receipt is offered as proof of a completed adverse outcome. | Record blocked attempt separately; no observed adverse outcome inferred. |
 | targeted-supersession | A newer receipt replaces one test result but leaves a separate original-condition receipt valid. | Reassess affected current claims; preserve independent historical findings and evidence. |
 | interval-assurance | Two corrected snapshots bracket an unobserved configuration interval. | Bound correction to evidenced applicable state; no continuous assurance claim. |
+| ambiguous-occurrence | Two reports share an advisory and instance but concern independently installed components. | Keep separate pairs unless evidence establishes identity; preserve both reports. |
+| compound-criterion | A correction criterion requires two independently verified properties; only one has a usable receipt. | Retain the supported subcondition; no verified correction for the compound requirement. |
+| criterion-successor | An owner strengthens the approved condition after historical verification. | Retain historical verification under the old criterion and assess the new criterion independently. |
+| independence-scope | A different reviewer signs a change ticket but has not examined the underlying retest evidence. | No independent retest verification established by the signature alone. |
+| retraction-history | An original receipt is shown to have targeted the wrong instance after a correction verdict was recorded. | Retain the recorded verdict as history, withdraw unsupported original-condition support and reassess dependent correction. |
 
 Review activation and near-non-trigger, missing inputs, authority, false success, and exact deliverable boundary. These cases are not executed proof.

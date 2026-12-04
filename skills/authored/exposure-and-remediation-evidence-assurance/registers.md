@@ -69,3 +69,11 @@ For a negative retest, bind relevant prerequisites and evidence of actual exerci
 - An evidence receipt can establish only the proposition and polarity it actually measures.
 - Supersession and withdrawal are receipt-specific and propagate only through identified dependent propositions.
 - Do not infer continuous corrected state between separated observations without evidence covering the intervening scope and relevant changes.
+
+## Criterion and provenance reconciliation
+
+- Shared advisory IDs or nearby source locations do not prove the same condition; distinguish separately installed components and different approved predicates.
+- For compound criteria, preserve the approved AND, OR or threshold semantics and split independently decidable obligations; a checked subset cannot satisfy an unverified mandatory remainder.
+- If an authorized criterion changes, preserve its predecessor and separately assess the successor; do not silently reclassify historical findings or compare unlike criteria.
+- Record who produced the evidence, who verified its underlying observations and the relevant conflicts or limits; a reviewer signature alone does not establish independent verification.
+- Distinguish a historical recorded verdict from a presently supported historical fact; if original evidence is invalidated, preserve the record but reassess its evidentiary status.
