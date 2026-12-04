@@ -42,7 +42,8 @@ An observed unsafe published requirement can support a static STOP/NO_GO without
 it. Suspected but unconfirmed risk requires HOLD and safe review.
 No authority means no execution, not a fabricated product failure.
 
-Apply the decision table in order, recording all reasons. A required criterion
+Apply the decision table in order, recording all reasons. Classify the
+attempt first, then evaluate the journey under its fixed contract. A required criterion
 includes the first-value oracle and recovery/cleanup when predeclared.
 A failure of an optional feature is a
 separate finding unless it invalidates a required criterion.
@@ -53,6 +54,13 @@ separate finding unless it invalidates a required criterion.
 | No execution and no evidence purporting to establish execution | NOT_RUN; retain desk findings and required next evidence |
 | No observed required failure, but a required criterion cannot be substantiated | HOLD_INCOMPLETE; preserve supported observations |
 | Every required criterion satisfied at predeclared grade/axes | PASS_BOUNDED; exact journey and attempt only |
+
+Resolve the apparent overlap in these rows before classification: a failed
+criterion counts only when its observation is adequate for that precise
+claim. Inadmissible observations stay outside the intended verdict. An
+unverified purported execution is HOLD, not NOT_RUN. A known unattempted
+journey is NOT_RUN; static findings and safety decisions remain separate.
+A successful attempt is not automatically the controlling journey result.
 
 Desk review may identify a static defect alongside NOT_RUN. If actual
 validation was required, absent authority, host, evidence or identity is an
@@ -105,13 +113,38 @@ A retry receipt must identify what changed and whether that state change was
 permitted by the fixed retry policy. Report documented alternatives separately
 when their promises differ.
 
+### Separate the three decision levels
+
+1. **Attempt**: preserve the immutable execution disposition and individual
+   criterion receipts. Never upgrade a failed attempt because a later one passes.
+2. **Journey**: bind the attempt sequence to the predeclared contract. A
+   first-attempt-only failure remains FAIL_OBSERVED. For a retry-tolerant
+   journey, a recoverable failed attempt may coexist with PASS_BOUNDED only
+   if a permitted retry actually satisfies every mandatory criterion and all
+   safety, authority, identity, state-transition and retry-limit requirements.
+   Until such a recovery is established, retain the unresolved failure.
+   Do not select the most favorable attempt from an unverified sequence.
+   If no adequate failure is established and required attempt evidence is
+   missing or contradictory, HOLD; if none was attempted or claimed, NOT_RUN.
+3. **Decision target**: aggregate the controlling journey verdicts, not the
+   count of passing attempts or the entire historical failure ledger. Prior
+   failed attempts remain visible even when a declared recovery passes.
+   Any established unsafe mandatory path or unresolved mandatory journey
+   failure is NO_GO; otherwise missing required evidence or independent
+   acceptance is EVIDENCE_HOLD. A permitted recovery is not an exception to
+   the mandatory criteria: the fixed criteria must actually be satisfied.
+
+Do not confuse permission to perform the trial with authority to approve
+its release. Independent acceptance and owner authority are separate
+aggregate requirements; they do not turn an incomplete journey into a pass.
+
 ## 3. Aggregate only the declared scope
 
 Bind the coverage matrix to the original promise and decision target.
 For the controlling revisions/attempts, apply:
 
-1. NO_GO: established unsafe mandatory path or observed failure of a
-   mandatory criterion. Such a failure
+1. NO_GO: established unsafe mandatory path or unresolved observed failure of a
+   mandatory criterion under the controlling journey contract. Such a failure
    cannot be waived by labeling it low severity. Retain verified positives
    and other gaps.
 2. EVIDENCE_HOLD: no controlling mandatory NO_GO, but a mandatory journey,
@@ -121,7 +154,10 @@ For the controlling revisions/attempts, apply:
 3. ELIGIBLE_FOR_SIGNOFF: nonempty enumerated mandatory set; each current
    mandatory journey passes with exact evidence, required independent
    acceptance and proper owner authority. Optional routes explicitly
-   excluded or separately reported. Eligibility is not approval or release.
+   excluded or separately reported. An optional unsafe path must be stopped
+   and recorded even when excluded; it blocks mandatory eligibility if it
+   affects a shared mandatory prerequisite or safety criterion. Eligibility
+   is not approval or release.
 
 A new controlling revision can supersede a prior failure for a new decision
 only after adequate retest; keep the

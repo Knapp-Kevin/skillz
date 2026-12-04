@@ -20,6 +20,8 @@ recovery/cleanup, execution disposition and controlling gap. Include optional
 exclusions explicitly. A single unsupported dimension never inherits
 coverage from another row. Keep failed historical attempts separate from
 the controlling current attempt. Do not count attempts as distinct promises.
+Report attempt and journey verdicts separately when documented recovery
+passes; aggregate the fixed journey contract, not the best attempt.
 
 ## 2. Convert gaps into permitted next actions
 

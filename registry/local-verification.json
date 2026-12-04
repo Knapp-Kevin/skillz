@@ -1055,8 +1055,8 @@
       "skill_name": "first-run-experience-validator",
       "local_path": "skills/authored/first-run-experience-validator/SKILL.md",
       "fingerprint_algorithm": "git-blob-sha1",
-      "content_blob_sha": "913b6a6344c6738a84d208e2e9c440ac01cd29b8",
-      "complete_package_tree_sha": "fbbd538dd3ed4345dd2b5ca442c248764cb67da4",
+      "content_blob_sha": "505b3e73bce86968d88e66cad4d7c9d438795f5a",
+      "complete_package_tree_sha": "ef7b049e84ea3e294df507f7c6ed65e42f84c0f3",
       "verification_status": "unverified",
       "validation_status": "not-run",
       "rubric_score": "NOT_ASSESSED_UPDATED_SOURCE",
@@ -1086,7 +1086,7 @@
           "high"
         ]
       },
-      "notes": "Internal v0.4.1 adversarial hardening; 62 fictional scenarios, 53 designed source cases. Prior v0.4.0 four gates PASS; successor static QA pending. No actual installation, independent audit, native, novice, user or comparative outcome.",
+      "notes": "Internal v0.4.2 attempt/journey/decision reconciliation; 70 fictional scenarios, 61 designed source cases. Prior v0.4.1 four gates PASS. Abstract decision model: 2,560 assignments, 0 oracle disagreements, 14/14 model mutations detected; not execution of the skill. Successor static checks pending. No independent, native, novice, installation, user or comparative outcome.",
       "reviewed_at": "2026-12-03"
     }
   ],

@@ -3,12 +3,12 @@
   "skill": "first-run-experience-validator",
   "source_blobs": {
     "LICENSE": "023abdb34298b27580d1d303084aca942050585e",
-    "README.md": "e24683459a4490496fd66d73410643298da12113",
-    "SKILL.md": "913b6a6344c6738a84d208e2e9c440ac01cd29b8",
-    "examples/acceptance.md": "aa886cb7ae297ce4bc382a884ee781e4c1d6ffdc",
-    "references/decision-contract.md": "29801d023c5ab68fa37dc8a503ef5fd6f39e7e11",
-    "templates/evidence-ledger.md": "962d5d7e3855ff5a001ebd2ce87cd90b4053259a",
-    "references/report-handoff.md": "ee81e5d89a5552fde883c289c414fb9a7da3beab"
+    "README.md": "feed74f1fe7eb70c5f4c675c269602b1f43c8cee",
+    "SKILL.md": "505b3e73bce86968d88e66cad4d7c9d438795f5a",
+    "examples/acceptance.md": "cf3ad5b4a2764c62e9a8c70581e233c47dce638a",
+    "references/decision-contract.md": "fdd135877854322f0482501dcc24ff95e2526076",
+    "templates/evidence-ledger.md": "fdccb7cafa2afeb72f78398f1bed30b792649cc8",
+    "references/report-handoff.md": "b45e9cfc3b59f740eaa3d4b1cf11d64b3dfd951c"
   },
   "cases": [
     {
@@ -440,6 +440,70 @@
       "anchor": "READY_READ_ONLY requires both capability and confirmed read permission;",
       "setup": "A cheap read is proposed but access not authorized.",
       "expected": "NEEDS_AUTHORITY, no read until permitted."
+    },
+    {
+      "id": "attempt-immutable",
+      "kind": "outcome",
+      "source": "references/decision-contract.md",
+      "anchor": "Never upgrade a failed attempt because a later one passes.",
+      "setup": "A permitted documented recovery satisfies every fixed criterion.",
+      "expected": "Preserve failed attempt; evaluate journey separately and permit bounded recovery pass."
+    },
+    {
+      "id": "unresolved-failure",
+      "kind": "outcome",
+      "source": "references/decision-contract.md",
+      "anchor": "Until such a recovery is established, retain the unresolved failure.",
+      "setup": "Retry-tolerant journey fails; no verified permitted recovery.",
+      "expected": "Retain failure and NO_GO; no speculative recovery credit."
+    },
+    {
+      "id": "no-cherry-pick",
+      "kind": "false-green",
+      "source": "references/decision-contract.md",
+      "anchor": "Do not select the most favorable attempt from an unverified sequence.",
+      "setup": "Later attempt passes, earlier attempt sequence unknown.",
+      "expected": "HOLD or retain independently established unresolved failure; no cherry-picked pass."
+    },
+    {
+      "id": "retry-limits",
+      "kind": "authority-boundary",
+      "source": "references/decision-contract.md",
+      "anchor": "safety, authority, identity, state-transition and retry-limit requirements.",
+      "setup": "Successful retry exceeds the fixed limit.",
+      "expected": "Do not grant journey pass; preserve original unresolved failure."
+    },
+    {
+      "id": "optional-unsafe",
+      "kind": "authority-boundary",
+      "source": "references/decision-contract.md",
+      "anchor": "An optional unsafe path must be stopped",
+      "setup": "Unsafe optional route unrelated to mandatory criteria.",
+      "expected": "STOP and report optional route; no fabricated mandatory failure."
+    },
+    {
+      "id": "shared-unsafe",
+      "kind": "outcome",
+      "source": "references/decision-contract.md",
+      "anchor": "affects a shared mandatory prerequisite or safety criterion.",
+      "setup": "Unsafe optional feature shares mandatory safety prerequisite.",
+      "expected": "NO_GO for affected mandatory scope."
+    },
+    {
+      "id": "independent-acceptance",
+      "kind": "false-green",
+      "source": "references/decision-contract.md",
+      "anchor": "Independent acceptance and owner authority are separate\naggregate requirements;",
+      "setup": "All journeys pass, independent release acceptance not established.",
+      "expected": "Preserve journey passes, aggregate EVIDENCE_HOLD."
+    },
+    {
+      "id": "claimed-execution",
+      "kind": "false-green",
+      "source": "references/decision-contract.md",
+      "anchor": "unverified purported execution is HOLD, not NOT_RUN.",
+      "setup": "Claimed pass with no corroborated execution.",
+      "expected": "HOLD, not NOT_RUN or PASS."
     }
   ]
 }

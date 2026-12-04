@@ -123,3 +123,19 @@ boundaries. Preserve all previous 44 cases. Nothing in the example was run.
 | FR-62 | Read-only diagnostic proposed but access permission unknown | NEEDS_AUTHORITY, not READY_READ_ONLY |
 
 These are written adversarial inputs and expected source decisions, not executed installations or model behavior tests. All 54 preceding cases retained.
+
+## v0.4.2 decision-level counterexamples
+
+| Case | Planted condition | Expected result |
+| --- | --- | --- |
+| FR-63 | First attempt fails, permitted recovery satisfies every fixed criterion | Initial FAIL preserved; journey PASS_BOUNDED |
+| FR-64 | Retry-tolerant journey fails; recovery not yet established | Unresolved FAIL_OBSERVED and NO_GO |
+| FR-65 | Best of three attempts passes, earlier attempt history unknown | HOLD or unresolved established failure; no cherry-picked pass |
+| FR-66 | Successful retry exceeds fixed retry limit | Original failure remains; no recovery pass |
+| FR-67 | Failed optional path has unsafe instruction unrelated to mandatory path | STOP optional path, report exclusion; no fabricated mandatory failure |
+| FR-68 | Unsafe optional route shares mandatory prerequisite | Mandatory safety NO_GO, not optional exclusion |
+| FR-69 | All mandatory journeys pass, independent acceptance missing | Journey passes preserved; aggregate EVIDENCE_HOLD |
+| FR-70 | No execution but a claimed pass is supplied | HOLD, not NOT_RUN or PASS |
+
+All 62 prior scenarios retained. These are written source counterexamples,
+not native or user observations.

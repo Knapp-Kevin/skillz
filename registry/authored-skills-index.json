@@ -1289,13 +1289,13 @@
       "source_repository": "https://github.com/Knapp-Kevin/skillz",
       "license_spdx": "MIT",
       "license_file": "skills/authored/first-run-experience-validator/LICENSE",
-      "license_inheritance": "Independently authored first-party MIT instructions, 62 fictional adversarial examples and original reusable evidence-ledger template; no third-party skill expression, telemetry or executables.",
+      "license_inheritance": "Independently authored first-party MIT instructions, 70 fictional adversarial examples and original reusable evidence-ledger template; no third-party skill expression, telemetry or executables.",
       "copyright_holder": "Kevin Knapp",
       "license_verified_at": "2026-11-23",
       "provenance_path": "registry/skills/local-skills/first-run-experience-validator.yaml",
       "verification_path": "registry/verification/local-skills/first-run-experience-validator.yaml",
-      "skill_blob_sha": "913b6a6344c6738a84d208e2e9c440ac01cd29b8",
-      "package_tree_sha": "fbbd538dd3ed4345dd2b5ca442c248764cb67da4",
+      "skill_blob_sha": "505b3e73bce86968d88e66cad4d7c9d438795f5a",
+      "package_tree_sha": "ef7b049e84ea3e294df507f7c6ed65e42f84c0f3",
       "package_file_count": 7,
       "review_status": "needs-re-review",
       "review_score": "NOT_ASSESSED_UPDATED_SOURCE",
@@ -1303,12 +1303,12 @@
       "host_authority": "read-only by default; clean-host execution only by separately approved capable operator",
       "publication_status": "reference-only-not-production-qualified",
       "rights_note": "Original MIT first-party package; pure Markdown method, fictional cases and blank evidence-ledger. No third-party assets, software installers, commands run or consumer data collected.",
-      "package_version": "0.4.1",
+      "package_version": "0.4.2",
       "capability_paths": [
         "software-engineering/maintenance",
         "cloud-devops/ci-cd"
       ],
-      "review_note": "Internal v0.4.1 adversarial hardening; 62 fictional scenarios, 53 designed source cases. Prior v0.4.0 four gates PASS; successor static QA pending. No actual installation, independent audit, native, novice, user or comparative outcome."
+      "review_note": "Internal v0.4.2 attempt/journey/decision reconciliation; 70 fictional scenarios, 61 designed source cases. Prior v0.4.1 four gates PASS. Abstract decision model: 2,560 assignments, 0 oracle disagreements, 14/14 model mutations detected; not execution of the skill. Successor static checks pending. No independent, native, novice, installation, user or comparative outcome."
     },
     {
       "id": "offline-hyperv-qual-vm",

@@ -7,6 +7,7 @@ as `UNKNOWN` / `NOT_RUN`; never infer a pass from an empty cell.
 | --- | --- |
 | Journey ID and contract revision; mandatory/optional rationale; promise and first task | |
 | Attempt ID, predecessor receipt; first-attempt or retry-tolerant policy | |
+| Ordered attempt dispositions; controlling journey verdict and recovery rationale | |
 | Required evidence axes and criteria (all must be satisfied) | |
 | Required evidence class; actual evidence class and receipt | |
 | Public entry/distribution route and documented alternatives | |
