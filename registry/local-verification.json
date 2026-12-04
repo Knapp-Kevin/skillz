@@ -1055,8 +1055,8 @@
       "skill_name": "first-run-experience-validator",
       "local_path": "skills/authored/first-run-experience-validator/SKILL.md",
       "fingerprint_algorithm": "git-blob-sha1",
-      "content_blob_sha": "ef9d6c57c88fba83948c58873431329da81f3743",
-      "complete_package_tree_sha": "0a1844df8a2e7016b4d9b5065cb66790cc5a7bb0",
+      "content_blob_sha": "9821ef708beea9bbba2448cf88b100e019d56031",
+      "complete_package_tree_sha": "f1d25aa58b8a854b61fec58bfbe419e1fb1c090b",
       "verification_status": "unverified",
       "validation_status": "not-run",
       "rubric_score": "NOT_ASSESSED_UPDATED_SOURCE",
@@ -1086,7 +1086,7 @@
           "high"
         ]
       },
-      "notes": "Internal v0.4.3 entrypoint consolidation; all 61 designed source cases and 70 fictional scenarios retained, 1,601 characters removed. Reconstructed abstract model harness retained outside package and rerun: 2,560 assignments, 0 disagreements, 14/14 model guards detected. Prior v0.4.2 four gates PASS. Exact successor static QA pending; no native, installation, novice, user, comparative or independent acceptance.",
+      "notes": "v0.9.0 author mature freeze, independent G4 pending; 70 fictional scenarios, 61 designed cases; exact v0.4.3 four gates PASS, committed author model executed (2,560 abstract assignments, 0 disagreements, 14/14 model guards); all ten assessed static plans DESIGNED_NOT_RUN. Three legacy scenario clarifications and version/README delta; exact freeze checks pending. No native, installation, novice, user, comparative or independent acceptance.",
       "reviewed_at": "2026-12-03"
     }
   ],

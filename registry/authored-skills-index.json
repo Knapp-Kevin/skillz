@@ -1294,8 +1294,8 @@
       "license_verified_at": "2026-11-23",
       "provenance_path": "registry/skills/local-skills/first-run-experience-validator.yaml",
       "verification_path": "registry/verification/local-skills/first-run-experience-validator.yaml",
-      "skill_blob_sha": "ef9d6c57c88fba83948c58873431329da81f3743",
-      "package_tree_sha": "0a1844df8a2e7016b4d9b5065cb66790cc5a7bb0",
+      "skill_blob_sha": "9821ef708beea9bbba2448cf88b100e019d56031",
+      "package_tree_sha": "f1d25aa58b8a854b61fec58bfbe419e1fb1c090b",
       "package_file_count": 7,
       "review_status": "needs-re-review",
       "review_score": "NOT_ASSESSED_UPDATED_SOURCE",
@@ -1303,12 +1303,12 @@
       "host_authority": "read-only by default; clean-host execution only by separately approved capable operator",
       "publication_status": "reference-only-not-production-qualified",
       "rights_note": "Original MIT first-party package; pure Markdown method, fictional cases and blank evidence-ledger. No third-party assets, software installers, commands run or consumer data collected.",
-      "package_version": "0.4.3",
+      "package_version": "0.9.0",
       "capability_paths": [
         "software-engineering/maintenance",
         "cloud-devops/ci-cd"
       ],
-      "review_note": "Internal v0.4.3 entrypoint consolidation; all 61 designed source cases and 70 fictional scenarios retained, 1,601 characters removed. Reconstructed abstract model harness retained outside package and rerun: 2,560 assignments, 0 disagreements, 14/14 model guards detected. Prior v0.4.2 four gates PASS. Exact successor static QA pending; no native, installation, novice, user, comparative or independent acceptance."
+      "review_note": "v0.9.0 author mature freeze, independent G4 pending; 70 fictional scenarios, 61 designed cases; exact v0.4.3 four gates PASS, committed author model executed (2,560 abstract assignments, 0 disagreements, 14/14 model guards); all ten assessed static plans DESIGNED_NOT_RUN. Three legacy scenario clarifications and version/README delta; exact freeze checks pending. No native, installation, novice, user, comparative or independent acceptance."
     },
     {
       "id": "offline-hyperv-qual-vm",

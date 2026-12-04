@@ -19,7 +19,7 @@ recruitment. A real clean-host run is only a valid observation if a
 separately authorized capable host actually conducts it and records
 the exact environment and first-task proof. This package contains
 **no observed consumer-host validation** or claimed installation
-success. The v0.4.3 internal candidate includes a [decision and receipt contract](references/decision-contract.md)
+success. The v0.9.0 author release candidate includes a [decision and receipt contract](references/decision-contract.md)
 for mixed evidence, contradictory claims, retry policy and mandatory failure
 precedence, with twelve worked fictional adjudications. Source scenarios
 remain designed, not observed host or customer results.
@@ -29,3 +29,5 @@ Use [the report and handoff pattern](references/report-handoff.md) for a compact
 The v0.4.1 hardening distinguishes a corroborated public-route failure before artifact retrieval from an inadmissible test attempt, preserves required cleanup failures, and separates suspected risk from established unsafe paths.
 
 Attempt, journey and aggregate decisions remain distinct even when a documented recovery satisfies the original contract. The internal finite decision-model challenge is development evidence, not a consuming-host trial.
+
+Stable portable-reference qualification remains pending independent review of this exact candidate.

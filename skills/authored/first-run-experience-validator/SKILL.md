@@ -6,7 +6,7 @@ metadata:
   author: Skillz Maintainers
   category: Software Engineering
   display-name: First-Run Experience Validator
-  version: 0.4.3
+  version: 0.9.0
   license: MIT
 ---
 

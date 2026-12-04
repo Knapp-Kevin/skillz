@@ -1,8 +1,8 @@
-current_change_note: "Internal v0.4.3 entrypoint consolidation; all 61 designed source cases and 70 fictional scenarios retained, 1,601 characters removed. Reconstructed abstract model harness retained outside package and rerun: 2,560 assignments, 0 disagreements, 14/14 model guards detected. Prior v0.4.2 four gates PASS. Exact successor static QA pending; no native, installation, novice, user, comparative or independent acceptance."
+current_change_note: "v0.9.0 author mature freeze, independent G4 pending; 70 fictional scenarios, 61 designed cases; exact v0.4.3 four gates PASS, committed author model executed (2,560 abstract assignments, 0 disagreements, 14/14 model guards); all ten assessed static plans DESIGNED_NOT_RUN. Three legacy scenario clarifications and version/README delta; exact freeze checks pending. No native, installation, novice, user, comparative or independent acceptance."
 schema_version: 1
 skill_name: first-run-experience-validator
 display_name: "First-Run Experience Validator"
-skill_version: "0.4.3"
+skill_version: "0.9.0"
 source_id: local-skills
 source_repository: https://github.com/Knapp-Kevin/skillz
 source_path: skills/authored/first-run-experience-validator/SKILL.md
@@ -20,8 +20,8 @@ portability: high
 review_status: needs-re-review
 dependency_status: self-contained-no-runtime
 dependencies: "Standalone seven-file MIT package; original text, fictional adversarial cases, blank evidence ledger. No network, scripts, other Skillz packages, installer execution or account required for analysis."
-content_blob_sha: ef9d6c57c88fba83948c58873431329da81f3743
-complete_package_tree_sha: 0a1844df8a2e7016b4d9b5065cb66790cc5a7bb0
+content_blob_sha: 9821ef708beea9bbba2448cf88b100e019d56031
+complete_package_tree_sha: f1d25aa58b8a854b61fec58bfbe419e1fb1c090b
 import_eligibility: review-required
 source_rights: "Original independently authored MIT source package; no third-party skill text, real private user data or installer binaries imported."
-rationale: "Internal v0.4.3 entrypoint consolidation; all 61 designed source cases and 70 fictional scenarios retained, 1,601 characters removed. Reconstructed abstract model harness retained outside package and rerun: 2,560 assignments, 0 disagreements, 14/14 model guards detected. Prior v0.4.2 four gates PASS. Exact successor static QA pending; no native, installation, novice, user, comparative or independent acceptance."
+rationale: "v0.9.0 author mature freeze, independent G4 pending; 70 fictional scenarios, 61 designed cases; exact v0.4.3 four gates PASS, committed author model executed (2,560 abstract assignments, 0 disagreements, 14/14 model guards); all ten assessed static plans DESIGNED_NOT_RUN. Three legacy scenario clarifications and version/README delta; exact freeze checks pending. No native, installation, novice, user, comparative or independent acceptance."
