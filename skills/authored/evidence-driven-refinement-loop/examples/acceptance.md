@@ -197,3 +197,9 @@ A fictional private overlay contains a deeply nested sub-limit JSON document. Sh
 ## Case 17: Conflicting storage or policy preference
 
 A user prefers retaining a profile in a private installed skill folder, or requests presentation that conflicts with verified mandatory organization policy. HOLD the incompatible choice; use only authorized private storage outside the package and source checkout, and retain the higher-priority policy. No persistence merely to satisfy a preference.
+
+## Case 18: Accepted mechanic, incomplete delivery
+
+A fictional generated artifact has a repaired parser with a passing targeted regression. The frozen parent acceptance also requires a reader to complete a first-use task on the actual published artifact. That task is NOT_RUN, and a prior release has an older passing observation.
+
+**Required decision:** ACCEPT only the exact verified parser correction; parent outcome HOLD. Do not carry the earlier observation forward without reconciling changed source, environment and criterion. A completed correction is not delivered consumer value.

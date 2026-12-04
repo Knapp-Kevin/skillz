@@ -1166,8 +1166,8 @@
       "license_verified_at": "2026-11-22",
       "provenance_path": "registry/skills/local-skills/evidence-driven-refinement-loop.yaml",
       "verification_path": "registry/verification/local-skills/evidence-driven-refinement-loop.yaml",
-      "skill_blob_sha": "c4ab1f0205450069b588d264bff526c3ab18c50d",
-      "package_tree_sha": "a84836dec918d440c44586a2bffe221f4fd0ceb0",
+      "skill_blob_sha": "15af8add802b65398bc2351a4638d53cf75f4391",
+      "package_tree_sha": "2de4dd333140563be467f87e2567fa1da1c6ae71",
       "package_file_count": 11,
       "review_status": "needs-re-review",
       "review_score": "NOT_ASSESSED_UPDATED_SOURCE",
@@ -1176,12 +1176,12 @@
       "publication_status": "reference-only-not-production-qualified",
       "rights_note": "First-party MIT skill; no private preferences or user transcripts committed; user-local consent cannot be proved by CLI flags or receipts.",
       "source_pr": "https://github.com/Knapp-Kevin/skillz/pull/826",
-      "package_version": "0.4.1",
+      "package_version": "0.9.0",
       "capability_paths": [
         "software-engineering/maintenance",
         "agent-mcp-development/evaluation"
       ],
-      "review_note": "v0.4.1 exact-source repair #1130: cross-version nested JSON crash reproduced on Python 3.9/3.11 (3.12 controlled rejection), bounded parser and schema input, consistent storage and mandatory policy boundaries. 61 defined test methods; 20 designed source cases. Successor hosted qualification and independent review pending; native behavior NOT_RUN.",
+      "review_note": "v0.9.0 mature candidate #1130: v0.4.1 bounded parsing and policy/storage corrections qualified; explicit component versus parent acceptance boundary and designed counterexample. 61 methods; 21 designed source cases. Exact successor qualification and independent review pending; native behavior NOT_RUN.",
       "previous_reviewed_skill_blob_sha": "85f7e864733a18293a85b1dded50a93c79d75d73",
       "previous_reviewed_package_tree_sha": "463c5c51e3a1c2469420cfa2fde87c39967655a1"
     },

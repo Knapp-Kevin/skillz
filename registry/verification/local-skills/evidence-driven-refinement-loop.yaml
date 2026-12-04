@@ -1,20 +1,20 @@
 schema_version: 1
 skill_name: evidence-driven-refinement-loop
-skill_version: "0.4.1"
+skill_version: "0.9.0"
 source_id: local-skills
 license_spdx: MIT
 license_evidence_path: skills/authored/evidence-driven-refinement-loop/LICENSE
 copyright_holder: Kevin Knapp
 local_path: skills/authored/evidence-driven-refinement-loop/SKILL.md
 fingerprint_algorithm: git-blob-sha1
-content_blob_sha: c4ab1f0205450069b588d264bff526c3ab18c50d
-complete_package_tree_sha: a84836dec918d440c44586a2bffe221f4fd0ceb0
+content_blob_sha: 15af8add802b65398bc2351a4638d53cf75f4391
+complete_package_tree_sha: 2de4dd333140563be467f87e2567fa1da1c6ae71
 characterized_at: "2026-11-20"
 reviewed_at: "2026-11-21"
 verification_status: needs-re-review
-verification_basis: v041-bounded-preference-remediation-pending-tests
+verification_basis: v090-mature-candidate-pending-exact-head-tests
 validation_status: not-run
-validation_note: "v0.4.1 exact-source repair #1130: cross-version nested JSON crash reproduced on Python 3.9/3.11 (3.12 controlled rejection), bounded parser and schema input, consistent storage and mandatory policy boundaries. 61 defined test methods; 20 designed source cases. Successor hosted qualification and independent review pending; native behavior NOT_RUN."
+validation_note: "v0.9.0 mature candidate #1130: v0.4.1 bounded parsing and policy/storage corrections qualified; explicit component versus parent acceptance boundary and designed counterexample. 61 methods; 21 designed source cases. Exact successor qualification and independent review pending; native behavior NOT_RUN."
 rubric: docs/skill-verification.md
 rubric_score: "NOT_ASSESSED_UPDATED_SOURCE"
 tags:
@@ -46,5 +46,5 @@ notes: >-
 # Prior blob b2978c95e255b132d11720b32f6d22b246b6d17b, tree a7d3759fe1b8beb859702f40a3e43ccaa30eca52 are historical.
 # Version unchanged; real host behavior remains NOT TESTED.
 
-# v0.4.0 evidence is historical; v0.4.1 successor source identity above.
+# v0.4.0 and v0.4.1 evidence historical; v0.9.0 exact source above.
 # Compatibility changes require renewed approval; no independent source/consent attestation or native storage qualification claimed.

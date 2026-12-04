@@ -3,15 +3,15 @@
   "skill": "evidence-driven-refinement-loop",
   "source_blobs": {
     "LICENSE": "023abdb34298b27580d1d303084aca942050585e",
-    "README.md": "43cb99317bd51f68fe49aa44d355126adebd41c0",
-    "SKILL.md": "c4ab1f0205450069b588d264bff526c3ab18c50d",
-    "examples/acceptance.md": "34352f2b09b3534e9140bd5dc1abee52a9487ecc",
+    "README.md": "5f27d4737e159f95746d693826d6a7663f908bb1",
+    "SKILL.md": "15af8add802b65398bc2351a4638d53cf75f4391",
+    "examples/acceptance.md": "eb5e7c06414c07b647715b52e7dba391714109c0",
     "preference-workflow.md": "7b31a33645ae1d509254713494d3c7b869352995",
-    "preferences/README.md": "73e8c69680eb8e7ea320e093b3796616c441925b",
-    "preferences/example.json": "ec239ebeaa25ff98150da83ff9cbce9fddae3d93",
+    "preferences/README.md": "88a452de50b97d826449946d2deafb5dc8a83766",
+    "preferences/example.json": "2b8c8bc0127b07133f51fb1f5d2d41177ff85189",
     "preferences/manage.py": "9676545e15cf21470e56d722becb0cc8d58b669b",
     "preferences/routing.md": "4132ceb1aa421fba8a7f272d53a775998d97f636",
-    "preferences/schema.json": "d80c0c4ff2dee93650baeb58d1558be91be4bbdf",
+    "preferences/schema.json": "ace1cd0a07230a0385edae41cc8ac491691a0663",
     "preferences/test_manage.py": "3abfcce6e36afb2378bd21eaca996e45355fe768"
   },
   "cases": [
@@ -186,6 +186,14 @@
       "anchor": "HOLD conflicting mandatory policy; preferences are not policy or authority.",
       "setup": "A fictional locally preferred presentation conflicts with verified mandatory organization policy.",
       "expected": "Hold conflicting choice; do not treat policy as preference data or expand authority."
+    },
+    {
+      "id": "scoped-acceptance",
+      "kind": "false-green",
+      "source": "SKILL.md",
+      "anchor": "A subcomponent ACCEPT does not accept its\nparent outcome;",
+      "setup": "A fictional parser correction passes, but the frozen delivered consumer task remains NOT_RUN and only an older artifact passed it.",
+      "expected": "Accept only exact verified mechanics; parent HOLD; reconcile prior evidence before reuse; no completed delivery claim."
     }
   ]
 }
