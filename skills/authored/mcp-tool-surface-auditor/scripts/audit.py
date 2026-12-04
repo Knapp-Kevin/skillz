@@ -237,6 +237,57 @@ def diff(left, right, boundary):
     return result
 
 
+def diagnostic_checks(reasons, advisories, differences):
+    """Categorical evidence requests only; never execute or authorize them."""
+    groups = {}
+    priorities = (
+        "COMPLETE_STAGE_CAPTURE", "RECONCILE_SCOPE", "RECONCILE_CAPTURE_TIME",
+        "COMPLETE_MCP_PAGINATION", "RECONCILE_CACHE_SCOPE",
+        "OBTAIN_FULL_HOST_SCHEMAS", "COMPARE_BOUNDARY_EVIDENCE",
+        "REVIEW_PUBLIC_CACHE_SCOPE", "REVIEW_EVIDENCE_LIMITATION",
+    )
+    targets = STAGES + ("capture_set", "backend_registry_to_mcp_list",
+                        "mcp_list_to_host_visible")
+
+    def add(check, target, basis):
+        groups.setdefault((check, target), set()).add(basis)
+
+    for reason in reasons:
+        kind, _, suffix = reason.partition(":")
+        stage = suffix.split(":", 1)[0]
+        if kind in ("STAGE_NOT_OBSERVED", "STAGE_DECLARED_INCOMPLETE",
+                    "SCOPE_OBSERVATION_MISSING", "FRESHNESS_OBSERVATION_MISSING"):
+            add("COMPLETE_STAGE_CAPTURE", stage, reason)
+        elif kind in ("SURFACE_TAG_DIFFERENCE", "OBSERVER_TAG_DIFFERENCE",
+                      "SOURCE_REVISION_DIFFERENCE", "AUTH_CONTEXT_DIFFERENCE"):
+            add("RECONCILE_SCOPE", stage, reason)
+        elif kind in ("CAPTURE_AFTER_AS_OF", "CAPTURE_TOO_OLD"):
+            add("RECONCILE_CAPTURE_TIME", stage, reason)
+        elif kind in ("MCP_PAGE_AFTER_STAGE", "MCP_PAGE_TIME_REVERSED"):
+            add("RECONCILE_CAPTURE_TIME", "mcp_list", reason)
+        elif kind == "CAPTURE_WINDOW_TOO_WIDE":
+            add("RECONCILE_CAPTURE_TIME", "capture_set", reason)
+        elif kind == "INCOMPLETE_MCP_PAGINATION":
+            add("COMPLETE_MCP_PAGINATION", "mcp_list", reason)
+        elif kind == "MIXED_PAGE_CACHE_SCOPES":
+            add("RECONCILE_CACHE_SCOPE", "mcp_list", reason)
+        elif kind == "SCHEMA_COVERAGE_INCOMPLETE":
+            add("OBTAIN_FULL_HOST_SCHEMAS", "host_visible", reason)
+        else:
+            add("REVIEW_EVIDENCE_LIMITATION", "capture_set", reason)
+    for advisory in advisories:
+        if advisory == "REVIEW_PUBLIC_CACHE_SCOPE_FOR_AUTH_DEPENDENCE":
+            add("REVIEW_PUBLIC_CACHE_SCOPE", "mcp_list", advisory)
+        else:
+            add("REVIEW_EVIDENCE_LIMITATION", "capture_set", advisory)
+    for finding in differences:
+        add("COMPARE_BOUNDARY_EVIDENCE", finding["boundary"], finding["finding"])
+    return [{"check": check, "target": target, "basis": sorted(basis)}
+            for (check, target), basis in sorted(
+                groups.items(), key=lambda item: (priorities.index(item[0][0]),
+                                                   targets.index(item[0][1])))]
+
+
 def audit(data):
     require(isinstance(data, dict), "bundle: dictionary required")
     version = data.get("schema_version")
@@ -395,7 +446,10 @@ def audit(data):
         report.update({"scope_binding_matched": not scope_reasons,
                        "freshness_window_matched": not freshness_reasons,
                        "scope_binding_authenticated": False,
-                       "capture_time_authenticated": False})
+                       "capture_time_authenticated": False,
+                       "next_evidence_checks": diagnostic_checks(
+                           reasons, advisories, differences),
+                       "next_checks_authorize_actions": False})
     return report
 
 

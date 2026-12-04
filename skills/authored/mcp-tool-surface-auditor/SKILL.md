@@ -6,7 +6,7 @@ metadata:
   author: Skillz Maintainers
   category: Agent Systems & Software Engineering
   display-name: MCP Tool Surface Auditor
-  version: 0.4.0
+  version: 0.5.0
   license: MIT
 ---
 
@@ -150,6 +150,22 @@ always false. Do not read an ambient clock, authenticate an observer by
 label, or authorize any network action. Never derive a new as_of from stale
 observations to manufacture a pass. Reacquire evidence only with separate
 authority; report missing or contradictory bindings without exposing tags.
+
+### Bounded diagnostic guidance (schema 3)
+
+The next_evidence_checks list groups every reason, advisory and known
+difference into categorical checks with a fixed target and sorted basis.
+These are evidence requests, not executable actions or attributed causes.
+Complete missing stage evidence and reconcile scope, time, pagination and
+cache consistency before seeking full host schemas or comparing boundaries.
+Public cache scope remains an advisory, not evidence of a security defect.
+Multiple differences at one boundary become one check; its basis names only
+finding categories. No raw tool names, cursor strings, tags or timestamps
+are copied into these checks. A structurally matching capture with no
+advisories needs no additional structural check, but proves no live outcome.
+next_checks_authorize_actions is always false. Reacquiring evidence or
+changing any host, server or configuration requires separate authority.
+Schema 1 and 2 outputs retain their original shapes.
 
 Outputs are **OBSERVED_PARITY**, **OBSERVED_DIFFERENCE**,
 **INCONCLUSIVE**, or a fail-closed **CAPTURE_HOLD**.

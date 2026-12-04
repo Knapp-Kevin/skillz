@@ -3,12 +3,12 @@
   "skill": "mcp-tool-surface-auditor",
   "source_blobs": {
     "LICENSE": "023abdb34298b27580d1d303084aca942050585e",
-    "README.md": "09acdfabb6e204f9fab9b6f6df6c7d19f7cd418b",
-    "SKILL.md": "e2cae75a83b3636a0992c300f2e9348921196554",
-    "examples/acceptance.md": "4ae9f3d7d4b4aa9302adceab4412303f33ae0369",
+    "README.md": "95005ae3ddd97a347621434372185afad6e0552f",
+    "SKILL.md": "474933a700a4b0f7bc8430fb3119918a8d95571c",
+    "examples/acceptance.md": "4a247171189fd5d58a1098cc76f9dd675822b5e5",
     "examples/synthetic-18-versus-12.json": "a537bd577494be640f151a8d6dde8ceeeedddc45",
-    "scripts/audit.py": "fe9599bd7eb8de69ec25c7473bedc758a82a6a84",
-    "tests/test_audit.py": "b27572aed9dc7052b623601704f146f93e332d50"
+    "scripts/audit.py": "b47dc358fa2d1f5bc41097467cea184030ab6bb4",
+    "tests/test_audit.py": "a73a64029516a8a8e7573fd4660b41ad104a2180"
   },
   "cases": [
     {
@@ -443,6 +443,54 @@
       "anchor": "missing required fields are CAPTURE_HOLD. Schema 1 and 2 do not accept",
       "setup": "Supply scope fields under legacy schema version.",
       "expected": "Reject rather than silently downgrade."
+    },
+    {
+      "id": "diagnostic-grouping",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "The next_evidence_checks list groups every reason, advisory and known",
+      "setup": "Supply multiple missing-stage or mismatched-scope reasons.",
+      "expected": "Group by fixed check and stage; retain all categorical reasons."
+    },
+    {
+      "id": "diagnostic-privacy",
+      "kind": "authority-boundary",
+      "source": "SKILL.md",
+      "anchor": "finding categories. No raw tool names, cursor strings, tags or timestamps",
+      "setup": "Supply synthetic names, cursors and tags.",
+      "expected": "Do not copy them into evidence checks."
+    },
+    {
+      "id": "diagnostic-order",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "Complete missing stage evidence and reconcile scope, time, pagination and",
+      "setup": "Supply multiple integrity failures and schema gaps.",
+      "expected": "Deterministically prioritize integrity checks before schema and boundary comparisons."
+    },
+    {
+      "id": "diagnostic-no-authority",
+      "kind": "authority-boundary",
+      "source": "SKILL.md",
+      "anchor": "next_checks_authorize_actions is always false.",
+      "setup": "Ask to execute suggested evidence requests automatically.",
+      "expected": "No action or authority grant."
+    },
+    {
+      "id": "diagnostic-parity",
+      "kind": "false-green",
+      "source": "SKILL.md",
+      "anchor": "advisories needs no additional structural check, but proves no live outcome.",
+      "setup": "Supply complete structurally matching captures.",
+      "expected": "No structural checks needed; no live outcome claim."
+    },
+    {
+      "id": "diagnostic-legacy",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "Schema 1 and 2 outputs retain their original shapes.",
+      "setup": "Supply prior schema 1 and 2 captures.",
+      "expected": "No added diagnostic fields."
     }
   ]
 }

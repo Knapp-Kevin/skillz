@@ -6,7 +6,7 @@ and one host's visible tools. Investigate differences without
 claiming the host or server caused them.
 
 This **standalone seven-file** first-party MIT skill includes an
-optional Python 3.9+ read-only offline script, 79 specified
+optional Python 3.9+ read-only offline script, 89 specified
 positive/negative tests and a completely fictional **18 upstream
 tools / 12 host-visible tools** case.
 
@@ -32,3 +32,7 @@ Normalized schema 2 supports complete host name inventories with explicitly unav
 ## v0.4.0 observation binding
 
 Schema 3 accepts a separately declared expected surface, stage observer tags and as-of/maximum-age window, including capture times for every MCP page. Mismatched observation identities, stale/future captures, reversed page time or inconsistent completion time suppress all findings. Structural binding flags are not authentication or proof of current time. Schemas 1 and 2 remain compatible.
+
+## v0.5.0 diagnostic guidance
+
+Schema 3 reports deduplicated categorical evidence checks in deterministic priority order. Reasons, advisories and observed differences remain distinct; suggestions contain no tool names or caller tags and cannot authorize an action. Schema 1 and 2 remain compatible.

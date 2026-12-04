@@ -62,3 +62,7 @@ Ten additional methods specify full schema-2 parity, equal names with unknown sc
 ## v0.4.0 observation binding and mixed-coverage oracle
 
 Thirteen additional methods (79 total) include an exhaustive 1,296-case two-name schema-2 structural oracle independent of fingerprints, and twelve schema-3 checks for matching scope, stale equal captures, exact age boundary/offset, future stage/page, page-after-stage, stale page, wrong observer/surface, missing stage, closed bounded scope, reversed page times, legacy field rejection, and schema gaps despite matching scope/time. All earlier 66 methods are retained. No runtime clock, host call or authenticated observation is involved. Exact execution required.
+
+## v0.5.0 diagnostic guidance
+
+Ten additional methods (89 total) verify no extra check for structural parity, grouped missing stage and scope reasons, time/pagination ordering, schema gaps plus known differences, boundary-level deduplication, global skew, cache advisories, complete reason coverage and unchanged legacy shapes. All prior 79 methods are retained. Checks carry no raw tool name or cursor and grant no authority. Exact execution required.

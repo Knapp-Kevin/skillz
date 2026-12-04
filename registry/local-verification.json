@@ -1055,8 +1055,8 @@
       "skill_name": "mcp-tool-surface-auditor",
       "local_path": "skills/authored/mcp-tool-surface-auditor/SKILL.md",
       "fingerprint_algorithm": "git-blob-sha1",
-      "content_blob_sha": "e2cae75a83b3636a0992c300f2e9348921196554",
-      "complete_package_tree_sha": "5def581e76079de2c57a7a5bc52bc0c8e3dc698d",
+      "content_blob_sha": "474933a700a4b0f7bc8430fb3119918a8d95571c",
+      "complete_package_tree_sha": "e29b9ac16fe445a4bcd9516fb8e38dde373c1b03",
       "verification_status": "unverified",
       "validation_status": "not-run",
       "rubric_score": "NOT_ASSESSED_UPDATED_SOURCE",
@@ -1083,7 +1083,7 @@
           "high"
         ]
       },
-      "notes": "Internal v0.4.0 caller-bound observation scope and age; 79 methods specified including 1296-case structural oracle. Prior exact v0.3.0 66/66 PASS and five hosted checks. Successor run pending. No real MCP transport or host was inspected. Native and comparative outcomes NOT_RUN.",
+      "notes": "Internal v0.5.0 categorical diagnostic guidance; 89 regression methods specified; v0.4.0 exact head 67430ac8 passed 79/79 and all five hosted workflows. Successor run pending. No real MCP transport or host was inspected. Native and comparative outcomes NOT_RUN.",
       "reviewed_at": "2026-12-03"
     }
   ],
