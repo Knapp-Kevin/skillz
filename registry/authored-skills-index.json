@@ -1289,26 +1289,26 @@
       "source_repository": "https://github.com/Knapp-Kevin/skillz",
       "license_spdx": "MIT",
       "license_file": "skills/authored/first-run-experience-validator/LICENSE",
-      "license_inheritance": "Independently authored first-party MIT instructions, 20 fictional adversarial examples and original reusable evidence-ledger template; no third-party skill expression, telemetry or executables.",
+      "license_inheritance": "Independently authored first-party MIT instructions, 32 fictional adversarial examples and original reusable evidence-ledger template; no third-party skill expression, telemetry or executables.",
       "copyright_holder": "Kevin Knapp",
       "license_verified_at": "2026-11-23",
       "provenance_path": "registry/skills/local-skills/first-run-experience-validator.yaml",
       "verification_path": "registry/verification/local-skills/first-run-experience-validator.yaml",
-      "skill_blob_sha": "e2d2ec6367e97dd4008488f2098b5b90b9d7b8fd",
-      "package_tree_sha": "a44814534aea09dab6639c72ba5f3c8e72540f9e",
+      "skill_blob_sha": "14a0578b40f58a7a34992976cf273c90d45f6ecf",
+      "package_tree_sha": "8080641e3721e714a7f431864cf622d601548960",
       "package_file_count": 5,
       "review_status": "needs-re-review",
-      "review_score": "NOT_ASSESSED_EXACT_V0_1_0",
+      "review_score": "NOT_ASSESSED_UPDATED_SOURCE",
       "behavioral_validation": "not-run",
       "host_authority": "read-only by default; clean-host execution only by separately approved capable operator",
       "publication_status": "reference-only-not-production-qualified",
       "rights_note": "Original MIT first-party package; pure Markdown method, fictional cases and blank evidence-ledger. No third-party assets, software installers, commands run or consumer data collected.",
-      "package_version": "0.1.0",
+      "package_version": "0.2.0",
       "capability_paths": [
         "software-engineering/maintenance",
         "cloud-devops/ci-cd"
       ],
-      "review_note": "Initial v0.1.0 source candidate with exact canonical feedback and continuation contracts. 20 synthetic written adverse cases; exact-source host check pending. Independent semantic rubric and first-run installation/novice/user behavior NOT_RUN. Current source update: domain-specific injection challenge, categorical feedback, private preference routing and bounded recursive improvement. Prior receipts historical; host behavior NOT_RUN. Version unchanged."
+      "review_note": "Internal v0.2.0 first-run journey and evidence-contract development (#1101); 32 fictional scenarios, 23 normative source cases; exact static checks pending. No execution, independent maturity review, actual installer, fresh host, novice, user or comparative outcome observed."
     },
     {
       "id": "offline-hyperv-qual-vm",
