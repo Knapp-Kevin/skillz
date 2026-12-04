@@ -107,6 +107,8 @@ jobs:
               baseline=suite()
               assert baseline.returncode==0 and "Ran 63 tests" in baseline.stderr, baseline.stderr
               print("Baseline 63/63 PASS",flush=True)
+              survivors=[]
+              killed=[]
               for label,old,new in mutations:
                   assert source.count(old)==1,label
                   candidate=source.replace(old,new,1)
@@ -114,7 +116,15 @@ jobs:
                   script.write_text(candidate)
                   result=suite()
                   failures=[l for l in result.stderr.splitlines() if l.startswith(("FAIL: ","ERROR: "))]
-                  assert result.returncode!=0 and "Ran 63 tests" in result.stderr and failures,(label,result.stderr)
-                  print("KILLED",label,failures[0],flush=True)
-              print("8/8 targeted guard mutations killed",flush=True)
+                  assert "Ran 63 tests" in result.stderr,(label,result.stderr)
+                  if result.returncode!=0 and failures:
+                      killed.append(label)
+                      print("KILLED",label,failures[0],flush=True)
+                  elif result.returncode==0:
+                      survivors.append(label)
+                      print("SURVIVED",label,flush=True)
+                  else:
+                      raise AssertionError((label,result.returncode,result.stderr))
+              print("RESULT",len(killed),"/",len(mutations),"killed; survivors:",survivors,flush=True)
+              assert not survivors, survivors
           PY
