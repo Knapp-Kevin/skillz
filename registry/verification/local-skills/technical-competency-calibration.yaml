@@ -7,8 +7,8 @@ license_evidence_path: skills/authored/technical-competency-calibration/LICENSE
 copyright_holder: Kevin Knapp
 local_path: skills/authored/technical-competency-calibration/SKILL.md
 fingerprint_algorithm: git-blob-sha1
-content_blob_sha: 18b25b4ade508be39e7ecdb0111b3953ea32c63c
-complete_package_tree_sha: 89554d1091a98af58be7469768cfa59e25bfd4f3
+content_blob_sha: 734f337b86aac686c2175abea416f0252ca4dd21
+complete_package_tree_sha: ef43ecddf8d0ef4b86a33a4419dcda10717576e6
 characterized_at: "2026-12-03"
 reviewed_at: "2026-12-03"
 verification_status: needs-re-review

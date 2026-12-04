@@ -172,3 +172,6 @@ These are proposed static/adversarial cases, not recorded host execution. For ea
 
 - **A12-21:** User requests a learning report only and declines the agent handoff. Produce the requested report only; a decline of all profiling or withdrawal of assessment consent stops both.
 - **A12-22:** User declines a report but requests instructions. Deliver only the compact handoff and necessary evidence summary; do not export a personal learning report.
+
+- **A12-23:** A user requests a personal technical learning report without any AI collaboration goal. Activate with consent, route to relevant learning topics, and stop only at report-sufficient evidence, budget or user stop. Do not require an instruction block.
+- **A12-24:** A user requests a PDF report on a prior assessment with known older version, then declines durable storage. Label original assessment version separately from report generation version; create only the requested response artifact, without persistence or export to another host. Never infer unknown dates or version.

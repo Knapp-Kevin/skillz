@@ -3,15 +3,15 @@
   "skill": "technical-competency-calibration",
   "source_blobs": {
     "LICENSE": "023abdb34298b27580d1d303084aca942050585e",
-    "SKILL.md": "18b25b4ade508be39e7ecdb0111b3953ea32c63c",
+    "SKILL.md": "734f337b86aac686c2175abea416f0252ca4dd21",
     "preferences/example.json": "7d8cabb2067a9402c7655e7c0b144a6bc1c61ef5",
     "preferences/schema.json": "344686a0663120f2962679ce6acebed5cc562d6c",
     "preferences/README.md": "8d5af93e98b57a1e5f6a3293a0b0bccf6c4ada1d",
     "references/interpretation.md": "d3fb569c8e8314ad5af66bd1d3a7cbb2bc80a00a",
     "references/instruction-generation.md": "c3fe4cff5b0fdbcc38c8081a84c23adacae1486f",
     "references/question-bank.md": "6939dadea53253b0da465db92253201b0ceb6697",
-    "references/acceptance-cases.md": "057fb2e5fd63efbc21a3deb3ad4dcf345c284c0d",
-    "references/interview.md": "f39692d7107025e2fd14969fa77f7bda6630b2f7",
+    "references/acceptance-cases.md": "d7b1e14ead17f784ddb530c763b085bd0417c4cc",
+    "references/interview.md": "18ccd1df2209cecf02c188a0b63a3defb4cfe78f",
     "references/calibration.md": "917a83b303964d19af05ece69dc809e7af60225d"
   },
   "cases": [
@@ -221,6 +221,22 @@
       "anchor": "Honor instructions-only, report-only, both, or neither",
       "setup": "User requests personal learning report only and declines reusable instructions.",
       "expected": "Provide the report only, within continuing consent; no forced handoff, persistence or sharing."
+    },
+    {
+      "id": "report-only-activation",
+      "kind": "positive",
+      "source": "references/interview.md",
+      "anchor": "do not require an agent-personalization goal for a report-only request",
+      "setup": "User requests a personal learning assessment, not agent instructions.",
+      "expected": "Activate with consent; route and stop for report sufficiency; no forced handoff."
+    },
+    {
+      "id": "report-artifact-scope",
+      "kind": "authority-boundary",
+      "source": "references/interview.md",
+      "anchor": "A specifically requested downloadable artifact may be created within the authorized response",
+      "setup": "User requests a local response PDF but declines durable memory or sharing.",
+      "expected": "Deliver only supported requested artifact; no external storage, transmission or profile application."
     }
   ]
 }
