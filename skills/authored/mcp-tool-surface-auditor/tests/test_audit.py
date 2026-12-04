@@ -731,5 +731,188 @@ class HostSchemaCoverageTests(unittest.TestCase):
         self.assertEqual(json.loads(proc.stdout)["status"], "INCONCLUSIVE")
 
 
+
+class MixedCoverageOracleTests(unittest.TestCase):
+    def test_exhaustive_two_name_structural_oracle(self):
+        from itertools import product
+        # 36 possible states per name across backend, MCP and host.
+        # 1,296 independent two-name combinations, no hash-based oracle.
+        states = list(product(range(3), range(3), range(4)))
+        stages = ("backend_registry", "mcp_list", "host_visible")
+        for pair in product(states, repeat=2):
+            data = sample()
+            data["schema_version"] = 2
+            records = [[], [], []]
+            expected = []
+            coverage = {}
+            for name, triple in zip(("alpha", "beta"), pair):
+                for i, value in enumerate(triple):
+                    if value == 0:
+                        continue
+                    item = {"name": name}
+                    if i == 2:
+                        item["schema_observed"] = value != 3
+                    if value != 3:
+                        item["inputSchema"] = {"type": "object", "title": str(value)}
+                    records[i].append(item)
+            data["stages"][stages[0]]["tools"] = records[0]
+            data["stages"][stages[1]]["pages"][0]["tools"] = records[1]
+            data["stages"][stages[2]]["tools"] = records[2]
+            for i in range(2):
+                boundary = stages[i] + "_to_" + stages[i+1]
+                compared = unavailable = 0
+                for name, triple in zip(("alpha", "beta"), pair):
+                    left, right = triple[i:i+2]
+                    if left and not right:
+                        expected.append((boundary, "NOT_VISIBLE_DOWNSTREAM", name))
+                    elif right and not left:
+                        expected.append((boundary, "ONLY_VISIBLE_DOWNSTREAM", name))
+                    elif left and right:
+                        if right == 3:
+                            unavailable += 1
+                        else:
+                            compared += 1
+                            if left != right:
+                                expected.append((boundary, "SCHEMA_FINGERPRINT_DIFF", name))
+                coverage[boundary] = {"compared": compared, "unavailable": unavailable}
+            gap = any(triple[2] == 3 for triple in pair)
+            result = audit.audit(data)
+            self.assertEqual(result["status"], "OBSERVED_DIFFERENCE" if expected else
+                             "INCONCLUSIVE" if gap else "OBSERVED_PARITY", pair)
+            self.assertEqual(sorted((x["boundary"], x["finding"], x["name"])
+                                    for x in result["observed_differences"]),
+                             sorted(expected), pair)
+            self.assertEqual(result["boundary_coverage"], coverage, pair)
+            self.assertEqual(result["inconclusive_reasons"],
+                             ["SCHEMA_COVERAGE_INCOMPLETE:host_visible"] if gap else [], pair)
+
+
+class ObservationScopeTests(unittest.TestCase):
+    def scoped(self):
+        data = HostSchemaCoverageTests().schema2()
+        data["schema_version"] = 3
+        data["expected_scope"] = {
+            "surface_tag": "fictional-surface",
+            "observers": {"backend_registry": "registry-one",
+                          "mcp_list": "transport-one", "host_visible": "host-one"},
+            "as_of": WHEN, "max_age_seconds": 300}
+        for stage, record in data["stages"].items():
+            record["surface_tag"] = "fictional-surface"
+            record["observer_tag"] = data["expected_scope"]["observers"][stage]
+        data["stages"]["mcp_list"]["pages"][0]["captured_at"] = WHEN
+        return data
+
+    def test_scoped_fresh_parity_has_no_authentication_claim(self):
+        result = audit.audit(self.scoped())
+        self.assertEqual(result["status"], "OBSERVED_PARITY")
+        self.assertTrue(result["scope_binding_matched"])
+        self.assertTrue(result["freshness_window_matched"])
+        self.assertFalse(result["scope_binding_authenticated"])
+        self.assertFalse(result["capture_time_authenticated"])
+        self.assertNotIn("fictional-surface", json.dumps(result))
+        self.assertNotIn("host-one", json.dumps(result))
+
+    def test_stale_equal_captures_do_not_prove_parity(self):
+        data = self.scoped()
+        data["expected_scope"]["as_of"] = "2026-11-22T20:05:01Z"
+        result = audit.audit(data)
+        self.assertEqual(result["status"], "INCONCLUSIVE")
+        self.assertFalse(result["freshness_window_matched"])
+        self.assertTrue(result["scope_binding_matched"])
+        self.assertEqual(result["observed_differences"], [])
+
+    def test_exact_age_boundary_and_offset(self):
+        data = self.scoped()
+        data["expected_scope"]["as_of"] = "2026-11-22T15:05:00-05:00"
+        self.assertEqual(audit.audit(data)["status"], "OBSERVED_PARITY")
+        data["expected_scope"]["as_of"] = "2026-11-22T20:05:00.000001Z"
+        self.assertEqual(audit.audit(data)["status"], "INCONCLUSIVE")
+
+    def test_future_stage_and_page_captures_hold_comparison(self):
+        for location in ("host", "page"):
+            data = self.scoped()
+            target = (data["stages"]["host_visible"] if location == "host"
+                      else data["stages"]["mcp_list"]["pages"][0])
+            target["captured_at"] = "2026-11-22T20:00:01Z"
+            result = audit.audit(data)
+            self.assertEqual(result["status"], "INCONCLUSIVE")
+            self.assertFalse(result["freshness_window_matched"])
+
+    def test_page_after_stage_even_before_asof_is_inconsistent(self):
+        data = self.scoped()
+        data["expected_scope"]["as_of"] = "2026-11-22T20:00:10Z"
+        data["stages"]["mcp_list"]["pages"][0]["captured_at"] = "2026-11-22T20:00:01Z"
+        result = audit.audit(data)
+        self.assertIn("MCP_PAGE_AFTER_STAGE:1", result["inconclusive_reasons"])
+        self.assertFalse(result["freshness_window_matched"])
+        self.assertEqual(result["observed_differences"], [])
+
+    def test_stale_page_cannot_be_hidden_by_fresh_stage(self):
+        data = self.scoped()
+        data["stages"]["mcp_list"]["pages"][0]["captured_at"] = "2026-11-22T19:54:59Z"
+        result = audit.audit(data)
+        self.assertEqual(result["status"], "INCONCLUSIVE")
+        self.assertIn("CAPTURE_TOO_OLD:mcp_list:page:1", result["inconclusive_reasons"])
+
+    def test_wrong_surface_or_observer_suppresses_known_difference(self):
+        for field in ("surface_tag", "observer_tag"):
+            data = self.scoped()
+            data["stages"]["host_visible"][field] = "different"
+            data["stages"]["host_visible"]["tools"].pop()
+            result = audit.audit(data)
+            self.assertEqual(result["status"], "INCONCLUSIVE")
+            self.assertEqual(result["observed_differences"], [])
+            self.assertFalse(result["scope_binding_matched"])
+            self.assertTrue(result["freshness_window_matched"])
+
+    def test_missing_stage_is_not_matched_scope_or_freshness(self):
+        data = self.scoped()
+        data["stages"]["host_visible"] = None
+        result = audit.audit(data)
+        self.assertFalse(result["scope_binding_matched"])
+        self.assertFalse(result["freshness_window_matched"])
+
+    def test_scope_contract_is_closed_and_bounded(self):
+        for age in (0, -1, 86401, True, 1.0, "300"):
+            data = self.scoped()
+            data["expected_scope"]["max_age_seconds"] = age
+            with self.assertRaises(audit.EvidenceHold):
+                audit.audit(data)
+        for key in ("surface_tag", "observers", "as_of"):
+            data = self.scoped()
+            del data["expected_scope"][key]
+            with self.assertRaises(audit.EvidenceHold):
+                audit.audit(data)
+        data = self.scoped()
+        data["expected_scope"]["observers"]["extra"] = "other"
+        with self.assertRaises(audit.EvidenceHold):
+            audit.audit(data)
+
+    def test_page_order_cannot_run_backwards(self):
+        data = self.scoped()
+        pages = data["stages"]["mcp_list"]["pages"]
+        pages[0]["next_cursor"] = "next"
+        pages.append({"request_cursor": "next", "next_cursor": None, "tools": [],
+                      "ttlMs": 0, "cacheScope": "private",
+                      "captured_at": "2026-11-22T19:59:59Z"})
+        result = audit.audit(data)
+        self.assertIn("MCP_PAGE_TIME_REVERSED:2", result["inconclusive_reasons"])
+        self.assertEqual(result["status"], "INCONCLUSIVE")
+
+    def test_legacy_schema_cannot_accept_scope_fields(self):
+        data = self.scoped()
+        data["schema_version"] = 2
+        with self.assertRaises(audit.EvidenceHold):
+            audit.audit(data)
+
+    def test_scope_matched_schema_gap_remains_inconclusive(self):
+        data = self.scoped()
+        HostSchemaCoverageTests().hide(data)
+        result = audit.audit(data)
+        self.assertTrue(result["scope_binding_matched"])
+        self.assertTrue(result["freshness_window_matched"])
+        self.assertEqual(result["status"], "INCONCLUSIVE")
+
+
 if __name__ == "__main__":
     unittest.main()
