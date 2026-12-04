@@ -44,3 +44,57 @@ jobs:
           python3 -B -m unittest discover -s skills/authored/decision-tradeoff-workbench/tests -p 'test_*.py' -v
           python3 -B -m unittest discover -s skills/authored/repository-delivery-assessor/tests -p 'test_*.py' -v
           (cd skills/authored/recursive-refinement-trace && python3 -B -m unittest discover -s . -p 'test_*.py' -v)
+
+  assessor-baseline-counterexamples:
+    if: ${{ !github.event.pull_request.draft }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: b448f47b5b8e26fc2884aedc2fb801b238424724
+          persist-credentials: false
+      - name: Reproduce bounded assessor baseline counterexamples
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -B - <<'PY'
+          import copy, importlib.util, json, os, subprocess, sys, tempfile
+          from pathlib import Path
+          package = Path("skills/authored/repository-delivery-assessor")
+          script = package / "scripts/triage.py"
+          spec = importlib.util.spec_from_file_location("triage", script)
+          engine = importlib.util.module_from_spec(spec)
+          spec.loader.exec_module(engine)
+          fixture = json.loads((package / "examples/pr816-public-source-snapshot.json").read_text())
+          baseline = subprocess.run([sys.executable, "-B", "-m", "unittest", "discover", "-s", str(package / "tests"), "-v"], capture_output=True, text=True, timeout=45)
+          assert baseline.returncode == 0 and "Ran 41 tests" in baseline.stderr, baseline.stderr
+          print("Exact baseline: 41/41 PASS", flush=True)
+          with tempfile.TemporaryDirectory() as td:
+              root = Path(td)
+              fifo = root / "input.fifo"
+              os.mkfifo(fifo)
+              cmd = [sys.executable, "-B", str(script), "--input"]
+              try:
+                  result = subprocess.run(cmd + [str(fifo)], capture_output=True, text=True, timeout=2)
+              except subprocess.TimeoutExpired:
+                  print("REPRODUCED FIFO blocks until bounded subprocess timeout", flush=True)
+              else:
+                  raise AssertionError(("FIFO unexpectedly terminated", result.returncode))
+              deep = root / "deep.json"
+              deep.write_text("[" * 2000 + "0" + "]" * 2000)
+              result = subprocess.run(cmd + [str(deep)], capture_output=True, text=True, timeout=5)
+              assert result.returncode == 1 and "RecursionError" in result.stderr and not result.stdout, (result.returncode, result.stderr)
+              print("REPRODUCED deeply nested JSON uncaught RecursionError", flush=True)
+          doc = copy.deepcopy(fixture)
+          pr = doc["repositories"][0]["prs"][0]
+          pr.update(required_checks_verified=True, checks_complete=True, required_checks=[pr["checks"][0]["name"]])
+          result = engine.triage(doc)["results"][0]["open_prs"][0]
+          assert result["required_check_gate"] == "REQUIRED_CHECKS_PASS_AT_HEAD_ONLY"
+          assert "publisher" not in pr["checks"][0]
+          print("REPRODUCED name-only success without publisher evidence (not proof of forged provider data)", flush=True)
+          doc = copy.deepcopy(fixture)
+          doc["repositories"][0]["prs"][0]["review_requests"] = ["ExampleUser", "exampleuser"]
+          engine.triage(doc)
+          print("REPRODUCED case-variant duplicate reviewer accepted", flush=True)
+          PY
