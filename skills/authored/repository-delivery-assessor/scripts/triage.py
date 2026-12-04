@@ -54,8 +54,14 @@ def no_duplicates(values, at):
     require(len(values) == len(set(values)), f"{at}: duplicate entries")
 
 
-def check_pr(pr, operator):
-    object_fields(pr, {"number", "state", "head_sha", "draft", "author", "review_requests", "checks", "checks_complete", "required_checks", "required_checks_verified"}, "pr")
+def app_id(value, at):
+    require(value is None or (type(value) is int and 0 < value <= 2**63-1), f"{at}: positive app ID or null required")
+    return value
+
+
+def check_pr(pr, operator, schema=1):
+    fields = {"required_check_publishers"} if schema == 2 else set()
+    object_fields(pr, fields | {"number", "state", "head_sha", "draft", "author", "review_requests", "checks", "checks_complete", "required_checks", "required_checks_verified"}, "pr")
     n = pr.get("number")
     require(type(n) is int and n > 0, "pr.number: positive integer required")
     require(pr.get("state") == "OPEN", f"pr #{n}: only open PRs belong to a current pulse")
@@ -72,29 +78,53 @@ def check_pr(pr, operator):
     require(isinstance(names, list) and len(names) <= 100, "required_checks: bounded list required")
     required = [text_id(x, CHECK_NAME, "required check name") for x in names]
     no_duplicates(required, "required checks")
+    publishers = {}
+    if schema == 2:
+        supplied = pr.get("required_check_publishers")
+        require(isinstance(supplied, dict) and set(supplied) == set(required),
+                "required_check_publishers: exact required-name map required")
+        publishers = {name: app_id(value, "required publisher") for name, value in supplied.items()}
     checks = pr.get("checks")
     require(isinstance(checks, list) and len(checks) <= 300, "pr.checks: bounded list required")
     by_name = {}
     for x in checks:
-        object_fields(x, {"name", "head_sha", "conclusion"}, "check")
+        object_fields(x, {"name", "head_sha", "conclusion"} | ({"app_id"} if schema == 2 else set()), "check")
+        if schema == 2:
+            require("app_id" in x, "check.app_id: explicit value required")
+        publisher = app_id(x.get("app_id"), "check.app_id")
         name = text_id(x.get("name"), CHECK_NAME, "check.name")
         ref = text_id(x.get("head_sha"), SHA, "check.head_sha").lower()
         conclusion = x.get("conclusion")
         require(isinstance(conclusion, str) and conclusion in STATUSES, "check.conclusion: invalid")
-        by_name.setdefault(name, []).append({"head_sha":ref, "conclusion": conclusion})
+        by_name.setdefault(name, []).append({"head_sha":ref, "conclusion": conclusion, "app_id":publisher})
     results = {}
     for name in sorted(set(required) | set(by_name)):
         versions = by_name.get(name, [])
-        at_head = [v["conclusion"] for v in versions if v["head_sha"] == sha]
+        at_head = [v for v in versions if v["head_sha"] == sha]
         old = len(versions) - len(at_head)
         # Distinct attempts with same name are not silently treated as a successful protected gate.
         if len(at_head) > 1:
             status = "AMBIGUOUS_AT_HEAD"
         elif len(at_head) == 1:
-            status = at_head[0].upper()
+            status = at_head[0]["conclusion"].upper()
         else:
             status = "STALE_ONLY" if old else "MISSING"
-        results[name] = {"at_head":status, "older_revision_count":old, "required_as_supplied":name in required}
+        binding = "NOT_REQUIRED"
+        expected = publishers.get(name)
+        if name in required:
+            if schema == 1:
+                binding = "LEGACY_UNBOUND"
+            elif expected is None:
+                binding = "UNCONSTRAINED_AS_SUPPLIED"
+            elif len(at_head) != 1 or at_head[0]["app_id"] is None:
+                binding = "UNVERIFIED"
+            elif at_head[0]["app_id"] != expected:
+                binding = "MISMATCH"
+            else:
+                binding = "MATCHED_AS_SUPPLIED"
+        results[name] = {"at_head":status, "older_revision_count":old, "required_as_supplied":name in required,
+                         "publisher_binding":binding, "expected_app_id":expected,
+                         "observed_app_id_at_head":at_head[0]["app_id"] if len(at_head) == 1 else None}
     known_failing = sorted(n for n, s in results.items() if s["at_head"].lower() in FAILING)
     known_pending = sorted(n for n, s in results.items() if s["at_head"].lower() in WAITING)
     if not pr["required_checks_verified"]:
@@ -103,12 +133,16 @@ def check_pr(pr, operator):
         gate = "CHECK_INVENTORY_INCOMPLETE"
     elif not required:
         gate = "NO_REQUIRED_CHECKS_DEFINED"
+    elif schema == 2 and any(results[n]["publisher_binding"] in {"UNVERIFIED", "MISMATCH"} for n in required):
+        gate = "REQUIRED_CHECK_PUBLISHER_UNVERIFIED"
     elif any(results[n]["at_head"] in {"FAILURE", "TIMED_OUT", "ACTION_REQUIRED"} for n in required):
         gate = "REQUIRED_CHECK_FAILED"
     elif any(results[n]["at_head"] in {"PENDING", "QUEUED", "IN_PROGRESS"} for n in required):
         gate = "REQUIRED_CHECK_PENDING"
     elif any(results[n]["at_head"] != "SUCCESS" for n in required):
         gate = "REQUIRED_CHECK_UNVERIFIED"
+    elif schema == 1:
+        gate = "REQUIRED_CHECK_PUBLISHER_UNVERIFIED"
     else:
         gate = "REQUIRED_CHECKS_PASS_AT_HEAD_ONLY"
     return {
@@ -118,13 +152,15 @@ def check_pr(pr, operator):
         "known_failing_checks":known_failing, "known_pending_checks":known_pending,
         "not_checked": (["CHECK_INVENTORY_INCOMPLETE"] if not pr["checks_complete"] else []) +
                        (["REQUIRED_CHECK_SET_NOT_VERIFIED"] if not pr["required_checks_verified"] else []),
+        "publisher_authenticated":False,
         "release_or_user_outcome_verified":False,
     }
 
 
 def triage(doc):
     object_fields(doc, {"schema_version", "operator", "as_of_utc", "quiet_days", "authorized_repositories", "repositories"}, "root")
-    require(type(doc.get("schema_version")) is int and doc["schema_version"] == 1, "schema_version: expected 1")
+    schema = doc.get("schema_version")
+    require(type(schema) is int and schema in (1, 2), "schema_version: expected 1 or 2")
     operator = text_id(doc.get("operator"), IDENT, "operator")
     as_of = timestamp(doc.get("as_of_utc"), "as_of_utc")
     require(as_of is not None, "as_of_utc: required")
@@ -154,17 +190,17 @@ def triage(doc):
             activity = "QUIET" if (as_of-last).total_seconds() > days*86400 else "ACTIVE"
         prs = item.get("prs")
         require(isinstance(prs, list) and len(prs) <= 200, "prs: bounded list required")
-        checked = [check_pr(p, operator) for p in prs]
+        checked = [check_pr(p, operator, schema) for p in prs]
         no_duplicates([x["number"] for x in checked], f"{name}.prs")
         needs_you = [f"PR #{p['number']}: explicitly requested review" for p in checked if p["requested_operator_review"]]
-        blocked_checks = [f"PR #{p['number']}: {p['required_check_gate']}" for p in checked if p["required_check_gate"] in {"REQUIRED_CHECK_FAILED", "REQUIRED_CHECK_PENDING", "REQUIRED_CHECK_UNVERIFIED", "CHECK_INVENTORY_INCOMPLETE"}]
+        blocked_checks = [f"PR #{p['number']}: {p['required_check_gate']}" for p in checked if p["required_check_gate"] in {"REQUIRED_CHECK_FAILED", "REQUIRED_CHECK_PENDING", "REQUIRED_CHECK_UNVERIFIED", "REQUIRED_CHECK_PUBLISHER_UNVERIFIED", "CHECK_INVENTORY_INCOMPLETE"}]
         notes = ([] if item["prs_complete"] else ["OPEN_PR_ENUMERATION_INCOMPLETE"])
         notes += [f"PR #{p['number']}: {s}" for p in checked for s in p["not_checked"]]
         output.append({"repository":name,"source_revision":item["source_revision"].lower(), "activity":activity,
                        "last_push_utc":item.get("last_push_utc"), "needs_you":needs_you, "delivery_blockers":blocked_checks,
                        "open_prs":checked,"not_checked":notes+["LOCAL_WORKTREE_NOT_ASSESSED", "DEPLOYMENT_AND_USER_OUTCOME_NOT_ASSESSED"]})
     missing = sorted(set(allowed)-seen)
-    return {"schema_version":1, "as_of_utc":doc["as_of_utc"], "authorized_repositories":allowed,
+    return {"schema_version":schema, "as_of_utc":doc["as_of_utc"], "authorized_repositories":allowed,
             "not_enumerated":missing, "results":output, "needs_you": [{"repository":r["repository"],"item":x} for r in output for x in r["needs_you"]],
             "quiet_repositories":[r["repository"] for r in output if r["activity"] == "QUIET"],
             "scope_limits":"No network reads, private data retrieval, local working tree verification, branch deletion, CI mutation, deployment or user outcome verification. Check-requiredness must be separately authenticated by the host."}

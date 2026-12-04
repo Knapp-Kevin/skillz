@@ -930,8 +930,8 @@
       "license_verified_at": "2026-11-19",
       "provenance_path": "registry/skills/local-skills/repository-delivery-assessor.yaml",
       "verification_path": "registry/verification/local-skills/repository-delivery-assessor.yaml",
-      "skill_blob_sha": "7478972a10ce83245a8f08071173c2bc06419f3b",
-      "package_tree_sha": "59550728386b861381e97c1f3ed87ad412598bbf",
+      "skill_blob_sha": "cb92e9968c59f56f34405a10adc8f79fdf6d87c3",
+      "package_tree_sha": "ec3eb152da37913d8aa481f305d4f3c48243badb",
       "package_file_count": 9,
       "review_status": "needs-re-review",
       "review_score": "NOT_ASSESSED_UPDATED_SOURCE",
@@ -940,7 +940,7 @@
       "publication_status": "reference-only-not-production-qualified",
       "rights_note": "New independently written package; legacy comparator(s): repo-doctor, repo-pulse. Normalized seven-token windows show no exact overlaps with these historic SKILL.md files. This is not legal originality or global corpus novelty proof.",
       "source_pr": "https://github.com/Knapp-Kevin/skillz/pull/756",
-      "package_version": "1.4.1",
+      "package_version": "1.5.0",
       "capability_paths": [
         "software-engineering/maintenance",
         "cloud-devops/ci-cd"

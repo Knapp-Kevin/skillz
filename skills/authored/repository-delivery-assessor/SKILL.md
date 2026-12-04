@@ -6,7 +6,7 @@ metadata:
   author: Skillz Maintainers
   category: Software Engineering
   display-name: Repository Delivery Assessor
-  version: 1.4.2
+  version: 1.5.0
   license: MIT
 ---
 
@@ -190,7 +190,7 @@ python3 scripts/triage.py --input examples/pr816-public-source-snapshot.json
 python3 -m unittest discover -s tests -v
 ~~~
 
-Input is a bounded JSON object with \`schema_version: 1\`,
+Input is a bounded JSON object with \`schema_version: 1 or 2\`,
 \`operator\`, \`as_of_utc\`, \`quiet_days\`, an explicit
 \`authorized_repositories\` allowlist and a \`repositories\` snapshot.
 Each listed repository supplies an exact \`source_revision\`,
@@ -215,15 +215,13 @@ authoritative required-check inventory, \`REQUIRED_SET_NOT_VERIFIED\`
 is the truthful result. A genuinely verified empty required-check
 set yields NO_REQUIRED_CHECKS_DEFINED, not a green CI claim.
 A quiet project is not a deletion candidate.
+Schema 1 name-only success holds as REQUIRED_CHECK_PUBLISHER_UNVERIFIED.
+Schema 2 [publisher contract](components/delivery-evidence.md#publisher-bound-checks) requires explicit policy and observed app IDs. No offline authentication.
 
-The input fixture uses a **real public historical snapshot of Skillz
-PR #816**, during the brief interval after its two successful Socket
-checks and before merge. Both checks genuinely passed on the PR head,
-but there were no requested reviewers. The fixture deliberately
-leaves required branch-protection check enumeration, local worktree
-state, full PR enumeration and user-outcome verification as
-**not assessed**. It is not a current repository snapshot, and
-tests must not treat its success as a release qualification.
+The historical public PR #816 fixture records two exact-head Socket
+successes before merge and no requested reviewers. Required policy,
+local state, complete PR enumeration and user outcome are not assessed.
+It is not current evidence or release qualification.
 
 The utility reads one regular JSON file (bounded 1 MiB, depth 64),
 writes JSON only to stdout, has no network or repository writes, never

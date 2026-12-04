@@ -127,4 +127,9 @@ model-host behavior or adversarial concurrent filesystem protection.
 - A FIFO or directory is rejected before opening content; a regular file is still accepted within the 1 MiB bounded read.
 - JSON depth 64 is allowed by the pre-parser; depth 65 or 10,000 is rejected cleanly. Escaped quotes and structural delimiters within strings do not count toward depth. JSON grammar is still enforced by the parser.
 - Case-variant duplicates of a reviewer login are invalid; one mixed-case requested login still matches the operator.
-- Name-only required-check success still lacks publisher binding. This separate reproduced gap remains open for the next candidate; do not interpret it as publisher authentication.
+- Name-only required-check success lacked publisher binding in v1.4.2; v1.5.0 adds the explicit contract below.
+
+## v1.5.0 publisher-bound policy evidence
+
+- Schema 1 preserves raw exact-head results but name-only green required checks now hold, not qualify. Schema 2 matches expected app IDs against unique current-head observations; wrong or unknown source holds, regardless of reported success. A supplied null policy means explicitly unconstrained, not an unknown policy. Unknown policy remains unverified.
+- Duplicate current-head contexts, stale matching publishers, unsupported schemas and invalid IDs cannot yield a qualified result. Matching supplied IDs do not authenticate publisher provenance or establish merge/release approval.

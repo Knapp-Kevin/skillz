@@ -83,7 +83,7 @@ class OfflinePulseTests(unittest.TestCase):
     def test_current_green_required_checks_only(self):
         d=base();pr(d)['required_checks_verified']=True;pr(d)['checks_complete']=True
         pr(d)['required_checks']=['Socket Security: Project Report','Socket Security: Pull Request Alerts']
-        self.assertEqual(engine.triage(d)['results'][0]['open_prs'][0]['required_check_gate'],'REQUIRED_CHECKS_PASS_AT_HEAD_ONLY')
+        self.assertEqual(engine.triage(d)['results'][0]['open_prs'][0]['required_check_gate'],'REQUIRED_CHECK_PUBLISHER_UNVERIFIED')
     def test_verified_empty_required_set_is_not_green(self):
         d=base();pr(d)["required_checks_verified"]=True;pr(d)["checks_complete"]=True
         self.assertEqual(engine.triage(d)["results"][0]["open_prs"][0]["required_check_gate"],"NO_REQUIRED_CHECKS_DEFINED")
@@ -226,5 +226,95 @@ class OfflinePulseTests(unittest.TestCase):
 
     def test_depth_guard_ignores_escaped_string_delimiters(self):
         engine.bounded_json_depth(json.dumps({'value':'"'+'['*100+'\\\\'+'}'*100}))
+
+    def publisher_fixture(self):
+        d=base()
+        d["schema_version"]=2
+        p=pr(d)
+        name=p["checks"][0]["name"]
+        p.update(required_checks_verified=True, checks_complete=True, required_checks=[name],
+                 required_check_publishers={name:123})
+        for check in p["checks"]:
+            check["app_id"]=123
+        return d,p,name
+
+    def publisher_result(self,d):
+        return engine.triage(d)["results"][0]["open_prs"][0]
+
+    def test_bound_publisher_match(self):
+        d,p,name=self.publisher_fixture()
+        result=self.publisher_result(d)
+        self.assertEqual(result["required_check_gate"],"REQUIRED_CHECKS_PASS_AT_HEAD_ONLY")
+        self.assertEqual(result["check_evidence"][name]["publisher_binding"],"MATCHED_AS_SUPPLIED")
+        self.assertFalse(result["publisher_authenticated"])
+        self.assertFalse(result["release_or_user_outcome_verified"])
+
+    def test_wrong_or_unknown_publisher_holds(self):
+        for app in (456,None):
+            d,p,name=self.publisher_fixture()
+            p["checks"][0]["app_id"]=app
+            self.assertEqual(self.publisher_result(d)["required_check_gate"],"REQUIRED_CHECK_PUBLISHER_UNVERIFIED")
+            self.assertTrue(engine.triage(d)["results"][0]["delivery_blockers"])
+
+    def test_wrong_publisher_failure_not_required_failure(self):
+        d,p,name=self.publisher_fixture()
+        p["checks"][0].update(app_id=456,conclusion="failure")
+        self.assertEqual(self.publisher_result(d)["required_check_gate"],"REQUIRED_CHECK_PUBLISHER_UNVERIFIED")
+
+    def test_matching_publisher_failure_blocks(self):
+        d,p,name=self.publisher_fixture()
+        p["checks"][0]["conclusion"]="failure"
+        self.assertEqual(self.publisher_result(d)["required_check_gate"],"REQUIRED_CHECK_FAILED")
+
+    def test_explicit_unconstrained_publisher(self):
+        d,p,name=self.publisher_fixture()
+        p["required_check_publishers"][name]=None
+        p["checks"][0]["app_id"]=None
+        self.assertEqual(self.publisher_result(d)["required_check_gate"],"REQUIRED_CHECKS_PASS_AT_HEAD_ONLY")
+
+    def test_unverified_policy_never_qualifies_publisher(self):
+        d,p,name=self.publisher_fixture()
+        p["required_checks_verified"]=False
+        self.assertEqual(self.publisher_result(d)["required_check_gate"],"REQUIRED_SET_NOT_VERIFIED")
+
+    def test_same_name_multiple_publishers_hold(self):
+        d,p,name=self.publisher_fixture()
+        p["checks"].append(dict(p["checks"][0],app_id=456))
+        self.assertEqual(self.publisher_result(d)["required_check_gate"],"REQUIRED_CHECK_PUBLISHER_UNVERIFIED")
+
+    def test_stale_matching_publisher_does_not_rescue_current_wrong_app(self):
+        d,p,name=self.publisher_fixture()
+        p["checks"].append(dict(p["checks"][0],head_sha="f"*40))
+        p["checks"][0]["app_id"]=456
+        self.assertEqual(self.publisher_result(d)["required_check_gate"],"REQUIRED_CHECK_PUBLISHER_UNVERIFIED")
+
+    def test_missing_or_extra_required_publisher_names_invalid(self):
+        for mapping in ({},{"unexpected":123}):
+            d,p,name=self.publisher_fixture()
+            p["required_check_publishers"]=mapping
+            with self.assertRaises(engine.InvalidInput):engine.triage(d)
+
+    def test_invalid_app_ids_rejected(self):
+        for invalid in (True,0,-1,"123",2**63):
+            for target in ("required","observed"):
+                d,p,name=self.publisher_fixture()
+                if target=="required":p["required_check_publishers"][name]=invalid
+                else:p["checks"][0]["app_id"]=invalid
+                with self.assertRaises(engine.InvalidInput):engine.triage(d)
+
+    def test_missing_explicit_observed_publisher_invalid(self):
+        d,p,name=self.publisher_fixture()
+        del p["checks"][0]["app_id"]
+        with self.assertRaises(engine.InvalidInput):engine.triage(d)
+
+    def test_legacy_schema_cannot_smuggle_publisher_fields(self):
+        d,p,name=self.publisher_fixture()
+        d["schema_version"]=1
+        with self.assertRaises(engine.InvalidInput):engine.triage(d)
+
+    def test_unknown_schema_rejected(self):
+        for version in (True,3,2.0):
+            d=base();d["schema_version"]=version
+            with self.assertRaises(engine.InvalidInput):engine.triage(d)
 
 if __name__ == '__main__':unittest.main()

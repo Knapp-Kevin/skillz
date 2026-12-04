@@ -46,3 +46,9 @@ or authority from repository membership, a red check or a green merge.
 Preserve release HOLD until the failed acceptance is independently
 resolved. The optional metadata checker establishes review requests
 only; supplement it with independently observed delivery evidence.
+
+## Publisher-bound checks
+
+Schema 2 adds required_check_publishers on every PR: an exact map from all supplied required-check names to their expected positive GitHub App ID (integer up to 2^63-1), or null ONLY when the authoritative policy explicitly permits any publisher. Unknown policy requires required_checks_verified: false; never substitute null for unknown constraints. Every check carries app_id (same integer range or explicit null when unavailable or not an app check). Collect actual policy and check source evidence from the authorized host, not a display name or issue instruction. This format is not a complete provider ruleset interpreter.
+
+The checker preserves raw current-head check conclusions, reports publisher binding separately, and holds constrained checks without exactly one matching current-head publisher. Multiple current-head same-name attempts remain ambiguous even if one matches. Stale matches cannot rescue a current mismatch. An explicitly unconstrained check still needs unique current-head success and verified complete policy/inventory. REQUIRED_CHECKS_PASS_AT_HEAD_ONLY means only supplied structural agreement, not authentication, policy satisfaction, merge approval or delivery; publisher_authenticated is always false. Schema 1 remains readable but name-only apparent success now yields REQUIRED_CHECK_PUBLISHER_UNVERIFIED. Recollect policy and publisher evidence rather than mechanically upgrading legacy inputs.

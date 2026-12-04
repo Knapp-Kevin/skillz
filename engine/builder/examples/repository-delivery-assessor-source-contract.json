@@ -2,15 +2,15 @@
   "schema_version": 1,
   "skill": "repository-delivery-assessor",
   "source_blobs": {
-    "SKILL.md": "43051aaa740c8f5402c71169ce31db8338d25d80",
-    "examples/acceptance.md": "a12565962171cff3627e1a14a91b331f94f9785d",
-    "scripts/triage.py": "9caac452c478b187c3201a680c6a7c90f65a7d77",
+    "SKILL.md": "cb92e9968c59f56f34405a10adc8f79fdf6d87c3",
+    "examples/acceptance.md": "d52054ff0eeb0c20f91a4c98f29c5733d1228192",
+    "scripts/triage.py": "e3e1795e6790f54894a72d5318c3658c48d3e297",
     "components/issue-resolution.md": "b96b80ce0fc887e64b134f44bd0361d6b8560f24",
-    "components/delivery-evidence.md": "c908bd484cfd750bf56058f30fc23f459bd13775",
+    "components/delivery-evidence.md": "e0792e56d832546f255eab04d98669f9a6c14e43",
     "components/delivery-momentum.md": "d22d749e37b79ecedf2458310b19fad8c63f1e77",
     "examples/pr816-public-source-snapshot.json": "6bf5c2c5a64b928b08dc3bdfb8bde84aea0b1a26",
     "LICENSE": "023abdb34298b27580d1d303084aca942050585e",
-    "tests/test_triage.py": "6f9306fdac4ab580cd47f7ed8051eccca75f3861"
+    "tests/test_triage.py": "4d3e60c07f2403054afcf12e8f6bc9961d7d4a8a"
   },
   "cases": [
     {
@@ -160,6 +160,14 @@
       "anchor": "Case-variant duplicate reviewer logins are invalid.",
       "setup": "Supply two case variants of same reviewer and separately one mixed-case reviewer.",
       "expected": "Reject duplicate identity; preserve case-insensitive match for single login."
+    },
+    {
+      "id": "publisher-binding",
+      "kind": "outcome",
+      "source": "components/delivery-evidence.md",
+      "anchor": "## Publisher-bound checks",
+      "setup": "Compare exact-head required success with wrong, absent, matching, stale and ambiguous app IDs; contrast legacy name-only and explicit unconstrained policy.",
+      "expected": "Hold absent/mismatched/ambiguous constrained publisher; only supplied structural agreement for unique matching current head, no authentication or release approval."
     }
   ]
 }
