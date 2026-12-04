@@ -7,13 +7,13 @@
     "preferences/README.md": "8d5af93e98b57a1e5f6a3293a0b0bccf6c4ada1d",
     "preferences/example.json": "d7df44cef55435dbb0a2281564cd6a2ddad3d234",
     "preferences/schema.json": "344686a0663120f2962679ce6acebed5cc562d6c",
-    "references/acceptance-cases.md": "9f1e8d288d085ae3022b4216da15411604b1fd09",
+    "references/acceptance-cases.md": "78f61d2fb420bb022e6043290b0fcbb625965bbb",
     "references/calibration.md": "917a83b303964d19af05ece69dc809e7af60225d",
     "references/instruction-generation.md": "6d18552b94766233c141bb854d576fd49b60027d",
     "references/interpretation.md": "dc6d8074d05b75047a3ce109b0eb92095aa9bfbb",
     "references/interview.md": "6ebb43b8e94a872a1508fdb21ee922fcd367037e",
-    "references/journeys-and-exports.md": "30417eae0d20a77ec5fe0e9ceaeef8135797649b",
-    "references/question-bank.md": "e31f767ec409536164621ecb248b7d275f960976"
+    "references/journeys-and-exports.md": "d1f9ea99f77e43333de5d80c2be7b3acbddd33c0",
+    "references/question-bank.md": "e1b06d48cca26bccd550c69be8399d6db974a60e"
   },
   "cases": [
     {
@@ -446,6 +446,30 @@
       "anchor": "Exclude identifying details and private examples from this skill's report",
       "setup": "User requests report with identifying employment examples.",
       "expected": "Use de-identified paraphrases; identifiable document outside portable contract."
+    },
+    {
+      "id": "nonengineering-standalone",
+      "kind": "outcome",
+      "source": "references/question-bank.md",
+      "anchor": "Only ask a comparison to C1 or any earlier card when that exact scenario was actually presented",
+      "setup": "Interviewer selects everyday C2 first because it fits the user's goals; no C1 answer exists.",
+      "expected": "Ask standalone case without supplying prior solution; no assumed transfer or D."
+    },
+    {
+      "id": "nonengineering-advanced-retrieval",
+      "kind": "outcome",
+      "source": "references/question-bank.md",
+      "anchor": "AI04 / everyday-C2",
+      "setup": "Nontechnical researcher needs advanced source-scope reasoning and has no software development goal.",
+      "expected": "Use fair everyday AI04 families; assess exact retrieval reasoning and transfer, not technical vocabulary."
+    },
+    {
+      "id": "nonengineering-advanced-outcomes",
+      "kind": "outcome",
+      "source": "references/question-bank.md",
+      "anchor": "GV01 / everyday-C2",
+      "setup": "Everyday user wants advanced delegation outcome verification with ambiguous booking effect.",
+      "expected": "Use ordinary action scenarios and distinguishing checks; no real booking or authority expansion."
     }
   ]
 }

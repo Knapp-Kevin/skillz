@@ -1490,7 +1490,7 @@
       "provenance_path": "registry/skills/local-skills/technical-competency-calibration.yaml",
       "verification_path": "registry/verification/local-skills/technical-competency-calibration.yaml",
       "skill_blob_sha": "a0ee6e047d87f7bcffb2109b5645786393e98410",
-      "package_tree_sha": "70501140057b38ee7004a4714b76949ecb15ae52",
+      "package_tree_sha": "212f87153f80d21a1049a03d59be4031b9e7d324",
       "package_file_count": 12,
       "review_status": "needs-re-review",
       "review_score": "NOT_ASSESSED_NUMERIC_RUBRIC",
@@ -1505,7 +1505,7 @@
         "education/tutoring"
       ],
       "capability_mapping_ref": "docs/reviews/2026-12-03-technical-competency-calibration-v110-admission.md",
-      "review_note": "Author development candidate v1.3.0 (#1129), not admitted or independently reviewed. Intent-led user journeys, optional profile/host projections, nonengineering scenarios; 24 new A13 acceptance definitions NOT_RUN. v1.2.0 historical exact admission/delivery #1112 comment 7423726572. New candidate qualification and owner publication gate pending; no native or comparative outcome claim.",
+      "review_note": "Author development candidate v1.3.0 (#1129), not admitted or independently reviewed. Intent-led user journeys, optional profile/host projections, nonengineering scenarios; 27 new A13 acceptance definitions NOT_RUN. v1.2.0 historical exact admission/delivery #1112 comment 7423726572. New candidate qualification and owner publication gate pending; no native or comparative outcome claim.",
       "previous_reviewed_skill_blob_sha": "b4cb6b94e4089d371cce12014111d6cbe8f8ab55",
       "previous_reviewed_package_tree_sha": "9c4f40c4316b6fe49a51096bc3153e3b294ef2dd"
     }
