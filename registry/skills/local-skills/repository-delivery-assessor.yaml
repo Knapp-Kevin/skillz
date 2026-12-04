@@ -1,4 +1,4 @@
-current_change_note: "#1109 isolated v1.5.1 mixed publisher findings and normative source anchors; qualification pending."
+current_change_note: "#1109 isolated v1.5.1 diagnostic regression strengthened; successor qualification pending."
 schema_version: 1
 skill_name: repository-delivery-assessor
 display_name: "Repository Delivery Assessor"
@@ -21,7 +21,7 @@ review_status: needs-re-review
 dependency_status: self-contained-optional-python-stdlib
 dependencies: "Nine-file standalone original package, three focused components, optional Python 3.9+ offline triage script; no network or sibling package required"
 content_blob_sha: 49e0a34286cc2bc54ae629be4ce1691188aba4de
-complete_package_tree_sha: 1526246b00fa5e54812e0f0fcca631b77c63bef6
+complete_package_tree_sha: 2608cb6bd504b5171e1808d51919c8e4132b670b
 historical_comparators: "skills/repo-doctor/SKILL.md; skills/repo-pulse/SKILL.md"
 historical_origin_status: "Historical author marker/account ownership known, underlying authorship and rights not proven"
 rights_resolution: "Only new independently drafted content MIT; legacy files unchanged"

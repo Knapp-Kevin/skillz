@@ -931,7 +931,7 @@
       "provenance_path": "registry/skills/local-skills/repository-delivery-assessor.yaml",
       "verification_path": "registry/verification/local-skills/repository-delivery-assessor.yaml",
       "skill_blob_sha": "49e0a34286cc2bc54ae629be4ce1691188aba4de",
-      "package_tree_sha": "1526246b00fa5e54812e0f0fcca631b77c63bef6",
+      "package_tree_sha": "2608cb6bd504b5171e1808d51919c8e4132b670b",
       "package_file_count": 9,
       "review_status": "needs-re-review",
       "review_score": "NOT_ASSESSED_UPDATED_SOURCE",

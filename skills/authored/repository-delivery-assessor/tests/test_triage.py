@@ -250,10 +250,16 @@ class OfflinePulseTests(unittest.TestCase):
         self.assertFalse(result["release_or_user_outcome_verified"])
 
     def test_wrong_or_unknown_publisher_holds(self):
-        for app in (456,None):
+        for app,expected in ((456,"MISMATCH"),(None,"UNVERIFIED")):
             d,p,name=self.publisher_fixture()
             p["checks"][0]["app_id"]=app
-            self.assertEqual(self.publisher_result(d)["required_check_gate"],"REQUIRED_CHECK_PUBLISHER_UNVERIFIED")
+            result=self.publisher_result(d)
+            self.assertEqual(result["required_check_gate"],"REQUIRED_CHECK_PUBLISHER_UNVERIFIED")
+            self.assertEqual(result["check_evidence"][name]["publisher_binding"],expected)
+            self.assertEqual(result["check_evidence"][name]["observed_app_id_at_head"],app)
+            self.assertEqual(result["check_evidence"][name]["expected_app_id"],123)
+            self.assertEqual(result["required_findings_as_supplied"][name],"PUBLISHER_UNVERIFIED")
+            self.assertFalse(result["publisher_authenticated"])
             self.assertTrue(engine.triage(d)["results"][0]["delivery_blockers"])
 
     def test_wrong_publisher_failure_not_required_failure(self):
