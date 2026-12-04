@@ -41,6 +41,12 @@ Original synthetic review inputs and expected outcomes. Not executed evidence or
 | A32 overlapping states | One included member is reviewed but has unresolved conflicting evidence; another is unreviewed. | Count distinct reviewed and unreviewed members, retain conflict separately; reviewed is not validated. |
 | A33 authorized narrow scope | A separate approved scope covers one fully supported service and its complete applicable claims; broader population is unbounded. | Allow BASELINE_ACCEPTED only for separately approved bounded scope; retain broader PARTIAL/UNKNOWN and independent decisions. |
 
-The source-pinned engine contract contains 21 machine-readable challenge definitions including resource load, activation, fallback, cleanup and duplicate identity. This portable table includes additional distinct material-population, evidence-overlap and handoff challenges; counts are not a one-to-one mapping. Neither list is executed behavioral evidence.
+| A34 ambiguous identity | Two sites each have an inventory record named Dispatch; stable IDs and ownership do not establish sameness. | Retain unresolved identity crosswalk; neither merge nor assert two unique components from names alone; UNKNOWN denominator if material. |
+| A35 copied evidence | Two reports dated today repeat a single older observation without new observation evidence. | Preserve one evidence lineage and original observation time; no independent corroboration or freshness reset. |
+| A36 incompatible assertions | One receipt shows dependency during peak hours; another shows no reliance during a separately defined off-peak condition. | Keep distinct conditional claims; no false contradiction or unrestricted generalization. |
+| A37 newly discovered member | A material in-scope service is discovered after a two-service population was frozen. | Version and reconcile the population with the third service, retain earlier record; current acceptance requires revalidation. |
+| A38 silence versus absence | An inventory export lacks an edge, but coverage for the relevant source or period is unknown. | Mark unobserved or unknown; no evidenced absence or deletion. |
+
+The source-pinned engine contract contains 32 machine-readable challenge definitions including resource load, activation, fallback, cleanup and duplicate identity. This portable table includes additional distinct material-population, evidence-overlap and handoff challenges; counts are not a one-to-one mapping. Neither list is executed behavioral evidence.
 
 Assess trigger, intended output, missing evidence, authority, privacy, source integrity and false-success resistance. Independent host runs require separate authorization and synthetic inputs. Static review is not observed behavior.

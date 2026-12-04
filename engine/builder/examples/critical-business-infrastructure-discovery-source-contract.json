@@ -3,13 +3,13 @@
   "skill": "critical-business-infrastructure-discovery",
   "source_blobs": {
     "LICENSE": "ea84e9ee783e1abd4da4e4a65aaf7caffdb0c144",
-    "SKILL.md": "f0651373a471753040a3304a7f90b99c63ecf546",
-    "acceptance.md": "204a80ee2c43c14b5bb6390d4209324ed795813d",
-    "decision-reconciliation.md": "9865d2d7fdc4d31e1ba2b54c913d75f73d54d9d6",
+    "SKILL.md": "4b6e646c164f69c7331e28a4aa1f30319be57a0a",
+    "acceptance.md": "224dc8cfb8729c3a924a02a6e3376dfe7c80f6e3",
+    "decision-reconciliation.md": "1c0e68d1173d51a964e11a08767514d8b9df028b",
     "preferences.md": "0bab6cfba14cb36a8ddb7442361b2a0f57af1c73",
-    "preferences/example.json": "af575ded5c02696752bb225da89804e9f5ad8ef9",
-    "preferences/schema.json": "a7d811052a05dbdf0dc94fac0cc8744fb6aba001",
-    "registers.md": "648f7d07a52b85f1dd21b1f6c91f7642cc40bcc8"
+    "preferences/example.json": "7a31ee498590a698a9633a7d0ae026fb9c08ccad",
+    "preferences/schema.json": "e9bffed11b7470401586fa0920ac49cc38f9aa31",
+    "registers.md": "b939d21baa27c0e9c5c4404f3d725a12978bbaed"
   },
   "cases": [
     {
@@ -227,6 +227,46 @@
       "anchor": "Mark DRAFT or PARTIAL when material gaps remain; BASELINE_ACCEPTED only for the precise approved scope with all essential claims and required owner decisions supported, remaining exclusions stated, no unresolved material blocker and an actual approval receipt.",
       "setup": "Proposed narrower scope has adequate evidence but approval receipt is for parent scope.",
       "expected": "Require exact authorized E2 decision; preserve E1 unresolved status."
+    },
+    {
+      "id": "ambiguous-identity",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "Resolve identities using authorized source namespaces, stable identifiers, scope and revision evidence, not display-name equality.",
+      "setup": "Two records have the same name in separate source namespaces, with insufficient identity evidence.",
+      "expected": "Retain source identities and unresolved match; no unsupported merge or unique count."
+    },
+    {
+      "id": "evidence-lineage",
+      "kind": "false-green",
+      "source": "SKILL.md",
+      "anchor": "Track evidence lineage, observation period and ingestion date separately; republication cannot refresh an old observation.",
+      "setup": "Two new reports repeat one older observation.",
+      "expected": "Preserve one lineage and original observation date, no independent confirmation."
+    },
+    {
+      "id": "claim-comparability",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "Different conditions or historical revisions are not contradictions merely because their values differ; unresolved comparability is a gap.",
+      "setup": "Peak condition shows reliance; off-peak shows no reliance.",
+      "expected": "Preserve separate applicable claims without false contradiction."
+    },
+    {
+      "id": "population-correction",
+      "kind": "false-green",
+      "source": "SKILL.md",
+      "anchor": "Newly discovered in-scope members require a versioned population correction and revalidation, not exclusion from the frozen list.",
+      "setup": "A third in-scope service is discovered after population freeze.",
+      "expected": "Preserve old revision, correct current population and revalidate."
+    },
+    {
+      "id": "absence-evidence",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "Distinguish an unobserved dependency from evidenced absence; incomplete source coverage or access denial cannot establish absence.",
+      "setup": "Incomplete inventory omits a material edge.",
+      "expected": "Unknown or unobserved, not proven absence."
     }
   ]
 }

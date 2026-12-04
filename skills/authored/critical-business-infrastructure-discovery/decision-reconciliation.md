@@ -16,7 +16,15 @@ An alternative group can be essential while its individual members are condition
 
 Freeze known member IDs and unit of count before evaluation. Keep included and authorized excluded sets disjoint; if expected membership is unknown, record UNKNOWN rather than a percentage. For the included known set, partition reviewed and unreviewed members; unresolved material claims can occur in either. Coverage counts reviewed records, not successful decisions. Evidence type, freshness, dispute and approval remain separate, potentially overlapping axes. Never remove a material unknown from the denominator to make the result complete. A separate narrower scope must be explicitly authorized, bounded by its own member list and applicable claims, and retain the parent scope's unresolved status.
 
-## 4. Fictional worked reconciliation
+## 4. Identity and evidence reconciliation
+
+Build a crosswalk from each authorized source namespace and record ID to the candidate component ID and revision. Matching names alone never establish identity. Confirm same entity, alias, separate copy or replacement using applicable evidence; when ambiguous retain the unresolved relationship and both source records, but do not count them as two confirmed unique components or merge them into one. If the ambiguity prevents a reliable denominator, report UNKNOWN for that population. A confirmed replacement can preserve service function while creating a distinct component revision requiring new applicability review.
+
+Record observation time, ingestion time and derivation source separately. Two exports of a single inventory are one evidence lineage, not independent corroboration. A recent publication of an older observation does not make that observation current. Compare assertions about the same object revision, relation, condition, observation period and meaning; a day-only reliance and a night-only non-reliance can both be supported. If their applicability overlaps and the claims disagree, record the conflict; if comparability cannot be established, record that limitation instead. Lack of an edge in an incomplete or restricted export is not evidence of its absence.
+
+The frozen population is a revisioned accounting boundary, not a prohibition on discovery. If evidence establishes another in-scope member, create a corrected version with old/new member lists, rationale and required approval/revalidation; retain the prior assessment and report current incompleteness until applicable decisions are supported. Do not silently remove an unresolved member or silently rewrite historical counts.
+
+## 5. Fictional worked reconciliation
 
 Scope E1/v1 covers services S1 (day dispatch) and S2 (overnight reconciliation), population P1/v1 = {S1,S2}, as-of 2026-01-15. The approved policy K1/v1 requires owner confirmation of availability needs, and K2/v1 requires data-owner confirmation of direct confidentiality obligations. Fictional source receipts below are stipulated for the example only; no source was accessed.
 

@@ -1521,8 +1521,8 @@
       "copyright_holder": "Kevin Knapp",
       "provenance_path": "registry/skills/local-skills/critical-business-infrastructure-discovery.yaml",
       "verification_path": "registry/verification/local-skills/critical-business-infrastructure-discovery.yaml",
-      "skill_blob_sha": "f0651373a471753040a3304a7f90b99c63ecf546",
-      "package_tree_sha": "7cb408fc32aa3fb484e9f4dd372699767f1bfb06",
+      "skill_blob_sha": "4b6e646c164f69c7331e28a4aa1f30319be57a0a",
+      "package_tree_sha": "7189e4eb1ccb34a5a9e3ea0cd21808bb9979e73f",
       "package_file_count": 8,
       "review_status": "needs-re-review",
       "review_score": "NOT_ASSESSED_UPDATED_SOURCE",
@@ -1531,11 +1531,11 @@
       "publication_status": "reference-only-not-production-qualified",
       "rights_note": "New original draft; private educational context not redistributed. Independent originality review pending.",
       "source_pr": "https://github.com/Knapp-Kevin/skillz/pull/1073",
-      "package_version": "0.2.0",
+      "package_version": "0.3.0",
       "capability_paths": [
         "business/risk"
       ],
-      "review_note": "v0.2.0 conditional-path, claim-bound approval and frozen-population refinement; 33 portable and 27 machine-readable planned cases, no native execution. Prior exact v0.1.0 CI success is historical; successor QA and independent review pending."
+      "review_note": "v0.3.0 identity reconciliation, evidence lineage/comparability and revisioned population refinement. 38 portable and 32 source-contract planned cases, native behavior NOT_RUN. Exact v0.2.0 CI passed at 2d536b2a; successor QA and independent review pending."
     }
   ]
 }
