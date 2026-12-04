@@ -44,3 +44,56 @@ jobs:
           python3 -B -m unittest discover -s skills/authored/decision-tradeoff-workbench/tests -p 'test_*.py' -v
           python3 -B -m unittest discover -s skills/authored/repository-delivery-assessor/tests -p 'test_*.py' -v
           (cd skills/authored/recursive-refinement-trace && python3 -B -m unittest discover -s . -p 'test_*.py' -v)
+
+  continuation-baseline-counterexamples:
+    if: ${{ !github.event.pull_request.draft }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: fdfbbe3a45a9acdfb21c5d0918671356e552aa96
+          persist-credentials: false
+      - name: Verify exact baseline and source-traced counterexamples
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "fdfbbe3a45a9acdfb21c5d0918671356e552aa96"
+          test "$(git rev-parse HEAD:skills/authored/context-continuation-contract)" = "4fcb5feb150e7f43defa4d0b315c1a721a271486"
+          python3 -B - <<'PY'
+          import copy, importlib.util, json, subprocess, sys, tempfile
+          from pathlib import Path
+          root=Path("skills/authored/context-continuation-contract")
+          script=root/"scripts/check_transition.py"
+          spec=importlib.util.spec_from_file_location("mod",script)
+          mod=importlib.util.module_from_spec(spec)
+          spec.loader.exec_module(mod)
+          p=subprocess.run([sys.executable,"-B","-m","unittest","discover","-s",str(root/"tests"),"-v"],capture_output=True,text=True,timeout=40)
+          assert p.returncode==0 and "Ran 67 tests" in p.stderr,p.stderr
+          print("Exact baseline 67/67 PASS",flush=True)
+          previous=json.loads((root/"examples/transition-previous.json").read_text())
+          updated=json.loads((root/"examples/transition-updated.json").read_text())
+          route=json.loads((root/"examples/transition-route.json").read_text())
+          new=copy.deepcopy(updated)
+          new["source_revision"]="b"*40
+          new["obligations"][0]["proof"]["source_revision"]="b"*40
+          assert mod.reconcile(previous,new,route)["status"]=="STATIC_TRANSITION_RECONCILED"
+          print("REPRODUCED unchanged proof reference relabeled to new revision",flush=True)
+          old=copy.deepcopy(previous)
+          old["context_gap"]=True
+          new=copy.deepcopy(updated)
+          new["obligations"][1].update(state="completed",proof={"kind":"host_receipt","ref":"fictional-host","source_revision":new["source_revision"]})
+          new.update(claimed_complete=True,next_action=None)
+          assert mod.reconcile(old,new,route)["claimed_complete"]
+          print("REPRODUCED context gap cleared without resolution reference",flush=True)
+          old=copy.deepcopy(previous);new=copy.deepcopy(updated)
+          old["objective"]=new["objective"]=" "*1001+"x"
+          assert mod.reconcile(old,new,route)["status"]=="STATIC_TRANSITION_RECONCILED"
+          print("REPRODUCED padded text bypasses declared field length",flush=True)
+          with tempfile.TemporaryDirectory() as td:
+              file=Path(td)/"deep.json"
+              file.write_text("["*10000+"0"+"]"*10000)
+              result=subprocess.run([sys.executable,"-B",str(script),"--chain",str(file),"--require-pass"],capture_output=True,text=True,timeout=5)
+              print("DEEP_JSON",result.returncode,"traceback", "RecursionError" in result.stderr,"clean_hold", "CONTINUATION_HOLD" in result.stderr,flush=True)
+              assert result.returncode!=0 and not result.stdout
+          PY
