@@ -1,0 +1,24 @@
+schema_version: 1
+skill_name: data-protection-architecture-assessment
+skill_version: "0.2.0"
+source_id: local-skills
+copyright_holder: Kevin Knapp
+local_path: skills/authored/data-protection-architecture-assessment/SKILL.md
+content_blob_sha: 19ccddd8556505d0f040003e5404563d4ad14b4d
+complete_package_tree_sha: 3e0f97b1d9915be398dc409acbdd8bbcc4c4b9c4
+license_spdx: MIT
+license_evidence_path: skills/authored/data-protection-architecture-assessment/LICENSE
+fingerprint_algorithm: git-blob-sha1
+characterized_at: "2026-12-04"
+verification_status: needs-re-review
+verification_basis: candidate-whole-package-review-pending
+validation_status: not-run
+rubric: docs/skill-verification.md
+rubric_score: "NOT_ASSESSED_UPDATED_SOURCE"
+tags:
+  use_case: [business-operations, verification]
+  lifecycle: [discovery, verification]
+  characteristic: [evidence-first, traceable, safety-bounded]
+  authority: [read-only]
+  portability: [high]
+notes: "v0.2.0 author candidate; successor exact CI and independent qualification pending."

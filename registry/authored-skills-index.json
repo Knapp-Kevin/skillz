@@ -1506,6 +1506,35 @@
       ],
       "capability_mapping_ref": "docs/reviews/2026-12-03-technical-competency-calibration-v110-admission.md",
       "review_note": "Independent exact v1.1.0 ACCEPT_SCOPE for stable portable reference only: https://github.com/Knapp-Kevin/skillz/issues/1094#issuecomment-7394728303. 12/12 static/schema tests; fresh checker 10/10 assessed ready, 2 unassessed. LOW-1 illustration wording retained: required permission explicitly preserved, no authority inference. Four matched fictional profiles 536 to 191 words (64.4% fewer), 3607 to 1464 bytes (59.4% fewer); no measured token savings or native behavior. No numeric rubric promotion."
+    },
+    {
+      "id": "data-protection-architecture-assessment",
+      "display_name": "Data Protection Architecture Assessment",
+      "source_class": "first-party-authored",
+      "origin_issue": "https://github.com/Knapp-Kevin/skillz/issues/1069",
+      "package_path": "skills/authored/data-protection-architecture-assessment",
+      "entrypoint": "skills/authored/data-protection-architecture-assessment/SKILL.md",
+      "source_repository": "https://github.com/Knapp-Kevin/skillz",
+      "license_spdx": "MIT",
+      "license_file": "skills/authored/data-protection-architecture-assessment/LICENSE",
+      "license_inheritance": "Original Skillz content only; independent originality review pending.",
+      "copyright_holder": "Kevin Knapp",
+      "provenance_path": "registry/skills/local-skills/data-protection-architecture-assessment.yaml",
+      "verification_path": "registry/verification/local-skills/data-protection-architecture-assessment.yaml",
+      "skill_blob_sha": "19ccddd8556505d0f040003e5404563d4ad14b4d",
+      "package_tree_sha": "3e0f97b1d9915be398dc409acbdd8bbcc4c4b9c4",
+      "package_file_count": 10,
+      "review_status": "needs-re-review",
+      "review_score": "NOT_ASSESSED_UPDATED_SOURCE",
+      "behavioral_validation": "not-run",
+      "host_authority": "read-only",
+      "publication_status": "reference-only-not-production-qualified",
+      "rights_note": "Original development candidate; independent originality review pending.",
+      "package_version": "0.2.0",
+      "capability_paths": [
+        "business/risk"
+      ],
+      "review_note": "Author candidate; 57 portable and 25 planned source cases; successor execution and independent qualification pending."
     }
   ]
 }
