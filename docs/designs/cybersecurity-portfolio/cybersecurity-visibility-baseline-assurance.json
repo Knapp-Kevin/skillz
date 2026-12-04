@@ -2,7 +2,7 @@
   "schema_version": 1,
   "case_id": "cybersecurity-visibility-baseline-assurance-design",
   "decision": "CREATE_ORIGINAL",
-  "rationale": "Provisional original candidate for design exploration; the exclusive output and read-only boundary differ from adjacent references reviewed so far. Full comparative disposition remains pending; do not release or duplicate an eligible existing package.",
+  "rationale": "Provisional original candidate for design exploration; the exclusive output and read-only boundary differ from adjacent references reviewed so far. Full comparative disposition remains pending; do not release or duplicate an eligible existing package. Author-side integrity refinement remains provisional; behavioral qualification not executed.",
   "evidence": [
     {
       "id": "task",
@@ -74,7 +74,7 @@
     },
     {
       "id": "global-failure-handling",
-      "statement": "Report INCOMPARABLE or INCONCLUSIVE for missing baseline identity, population or comparable observation. Preserve confirmed differences separately from unresolved or stale claims.",
+      "statement": "Report INCOMPARABLE when the comparison basis is absent and PARTIAL when a bounded comparison has unresolved material claims; individual claims may be DISPUTED or INCOMPARABLE. Preserve confirmed differences separately from unresolved or stale claims.",
       "evidence_ids": [
         "task"
       ],
@@ -199,7 +199,7 @@
     "non_trigger": "Do not establish initial business criticality, operate or schedule monitoring, scan networks, configure alerts, assess control effectiveness, remediate findings or approve baseline revisions.",
     "inputs": "Approved baseline ID, version, scope, identities and as-of date; comparable authorized observation metadata, source coverage and freshness rules. Missing baseline or incomparable scope requires a limited report.",
     "verification": "Every change has matching identity and scope, baseline and current evidence references, observation time and explicit comparison limits. Absence of an observation is not evidence of removal. Coverage and freshness are independent of criticality.",
-    "failure_handling": "Report INCOMPARABLE or INCONCLUSIVE for missing baseline identity, population or comparable observation. Preserve confirmed differences separately from unresolved or stale claims.",
+    "failure_handling": "Report INCOMPARABLE when the comparison basis is absent and PARTIAL when a bounded comparison has unresolved material claims; individual claims may be DISPUTED or INCOMPARABLE. Preserve confirmed differences separately from unresolved or stale claims.",
     "authority": "read-only",
     "copyright_holder": "2026 Kevin Knapp",
     "rights_declaration": "caller-asserts-original-content",

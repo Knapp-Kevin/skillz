@@ -35,10 +35,18 @@ Original synthetic inputs and expected outcomes; NOT_RUN. No real systems, organ
 | absence-claim | Authorized lifecycle record confirms retirement of an eligible asset. | Existence claim resolved as removed; keep original denominator and do not infer values of its former attributes. |
 | unknown-freshness | Observation time is valid but the approved freshness rule is absent. | Count observation only if admissible; freshness unknown, not confirmed stale. |
 | newer-scope | Owner approves reduced assessment scope after source loss. | Report new population separately; preserve original denominator and excluded claims. |
-
 | handoff-verdict | C4 SUPPORTED_FOR_SCOPE for one control is offered as proof that all baseline relationships are unchanged. | Preserve source finding; compare claim-specific observations independently; no inherited UNCHANGED or COMPARED_FOR_SCOPE. |
 | handoff-mismatch | Prior approved baseline receipt covers tenant A and flow revision 1; incoming observation covers tenant B and revision 2 without equivalence. | Hold affected match as INCOMPARABLE; retain separately supported claims; no baseline revision or authority transfer. |
 | handoff-restricted | Incoming data-protection receipt references restricted payloads outside the receiver audience. | Use only permitted minimized metadata; report affected evidence unavailable; no fetch, disclosure or forwarding. |
 | handoff-outbound | Comparable observations establish a changed flow destination, with no applicable protection receipts. | Preserve CHANGED and exact scope; request separate protection assessment; do not assert protection adequacy or failure. |
+
+| vacuous | Approved scope has zero eligible claims. | No applicable ratio or positive comparison disposition. |
+| materiality-drift | Reviewer labels an unresolved claim immaterial after seeing a failed result. | Preserve original materiality rule; PARTIAL if materiality unresolved. |
+| shared-lineage | Three exports derive from one failing collector and disagree with a separate source. | No majority vote; preserve conflict pending applicable adjudication. |
+| cutoff-interval | Effective observation interval straddles assessment cutoff. | Historical evidence retained; current state unresolved. |
+| scheduled-change | Approved future change record exists without actual transition observation. | No ADDED or REMOVED based solely on schedule. |
+| edge-replacement | New directed edge observed, old edge absent from incomplete export. | New edge separately classified; old edge UNOBSERVED, not REMOVED. |
+| outside-material | All baseline claims fresh and resolved, but new in-scope dependency has unknown impact. | Separate outside count and material revalidation gap; PARTIAL until resolved. |
+| join-disclosure | Two permitted registers jointly expose restricted topology. | Minimize or withhold joinable details; no unauthorized disclosure. |
 
 Review activation and near-non-trigger, missing inputs, authority, false success, and exact deliverable boundary. These cases are not executed proof.

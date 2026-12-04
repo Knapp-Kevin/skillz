@@ -56,6 +56,16 @@ For each material difference or unresolved gap link original and current evidenc
 **Handoff:** Change assessment and revalidation queue. Use the portable handoff record in registers.md for inbound and outbound evidence. An approved protection finding cannot establish a current baseline claim without comparable observation; a supported change or resolved claim cannot establish protection adequacy, authorize a baseline revision or transfer authority.
 
 
+
+### Comparison integrity gates
+
+- Bind materiality criteria before viewing differences; absent criteria or unresolved materiality cannot justify COMPARED_FOR_SCOPE. An empty eligible population is not evidence of visibility; report no applicable claims and do not issue a positive comparison disposition on vacuous coverage.
+- Treat temporal granularity, clock uncertainty and effective intervals explicitly. If intervals overlap ambiguously across the assessment cutoff, retain historical observations but do not resolve current state. A future-effective scheduled change is not an observed transition.
+- An export derived from another export is not independent corroboration. Record lineage and shared collector failure domains; do not resolve disputes by source count or majority vote. Require a documented applicable precedence rule or independently supported adjudication.
+- Compare direction, endpoint identity, cardinality and qualifiers separately; a changed relationship may create two distinct claim records. Do not count an observed replacement edge as proof that the old edge was removed.
+- Treat unresolved newly observed objects or relationships that may materially affect the bound scope as revalidation gaps, even if every original baseline claim is fresh and resolved. Report outside-population observations separately; do not silently extend the denominator.
+- Evaluate combined disclosure across the ledger, crosswalk and handoffs; individually permitted pseudonymous records may reveal restricted topology when joined. Restrict the audience or withhold the joinable details, preserving a minimized gap and accountable owner.
+
 ## Verify the actual result
 
 Verify unique typed IDs, resolved references, exact baseline and current source scope, comparable claim meanings, effective observation time and traceable evidence. Check frozen original population, scope revision authority, removal evidence, the fresh/resolved intersection and material unresolved claims. Reconcile coverage numerators against eligible sets and never claim complete coverage from a sample, a 100% observed subset or an unknown estate denominator. Verify source loss, alias collision, conflicting timestamps, incomplete export, stale evidence and newly observed versus genuinely added cases. Absence of an observation is not evidence of removal. Coverage and freshness are independent of criticality, control effectiveness and evidence authentication.
