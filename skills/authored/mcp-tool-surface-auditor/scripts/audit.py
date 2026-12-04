@@ -162,9 +162,9 @@ def tool_map(tools, explicit_schema=False):
     return result
 
 
-def stage_common(stage, evidence, revision, context):
+def stage_common(stage, evidence, revision, context, scoped=False):
     fields(evidence, ("source_revision", "context_tag", "captured_at", "complete"),
-           ("tools", "pages"), stage)
+           ("tools", "pages", "surface_tag", "observer_tag") if scoped else ("tools", "pages"), stage)
     identifier(evidence["source_revision"], "revision", 128)
     identifier(evidence["context_tag"], "context", 128)
     require(type(evidence["complete"]) is bool, "nonboolean completeness: " + stage)
@@ -173,7 +173,7 @@ def stage_common(stage, evidence, revision, context):
             timestamp(evidence["captured_at"]))
 
 
-def mcp_pages(pages, modern):
+def mcp_pages(pages, modern, scoped=False):
     require(isinstance(pages, list) and 1 <= len(pages) <= MAX_PAGES,
             "MCP pages must be bounded and nonempty")
     seen_cursors = set()
@@ -183,7 +183,9 @@ def mcp_pages(pages, modern):
     incomplete = False
     for i, page in enumerate(pages):
         fields(page, ("request_cursor", "next_cursor", "tools"),
-               ("ttlMs", "cacheScope"), "MCP page")
+               ("ttlMs", "cacheScope", "captured_at") if scoped else ("ttlMs", "cacheScope"), "MCP page")
+        if scoped:
+            require("captured_at" in page, "MCP page missing capture timestamp")
         require(page["request_cursor"] == cursor,
                 "MCP pagination cursor chain mismatch at page " + str(i + 1))
         token = page["next_cursor"]
@@ -236,11 +238,34 @@ def diff(left, right, boundary):
 
 
 def audit(data):
-    fields(data, ("schema_version", "protocol_revision", "source_revision",
-                  "context_tag", "stages"), label="bundle")
-    require(type(data["schema_version"]) is int and data["schema_version"] in (1, 2),
+    require(isinstance(data, dict), "bundle: dictionary required")
+    version = data.get("schema_version")
+    require(type(version) is int and version in (1, 2, 3),
             "unsupported bundle schema")
-    explicit_schema = data["schema_version"] == 2
+    scoped = version == 3
+    fields(data, ("schema_version", "protocol_revision", "source_revision",
+                  "context_tag", "stages") + (("expected_scope",) if scoped else ()),
+           label="bundle")
+    explicit_schema = version >= 2
+    scope_reasons = []
+    freshness_reasons = []
+    if scoped:
+        scope = data["expected_scope"]
+        fields(scope, ("surface_tag", "observers", "as_of", "max_age_seconds"),
+               label="expected scope")
+        identifier(scope["surface_tag"], "expected surface")
+        fields(scope["observers"], STAGES, label="expected observers")
+        for observer in scope["observers"].values():
+            identifier(observer, "expected observer")
+        as_of = timestamp(scope["as_of"])
+        age = scope["max_age_seconds"]
+        require(type(age) is int and 1 <= age <= 86400, "invalid maximum capture age")
+
+        def check_age(when, label):
+            if when > as_of:
+                freshness_reasons.append("CAPTURE_AFTER_AS_OF:" + label)
+            elif (as_of - when).total_seconds() > age:
+                freshness_reasons.append("CAPTURE_TOO_OLD:" + label)
     protocol = data["protocol_revision"]
     require(isinstance(protocol, str) and protocol in PROTOCOLS,
             "unsupported protocol revision")
@@ -259,20 +284,42 @@ def audit(data):
         if evidence is None:
             complete[stage] = False
             reasons.append("STAGE_NOT_OBSERVED:" + stage)
+            if scoped:
+                scope_reasons.append("SCOPE_OBSERVATION_MISSING:" + stage)
+                freshness_reasons.append("FRESHNESS_OBSERVATION_MISSING:" + stage)
             continue
         fields(evidence, ("source_revision", "context_tag", "captured_at",
-                          "complete", "pages" if stage == "mcp_list" else "tools"),
-               label=stage)
+                          "complete", "pages" if stage == "mcp_list" else "tools") +
+               (("surface_tag", "observer_tag") if scoped else ()), label=stage)
         revision_match, context_match, when = stage_common(
-            stage, evidence, revision, context)
+            stage, evidence, revision, context, scoped)
         times.append(when)
+        if scoped:
+            surface = identifier(evidence["surface_tag"], "observed surface")
+            observer = identifier(evidence["observer_tag"], "observed observer")
+            if surface != scope["surface_tag"]:
+                scope_reasons.append("SURFACE_TAG_DIFFERENCE:" + stage)
+            if observer != scope["observers"][stage]:
+                scope_reasons.append("OBSERVER_TAG_DIFFERENCE:" + stage)
+            check_age(when, stage)
         if not revision_match:
             reasons.append("SOURCE_REVISION_DIFFERENCE:" + stage)
         if not context_match:
             reasons.append("AUTH_CONTEXT_DIFFERENCE:" + stage)
         if stage == "mcp_list":
             mapping, unfinished, cache_scopes = mcp_pages(
-                evidence["pages"], protocol == "2026-07-28")
+                evidence["pages"], protocol == "2026-07-28", scoped)
+            if scoped:
+                previous = None
+                for i, page in enumerate(evidence["pages"], 1):
+                    page_time = timestamp(page["captured_at"])
+                    times.append(page_time)
+                    check_age(page_time, "mcp_list:page:" + str(i))
+                    if page_time > when:
+                        freshness_reasons.append("MCP_PAGE_AFTER_STAGE:" + str(i))
+                    if previous is not None and page_time < previous:
+                        freshness_reasons.append("MCP_PAGE_TIME_REVERSED:" + str(i))
+                    previous = page_time
             if unfinished:
                 reasons.append("INCOMPLETE_MCP_PAGINATION")
             if len(cache_scopes) > 1:
@@ -287,7 +334,12 @@ def audit(data):
             reasons.append("STAGE_DECLARED_INCOMPLETE:" + stage)
         maps[stage] = mapping
     if times and (max(times) - min(times)).total_seconds() > SKEW_SECONDS:
-        reasons.append("CAPTURE_WINDOW_TOO_WIDE")
+        if scoped:
+            freshness_reasons.append("CAPTURE_WINDOW_TOO_WIDE")
+        else:
+            reasons.append("CAPTURE_WINDOW_TOO_WIDE")
+    reasons.extend(scope_reasons)
+    reasons.extend(freshness_reasons)
     # Never infer cause or absent tools from an incomplete, different revision
     # or different authorization context. The mismatch could be the capture.
     comparable = not reasons
@@ -339,6 +391,11 @@ def audit(data):
             report["boundary_coverage"][boundary] = {
                 "compared": count, "unavailable": len(shared) - count,
             }
+    if scoped:
+        report.update({"scope_binding_matched": not scope_reasons,
+                       "freshness_window_matched": not freshness_reasons,
+                       "scope_binding_authenticated": False,
+                       "capture_time_authenticated": False})
     return report
 
 

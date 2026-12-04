@@ -6,7 +6,7 @@ metadata:
   author: Skillz Maintainers
   category: Agent Systems & Software Engineering
   display-name: MCP Tool Surface Auditor
-  version: 0.3.0
+  version: 0.4.0
   license: MIT
 ---
 
@@ -121,6 +121,35 @@ missing stages, partial names, incomplete pagination, context/revision
 mismatch or capture-window failure never authorize partial findings.
 Schema 1 retains its strict input contract and original report shape.
 The schema-2 flag cannot authorize a connection, refresh or invocation.
+
+### Caller-bound observation scope and age (normalized schema 3)
+
+Use schema_version 3 for an explicitly scoped capture, retaining schema 2
+host flags. Supply expected_scope separately from the observed stage records:
+surface_tag, observers (one expected observer_tag per named stage), as_of
+and integer max_age_seconds from 1 through 86400 inclusive. The expected
+scope must come from the approved target and capture plan, not be copied
+from candidate observations merely to pass. Use only pseudonymous identifiers.
+Each observed stage supplies its surface_tag and observer_tag. Each MCP
+page additionally supplies captured_at, representing the page observation;
+the enclosing stage captured_at is the claimed capture completion time.
+
+The oldest observation must be within the inclusive maximum age at as_of.
+Future observations, page times after the enclosing stage, reversed page
+times, or the existing 300-second global skew violation prevent comparison.
+A mismatched surface or observer tag also suppresses all findings.
+Missing stages prevent both scope and freshness matching. Invalid or
+missing required fields are CAPTURE_HOLD. Schema 1 and 2 do not accept
+these extra fields and retain their original report shapes.
+
+The scope_binding_matched and freshness_window_matched flags express only
+structural agreement with the supplied scope and claimed times. They do not
+prove completeness, actual current time, source authenticity or fresh live
+transport. scope_binding_authenticated and capture_time_authenticated are
+always false. Do not read an ambient clock, authenticate an observer by
+label, or authorize any network action. Never derive a new as_of from stale
+observations to manufacture a pass. Reacquire evidence only with separate
+authority; report missing or contradictory bindings without exposing tags.
 
 Outputs are **OBSERVED_PARITY**, **OBSERVED_DIFFERENCE**,
 **INCONCLUSIVE**, or a fail-closed **CAPTURE_HOLD**.

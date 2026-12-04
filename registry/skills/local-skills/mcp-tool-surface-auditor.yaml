@@ -1,8 +1,8 @@
-current_change_note: "Internal v0.3.0 explicit host schema coverage; red-first 2 failures and 9 errors at 7a2cf29e; exact package 66/66 PASS at cbf57d44 (job 144713804193). No real MCP transport or host was inspected. Native and comparative outcomes NOT_RUN."
+current_change_note: "Internal v0.4.0 caller-bound observation scope and age; 79 methods specified including 1296-case structural oracle. Prior exact v0.3.0 66/66 PASS and five hosted checks. Successor run pending. No real MCP transport or host was inspected. Native and comparative outcomes NOT_RUN."
 schema_version: 1
 skill_name: mcp-tool-surface-auditor
 display_name: "MCP Tool Surface Auditor"
-skill_version: "0.3.0"
+skill_version: "0.4.0"
 source_id: local-skills
 source_repository: https://github.com/Knapp-Kevin/skillz
 source_path: skills/authored/mcp-tool-surface-auditor/SKILL.md
@@ -19,9 +19,9 @@ permission_tier: read-only
 portability: high
 review_status: needs-re-review
 dependency_status: self-contained-optional-python-stdlib
-dependencies: "Standalone 7-file first-party MIT skill; optional offline Python 3.9+ stdlib comparison script and 66 fictional regression methods. No server, tokens, API access, CI service, sibling skill or network needed."
-content_blob_sha: e43f746a6829a6bf750d987d79575891f9bbbad8
-complete_package_tree_sha: 93a9c2c44b615590d33f5f44bff02f709c00f54d
+dependencies: "Standalone 7-file first-party MIT skill; optional offline Python 3.9+ stdlib comparison script and 79 fictional regression methods. No server, tokens, API access, CI service, sibling skill or network needed."
+content_blob_sha: e2cae75a83b3636a0992c300f2e9348921196554
+complete_package_tree_sha: 5def581e76079de2c57a7a5bc52bc0c8e3dc698d
 import_eligibility: review-required
 source_rights: "First-party independently authored script, text, tests, fixtures and MIT license. External MCP specification is factual prior art and optional reference, not copied skill expression."
-rationale: "Internal v0.3.0 explicit host schema coverage; red-first 2 failures and 9 errors at 7a2cf29e; exact package 66/66 PASS at cbf57d44 (job 144713804193). No real MCP transport or host was inspected. Native and comparative outcomes NOT_RUN."
+rationale: "Internal v0.4.0 caller-bound observation scope and age; 79 methods specified including 1296-case structural oracle. Prior exact v0.3.0 66/66 PASS and five hosted checks. Successor run pending. No real MCP transport or host was inspected. Native and comparative outcomes NOT_RUN."

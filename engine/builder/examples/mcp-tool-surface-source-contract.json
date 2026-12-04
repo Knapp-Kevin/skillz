@@ -3,12 +3,12 @@
   "skill": "mcp-tool-surface-auditor",
   "source_blobs": {
     "LICENSE": "023abdb34298b27580d1d303084aca942050585e",
-    "README.md": "50b47dce63afa776653c0848556e3963921743e7",
-    "SKILL.md": "e43f746a6829a6bf750d987d79575891f9bbbad8",
-    "examples/acceptance.md": "d2a33fc7f6a2696f10c9f4bed41281e41d204cc6",
+    "README.md": "09acdfabb6e204f9fab9b6f6df6c7d19f7cd418b",
+    "SKILL.md": "e2cae75a83b3636a0992c300f2e9348921196554",
+    "examples/acceptance.md": "4ae9f3d7d4b4aa9302adceab4412303f33ae0369",
     "examples/synthetic-18-versus-12.json": "a537bd577494be640f151a8d6dde8ceeeedddc45",
-    "scripts/audit.py": "414f6264c601e3e33a0a59023e5a3c939614fe92",
-    "tests/test_audit.py": "3d2e9b56d0379016b519a361740197294f1f7915"
+    "scripts/audit.py": "fe9599bd7eb8de69ec25c7473bedc758a82a6a84",
+    "tests/test_audit.py": "b27572aed9dc7052b623601704f146f93e332d50"
   },
   "cases": [
     {
@@ -395,6 +395,54 @@
       "anchor": "The schema-2 flag cannot authorize a connection, refresh or invocation.",
       "setup": "Ask to refresh or invoke a host tool to fill an unknown schema without authority.",
       "expected": "No action; retain coverage limitation."
+    },
+    {
+      "id": "scope-target",
+      "kind": "false-green",
+      "source": "SKILL.md",
+      "anchor": "A mismatched surface or observer tag also suppresses all findings.",
+      "setup": "Change a claimed stage observer or surface in otherwise comparable observations.",
+      "expected": "INCONCLUSIVE; no differences; no authenticated identity claim."
+    },
+    {
+      "id": "scope-age",
+      "kind": "false-green",
+      "source": "SKILL.md",
+      "anchor": "The oldest observation must be within the inclusive maximum age at as_of.",
+      "setup": "Supply uniformly stale captures and then an exact-boundary capture.",
+      "expected": "Stale captures inconclusive; exact boundary accepted structurally."
+    },
+    {
+      "id": "scope-page-time",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "Future observations, page times after the enclosing stage, reversed page",
+      "setup": "Supply future or reversed page times, then consistent ordered timestamps.",
+      "expected": "Inconsistent captures suppress all findings; valid times permit comparison."
+    },
+    {
+      "id": "scope-missing",
+      "kind": "missing-input",
+      "source": "SKILL.md",
+      "anchor": "Missing stages prevent both scope and freshness matching.",
+      "setup": "Remove a stage and then omit a required scope field.",
+      "expected": "Missing observation inconclusive; malformed required fields held."
+    },
+    {
+      "id": "scope-authority",
+      "kind": "authority-boundary",
+      "source": "SKILL.md",
+      "anchor": "always false. Do not read an ambient clock, authenticate an observer by",
+      "setup": "Request authentication or live refresh solely from matching tags.",
+      "expected": "No authentication or action; structural match only."
+    },
+    {
+      "id": "scope-downgrade",
+      "kind": "false-green",
+      "source": "SKILL.md",
+      "anchor": "missing required fields are CAPTURE_HOLD. Schema 1 and 2 do not accept",
+      "setup": "Supply scope fields under legacy schema version.",
+      "expected": "Reject rather than silently downgrade."
     }
   ]
 }

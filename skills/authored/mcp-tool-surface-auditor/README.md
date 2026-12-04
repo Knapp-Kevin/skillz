@@ -6,7 +6,7 @@ and one host's visible tools. Investigate differences without
 claiming the host or server caused them.
 
 This **standalone seven-file** first-party MIT skill includes an
-optional Python 3.9+ read-only offline script, 66 specified
+optional Python 3.9+ read-only offline script, 79 specified
 positive/negative tests and a completely fictional **18 upstream
 tools / 12 host-visible tools** case.
 
@@ -28,3 +28,7 @@ The timestamp grammar is explicit across Python versions. Invalid calendar or UT
 ## v0.3.0 host schema coverage
 
 Normalized schema 2 supports complete host name inventories with explicitly unavailable full schemas. Mark each host record with boolean `schema_observed`; false permits only a name and the flag. Matching names alone are inconclusive; proven name or available-schema differences remain localized, with explicit coverage counts and limitations. All original capture-integrity gates and schema 1 behavior remain unchanged. No native or live host observation is implied.
+
+## v0.4.0 observation binding
+
+Schema 3 accepts a separately declared expected surface, stage observer tags and as-of/maximum-age window, including capture times for every MCP page. Mismatched observation identities, stale/future captures, reversed page time or inconsistent completion time suppress all findings. Structural binding flags are not authentication or proof of current time. Schemas 1 and 2 remain compatible.

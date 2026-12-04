@@ -1200,8 +1200,8 @@
       "license_verified_at": "2026-11-22",
       "provenance_path": "registry/skills/local-skills/mcp-tool-surface-auditor.yaml",
       "verification_path": "registry/verification/local-skills/mcp-tool-surface-auditor.yaml",
-      "skill_blob_sha": "e43f746a6829a6bf750d987d79575891f9bbbad8",
-      "package_tree_sha": "93a9c2c44b615590d33f5f44bff02f709c00f54d",
+      "skill_blob_sha": "e2cae75a83b3636a0992c300f2e9348921196554",
+      "package_tree_sha": "5def581e76079de2c57a7a5bc52bc0c8e3dc698d",
       "package_file_count": 7,
       "review_status": "needs-re-review",
       "review_score": "NOT_ASSESSED_UPDATED_SOURCE",
@@ -1209,12 +1209,12 @@
       "host_authority": "read-only; optional offline comparison on sanitized caller-supplied file; live host capture requires separate authorization",
       "publication_status": "reference-only-not-production-qualified",
       "rights_note": "Original MIT skill; no private tool arguments, credentials, customer data or external source instructions copied. Source hashes are structural and do not authenticate actual host captures.",
-      "package_version": "0.3.0",
+      "package_version": "0.4.0",
       "capability_paths": [
         "agent-mcp-development/mcp-clients-servers",
         "agent-mcp-development/evaluation"
       ],
-      "review_note": "Internal v0.3.0 explicit host schema coverage; red-first 2 failures and 9 errors at 7a2cf29e; exact package 66/66 PASS at cbf57d44 (job 144713804193). No real MCP transport or host was inspected. Native and comparative outcomes NOT_RUN."
+      "review_note": "Internal v0.4.0 caller-bound observation scope and age; 79 methods specified including 1296-case structural oracle. Prior exact v0.3.0 66/66 PASS and five hosted checks. Successor run pending. No real MCP transport or host was inspected. Native and comparative outcomes NOT_RUN."
     },
     {
       "id": "pr-integration-surgeon",

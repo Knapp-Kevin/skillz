@@ -58,3 +58,7 @@ Preserve the previous 46 methods and add ten regression methods (56 total). The 
 ## v0.3.0 explicit host schema coverage
 
 Ten additional methods specify full schema-2 parity, equal names with unknown schemas, known missing names and known schema differences despite a gap, globally incomplete capture suppression, closed boolean and field validation, duplicate names and stage isolation, unchanged schema-1 shape, empty complete inventories and strict CLI exit 3 for incomplete schema coverage. No unknown schema is fingerprinted or equated with an empty schema. Existing 56 tests remain unchanged; total 66 specified methods. Exact execution remains required.
+
+## v0.4.0 observation binding and mixed-coverage oracle
+
+Thirteen additional methods (79 total) include an exhaustive 1,296-case two-name schema-2 structural oracle independent of fingerprints, and twelve schema-3 checks for matching scope, stale equal captures, exact age boundary/offset, future stage/page, page-after-stage, stale page, wrong observer/surface, missing stage, closed bounded scope, reversed page times, legacy field rejection, and schema gaps despite matching scope/time. All earlier 66 methods are retained. No runtime clock, host call or authenticated observation is involved. Exact execution required.
