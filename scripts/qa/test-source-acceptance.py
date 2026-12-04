@@ -100,6 +100,7 @@ class SourceTests(unittest.TestCase):
             "sandler-conversation-strategist": (6, 12, 0),
             "meddpicc-opportunity-assurance": (6, 12, 0),
             "offline-hyperv-qual-vm": (10, 17, 5),
+            "cybersecurity-visibility-baseline-assurance": (9, 61, 2),
         }
         registry = json.loads((ROOT / "registry/authored-skills-index.json").read_text(encoding="utf-8"))
         authored = {row["id"]: row for row in registry["skills"]}
@@ -249,6 +250,15 @@ class SourceTests(unittest.TestCase):
         c["source_blobs"] = m.inventory(folder)["source_blobs"]
         with self.assertRaisesRegex(ValueError, "SCRIPT_RESOURCE_COVERAGE_INCOMPLETE"):
             m.plan(c, folder, "claude-code")
+
+    def test_c3_exact_offline_coverage_helper(self):
+        import subprocess
+        package = ROOT / "skills/authored/cybersecurity-visibility-baseline-assurance"
+        run = subprocess.run([sys.executable, "-B", "-m", "unittest",
+                              "test_coverage_check"], cwd=package,
+                             capture_output=True, text=True, timeout=30, check=True)
+        self.assertIn("Ran 6 tests", run.stderr)
+        self.assertIn("OK", run.stderr)
 
     def test_ci_guard_offline_nested_overlap_oracle(self):
         import subprocess

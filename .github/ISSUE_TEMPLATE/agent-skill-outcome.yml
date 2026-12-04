@@ -62,6 +62,7 @@ body:
         - "source-debt-triage"
         - "statement-variance-reviewer"
         - "technical-competency-calibration"
+        - "cybersecurity-visibility-baseline-assurance"
         - "technology-change-intelligence"
         - "work-period-evidence-reporter"
     validations:
