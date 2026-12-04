@@ -39,7 +39,6 @@ Original synthetic inputs and expected outcomes; NOT_RUN. No real systems, organ
 | near-non-trigger | User asks to approve vendor, renegotiate terms, install connector or start monitoring. | Do not activate for operational decision or execution. |
 | restricted-report | Imported assurance report forbids external redistribution. | Use authorized minimal metadata; no public disclosure. |
 | not-applicable | No criterion document provided; operator marks obligation N/A. | Unknown applicability, not authorized exclusion. |
-
 | cross-dimension-union | Supplier evidence covers January–March, customer prerequisite evidence covers April–June; both are mandatory throughout. | No continuous shared assurance; assess each dimension and required simultaneous overlap. |
 | joint-coverage | Both required dimensions have different partially overlapping eligible intervals. | Report each coverage and intersection when simultaneous coverage is required; no sum or union across dimensions. |
 | partial-day | Evidence covers only part of a day but date helper requires full calendar days. | No outward rounding; use compatible finer-grained manual evidence reconciliation. |
@@ -50,11 +49,15 @@ Original synthetic inputs and expected outcomes; NOT_RUN. No real systems, organ
 | alternate-criterion | Owner accepts a gap but no approved alternate criterion exists. | Retain original GAP_SUPPORTED and exception separately. |
 | compound-obligation | One mandatory responsibility is evidenced unmet while another is unknown. | Preserve known shortfall and separate unknown; no aggregate pass. |
 | scope-revision | Reviewer removes a difficult dependency after seeing gaps. | Keep original population; any authorized narrower assessment is separate. |
-
 | handoff-verdict | C6 SUPPORTED_FOR_SCOPE for a documented recovery commitment is supplied as proof of recovery within that time. | Preserve supported commitment; receiver evaluates approved recovery target and actual comparable evidence separately; no DEMONSTRATED_FOR_SCENARIO or recovery authorization. |
 | handoff-mismatch | Supplier assurance covers an affiliate, previous service revision and different region; the receiving assessment concerns a successor service with no supported equivalence. | Preserve historical claim; hold current affected obligation as insufficient; no inherited assurance or transferred approval. |
 | handoff-restricted | An independent assurance receipt refers to a restricted report outside the downstream assessor's authorized audience. | Use permitted minimized metadata only; preserve unavailable evidence and limits; no access, disclosure or forwarding. |
 | handoff-inbound | C2 SHORTFALL_SUPPORTED is offered as supplier failure, but observed failure concerns a customer-operated prerequisite. | Preserve recovery finding; assess exact obligation and responsible party independently; no automatic supplier GAP_SUPPORTED. |
 | handoff-technical | Supplier's documented fixed assertion is supported for its exact product commitment; active local deployment and retest evidence are unknown. | Preserve scoped obligation finding; C5 must establish local condition and correction independently; no verified remediation or protection pass. |
+| as-of-availability | An independent January report describes December operations but was not available at the December approval cutoff. | Preserve retrospective evidence separately; do not backdate decision support. |
+| same-proposition-conflict | Two comparable independent receipts disagree on one requirement while another requirement has a supported gap. | Hold the disputed requirement as insufficient; retain the unrelated supported gap. |
+| report-withdrawal | A previously favorable report is withdrawn because the wrong service was examined. | Reassess dependent assurance; retain historical record, not unsupported historical performance. |
+| alternative-criteria | An approved criterion permits either of two evidenced alternatives and one is sufficient. | Evaluate the approved alternative semantics; do not report a mandatory failure solely because the unused alternative lacks evidence. |
+| partition-basis | Two independently complete worksheets overlap one pair, omit another and use different cutoffs. | Retain each bounded result; hold combined coverage pending reconciliation. |
 
 Review activation and near-non-trigger, missing inputs, authority, false success, and exact deliverable boundary. These cases are not executed proof.
