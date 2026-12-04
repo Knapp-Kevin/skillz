@@ -124,6 +124,7 @@ packages or historical repo-bound procedures that we do not own.
 | --- | --- | --- |
 | [Sandler-aligned Conversation Strategist](sandler-conversation-strategist/SKILL.md) | Prepare and improve evidence-grounded sales conversations | [ZIP](https://github.com/Knapp-Kevin/skillz/releases/latest/download/sandler-conversation-strategist.zip) |
 | [MEDDPICC Opportunity Assurance](meddpicc-opportunity-assurance/SKILL.md) | Assess complex B2B opportunity evidence and qualification gaps | [ZIP](https://github.com/Knapp-Kevin/skillz/releases/latest/download/meddpicc-opportunity-assurance.zip) |
+| [Exposure and Remediation Evidence Assurance](exposure-and-remediation-evidence-assurance/SKILL.md) | Adjudicate supplied technical findings and remediation evidence; reference-only candidate | [ZIP](https://github.com/Knapp-Kevin/skillz/releases/latest/download/exposure-and-remediation-evidence-assurance.zip) |
 
 ## Use responsibly
 
