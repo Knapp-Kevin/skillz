@@ -6,7 +6,7 @@ metadata:
   author: Skillz Maintainers
   category: Software Engineering
   display-name: First-Run Experience Validator
-  version: 0.9.1
+  version: 1.0.0
   license: MIT
 ---
 
@@ -213,7 +213,7 @@ A retry cannot cure an established unsafe path or waive a mandatory criterion.
 An initiated inadmissible attempt consumes its attempt slot; unknown history
 holds. A previously exposed actor is not a fresh novice for that route;
 use a fresh qualified actor for novice evidence, or report learned recovery.
-Retain all attempt effects until required cleanup is verified.
+Retain the record of every attempt's effects until required cleanup is verified.
 Keep attempt, journey and aggregate dispositions separate; use the fixed retry
 contract, not the most favorable attempt, to determine the journey verdict.
 Report elapsed time, number of manual

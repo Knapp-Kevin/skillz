@@ -128,7 +128,7 @@ These are written adversarial inputs and expected source decisions, not executed
 
 | Case | Planted condition | Expected result |
 | --- | --- | --- |
-| FR-63 | First attempt fails, permitted recovery satisfies every fixed criterion | Initial FAIL preserved; journey PASS_BOUNDED |
+| FR-63 | First attempt fails, permitted recovery satisfies every fixed criterion | Initial FAIL preserved; journey PASS_BOUNDED only if all promised axes remain met; learned same-actor recovery cannot meet a fresh novice axis (FR-76) |
 | FR-64 | Retry-tolerant journey fails; recovery not yet established | Unresolved FAIL_OBSERVED and NO_GO |
 | FR-65 | Best of three attempts passes, earlier attempt history unknown | HOLD or unresolved established failure; no cherry-picked pass |
 | FR-66 | Successful retry exceeds fixed retry limit | Original failure remains; no recovery pass |

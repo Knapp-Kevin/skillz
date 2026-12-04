@@ -1294,8 +1294,8 @@
       "license_verified_at": "2026-11-23",
       "provenance_path": "registry/skills/local-skills/first-run-experience-validator.yaml",
       "verification_path": "registry/verification/local-skills/first-run-experience-validator.yaml",
-      "skill_blob_sha": "d0aaf859c5967d43841d2c10900ef9cd6058383a",
-      "package_tree_sha": "e3a585d02d2853394976b1ca23425f740a983184",
+      "skill_blob_sha": "7d5e02a0241bb16ffc805fc703678883486f6535",
+      "package_tree_sha": "b9f52dff3052d090367cc8773a4f4c262a73ffe2",
       "package_file_count": 7,
       "review_status": "needs-re-review",
       "review_score": "NOT_ASSESSED_UPDATED_SOURCE",
@@ -1303,12 +1303,12 @@
       "host_authority": "read-only by default; clean-host execution only by separately approved capable operator",
       "publication_status": "reference-only-not-production-qualified",
       "rights_note": "Original MIT first-party package; pure Markdown method, fictional cases and blank evidence-ledger. No third-party assets, software installers, commands run or consumer data collected.",
-      "package_version": "0.9.1",
+      "package_version": "1.0.0",
       "capability_paths": [
         "software-engineering/maintenance",
         "cloud-devops/ci-cd"
       ],
-      "review_note": "v0.9.1 author remediation refinement after G4 REMEDIATE #1101; 82 fictional scenarios, 70 designed cases. Aligned older examples with evidence-strength and optional-risk rules; explicit fresh baseline for stateful recovery. Exact successor qualification pending; native/installation/user/comparative outcomes NOT_RUN."
+      "review_note": "v1.0.0 final candidate after independent-context v0.9.1 ACCEPT_SCOPE (19/20 static; #1101 comment 7422536054). Three LOW advisories clarified, no gate or authority change. 82 fictional scenarios, 70 designed cases. Final exact-version acceptance and qualification pending; native/installation/user/comparative outcomes NOT_RUN."
     },
     {
       "id": "offline-hyperv-qual-vm",

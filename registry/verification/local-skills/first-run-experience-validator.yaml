@@ -1,20 +1,20 @@
 schema_version: 1
 skill_name: first-run-experience-validator
-skill_version: "0.9.1"
+skill_version: "1.0.0"
 source_id: local-skills
 license_spdx: MIT
 license_evidence_path: skills/authored/first-run-experience-validator/LICENSE
 copyright_holder: Kevin Knapp
 local_path: skills/authored/first-run-experience-validator/SKILL.md
 fingerprint_algorithm: git-blob-sha1
-content_blob_sha: d0aaf859c5967d43841d2c10900ef9cd6058383a
-complete_package_tree_sha: e3a585d02d2853394976b1ca23425f740a983184
+content_blob_sha: 7d5e02a0241bb16ffc805fc703678883486f6535
+complete_package_tree_sha: b9f52dff3052d090367cc8773a4f4c262a73ffe2
 characterized_at: "2026-11-23"
 reviewed_at: "2026-11-23"
 verification_status: needs-re-review
-verification_basis: author-v091-remediation-pending-independent
+verification_basis: final-v100-delta-pending-independent
 validation_status: not-run
-validation_note: "v0.9.1 author remediation refinement after G4 REMEDIATE #1101; 82 fictional scenarios, 70 designed cases. Aligned older examples with evidence-strength and optional-risk rules; explicit fresh baseline for stateful recovery. Exact successor qualification pending; native/installation/user/comparative outcomes NOT_RUN."
+validation_note: "v1.0.0 final candidate after independent-context v0.9.1 ACCEPT_SCOPE (19/20 static; #1101 comment 7422536054). Three LOW advisories clarified, no gate or authority change. 82 fictional scenarios, 70 designed cases. Final exact-version acceptance and qualification pending; native/installation/user/comparative outcomes NOT_RUN."
 rubric: docs/skill-verification.md
 rubric_score: "NOT_ASSESSED_UPDATED_SOURCE"
 tags:

@@ -19,7 +19,7 @@ recruitment. A real clean-host run is only a valid observation if a
 separately authorized capable host actually conducts it and records
 the exact environment and first-task proof. This package contains
 **no observed consumer-host validation** or claimed installation
-success. The v0.9.1 remediation candidate includes a [decision and receipt contract](references/decision-contract.md)
+success. The v1.0.0 final qualification candidate includes a [decision and receipt contract](references/decision-contract.md)
 for mixed evidence, contradictory claims, retry policy and mandatory failure
 precedence, with twelve worked fictional adjudications. Source scenarios
 remain designed, not observed host or customer results.
@@ -30,4 +30,4 @@ The v0.4.1 hardening distinguishes a corroborated public-route failure before ar
 
 Attempt, journey and aggregate decisions remain distinct even when a documented recovery satisfies the original contract. The internal finite decision-model challenge is development evidence, not a consuming-host trial.
 
-v0.9.0 received independent-context REMEDIATE. This successor addresses F1–F4 and advisories; fresh author checks and independent adjudication remain required. The earlier model is a limited abstract self-consistency check, not an oracle for prose or behavior.
+v0.9.1 received independent-context ACCEPT_SCOPE for stable portable reference (19/20 static rubric). The v1.0.0 candidate clarifies three nonblocking advisories; final exact-version acceptance remains required. The earlier model is a limited abstract self-consistency check, not an oracle for prose or behavior.

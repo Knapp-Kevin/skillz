@@ -130,7 +130,10 @@ pass when all mandatory conditions, retry limits and final outcome match
 its contract. If first-attempt success was required, a successful
 retry cannot satisfy it. Any initiated attempt, including inadmissible setup,
 consumes its slot; a pre-execution desk check or STOP with no attempted path
-does not. Unknown attempt history prevents a pass. First-attempt-only with
+does not. In retry-tolerant mode this also consumes an available retry slot
+when the inadmissible attempt is a retry. Explain the cost before testing:
+operator error can exhaust the fixed budget without usable acceptance evidence.
+No silent extra retry; a new authorized contract is a distinct decision. Unknown attempt history prevents a pass. First-attempt-only with
 an inadmissible first attempt is HOLD, not FAIL_OBSERVED absent adequate
 failure; a later pass cannot cure that original contract. Only a distinct
 authorized fresh contract may be tested. A previously exposed actor is not a

@@ -3,10 +3,10 @@
   "skill": "first-run-experience-validator",
   "source_blobs": {
     "LICENSE": "023abdb34298b27580d1d303084aca942050585e",
-    "README.md": "751b1c90d8799f539e37fd47aa1d89fa7e126ff7",
-    "SKILL.md": "d0aaf859c5967d43841d2c10900ef9cd6058383a",
-    "examples/acceptance.md": "adfb9b59a331fd314a4ae2ee82652ae8b33f4169",
-    "references/decision-contract.md": "c205b2a55639ab7710e1cbff33e4399e46830236",
+    "README.md": "a849e9270756bf059e68eea9b099a7c801da000b",
+    "SKILL.md": "7d5e02a0241bb16ffc805fc703678883486f6535",
+    "examples/acceptance.md": "901a83f5d8190a58d185f591ddae88b019f75f31",
+    "references/decision-contract.md": "fdabab295511dcd665e11860999aab9d362c9bba",
     "templates/evidence-ledger.md": "eb04bdb468ca597ae5f987424fb01629a737fc73",
     "references/report-handoff.md": "7488404e7c2952943f0e0c78aa3e4cc428a21178"
   },
@@ -541,7 +541,7 @@
       "id": "residual-cleanup",
       "kind": "outcome",
       "source": "SKILL.md",
-      "anchor": "Retain all attempt effects until required cleanup is verified.",
+      "anchor": "Retain the record of every attempt's effects until required cleanup is verified.",
       "setup": "Retry succeeds with earlier attempt residual effects unknown or observed failed cleanup.",
       "expected": "Hold on unknown required cleanup; observed required cleanup failure remains NO_GO; verified all effects allows otherwise eligible recovery."
     },
