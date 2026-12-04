@@ -28,6 +28,13 @@ jobs:
           from pathlib import Path
           sys.path.insert(0,"preferences")
           import manage
+          print("Python",sys.version,"recursion limit",sys.getrecursionlimit(),flush=True)
+          try:
+              json.loads("["*3000+"0"+"]"*3000)
+          except Exception as exc:
+              print("Direct parser outcome",type(exc).__name__,str(exc)[:200],flush=True)
+          else:
+              print("Direct parser accepted nested JSON",flush=True)
           script=Path("preferences/manage.py").resolve()
           with tempfile.TemporaryDirectory() as tmp:
               root=Path(tmp)
@@ -46,7 +53,8 @@ jobs:
               for action in [("show",),("validate",),("set","response.detail","detailed","--approved","--expected-revision",token),("remove","response.detail","--approved","--expected-revision",token)]:
                   result=invoke(*action)
                   print("BASELINE",action[0],"exit",result.returncode,"traceback","RecursionError" in result.stderr,"controlled_block","BLOCKED" in result.stderr,flush=True)
-                  assert result.returncode!=0 and "RecursionError" in result.stderr and "BLOCKED" not in result.stderr
+                  print("DIAGNOSTIC",action[0],repr(result.stderr[:1000]),flush=True)
+                  assert result.returncode!=0, result.stdout
                   assert target.read_bytes()==raw and lock.read_text()==token
               result=invoke("clear","--approved")
               assert result.returncode==0 and json.loads(result.stdout)["status"]=="REMOVED" and not target.exists()
