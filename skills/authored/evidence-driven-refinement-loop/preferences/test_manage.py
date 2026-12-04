@@ -9,6 +9,8 @@ import json
 import os
 from pathlib import Path
 import stat
+import subprocess
+import sys
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -315,6 +317,60 @@ class PreferenceManagerTests(unittest.TestCase):
         self.file().write_text(raw)
         with self.assertRaisesRegex(manage.PreferenceError, "Duplicate"):
             manage.execute(self.args("show"))
+
+    def test_deep_overlay_returns_controlled_block_and_preserves_revision(self):
+        token = self.set_pref()["revision"]
+        raw = ("[" * 3000 + "0" + "]" * 3000).encode()
+        self.file().write_bytes(raw)
+        lock = self.file().parent / ".preferences.lock"
+        command = [sys.executable, "-B", str(Path(manage.__file__).resolve()),
+                   "--root", str(self.root), "--package-tree", TREE]
+        for action in (["show"], ["validate"],
+                       ["set", "response.detail", "detailed", "--approved",
+                        "--expected-revision", token],
+                       ["remove", "response.detail", "--approved",
+                        "--expected-revision", token]):
+            with self.subTest(action=action[0]):
+                result = subprocess.run(command + action, capture_output=True,
+                                        text=True, timeout=5)
+                self.assertEqual(result.returncode, 2, result.stderr)
+                self.assertEqual(json.loads(result.stderr)["status"], "BLOCKED")
+                self.assertIn("nesting limit", result.stderr)
+                self.assertNotIn("Traceback", result.stderr)
+                self.assertEqual(self.file().read_bytes(), raw)
+                self.assertEqual(lock.read_text(), token)
+        result = manage.execute(self.args("clear", approved=True))
+        self.assertEqual(result["status"], "REMOVED")
+        self.assertFalse(self.file().exists())
+        self.assertNotEqual(lock.read_text(), token)
+
+    def test_depth_bound_ignores_quoted_delimiters_and_escapes(self):
+        value = "[{" * 100 + '\\"' + "]}" * 100
+        self.assertEqual(manage.decode_bounded_json(
+            json.dumps({"value": value}).encode()), {"value": value})
+        self.assertIsInstance(manage.decode_bounded_json(
+            ("[" * 64 + "0" + "]" * 64).encode()), list)
+        with self.assertRaisesRegex(manage.PreferenceError, "nesting limit"):
+            manage.decode_bounded_json(("[" * 65 + "0" + "]" * 65).encode())
+
+    def test_parser_recursion_error_is_controlled(self):
+        with patch.object(manage.json, "loads", side_effect=RecursionError):
+            with self.assertRaisesRegex(manage.PreferenceError, "Invalid preference JSON"):
+                manage.decode_bounded_json(b"{}")
+
+    def test_corrupt_bundled_schema_does_not_prevent_approved_clear(self):
+        self.set_pref()
+        schema = self.root / "schema.json"
+        for raw in (b"[" * 3000 + b"0" + b"]" * 3000,
+                    b" " * (manage.MAX_BYTES + 1)):
+            schema.write_bytes(raw)
+            with patch.object(manage, "SCHEMA_FILE", schema):
+                with self.assertRaises(manage.PreferenceError):
+                    manage.allowed_keys()
+        with patch.object(manage, "SCHEMA_FILE", schema):
+            self.assertEqual(manage.execute(self.args("clear", approved=True))["status"],
+                             "REMOVED")
+        self.assertFalse(self.file().exists())
 
     def test_stale_overlay_can_be_revoked_without_schema_migration(self):
         self.set_pref()

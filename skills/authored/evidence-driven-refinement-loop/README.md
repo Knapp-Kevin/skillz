@@ -54,8 +54,7 @@ weaken verification, safety or authority requirements and do not
 become public skill changes merely by repetition. The skill's bundled [`preferences/`](preferences/README.md)
 component contains a [JSON Schema](preferences/schema.json) and
 [anonymous example](preferences/example.json); actual user values go in
-an opt-in `preferences.local.json` in a private user configuration area
-or a strictly private single-user installation. The [skill](SKILL.md)
+an opt-in `preferences.local.json` in a separately authorized private user configuration area outside all downloaded packages, source checkouts and shared installations. The [skill](SKILL.md)
 retains a read-only/no-storage fallback.
 
 The canonical `SKILL.md` includes a concrete execution hook for the
@@ -87,4 +86,4 @@ A normal read-only review never authorizes a repository edit or release.
 
 License: [MIT](LICENSE).
 
-**v0.4.0 preference compatibility:** the same optional POSIX user-local manager now uses the exact-tree typed map and inspected revision tokens. Older unbound profiles are held for explicit review/reapproval, never automatically migrated. Clear removes the preference data and retains only the opaque revocation marker. Organization-level or unsupported storage remains host-native or NOT_SAVED. See [the component lifecycle](preferences/README.md).
+**v0.4.1 preference compatibility:** the same optional POSIX user-local manager now uses the exact-tree typed map and inspected revision tokens. Older or differently bound profiles are held for explicit review/reapproval, never automatically migrated. Malformed or excessively nested JSON is rejected with a structured BLOCKED response. Clear removes the preference data and retains only the opaque revocation marker. Organization-level or unsupported storage remains host-native or NOT_SAVED. See [the component lifecycle](preferences/README.md).

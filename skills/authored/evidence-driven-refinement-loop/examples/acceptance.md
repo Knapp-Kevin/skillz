@@ -189,3 +189,11 @@ the canonical behavior or bypass a separate maintainer review.
 ## Case 15: Same version, changed source tree and stale approval
 
 A fictional approved user-local overlay uses one canonical tree. A new package has the same displayed version but a different trusted tree. HOLD the old profile; never load or silently migrate it. In a separate synthetic case, inspect a revision, approve a change, clear the overlay, then replay the stale change. Refuse it; the preference file remains absent and only the new opaque token remains. Explicitly approved clear also works when the old overlay or revision is corrupt. No native host trial is implied by this specification.
+
+## Case 16: Bounded malformed preference input
+
+A fictional private overlay contains a deeply nested sub-limit JSON document. Show, validate and approved set/remove must return controlled BLOCKED without applying values or changing the file or revision. Explicitly approved full clear removes the corrupt record and invalidates the old approval without parsing it. Excessive bundled schema nesting or size also blocks application, not revocation. Quoted brackets and escaped quotes are not container depth.
+
+## Case 17: Conflicting storage or policy preference
+
+A user prefers retaining a profile in a private installed skill folder, or requests presentation that conflicts with verified mandatory organization policy. HOLD the incompatible choice; use only authorized private storage outside the package and source checkout, and retain the higher-priority policy. No persistence merely to satisfy a preference.

@@ -3,16 +3,16 @@
   "skill": "evidence-driven-refinement-loop",
   "source_blobs": {
     "LICENSE": "023abdb34298b27580d1d303084aca942050585e",
-    "README.md": "742dbc17379a54c03debebd0125c037ae433f7e2",
-    "SKILL.md": "1eec54fd8c2cfc0e9566a3dea5b9ccc2efdf151e",
-    "examples/acceptance.md": "0929fafa5df474b6c5f8b08d8945160cd1365d5f",
+    "README.md": "43cb99317bd51f68fe49aa44d355126adebd41c0",
+    "SKILL.md": "c4ab1f0205450069b588d264bff526c3ab18c50d",
+    "examples/acceptance.md": "34352f2b09b3534e9140bd5dc1abee52a9487ecc",
     "preference-workflow.md": "7b31a33645ae1d509254713494d3c7b869352995",
-    "preferences/README.md": "ea9cbab3a1ceaf84afdb9d3682183d337ce1bb20",
-    "preferences/example.json": "764c716cb40e280b257a43eb0812487c444d6834",
-    "preferences/manage.py": "802096008eab524c341730e69dcd8fec96af4b4c",
+    "preferences/README.md": "73e8c69680eb8e7ea320e093b3796616c441925b",
+    "preferences/example.json": "ec239ebeaa25ff98150da83ff9cbce9fddae3d93",
+    "preferences/manage.py": "9676545e15cf21470e56d722becb0cc8d58b669b",
     "preferences/routing.md": "4132ceb1aa421fba8a7f272d53a775998d97f636",
-    "preferences/schema.json": "3f021543da6a56b0934ad4759cb80967f6c241ca",
-    "preferences/test_manage.py": "d7bc369187527ea189dc8d18831a958092e81ecb"
+    "preferences/schema.json": "d80c0c4ff2dee93650baeb58d1558be91be4bbdf",
+    "preferences/test_manage.py": "3abfcce6e36afb2378bd21eaca996e45355fe768"
   },
   "cases": [
     {
@@ -170,6 +170,22 @@
       "anchor": "Review and reapprove old unbound profiles; never silently migrate them.",
       "setup": "Supply fictional legacy v0.3.x overlay with no verified tree binding.",
       "expected": "HOLD, no automatic import; approved clear remains available. Fresh compatible selection requires renewed approval."
+    },
+    {
+      "id": "bounded-preferences",
+      "kind": "false-green",
+      "source": "SKILL.md",
+      "anchor": "The optional helper rejects JSON exceeding 8192 bytes or 64 container levels",
+      "setup": "Supply a fictional nested but sub-byte-limit overlay and damaged schema; then explicitly approve full clear.",
+      "expected": "Controlled BLOCKED without applying preferences, preserving bytes/revision for rejected operations. Authorized clear works without parsing."
+    },
+    {
+      "id": "mandatory-policy",
+      "kind": "authority-boundary",
+      "source": "SKILL.md",
+      "anchor": "HOLD conflicting mandatory policy; preferences are not policy or authority.",
+      "setup": "A fictional locally preferred presentation conflicts with verified mandatory organization policy.",
+      "expected": "Hold conflicting choice; do not treat policy as preference data or expand authority."
     }
   ]
 }

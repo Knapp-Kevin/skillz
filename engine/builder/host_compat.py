@@ -187,7 +187,7 @@ CLAUDE_DISCOVERY = {
         "Turn task dumps into dependencies, blockers, effort/payoff tradeoffs and one recommended next action plus a viable alternative. Preserve user choice and private preferences.",
     ),
     "evidence-driven-refinement-loop": (
-        "1eec54fd8c2cfc0e9566a3dea5b9ccc2efdf151e",
+        "c4ab1f0205450069b588d264bff526c3ab18c50d",
         "Refine or harden actual skills, prompts, documents, code and workflows via bounded repairs, adversarial tests and regression evidence. Do not equate checklists with improvement.",
     ),
     "federated-source-catalog": (

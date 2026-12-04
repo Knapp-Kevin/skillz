@@ -34,6 +34,7 @@ SAFE_VALUES = {
     "examples.focus": {"general", "documentation", "code", "ci"},
 }
 MAX_BYTES = 8192
+MAX_DEPTH = 64
 ABSENT = "ABSENT"
 TREE_RE = re.compile(r"[0-9a-f]{40}")
 REVISION_RE = re.compile(r"[0-9a-f]{32}")
@@ -64,8 +65,8 @@ def trusted_tree(value: object) -> str:
 
 def allowed_keys() -> dict[str, set[str]]:
     try:
-        spec = json.loads(SCHEMA_FILE.read_text(encoding="utf-8"),
-                          object_pairs_hook=reject_duplicate_fields)
+        with SCHEMA_FILE.open("rb") as stream:
+            spec = decode_bounded_json(stream.read(MAX_BYTES + 1))
         expected = {
             "$schema": "https://json-schema.org/draft/2020-12/schema",
             "type": "object", "additionalProperties": False,
@@ -193,6 +194,38 @@ def reject_duplicate_fields(pairs: list[tuple[str, object]]) -> dict:
     return result
 
 
+def decode_bounded_json(raw: bytes) -> object:
+    """Reject excessive structure before invoking runtime-specific JSON parsers."""
+    if len(raw) > MAX_BYTES:
+        raise PreferenceError("Preference JSON too large")
+    try:
+        text = raw.decode("utf-8")
+        depth = 0
+        quoted = False
+        escaped = False
+        for ch in text:
+            if quoted:
+                if escaped:
+                    escaped = False
+                elif ch == "\\":
+                    escaped = True
+                elif ch == '"':
+                    quoted = False
+            elif ch == '"':
+                quoted = True
+            elif ch in "[{":
+                depth += 1
+                if depth > MAX_DEPTH:
+                    raise PreferenceError("Preference JSON nesting limit exceeded")
+            elif ch in "]}":
+                depth -= 1
+                if depth < 0:
+                    raise PreferenceError("Invalid preference JSON")
+        return json.loads(text, object_pairs_hook=reject_duplicate_fields)
+    except (UnicodeError, ValueError, RecursionError) as exc:
+        raise PreferenceError("Invalid preference JSON") from exc
+
+
 def load(path: Path, *, version: str, tree: str, allowlist: dict[str, set[str]]) -> dict:
     fresh = {
         "schema_version": 1,
@@ -224,11 +257,7 @@ def load(path: Path, *, version: str, tree: str, allowlist: dict[str, set[str]])
         raw = stream.read(MAX_BYTES + 1)
     if len(raw) > MAX_BYTES:
         raise PreferenceError("Preference file too large")
-    try:
-        doc = json.loads(raw.decode("utf-8"),
-                         object_pairs_hook=reject_duplicate_fields)
-    except (UnicodeError, ValueError) as exc:
-        raise PreferenceError("Invalid preference JSON") from exc
+    doc = decode_bounded_json(raw)
     return validate_document(doc, version=version, tree=tree, allowlist=allowlist)
 
 

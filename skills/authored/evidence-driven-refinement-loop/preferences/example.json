@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "skill_id": "evidence-driven-refinement-loop",
-  "base_skill_version": "0.4.0",
+  "base_skill_version": "0.4.1",
   "base_package_tree_sha1": "0000000000000000000000000000000000000000",
   "scope": "user-local",
   "preferences": {

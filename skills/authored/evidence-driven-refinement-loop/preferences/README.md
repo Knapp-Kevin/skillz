@@ -39,7 +39,7 @@ is claimed. Windows, organization scopes, shared service identities and
 unverifiable ACLs require authorized host-native private storage or
 NOT_SAVED. Do not present this helper as a tenant authentication service.
 
-v0.4.0 replaces the unbound v0.3.x list with a typed map and exact package
+The v0.4.x line replaces the unbound v0.3.x list with a typed map and exact package
 tree. Old records are held unchanged, never automatically loaded or
 translated. Review values using an authorized old-version inspection or
 the user's own chosen settings, revoke the old record, then obtain renewed
@@ -100,6 +100,8 @@ distributed writers, full power-loss durability of new ancestor directory
 creation and actual host consent are not established. If the user requires
 all metadata erased, use the host's revocation authority and disable
 pending writes rather than claim this helper can remember deletion.
+
+The v0.4.1 manager bounds both overlay and bundled schema input to 8192 bytes and 64 container levels; quoted delimiters do not count. Invalid JSON produces a controlled BLOCKED result. Full authorized revocation does not parse either document.
 
 Validate duplicate raw JSON keys before applying the schema; reject the
 entire invalid overlay, including additional properties, wrong scope,

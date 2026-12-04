@@ -1166,8 +1166,8 @@
       "license_verified_at": "2026-11-22",
       "provenance_path": "registry/skills/local-skills/evidence-driven-refinement-loop.yaml",
       "verification_path": "registry/verification/local-skills/evidence-driven-refinement-loop.yaml",
-      "skill_blob_sha": "1eec54fd8c2cfc0e9566a3dea5b9ccc2efdf151e",
-      "package_tree_sha": "a7149c55be60305d5e296f00afc0f7c959ddaf82",
+      "skill_blob_sha": "c4ab1f0205450069b588d264bff526c3ab18c50d",
+      "package_tree_sha": "a84836dec918d440c44586a2bffe221f4fd0ceb0",
       "package_file_count": 11,
       "review_status": "needs-re-review",
       "review_score": "NOT_ASSESSED_UPDATED_SOURCE",
@@ -1176,12 +1176,12 @@
       "publication_status": "reference-only-not-production-qualified",
       "rights_note": "First-party MIT skill; no private preferences or user transcripts committed; user-local consent cannot be proved by CLI flags or receipts.",
       "source_pr": "https://github.com/Knapp-Kevin/skillz/pull/826",
-      "package_version": "0.4.0",
+      "package_version": "0.4.1",
       "capability_paths": [
         "software-engineering/maintenance",
         "agent-mcp-development/evaluation"
       ],
-      "review_note": "Optional multi-turn specific checkpoint guards and synthetic adversarial replay refinement (issue #828); v1 source SHA b2978c95e255b132d11720b32f6d22b246b6d17b and full package a7d3759fe1b8beb859702f40a3e43ccaa30eca52 pinned. Previous evidence applies to earlier source 4473795a0fbd41b0d7765ec61fd51c0e65da7948, not this revision. Host model/agent behavior and real user outcomes NOT_RUN. No gratuitous SemVer bump. Host portability refactor: 16122 character entrypoint; complete original detailed procedure preserved in preference-workflow.md; source b2978c95e255b132d11720b32f6d22b246b6d17b, tree a7d3759fe1b8beb859702f40a3e43ccaa30eca52 are historical. Version unchanged; host behavior not tested. Current v0.4.0 exact-tree typed-map and revision-token compatibility change: historical receipts apply only to their original trees; current source review and deterministic QA pending. Native host behavior NOT_RUN.",
+      "review_note": "v0.4.1 exact-source repair #1130: cross-version nested JSON crash reproduced on Python 3.9/3.11 (3.12 controlled rejection), bounded parser and schema input, consistent storage and mandatory policy boundaries. 61 defined test methods; 20 designed source cases. Successor hosted qualification and independent review pending; native behavior NOT_RUN.",
       "previous_reviewed_skill_blob_sha": "85f7e864733a18293a85b1dded50a93c79d75d73",
       "previous_reviewed_package_tree_sha": "463c5c51e3a1c2469420cfa2fde87c39967655a1"
     },
