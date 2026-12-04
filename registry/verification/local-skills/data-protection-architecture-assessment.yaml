@@ -5,7 +5,7 @@ source_id: local-skills
 copyright_holder: Kevin Knapp
 local_path: skills/authored/data-protection-architecture-assessment/SKILL.md
 content_blob_sha: b95cea036c62301da2fab52c10e70c1c196386eb
-complete_package_tree_sha: 0ad99fe202e2e690554f41a9e2afa3774ccfe297
+complete_package_tree_sha: 5f9f3b74117d8ae4b16fb79a8120ae7898d612cc
 license_spdx: MIT
 license_evidence_path: skills/authored/data-protection-architecture-assessment/LICENSE
 fingerprint_algorithm: git-blob-sha1

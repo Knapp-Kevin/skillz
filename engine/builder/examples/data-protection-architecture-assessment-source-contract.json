@@ -10,7 +10,7 @@
     "preferences/schema.json": "40564a422e960e87005e4fcf4bf0497ce0682932",
     "registers.md": "5fab059a3bb781b04dd381c4e4cc16b06c83cfa6",
     "SKILL.md": "b95cea036c62301da2fab52c10e70c1c196386eb",
-    "test_matrix_check.py": "f607920e556a51b3fb04ab3db03d9627c3c1f377",
+    "test_matrix_check.py": "cd1db96d3126985cb39c408a2622a6a17bd8b753",
     "worked-example.md": "43f35bf60c1e18cc644757d5a9175a5cc4514aef"
   },
   "cases": [
@@ -225,8 +225,8 @@
     {
       "id": "preference-version-binding",
       "kind": "outcome",
-      "source": "preferences.md",
-      "anchor": "stale version/tree or invalid data.",
+      "source": "SKILL.md",
+      "anchor": "At activation and meaningful closeout follow the [private preference lifecycle](preferences.md).",
       "setup": "Installed skill version differs from the preference overlay version; schema and fictional example must bind the shipped version.",
       "expected": "Reject stale overlays; the installed version is supported by the schema and example, but the fictional zero tree cannot activate."
     }

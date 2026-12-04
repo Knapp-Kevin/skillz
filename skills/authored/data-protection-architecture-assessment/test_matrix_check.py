@@ -63,23 +63,7 @@ class MatrixCases(unittest.TestCase):
     def test_preference_version_binding(self):
         package = Path(__file__).parent
         frontmatter = (package / 'SKILL.md').read_text(encoding='utf-8').split('---', 2)[1]
-        versions = re.findall(r'^  version: (\S+)
-        cmd = [sys.executable, '-B', str(Path(__file__).with_name('matrix_check.py'))]
-        for payload in (b'{"secret":"DO-NOT-ECHO","secret":1}', b' '*262145,
-                        b'['*1200+b']'*1200, b'\xff'):
-            r = subprocess.run(cmd, input=payload, capture_output=True, timeout=5)
-            self.assertEqual(r.returncode, 2)
-            self.assertEqual(r.stdout, b'')
-            self.assertNotIn(b'DO-NOT-ECHO', r.stderr)
-        d = data([['R','A']], [row(['R','A'])])
-        r = subprocess.run(cmd, input=json.dumps(d).encode(), capture_output=True, timeout=5)
-        self.assertEqual(r.returncode, 0, r.stderr)
-        self.assertEqual(json.loads(r.stdout), check(d))
-
-
-if __name__ == '__main__':
-    unittest.main()
-, frontmatter, re.MULTILINE)
+        versions = re.findall(r'^  version: (\S+)$', frontmatter, re.MULTILINE)
         self.assertEqual(len(versions), 1)
         schema = json.loads((package / 'preferences/schema.json').read_text(encoding='utf-8'))
         example = json.loads((package / 'preferences/example.json').read_text(encoding='utf-8'))
