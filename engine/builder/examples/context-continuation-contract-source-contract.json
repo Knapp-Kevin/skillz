@@ -153,10 +153,7 @@
       "source": "SKILL.md",
       "anchor": "An initiated gap may clear only with a bounded `context_gap_resolution_ref`",
       "setup": "Clear a material context gap without a resolution reference, then provide a bounded reference.",
-      "expected": "Missing reference HOLD; supplied reference only structural, no proof authentication.",
-      "resource_paths": [
-        "scripts/check_transition.py"
-      ]
+      "expected": "Missing reference HOLD; supplied reference only structural, no proof authentication."
     },
     {
       "id": "revision-bound-reference",
@@ -164,10 +161,7 @@
       "source": "SKILL.md",
       "anchor": "Completion receipts cannot reuse the same trimmed reference at a different",
       "setup": "Relabel a prior completion receipt to changed source, including padded or shifted reference.",
-      "expected": "HOLD; distinct revision-bound receipt required; references remain unauthenticated.",
-      "resource_paths": [
-        "scripts/check_transition.py"
-      ]
+      "expected": "HOLD; distinct revision-bound receipt required; references remain unauthenticated."
     },
     {
       "id": "chain-reopened-receipt",
@@ -175,10 +169,7 @@
       "source": "SKILL.md",
       "anchor": "Within the supplied chain, receipt-reference revision bindings survive",
       "setup": "Reopen completed obligation then relabel prior reference at a later revision.",
-      "expected": "HOLD at offending step; no unseen history claim for independent triplets.",
-      "resource_paths": [
-        "scripts/check_transition.py"
-      ]
+      "expected": "HOLD at offending step; no unseen history claim for independent triplets."
     },
     {
       "id": "bounded-input",
@@ -186,10 +177,7 @@
       "source": "SKILL.md",
       "anchor": "The helper bounds input bytes (1 MiB), container depth (64), and actual text",
       "setup": "Oversized padded field or deeply nested JSON; quoted brackets as negative control.",
-      "expected": "Clean HOLD for excessive input; quoted delimiters not nesting.",
-      "resource_paths": [
-        "scripts/check_transition.py"
-      ]
+      "expected": "Clean HOLD for excessive input; quoted delimiters not nesting."
     }
   ]
 }
