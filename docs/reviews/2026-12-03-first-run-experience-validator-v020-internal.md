@@ -1,0 +1,3 @@
+# First-Run Experience Validator v0.2.0 internal development (#1101)
+
+Base b448f47b5b8e26fc2884aedc2fb801b238424724, package a44814534aea09dab6639c72ba5f3c8e72540f9e; new tree 8080641e3721e714a7f431864cf622d601548960, SKILL 14a0578b40f58a7a34992976cf273c90d45f6ecf. Five files, original MIT license unchanged. 20 prior fictional cases plus 12, 11 prior source-contract cases plus 12; all 23 anchors checked. Journey identity and evidence dimensions, predeclared oracle, interventions, recovery/coverage decisions, exact retest/reuse, empty preference allowlist and categorical feedback. No new runtime. Source-only development; no native/installation/novice/user/comparative or independent maturity claim. Branch-local registry/QA pending; no main merge or publication.
