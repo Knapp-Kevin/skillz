@@ -1050,6 +1050,41 @@
       },
       "notes": "Independent exact v1.1.0 ACCEPT_SCOPE for stable portable reference only: https://github.com/Knapp-Kevin/skillz/issues/1094#issuecomment-7394728303. 12/12 static/schema tests; fresh checker 10/10 assessed ready, 2 unassessed. LOW-1 illustration wording retained: required permission explicitly preserved, no authority inference. Four matched fictional profiles 536 to 191 words (64.4% fewer), 3607 to 1464 bytes (59.4% fewer); no measured token savings or native behavior. No numeric rubric promotion.",
       "reviewed_at": "2026-12-03"
+    },
+    {
+      "skill_name": "mcp-tool-surface-auditor",
+      "local_path": "skills/authored/mcp-tool-surface-auditor/SKILL.md",
+      "fingerprint_algorithm": "git-blob-sha1",
+      "content_blob_sha": "de2657b86ad500054bb2024ecb84c3fb00d698e9",
+      "complete_package_tree_sha": "080ec97a4325e98b3adf47cb5f6462455d5100cc",
+      "verification_status": "unverified",
+      "validation_status": "not-run",
+      "rubric_score": "NOT_ASSESSED_UPDATED_SOURCE",
+      "tags": {
+        "use_case": [
+          "mcp-debugging",
+          "connector-visibility",
+          "contract-drift"
+        ],
+        "lifecycle": [
+          "evaluation",
+          "verification"
+        ],
+        "characteristic": [
+          "privacy-bounded",
+          "offline",
+          "evidence-first",
+          "fail-closed"
+        ],
+        "authority": [
+          "read-only"
+        ],
+        "portability": [
+          "high"
+        ]
+      },
+      "notes": "Final v1.0.0 candidate: independent v0.9.0 ACCEPT_SCOPE #1097 comment 7418916578; three LOW advisory regression additions (107 methods specified), version and explanatory docs only. Comparator and fixtures unchanged. Exact successor qualification and independent final-delta review pending. No real MCP transport or host was inspected. Native and comparative outcomes NOT_RUN.",
+      "reviewed_at": "2026-12-03"
     }
   ],
   "retired_legacy_records": [
