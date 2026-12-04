@@ -31,3 +31,101 @@ jobs:
         run: |
           set -euo pipefail
           python3 -B -m unittest discover -s skills/authored/mcp-tool-surface-auditor/tests -p 'test_*.py' -v
+
+  portability:
+    if: ${{ !github.event.pull_request.draft }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ['3.9', '3.10', '3.11', '3.12', '3.13', '3.14']
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: cf12bbf643b39f4d92b00b06c728c210d526eaab
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Execute exact portable package and both runnable examples
+        shell: bash
+        run: |
+          set -euo pipefail
+          python --version
+          cd skills/authored/mcp-tool-surface-auditor
+          python -B -m unittest discover -s tests -p 'test_*.py' -v
+          python -B scripts/audit.py --input examples/synthetic-18-versus-12.json > "$RUNNER_TEMP/legacy-report.json"
+          rc=0
+          python -B scripts/audit.py --input examples/synthetic-scoped-mixed-coverage.json --expected-binding examples/synthetic-expected-binding.json > "$RUNNER_TEMP/scoped-report.json" || rc=$?
+          test "$rc" -eq 3
+          python -B -c 'import json,os,pathlib; p=pathlib.Path(os.environ["RUNNER_TEMP"]); a=json.loads((p/"legacy-report.json").read_text()); b=json.loads((p/"scoped-report.json").read_text()); assert a["status"]==b["status"]=="OBSERVED_DIFFERENCE"; assert len(a["observed_differences"])==6; assert len(b["observed_differences"])==1; assert b["scope_binding_matched"] and b["freshness_window_matched"]; assert not b["scope_binding_authenticated"]; print("Both runnable examples PASS")'
+  binding-mutations:
+    if: ${{ !github.event.pull_request.draft }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: cf12bbf643b39f4d92b00b06c728c210d526eaab
+          persist-credentials: false
+      - name: Challenge separately selected scope and CLI gates
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -B - <<'PY'
+          from pathlib import Path
+          import ast, shutil, subprocess, sys, tempfile
+          package = Path("skills/authored/mcp-tool-surface-auditor")
+          source = (package / "scripts/audit.py").read_text(encoding="utf-8")
+          key = 'return (protocol, revision, context, scope["surface_tag"],\n            tuple(scope["observers"][stage] for stage in STAGES), as_of, age)'
+          dimensions = [
+              ("protocol", "protocol", 'None'),
+              ("revision", "revision", 'None'),
+              ("context", "context", 'None'),
+              ("surface", 'scope["surface_tag"]', 'None'),
+              ("observers", 'tuple(scope["observers"][stage] for stage in STAGES)', 'None'),
+              ("time", "as_of", 'None'),
+              ("age", "age", 'None'),
+          ]
+          mutants = [(f"ignore-{label}", key, key.replace(old, new, 1))
+                     for label, old, new in dimensions]
+          mutants += [
+              ("ignore-binding-compare", 'if pin is not None and (result["schema_version"] != 3 or binding_key(data) != pin):', 'if False:'),
+              ("ignore-scoped-downgrade", 'if args.require_scoped_parity and result["schema_version"] != 3:', 'if False:'),
+              ("ignore-binding-implied-parity", 'or pin is not None) and result', ') and result'),
+              ("raw-time-compare", key, key.replace("as_of", 'scope["as_of"]')),
+              ("accept-boolean-binding-schema", 'type(data["schema_version"]) is int and data["schema_version"] == 1', 'data["schema_version"] == 1'),
+              ("ignore-age-type", 'type(age) is int and 1 <= age <= 86400', '1 <= age <= 86400'),
+              ("false-authentication", '"scope_binding_authenticated": False', '"scope_binding_authenticated": True'),
+          ]
+          with tempfile.TemporaryDirectory() as td:
+              root = Path(td) / "package"
+              shutil.copytree(package, root)
+              script = root / "scripts/audit.py"
+              def suite():
+                  return subprocess.run([sys.executable, "-B", "-m", "unittest", "discover",
+                                         "-s", str(root / "tests"), "-p", "test_*.py", "-v"],
+                                        capture_output=True, text=True, timeout=45)
+              baseline = suite()
+              assert baseline.returncode == 0, baseline.stderr
+              assert "Ran 104 tests" in baseline.stderr, baseline.stderr
+              print("Baseline: 104 tests PASS", flush=True)
+              survivors = []
+              for label, old, new in mutants:
+                  assert source.count(old) == 1 and old != new, f"Mutation anchor drift: {label}"
+                  changed = source.replace(old, new, 1)
+                  ast.parse(changed)
+                  script.write_text(changed, encoding="utf-8")
+                  run = suite()
+                  failures = [x for x in run.stderr.splitlines() if x.startswith(("FAIL: ", "ERROR: "))]
+                  assert "Ran 104 tests" in run.stderr, f"Invalid mutation execution: {label}\n{run.stderr}"
+                  if run.returncode and failures:
+                      print(f"KILLED {label}: {failures[0]}", flush=True)
+                  else:
+                      survivors.append(label)
+                      print(f"SURVIVED {label}", flush=True)
+              script.write_text(source, encoding="utf-8")
+              print(f"Mutation result: {len(mutants)-len(survivors)}/{len(mutants)} killed; survivors={survivors}", flush=True)
+              assert not survivors, survivors
+          PY
