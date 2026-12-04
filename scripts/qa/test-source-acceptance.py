@@ -93,6 +93,7 @@ class SourceTests(unittest.TestCase):
             "repository-delivery-assessor": (9, 13, 2),
             "release-evidence-reconciler": (8, 13, 2),
             "pr-integration-surgeon": (7, 14, 2),
+            "operational-resilience-and-recovery-feasibility": (9, 28, 2),
             "federated-source-catalog": (8, 14, 0),
             "reference-integrity-auditor": (7, 14, 2),
             "technology-change-intelligence": (11, 15, 0),

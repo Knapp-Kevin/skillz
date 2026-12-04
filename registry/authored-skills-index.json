@@ -1506,6 +1506,35 @@
       ],
       "capability_mapping_ref": "docs/reviews/2026-12-03-technical-competency-calibration-v110-admission.md",
       "review_note": "Independent exact v1.1.0 ACCEPT_SCOPE for stable portable reference only: https://github.com/Knapp-Kevin/skillz/issues/1094#issuecomment-7394728303. 12/12 static/schema tests; fresh checker 10/10 assessed ready, 2 unassessed. LOW-1 illustration wording retained: required permission explicitly preserved, no authority inference. Four matched fictional profiles 536 to 191 words (64.4% fewer), 3607 to 1464 bytes (59.4% fewer); no measured token savings or native behavior. No numeric rubric promotion."
+    },
+    {
+      "id": "operational-resilience-and-recovery-feasibility",
+      "display_name": "Operational Resilience and Recovery Feasibility",
+      "source_class": "first-party-authored",
+      "origin_issue": "https://github.com/Knapp-Kevin/skillz/issues/1067",
+      "package_path": "skills/authored/operational-resilience-and-recovery-feasibility",
+      "entrypoint": "skills/authored/operational-resilience-and-recovery-feasibility/SKILL.md",
+      "source_repository": "https://github.com/Knapp-Kevin/skillz",
+      "license_spdx": "MIT",
+      "license_file": "skills/authored/operational-resilience-and-recovery-feasibility/LICENSE",
+      "license_inheritance": "Original Skillz content only; independent originality review pending.",
+      "copyright_holder": "Kevin Knapp",
+      "provenance_path": "registry/skills/local-skills/operational-resilience-and-recovery-feasibility.yaml",
+      "verification_path": "registry/verification/local-skills/operational-resilience-and-recovery-feasibility.yaml",
+      "skill_blob_sha": "873e07a6d0a2854feef60342ae411c0f44ae9a65",
+      "package_tree_sha": "04438e0f79b2772aaf48ef2c835bdeb0218f48ae",
+      "package_file_count": 9,
+      "review_status": "needs-re-review",
+      "review_score": "NOT_ASSESSED_UPDATED_SOURCE",
+      "behavioral_validation": "not-run",
+      "host_authority": "read-only",
+      "publication_status": "reference-only-not-production-qualified",
+      "rights_note": "Original development candidate; independent originality review pending.",
+      "package_version": "0.2.0",
+      "capability_paths": [
+        "business/risk"
+      ],
+      "review_note": "Individual v0.2.0 development candidate; nine author-side source counterexamples remediated; 35 portable / 28 source-contract planned cases. Helper and test blobs preserved; exact successor qualification and independent review pending."
     }
   ]
 }

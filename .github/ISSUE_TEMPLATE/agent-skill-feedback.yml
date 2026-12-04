@@ -47,6 +47,7 @@ body:
         - "offline-hyperv-qual-vm"
         - "personal-operations-control-board"
         - "pr-integration-surgeon"
+        - "operational-resilience-and-recovery-feasibility"
         - "privilege-exposure-mapper"
         - "professional-market-evidence-scout"
         - "recursive-refinement-trace"
