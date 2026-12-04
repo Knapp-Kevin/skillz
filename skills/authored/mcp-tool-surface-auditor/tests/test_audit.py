@@ -1225,5 +1225,43 @@ class ExternalBindingTests(unittest.TestCase):
         self.assertNotIn("EXPECTED_BINDING_MISMATCH", proc.stderr)
 
 
+
+class IndependentReviewRegressionTests(unittest.TestCase):
+    def test_unknown_capture_schema_four_is_rejected(self):
+        data = HostSchemaCoverageTests().schema2()
+        data["schema_version"] = 4
+        with self.assertRaisesRegex(audit.EvidenceHold, "unsupported bundle schema"):
+            audit.audit(data)
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "capture.json"
+            path.write_text(json.dumps(data), encoding="utf-8")
+            proc = subprocess.run([sys.executable, str(SCRIPT), "--input", str(path),
+                                   "--require-parity"], capture_output=True, text=True)
+            self.assertEqual(proc.returncode, 2, proc.stderr)
+            self.assertEqual(proc.stdout, "")
+            self.assertIn("CAPTURE_HOLD", proc.stderr)
+
+    def test_unknown_binding_schema_two_is_rejected(self):
+        data = ObservationScopeTests().scoped()
+        pin = ExternalBindingTests().binding(data)
+        pin["schema_version"] = 2
+        with self.assertRaisesRegex(audit.EvidenceHold, "unsupported expected binding schema"):
+            audit.expected_binding(pin)
+        proc = ExternalBindingTests().invoke(data, pin)
+        self.assertEqual(proc.returncode, 2, proc.stderr)
+        self.assertEqual(proc.stdout, "")
+        self.assertIn("CAPTURE_HOLD", proc.stderr)
+
+    def test_missing_page_timestamp_holds_at_api_boundary(self):
+        data = ObservationScopeTests().scoped()
+        del data["stages"]["mcp_list"]["pages"][0]["captured_at"]
+        with self.assertRaisesRegex(audit.EvidenceHold, "MCP page missing capture timestamp"):
+            audit.audit(data)
+        proc = ScopedParityCLITests().invoke(data, "--require-scoped-parity")
+        self.assertEqual(proc.returncode, 2, proc.stderr)
+        self.assertEqual(proc.stdout, "")
+        self.assertIn("CAPTURE_HOLD", proc.stderr)
+
+
 if __name__ == "__main__":
     unittest.main()

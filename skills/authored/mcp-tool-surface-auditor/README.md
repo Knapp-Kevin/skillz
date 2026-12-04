@@ -6,7 +6,7 @@ and one host's visible tools. Investigate differences without
 claiming the host or server caused them.
 
 This **standalone nine-file** first-party MIT skill includes an
-optional Python 3.9+ read-only offline script, 104 specified
+optional Python 3.9+ read-only offline script, 107 specified
 positive/negative tests and a completely fictional **18 upstream
 tools / 12 host-visible tools** case.
 
@@ -56,3 +56,7 @@ python3 scripts/audit.py --input examples/synthetic-scoped-mixed-coverage.json -
 ```
 
 The matching fictional binding still exits 3 because the example has an observed difference. Never copy untrusted capture values into an approved binding merely to pass.
+
+## v1.0.0 stable-reference candidate
+
+The three independent-review advisory gaps are covered by new regression methods for unknown capture and binding schema versions and missing page timestamps at the direct API boundary. The comparator and fictional fixtures are unchanged. Stable-reference qualification does not establish actual host behavior. On older Python versions, parsing very large integer literals can differ from newer interpreter defaults; do not treat the tested compatibility matrix as proof of identical acceptance of every adversarial numeric input.

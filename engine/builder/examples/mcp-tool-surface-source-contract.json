@@ -3,14 +3,14 @@
   "skill": "mcp-tool-surface-auditor",
   "source_blobs": {
     "LICENSE": "023abdb34298b27580d1d303084aca942050585e",
-    "README.md": "ba34cf9ae7324dc77ad550967a07cdca332c27b7",
-    "SKILL.md": "0502a67584c6482ebcaf4e2acce8bc9bff00a0eb",
-    "examples/acceptance.md": "268dc11216e4a6ee8b0919698395fe217368258b",
+    "README.md": "ed63c83f847125c8bf1018932689d0cdfeb04870",
+    "SKILL.md": "de2657b86ad500054bb2024ecb84c3fb00d698e9",
+    "examples/acceptance.md": "53ffa6f0518a4313a1778cf8344768a7a1da4d5e",
     "examples/synthetic-18-versus-12.json": "a537bd577494be640f151a8d6dde8ceeeedddc45",
     "examples/synthetic-expected-binding.json": "bb6fbc51500d173afc55df2796565453ccc32fb6",
     "examples/synthetic-scoped-mixed-coverage.json": "1bc6ebd026e14d08fa87bc39a0507e6d0fde7ffa",
     "scripts/audit.py": "e74eb68598f1025c828fca4ce59ce1770904ba8c",
-    "tests/test_audit.py": "fc7a29b34b805f957fe3becdfc52bc1e9043f4b9"
+    "tests/test_audit.py": "e64f96eb5646eb433f30aecc77bad887358c6195"
   },
   "cases": [
     {

@@ -74,3 +74,7 @@ Seven additional methods (96 total) test refusal of legacy structural parity und
 ## v0.7.0 external binding gate
 
 Eight additional methods (104 total) challenge exact matching, coherent substitution of seven binding dimensions, legacy/nonparity refusal, strict malformed binding, semantic offset equivalence and literal identity, preservation of malformed capture and schema debt, bounded loader reuse, and the runnable binding example. Preserve all 96 earlier methods. The binding is caller-selected, not authenticated. No host or transport is observed. Exact execution required.
+
+## v1.0.0 final-version regression additions
+
+Three methods add explicit unknown capture schema 4 rejection, unknown expected-binding schema 2 rejection, and missing page captured_at rejection with EvidenceHold at the direct audit API and CAPTURE_HOLD/exit 2 at the CLI. All 104 earlier methods remain. These target the three LOW advisory survivors from the independent v0.9.0 review. No comparator or fixture changes. Exact execution and independent final-delta review required.

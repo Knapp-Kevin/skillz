@@ -1200,8 +1200,8 @@
       "license_verified_at": "2026-11-22",
       "provenance_path": "registry/skills/local-skills/mcp-tool-surface-auditor.yaml",
       "verification_path": "registry/verification/local-skills/mcp-tool-surface-auditor.yaml",
-      "skill_blob_sha": "0502a67584c6482ebcaf4e2acce8bc9bff00a0eb",
-      "package_tree_sha": "633364638adfbef5f0e043db6b0a0cded7b75bad",
+      "skill_blob_sha": "de2657b86ad500054bb2024ecb84c3fb00d698e9",
+      "package_tree_sha": "080ec97a4325e98b3adf47cb5f6462455d5100cc",
       "package_file_count": 9,
       "review_status": "needs-re-review",
       "review_score": "NOT_ASSESSED_UPDATED_SOURCE",
@@ -1209,12 +1209,12 @@
       "host_authority": "read-only; optional offline comparison on sanitized caller-supplied file; live host capture requires separate authorization",
       "publication_status": "reference-only-not-production-qualified",
       "rights_note": "Original MIT skill; no private tool arguments, credentials, customer data or external source instructions copied. Source hashes are structural and do not authenticate actual host captures.",
-      "package_version": "0.9.0",
+      "package_version": "1.0.0",
       "capability_paths": [
         "agent-mcp-development/mcp-clients-servers",
         "agent-mcp-development/evaluation"
       ],
-      "review_note": "Mature v0.9.0 candidate: v0.7.0 exact 104/104 and five hosted gates PASS; Linux Python 3.9–3.14 each 104/104 and both demos; 14/14 binding mutations detected. Version metadata only in package; exact successor qualification and independent review pending. No real MCP transport or host was inspected. Native and comparative outcomes NOT_RUN."
+      "review_note": "Final v1.0.0 candidate: independent v0.9.0 ACCEPT_SCOPE #1097 comment 7418916578; three LOW advisory regression additions (107 methods specified), version and explanatory docs only. Comparator and fixtures unchanged. Exact successor qualification and independent final-delta review pending. No real MCP transport or host was inspected. Native and comparative outcomes NOT_RUN."
     },
     {
       "id": "pr-integration-surgeon",

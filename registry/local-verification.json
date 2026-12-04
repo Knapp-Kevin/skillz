@@ -1055,8 +1055,8 @@
       "skill_name": "mcp-tool-surface-auditor",
       "local_path": "skills/authored/mcp-tool-surface-auditor/SKILL.md",
       "fingerprint_algorithm": "git-blob-sha1",
-      "content_blob_sha": "0502a67584c6482ebcaf4e2acce8bc9bff00a0eb",
-      "complete_package_tree_sha": "633364638adfbef5f0e043db6b0a0cded7b75bad",
+      "content_blob_sha": "de2657b86ad500054bb2024ecb84c3fb00d698e9",
+      "complete_package_tree_sha": "080ec97a4325e98b3adf47cb5f6462455d5100cc",
       "verification_status": "unverified",
       "validation_status": "not-run",
       "rubric_score": "NOT_ASSESSED_UPDATED_SOURCE",
@@ -1083,7 +1083,7 @@
           "high"
         ]
       },
-      "notes": "Mature v0.9.0 candidate: v0.7.0 exact 104/104 and five hosted gates PASS; Linux Python 3.9–3.14 each 104/104 and both demos; 14/14 binding mutations detected. Version metadata only in package; exact successor qualification and independent review pending. No real MCP transport or host was inspected. Native and comparative outcomes NOT_RUN.",
+      "notes": "Final v1.0.0 candidate: independent v0.9.0 ACCEPT_SCOPE #1097 comment 7418916578; three LOW advisory regression additions (107 methods specified), version and explanatory docs only. Comparator and fixtures unchanged. Exact successor qualification and independent final-delta review pending. No real MCP transport or host was inspected. Native and comparative outcomes NOT_RUN.",
       "reviewed_at": "2026-12-03"
     }
   ],
