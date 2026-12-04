@@ -1098,5 +1098,132 @@ class ScopedParityCLITests(unittest.TestCase):
         self.assertEqual(self.invoke(data, "--require-scoped-parity").returncode, 3)
 
 
+
+class ExternalBindingTests(unittest.TestCase):
+    def binding(self, data):
+        return {"schema_version": 1, **{key: copy.deepcopy(data[key])
+                for key in ("protocol_revision", "source_revision", "context_tag",
+                            "expected_scope")}}
+
+    def invoke(self, data, binding, *flags):
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "capture.json"
+            pin = Path(temp) / "binding.json"
+            path.write_text(json.dumps(data), encoding="utf-8")
+            pin.write_text(json.dumps(binding), encoding="utf-8")
+            return subprocess.run([sys.executable, str(SCRIPT), "--input", str(path),
+                                   "--expected-binding", str(pin), *flags],
+                                  capture_output=True, text=True)
+
+    def test_external_binding_accepts_exact_structural_parity(self):
+        data = ObservationScopeTests().scoped()
+        proc = self.invoke(data, self.binding(data))
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        self.assertEqual(json.loads(proc.stdout), audit.audit(data))
+
+    def test_coherent_capture_substitution_cannot_pass_external_binding(self):
+        for field in ("surface_tag", "observer_tag", "source_revision",
+                      "context_tag", "protocol_revision", "as_of", "max_age_seconds"):
+            with self.subTest(field=field):
+                data = ObservationScopeTests().scoped()
+                pin = self.binding(data)
+                if field == "surface_tag":
+                    data["expected_scope"][field] = "other-surface"
+                    for stage in data["stages"].values():
+                        stage[field] = "other-surface"
+                elif field == "observer_tag":
+                    data["expected_scope"]["observers"]["host_visible"] = "other-host"
+                    data["stages"]["host_visible"][field] = "other-host"
+                elif field in ("source_revision", "context_tag"):
+                    data[field] = "other-label"
+                    for stage in data["stages"].values():
+                        stage[field] = "other-label"
+                elif field == "protocol_revision":
+                    data[field] = "2025-11-25"
+                elif field == "as_of":
+                    data["expected_scope"][field] = "2026-11-22T20:00:01Z"
+                else:
+                    data["expected_scope"][field] = 301
+                self.assertEqual(audit.audit(data)["status"], "OBSERVED_PARITY")
+                proc = self.invoke(data, pin)
+                self.assertEqual(proc.returncode, 3, proc.stderr)
+                self.assertIn("EXPECTED_BINDING_MISMATCH", proc.stderr)
+                self.assertNotIn("other-", proc.stderr)
+                self.assertEqual(json.loads(proc.stdout), audit.audit(data))
+
+    def test_external_binding_refuses_legacy_and_nonparity(self):
+        data = ObservationScopeTests().scoped()
+        pin = self.binding(data)
+        for legacy in (sample(), HostSchemaCoverageTests().schema2()):
+            proc = self.invoke(legacy, pin)
+            self.assertEqual(proc.returncode, 3, proc.stderr)
+            self.assertIn("EXPECTED_BINDING_MISMATCH", proc.stderr)
+        data["stages"]["host_visible"]["tools"].pop()
+        self.assertEqual(self.invoke(data, pin).returncode, 3)
+
+    def test_binding_shape_is_closed_and_strict(self):
+        data = ObservationScopeTests().scoped()
+        for change in ("extra", "missing", "boolean", "age", "timestamp", "observer"):
+            pin = self.binding(data)
+            if change == "extra":
+                pin["authority"] = True
+            elif change == "missing":
+                del pin["context_tag"]
+            elif change == "boolean":
+                pin["schema_version"] = True
+            elif change == "age":
+                pin["expected_scope"]["max_age_seconds"] = True
+            elif change == "timestamp":
+                pin["expected_scope"]["as_of"] = "not-a-time"
+            else:
+                pin["expected_scope"]["observers"]["host_visible"] = []
+            proc = self.invoke(data, pin)
+            self.assertEqual(proc.returncode, 2, (change, proc.stderr))
+            self.assertEqual(proc.stdout, "")
+            self.assertIn("CAPTURE_HOLD", proc.stderr)
+
+    def test_binding_time_is_semantic_but_identity_is_literal(self):
+        data = ObservationScopeTests().scoped()
+        pin = self.binding(data)
+        pin["expected_scope"]["as_of"] = "2026-11-22T15:00:00-05:00"
+        self.assertEqual(self.invoke(data, pin).returncode, 0)
+        pin["expected_scope"]["surface_tag"] = "Fictional-surface"
+        self.assertEqual(self.invoke(data, pin).returncode, 3)
+
+    def test_binding_does_not_override_parity_or_malformed_capture(self):
+        data = ObservationScopeTests().scoped()
+        pin = self.binding(data)
+        HostSchemaCoverageTests().hide(data)
+        self.assertEqual(self.invoke(data, pin, "--require-parity").returncode, 3)
+        del data["expected_scope"]
+        proc = self.invoke(data, pin)
+        self.assertEqual(proc.returncode, 2, proc.stderr)
+        self.assertEqual(proc.stdout, "")
+
+    def test_binding_file_uses_same_safe_loader(self):
+        data = ObservationScopeTests().scoped()
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "capture.json"
+            pin = Path(temp) / "binding.json"
+            path.write_text(json.dumps(data), encoding="utf-8")
+            pin.write_bytes(b" " * (audit.MAX_BYTES + 1))
+            for candidate in (pin, Path(temp) / "missing.json", path):
+                proc = subprocess.run([sys.executable, str(SCRIPT), "--input", str(path),
+                                       "--expected-binding", str(candidate)],
+                                      capture_output=True, text=True)
+                self.assertEqual(proc.returncode, 2, proc.stderr)
+                self.assertEqual(proc.stdout, "")
+
+    def test_packaged_binding_matches_fictional_example(self):
+        path = ROOT / "examples" / "synthetic-scoped-mixed-coverage.json"
+        pin = ROOT / "examples" / "synthetic-expected-binding.json"
+        proc = subprocess.run([sys.executable, str(SCRIPT), "--input", str(path),
+                               "--expected-binding", str(pin)],
+                              capture_output=True, text=True)
+        self.assertEqual(proc.returncode, 3, proc.stderr)
+        self.assertEqual(json.loads(proc.stdout)["status"], "OBSERVED_DIFFERENCE")
+        self.assertNotIn("EXPECTED_BINDING_MISMATCH", proc.stderr)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "protocol_revision": "2026-07-28",
+  "source_revision": "synthetic-rev-one",
+  "context_tag": "fictional-principal-one",
+  "expected_scope": {
+    "surface_tag": "fictional-surface",
+    "observers": {
+      "backend_registry": "registry-one",
+      "mcp_list": "transport-one",
+      "host_visible": "host-one"
+    },
+    "as_of": "2026-11-22T20:00:00Z",
+    "max_age_seconds": 300
+  }
+}
