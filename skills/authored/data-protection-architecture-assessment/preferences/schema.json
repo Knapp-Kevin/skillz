@@ -19,7 +19,7 @@
       "const": "data-protection-architecture-assessment"
     },
     "base_skill_version": {
-      "const": "0.3.0"
+      "const": "0.4.0"
     },
     "base_package_tree_sha1": {
       "type": "string",

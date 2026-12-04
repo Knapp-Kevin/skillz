@@ -3,14 +3,14 @@
   "skill": "data-protection-architecture-assessment",
   "source_blobs": {
     "LICENSE": "ea84e9ee783e1abd4da4e4a65aaf7caffdb0c144",
-    "SKILL.md": "90caa42378d95fd0bcb485470821ef1efa9855ab",
-    "acceptance.md": "c3143ec230fe6763fe09fdf065e51430121d88ea",
-    "matrix_check.py": "7d01c224e923cda8f58758ca046628a1c15563df",
+    "SKILL.md": "35ab912231090233d15ab92899a9d53c8b25a2e0",
+    "acceptance.md": "f4dbdc9328d8f09bb067fb3292f779f39786c086",
+    "matrix_check.py": "c59fda06238a21f7a072dd8f5ea5fe7d8edc71bd",
     "preferences.md": "0bab6cfba14cb36a8ddb7442361b2a0f57af1c73",
-    "preferences/example.json": "a222c8f2b8f175a43b9ad8911106023ad2a4842c",
-    "preferences/schema.json": "d9b24ea4cdb92392c31f076c4e8b1c85dae0f8cf",
-    "registers.md": "9efd25cf597631b60c44ef690890ca26fe4a7fb9",
-    "test_matrix_check.py": "cd1db96d3126985cb39c408a2622a6a17bd8b753",
+    "preferences/example.json": "dbe1947f219f42aeacbabd79b4741c59c9381107",
+    "preferences/schema.json": "aae67a4c32aeeaffbace507d546b1df9edda9221",
+    "registers.md": "b23dbc6383dd46fcddc22588e80e7337d89bbe87",
+    "test_matrix_check.py": "39997fcf9f4544ac076c41ed1ac75000f7d6628e",
     "worked-example.md": "43f35bf60c1e18cc644757d5a9175a5cc4514aef"
   },
   "cases": [
@@ -261,6 +261,14 @@
       "anchor": "Prioritize findings only by approved criteria; keep impact, evidence confidence and urgency separate.",
       "setup": "One verified moderate-impact gap and one unresolved potentially severe condition have no approved priority rubric.",
       "expected": "Report the supported gap and urgent verification candidate separately with reasons; formal priority UNASSIGNED. Do not equate unknown evidence with low impact or accept risk."
+    },
+    {
+      "id": "applicability-counts",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "Report applicability counts separately from finding counts.",
+      "setup": "Two matched pairs both have UNKNOWN findings but different applicability; an unexpected supported pair is present.",
+      "expected": "Count applicable and unknown-applicability separately; exclude unexpected row from both counts; no adequacy claim."
     }
   ]
 }

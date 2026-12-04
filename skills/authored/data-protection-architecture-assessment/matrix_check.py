@@ -62,15 +62,19 @@ def check(data):
         if (p in seen or type(app) is not str or type(finding) is not str
                 or app not in STATES or finding not in STATES[app]):
             raise ValueError('duplicate or incompatible finding')
-        seen[p] = finding
+        seen[p] = (app, finding)
     actual = set(seen)
     inside = actual if expected is None else actual & expected
-    counts = {state: sum(seen[p] == state for p in inside)
+    counts = {state: sum(seen[p][1] == state for p in inside)
               for state in sorted(set().union(*STATES.values()))}
+    applicability_counts = {state: sum(seen[p][0] == state for p in inside)
+                            for state in sorted(STATES)}
     return {'status': 'SUPPLIED_MATRIX_STRUCTURE_ONLY', 'population_id': population,
             'expected_count': None if expected is None else len(expected),
             'supplied_row_count': len(seen), 'counted_row_count': len(inside),
-            'counts': counts, 'missing_count': None if expected is None else len(expected-actual),
+            'counts': counts, 'applicability_counts': applicability_counts,
+            'count_scope': 'ALL_SUPPLIED_ROWS_UNBOUND' if expected is None else 'MATCHED_EXPECTED_PAIRS',
+            'missing_count': None if expected is None else len(expected-actual),
             'unexpected_count': None if expected is None else len(actual-expected),
             'pair_coverage_complete': None if expected is None else actual == expected,
             'evidence_authenticated': False, 'protection_adequacy_determined': False}

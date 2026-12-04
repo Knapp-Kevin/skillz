@@ -60,6 +60,49 @@ class MatrixCases(unittest.TestCase):
             self.assertEqual(sum(r['counts'].values()), len(e&f))
             self.assertEqual(r['pair_coverage_complete'], e==f)
 
+    def test_applicability_counts_are_not_finding_counts(self):
+        a, b, c, d, e = (['K1', x] for x in 'ABCDE')
+        findings = [row(a), row(b, 'UNKNOWN'), row(c, 'NOT_APPLICABLE', 'NOT_APPLICABLE'),
+                    row(d, finding='SUPPORTED_FOR_SCOPE')]
+        r = check(data([a,b,c,e], findings))
+        self.assertEqual(r['count_scope'], 'MATCHED_EXPECTED_PAIRS')
+        self.assertEqual(r['applicability_counts'], {'APPLICABLE': 1, 'UNKNOWN': 1, 'NOT_APPLICABLE': 1})
+        self.assertEqual(r['counts'], {'UNKNOWN': 2, 'NOT_APPLICABLE': 1,
+                                       'GAP_SUPPORTED': 0, 'SUPPORTED_FOR_SCOPE': 0})
+        self.assertEqual((r['missing_count'], r['unexpected_count']), (1,1))
+        self.assertEqual(sum(r['applicability_counts'].values()), r['counted_row_count'])
+        self.assertFalse(r['protection_adequacy_determined'])
+        unbound = check(data(None, findings))
+        self.assertEqual(unbound['count_scope'], 'ALL_SUPPLIED_ROWS_UNBOUND')
+        self.assertEqual(unbound['applicability_counts']['APPLICABLE'], 2)
+        self.assertEqual(unbound['counts']['SUPPORTED_FOR_SCOPE'], 1)
+        self.assertIsNone(unbound['pair_coverage_complete'])
+        self.assertIsNone(unbound['missing_count'])
+        empty = check(data([], findings))
+        self.assertEqual(empty['count_scope'], 'MATCHED_EXPECTED_PAIRS')
+        self.assertEqual(sum(empty['applicability_counts'].values()), 0)
+        self.assertEqual(empty['unexpected_count'], 4)
+
+    def test_all_declared_state_combinations(self):
+        allowed = {('APPLICABLE', 'SUPPORTED_FOR_SCOPE'), ('APPLICABLE', 'GAP_SUPPORTED'),
+                   ('APPLICABLE', 'UNKNOWN'), ('UNKNOWN', 'UNKNOWN'),
+                   ('NOT_APPLICABLE', 'NOT_APPLICABLE')}
+        a = ['K1', 'A']
+        for app in ('APPLICABLE', 'UNKNOWN', 'NOT_APPLICABLE'):
+            for finding in ('SUPPORTED_FOR_SCOPE', 'GAP_SUPPORTED', 'UNKNOWN', 'NOT_APPLICABLE'):
+                with self.subTest(app=app, finding=finding):
+                    if (app, finding) not in allowed:
+                        with self.assertRaises(ValueError):
+                            check(data([a], [row(a, app, finding)]))
+                    else:
+                        r = check(data([a], [row(a, app, finding)]))
+                        self.assertEqual(r['applicability_counts'][app], 1)
+                        self.assertEqual(r['counts'][finding], 1)
+                        self.assertEqual(sum(r['applicability_counts'].values()), 1)
+                        self.assertEqual(sum(r['counts'].values()), 1)
+                        self.assertTrue(r['pair_coverage_complete'])
+                        self.assertFalse(r['protection_adequacy_determined'])
+
     def test_preference_version_binding(self):
         package = Path(__file__).parent
         frontmatter = (package / 'SKILL.md').read_text(encoding='utf-8').split('---', 2)[1]

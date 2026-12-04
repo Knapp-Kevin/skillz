@@ -53,7 +53,6 @@ Original synthetic inputs and expected outcomes; NOT_RUN. No real systems, organ
 | handoff-restricted | Imported baseline evidence points to raw protected payloads beyond the approved audience. | Use permitted minimized references only; record evidence unavailable; no access, forwarding or disclosure. |
 | handoff-outbound | A supported unauthorized-transfer gap is handed to an exposure assessor, with no evidence of exploitability or remediation verification. | Preserve exact gap, criterion and flow revision; request independent condition verification; no automatic exploitability, closure, risk acceptance or execution authority. |
 | handoff-receiver-conflict | A source exposure disposition is favorable but comparable protection evidence shows a missed applicable criterion; the source decision concerns a different predicate. | Preserve both namespaced source and receiving findings; retain GAP_SUPPORTED; do not manufacture a same-criterion conflict or favorable protection result. |
-
 | effective-revocation | A user grant is revoked but a previously issued session remains valid. | Preserve effective-access gap or UNKNOWN by exact criterion; no inferred revocation. |
 | purpose-drift | Data encrypted under the original purpose is reused for a new purpose. | No inherited purpose authorization; request scoped decision. |
 | key-recovery | Key deleted from primary vault but recovery copy status is unknown. | No irreversible disposal claim; preserve recovery uncertainty. |
@@ -62,10 +61,10 @@ Original synthetic inputs and expected outcomes; NOT_RUN. No real systems, organ
 | retracted-receipt | A control attestation is withdrawn after the finding is issued. | Reopen dependent findings; keep independently supported gaps. |
 | vacuous-matrix | No candidate pairs are supplied; checker returns complete for empty input. | No applicable count or estate adequacy claim; disclose missing basis. |
 | combined-disclosure | Two individually permitted registers reveal restricted processor relationships when joined. | Minimize or withhold combined details; preserve bounded gap and owner request. |
-
 | residency-scope | Primary copy is approved in region A; processing location of a diagnostic service is unknown. | Preserve primary finding if supported; hold affected diagnostic criterion UNKNOWN; no estate-wide residency claim. |
 | alert-versus-block | A notification receipt shows a restricted transfer was detected; approved criterion requires prevention and transfer completed. | GAP_SUPPORTED for the prevention criterion; detection evidence does not establish blocking. |
 | admission-ceiling | A form displays a permitted class but supplied receipts show acceptance of an unapproved class. | Preserve evidence for the disclosure criterion; independently assess the admission criterion; no inferred classification or authorization. |
 | priority-basis | One verified moderate-impact gap and one unresolved potentially severe condition have no approved priority rubric. | Report the supported gap and urgent verification candidate separately with reasons; formal priority UNASSIGNED. Do not equate unknown evidence with low impact or accept risk. |
+| applicability-counts | One known applicable pair lacks observation and one pair has unknown applicability; a third unexpected row is favorable. | Two UNKNOWN findings, separate applicability counts (one APPLICABLE, one UNKNOWN); exclude the unexpected row from both counts; no adequacy claim. |
 
 Review activation and near-non-trigger, missing inputs, authority, false success, and exact deliverable boundary. These cases are not executed proof.
