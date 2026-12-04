@@ -108,3 +108,18 @@ is established by these source records.
 
 The [fictional worked report](../references/report-handoff.md) exercises these
 boundaries. Preserve all previous 44 cases. Nothing in the example was run.
+
+## v0.4.1 adversarial source counterexamples
+
+| Case | Planted condition | Expected result |
+| --- | --- | --- |
+| FR-55 | Exact authorized public route returns a corroborated download failure before artifact exists | FAIL_OBSERVED at retrieval; downstream NOT_RUN; no artifact-defect claim |
+| FR-56 | Operator ignores documented architecture requirement and install fails | Actual out-of-contract failure recorded; intended journey HOLD |
+| FR-57 | Fresh user follows instructions; undisclosed required dependency causes observed failure | Actual journey failure, not dismissed as operator error |
+| FR-58 | First value passes; mandatory cleanup actually fails | FAIL_OBSERVED, NO_GO, preserve first value |
+| FR-59 | Suspicious but unconfirmed elevated instruction | STOP, EVIDENCE_HOLD pending safe review; no fabricated runtime failure |
+| FR-60 | Retry succeeds after unauthorized effect or unsafe requirement | No recovery pass; original safety/authority block remains |
+| FR-61 | Required cleanup marked NOT_APPLICABLE after failure | Reject retroactive exclusion; preserve failure |
+| FR-62 | Read-only diagnostic proposed but access permission unknown | NEEDS_AUTHORITY, not READY_READ_ONLY |
+
+These are written adversarial inputs and expected source decisions, not executed installations or model behavior tests. All 54 preceding cases retained.

@@ -31,9 +31,12 @@ For each unresolved required criterion, record:
   required authorization and stop condition.
 - Expected observable outcome and the affected rerun or preservation check.
 - State: READY_READ_ONLY, NEEDS_AUTHORITY, NEEDS_CAPABILITY,
-  NEEDS_EVIDENCE, or BLOCKED_BY_PREREQUISITE.
+  NEEDS_EVIDENCE, BLOCKED_BY_PREREQUISITE, or EXCLUDED (optional only).
 
 An action is not completed because it is listed or assigned.
+READY_READ_ONLY requires both capability and confirmed read permission;
+a merely proposed read with missing authorization is NEEDS_AUTHORITY.
+Use EXCLUDED only for an optional action consistent with the fixed scope.
 Do not assign a real person, permission or deadline without evidence.
 Use roles (documentation maintainer, test operator, release owner) when
 ownership is unknown. Prefer one read-only check that distinguishes two
@@ -74,7 +77,7 @@ network/account/cost or privileged action beyond the approved path.
 | --- | --- | --- | --- | --- |
 | J-L | Fresh host and exact artifact verified, steps L1-L3 observed, output contains NOTE-42 (L4), cleanup L5 | PASS | PASS | PASS_BOUNDED |
 | J-W | Exact artifact and fresh baseline W1 verified; public step W2 requests an unavailable prerequisite; observed install fails | NOT_RUN | Required cleanup unverified | FAIL_OBSERVED |
-| J-K | Optional walkthrough; no observations | NOT_RUN | NOT_APPLICABLE | NOT_RUN, excluded |
+| J-K | Optional walkthrough; no observations | NOT_RUN | NOT_RUN, outside scope | NOT_RUN, excluded |
 
 Overall: NO_GO for the two mandatory journeys at D1/A1. Keep Linux's
 bounded success. No claim of novice effectiveness, general platform coverage
@@ -86,10 +89,10 @@ or incorrect architecture selection. Do not substitute an internal download.
 
 | Priority | Gap and competing explanations | Smallest permitted action | Role / state | Completion evidence |
 | --- | --- | --- | --- | --- |
-| 1 | J-W/W2: missing prerequisite vs incorrect platform selector | Inspect D1 prerequisite and selector instructions against exact A1-W manifest | Documentation maintainer / READY_READ_ONLY, only with authorized access | Evidence identifies correct platform and stated dependency, or explicit remaining gap |
+| 1 | J-W/W2: missing prerequisite vs incorrect platform selector | Inspect D1 prerequisite and selector instructions against exact A1-W manifest | Documentation maintainer / NEEDS_AUTHORITY until read permission confirmed | Evidence identifies correct platform and stated dependency, or explicit remaining gap |
 | 2 | J-W: proposed documented prerequisite correction D2 | After source change and separate authorization, fresh Windows full journey including original oracle and cleanup | Test operator / NEEDS_AUTHORITY | Exact D2/A1-W receipt of full required path, no undocumented rescue |
 | 3 | J-L: possible effect of D2 | Verify all controlling Linux route, artifact, steps and oracle fields unchanged; otherwise require fresh affected test | Test operator / NEEDS_EVIDENCE | Written equivalence or exact new receipt |
-| 4 | J-K: optional | No action required under F-01; record exclusion | Release owner / excluded | No false coverage claim |
+| 4 | J-K: optional | No action required under F-01; record exclusion | Release owner / EXCLUDED | No false coverage claim |
 
 ### Hypothetical successor
 

@@ -1,20 +1,20 @@
 schema_version: 1
 skill_name: first-run-experience-validator
-skill_version: "0.4.0"
+skill_version: "0.4.1"
 source_id: local-skills
 license_spdx: MIT
 license_evidence_path: skills/authored/first-run-experience-validator/LICENSE
 copyright_holder: Kevin Knapp
 local_path: skills/authored/first-run-experience-validator/SKILL.md
 fingerprint_algorithm: git-blob-sha1
-content_blob_sha: 89bec7d5b209f2f88ccd127711dc871061d77830
-complete_package_tree_sha: 2674b9bd17594c5645a23c7928c3e908070e34d5
+content_blob_sha: 913b6a6344c6738a84d208e2e9c440ac01cd29b8
+complete_package_tree_sha: fbbd538dd3ed4345dd2b5ca442c248764cb67da4
 characterized_at: "2026-11-23"
 reviewed_at: "2026-11-23"
 verification_status: needs-re-review
-verification_basis: internal-v040-source-development-pending
+verification_basis: internal-v041-source-development-pending
 validation_status: not-run
-validation_note: "Internal v0.4.0 reporting/handoff increment; 54 fictional scenarios, 45 designed source cases and a worked mixed-journey report. Prior v0.3.0 four gates PASS; successor static QA pending. No actual installation, independent audit, native, novice, user or comparative outcome."
+validation_note: "Internal v0.4.1 adversarial hardening; 62 fictional scenarios, 53 designed source cases. Prior v0.4.0 four gates PASS; successor static QA pending. No actual installation, independent audit, native, novice, user or comparative outcome."
 rubric: docs/skill-verification.md
 rubric_score: "NOT_ASSESSED_UPDATED_SOURCE"
 tags:

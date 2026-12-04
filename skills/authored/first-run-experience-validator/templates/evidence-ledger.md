@@ -23,7 +23,9 @@ as `UNKNOWN` / `NOT_RUN`; never infer a pass from an empty cell.
 | Actual first-value output and corroborated oracle receipt | |
 | Identity: claim/inspected/corroborated; installed identity receipt | |
 | Independent baseline and actor evidence | |
-| Required recovery/cleanup state and receipt | |
+| Required recovery/cleanup state and receipt; observed failure vs unknown vs outside scope | |
+| Failing-boundary identity, baseline admissibility and downstream NOT_RUN steps | |
+| Invalid attempt or allowed recovery; actual state changes and policy receipt | |
 | Criterion disposition: SATISFIED/CONTRADICTED/UNKNOWN/NOT_APPLICABLE + evidence | |
 | Conflicting/stale/claimed receipt and resolution status | |
 | Undocumented intervention or state change | |

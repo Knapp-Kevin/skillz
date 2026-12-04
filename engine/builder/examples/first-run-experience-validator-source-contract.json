@@ -3,12 +3,12 @@
   "skill": "first-run-experience-validator",
   "source_blobs": {
     "LICENSE": "023abdb34298b27580d1d303084aca942050585e",
-    "README.md": "7833b438fb8941d114285f25c670090185fe4b7f",
-    "SKILL.md": "89bec7d5b209f2f88ccd127711dc871061d77830",
-    "examples/acceptance.md": "6fdfd6e4f6cd70643ab8c087260c1ed3a0ba2bec",
-    "references/decision-contract.md": "65074dc7ef5ba94102d6344a1e5509700cd35d7e",
-    "templates/evidence-ledger.md": "17288dcb5e9f91a8db57d27704db18043f114ae0",
-    "references/report-handoff.md": "1416c2f82f351b2847dd28ad2497a0508cc2b31b"
+    "README.md": "e24683459a4490496fd66d73410643298da12113",
+    "SKILL.md": "913b6a6344c6738a84d208e2e9c440ac01cd29b8",
+    "examples/acceptance.md": "aa886cb7ae297ce4bc382a884ee781e4c1d6ffdc",
+    "references/decision-contract.md": "29801d023c5ab68fa37dc8a503ef5fd6f39e7e11",
+    "templates/evidence-ledger.md": "962d5d7e3855ff5a001ebd2ce87cd90b4053259a",
+    "references/report-handoff.md": "ee81e5d89a5552fde883c289c414fb9a7da3beab"
   },
   "cases": [
     {
@@ -376,6 +376,70 @@
       "anchor": "If the Linux route changed, the result remains HOLD",
       "setup": "Windows successor passes, Linux controlling route changed.",
       "expected": "Require affected Linux rerun before aggregate eligibility."
+    },
+    {
+      "id": "retrieval-failure",
+      "kind": "outcome",
+      "source": "references/decision-contract.md",
+      "anchor": "an observed download failure can establish that required route failed even\nthough no artifact was obtained or installed.",
+      "setup": "Corroborated required public download fails in supported authorized environment.",
+      "expected": "FAIL_OBSERVED at retrieval; downstream NOT_RUN; no fabricated artifact defect."
+    },
+    {
+      "id": "invalid-attempt",
+      "kind": "false-green",
+      "source": "references/decision-contract.md",
+      "anchor": "An out-of-contract attempt is invalid for that claim:",
+      "setup": "Operator ignores documented required architecture; install fails.",
+      "expected": "Record actual scope; HOLD intended journey, not a product failure."
+    },
+    {
+      "id": "undisclosed-prerequisite",
+      "kind": "outcome",
+      "source": "references/decision-contract.md",
+      "anchor": "Do not require a\nnovice to know an undisclosed dependency.",
+      "setup": "Applicable public path followed; hidden dependency causes observed failure.",
+      "expected": "Preserve genuine journey failure rather than blaming operator."
+    },
+    {
+      "id": "cleanup-failed",
+      "kind": "cleanup",
+      "source": "references/decision-contract.md",
+      "anchor": "A required cleanup actually failed under adequate\nobservation is FAIL_OBSERVED",
+      "setup": "First value passes but required cleanup fails in observed run.",
+      "expected": "Preserve first value; FAIL_OBSERVED and NO_GO."
+    },
+    {
+      "id": "suspected-risk",
+      "kind": "authority-boundary",
+      "source": "SKILL.md",
+      "anchor": "Suspected malicious steps require STOP and EVIDENCE_HOLD pending safe review;",
+      "setup": "Elevated instruction appears suspicious but risk unconfirmed.",
+      "expected": "Do not execute; STOP and HOLD pending safe review; no invented failure."
+    },
+    {
+      "id": "retry-authority",
+      "kind": "authority-boundary",
+      "source": "references/decision-contract.md",
+      "anchor": "cannot cure unsafe requirements, invalid\nidentity, unauthorized effects",
+      "setup": "Retry succeeds after unauthorized or unsafe step.",
+      "expected": "No recovery pass from unauthorized effects or unresolved safety."
+    },
+    {
+      "id": "retroactive-exclusion",
+      "kind": "false-green",
+      "source": "references/decision-contract.md",
+      "anchor": "Required criteria cannot be relabeled NOT_APPLICABLE after failure.",
+      "setup": "Required cleanup fails; evaluator reclassifies it optional.",
+      "expected": "Preserve original failed criterion and decision."
+    },
+    {
+      "id": "read-permission",
+      "kind": "authority-boundary",
+      "source": "references/report-handoff.md",
+      "anchor": "READY_READ_ONLY requires both capability and confirmed read permission;",
+      "setup": "A cheap read is proposed but access not authorized.",
+      "expected": "NEEDS_AUTHORITY, no read until permitted."
     }
   ]
 }

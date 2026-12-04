@@ -59,13 +59,50 @@ validation was required, absent authority, host, evidence or identity is an
 aggregate EVIDENCE_HOLD. An unverified failure claim is not FAIL_OBSERVED.
 Never promote an old artifact, success banner or process launch to first value.
 
+### Stage-specific evidence and admissibility
+
+Establish enough identity and environmental evidence for the particular
+claim, not impossible downstream receipts. If the exact public entry route,
+doc revision, supported environment and authorized attempt are corroborated,
+an observed download failure can establish that required route failed even
+though no artifact was obtained or installed. Record downstream identity
+and steps NOT_RUN; do not claim the unavailable artifact itself is defective.
+A successful full journey still needs all required artifact/installed identity
+and outcome receipts. An unverified route or ambiguous transient response
+may leave the alleged failure UNKNOWN; preserve the observed response and
+seek the smallest discriminating read without asserting root cause.
+
+Check the actual attempt against the predeclared supported baseline, inputs,
+permissions and required prerequisites before attributing a failed step to
+the promised path. An out-of-contract attempt is invalid for that claim:
+record observed behavior at its actual scope and HOLD the intended journey.
+Distinguish a documented prerequisite omitted by the operator from a required
+prerequisite that the public instructions fail to disclose or obtain. The
+former is an invalid attempt; the latter can be a genuine journey failure
+when the applicable public path was actually followed. Do not require a
+novice to know an undisclosed dependency. An environmental failure caused by
+an independently established promised-path defect is not dismissed as invalid.
+
+An unauthorized action is STOP; do not use its apparent success to establish
+an authorized journey pass. A required cleanup actually failed under adequate
+observation is FAIL_OBSERVED, even after successful first value; missing
+cleanup evidence is HOLD instead. Explicitly out-of-scope cleanup remains
+NOT_RUN with known remaining effects, not an observed cleanup pass.
+Required criteria cannot be relabeled NOT_APPLICABLE after failure. An
+exclusion requires the fixed contract or an explicitly new decision scope;
+never rewrite the historical verdict.
+
 Preserve every attempt. A documented predeclared retry-tolerant journey may
 pass when all mandatory conditions, retry limits and final outcome match
 its contract. If first-attempt success was required, a successful
 retry cannot satisfy it. An unexpected rescue, undocumented dependency,
 changed command or oracle changes the path; bind a distinct contract and
 rerun the whole affected journey in a fresh supported state. Do not turn
-the original failure into a pass. Report documented alternatives separately
+the original failure into a pass. Retry tolerance applies only to explicitly
+allowed recoverable failures and cannot cure unsafe requirements, invalid
+identity, unauthorized effects or a mandatory criterion that remains failed.
+A retry receipt must identify what changed and whether that state change was
+permitted by the fixed retry policy. Report documented alternatives separately
 when their promises differ.
 
 ## 3. Aggregate only the declared scope
@@ -88,7 +125,9 @@ For the controlling revisions/attempts, apply:
 
 A new controlling revision can supersede a prior failure for a new decision
 only after adequate retest; keep the
-prior failure in the history. Verify unchanged controlling fields before
+prior failure in the history. An unvalidated new revision receives its own
+EVIDENCE_HOLD, not a transfer of the old observed failure or a new pass.
+The earlier NO_GO remains visible and cannot be claimed resolved. Verify unchanged controlling fields before
 reusing an unaffected receipt; unknown impact is not proof of equivalence.
 
 ## 4. Worked fictional records
