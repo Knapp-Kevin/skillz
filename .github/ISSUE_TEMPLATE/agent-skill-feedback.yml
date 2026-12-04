@@ -152,6 +152,7 @@ body:
         - "local-test-claim"
         - "host-observed-claim"
         - "not-tested"
+        - "exposure-and-remediation-evidence-assurance"
     validations:
       required: true
   - type: checkboxes

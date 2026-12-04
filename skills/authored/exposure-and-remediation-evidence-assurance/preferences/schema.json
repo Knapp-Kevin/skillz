@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "skill_id",
+    "base_skill_version",
+    "base_package_tree_sha1",
+    "scope",
+    "preferences"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "skill_id": {
+      "const": "exposure-and-remediation-evidence-assurance"
+    },
+    "base_skill_version": {
+      "const": "0.9.0"
+    },
+    "base_package_tree_sha1": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{40}$"
+    },
+    "scope": {
+      "enum": [
+        "user-local",
+        "organization-local"
+      ]
+    },
+    "preferences": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "presentation_style": {
+          "enum": [
+            "neutral",
+            "concise"
+          ]
+        }
+      }
+    }
+  }
+}

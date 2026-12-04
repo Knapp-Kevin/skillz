@@ -1508,6 +1508,35 @@
       "review_note": "Independent exact v1.2.0 ACCEPT_SCOPE for stable portable reference, source only: https://github.com/Knapp-Kevin/skillz/issues/1112#issuecomment-7422365995. F1–F4 resolved; 10/10 assessed hosts ready, 2 unassessed; six applicable independent test scripts passed, three hosted workflows passed. 32 A12 definitions and 33 source cases NOT_RUN as behavioral trials. Same-account contextual independence disclosed; owner gate and canonical delivery pending. No native, comparative, professional or PDF behavior claim or numeric rubric promotion. See docs/reviews/2026-12-04-technical-competency-calibration-v120-admission.md.",
       "previous_reviewed_skill_blob_sha": "7e8622920687393146a317bc28f2b00415b9a17c",
       "previous_reviewed_package_tree_sha": "9d3b55b476f9aad9635da4f114f9046b7a3fb7c6"
+    },
+    {
+      "id": "exposure-and-remediation-evidence-assurance",
+      "display_name": "Exposure and Remediation Evidence Assurance",
+      "source_class": "first-party-authored",
+      "origin_issue": "https://github.com/Knapp-Kevin/skillz/issues/1075",
+      "package_path": "skills/authored/exposure-and-remediation-evidence-assurance",
+      "entrypoint": "skills/authored/exposure-and-remediation-evidence-assurance/SKILL.md",
+      "source_repository": "https://github.com/Knapp-Kevin/skillz",
+      "license_spdx": "MIT",
+      "license_file": "skills/authored/exposure-and-remediation-evidence-assurance/LICENSE",
+      "license_inheritance": "Original Skillz content only; independent originality review pending.",
+      "copyright_holder": "Kevin Knapp",
+      "provenance_path": "registry/skills/local-skills/exposure-and-remediation-evidence-assurance.yaml",
+      "verification_path": "registry/verification/local-skills/exposure-and-remediation-evidence-assurance.yaml",
+      "skill_blob_sha": "e8aa097bb4c2573c2c42772b857a06df96f2ea42",
+      "package_tree_sha": "75c94c27859a25d7a10d973147b261d2e38e595e",
+      "package_file_count": 9,
+      "review_status": "needs-re-review",
+      "review_score": "NOT_ASSESSED_UPDATED_SOURCE",
+      "behavioral_validation": "not-run",
+      "host_authority": "read-only",
+      "publication_status": "reference-only-not-production-qualified",
+      "rights_note": "Original development candidate; independent originality review pending.",
+      "package_version": "0.9.0",
+      "capability_paths": [
+        "business/risk"
+      ],
+      "review_note": "Mature author candidate; 76 portable and 38 source-bound planned cases; exact successor qualification and independent G4 pending."
     }
   ]
 }
