@@ -28,3 +28,110 @@ jobs:
           node docs/workbench/test.js
           node --check scripts/qa/test-workbench-browser.cjs
           node scripts/qa/test-workbench-browser.cjs
+
+  public-readback:
+    if: ${{ !github.event.pull_request.draft }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 8498f81705742b3db34777dbb46fc26f4a48106e
+          persist-credentials: false
+      - name: Read anonymous deployed Pages bytes
+        shell: bash
+        run: |
+          set -euo pipefail
+          base=https://knapp-kevin.github.io/skillz
+          dest="$(mktemp -d)"
+          trap 'rm -rf "$dest"' EXIT
+          mkdir -p "$dest/docs/workbench" "$dest/scripts/qa"
+          fetch() {
+            local url="$1" out="$2" expected="$3" actual
+            actual="$(curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --connect-timeout 10 --max-time 30 --output "$out" --write-out '%{http_code} %{url_effective}' "$url")"
+            printf '%s\n' "$actual"
+            test "$actual" = "200 $url"
+            cmp "$expected" "$out"
+            printf 'Verified served bytes: %s %s\n' "$(git hash-object "$out")" "$url"
+          }
+          fetch "$base/" "$dest/index.html" index.html
+          fetch "$base/docs/" "$dest/docs/index.html" docs/index.html
+          fetch "$base/docs/workbench/" "$dest/docs/workbench/index.html" docs/workbench/index.html
+          for f in catalog.js core.js app.js workbench.css; do
+            fetch "$base/docs/workbench/$f" "$dest/docs/workbench/$f" "docs/workbench/$f"
+          done
+          node - "$dest" <<'NODE'
+          const assert = require('node:assert/strict');
+          const root = process.argv[2] + '/docs/workbench/';
+          const C = require(root + 'core.js');
+          require(root + 'catalog.js');
+          const D = globalThis.SKILLZ_SNAPSHOT;
+          const rows = C.normalize(D.authored,D.governed,{revision:D.revision,cards:D.value_cards});
+          assert.deepEqual([D.authored.skills.length,D.governed.third_party_ids.length,D.governed.retired_legacy_ids.length],[44,995,44]);
+          const id = 'local-skills/first-run-experience-validator';
+          const t = D.authored.skills.find(x=>x.id==='first-run-experience-validator');
+          assert.equal(t.package_version,'1.0.0');
+          assert.equal(t.package_tree_sha,'b9f52dff3052d090367cc8773a4f4c262a73ffe2');
+          assert.equal(t.skill_blob_sha,'7d5e02a0241bb16ffc805fc703678883486f6535');
+          assert.equal(rows.find(x=>x.id===id).type,'authored');
+          assert(C.search(rows,'First-Run Experience Validator','','').some(x=>x.id===id));
+          console.log('Public catalog identity, inventory 44/995/44 and First-Run Validator search PASS');
+          NODE
+          cp scripts/qa/test-workbench-browser.cjs "$dest/scripts/qa/"
+          node - "$dest/scripts/qa/test-workbench-browser.cjs" <<'NODE'
+          const fs = require('node:fs');
+          const p = process.argv[2];
+          const s = fs.readFileSync(p,'utf8');
+          const marker = 'document.documentElement.dataset.smoke=\\"pass\\";';
+          if (!s.includes(marker) || s.split(marker).length!==2) throw Error('browser test marker drift');
+          const tcc = 'document.querySelector(\'[data-view="discover"]\').click();set("search","First-Run Experience Validator");const tcc=[...$("results").querySelectorAll("article")].find(x=>x.querySelector(".identity")?.textContent==="local-skills/first-run-experience-validator");assert(tcc,"First-Run Validator missing in live-source browser search");tcc.querySelector("button").click();assert($("cart-count").textContent==="2","First-Run Validator not selectable");';
+          fs.writeFileSync(p,s.replace(marker,JSON.stringify(tcc).slice(1,-1)+marker));
+          NODE
+          node "$dest/scripts/qa/test-workbench-browser.cjs"
+          echo 'Actual anonymous served HTML/assets plus browser search/selectability PASS'
+
+      - name: Verify actual anonymous selected release downloads
+        shell: bash
+        run: |
+          set -euo pipefail
+          dest="$(mktemp -d)"
+          trap 'rm -rf "$dest"' EXIT
+          python3 -B scripts/build-authored-downloads.py --output "$dest/expected"
+          repo=https://github.com/Knapp-Kevin/skillz/releases
+          tag=authored-8498f81705742b3db34777dbb46fc26f4a48106e
+          # Publication and latest promotion may still be completing. Require actual matching bytes.
+          matched=false
+          for attempt in $(seq 1 18); do
+            if curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --connect-timeout 5 --max-time 10 --output "$dest/actual" "$repo/latest/download/authored-download-manifest.json" && cmp -s "$dest/expected/authored-download-manifest.json" "$dest/actual"; then
+              matched=true
+              break
+            fi
+            sleep 10
+          done
+          test "$matched" = true || { echo 'Exact canonical latest manifest not available'; exit 1; }
+          python3 - "$dest/expected/authored-download-manifest.json" "$dest/assets" <<'PY'
+          import json, sys
+          data = json.load(open(sys.argv[1], encoding="utf-8"))
+          entry = next(x for x in data["skills"] if x["id"] == "first-run-experience-validator")
+          assert data["source_commit"] == "8498f81705742b3db34777dbb46fc26f4a48106e"
+          hosts = entry["hosts"]
+          ready = {name: row["asset"] for name, row in hosts.items() if row["status"] == "PACKAGE_READY"}
+          assert len(ready) == 10, ready
+          assert hosts["chatgpt"]["status"] == hosts["openclaude-other"]["status"] == "HOLD"
+          assets = sorted(set(ready.values()))
+          assert assets and all(a.startswith("first-run-experience-validator") and a.endswith(".zip") for a in assets)
+          print("Ten assessed host routes:", json.dumps(ready, sort_keys=True))
+          print("Actual manifest-selected assets:", assets)
+          with open(sys.argv[2], "w", encoding="utf-8") as out:
+              out.write("authored-download-manifest.json\n" + "\n".join(assets) + "\n")
+          PY
+          while IFS= read -r asset; do
+            for route in "download/$tag" latest/download; do
+              curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --connect-timeout 10 --max-time 30 --output "$dest/actual" "$repo/$route/$asset"
+              cmp "$dest/expected/$asset" "$dest/actual"
+              printf 'Verified anonymous route %s/%s ' "$route" "$asset"
+              sha256sum "$dest/actual"
+            done
+          done < "$dest/assets"
+          python3 -B scripts/qa/test-authored-release-handoff.py "$dest/expected"
+          echo 'Selected pinned and latest manifests and all manifest-selected First-Run Validator ZIPs byte-identical to exact canonical builder output'
