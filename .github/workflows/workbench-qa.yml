@@ -28,3 +28,84 @@ jobs:
           node docs/workbench/test.js
           node --check scripts/qa/test-workbench-browser.cjs
           node scripts/qa/test-workbench-browser.cjs
+
+  public-readback:
+    if: ${{ !github.event.pull_request.draft }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: b448f47b5b8e26fc2884aedc2fb801b238424724
+          persist-credentials: false
+      - name: Read anonymous deployed Pages bytes
+        shell: bash
+        run: |
+          set -euo pipefail
+          base=https://knapp-kevin.github.io/skillz
+          dest="$(mktemp -d)"
+          trap 'rm -rf "$dest"' EXIT
+          mkdir -p "$dest/docs/workbench" "$dest/scripts/qa"
+          fetch() {
+            local url="$1" out="$2" expected="$3" actual
+            actual="$(curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --connect-timeout 10 --max-time 30 --output "$out" --write-out '%{http_code} %{url_effective}' "$url")"
+            printf '%s\n' "$actual"
+            test "$actual" = "200 $url"
+            cmp "$expected" "$out"
+            printf 'Verified served bytes: %s %s\n' "$(git hash-object "$out")" "$url"
+          }
+          fetch "$base/" "$dest/index.html" index.html
+          fetch "$base/docs/" "$dest/docs/index.html" docs/index.html
+          fetch "$base/docs/workbench/" "$dest/docs/workbench/index.html" docs/workbench/index.html
+          for f in catalog.js core.js app.js workbench.css; do
+            fetch "$base/docs/workbench/$f" "$dest/docs/workbench/$f" "docs/workbench/$f"
+          done
+          node - "$dest" <<'NODE'
+          const assert = require('node:assert/strict');
+          const root = process.argv[2] + '/docs/workbench/';
+          const C = require(root + 'core.js');
+          require(root + 'catalog.js');
+          const D = globalThis.SKILLZ_SNAPSHOT;
+          const rows = C.normalize(D.authored,D.governed,{revision:D.revision,cards:D.value_cards});
+          assert.deepEqual([D.authored.skills.length,D.governed.third_party_ids.length,D.governed.retired_legacy_ids.length],[44,995,44]);
+          const id = 'local-skills/pr-integration-surgeon';
+          const t = D.authored.skills.find(x=>x.id==='pr-integration-surgeon');
+          assert.equal(t.package_version,'1.0.0');
+          assert.equal(t.package_tree_sha,'c028dfb8b24a5bed858d6a0d29c8ea936eb32f8f');
+          assert.equal(t.skill_blob_sha,'5437a2a6b4a5e435919c398acd808cf03c5cb588');
+          assert.equal(rows.find(x=>x.id===id).type,'authored');
+          assert(C.search(rows,'PR Integration Surgeon','','').some(x=>x.id===id));
+          console.log('Public catalog identity, inventory 44/995/44 and Surgeon search PASS');
+          NODE
+          cp scripts/qa/test-workbench-browser.cjs "$dest/scripts/qa/"
+          node - "$dest/scripts/qa/test-workbench-browser.cjs" <<'NODE'
+          const fs = require('node:fs');
+          const p = process.argv[2];
+          const s = fs.readFileSync(p,'utf8');
+          const marker = 'document.documentElement.dataset.smoke=\\"pass\\";';
+          if (!s.includes(marker) || s.split(marker).length!==2) throw Error('browser test marker drift');
+          const tcc = 'document.querySelector(\'[data-view="discover"]\').click();set("search","PR Integration Surgeon");const tcc=[...$("results").querySelectorAll("article")].find(x=>x.querySelector(".identity")?.textContent==="local-skills/pr-integration-surgeon");assert(tcc,"Surgeon missing in live-source browser search");tcc.querySelector("button").click();assert($("cart-count").textContent==="2","Surgeon not selectable");';
+          fs.writeFileSync(p,s.replace(marker,JSON.stringify(tcc).slice(1,-1)+marker));
+          NODE
+          node "$dest/scripts/qa/test-workbench-browser.cjs"
+          echo 'Actual anonymous served HTML/assets plus browser search/selectability PASS'
+
+      - name: Verify actual anonymous selected release downloads
+        shell: bash
+        run: |
+          set -euo pipefail
+          dest="$(mktemp -d)"
+          trap 'rm -rf "$dest"' EXIT
+          python3 -B scripts/build-authored-downloads.py --output "$dest/expected"
+          repo=https://github.com/Knapp-Kevin/skillz/releases
+          tag=authored-b448f47b5b8e26fc2884aedc2fb801b238424724
+          for asset in authored-download-manifest.json pr-integration-surgeon.zip pr-integration-surgeon-claude.zip pr-integration-surgeon-gemini.zip pr-integration-surgeon-m365.zip; do
+            for route in "download/$tag" latest/download; do
+              curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --connect-timeout 10 --max-time 30 --output "$dest/actual" "$repo/$route/$asset"
+              cmp "$dest/expected/$asset" "$dest/actual"
+              printf 'Verified anonymous route %s/%s ' "$route" "$asset"
+              sha256sum "$dest/actual"
+            done
+          done
+          python3 -B scripts/qa/test-authored-release-handoff.py "$dest/expected"
+          echo 'Selected pinned and latest manifests and all four Surgeon ZIPs byte-identical to exact canonical builder output'
