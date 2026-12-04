@@ -14,7 +14,7 @@ reviewed_at: "2026-12-03"
 verification_status: needs-re-review
 verification_basis: exact-v030-internal-coverage-pending
 validation_status: passed-offline-contract-tests
-validation_note: "Internal v0.3.0 explicit host schema coverage; 66 methods specified; red-first 2 failures and 9 errors at 7a2cf29e. Prior exact v0.2.1 56/56 PASS; successor run pending. No native or live observations."
+validation_note: "Internal v0.3.0 explicit host schema coverage; red-first 2 failures and 9 errors at 7a2cf29e; exact package 66/66 PASS at cbf57d44 (job 144713804193). No real MCP transport or host was inspected. Native and comparative outcomes NOT_RUN."
 rubric: docs/skill-verification.md
 rubric_score: "NOT_ASSESSED_UPDATED_SOURCE"
 tags:

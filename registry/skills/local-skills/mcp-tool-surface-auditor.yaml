@@ -1,4 +1,4 @@
-current_change_note: "Internal v0.3.0 explicit host schema coverage; 66 methods specified; red-first 2 failures and 9 errors at 7a2cf29e. Prior exact v0.2.1 56/56 PASS; successor run pending. No native or live observations."
+current_change_note: "Internal v0.3.0 explicit host schema coverage; red-first 2 failures and 9 errors at 7a2cf29e; exact package 66/66 PASS at cbf57d44 (job 144713804193). No real MCP transport or host was inspected. Native and comparative outcomes NOT_RUN."
 schema_version: 1
 skill_name: mcp-tool-surface-auditor
 display_name: "MCP Tool Surface Auditor"
@@ -24,4 +24,4 @@ content_blob_sha: e43f746a6829a6bf750d987d79575891f9bbbad8
 complete_package_tree_sha: 93a9c2c44b615590d33f5f44bff02f709c00f54d
 import_eligibility: review-required
 source_rights: "First-party independently authored script, text, tests, fixtures and MIT license. External MCP specification is factual prior art and optional reference, not copied skill expression."
-rationale: "Internal v0.3.0 explicit host schema coverage; 66 methods specified; red-first 2 failures and 9 errors at 7a2cf29e. Prior exact v0.2.1 56/56 PASS; successor run pending. No native or live observations."
+rationale: "Internal v0.3.0 explicit host schema coverage; red-first 2 failures and 9 errors at 7a2cf29e; exact package 66/66 PASS at cbf57d44 (job 144713804193). No real MCP transport or host was inspected. Native and comparative outcomes NOT_RUN."
