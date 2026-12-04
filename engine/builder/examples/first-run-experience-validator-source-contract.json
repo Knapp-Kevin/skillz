@@ -3,11 +3,12 @@
   "skill": "first-run-experience-validator",
   "source_blobs": {
     "LICENSE": "023abdb34298b27580d1d303084aca942050585e",
-    "README.md": "cf7e06cc98ff4689a99c6886103550972425e685",
-    "SKILL.md": "103c379dea916b4e8e34457bd5e0b5db45f82e73",
-    "examples/acceptance.md": "d321df42393974ff3ffbf279415beaf21943a8fb",
+    "README.md": "7833b438fb8941d114285f25c670090185fe4b7f",
+    "SKILL.md": "89bec7d5b209f2f88ccd127711dc871061d77830",
+    "examples/acceptance.md": "6fdfd6e4f6cd70643ab8c087260c1ed3a0ba2bec",
     "references/decision-contract.md": "65074dc7ef5ba94102d6344a1e5509700cd35d7e",
-    "templates/evidence-ledger.md": "27f8fc8ccd752afe7a1da080fd0bc1b009d15ef0"
+    "templates/evidence-ledger.md": "17288dcb5e9f91a8db57d27704db18043f114ae0",
+    "references/report-handoff.md": "1416c2f82f351b2847dd28ad2497a0508cc2b31b"
   },
   "cases": [
     {
@@ -292,6 +293,89 @@
       "anchor": "includes the first-value oracle and recovery/cleanup when predeclared.",
       "setup": "First-value observation passes but required cleanup unknown.",
       "expected": "Hold full journey, keep first-value evidence."
+    },
+    {
+      "id": "report-resource",
+      "kind": "resource",
+      "source": "SKILL.md",
+      "anchor": "Use [the report and handoff pattern](references/report-handoff.md)",
+      "setup": "Locate report guidance in the portable package.",
+      "expected": "Read the bundled source aid; no observation implied.",
+      "resource_paths": [
+        "references/report-handoff.md"
+      ]
+    },
+    {
+      "id": "attempt-count",
+      "kind": "false-green",
+      "source": "references/report-handoff.md",
+      "anchor": "Do not count attempts as distinct promises.",
+      "setup": "One promised route has three attempts.",
+      "expected": "Count one journey, retain each attempt."
+    },
+    {
+      "id": "first-value-separate",
+      "kind": "outcome",
+      "source": "references/report-handoff.md",
+      "anchor": "Do not merge observed first value with full journey acceptance.",
+      "setup": "First value established but required cleanup unknown.",
+      "expected": "Report first value separately, hold full journey."
+    },
+    {
+      "id": "unknown-coverage",
+      "kind": "missing-input",
+      "source": "references/report-handoff.md",
+      "anchor": "unknown scope is not zero missing journeys.",
+      "setup": "Total required routes unknown.",
+      "expected": "No invented coverage percentage or zero gaps."
+    },
+    {
+      "id": "cheap-discriminator",
+      "kind": "outcome",
+      "source": "references/report-handoff.md",
+      "anchor": "Prefer one read-only check that distinguishes two\nexplanations",
+      "setup": "Two plausible causes distinguishable from available documentation.",
+      "expected": "Use authorized read-only check first."
+    },
+    {
+      "id": "owner-unknown",
+      "kind": "authority-boundary",
+      "source": "references/report-handoff.md",
+      "anchor": "Do not assign a real person, permission or deadline without evidence.",
+      "setup": "Owner or completion date unknown.",
+      "expected": "Use accountable role, no invented commitment."
+    },
+    {
+      "id": "action-not-complete",
+      "kind": "false-green",
+      "source": "references/report-handoff.md",
+      "anchor": "An action is not completed because it is listed or assigned.",
+      "setup": "Proposed repair recorded in queue only.",
+      "expected": "No completion claim; changed identity and affected retest."
+    },
+    {
+      "id": "worked-mixed",
+      "kind": "outcome",
+      "source": "references/report-handoff.md",
+      "anchor": "Overall: NO_GO for the two mandatory journeys at D1/A1.",
+      "setup": "Mandatory Windows fails, Linux passes within scope.",
+      "expected": "NO_GO, preserve Linux pass and avoid unsupported causal claim."
+    },
+    {
+      "id": "successor-proof",
+      "kind": "false-green",
+      "source": "references/report-handoff.md",
+      "anchor": "A claimed Windows screenshot alone leaves EVIDENCE_HOLD",
+      "setup": "Changed instructions with screenshot-only successor.",
+      "expected": "Hold new target; preserve original failure."
+    },
+    {
+      "id": "affected-retest",
+      "kind": "outcome",
+      "source": "references/report-handoff.md",
+      "anchor": "If the Linux route changed, the result remains HOLD",
+      "setup": "Windows successor passes, Linux controlling route changed.",
+      "expected": "Require affected Linux rerun before aggregate eligibility."
     }
   ]
 }

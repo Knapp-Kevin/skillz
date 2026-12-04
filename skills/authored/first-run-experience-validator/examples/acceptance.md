@@ -90,3 +90,21 @@ All 20 original cases remain. Added scenarios are designed, not executed install
 See the [decision contract](../references/decision-contract.md) for twelve
 worked fictional adjudications. All prior 32 cases remain. No actual execution
 is established by these source records.
+
+## v0.4.0 reporting and handoff challenges
+
+| Case | Planted condition | Expected result |
+| --- | --- | --- |
+| FR-45 | Three attempts for one promised route | Count one journey, preserve attempts separately |
+| FR-46 | First value passes, required cleanup unknown | Report first value independently; full journey HOLD |
+| FR-47 | Unknown total promised routes | Do not report zero missing or a coverage percentage |
+| FR-48 | Evidence already supports a cheap read-only discriminator | Inspect before proposing execution or repair |
+| FR-49 | A named owner and deadline are unavailable | Role only; no invented assignment or ETA |
+| FR-50 | Proposed repair already listed in action queue | Not completed; changed identity and rerun needed |
+| FR-51 | Mandatory Windows failure and bounded Linux pass | Preserve both, NO_GO; no fabricated cause |
+| FR-52 | New docs, only screenshot supplied | New decision HOLD; prior failure stays recorded |
+| FR-53 | New Windows route passes; Linux controls not reconciled | HOLD for affected Linux evidence |
+| FR-54 | Desk-only request, no authorized run | Useful desk findings, execution NOT_RUN |
+
+The [fictional worked report](../references/report-handoff.md) exercises these
+boundaries. Preserve all previous 44 cases. Nothing in the example was run.

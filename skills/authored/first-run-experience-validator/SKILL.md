@@ -6,7 +6,7 @@ metadata:
   author: Skillz Maintainers
   category: Software Engineering
   display-name: First-Run Experience Validator
-  version: 0.3.0
+  version: 0.4.0
   license: MIT
 ---
 
@@ -184,8 +184,8 @@ Use the [decision and receipt contract](references/decision-contract.md) to
 resolve mixed evidence, contradictory receipts, required observations, retries
 and mandatory/optional paths. Its worked fictional records are not executions.
 
-**Release/first-run decision:** `NO_GO` for an observed critical failure
-or unsafe path; `EVIDENCE_HOLD` where required first-run evidence is
+**Release/first-run decision:** `NO_GO` for an adequately observed mandatory acceptance failure
+or established unsafe mandatory path; `EVIDENCE_HOLD` where required first-run evidence is
 missing; `ELIGIBLE_FOR_SIGNOFF` only for the expressly supported,
 actually tested journey(s) with independent acceptance and proper owner
 authority. Every mandatory journey must meet its predeclared evidence
@@ -234,6 +234,9 @@ do not "test" them casually.
 Deliver a coverage matrix keyed by journey ID, required/actual evidence class,
 identity/baseline/actor/oracle receipts, intervention and recovery status;
 identify the smallest permitted discriminating action per blocked journey.
+Use [the report and handoff pattern](references/report-handoff.md) to separate
+first value from full acceptance and link next actions to actual evidence gaps.
+If inspection is enough to resolve a gap, do not escalate to execution.
 Deliver: `scope@doc/artifact revisions; promised persona/platforms;
 journey/step ledger; actual actor and environment; observation grade;
 PASS/FAIL/HOLD/NOT_RUN per platform; first-task proof; gaps; smallest

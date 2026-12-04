@@ -199,7 +199,7 @@ CLAUDE_DISCOVERY = {
         "Organize authorized files, classify, summarize, index, tag, deduplicate and plan reversible archives; visualize progress and maintain opt-in checkpoints. Read-only by default.",
     ),
     "first-run-experience-validator": (
-        "103c379dea916b4e8e34457bd5e0b5db45f82e73",
+        "89bec7d5b209f2f88ccd127711dc871061d77830",
         "Validate fresh-user onboarding against published instructions and a meaningful first outcome. Distinguish desk review, author tests, clean-host and novice evidence from green CI.",
     ),
     "healthcare-contract-forensics": (

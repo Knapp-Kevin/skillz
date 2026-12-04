@@ -10,7 +10,7 @@ Start with [SKILL.md](SKILL.md). Copy the full directory into an
 authorized skill host. Use [templates/evidence-ledger.md](templates/evidence-ledger.md)
 to record one journey per persona/platform, and
 [examples/acceptance.md](examples/acceptance.md) to challenge false
-claims with 44 entirely fictional cases. No script, runtime, network,
+claims with 54 entirely fictional cases. No script, runtime, network,
 GitHub account, external verifier, sibling skill or project checkout
 is required for the method itself.
 
@@ -19,7 +19,9 @@ recruitment. A real clean-host run is only a valid observation if a
 separately authorized capable host actually conducts it and records
 the exact environment and first-task proof. This package contains
 **no observed consumer-host validation** or claimed installation
-success. The v0.3.0 internal candidate adds a [decision and receipt contract](references/decision-contract.md)
+success. The v0.4.0 internal candidate includes a [decision and receipt contract](references/decision-contract.md)
 for mixed evidence, contradictory claims, retry policy and mandatory failure
 precedence, with twelve worked fictional adjudications. Source scenarios
 remain designed, not observed host or customer results.
+
+Use [the report and handoff pattern](references/report-handoff.md) for a compact decision, evidence-linked next actions and a fully worked fictional multi-route case. It never substitutes a completed report for an observed journey.

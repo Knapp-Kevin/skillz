@@ -47,6 +47,9 @@ An empty or unknown mandatory set is EVIDENCE_HOLD, not eligibility.
 
 ## Decision
 
+For the consumer-facing decision and action queue, use the
+[report and handoff pattern](../references/report-handoff.md).
+
 - **Failing boundary and smallest reproducible negative case:**
 - **Is the issue in docs, packaging, setup, credentials, permissions, UX, platform, or still unknown?**
 - **Required fix and owner, exact source/artifact revision:**

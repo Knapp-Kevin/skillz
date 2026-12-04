@@ -1,8 +1,8 @@
-current_change_note: "Internal v0.3.0 decision/receipt contract; 44 fictional acceptance cases, 35 designed source cases, twelve worked fictional adjudications. Prior exact v0.2.0 four gates PASS; successor static QA pending. No actual installation, independent audit, native, novice, user or comparative outcome."
+current_change_note: "Internal v0.4.0 reporting/handoff increment; 54 fictional scenarios, 45 designed source cases and a worked mixed-journey report. Prior v0.3.0 four gates PASS; successor static QA pending. No actual installation, independent audit, native, novice, user or comparative outcome."
 schema_version: 1
 skill_name: first-run-experience-validator
 display_name: "First-Run Experience Validator"
-skill_version: "0.3.0"
+skill_version: "0.4.0"
 source_id: local-skills
 source_repository: https://github.com/Knapp-Kevin/skillz
 source_path: skills/authored/first-run-experience-validator/SKILL.md
@@ -19,9 +19,9 @@ permission_tier: read-only
 portability: high
 review_status: needs-re-review
 dependency_status: self-contained-no-runtime
-dependencies: "Standalone six-file MIT package; original text, fictional adversarial cases, blank evidence ledger. No network, scripts, other Skillz packages, installer execution or account required for analysis."
-content_blob_sha: 103c379dea916b4e8e34457bd5e0b5db45f82e73
-complete_package_tree_sha: 4f6a83fa5d8176980794c557f95fa71911067770
+dependencies: "Standalone seven-file MIT package; original text, fictional adversarial cases, blank evidence ledger. No network, scripts, other Skillz packages, installer execution or account required for analysis."
+content_blob_sha: 89bec7d5b209f2f88ccd127711dc871061d77830
+complete_package_tree_sha: 2674b9bd17594c5645a23c7928c3e908070e34d5
 import_eligibility: review-required
 source_rights: "Original independently authored MIT source package; no third-party skill text, real private user data or installer binaries imported."
-rationale: "Internal v0.3.0 decision/receipt contract; 44 fictional acceptance cases, 35 designed source cases, twelve worked fictional adjudications. Prior exact v0.2.0 four gates PASS; successor static QA pending. No actual installation, independent audit, native, novice, user or comparative outcome."
+rationale: "Internal v0.4.0 reporting/handoff increment; 54 fictional scenarios, 45 designed source cases and a worked mixed-journey report. Prior v0.3.0 four gates PASS; successor static QA pending. No actual installation, independent audit, native, novice, user or comparative outcome."
