@@ -31,3 +31,50 @@ jobs:
         run: |
           set -euo pipefail
           python3 -B -m unittest discover -s skills/authored/mcp-tool-surface-auditor/tests -p 'test_*.py' -v
+
+  final-advisory-mutations:
+    if: ${{ !github.event.pull_request.draft }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 1e5d6012d9fbc766bed734e626163979107863b0
+          persist-credentials: false
+      - name: Challenge three independent-review advisory survivors
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -B - <<'PY'
+          from pathlib import Path
+          import ast, shutil, subprocess, sys, tempfile
+          package = Path("skills/authored/mcp-tool-surface-auditor")
+          source = (package / "scripts/audit.py").read_text(encoding="utf-8")
+          mutations = [
+              ("unknown-capture-schema", "version in (1, 2, 3)", "version in (1, 2, 3, 4)", "test_unknown_capture_schema_four_is_rejected"),
+              ("unknown-binding-schema", 'data["schema_version"] == 1,', 'data["schema_version"] in (1, 2),', "test_unknown_binding_schema_two_is_rejected"),
+              ("missing-page-timestamp", 'require("captured_at" in page, "MCP page missing capture timestamp")', 'pass', "test_missing_page_timestamp_holds_at_api_boundary"),
+          ]
+          with tempfile.TemporaryDirectory() as td:
+              root = Path(td) / "package"
+              shutil.copytree(package, root)
+              script = root / "scripts/audit.py"
+              def suite():
+                  return subprocess.run([sys.executable, "-B", "-m", "unittest", "discover",
+                                         "-s", str(root / "tests"), "-p", "test_*.py", "-v"],
+                                        capture_output=True, text=True, timeout=45)
+              baseline = suite()
+              assert baseline.returncode == 0 and "Ran 107 tests" in baseline.stderr, baseline.stderr
+              print("Baseline: 107/107 PASS", flush=True)
+              for label, old, new, test in mutations:
+                  assert source.count(old) == 1, f"Mutation anchor drift: {label}"
+                  changed = source.replace(old, new, 1)
+                  ast.parse(changed)
+                  script.write_text(changed, encoding="utf-8")
+                  result = suite()
+                  assert "Ran 107 tests" in result.stderr, result.stderr
+                  failures = [x for x in result.stderr.splitlines() if x.startswith(("FAIL: ", "ERROR: "))]
+                  assert result.returncode != 0 and any(test in x for x in failures), result.stderr
+                  print(f"KILLED {label}: {next(x for x in failures if test in x)}", flush=True)
+              print("Mutation result: 3/3 killed by designated regressions", flush=True)
+          PY
