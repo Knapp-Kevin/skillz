@@ -66,3 +66,7 @@ Thirteen additional methods (79 total) include an exhaustive 1,296-case two-name
 ## v0.5.0 diagnostic guidance
 
 Ten additional methods (89 total) verify no extra check for structural parity, grouped missing stage and scope reasons, time/pagination ordering, schema gaps plus known differences, boundary-level deduplication, global skew, cache advisories, complete reason coverage and unchanged legacy shapes. All prior 79 methods are retained. Checks carry no raw tool name or cursor and grant no authority. Exact execution required.
+
+## v0.6.0 practical scoped gate and capture example
+
+Seven additional methods (96 total) test refusal of legacy structural parity under the scoped gate, acceptance of fresh schema 3 parity, nonparity for known differences and unavailable schemas or stale evidence, preservation of malformed hold, conjunction of both flags, unchanged advisory semantics, and the exact runnable fictional mixed-coverage fixture. All 89 prior methods are retained. Exit codes are scoped structural assertions only. No actual host or transport observation is implied. Exact execution required.

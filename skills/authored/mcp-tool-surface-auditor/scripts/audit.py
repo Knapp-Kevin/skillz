@@ -458,11 +458,17 @@ def main():
     parser.add_argument("--input", required=True)
     parser.add_argument("--require-parity", action="store_true",
                         help="Exit 3 unless all provided stages establish parity")
+    parser.add_argument("--require-scoped-parity", action="store_true",
+                        help="Exit 3 unless schema 3 establishes scoped structural parity")
     args = parser.parse_args()
     try:
         result = audit(load(args.input))
         print(json.dumps(result, indent=2, sort_keys=True))
-        return 3 if args.require_parity and result["status"] != "OBSERVED_PARITY" else 0
+        if args.require_scoped_parity and result["schema_version"] != 3:
+            return 3
+        if (args.require_parity or args.require_scoped_parity) and result["status"] != "OBSERVED_PARITY":
+            return 3
+        return 0
     except EvidenceHold as exc:
         print("CAPTURE_HOLD: " + str(exc), file=sys.stderr)
         return 2

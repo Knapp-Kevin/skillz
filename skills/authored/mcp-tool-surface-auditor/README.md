@@ -5,8 +5,8 @@ claimed inventories: backend registration, complete MCP `tools/list`,
 and one host's visible tools. Investigate differences without
 claiming the host or server caused them.
 
-This **standalone seven-file** first-party MIT skill includes an
-optional Python 3.9+ read-only offline script, 89 specified
+This **standalone eight-file** first-party MIT skill includes an
+optional Python 3.9+ read-only offline script, 96 specified
 positive/negative tests and a completely fictional **18 upstream
 tools / 12 host-visible tools** case.
 
@@ -36,3 +36,13 @@ Schema 3 accepts a separately declared expected surface, stage observer tags and
 ## v0.5.0 diagnostic guidance
 
 Schema 3 reports deduplicated categorical evidence checks in deterministic priority order. Reasons, advisories and observed differences remain distinct; suggestions contain no tool names or caller tags and cannot authorize an action. Schema 1 and 2 remain compatible.
+
+## v0.6.0 practical scoped capture and automation gate
+
+Use the existing `--require-parity` for backward-compatible structural parity; use the stronger `--require-scoped-parity` when schema 3 scope and age evidence is mandatory. The latter rejects otherwise matching legacy bundles with exit 3 and retains the actual audit report. Neither gate authenticates the supplied scope or timestamps.
+
+```sh
+python3 scripts/audit.py --input examples/synthetic-scoped-mixed-coverage.json --require-scoped-parity
+```
+
+This invented example intentionally exits 3: it contains 3/3/2 tools, one missing downstream name and one unavailable host schema. Inspect the two categorical evidence checks; the example does not call a live host or validate any connection.

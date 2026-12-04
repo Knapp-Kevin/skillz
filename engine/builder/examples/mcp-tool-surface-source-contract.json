@@ -3,12 +3,13 @@
   "skill": "mcp-tool-surface-auditor",
   "source_blobs": {
     "LICENSE": "023abdb34298b27580d1d303084aca942050585e",
-    "README.md": "95005ae3ddd97a347621434372185afad6e0552f",
-    "SKILL.md": "474933a700a4b0f7bc8430fb3119918a8d95571c",
-    "examples/acceptance.md": "4a247171189fd5d58a1098cc76f9dd675822b5e5",
+    "README.md": "34e7ae69f040b0d7495d7a9a00b5cfec6a86f372",
+    "SKILL.md": "20b6be258c60c85ff467484161f3ac4a272cb212",
+    "examples/acceptance.md": "dad2c02320a722fe8015aa9fbde217dffec6d1bf",
     "examples/synthetic-18-versus-12.json": "a537bd577494be640f151a8d6dde8ceeeedddc45",
-    "scripts/audit.py": "b47dc358fa2d1f5bc41097467cea184030ab6bb4",
-    "tests/test_audit.py": "a73a64029516a8a8e7573fd4660b41ad104a2180"
+    "examples/synthetic-scoped-mixed-coverage.json": "1bc6ebd026e14d08fa87bc39a0507e6d0fde7ffa",
+    "scripts/audit.py": "1fd5e730055d84ae88af0120165e783e5f201c7f",
+    "tests/test_audit.py": "b3fe4f52b6d3a8729786fb180d068ada6a687a8e"
   },
   "cases": [
     {
@@ -491,6 +492,38 @@
       "anchor": "Schema 1 and 2 outputs retain their original shapes.",
       "setup": "Supply prior schema 1 and 2 captures.",
       "expected": "No added diagnostic fields."
+    },
+    {
+      "id": "scoped-cli-downgrade",
+      "kind": "false-green",
+      "source": "SKILL.md",
+      "anchor": "It refuses schema 1 and 2 even when their reports show OBSERVED_PARITY.",
+      "setup": "Use the scoped parity gate on otherwise matching legacy captures.",
+      "expected": "Exit 3, preserve original report; legacy gate unchanged."
+    },
+    {
+      "id": "scoped-cli-accept",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "condition, 2 for malformed input, and 0 only for schema 3 parity.",
+      "setup": "Run scoped gate on matching fresh schema 3 and malformed or differing captures.",
+      "expected": "Exit 0 only for scoped structural parity; exit 2 malformed, 3 other valid results."
+    },
+    {
+      "id": "scoped-cli-advisory",
+      "kind": "false-green",
+      "source": "SKILL.md",
+      "anchor": "Advisories alone do not change structural parity. An exit 0 is not",
+      "setup": "Use an otherwise matching public-cache capture.",
+      "expected": "Retain advisory and structural exit 0; no live or security claim."
+    },
+    {
+      "id": "scoped-mixed-example",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "It reports 3/3/2 tools, a missing gamma tool at the MCP-to-host boundary,",
+      "setup": "Run the fictional scoped mixed-coverage example.",
+      "expected": "Exit 3 under scoped gate, exact boundary discrepancy, explicit schema gap and two checks."
     }
   ]
 }

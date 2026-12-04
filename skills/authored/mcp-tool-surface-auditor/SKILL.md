@@ -6,7 +6,7 @@ metadata:
   author: Skillz Maintainers
   category: Agent Systems & Software Engineering
   display-name: MCP Tool Surface Auditor
-  version: 0.5.0
+  version: 0.6.0
   license: MIT
 ---
 
@@ -178,9 +178,32 @@ minutes apart are INCONCLUSIVE without fabricated missing-tool
 findings. Duplicate names, malformed pages, unsupported protocol
 revision, invalid cache hints or unsafe JSON yield CAPTURE_HOLD.
 
+### Choosing an automation gate
+
+Use `--require-scoped-parity` when a caller requires the schema 3
+observation scope and age contract in addition to structural parity.
+It refuses schema 1 and 2 even when their reports show OBSERVED_PARITY.
+The older `--require-parity` option remains compatible with all three
+schemas. Both flags together enforce the stronger condition.
+The scoped gate exits 3 for any valid report that does not meet that
+condition, 2 for malformed input, and 0 only for schema 3 parity.
+Advisories alone do not change structural parity. An exit 0 is not
+authentication, invocation permission, or evidence of live operation.
+Gate failure does not rewrite the report.
+
+For a runnable example of an unavailable host schema plus a known
+missing tool, use the entirely fictional
+[scoped mixed-coverage capture](examples/synthetic-scoped-mixed-coverage.json).
+It reports 3/3/2 tools, a missing gamma tool at the MCP-to-host boundary,
+one observed and one unavailable host schema, and two categorical checks
+for schema collection and boundary evidence. Its scoped parity gate
+correctly returns 3, not 0. All times are synthetic historical claims,
+not a real current capture. Do not replace the intended as_of with a
+convenient timestamp just to make the gate pass.
+
 The CLI exits 0 for any structurally completed audit, 2 for
 invalid input and, under optional `--require-parity`, 3 when
-parity is not established. A successful exit without that flag
+parity is not established. A successful exit without a parity gate
 is NOT a successful integration test. Results explicitly state
 `backend_revision_authenticated:false`,
 `mcp_transport_observed:false`,
