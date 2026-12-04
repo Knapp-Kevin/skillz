@@ -12,3 +12,10 @@ Use this original checklist to reconcile supplied sanitized evidence, not to run
 Fictional illustration: original population {C1/A, C1/B, C2/A}; supplied dispositions {C1/A, C2/A}. Missing C1/B. A complete assessment needs an explicit unresolved row for C1/B. Even if all three rows are present, closure is not established without adequate evidence for each pair.
 
 A report with all required fields filled can still contain fabricated or inapplicable receipts. Structural completeness is not semantic verification. The skill must document the evidence and its limits, never infer protection from this checklist.
+
+## Additional receipt and coverage checks
+
+- [ ] Relevant approved predicate was exercised under comparable preconditions; disabled scope or missing inputs are not evidence of correction.
+- [ ] Retirement and replacement instance identities are reconciled independently; original population preserved.
+- [ ] Withdrawn or materially disputed receipts are identified; dependent current dispositions reassessed, history retained.
+- [ ] For partitioned worksheets, exact membership union matches frozen known set and intersections are empty before aggregation; unknown wider population disclosed.
