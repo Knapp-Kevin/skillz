@@ -1505,7 +1505,7 @@
         "education/tutoring"
       ],
       "capability_mapping_ref": "docs/reviews/2026-12-03-technical-competency-calibration-v110-admission.md",
-      "review_note": "Author development candidate v1.3.0 (#1129), not admitted or independently reviewed. Intent-led user journeys, optional profile/host projections, nonengineering scenarios; 31 new A13 acceptance definitions NOT_RUN. v1.2.0 historical exact admission/delivery #1112 comment 7423726572. New candidate qualification and owner publication gate pending; no native or comparative outcome claim.",
+      "review_note": "Independent exact v1.3.0 ACCEPT_SCOPE for stable portable reference, source only: https://github.com/Knapp-Kevin/skillz/issues/1129#issuecomment-7426876032. No material findings; N1/N2 retained as non-blocking advisories, N3 addressed by staged admission metadata. Targeted checker 10/10 assessed package-ready, 2 unassessed; 12 independent regression scripts and 3 exact-head hosted workflows passed. 31 A13 definitions and 59 source cases NOT_RUN as behavioral trials. Contextual same-account independence disclosed; owner gate, integrated-head checks and canonical delivery pending. No native, comparative, professional or psychometric validation or numeric rubric promotion. See docs/reviews/2026-12-04-technical-competency-calibration-v130-admission.md.",
       "previous_reviewed_skill_blob_sha": "b4cb6b94e4089d371cce12014111d6cbe8f8ab55",
       "previous_reviewed_package_tree_sha": "9c4f40c4316b6fe49a51096bc3153e3b294ef2dd"
     }
