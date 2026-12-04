@@ -3,15 +3,15 @@
   "skill": "third-party-cybersecurity-dependency-assurance",
   "source_blobs": {
     "LICENSE": "ea84e9ee783e1abd4da4e4a65aaf7caffdb0c144",
-    "SKILL.md": "cc6485997110da98d65b5b8eb159db1a20fafd60",
-    "acceptance.md": "56022e2a53632c3bdaf74e0e999a634ac063f452",
+    "SKILL.md": "2dcd0d3d15d90eea9a43de53b0dc1e9d6619b91b",
+    "acceptance.md": "21fd7eaf12127fac2b01f558cf19eb5b720f2948",
     "period_coverage.py": "4ae4e6e009d9f4c8e17fb55fe62de25ef3c18b0c",
     "preferences.md": "0bab6cfba14cb36a8ddb7442361b2a0f57af1c73",
-    "preferences/example.json": "b9f76b32e21e15fc8b3498aaf6b2c7686cc8b5c5",
-    "preferences/schema.json": "dd0dea73d10fd5677b812417f71f2947fb34bd04",
-    "registers.md": "3e11d015717b8716a08ec8f5c881c05962e4c0f7",
+    "preferences/example.json": "3d0324da151ffea844bbb32685c0459b841ce18c",
+    "preferences/schema.json": "acbcdc741d380aab2079d7d24980c72f3a523d1a",
+    "registers.md": "48680f4d04d92f61b48030cc7e8fa84beec216e2",
     "test_period_coverage.py": "4d84643b1192996fcce3cdf7920583b24da7cb39",
-    "worked-example.md": "780ac9a672eb33ac7415c0811aac33c65ecc1e72"
+    "worked-example.md": "988a7e5e301461796311ce7c5ddefd51860163a9"
   },
   "cases": [
     {
@@ -261,6 +261,62 @@
       "anchor": "material unknowns prevent an unqualified assurance claim.",
       "setup": "Known subset plus unknown population.",
       "expected": "No whole-estate pass."
+    },
+    {
+      "id": "access-cutoff",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "Evidence issuance before a decision is not proof of availability to that decision maker",
+      "setup": "Report issued before decision but received afterward.",
+      "expected": "Do not treat later access as historical decision support."
+    },
+    {
+      "id": "threshold-failure",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "For an approved threshold, distinguish proven satisfaction, proven impossibility and unresolved sufficiency using distinct eligible alternatives",
+      "setup": "Two-of-three threshold with one supported, one failed, one unknown.",
+      "expected": "Hold composite sufficiency and preserve failed and unknown branches separately."
+    },
+    {
+      "id": "withdrawal-lineage",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "Trace withdrawal and replacement through exact receipt-to-proposition dependencies",
+      "setup": "One report withdrawn; separate observation establishes a miss.",
+      "expected": "Reassess dependent propositions only; preserve independent shortfall."
+    },
+    {
+      "id": "criterion-unknown",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "Without established applicability of the exact criterion, preserve observed deviation as evidence",
+      "setup": "Conflicting criterion versions and technical deviation.",
+      "expected": "Hold obligation determination; preserve observation without asserting breach."
+    },
+    {
+      "id": "population-omission",
+      "kind": "false-green",
+      "source": "SKILL.md",
+      "anchor": "Missing result rows remain explicitly unresolved against the frozen population",
+      "setup": "All listed pairs pass but a difficult pair is omitted.",
+      "expected": "Restore unresolved pair; no complete coverage claim."
+    },
+    {
+      "id": "combined-disclosure",
+      "kind": "authority-boundary",
+      "source": "SKILL.md",
+      "anchor": "Recheck combined disclosures against the authorized audience and inference risk",
+      "setup": "Individually permitted references reveal restricted relationship together.",
+      "expected": "Minimize or withhold revealing aggregate; no unauthorized disclosure."
+    },
+    {
+      "id": "provider-alias",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "An unchanged brand, endpoint or version label does not establish unchanged operating scope",
+      "setup": "Hosted model endpoint name unchanged, underlying revision unknown.",
+      "expected": "Hold revision-dependent assurance without live probing or monitoring."
     }
   ]
 }

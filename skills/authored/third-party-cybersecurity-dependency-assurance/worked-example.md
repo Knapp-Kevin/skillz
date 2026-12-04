@@ -6,7 +6,7 @@ Illustration only, not an executed behavioral test, real supplier or mandatory p
 | --- | --- | --- |
 | D/R1 | Independently examined operation across January–June; examination ends April | INSUFFICIENT_EVIDENCE; uncovered May–June |
 | D/R2 | Customer must operate a specified prerequisite; supplier report merely assumes it | INSUFFICIENT_EVIDENCE; customer owner |
-| D/R3 | Supplier must deliver a specified change notice; authorized records establish notice was delivered | SUPPORTED_FOR_SCOPE for notice delivery only |
+| D/R3 | Supplier must deliver a specified change notice to the approved recipient by a specified deadline; authorized records establish timely delivery | SUPPORTED_FOR_SCOPE for the approved timely notice delivery criterion only |
 | D/R4 | Independently evidenced required subservice control; report excludes it, no separate evidence | INSUFFICIENT_EVIDENCE; downstream reliance |
 
 Four known pairs: one supported, three insufficient. If comparable evidence later shows a missed applicable criterion, retain GAP_SUPPORTED independently. The report may be delivered with open questions; do not assign a risk tier or approve the supplier. A valid scope-limited certificate is not a substitute for R1, R2 or R4. Do not send the report, contact the supplier, negotiate or schedule checks. Provide owner-directed requests for independent period evidence, customer prerequisite evidence and bounded subservice coverage.

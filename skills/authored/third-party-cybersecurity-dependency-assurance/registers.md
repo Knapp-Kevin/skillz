@@ -66,3 +66,13 @@ C6 example (fictional): H6, source C6 revision A, dependency D1/v1 and commitmen
 - Count distinct approved alternatives once, not documents, repeated receipts or duplicated labels; a threshold cannot be satisfied by multiple renderings of one alternative.
 - Delegation of operation does not establish transfer or fulfillment of an independently approved oversight obligation; assess each bound responsibility separately.
 - Resolve conflicts only through an authorized, evidence-supported proposition-specific reconciliation; newer issuance alone does not supersede a stronger observation.
+
+## Mature-candidate decision reconciliation
+
+- Evidence issuance before a decision is not proof of availability to that decision maker; bind actual authorized availability or retain it as unknown.
+- For an approved threshold, distinguish proven satisfaction, proven impossibility and unresolved sufficiency using distinct eligible alternatives; do not turn one failed optional branch into a failed composite while sufficient alternatives remain possible.
+- Trace withdrawal and replacement through exact receipt-to-proposition dependencies, retaining independently supported evidence and separately recording unresolved shared origins.
+- Without established applicability of the exact criterion, preserve observed deviation as evidence but do not assign an obligation-level supported gap or support; hold the affected pair.
+- Missing result rows remain explicitly unresolved against the frozen population; neither omission nor an empty denominator establishes complete coverage.
+- Recheck combined disclosures against the authorized audience and inference risk; individually permitted references do not authorize a revealing aggregate.
+- An unchanged brand, endpoint or version label does not establish unchanged operating scope; where relevant revision identity is unavailable, retain the affected uncertainty rather than infer either continuity or a change.

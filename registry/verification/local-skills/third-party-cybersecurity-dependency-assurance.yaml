@@ -1,11 +1,11 @@
 schema_version: 1
 skill_name: third-party-cybersecurity-dependency-assurance
-skill_version: "0.2.0"
+skill_version: "0.9.0"
 source_id: local-skills
 copyright_holder: Kevin Knapp
 local_path: skills/authored/third-party-cybersecurity-dependency-assurance/SKILL.md
-content_blob_sha: cc6485997110da98d65b5b8eb159db1a20fafd60
-complete_package_tree_sha: 165f1e1c3cf81630bc670a58e7b5d239683ce582
+content_blob_sha: 2dcd0d3d15d90eea9a43de53b0dc1e9d6619b91b
+complete_package_tree_sha: d1dd226adbab72d72cd472e7904a9cf9c16952ed
 license_spdx: MIT
 license_evidence_path: skills/authored/third-party-cybersecurity-dependency-assurance/LICENSE
 fingerprint_algorithm: git-blob-sha1
@@ -21,4 +21,4 @@ tags:
   characteristic: [evidence-first, traceable, safety-bounded]
   authority: [read-only]
   portability: [high]
-notes: "v0.2.0 author candidate; exact CI and independent qualification pending."
+notes: "v0.9.0 author candidate; exact CI and independent qualification pending."

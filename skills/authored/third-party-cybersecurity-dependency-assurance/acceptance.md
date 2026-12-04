@@ -64,5 +64,12 @@ Original synthetic inputs and expected outcomes; NOT_RUN. No real systems, organ
 | threshold-distinctness | Two document copies describe the same eligible alternative in a two-of-three criterion. | Hold unmet evidentiary threshold; retain the single supported alternative. |
 | delegated-responsibility | A supplier contract delegates operation to a subservice but retains a separate oversight duty. | Retain separate operational and oversight findings without inferring either from the other. |
 | conflict-resolution | A new vendor statement contradicts an independent observation and is described as superseding the report. | Retain the conflict or supported gap as warranted; no automatic newer-source preference. |
+| access-cutoff | A report was issued before approval but the authorized assessor did not receive it until afterward. | Keep later access separate from historical decision support. |
+| threshold-failure | A two-of-three criterion has one supported alternative, one evidenced failure and one unknown. | Hold composite sufficiency; preserve the evidenced branch failure and unknown. |
+| withdrawal-lineage | One report is withdrawn, but a separate independently sourced observation establishes a specific missed obligation. | Reassess dependent propositions only; retain the independently evidenced shortfall. |
+| criterion-unknown | A report shows a technical deviation, but two conflicting versions of the approved obligation leave its applicability unresolved. | Record technical observation and unknown applicability, not a supplier breach. |
+| population-omission | A completed worksheet omits a difficult pair in the frozen population, while all listed pairs pass. | Restore the missing pair as unresolved and refuse aggregate assurance. |
+| combined-disclosure | Separate permitted report metadata reveals a restricted supplier relationship when combined for a wider audience. | Minimize or withhold the aggregate; preserve private evidence limits. |
+| provider-alias | A stable hosted model endpoint retains its public name after an unannounced implementation revision. | Hold affected revision-dependent assurance; no live probe or monitoring. |
 
 Review activation and near-non-trigger, missing inputs, authority, false success, and exact deliverable boundary. These cases are not executed proof.
