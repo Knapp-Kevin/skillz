@@ -914,5 +914,112 @@ class ObservationScopeTests(unittest.TestCase):
         self.assertEqual(result["status"], "INCONCLUSIVE")
 
 
+
+class DiagnosticGuidanceTests(unittest.TestCase):
+    def scoped(self):
+        return ObservationScopeTests().scoped()
+
+    def checks(self, data):
+        report = audit.audit(data)
+        checks = report["next_evidence_checks"]
+        self.assertEqual(report["next_checks_authorize_actions"], False)
+        self.assertTrue(all(set(item) == {"check", "target", "basis"} for item in checks))
+        return report, [(item["check"], item["target"]) for item in checks]
+
+    def test_parity_requires_no_additional_structural_evidence(self):
+        report, checks = self.checks(self.scoped())
+        self.assertEqual(report["status"], "OBSERVED_PARITY")
+        self.assertEqual(checks, [])
+
+    def test_missing_stage_is_one_targeted_capture_check(self):
+        data = self.scoped()
+        data["stages"]["host_visible"] = None
+        report, checks = self.checks(data)
+        self.assertEqual(checks, [("COMPLETE_STAGE_CAPTURE", "host_visible")])
+        self.assertEqual(set(report["next_evidence_checks"][0]["basis"]), {
+            "STAGE_NOT_OBSERVED:host_visible", "SCOPE_OBSERVATION_MISSING:host_visible",
+            "FRESHNESS_OBSERVATION_MISSING:host_visible"})
+
+    def test_scope_revision_context_take_precedence_over_difference(self):
+        data = self.scoped()
+        host = data["stages"]["host_visible"]
+        host["source_revision"] = "other-revision"
+        host["context_tag"] = "other-context"
+        host["observer_tag"] = "other-observer"
+        host["tools"].pop()
+        report, checks = self.checks(data)
+        self.assertEqual(checks, [("RECONCILE_SCOPE", "host_visible")])
+        self.assertEqual(report["observed_differences"], [])
+        self.assertEqual(len(report["next_evidence_checks"][0]["basis"]), 3)
+        self.assertNotIn("other-observer", json.dumps(report))
+        self.assertNotIn("other-context", json.dumps(report))
+
+    def test_page_time_and_pagination_checks_are_deduplicated(self):
+        data = self.scoped()
+        page = data["stages"]["mcp_list"]["pages"][0]
+        page["next_cursor"] = "synthetic-private-cursor"
+        page["captured_at"] = "2026-11-22T20:00:01Z"
+        report, checks = self.checks(data)
+        self.assertEqual(checks, [("RECONCILE_CAPTURE_TIME", "mcp_list"),
+                                  ("COMPLETE_MCP_PAGINATION", "mcp_list")])
+        self.assertNotIn("synthetic-private-cursor", json.dumps(report))
+        self.assertEqual(report["observed_differences"], [])
+
+    def test_known_differences_and_schema_gap_have_distinct_checks(self):
+        data = self.scoped()
+        HostSchemaCoverageTests().hide(data)
+        data["stages"]["host_visible"]["tools"].pop()
+        report, checks = self.checks(data)
+        self.assertEqual(checks, [("OBTAIN_FULL_HOST_SCHEMAS", "host_visible"),
+                                  ("COMPARE_BOUNDARY_EVIDENCE", "mcp_list_to_host_visible")])
+        self.assertEqual(report["status"], "OBSERVED_DIFFERENCE")
+
+    def test_multiple_names_grouped_by_boundary_without_names(self):
+        data = self.scoped()
+        data["stages"]["host_visible"]["tools"] = []
+        data["stages"]["backend_registry"]["tools"].append(tool("private-fictional-tool"))
+        report, checks = self.checks(data)
+        self.assertEqual(checks, [
+            ("COMPARE_BOUNDARY_EVIDENCE", "backend_registry_to_mcp_list"),
+            ("COMPARE_BOUNDARY_EVIDENCE", "mcp_list_to_host_visible")])
+        self.assertNotIn("private-fictional-tool", json.dumps(report["next_evidence_checks"]))
+        self.assertEqual(len(report["observed_differences"]), 4)
+
+    def test_global_skew_requires_capture_set_reconciliation(self):
+        data = self.scoped()
+        data["expected_scope"]["max_age_seconds"] = 600
+        data["stages"]["backend_registry"]["captured_at"] = "2026-11-22T19:54:59Z"
+        _, checks = self.checks(data)
+        self.assertEqual(checks, [("RECONCILE_CAPTURE_TIME", "capture_set")])
+
+    def test_mixed_cache_and_public_advisory_are_separate(self):
+        data = self.scoped()
+        pages = data["stages"]["mcp_list"]["pages"]
+        pages[0]["next_cursor"] = "next"
+        pages.append({"request_cursor": "next", "next_cursor": None,
+                      "captured_at": WHEN, "ttlMs": 0, "cacheScope": "public",
+                      "tools": []})
+        _, checks = self.checks(data)
+        self.assertEqual(checks, [("RECONCILE_CACHE_SCOPE", "mcp_list"),
+                                  ("REVIEW_PUBLIC_CACHE_SCOPE", "mcp_list")])
+
+    def test_every_reason_and_advisory_is_covered_by_basis(self):
+        data = self.scoped()
+        data["stages"]["backend_registry"]["complete"] = False
+        data["stages"]["host_visible"]["observer_tag"] = "other"
+        HostSchemaCoverageTests().hide(data)
+        data["stages"]["mcp_list"]["pages"][0]["cacheScope"] = "public"
+        report, _ = self.checks(data)
+        basis = {x for item in report["next_evidence_checks"] for x in item["basis"]}
+        self.assertEqual(basis, set(report["inconclusive_reasons"] + report["advisories"]))
+        self.assertEqual(report["status"], "INCONCLUSIVE")
+
+    def test_legacy_outputs_do_not_gain_diagnostic_fields(self):
+        for data in (sample(), HostSchemaCoverageTests().schema2()):
+            report = audit.audit(data)
+            self.assertNotIn("next_evidence_checks", report)
+            self.assertNotIn("next_checks_authorize_actions", report)
+
+
 if __name__ == "__main__":
     unittest.main()
