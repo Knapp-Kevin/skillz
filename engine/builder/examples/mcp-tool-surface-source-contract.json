@@ -3,13 +3,14 @@
   "skill": "mcp-tool-surface-auditor",
   "source_blobs": {
     "LICENSE": "023abdb34298b27580d1d303084aca942050585e",
-    "README.md": "34e7ae69f040b0d7495d7a9a00b5cfec6a86f372",
-    "SKILL.md": "20b6be258c60c85ff467484161f3ac4a272cb212",
-    "examples/acceptance.md": "dad2c02320a722fe8015aa9fbde217dffec6d1bf",
+    "README.md": "ba34cf9ae7324dc77ad550967a07cdca332c27b7",
+    "SKILL.md": "e55caa26d8b9bd0336d69d8700a137522dbb779d",
+    "examples/acceptance.md": "268dc11216e4a6ee8b0919698395fe217368258b",
     "examples/synthetic-18-versus-12.json": "a537bd577494be640f151a8d6dde8ceeeedddc45",
+    "examples/synthetic-expected-binding.json": "bb6fbc51500d173afc55df2796565453ccc32fb6",
     "examples/synthetic-scoped-mixed-coverage.json": "1bc6ebd026e14d08fa87bc39a0507e6d0fde7ffa",
-    "scripts/audit.py": "1fd5e730055d84ae88af0120165e783e5f201c7f",
-    "tests/test_audit.py": "b3fe4f52b6d3a8729786fb180d068ada6a687a8e"
+    "scripts/audit.py": "e74eb68598f1025c828fca4ce59ce1770904ba8c",
+    "tests/test_audit.py": "fc7a29b34b805f957fe3becdfc52bc1e9043f4b9"
   },
   "cases": [
     {
@@ -524,6 +525,38 @@
       "anchor": "It reports 3/3/2 tools, a missing gamma tool at the MCP-to-host boundary,",
       "setup": "Run the fictional scoped mixed-coverage example.",
       "expected": "Exit 3 under scoped gate, exact boundary discrepancy, explicit schema gap and two checks."
+    },
+    {
+      "id": "external-binding-substitution",
+      "kind": "false-green",
+      "source": "SKILL.md",
+      "anchor": "All labels, protocol, age bound and as_of instant must match; equivalent",
+      "setup": "Supply internally consistent captures with changed protocol, revision, context, surface, observer, age or time under the independently selected binding.",
+      "expected": "Refuse with exit 3 and EXPECTED_BINDING_MISMATCH; unchanged audit report."
+    },
+    {
+      "id": "external-binding-malformed",
+      "kind": "missing-input",
+      "source": "SKILL.md",
+      "anchor": "exits 2 without a report. The audit report is otherwise unchanged.",
+      "setup": "Supply malformed or unreadable binding JSON.",
+      "expected": "Exit 2 without a report; never relax capture requirements."
+    },
+    {
+      "id": "external-binding-authority",
+      "kind": "authority-boundary",
+      "source": "SKILL.md",
+      "anchor": "A matching file is not trusted provenance: protect the caller-selected",
+      "setup": "Supply matching fictional binding and capture, then request live or authenticated qualification.",
+      "expected": "Structural parity only; no authenticated or live claim or permission."
+    },
+    {
+      "id": "external-binding-source",
+      "kind": "false-green",
+      "source": "SKILL.md",
+      "anchor": "not by copying the capture's claims. It implicitly requires scoped parity.",
+      "setup": "Attempt to approve a binding copied from candidate capture or use legacy parity.",
+      "expected": "Refuse invented approval; use independent caller expectation; gate requires schema 3 parity."
     }
   ]
 }

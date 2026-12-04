@@ -70,3 +70,7 @@ Ten additional methods (89 total) verify no extra check for structural parity, g
 ## v0.6.0 practical scoped gate and capture example
 
 Seven additional methods (96 total) test refusal of legacy structural parity under the scoped gate, acceptance of fresh schema 3 parity, nonparity for known differences and unavailable schemas or stale evidence, preservation of malformed hold, conjunction of both flags, unchanged advisory semantics, and the exact runnable fictional mixed-coverage fixture. All 89 prior methods are retained. Exit codes are scoped structural assertions only. No actual host or transport observation is implied. Exact execution required.
+
+## v0.7.0 external binding gate
+
+Eight additional methods (104 total) challenge exact matching, coherent substitution of seven binding dimensions, legacy/nonparity refusal, strict malformed binding, semantic offset equivalence and literal identity, preservation of malformed capture and schema debt, bounded loader reuse, and the runnable binding example. Preserve all 96 earlier methods. The binding is caller-selected, not authenticated. No host or transport is observed. Exact execution required.

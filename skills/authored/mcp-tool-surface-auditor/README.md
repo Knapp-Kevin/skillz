@@ -5,8 +5,8 @@ claimed inventories: backend registration, complete MCP `tools/list`,
 and one host's visible tools. Investigate differences without
 claiming the host or server caused them.
 
-This **standalone eight-file** first-party MIT skill includes an
-optional Python 3.9+ read-only offline script, 96 specified
+This **standalone nine-file** first-party MIT skill includes an
+optional Python 3.9+ read-only offline script, 104 specified
 positive/negative tests and a completely fictional **18 upstream
 tools / 12 host-visible tools** case.
 
@@ -46,3 +46,13 @@ python3 scripts/audit.py --input examples/synthetic-scoped-mixed-coverage.json -
 ```
 
 This invented example intentionally exits 3: it contains 3/3/2 tools, one missing downstream name and one unavailable host schema. Inspect the two categorical evidence checks; the example does not call a live host or validate any connection.
+
+## v0.7.0 separately selected expected binding
+
+For automated checks, select a binding independently of the candidate capture, from the approved plan. Supply `--expected-binding` with a schema-1 binding file containing the protocol, revision, context and schema-3 expected_scope. This implicitly requires scoped structural parity. A valid coherent capture with different binding or a legacy schema exits 3; a malformed binding exits 2. The report describes the capture, not the gate result; inspect the exit status and categorical stderr. No file authenticates actual provenance or time.
+
+```sh
+python3 scripts/audit.py --input examples/synthetic-scoped-mixed-coverage.json --expected-binding examples/synthetic-expected-binding.json
+```
+
+The matching fictional binding still exits 3 because the example has an observed difference. Never copy untrusted capture values into an approved binding merely to pass.

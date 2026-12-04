@@ -6,7 +6,7 @@ metadata:
   author: Skillz Maintainers
   category: Agent Systems & Software Engineering
   display-name: MCP Tool Surface Auditor
-  version: 0.6.0
+  version: 0.7.0
   license: MIT
 ---
 
@@ -190,6 +190,19 @@ condition, 2 for malformed input, and 0 only for schema 3 parity.
 Advisories alone do not change structural parity. An exit 0 is not
 authentication, invocation permission, or evidence of live operation.
 Gate failure does not rewrite the report.
+
+For independent caller expectations, pass `--expected-binding FILE`.
+This separate bounded JSON has schema_version 1, protocol_revision,
+source_revision, context_tag and expected_scope (the schema 3 scope
+object). Select it from the approved plan before inspecting the capture,
+not by copying the capture's claims. It implicitly requires scoped parity.
+All labels, protocol, age bound and as_of instant must match; equivalent
+timezone offsets are accepted. A coherent substituted scope or legacy
+capture exits 3 with EXPECTED_BINDING_MISMATCH on stderr; malformed binding
+exits 2 without a report. The audit report is otherwise unchanged.
+A matching file is not trusted provenance: protect the caller-selected
+binding and capture independently. No identity, time or authority is
+authenticated. See [fictional binding](examples/synthetic-expected-binding.json).
 
 For a runnable example of an unavailable host schema plus a known
 missing tool, use the entirely fictional

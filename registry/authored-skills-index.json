@@ -1200,21 +1200,21 @@
       "license_verified_at": "2026-11-22",
       "provenance_path": "registry/skills/local-skills/mcp-tool-surface-auditor.yaml",
       "verification_path": "registry/verification/local-skills/mcp-tool-surface-auditor.yaml",
-      "skill_blob_sha": "20b6be258c60c85ff467484161f3ac4a272cb212",
-      "package_tree_sha": "4d806a8c151e3ba71e27984a7b826aa910adcd62",
-      "package_file_count": 8,
+      "skill_blob_sha": "e55caa26d8b9bd0336d69d8700a137522dbb779d",
+      "package_tree_sha": "884d9a4f6fb285533ab5f5bb67a6aef917cf258b",
+      "package_file_count": 9,
       "review_status": "needs-re-review",
       "review_score": "NOT_ASSESSED_UPDATED_SOURCE",
       "behavioral_validation": "not-run",
       "host_authority": "read-only; optional offline comparison on sanitized caller-supplied file; live host capture requires separate authorization",
       "publication_status": "reference-only-not-production-qualified",
       "rights_note": "Original MIT skill; no private tool arguments, credentials, customer data or external source instructions copied. Source hashes are structural and do not authenticate actual host captures.",
-      "package_version": "0.6.0",
+      "package_version": "0.7.0",
       "capability_paths": [
         "agent-mcp-development/mcp-clients-servers",
         "agent-mcp-development/evaluation"
       ],
-      "review_note": "Internal v0.6.0 explicit scoped CLI gate and runnable mixed-coverage capture; 96 regression methods specified. Exact v0.5.0 89/89 and five hosted workflows PASS; 14/14 targeted mutants killed. Successor run pending. No real MCP transport or host was inspected. Native and comparative outcomes NOT_RUN."
+      "review_note": "Internal v0.7.0 separately selected expected binding; 104 regression methods specified. Exact v0.6.0 96/96 and five hosted gates PASS at a158b9a7. Successor run pending. No real MCP transport or host was inspected. Native and comparative outcomes NOT_RUN."
     },
     {
       "id": "pr-integration-surgeon",

@@ -288,6 +288,39 @@ def diagnostic_checks(reasons, advisories, differences):
                                                    targets.index(item[0][1])))]
 
 
+def validate_scope(scope):
+    fields(scope, ("surface_tag", "observers", "as_of", "max_age_seconds"),
+           label="expected scope")
+    identifier(scope["surface_tag"], "expected surface")
+    fields(scope["observers"], STAGES, label="expected observers")
+    for observer in scope["observers"].values():
+        identifier(observer, "expected observer")
+    as_of = timestamp(scope["as_of"])
+    age = scope["max_age_seconds"]
+    require(type(age) is int and 1 <= age <= 86400, "invalid maximum capture age")
+    return as_of, age
+
+
+def binding_key(data):
+    protocol = data["protocol_revision"]
+    require(isinstance(protocol, str) and protocol in PROTOCOLS,
+            "unsupported protocol revision")
+    revision = identifier(data["source_revision"], "revision", 128)
+    context = identifier(data["context_tag"], "context", 128)
+    scope = data["expected_scope"]
+    as_of, age = validate_scope(scope)
+    return (protocol, revision, context, scope["surface_tag"],
+            tuple(scope["observers"][stage] for stage in STAGES), as_of, age)
+
+
+def expected_binding(data):
+    fields(data, ("schema_version", "protocol_revision", "source_revision",
+                  "context_tag", "expected_scope"), label="expected binding")
+    require(type(data["schema_version"]) is int and data["schema_version"] == 1,
+            "unsupported expected binding schema")
+    return binding_key(data)
+
+
 def audit(data):
     require(isinstance(data, dict), "bundle: dictionary required")
     version = data.get("schema_version")
@@ -302,15 +335,7 @@ def audit(data):
     freshness_reasons = []
     if scoped:
         scope = data["expected_scope"]
-        fields(scope, ("surface_tag", "observers", "as_of", "max_age_seconds"),
-               label="expected scope")
-        identifier(scope["surface_tag"], "expected surface")
-        fields(scope["observers"], STAGES, label="expected observers")
-        for observer in scope["observers"].values():
-            identifier(observer, "expected observer")
-        as_of = timestamp(scope["as_of"])
-        age = scope["max_age_seconds"]
-        require(type(age) is int and 1 <= age <= 86400, "invalid maximum capture age")
+        as_of, age = validate_scope(scope)
 
         def check_age(when, label):
             if when > as_of:
@@ -460,13 +485,19 @@ def main():
                         help="Exit 3 unless all provided stages establish parity")
     parser.add_argument("--require-scoped-parity", action="store_true",
                         help="Exit 3 unless schema 3 establishes scoped structural parity")
+    parser.add_argument("--expected-binding", help="Separate caller-selected binding JSON; requires scoped parity")
     args = parser.parse_args()
     try:
-        result = audit(load(args.input))
+        pin = expected_binding(load(args.expected_binding)) if args.expected_binding is not None else None
+        data = load(args.input)
+        result = audit(data)
         print(json.dumps(result, indent=2, sort_keys=True))
+        if pin is not None and (result["schema_version"] != 3 or binding_key(data) != pin):
+            print("EXPECTED_BINDING_MISMATCH", file=sys.stderr)
+            return 3
         if args.require_scoped_parity and result["schema_version"] != 3:
             return 3
-        if (args.require_parity or args.require_scoped_parity) and result["status"] != "OBSERVED_PARITY":
+        if (args.require_parity or args.require_scoped_parity or pin is not None) and result["status"] != "OBSERVED_PARITY":
             return 3
         return 0
     except EvidenceHold as exc:
