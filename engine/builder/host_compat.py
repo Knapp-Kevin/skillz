@@ -207,7 +207,7 @@ CLAUDE_DISCOVERY = {
         "Audit authorized employer healthcare, PBM and benefits contracts for fees, rebates, opaque compensation, billing and audit restrictions. Not clinical advice or personal plan selection.",
     ),
     "mcp-tool-surface-auditor": (
-        "e55caa26d8b9bd0336d69d8700a137522dbb779d",
+        "0502a67584c6482ebcaf4e2acce8bc9bff00a0eb",
         "Compare captured backend tool registry, complete MCP tools/list and host-visible tool inventories. Locate observed differences without inventing cause, access or host support.",
     ),
     "meddpicc-opportunity-assurance": (
@@ -223,7 +223,7 @@ CLAUDE_DISCOVERY = {
         "Audit supplied story outlines or scenes for causal gaps, missing setup/payoff, continuity, character decisions and unresolved threads. Do not rewrite or modify the manuscript.",
     ),
     "pr-integration-surgeon": (
-        "ecd5044d265c95e7c61e54946136075b68eb4fa1",
+        "5437a2a6b4a5e435919c398acd808cf03c5cb588",
         "Plan dependency-safe PR backlog recovery using exact-head evidence, conflicts, stale checks, review holds, stacks and postmerge proof. A snapshot grants no merge authority.",
     ),
     "recursive-refinement-trace": (

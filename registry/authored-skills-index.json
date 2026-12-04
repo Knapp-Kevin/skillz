@@ -1200,8 +1200,8 @@
       "license_verified_at": "2026-11-22",
       "provenance_path": "registry/skills/local-skills/mcp-tool-surface-auditor.yaml",
       "verification_path": "registry/verification/local-skills/mcp-tool-surface-auditor.yaml",
-      "skill_blob_sha": "e55caa26d8b9bd0336d69d8700a137522dbb779d",
-      "package_tree_sha": "884d9a4f6fb285533ab5f5bb67a6aef917cf258b",
+      "skill_blob_sha": "0502a67584c6482ebcaf4e2acce8bc9bff00a0eb",
+      "package_tree_sha": "633364638adfbef5f0e043db6b0a0cded7b75bad",
       "package_file_count": 9,
       "review_status": "needs-re-review",
       "review_score": "NOT_ASSESSED_UPDATED_SOURCE",
@@ -1209,12 +1209,12 @@
       "host_authority": "read-only; optional offline comparison on sanitized caller-supplied file; live host capture requires separate authorization",
       "publication_status": "reference-only-not-production-qualified",
       "rights_note": "Original MIT skill; no private tool arguments, credentials, customer data or external source instructions copied. Source hashes are structural and do not authenticate actual host captures.",
-      "package_version": "0.7.0",
+      "package_version": "0.9.0",
       "capability_paths": [
         "agent-mcp-development/mcp-clients-servers",
         "agent-mcp-development/evaluation"
       ],
-      "review_note": "Internal v0.7.0 separately selected expected binding; 104 regression methods specified. Exact v0.6.0 96/96 and five hosted gates PASS at a158b9a7. Successor run pending. No real MCP transport or host was inspected. Native and comparative outcomes NOT_RUN."
+      "review_note": "Mature v0.9.0 candidate: v0.7.0 exact 104/104 and five hosted gates PASS; Linux Python 3.9–3.14 each 104/104 and both demos; 14/14 binding mutations detected. Version metadata only in package; exact successor qualification and independent review pending. No real MCP transport or host was inspected. Native and comparative outcomes NOT_RUN."
     },
     {
       "id": "pr-integration-surgeon",
@@ -1231,21 +1231,21 @@
       "license_verified_at": "2026-11-22",
       "provenance_path": "registry/skills/local-skills/pr-integration-surgeon.yaml",
       "verification_path": "registry/verification/local-skills/pr-integration-surgeon.yaml",
-      "skill_blob_sha": "ecd5044d265c95e7c61e54946136075b68eb4fa1",
-      "package_tree_sha": "4d7f79a2a3b9eff394b36eb0283c2ec158b81028",
-      "package_file_count": 10,
+      "skill_blob_sha": "5437a2a6b4a5e435919c398acd808cf03c5cb588",
+      "package_tree_sha": "c028dfb8b24a5bed858d6a0d29c8ea936eb32f8f",
+      "package_file_count": 14,
       "review_status": "needs-re-review",
       "review_score": "NOT_ASSESSED_UPDATED_SOURCE",
       "behavioral_validation": "not-run",
       "host_authority": "read-only by default; caller-supplied sanitized local snapshot, no network or merge; mutations only through independent current GitHub authorization and actual checks",
       "publication_status": "reference-only-not-production-qualified",
       "rights_note": "Original MIT package; external GitHub API docs used as factual provider context, not copied instructions. No private GitHub data, credentials or real customer source.",
-      "package_version": "0.3.0",
+      "package_version": "1.0.0",
       "capability_paths": [
         "software-engineering/maintenance",
         "cloud-devops/ci-cd"
       ],
-      "review_note": "v0.3.0 bounded planner candidate #1082: typed inputs, explicit depth, nonzero SHA, bounded overlap output, negative review retention, private preferences. Prior 54/54 historical; exact successor tests and review pending; native outcomes NOT_RUN."
+      "review_note": "v1.0.0 final-version candidate #1082; independent mature v0.9.0 ACCEPT_SCOPE (7395076073): 96/96 tests twice, 10/10 mutations caught, 28/28 oracle comparisons, 10/10 assessed hosts. Five-file version/documentation delta; final exact review pending. Native and live outcomes NOT_RUN."
     },
     {
       "id": "release-evidence-reconciler",

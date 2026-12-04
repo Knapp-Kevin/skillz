@@ -6,7 +6,7 @@ metadata:
   author: Skillz Maintainers
   category: Agent Systems & Software Engineering
   display-name: MCP Tool Surface Auditor
-  version: 0.7.0
+  version: 0.9.0
   license: MIT
 ---
 
