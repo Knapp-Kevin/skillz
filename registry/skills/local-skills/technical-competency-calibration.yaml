@@ -19,8 +19,8 @@ portability: high
 review_status: needs-re-review
 dependency_status: self-contained
 dependencies: "Eleven-file standalone reference package; no mandatory external runtime, storage or network."
-content_blob_sha: 734f337b86aac686c2175abea416f0252ca4dd21
-complete_package_tree_sha: ef43ecddf8d0ef4b86a33a4419dcda10717576e6
+content_blob_sha: 3e40237d96bd3ef856e8d5201058c0016bf5aa07
+complete_package_tree_sha: 6ed9f078694253a166e19b4abda5c6c3c90fa9bb
 import_eligibility: review-required
 source_rights: "Independently authored MIT original instructions and fictional probes."
 rationale: >-
