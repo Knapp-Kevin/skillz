@@ -6,7 +6,7 @@ and one host's visible tools. Investigate differences without
 claiming the host or server caused them.
 
 This **standalone seven-file** first-party MIT skill includes an
-optional Python 3.9+ read-only offline script, 46 specified
+optional Python 3.9+ read-only offline script, 56 specified
 positive/negative tests and a completely fictional **18 upstream
 tools / 12 host-visible tools** case.
 
@@ -22,3 +22,5 @@ Read [SKILL.md](SKILL.md) and
 [the adversarial acceptance cases](examples/acceptance.md).
 
 Local normalized input limits are one MiB, 64 JSON containers, 64 pages and 256 tools per inventory. Only null terminates a normalized cursor chain; empty opaque cursors remain valid. Incomplete or mixed-scope capture is inconclusive, not a host defect. Lexical file preflight is not race-proof; use a host-enforced stable snapshot for mutable untrusted trees. No persistent preference keys are supported.
+
+The timestamp grammar is explicit across Python versions. Invalid calendar or UTC-conversion values are held, including extreme offsets; a missing or null stage is unobserved. Cache-hint and identifier restrictions are local normalized-capture constraints, not wire-protocol certification.

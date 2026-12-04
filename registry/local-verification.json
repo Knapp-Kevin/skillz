@@ -1055,8 +1055,8 @@
       "skill_name": "mcp-tool-surface-auditor",
       "local_path": "skills/authored/mcp-tool-surface-auditor/SKILL.md",
       "fingerprint_algorithm": "git-blob-sha1",
-      "content_blob_sha": "671ad20e1ea3270e42bb4aee74124ae6512c3cef",
-      "complete_package_tree_sha": "be151b11f5aa5eb4ceb24877b2b8f4b8a9915940",
+      "content_blob_sha": "7625dc573a8a69bc6850ff1af2b0bacb4e8b2551",
+      "complete_package_tree_sha": "e54eb303257207898ccd1611cbc0638d2c16b320",
       "verification_status": "unverified",
       "validation_status": "not-run",
       "rubric_score": "NOT_ASSESSED_UPDATED_SOURCE",
@@ -1083,7 +1083,7 @@
           "high"
         ]
       },
-      "notes": "Internal red-first development only: predecessor 46/46 passed, but M1 timestamp overflow and L1-L3 coverage/portability gaps found. Successor executable suite pending; no offline pass asserted for changed test suite. No real MCP transport or host was inspected.",
+      "notes": "Internal v0.2.1 hardening; 56 methods specified, red-first 7 failures and 2 errors on d2c2908f; successor run pending. Historical v0.2.0 46/46 is not successor evidence. No real MCP transport or host was inspected.",
       "reviewed_at": "2026-12-03"
     }
   ],

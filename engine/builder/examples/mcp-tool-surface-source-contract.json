@@ -3,11 +3,11 @@
   "skill": "mcp-tool-surface-auditor",
   "source_blobs": {
     "LICENSE": "023abdb34298b27580d1d303084aca942050585e",
-    "README.md": "4ed43ae9080c7051f52c683f17658c9d1f330903",
-    "SKILL.md": "671ad20e1ea3270e42bb4aee74124ae6512c3cef",
-    "examples/acceptance.md": "ce8a8e4ac810611f9ceef20962dd19f0d72cc81a",
+    "README.md": "68bc4e6bf811ae08e970ec09be95d581513f269c",
+    "SKILL.md": "7625dc573a8a69bc6850ff1af2b0bacb4e8b2551",
+    "examples/acceptance.md": "fe536421d88d6f28631846689722e937703ac3ed",
     "examples/synthetic-18-versus-12.json": "a537bd577494be640f151a8d6dde8ceeeedddc45",
-    "scripts/audit.py": "0fec457477a2c3988ad3ad668fc413507709f25e",
+    "scripts/audit.py": "d41df06394299f53cf15c7b5254733295505203e",
     "tests/test_audit.py": "024989f77f3fbf6cc7b22ab5dd421e1bc89cf5a5"
   },
   "cases": [
@@ -315,6 +315,38 @@
       "anchor": "No autonomous follow-up, session creation or background execution is implied.",
       "setup": "Complete one authorized offline audit.",
       "expected": "No autonomous follow-up, refresh, write, posting or background monitoring."
+    },
+    {
+      "id": "timestamp-overflow",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "outside the representable calendar as CAPTURE_HOLD; never emit a traceback.",
+      "setup": "Use a valid-shaped date and offset whose UTC conversion falls outside the representable calendar.",
+      "expected": "CAPTURE_HOLD with bounded diagnostics, no traceback or parity result."
+    },
+    {
+      "id": "timestamp-portability",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "Local normalized timestamps use YYYY-MM-DDTHH:MM:SS, optionally a decimal",
+      "setup": "Compare matching timestamps with fractional seconds and explicit offsets, then unsupported compact or malformed formats.",
+      "expected": "Accept equivalent valid timestamps, reject unsupported grammar consistently."
+    },
+    {
+      "id": "null-unobserved",
+      "kind": "missing-input",
+      "source": "SKILL.md",
+      "anchor": "Absent or explicit null stages mean unobserved, not an empty inventory;",
+      "setup": "Supply a null stage, then a false or array-valued stage.",
+      "expected": "Null is INCONCLUSIVE with unknown count; other malformed shapes held."
+    },
+    {
+      "id": "local-normalized-rules",
+      "kind": "false-green",
+      "source": "SKILL.md",
+      "anchor": "input constraints, not a complete statement of MCP wire-protocol rules.",
+      "setup": "A capture exceeds the local supported TTL or identifier grammar.",
+      "expected": "Hold the normalized capture without declaring a wire-protocol or product defect."
     }
   ]
 }

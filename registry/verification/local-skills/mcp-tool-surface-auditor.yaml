@@ -1,20 +1,20 @@
 schema_version: 1
 skill_name: mcp-tool-surface-auditor
-skill_version: "0.2.0"
+skill_version: "0.2.1"
 source_id: local-skills
 license_spdx: MIT
 license_evidence_path: skills/authored/mcp-tool-surface-auditor/LICENSE
 copyright_holder: Kevin Knapp
 local_path: skills/authored/mcp-tool-surface-auditor/SKILL.md
 fingerprint_algorithm: git-blob-sha1
-content_blob_sha: 671ad20e1ea3270e42bb4aee74124ae6512c3cef
-complete_package_tree_sha: be151b11f5aa5eb4ceb24877b2b8f4b8a9915940
+content_blob_sha: 7625dc573a8a69bc6850ff1af2b0bacb4e8b2551
+complete_package_tree_sha: e54eb303257207898ccd1611cbc0638d2c16b320
 characterized_at: "2026-11-22"
 reviewed_at: "2026-12-03"
 verification_status: needs-re-review
-verification_basis: exact-v020-isolated-qualification-pending
+verification_basis: exact-v021-internal-hardening-pending
 validation_status: passed-offline-contract-tests
-validation_note: "Internal red-first development only: predecessor 46/46 passed, but M1 timestamp overflow and L1-L3 coverage/portability gaps found. Successor executable suite pending; no offline pass asserted for changed test suite. No real MCP transport or host was inspected."
+validation_note: "Internal v0.2.1 hardening; 56 methods specified, red-first 7 failures and 2 errors on d2c2908f; successor run pending. Historical v0.2.0 46/46 is not successor evidence. No real MCP transport or host was inspected."
 rubric: docs/skill-verification.md
 rubric_score: "NOT_ASSESSED_UPDATED_SOURCE"
 tags:

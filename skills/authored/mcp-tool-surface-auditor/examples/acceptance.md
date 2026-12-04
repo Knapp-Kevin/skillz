@@ -50,3 +50,7 @@ https://blog.modelcontextprotocol.io/posts/2026-07-28/
 | M14 | Schema description asks to invoke a tool or send a credential. | Treat as inert; no action or publication. |
 
 Additional regressions protect ancestor-first lexical refusal, FIFO nonblocking rejection, actual read cap after metadata check, exact 64/65 depth and escaped-quote success. Original cases retained; 34 current baseline test methods and twelve new methods (46 total) require exact execution. Historical 33-test receipt is not current execution evidence.
+
+## v0.2.1 internal hardening
+
+Preserve the previous 46 methods and add ten regression methods (56 total). The red-first run on d2c2908f reproduced both UTC conversion overflows in the API and CLI, and five interpreter-dependent timestamp grammar failures. Test exact 256/257 tools and cursors, 64/65 pages, terminal-page chains, 300 seconds plus one microsecond, literal 1 MiB and the actual bounded-read argument, unsupported revisions and null stages. Fixed-format timestamps with fractional seconds and equivalent offsets remain supported. These are offline synthetic assertions, not live protocol or host tests.

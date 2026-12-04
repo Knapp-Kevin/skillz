@@ -1200,8 +1200,8 @@
       "license_verified_at": "2026-11-22",
       "provenance_path": "registry/skills/local-skills/mcp-tool-surface-auditor.yaml",
       "verification_path": "registry/verification/local-skills/mcp-tool-surface-auditor.yaml",
-      "skill_blob_sha": "671ad20e1ea3270e42bb4aee74124ae6512c3cef",
-      "package_tree_sha": "be151b11f5aa5eb4ceb24877b2b8f4b8a9915940",
+      "skill_blob_sha": "7625dc573a8a69bc6850ff1af2b0bacb4e8b2551",
+      "package_tree_sha": "e54eb303257207898ccd1611cbc0638d2c16b320",
       "package_file_count": 7,
       "review_status": "needs-re-review",
       "review_score": "NOT_ASSESSED_UPDATED_SOURCE",
@@ -1209,12 +1209,12 @@
       "host_authority": "read-only; optional offline comparison on sanitized caller-supplied file; live host capture requires separate authorization",
       "publication_status": "reference-only-not-production-qualified",
       "rights_note": "Original MIT skill; no private tool arguments, credentials, customer data or external source instructions copied. Source hashes are structural and do not authenticate actual host captures.",
-      "package_version": "0.2.0",
+      "package_version": "0.2.1",
       "capability_paths": [
         "agent-mcp-development/mcp-clients-servers",
         "agent-mcp-development/evaluation"
       ],
-      "review_note": "Internal red-first development only: predecessor 46/46 passed, but M1 timestamp overflow and L1-L3 coverage/portability gaps found. Successor executable suite pending; no offline pass asserted for changed test suite. No real MCP transport or host was inspected."
+      "review_note": "Internal v0.2.1 hardening; 56 methods specified, red-first 7 failures and 2 errors on d2c2908f; successor run pending. Historical v0.2.0 46/46 is not successor evidence. No real MCP transport or host was inspected."
     },
     {
       "id": "pr-integration-surgeon",

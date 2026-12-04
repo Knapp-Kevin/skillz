@@ -8,7 +8,7 @@ Python 3.9+ standard library only.
 from __future__ import annotations
 
 import argparse
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 import hashlib
 import json
 from pathlib import Path
@@ -23,6 +23,11 @@ MAX_JSON_DEPTH = 64
 SKEW_SECONDS = 300
 STAGES = ("backend_registry", "mcp_list", "host_visible")
 NAME = re.compile(r"^[A-Za-z0-9_][A-Za-z0-9_.:/-]{0,127}$")
+STAMP = re.compile(
+    r"([0-9]{4})-([0-9]{2})-([0-9]{2})T"
+    r"([0-9]{2}):([0-9]{2}):([0-9]{2})(?:\.([0-9]{1,6}))?"
+    r"(Z|[+-][0-9]{2}:[0-9]{2})?"
+)
 PROTOCOLS = {"2025-06-18", "2025-11-25", "2026-07-28"}
 
 
@@ -50,13 +55,22 @@ def identifier(value, label, limit=128):
 
 def timestamp(value):
     require(isinstance(value, str) and len(value) <= 40, "invalid capture timestamp")
+    match = STAMP.fullmatch(value)
+    require(match is not None, "invalid capture timestamp")
+    year, month, day, hour, minute, second, fraction, offset = match.groups()
+    require(offset is not None, "capture timestamp missing timezone")
     try:
-        parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
-    except ValueError as err:
+        zone = timezone.utc
+        if offset != "Z":
+            hours, minutes = int(offset[1:3]), int(offset[4:6])
+            require(hours <= 23 and minutes <= 59, "invalid capture timestamp")
+            sign = -1 if offset[0] == "-" else 1
+            zone = timezone(sign * timedelta(hours=hours, minutes=minutes))
+        parsed = datetime(int(year), int(month), int(day), int(hour), int(minute),
+                          int(second), int((fraction or "").ljust(6, "0")), zone)
+        return parsed.astimezone(timezone.utc)
+    except (ValueError, OverflowError) as err:
         raise EvidenceHold("invalid capture timestamp") from err
-    require(parsed.tzinfo is not None and parsed.utcoffset() is not None,
-            "capture timestamp missing timezone")
-    return parsed.astimezone(timezone.utc)
 
 
 def no_duplicates(pairs):
@@ -302,7 +316,7 @@ def main():
     except EvidenceHold as exc:
         print("CAPTURE_HOLD: " + str(exc), file=sys.stderr)
         return 2
-    except (TypeError, KeyError, ValueError, OSError, UnicodeError, RecursionError):
+    except (TypeError, KeyError, ValueError, OSError, UnicodeError, RecursionError, OverflowError):
         print("CAPTURE_HOLD: malformed or unreadable input", file=sys.stderr)
         return 2
 

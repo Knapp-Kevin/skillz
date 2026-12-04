@@ -6,7 +6,7 @@ metadata:
   author: Skillz Maintainers
   category: Agent Systems & Software Engineering
   display-name: MCP Tool Surface Auditor
-  version: 0.2.0
+  version: 0.2.1
   license: MIT
 ---
 
@@ -65,10 +65,16 @@ It accepts **normalized**, sanitized JSON only, not a live MCP endpoint:
 label), `context_tag` and `stages`. Each stage declares
 `source_revision`, `context_tag`, `captured_at` with timezone,
 and boolean `complete`.
+Local normalized timestamps use YYYY-MM-DDTHH:MM:SS, optionally a decimal
+fraction of one to six digits, followed by Z or a signed HH:MM offset.
+Reject invalid calendar values, out-of-range offsets and UTC conversion
+outside the representable calendar as CAPTURE_HOLD; never emit a traceback.
+Absent or explicit null stages mean unobserved, not an empty inventory;
+other malformed stage shapes are CAPTURE_HOLD.
 
 `backend_registry` and `host_visible` carry `tools`; `mcp_list`
 carries ordered `pages` with `request_cursor`, `next_cursor`,
-`tools` and, for negotiated 2026-07-28, `ttlMs` and
+`tools` and, for local captures labeled 2026-07-28, `ttlMs` and
 `cacheScope`. A tool carries `name`, `inputSchema`, optional
 `outputSchema` (an object or absent; explicit null is not a schema).
 Cursors are opaque strings, including empty strings; only null is terminal
@@ -107,9 +113,14 @@ is NOT a successful integration test. Results explicitly state
 and `tool_invocations_tested:false`: the auditor cannot authenticate
 caller-supplied evidence or contact a host.
 
-The supported 2026-07-28 protocol requires list-cache metadata; older
-revisions have different contracts. Do not apply modern requirements
-to older negotiated revisions. A public cache scope triggers an
+The auditor's local normalized 2026-07-28 capture contract requires
+list-cache hints; older revisions may omit them. Do not apply modern requirements
+to older negotiated revisions. The supported revision allowlist, hint presence,
+public/private scope enum, seven-day TTL cap and identifier grammar are local
+input constraints, not a complete statement of MCP wire-protocol rules.
+Identifiers are 1–128 ASCII characters, starting with a letter, digit or
+underscore and continuing with letters, digits, underscore, dot, colon,
+slash or hyphen. Reject unsupported shapes rather than infer wire violations. A public cache scope triggers an
 advisory to review authorization-sensitive use, not a confirmed
 data breach. Mixed page scopes withhold comparison under this auditor's
 local contract, not proof of a wire violation. Matching cache hints do not
