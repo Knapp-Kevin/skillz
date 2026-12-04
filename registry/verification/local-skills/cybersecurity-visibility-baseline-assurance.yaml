@@ -1,0 +1,24 @@
+schema_version: 1
+skill_name: cybersecurity-visibility-baseline-assurance
+skill_version: "0.2.0"
+source_id: local-skills
+copyright_holder: Kevin Knapp
+local_path: skills/authored/cybersecurity-visibility-baseline-assurance/SKILL.md
+content_blob_sha: 53faeb7ec5f11c5229c121b94c3f96ccf47720e0
+complete_package_tree_sha: 042c321ecabb5aadd86c0cbea0ddeb080cb62bc8
+license_spdx: MIT
+license_evidence_path: skills/authored/cybersecurity-visibility-baseline-assurance/LICENSE
+fingerprint_algorithm: git-blob-sha1
+characterized_at: "2026-12-04"
+verification_status: needs-re-review
+verification_basis: candidate-whole-package-review-pending
+validation_status: not-run
+rubric: docs/skill-verification.md
+rubric_score: "NOT_ASSESSED_UPDATED_SOURCE"
+tags:
+  use_case: [business-operations, verification]
+  lifecycle: [discovery, verification]
+  characteristic: [evidence-first, traceable, safety-bounded]
+  authority: [read-only]
+  portability: [high]
+notes: "v0.2.0 author candidate; exact successor execution and independent qualification pending."
