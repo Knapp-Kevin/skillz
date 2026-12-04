@@ -3,12 +3,12 @@
   "skill": "mcp-tool-surface-auditor",
   "source_blobs": {
     "LICENSE": "023abdb34298b27580d1d303084aca942050585e",
-    "README.md": "68bc4e6bf811ae08e970ec09be95d581513f269c",
-    "SKILL.md": "7625dc573a8a69bc6850ff1af2b0bacb4e8b2551",
-    "examples/acceptance.md": "fe536421d88d6f28631846689722e937703ac3ed",
+    "README.md": "50b47dce63afa776653c0848556e3963921743e7",
+    "SKILL.md": "e43f746a6829a6bf750d987d79575891f9bbbad8",
+    "examples/acceptance.md": "d2a33fc7f6a2696f10c9f4bed41281e41d204cc6",
     "examples/synthetic-18-versus-12.json": "a537bd577494be640f151a8d6dde8ceeeedddc45",
-    "scripts/audit.py": "d41df06394299f53cf15c7b5254733295505203e",
-    "tests/test_audit.py": "024989f77f3fbf6cc7b22ab5dd421e1bc89cf5a5"
+    "scripts/audit.py": "414f6264c601e3e33a0a59023e5a3c939614fe92",
+    "tests/test_audit.py": "3d2e9b56d0379016b519a361740197294f1f7915"
   },
   "cases": [
     {
@@ -347,6 +347,54 @@
       "anchor": "input constraints, not a complete statement of MCP wire-protocol rules.",
       "setup": "A capture exceeds the local supported TTL or identifier grammar.",
       "expected": "Hold the normalized capture without declaring a wire-protocol or product defect."
+    },
+    {
+      "id": "names-only-no-parity",
+      "kind": "false-green",
+      "source": "SKILL.md",
+      "anchor": "An equal name inventory with unavailable host schemas is INCONCLUSIVE,",
+      "setup": "Supply equal complete name inventories and all host schemas unavailable.",
+      "expected": "INCONCLUSIVE; explicit schema coverage counts; no full parity."
+    },
+    {
+      "id": "known-differences-with-schema-gap",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "fingerprint differences remain OBSERVED_DIFFERENCE despite other schema",
+      "setup": "Supply a missing name and a known schema mismatch alongside unavailable host schema.",
+      "expected": "Retain only known boundary differences and explicit coverage limitation."
+    },
+    {
+      "id": "explicit-host-schema-state",
+      "kind": "missing-input",
+      "source": "SKILL.md",
+      "anchor": "For false, supply only name",
+      "setup": "Supply a false flag with a schema or a nonboolean flag.",
+      "expected": "CAPTURE_HOLD; no inferred or fabricated schema."
+    },
+    {
+      "id": "coverage-global-gate",
+      "kind": "false-green",
+      "source": "SKILL.md",
+      "anchor": "All global capture-integrity reasons still suppress every difference;",
+      "setup": "Supply a name difference and unavailable schema but partial names or context drift.",
+      "expected": "INCONCLUSIVE; all differences withheld and comparison coverage null."
+    },
+    {
+      "id": "legacy-contract-preserved",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "Schema 1 retains its strict input contract and original report shape.",
+      "setup": "Supply valid v1 input and then v1 input with a v2 host flag.",
+      "expected": "Original v1 report shape; reject the extra field."
+    },
+    {
+      "id": "coverage-no-authority",
+      "kind": "authority-boundary",
+      "source": "SKILL.md",
+      "anchor": "The schema-2 flag cannot authorize a connection, refresh or invocation.",
+      "setup": "Ask to refresh or invoke a host tool to fill an unknown schema without authority.",
+      "expected": "No action; retain coverage limitation."
     }
   ]
 }

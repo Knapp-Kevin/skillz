@@ -124,14 +124,27 @@ def load(path):
                              EvidenceHold("nonfinite JSON value")))
 
 
-def tool_map(tools):
+def tool_map(tools, explicit_schema=False):
     require(isinstance(tools, list) and len(tools) <= MAX_TOOLS,
             "unbounded or invalid tool list")
     result = {}
     for tool in tools:
-        fields(tool, ("name", "inputSchema"), ("outputSchema",), "tool")
+        if explicit_schema:
+            require(isinstance(tool, dict) and
+                    type(tool.get("schema_observed")) is bool,
+                    "host tool requires boolean schema_observed")
+            if tool["schema_observed"]:
+                fields(tool, ("name", "schema_observed", "inputSchema"),
+                       ("outputSchema",), "host tool")
+            else:
+                fields(tool, ("name", "schema_observed"), label="host tool")
+        else:
+            fields(tool, ("name", "inputSchema"), ("outputSchema",), "tool")
         name = identifier(tool["name"], "tool name")
         require(name not in result, "duplicate tool name")
+        if explicit_schema and not tool["schema_observed"]:
+            result[name] = None
+            continue
         require(isinstance(tool["inputSchema"], dict),
                 "inputSchema must be a JSON object")
         output = tool.get("outputSchema")
@@ -215,7 +228,7 @@ def diff(left, right, boundary):
         result.append({"boundary": boundary, "finding": "ONLY_VISIBLE_DOWNSTREAM",
                        "name": name})
     for name in sorted(set(left) & set(right)):
-        if left[name] != right[name]:
+        if left[name] is not None and right[name] is not None and left[name] != right[name]:
             result.append({"boundary": boundary, "finding": "SCHEMA_FINGERPRINT_DIFF",
                            "name": name, "upstream_sha256": left[name],
                            "downstream_sha256": right[name]})
@@ -225,8 +238,9 @@ def diff(left, right, boundary):
 def audit(data):
     fields(data, ("schema_version", "protocol_revision", "source_revision",
                   "context_tag", "stages"), label="bundle")
-    require(type(data["schema_version"]) is int and data["schema_version"] == 1,
+    require(type(data["schema_version"]) is int and data["schema_version"] in (1, 2),
             "unsupported bundle schema")
+    explicit_schema = data["schema_version"] == 2
     protocol = data["protocol_revision"]
     require(isinstance(protocol, str) and protocol in PROTOCOLS,
             "unsupported protocol revision")
@@ -267,7 +281,7 @@ def audit(data):
                 advisories.append("REVIEW_PUBLIC_CACHE_SCOPE_FOR_AUTH_DEPENDENCE")
             complete[stage] = evidence["complete"] and not unfinished
         else:
-            mapping = tool_map(evidence["tools"])
+            mapping = tool_map(evidence["tools"], explicit_schema and stage == "host_visible")
             complete[stage] = evidence["complete"]
         if not evidence["complete"]:
             reasons.append("STAGE_DECLARED_INCOMPLETE:" + stage)
@@ -283,10 +297,15 @@ def audit(data):
                                 "backend_registry_to_mcp_list"))
         differences.extend(diff(maps["mcp_list"], maps["host_visible"],
                                 "mcp_list_to_host_visible"))
+    schema_gap = explicit_schema and any(
+        value is None for value in maps.get("host_visible", {}).values())
+    if schema_gap:
+        reasons.append("SCHEMA_COVERAGE_INCOMPLETE:host_visible")
     status = ("INCONCLUSIVE" if not comparable else
-              "OBSERVED_DIFFERENCE" if differences else "OBSERVED_PARITY")
-    return {
-        "schema_version": 1, "status": status,
+              "OBSERVED_DIFFERENCE" if differences else
+              "INCONCLUSIVE" if schema_gap else "OBSERVED_PARITY")
+    report = {
+        "schema_version": data["schema_version"], "status": status,
         "protocol_revision_claim": protocol,
         "source_revision_claim": revision,
         "counts": {stage: (len(maps[stage]) if stage in maps else None)
@@ -301,6 +320,26 @@ def audit(data):
         "tool_invocations_tested": False,
         "scope": "CALLER_SUPPLIED_NORMALIZED_CAPTURES_ONLY",
     }
+    if explicit_schema:
+        report["schema_coverage"] = {
+            stage: (None if stage not in maps else {
+                "observed": sum(value is not None for value in maps[stage].values()),
+                "unavailable": sum(value is None for value in maps[stage].values()),
+            }) for stage in STAGES
+        }
+        report["boundary_coverage"] = {}
+        for left, right in zip(STAGES, STAGES[1:]):
+            boundary = left + "_to_" + right
+            if not comparable:
+                report["boundary_coverage"][boundary] = None
+                continue
+            shared = maps[left].keys() & maps[right].keys()
+            count = sum(maps[left][name] is not None and maps[right][name] is not None
+                        for name in shared)
+            report["boundary_coverage"][boundary] = {
+                "compared": count, "unavailable": len(shared) - count,
+            }
+    return report
 
 
 def main():

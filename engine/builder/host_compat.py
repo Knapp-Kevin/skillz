@@ -207,7 +207,7 @@ CLAUDE_DISCOVERY = {
         "Audit authorized employer healthcare, PBM and benefits contracts for fees, rebates, opaque compensation, billing and audit restrictions. Not clinical advice or personal plan selection.",
     ),
     "mcp-tool-surface-auditor": (
-        "7625dc573a8a69bc6850ff1af2b0bacb4e8b2551",
+        "e43f746a6829a6bf750d987d79575891f9bbbad8",
         "Compare captured backend tool registry, complete MCP tools/list and host-visible tool inventories. Locate observed differences without inventing cause, access or host support.",
     ),
     "meddpicc-opportunity-assurance": (

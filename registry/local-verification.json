@@ -1055,8 +1055,8 @@
       "skill_name": "mcp-tool-surface-auditor",
       "local_path": "skills/authored/mcp-tool-surface-auditor/SKILL.md",
       "fingerprint_algorithm": "git-blob-sha1",
-      "content_blob_sha": "7625dc573a8a69bc6850ff1af2b0bacb4e8b2551",
-      "complete_package_tree_sha": "e54eb303257207898ccd1611cbc0638d2c16b320",
+      "content_blob_sha": "e43f746a6829a6bf750d987d79575891f9bbbad8",
+      "complete_package_tree_sha": "93a9c2c44b615590d33f5f44bff02f709c00f54d",
       "verification_status": "unverified",
       "validation_status": "not-run",
       "rubric_score": "NOT_ASSESSED_UPDATED_SOURCE",
@@ -1083,7 +1083,7 @@
           "high"
         ]
       },
-      "notes": "Internal v0.2.1 hardening; 56 methods specified, red-first 7 failures and 2 errors on d2c2908f; successor run pending. Historical v0.2.0 46/46 is not successor evidence. No real MCP transport or host was inspected.",
+      "notes": "Internal v0.3.0 explicit host schema coverage; 66 methods specified; red-first 2 failures and 9 errors at 7a2cf29e. Prior exact v0.2.1 56/56 PASS; successor run pending. No native or live observations.",
       "reviewed_at": "2026-12-03"
     }
   ],

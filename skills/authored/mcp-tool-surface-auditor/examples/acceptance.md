@@ -54,3 +54,7 @@ Additional regressions protect ancestor-first lexical refusal, FIFO nonblocking 
 ## v0.2.1 internal hardening
 
 Preserve the previous 46 methods and add ten regression methods (56 total). The red-first run on d2c2908f reproduced both UTC conversion overflows in the API and CLI, and five interpreter-dependent timestamp grammar failures. Test exact 256/257 tools and cursors, 64/65 pages, terminal-page chains, 300 seconds plus one microsecond, literal 1 MiB and the actual bounded-read argument, unsupported revisions and null stages. Fixed-format timestamps with fractional seconds and equivalent offsets remain supported. These are offline synthetic assertions, not live protocol or host tests.
+
+## v0.3.0 explicit host schema coverage
+
+Ten additional methods specify full schema-2 parity, equal names with unknown schemas, known missing names and known schema differences despite a gap, globally incomplete capture suppression, closed boolean and field validation, duplicate names and stage isolation, unchanged schema-1 shape, empty complete inventories and strict CLI exit 3 for incomplete schema coverage. No unknown schema is fingerprinted or equated with an empty schema. Existing 56 tests remain unchanged; total 66 specified methods. Exact execution remains required.

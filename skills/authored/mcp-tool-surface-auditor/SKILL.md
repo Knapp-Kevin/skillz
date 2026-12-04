@@ -6,7 +6,7 @@ metadata:
   author: Skillz Maintainers
   category: Agent Systems & Software Engineering
   display-name: MCP Tool Surface Auditor
-  version: 0.2.1
+  version: 0.3.0
   license: MIT
 ---
 
@@ -91,6 +91,36 @@ contract is a bounded subset, not raw JSON-RPC. Local limits: one MiB,
 Lexical regular-file preflight rejects symlinked paths/ancestors before
 following target metadata; this is not a race-proof filesystem sandbox.
 Concurrently mutable untrusted trees require a host-enforced stable snapshot.
+
+### Explicit host schema coverage (normalized schema 2)
+
+Use schema_version 2 when the host exposes a complete literal name inventory
+but not every full tool contract. Backend and MCP records retain schema 1
+shapes; only host tool entries gain the required boolean `schema_observed`.
+For true, supply inputSchema and any observed outputSchema (absence asserts
+no output schema in that captured contract). For false, supply only name
+and schema_observed; do not use empty schemas, nulls or inferred defaults.
+If the host exposes only part of an individual contract, use false rather
+than pretending its full schema was observed. The stage complete flag
+describes name-inventory completeness, not schema visibility.
+
+Example host entry: `{"name":"alpha","schema_observed":false}`.
+An equal name inventory with unavailable host schemas is INCONCLUSIVE,
+never OBSERVED_PARITY. Known literal name differences and known schema
+fingerprint differences remain OBSERVED_DIFFERENCE despite other schema
+gaps, with SCHEMA_COVERAGE_INCOMPLETE:host_visible retained. This is a
+bounded finding, not a claim that all differences were identified.
+Compare a shared name's schemas only when both full contracts are supplied.
+A host-only name with unavailable schema still has a name difference.
+Schema 2 reports per-stage schema_coverage (observed/unavailable counts)
+and boundary_coverage (compared/unavailable shared-name counts). Null
+coverage means no stage observation or comparison withheld, respectively.
+Coverage counts describe supplied records, not authenticated completeness.
+All global capture-integrity reasons still suppress every difference;
+missing stages, partial names, incomplete pagination, context/revision
+mismatch or capture-window failure never authorize partial findings.
+Schema 1 retains its strict input contract and original report shape.
+The schema-2 flag cannot authorize a connection, refresh or invocation.
 
 Outputs are **OBSERVED_PARITY**, **OBSERVED_DIFFERENCE**,
 **INCONCLUSIVE**, or a fail-closed **CAPTURE_HOLD**.

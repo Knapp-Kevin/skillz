@@ -6,7 +6,7 @@ and one host's visible tools. Investigate differences without
 claiming the host or server caused them.
 
 This **standalone seven-file** first-party MIT skill includes an
-optional Python 3.9+ read-only offline script, 56 specified
+optional Python 3.9+ read-only offline script, 66 specified
 positive/negative tests and a completely fictional **18 upstream
 tools / 12 host-visible tools** case.
 
@@ -24,3 +24,7 @@ Read [SKILL.md](SKILL.md) and
 Local normalized input limits are one MiB, 64 JSON containers, 64 pages and 256 tools per inventory. Only null terminates a normalized cursor chain; empty opaque cursors remain valid. Incomplete or mixed-scope capture is inconclusive, not a host defect. Lexical file preflight is not race-proof; use a host-enforced stable snapshot for mutable untrusted trees. No persistent preference keys are supported.
 
 The timestamp grammar is explicit across Python versions. Invalid calendar or UTC-conversion values are held, including extreme offsets; a missing or null stage is unobserved. Cache-hint and identifier restrictions are local normalized-capture constraints, not wire-protocol certification.
+
+## v0.3.0 host schema coverage
+
+Normalized schema 2 supports complete host name inventories with explicitly unavailable full schemas. Mark each host record with boolean `schema_observed`; false permits only a name and the flag. Matching names alone are inconclusive; proven name or available-schema differences remain localized, with explicit coverage counts and limitations. All original capture-integrity gates and schema 1 behavior remain unchanged. No native or live host observation is implied.
