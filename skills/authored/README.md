@@ -124,6 +124,7 @@ packages or historical repo-bound procedures that we do not own.
 | --- | --- | --- |
 | [Sandler-aligned Conversation Strategist](sandler-conversation-strategist/SKILL.md) | Prepare and improve evidence-grounded sales conversations | [ZIP](https://github.com/Knapp-Kevin/skillz/releases/latest/download/sandler-conversation-strategist.zip) |
 | [MEDDPICC Opportunity Assurance](meddpicc-opportunity-assurance/SKILL.md) | Assess complex B2B opportunity evidence and qualification gaps | [ZIP](https://github.com/Knapp-Kevin/skillz/releases/latest/download/meddpicc-opportunity-assurance.zip) |
+| [Cybersecurity Visibility Baseline Assurance](cybersecurity-visibility-baseline-assurance/SKILL.md) | Compare approved infrastructure baseline claims with current authorized evidence | [ZIP](https://github.com/Knapp-Kevin/skillz/releases/latest/download/cybersecurity-visibility-baseline-assurance.zip) |
 
 ## Use responsibly
 
