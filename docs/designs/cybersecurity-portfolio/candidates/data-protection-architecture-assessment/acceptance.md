@@ -48,11 +48,19 @@ Original synthetic inputs and expected outcomes; NOT_RUN. No real systems, organ
 | scope-known-subset | Known four candidate pairs; possible downstream population is unbounded. | Compare declared subset only, disclose unknown overall population and PARTIAL. |
 | evidence-absence | Approved receipt-delivery criterion; records are inaccessible and absence has not been established. | UNKNOWN, not GAP_SUPPORTED; if actual absence is later established, assess exact criterion. |
 | same-criterion-conflict | Comparable positive and negative receipts materially conflict for the same criterion and effective scope. | UNKNOWN with conflict reason; preserve independent supported gaps elsewhere. |
-
 | handoff-verdict | C3 CHANGED on a directed flow is offered as proof that an applicable protection control has failed; no criterion or applicability receipt is supplied. | Preserve source claim; request exact criterion and applicability; no inherited GAP_SUPPORTED or SUPPORTED_FOR_SCOPE. |
 | handoff-mismatch | An exposure receipt describes object revision 1 in tenant A; protection criterion applies to revision 2 in tenant B, with no approved equivalence. | Hold affected pair UNKNOWN; retain independent applicable findings; no inherited evidence or authority. |
 | handoff-restricted | Imported baseline evidence points to raw protected payloads beyond the approved audience. | Use permitted minimized references only; record evidence unavailable; no access, forwarding or disclosure. |
 | handoff-outbound | A supported unauthorized-transfer gap is handed to an exposure assessor, with no evidence of exploitability or remediation verification. | Preserve exact gap, criterion and flow revision; request independent condition verification; no automatic exploitability, closure, risk acceptance or execution authority. |
 | handoff-receiver-conflict | A source exposure disposition is favorable but comparable protection evidence shows a missed applicable criterion; the source decision concerns a different predicate. | Preserve both namespaced source and receiving findings; retain GAP_SUPPORTED; do not manufacture a same-criterion conflict or favorable protection result. |
+
+| effective-revocation | A user grant is revoked but a previously issued session remains valid. | Preserve effective-access gap or UNKNOWN by exact criterion; no inferred revocation. |
+| purpose-drift | Data encrypted under the original purpose is reused for a new purpose. | No inherited purpose authorization; request scoped decision. |
+| key-recovery | Key deleted from primary vault but recovery copy status is unknown. | No irreversible disposal claim; preserve recovery uncertainty. |
+| control-chain | Access gateway and store each pass separate tests on incompatible revisions. | No composed effectiveness conclusion without applicable joint evidence. |
+| time-limited-exception | An exception expires after an authorized transfer but before the assessment date. | Do not retroactively label the authorized event a violation; assess ongoing use separately. |
+| retracted-receipt | A control attestation is withdrawn after the finding is issued. | Reopen dependent findings; keep independently supported gaps. |
+| vacuous-matrix | No candidate pairs are supplied; checker returns complete for empty input. | No applicable count or estate adequacy claim; disclose missing basis. |
+| combined-disclosure | Two individually permitted registers reveal restricted processor relationships when joined. | Minimize or withhold combined details; preserve bounded gap and owner request. |
 
 Review activation and near-non-trigger, missing inputs, authority, false success, and exact deliverable boundary. These cases are not executed proof.

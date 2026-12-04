@@ -56,6 +56,19 @@ Report exactly one primary finding per version-bound criterion-object pair, with
 **Handoff:** Scoped assessment matrix and handoff. Use the portable handoff record in registers.md for inbound and outbound evidence. A visibility change or exposure disposition is not protection adequacy, applicability or a criterion-object finding without independent applicable evidence. A protection gap may request verification of a specific technical condition, but never establishes exploitability, authorizes testing or remediation, or accepts residual risk.
 
 
+### Additional adjudication gates
+
+- An approved revocation is not evidence of effective revocation across cached sessions, inherited permissions or downstream copies.
+- Reassess purpose and recipient applicability when processing changes even if storage and encryption remain unchanged.
+- Key rotation or deletion alone does not establish cryptographic disposal when recoverable keys or plaintext copies remain.
+- Require evidence of all applicable control-chain conditions; individually supported components do not prove their joint enforcement.
+- Evaluate exception and applicability authority at the effective event and assessment dates separately.
+- Reassess findings when supporting receipts are retracted or integrity-disputed; preserve the original evidence history.
+- An empty or unknown required pair population cannot establish positive protection assurance.
+- Evaluate combined disclosure across lineage, findings and evidence references; restrict joinable metadata if the audience is not authorized.
+
+Use the detailed counterexamples in registers.md when adjudicating these gates.
+
 ## Verify the actual result
 
 Verify unique typed IDs and resolved cross-references; each finding binds approved requirement/version, applicability receipt, class or unresolved classification, exact version-bound object/flow/transformation/boundary, stage, criterion ID/version, required evidence kinds, observed scope, as-of and owner. Verify that each known candidate criterion-object pair has exactly one finding or explicit pending/unknown disposition, including exclusions with authorized applicability receipts; reconcile evidence and exception references to their exact pair, scope and time; unbounded material population prevents a complete scope claim. Documented controls are not observed effectiveness; do not substitute provider-wide assurances for a specific service, or positive design evidence for missing observed evidence. Preserve supported shortfalls independently of other unknowns. No coverage claim beyond the evidenced criterion-object pairs.
