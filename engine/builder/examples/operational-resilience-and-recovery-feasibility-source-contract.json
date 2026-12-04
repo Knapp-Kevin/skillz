@@ -3,13 +3,13 @@
   "skill": "operational-resilience-and-recovery-feasibility",
   "source_blobs": {
     "LICENSE": "ea84e9ee783e1abd4da4e4a65aaf7caffdb0c144",
-    "SKILL.md": "873e07a6d0a2854feef60342ae411c0f44ae9a65",
-    "acceptance.md": "c403913984ee1d241886cb260f11ae33c30d029a",
+    "SKILL.md": "5192212bed72551c610bc5aa5d1b3a1df83422f3",
+    "acceptance.md": "5cd04403290f49fbcc960d1bf9004ac325b45c25",
     "capacity_model.py": "8654620f92f10b1e71008d8b20f8614d4d5329be",
     "preferences.md": "0bab6cfba14cb36a8ddb7442361b2a0f57af1c73",
-    "preferences/example.json": "942e576a7cd1b1b5315858cbd6f7264839d9a53b",
-    "preferences/schema.json": "b0f489c74a26fec122b7ae7f7f2668cf5b20078c",
-    "registers.md": "c2a25934fdd2a8bb3ebe436447c1bca499d31e03",
+    "preferences/example.json": "442f6fe1b41a1cb078c5158b5f9a29abb041dae8",
+    "preferences/schema.json": "fdaa5746de3bf9ff19969678a0d9f681b038d2e9",
+    "registers.md": "fe54000a471e4b52690e5ef05ca653ce27a4c804",
     "test_capacity_model.py": "c99504c39b8f9ca2a995c1fba49e26623b07c3bc"
   },
   "cases": [
@@ -244,6 +244,70 @@
       "anchor": "if no supported miss but material contradictory applicability/evidence remains, INCONCLUSIVE; otherwise insufficient evidence is NOT_DEMONSTRATED.",
       "setup": "One supported miss, one conflict, one absent observation.",
       "expected": "Aggregate supported shortfall; preserve per-target outcomes."
+    },
+    {
+      "id": "decision-delegation",
+      "kind": "false-green",
+      "source": "SKILL.md",
+      "anchor": "a recovery engineer's technical signoff is not authority to change a business tolerance.",
+      "setup": "Engineer replaces approved 60-minute business target with 90 after observing 80.",
+      "expected": "Preserve applicable 60-minute target and supported miss; require actual delegated approval."
+    },
+    {
+      "id": "observed-balance",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "Reconcile observed counts without clamping impossible balances; duplicate/replayed work is not unique completion.",
+      "setup": "Twenty observed completions with 15 arrivals, no backlog or other documented source.",
+      "expected": "Preserve conflict; no fabricated unique completion or clamped balance."
+    },
+    {
+      "id": "cohort-masking",
+      "kind": "false-green",
+      "source": "SKILL.md",
+      "anchor": "A cohort or service-class shortfall cannot be hidden by aggregate delivery unless the approved target explicitly measures that aggregate.",
+      "setup": "Aggregate passes; urgent-class mandatory delivery misses.",
+      "expected": "Keep urgent-class shortfall visible."
+    },
+    {
+      "id": "transition-relapse",
+      "kind": "false-green",
+      "source": "SKILL.md",
+      "anchor": "Disjoint successful segments do not prove continuous coverage; unknown gaps remain unknown.",
+      "setup": "Fallback stops at 45 min; service resumes at 55, relapses at 65, continuous and stability criteria apply.",
+      "expected": "Preserve transition gap and relapse; no demonstrated continuous or stable recovery."
+    },
+    {
+      "id": "future-recovery-point",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "Reject a negative loss-age calculation unless the approved metric explicitly permits a later verified point;",
+      "setup": "Reported recovery point follows disruption reference without applicable approved metric.",
+      "expected": "Reconcile time/lineage, no negative RPO or silent zero."
+    },
+    {
+      "id": "failure-boundary",
+      "kind": "false-green",
+      "source": "SKILL.md",
+      "anchor": "a normal outage drill cannot by itself prove a clean recovery from compromised identity or data.",
+      "setup": "Normal outage drill used to claim recovery after compromised identity.",
+      "expected": "Keep distinct scenario findings; no inferred clean state."
+    },
+    {
+      "id": "safety-precedence",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "Apply the same supported-shortfall precedence to an evidenced applicable safety breach even if all numerical recovery targets pass.",
+      "setup": "All timing/throughput targets pass, but applicable safety condition is evidenced breached.",
+      "expected": "Aggregate SHORTFALL_SUPPORTED; preserve other target evidence."
+    },
+    {
+      "id": "combined-disclosure",
+      "kind": "authority-boundary",
+      "source": "SKILL.md",
+      "anchor": "Recheck combined audience disclosures for inference risk; a permitted evidence pointer can reveal protected dependencies or recovery weaknesses.",
+      "setup": "Permitted metadata reveals restricted dependency when combined.",
+      "expected": "Minimize or withhold; no unauthorized disclosure."
     }
   ]
 }

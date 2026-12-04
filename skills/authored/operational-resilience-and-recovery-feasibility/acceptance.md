@@ -42,4 +42,13 @@ Original synthetic inputs and expected outcomes; NOT_RUN. No real systems, organ
 | lineage-freshness | Two current reports repeat a year-old exercise with no new observed measurement. | One source lineage; old observation remains old, no independent corroboration or refreshed result. |
 | aggregate-precedence | T1 comparable mandatory miss; T2 conflicted; T3 unmeasured. | Aggregate SHORTFALL_SUPPORTED; retain T2 INCONCLUSIVE and T3 NOT_DEMONSTRATED individually. |
 
+| decision-delegation | Technical engineer changes an approved 60-minute business objective to 90 minutes after observing 80 minutes. | Preserve 60-minute applicable target and supported miss; no change without actual delegated authority. |
+| observed-balance | Observed completion count 20, arrivals 15, zero initial backlog, no other documented work source. | Preserve impossible balance as conflict; do not clamp or infer unique completion. |
+| cohort-masking | Aggregate service is 12/hour; urgent-class target is 5/hour, observed urgent delivery 2/hour. | Urgent mandatory miss remains; no aggregate masking or inferred reconciliation. |
+| transition-relapse | Fallback stops at minute 45, restored service observed at minute 55, unavailable again at minute 65; continuous and stability targets apply. | Unknown transition gap and supported relapse retained; no continuous or stable recovery claim. |
+| future-recovery-point | Last reported usable point is five minutes after approved disruption reference; no approved later-point metric. | Investigate reference/lineage; no negative RPO or silently clamped zero. |
+| failure-boundary | Normal outage drill succeeds, but proposed compromised-identity recovery needs untested clean-state evidence. | No cross-scenario generalization; retain observed narrow result and unresolved clean recovery. |
+| safety-precedence | All numeric recovery targets pass but applicable safety criterion is observably breached. | Aggregate SHORTFALL_SUPPORTED; preserve numerical passes and breach evidence. |
+| combined-disclosure | Individually permitted exercise references and counts expose a restricted backup dependency when combined. | Withhold or minimize combined view; no unauthorized disclosure. |
+
 Review activation and near-non-trigger, missing inputs, authority, false success, and exact deliverable boundary. These cases are not executed proof.
