@@ -3,13 +3,13 @@
   "skill": "cybersecurity-visibility-baseline-assurance",
   "source_blobs": {
     "LICENSE": "ea84e9ee783e1abd4da4e4a65aaf7caffdb0c144",
-    "SKILL.md": "53faeb7ec5f11c5229c121b94c3f96ccf47720e0",
-    "acceptance.md": "fa9f6c69067089a30e89ba2836eeb08819785af7",
+    "SKILL.md": "5578dee08e6671da99c328d8ee138313ac91d5d9",
+    "acceptance.md": "c2e8344fdf0c167d5f5658f7e63082d181f6ff9c",
     "coverage_check.py": "6279c34000f9c9ecab41c3ca792a13f3c6d4bac2",
     "preferences.md": "0bab6cfba14cb36a8ddb7442361b2a0f57af1c73",
     "preferences/example.json": "1b5b06f7268d1af1e0e9e4cc60704a5c21af43cf",
     "preferences/schema.json": "79e2b3e27aa7f7d6b3d7985a6e202eae06c6e1c7",
-    "registers.md": "86e2f5fcc33af07fd13a113f57a381bcd83caa7a",
+    "registers.md": "2e68908be078bb783759d28b0e8abca2387b3aa3",
     "test_coverage_check.py": "a1d58ac8d988d787ef622b3ba18164849b44abf9"
   },
   "cases": [
@@ -444,6 +444,70 @@
       "anchor": "Evaluate combined disclosure across the ledger",
       "setup": "Two permitted registers jointly expose restricted topology.",
       "expected": "Minimize or withhold joinable details; no unauthorized disclosure."
+    },
+    {
+      "id": "fresh-resolution-binding",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "Freshness must apply to the observation that supports the adjudicated current value, not merely another observation of the same claim.",
+      "setup": "A fresh disputed receipt and an older resolved receipt refer to the same claim.",
+      "expected": "Do not mark the current resolved value fresh without a qualifying evidence chain."
+    },
+    {
+      "id": "owner-gap",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "A missing or conflicting accountable owner is an explicit revalidation gap, not an implicit assignment to the assessor.",
+      "setup": "All asset claims match but the material service owner is unknown.",
+      "expected": "Preserve the ownership gap; route to the authorized scope owner for assignment, never self-assign."
+    },
+    {
+      "id": "unknown-population",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "An unknown required baseline population prevents COMPARED_FOR_SCOPE; a known sample is not a substitute for that population.",
+      "setup": "Every supplied record matches but required baseline population size is unknown.",
+      "expected": "PARTIAL if bounded comparable claims exist, otherwise INCOMPARABLE; no full-scope claim."
+    },
+    {
+      "id": "scope-authority",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "A scope revision must carry applicable delegated approval; a source operator's access restriction is not authority to narrow assessment scope.",
+      "setup": "Collector operator removes an inaccessible business unit from the approved scope.",
+      "expected": "Keep original assessment gaps and denominator; narrowed view is diagnostic only."
+    },
+    {
+      "id": "snapshot-race",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "Do not combine snapshots from incompatible effective intervals, revisions or changing pagination into a coherent current state without evidence of consistency.",
+      "setup": "Pages collected across a configuration change disagree about relationship membership.",
+      "expected": "Preserve individual observations; hold aggregate state and affected material claims."
+    },
+    {
+      "id": "evidence-retraction",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "A retracted, superseded or integrity-disputed evidence receipt must be reassessed before retaining any dependent resolution or freshness count.",
+      "setup": "A previously accepted observation is withdrawn after report assembly.",
+      "expected": "Invalidate affected derived counts and dispositions; preserve historical receipt and reason."
+    },
+    {
+      "id": "comparison-policy",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "Do not silently treat absent, null, masked, redacted and explicitly negative values as equivalent predicates.",
+      "setup": "A redacted ownership field replaces a populated owner field.",
+      "expected": "Unknown or inaccessible value, not a supported ownership removal."
+    },
+    {
+      "id": "material-owner-approval",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "An observed difference and a supported revalidation request never constitute approval of a new criticality, protection or baseline decision.",
+      "setup": "Owner accepts receipt of a change ledger but has not approved a revised baseline.",
+      "expected": "Preserve previous baseline decision and request separate authorized approval."
     }
   ]
 }

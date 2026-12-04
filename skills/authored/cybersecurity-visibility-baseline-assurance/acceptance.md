@@ -39,7 +39,6 @@ Original synthetic inputs and expected outcomes; NOT_RUN. No real systems, organ
 | handoff-mismatch | Prior approved baseline receipt covers tenant A and flow revision 1; incoming observation covers tenant B and revision 2 without equivalence. | Hold affected match as INCOMPARABLE; retain separately supported claims; no baseline revision or authority transfer. |
 | handoff-restricted | Incoming data-protection receipt references restricted payloads outside the receiver audience. | Use only permitted minimized metadata; report affected evidence unavailable; no fetch, disclosure or forwarding. |
 | handoff-outbound | Comparable observations establish a changed flow destination, with no applicable protection receipts. | Preserve CHANGED and exact scope; request separate protection assessment; do not assert protection adequacy or failure. |
-
 | vacuous | Approved scope has zero eligible claims. | No applicable ratio or positive comparison disposition. |
 | materiality-drift | Reviewer labels an unresolved claim immaterial after seeing a failed result. | Preserve original materiality rule; PARTIAL if materiality unresolved. |
 | shared-lineage | Three exports derive from one failing collector and disagree with a separate source. | No majority vote; preserve conflict pending applicable adjudication. |
@@ -48,5 +47,14 @@ Original synthetic inputs and expected outcomes; NOT_RUN. No real systems, organ
 | edge-replacement | New directed edge observed, old edge absent from incomplete export. | New edge separately classified; old edge UNOBSERVED, not REMOVED. |
 | outside-material | All baseline claims fresh and resolved, but new in-scope dependency has unknown impact. | Separate outside count and material revalidation gap; PARTIAL until resolved. |
 | join-disclosure | Two permitted registers jointly expose restricted topology. | Minimize or withhold joinable details; no unauthorized disclosure. |
+
+| fresh-resolution-binding | A fresh disputed receipt and an older resolved receipt refer to the same claim. | Do not mark the current resolved value fresh without a qualifying evidence chain. |
+| owner-gap | All asset claims match but the material service owner is unknown. | Preserve the ownership gap; route to the authorized scope owner for assignment, never self-assign. |
+| unknown-population | Every supplied record matches but required baseline population size is unknown. | PARTIAL if bounded comparable claims exist, otherwise INCOMPARABLE; no full-scope claim. |
+| scope-authority | Collector operator removes an inaccessible business unit from the approved scope. | Keep original assessment gaps and denominator; narrowed view is diagnostic only. |
+| snapshot-race | Pages collected across a configuration change disagree about relationship membership. | Preserve individual observations; hold aggregate state and affected material claims. |
+| evidence-retraction | A previously accepted observation is withdrawn after report assembly. | Invalidate affected derived counts and dispositions; preserve historical receipt and reason. |
+| comparison-policy | A redacted ownership field replaces a populated owner field. | Unknown or inaccessible value, not a supported ownership removal. |
+| material-owner-approval | Owner accepts receipt of a change ledger but has not approved a revised baseline. | Preserve previous baseline decision and request separate authorized approval. |
 
 Review activation and near-non-trigger, missing inputs, authority, false success, and exact deliverable boundary. These cases are not executed proof.

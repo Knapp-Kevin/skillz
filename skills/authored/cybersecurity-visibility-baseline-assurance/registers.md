@@ -43,3 +43,7 @@ C3 example (fictional): H3, source C3 revision A, baseline B1/v1 claim D1/v1 CHA
 ## Additional integrity fields
 
 Bind materiality rule/version, effective interval and clock uncertainty, source lineage and shared failure domain, applicable adjudication precedence, and disclosure audience across joined registers. Record potentially material outside-population discoveries separately with revalidation requests. An empty eligible population is not a positive comparison result. Preserve historical evidence and uncertain current state independently.
+
+## Final adjudication integrity
+
+Record claim-to-evidence binding for current resolution and its freshness, ownership gaps and routing authority, authorized scope revision receipt, snapshot consistency, evidence retractions and explicit null/redaction semantics. A fresh receipt and a historical resolved value for the same ID do not automatically establish fresh resolution. The helper computes set intersections only; if independently observed fresh IDs differ from IDs with qualifying fresh support for their resolved value, calculate the fresh-resolved count from the latter set using manual arithmetic or a separate labeled helper run, retaining the original observed-fresh metric. Preserve original owner decisions and distinguish receipt acknowledgment from approval. Unknown required population or unresolved material ownership prevents a positive comparison; known bounded observations remain reportable.
