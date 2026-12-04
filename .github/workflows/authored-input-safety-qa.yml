@@ -10,11 +10,18 @@ jobs:
   refinement-baseline:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ['3.9', '3.11']
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           ref: 8498f81705742b3db34777dbb46fc26f4a48106e
           persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python-version }}
       - name: Exact baseline and malformed overlay reproducer
         shell: bash
         run: |
@@ -22,8 +29,8 @@ jobs:
           test "$(git rev-parse HEAD)" = "8498f81705742b3db34777dbb46fc26f4a48106e"
           test "$(git rev-parse HEAD:skills/authored/evidence-driven-refinement-loop)" = "a7149c55be60305d5e296f00afc0f7c959ddaf82"
           cd skills/authored/evidence-driven-refinement-loop
-          python3 -B -m unittest discover -s preferences -p test_manage.py -v
-          python3 -B - <<'PY'
+          python -B -m unittest discover -s preferences -p test_manage.py -v
+          python -B - <<'PY'
           import sys, tempfile, json, subprocess
           from pathlib import Path
           sys.path.insert(0,"preferences")
@@ -60,4 +67,50 @@ jobs:
               assert result.returncode==0 and json.loads(result.stdout)["status"]=="REMOVED" and not target.exists()
               assert lock.read_text()!=token
               print("BASELINE authorized clear preserved; stale revision invalidated",flush=True)
+          PY
+
+  indexed-discovery:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 8498f81705742b3db34777dbb46fc26f4a48106e
+          persist-credentials: false
+      - name: Broader indexed comparator discovery
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -B - <<'PY'
+          import json,re
+          from pathlib import Path
+          d=Path("registry/discovery")
+          rx=re.compile(r"refinement|self[-_ ](?:improv|correct|critique|evaluat)|recursive[-_ ](?:improv|refin)|adversarial[-_ ](?:review|evaluat)|evaluation[-_ ]loop|iterative[-_ ](?:improv|refin)|feedback[-_ ]loop|(?:review|quality)[-_ ](?:loop|improv)|(?:artifact|skill)[-_ ](?:improv|refin)",re.I)
+          families=[*sorted(d.glob("gitskills-g[123]-package-identities-*-part-*.json")),*sorted(d.glob("github-awesome-copilot-skill-paths-*.json")),*sorted(d.glob("openai-plugins-skill-paths-*.json")),*sorted((d/"leads").glob("agentskillexchange-skills-*-part-*.json")),*sorted((d/"leads").glob("j4flmao-agent-skills-*-part-*.json"))]
+          assert len(families)==26, [(str(p)) for p in families]
+          total=0
+          for p in families:
+              j=json.loads(p.read_text())
+              rows=[]
+              def walk(obj,context=None):
+                  if isinstance(obj,dict):
+                      context={**(context or {}),**{k:v for k,v in obj.items() if isinstance(v,str) and k in ("repository","source_repository","upstream_repository","source_pin","pinned_revision","pinned_commit","commit","source_commit","source_id")}}
+                      path=next((v for k,v in obj.items() if k in ("path","skill_path","entrypoint","canonical_path","source_path") and isinstance(v,str) and v.lower().endswith("skill.md")),None)
+                      if path:
+                          rows.append((path,context,{k:v for k,v in obj.items() if isinstance(v,str) and "sha" in k}))
+                      for v in obj.values():
+                          if isinstance(v,(list,dict)): walk(v,context)
+                  elif isinstance(obj,list):
+                      if obj and isinstance(obj[0],str) and obj[0].lower().endswith("skill.md"):
+                          rows.append((obj[0],context or {},obj[1:3]))
+                      else:
+                          for v in obj:
+                              if isinstance(v,(list,dict)): walk(v,context)
+              walk(j)
+              total+=len(rows)
+              hits=[row for row in rows if rx.search(row[0])]
+              print(p.name,"path records",len(rows),"matches",len(hits),"top keys",list(j)[:8],flush=True)
+              for row in hits:
+                  print("LEAD",json.dumps(row,sort_keys=True),flush=True)
+          print("Total parsed path records",total,flush=True)
           PY
