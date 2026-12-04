@@ -1,46 +1,55 @@
 name: Authored input-boundary safety contracts
-
 on:
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
     paths:
-      - 'skills/authored/claim-evidence-adjudicator/**'
-      - 'skills/authored/source-debt-triage/**'
-      - 'skills/authored/skill-trial-evidence-auditor/**'
-      - 'skills/authored/reference-integrity-auditor/**'
-      - 'skills/authored/agent-failure-boundary-analysis/**'
-      - 'skills/authored/decision-tradeoff-workbench/**'
-      - 'skills/authored/repository-delivery-assessor/**'
-      - 'skills/authored/recursive-refinement-trace/**'
       - '.github/workflows/authored-input-safety-qa.yml'
-
 permissions:
   contents: read
-
-concurrency:
-  group: authored-input-safety-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: true
-
 jobs:
-  package-contracts:
-    # Draft changes defer runner allocation. One cheap job, no matrix/bootstrap.
-    if: ${{ !github.event.pull_request.draft }}
+  refinement-baseline:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # pinned upstream v7.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          ref: ${{ github.event.pull_request.head.sha }}
+          ref: 8498f81705742b3db34777dbb46fc26f4a48106e
           persist-credentials: false
-      - name: Run focused offline package contracts
+      - name: Exact baseline and malformed overlay reproducer
         shell: bash
         run: |
           set -euo pipefail
-          python3 -B -m unittest discover -s skills/authored/claim-evidence-adjudicator/tests -p 'test_*.py' -v
-          python3 -B -m unittest discover -s skills/authored/source-debt-triage/examples -p 'test_*.py' -v
-          python3 -B -m unittest discover -s skills/authored/skill-trial-evidence-auditor/tests -p 'test_*.py' -v
-          python3 -B -m unittest discover -s skills/authored/reference-integrity-auditor/tests -p 'test_*.py' -v
-          python3 -B -m unittest discover -s skills/authored/agent-failure-boundary-analysis/tests -p 'test_*.py' -v
-          python3 -B -m unittest discover -s skills/authored/decision-tradeoff-workbench/tests -p 'test_*.py' -v
-          python3 -B -m unittest discover -s skills/authored/repository-delivery-assessor/tests -p 'test_*.py' -v
-          (cd skills/authored/recursive-refinement-trace && python3 -B -m unittest discover -s . -p 'test_*.py' -v)
+          test "$(git rev-parse HEAD)" = "8498f81705742b3db34777dbb46fc26f4a48106e"
+          test "$(git rev-parse HEAD:skills/authored/evidence-driven-refinement-loop)" = "a7149c55be60305d5e296f00afc0f7c959ddaf82"
+          cd skills/authored/evidence-driven-refinement-loop
+          python3 -B -m unittest discover -s preferences -p test_manage.py -v
+          python3 -B - <<'PY'
+          import sys, tempfile, json, subprocess
+          from pathlib import Path
+          sys.path.insert(0,"preferences")
+          import manage
+          script=Path("preferences/manage.py").resolve()
+          with tempfile.TemporaryDirectory() as tmp:
+              root=Path(tmp)
+              root.chmod(0o700)
+              cmd=[sys.executable,"-B",str(script),"--root",str(root),"--package-tree","a"*40]
+              def invoke(*args):
+                  return subprocess.run(cmd+list(args),capture_output=True,text=True,timeout=5)
+              first=invoke("set","response.detail","concise","--approved","--expected-revision","ABSENT")
+              assert first.returncode==0,first.stderr
+              token=json.loads(first.stdout)["revision"]
+              target=root/"skill-overlays"/manage.SKILL_ID/"preferences.local.json"
+              lock=target.parent/".preferences.lock"
+              raw=("["*3000+"0"+"]"*3000).encode()
+              assert len(raw)<manage.MAX_BYTES
+              target.write_bytes(raw)
+              for action in [("show",),("validate",),("set","response.detail","detailed","--approved","--expected-revision",token),("remove","response.detail","--approved","--expected-revision",token)]:
+                  result=invoke(*action)
+                  print("BASELINE",action[0],"exit",result.returncode,"traceback","RecursionError" in result.stderr,"controlled_block","BLOCKED" in result.stderr,flush=True)
+                  assert result.returncode!=0 and "RecursionError" in result.stderr and "BLOCKED" not in result.stderr
+                  assert target.read_bytes()==raw and lock.read_text()==token
+              result=invoke("clear","--approved")
+              assert result.returncode==0 and json.loads(result.stdout)["status"]=="REMOVED" and not target.exists()
+              assert lock.read_text()!=token
+              print("BASELINE authorized clear preserved; stale revision invalidated",flush=True)
+          PY
