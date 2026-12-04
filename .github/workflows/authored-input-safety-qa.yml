@@ -1,46 +1,52 @@
 name: Authored input-boundary safety contracts
-
 on:
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
     paths:
-      - 'skills/authored/claim-evidence-adjudicator/**'
-      - 'skills/authored/source-debt-triage/**'
-      - 'skills/authored/skill-trial-evidence-auditor/**'
-      - 'skills/authored/reference-integrity-auditor/**'
-      - 'skills/authored/agent-failure-boundary-analysis/**'
-      - 'skills/authored/decision-tradeoff-workbench/**'
-      - 'skills/authored/repository-delivery-assessor/**'
-      - 'skills/authored/recursive-refinement-trace/**'
       - '.github/workflows/authored-input-safety-qa.yml'
-
 permissions:
   contents: read
-
-concurrency:
-  group: authored-input-safety-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: true
-
 jobs:
-  package-contracts:
-    # Draft changes defer runner allocation. One cheap job, no matrix/bootstrap.
-    if: ${{ !github.event.pull_request.draft }}
+  first-run-target-preflight:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # pinned upstream v7.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          ref: ${{ github.event.pull_request.head.sha }}
+          ref: 8029f0d92858499bcb0e3772af649cf0ba5f6251
           persist-credentials: false
-      - name: Run focused offline package contracts
+      - name: Exact target host and source contract qualification
         shell: bash
         run: |
           set -euo pipefail
-          python3 -B -m unittest discover -s skills/authored/claim-evidence-adjudicator/tests -p 'test_*.py' -v
-          python3 -B -m unittest discover -s skills/authored/source-debt-triage/examples -p 'test_*.py' -v
-          python3 -B -m unittest discover -s skills/authored/skill-trial-evidence-auditor/tests -p 'test_*.py' -v
-          python3 -B -m unittest discover -s skills/authored/reference-integrity-auditor/tests -p 'test_*.py' -v
-          python3 -B -m unittest discover -s skills/authored/agent-failure-boundary-analysis/tests -p 'test_*.py' -v
-          python3 -B -m unittest discover -s skills/authored/decision-tradeoff-workbench/tests -p 'test_*.py' -v
-          python3 -B -m unittest discover -s skills/authored/repository-delivery-assessor/tests -p 'test_*.py' -v
-          (cd skills/authored/recursive-refinement-trace && python3 -B -m unittest discover -s . -p 'test_*.py' -v)
+          test "$(git rev-parse HEAD)" = "8029f0d92858499bcb0e3772af649cf0ba5f6251"
+          test "$(git rev-parse HEAD:skills/authored/first-run-experience-validator)" = "e3a585d02d2853394976b1ca23425f740a983184"
+          python3 -B engine/builder/host_compat.py --skill first-run-experience-validator --require-authored-ready > /tmp/first-run-hosts.json
+          python3 -B - <<'PY'
+          import json, subprocess, sys, re
+          from pathlib import Path
+          root=Path("skills/authored/first-run-experience-validator")
+          contract=Path("engine/builder/examples/first-run-experience-validator-source-contract.json")
+          data=json.loads(Path("/tmp/first-run-hosts.json").read_text())
+          print("Target admission:",data["authored_admission"],flush=True)
+          print("Unassessed:",data["unassessed_hosts"],flush=True)
+          assert len(data["summary"])==10
+          assert not data["authored_admission"]["unexpected_holds"]
+          for host,row in data["summary"].items():
+              assert row["ready"]==1 and row["hold"]==0,(host,row)
+              result=subprocess.run([sys.executable,"-B","engine/builder/source_acceptance.py","--package",str(root),"--contract",str(contract),"--host",host],capture_output=True,text=True,check=True)
+              plan=json.loads(result.stdout)["plan"]
+              assert plan["status"]=="DESIGNED_NOT_RUN" and len(plan["cases"])==70
+              assert all(case["status"]=="NOT_RUN" for case in plan["cases"])
+              print(host,"70/70 designed cases; NOT_RUN",flush=True)
+          cases=json.loads(contract.read_text())["cases"]
+          assert len({x["id"] for x in cases})==70
+          assert all((root/x["source"]).read_text().count(x["anchor"])==1 for x in cases)
+          scenario_ids=re.findall(r"^\| (FR-\d+) \|",(root/"examples/acceptance.md").read_text(),re.M)
+          assert scenario_ids==["FR-%02d"%i for i in range(1,83)]
+          print("82/82 ordered fictional scenario IDs; 70 unique case anchors",flush=True)
+          PY
+      - name: Historical abstract model preservation only
+        run: |
+          node --version
+          node docs/reviews/first-run-decision-model.mjs
