@@ -103,6 +103,66 @@ class MatrixCases(unittest.TestCase):
                         self.assertTrue(r['pair_coverage_complete'])
                         self.assertFalse(r['protection_adequacy_determined'])
 
+    def test_mixed_state_oracle_and_order_invariance(self):
+        rng = random.Random(106904)
+        universe = [['K' + str(i // 4), 'O' + str(i % 4)] for i in range(20)]
+        states = [('APPLICABLE', 'SUPPORTED_FOR_SCOPE'), ('APPLICABLE', 'GAP_SUPPORTED'),
+                  ('APPLICABLE', 'UNKNOWN'), ('UNKNOWN', 'UNKNOWN'),
+                  ('NOT_APPLICABLE', 'NOT_APPLICABLE')]
+        for i in range(240):
+            expected = None if i % 5 == 0 else rng.sample(universe, rng.randrange(21))
+            findings = [row(p, *rng.choice(states))
+                        for p in rng.sample(universe, rng.randrange(21))]
+            result = check(data(expected, findings))
+            selected = [f for f in findings if expected is None or f['pair'] in expected]
+            for key, field in [('counts', 'finding'), ('applicability_counts', 'applicability')]:
+                for label, count in result[key].items():
+                    self.assertEqual(count, len([f for f in selected if f[field] == label]))
+            self.assertEqual(result['counted_row_count'], len(selected))
+            self.assertFalse(result['evidence_authenticated'])
+            self.assertFalse(result['protection_adequacy_determined'])
+            if expected is None:
+                self.assertIsNone(result['pair_coverage_complete'])
+                self.assertIsNone(result['missing_count'])
+                self.assertIsNone(result['unexpected_count'])
+            else:
+                self.assertEqual(result['missing_count'],
+                                 len([p for p in expected if not any(f['pair'] == p for f in findings)]))
+                self.assertEqual(result['unexpected_count'],
+                                 len([f for f in findings if f['pair'] not in expected]))
+                self.assertEqual(result['pair_coverage_complete'],
+                                 result['missing_count'] == result['unexpected_count'] == 0)
+                rng.shuffle(expected)
+            rng.shuffle(findings)
+            self.assertEqual(result, check(data(expected, findings)))
+
+    def test_row_and_identifier_limits(self):
+        pairs = [['K', 'O' + str(i)] for i in range(4096)]
+        result = check(data(pairs, [row(p) for p in pairs]))
+        self.assertEqual(result['expected_count'], 4096)
+        self.assertEqual(result['counted_row_count'], 4096)
+        self.assertTrue(result['pair_coverage_complete'])
+        self.assertFalse(result['protection_adequacy_determined'])
+        with self.assertRaises(ValueError):
+            check(data(None, [row(p) for p in pairs + [['K','extra']]]))
+        self.assertTrue(check(data([['A' * 80,'x']], [row(['A' * 80,'x'])]))['pair_coverage_complete'])
+        for invalid in ('A' * 81, '', 'A B', 'é', 'A\n', '-A'):
+            with self.subTest(invalid=invalid), self.assertRaises(ValueError):
+                check(data([[invalid,'x']], []))
+
+    def test_cli_exact_size_and_nested_duplicate(self):
+        cmd = [sys.executable, '-B', str(Path(__file__).with_name('matrix_check.py'))]
+        payload = json.dumps(data([], [])).encode()
+        padded = payload + b' ' * (262144 - len(payload))
+        good = subprocess.run(cmd, input=padded, capture_output=True, timeout=5)
+        self.assertEqual(good.returncode, 0)
+        self.assertEqual(json.loads(good.stdout), check(data([], [])))
+        for invalid in (padded + b' ', b'{"population_id":"p","expected_pairs":null,"findings":[{"pair":["K","O"],"applicability":"APPLICABLE","finding":"UNKNOWN","finding":"GAP_SUPPORTED"}]}'):
+            bad = subprocess.run(cmd, input=invalid, capture_output=True, timeout=5)
+            self.assertEqual(bad.returncode, 2)
+            self.assertEqual(bad.stdout, b'')
+            self.assertEqual(bad.stderr.strip(), b'MATRIX_HOLD: invalid or unsupported input')
+
     def test_preference_version_binding(self):
         package = Path(__file__).parent
         frontmatter = (package / 'SKILL.md').read_text(encoding='utf-8').split('---', 2)[1]

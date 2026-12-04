@@ -1,11 +1,11 @@
 schema_version: 1
 skill_name: data-protection-architecture-assessment
-skill_version: "0.4.0"
+skill_version: "0.5.0"
 source_id: local-skills
 copyright_holder: Kevin Knapp
 local_path: skills/authored/data-protection-architecture-assessment/SKILL.md
-content_blob_sha: 35ab912231090233d15ab92899a9d53c8b25a2e0
-complete_package_tree_sha: e3bb71d5ee04159b507279fb3665c9e32309f665
+content_blob_sha: 10a43ee1c7c766c66185920b5a6362b2f4f7c174
+complete_package_tree_sha: 5c46962eba912558a5225abfd10c4636da2c7567
 license_spdx: MIT
 license_evidence_path: skills/authored/data-protection-architecture-assessment/LICENSE
 fingerprint_algorithm: git-blob-sha1
@@ -21,4 +21,4 @@ tags:
   characteristic: [evidence-first, traceable, safety-bounded]
   authority: [read-only]
   portability: [high]
-notes: "v0.4.0 author candidate; successor exact CI and independent qualification pending."
+notes: "v0.5.0 author candidate; successor exact CI and independent qualification pending."

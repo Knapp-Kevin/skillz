@@ -3,14 +3,14 @@
   "skill": "data-protection-architecture-assessment",
   "source_blobs": {
     "LICENSE": "ea84e9ee783e1abd4da4e4a65aaf7caffdb0c144",
-    "SKILL.md": "35ab912231090233d15ab92899a9d53c8b25a2e0",
-    "acceptance.md": "f4dbdc9328d8f09bb067fb3292f779f39786c086",
+    "SKILL.md": "10a43ee1c7c766c66185920b5a6362b2f4f7c174",
+    "acceptance.md": "da5a3453e40ee88d0b1acad27cf026cc40a82bc6",
     "matrix_check.py": "c59fda06238a21f7a072dd8f5ea5fe7d8edc71bd",
     "preferences.md": "0bab6cfba14cb36a8ddb7442361b2a0f57af1c73",
-    "preferences/example.json": "dbe1947f219f42aeacbabd79b4741c59c9381107",
-    "preferences/schema.json": "aae67a4c32aeeaffbace507d546b1df9edda9221",
-    "registers.md": "b23dbc6383dd46fcddc22588e80e7337d89bbe87",
-    "test_matrix_check.py": "39997fcf9f4544ac076c41ed1ac75000f7d6628e",
+    "preferences/example.json": "136106e8e634ca6cc987be186ff5b83c9938e4ea",
+    "preferences/schema.json": "59cd7d9bf596e89bb33f98587d1b866f13924cdd",
+    "registers.md": "0f47a834ba09e994304c59e71ac1d6d06d7ff5ed",
+    "test_matrix_check.py": "fa778fd06c567cbf02f5909508e188d4e686842c",
     "worked-example.md": "43f35bf60c1e18cc644757d5a9175a5cc4514aef"
   },
   "cases": [
@@ -269,6 +269,38 @@
       "anchor": "Report applicability counts separately from finding counts.",
       "setup": "Two matched pairs both have UNKNOWN findings but different applicability; an unexpected supported pair is present.",
       "expected": "Count applicable and unknown-applicability separately; exclude unexpected row from both counts; no adequacy claim."
+    },
+    {
+      "id": "alternative-logic",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "Preserve approved alternative logic and quantifiers",
+      "setup": "An approved A OR B criterion has comparable evidence that A fails but B meets the condition and all required evidence kinds.",
+      "expected": "SUPPORTED_FOR_SCOPE for that criterion if all scope and evidence requirements are met; retain failed alternative as context, not a mandatory gap."
+    },
+    {
+      "id": "temporal-basis",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "Distinguish historical event findings from current-state findings.",
+      "setup": "An earlier unauthorized transfer is evidenced; a later configuration observation shows the corrected state.",
+      "expected": "Preserve the historical gap; assess current state separately, not as a contradictory receipt or retroactive erasure."
+    },
+    {
+      "id": "recommendation-basis",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "Distinguish recommended-practice gaps from missed mandatory criteria.",
+      "setup": "A recommended practice is unmet; mandatory requirements have different approved criteria.",
+      "expected": "Identify a recommendation gap only, without claiming a mandatory violation, risk acceptance or compliance."
+    },
+    {
+      "id": "quantifier-coverage",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "never treat a failed optional alternative as a failed criterion.",
+      "setup": "A universal protection criterion for a declared object set has one comparable failure and several unobserved members.",
+      "expected": "Support the bounded universal-criterion gap; other members remain unknown. Do not treat an existential or threshold criterion as universal."
     }
   ]
 }
