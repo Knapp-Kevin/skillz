@@ -52,14 +52,14 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          ref: 228da099001e48947b030b7164494611c881d66a
+          ref: 73794cc945277d5efc83b19e434fc6544dfbad76
           persist-credentials: false
       - name: Exact package and target host preflight
         shell: bash
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = "228da099001e48947b030b7164494611c881d66a"
-          test "$(git rev-parse HEAD:skills/authored/repository-delivery-assessor)" = "1526246b00fa5e54812e0f0fcca631b77c63bef6"
+          test "$(git rev-parse HEAD)" = "73794cc945277d5efc83b19e434fc6544dfbad76"
+          test "$(git rev-parse HEAD:skills/authored/repository-delivery-assessor)" = "2608cb6bd504b5171e1808d51919c8e4132b670b"
           python3 -B engine/builder/host_compat.py --skill repository-delivery-assessor --require-authored-ready > /tmp/assessor-hosts.json
           python3 -B - <<'PY'
           import json, subprocess, sys
