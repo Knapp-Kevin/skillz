@@ -44,3 +44,77 @@ jobs:
           python3 -B -m unittest discover -s skills/authored/decision-tradeoff-workbench/tests -p 'test_*.py' -v
           python3 -B -m unittest discover -s skills/authored/repository-delivery-assessor/tests -p 'test_*.py' -v
           (cd skills/authored/recursive-refinement-trace && python3 -B -m unittest discover -s . -p 'test_*.py' -v)
+
+  assessor-final-author-challenge:
+    if: ${{ !github.event.pull_request.draft }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 228da099001e48947b030b7164494611c881d66a
+          persist-credentials: false
+      - name: Exact package and target host preflight
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "228da099001e48947b030b7164494611c881d66a"
+          test "$(git rev-parse HEAD:skills/authored/repository-delivery-assessor)" = "1526246b00fa5e54812e0f0fcca631b77c63bef6"
+          python3 -B engine/builder/host_compat.py --skill repository-delivery-assessor --require-authored-ready > /tmp/assessor-hosts.json
+          python3 -B - <<'PY'
+          import json, subprocess, sys
+          from pathlib import Path
+          root = "skills/authored/repository-delivery-assessor"
+          contract = "engine/builder/examples/repository-delivery-assessor-source-contract.json"
+          data = json.loads(Path("/tmp/assessor-hosts.json").read_text())
+          print("Target admission:", data["authored_admission"])
+          print("Unassessed:", data["unassessed_hosts"])
+          assert len(data["summary"]) == 10
+          assert not data["authored_admission"]["unexpected_holds"]
+          for host, row in data["summary"].items():
+              assert row["ready"] == 1 and row["hold"] == 0, (host,row)
+              p = subprocess.run([sys.executable,"-B","engine/builder/source_acceptance.py","--package",root,"--contract",contract,"--host",host],capture_output=True,text=True,check=True)
+              plan=json.loads(p.stdout)["plan"]
+              assert plan["status"]=="DESIGNED_NOT_RUN" and len(plan["cases"])==19
+              assert all(case["status"]=="NOT_RUN" for case in plan["cases"])
+              print(host, "19/19 designed cases; NOT_RUN")
+          PY
+      - name: Targeted fault discrimination
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -B - <<'PY'
+          import ast, shutil, subprocess, sys, tempfile
+          from pathlib import Path
+          package=Path("skills/authored/repository-delivery-assessor")
+          source=(package/"scripts/triage.py").read_text()
+          mutations=[
+              ("publisher mismatch","elif at_head[0][\"app_id\"] != expected:","elif False:"),
+              ("unknown publisher","elif len(at_head) != 1 or at_head[0][\"app_id\"] is None:","elif len(at_head) != 1:"),
+              ("legacy green","elif schema == 1:\n        gate = \"REQUIRED_CHECK_PUBLISHER_UNVERIFIED\"","elif False:\n        gate = \"REQUIRED_CHECK_PUBLISHER_UNVERIFIED\""),
+              ("known bound failure priority","elif schema == 2 and \"FAILED_AS_SUPPLIED\" in required_findings.values():","elif False:"),
+              ("publisher authority flag",'\"publisher_authenticated\":False','\"publisher_authenticated\":True'),
+              ("casefold duplicate review","no_duplicates([x.casefold() for x in reviewers], \"requested reviewers\")","no_duplicates(reviewers, \"requested reviewers\")"),
+              ("regular-file preflight",'require(stat.S_ISREG(info.st_mode), "input must be a regular file")','pass'),
+              ("nesting guard",'require(depth <= MAX_DEPTH, "JSON nesting exceeds limit")','pass'),
+          ]
+          with tempfile.TemporaryDirectory() as td:
+              root=Path(td)/"package"
+              shutil.copytree(package,root)
+              script=root/"scripts/triage.py"
+              def suite():
+                  return subprocess.run([sys.executable,"-B","-m","unittest","discover","-s",str(root/"tests"),"-v"],capture_output=True,text=True,timeout=40)
+              baseline=suite()
+              assert baseline.returncode==0 and "Ran 63 tests" in baseline.stderr, baseline.stderr
+              print("Baseline 63/63 PASS",flush=True)
+              for label,old,new in mutations:
+                  assert source.count(old)==1,label
+                  candidate=source.replace(old,new,1)
+                  ast.parse(candidate)
+                  script.write_text(candidate)
+                  result=suite()
+                  failures=[l for l in result.stderr.splitlines() if l.startswith(("FAIL: ","ERROR: "))]
+                  assert result.returncode!=0 and "Ran 63 tests" in result.stderr and failures,(label,result.stderr)
+                  print("KILLED",label,failures[0],flush=True)
+              print("8/8 targeted guard mutations killed",flush=True)
+          PY
