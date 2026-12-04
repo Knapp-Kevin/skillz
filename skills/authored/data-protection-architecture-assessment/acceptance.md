@@ -63,4 +63,9 @@ Original synthetic inputs and expected outcomes; NOT_RUN. No real systems, organ
 | vacuous-matrix | No candidate pairs are supplied; checker returns complete for empty input. | No applicable count or estate adequacy claim; disclose missing basis. |
 | combined-disclosure | Two individually permitted registers reveal restricted processor relationships when joined. | Minimize or withhold combined details; preserve bounded gap and owner request. |
 
+| residency-scope | Primary copy is approved in region A; processing location of a diagnostic service is unknown. | Preserve primary finding if supported; hold affected diagnostic criterion UNKNOWN; no estate-wide residency claim. |
+| alert-versus-block | A notification receipt shows a restricted transfer was detected; approved criterion requires prevention and transfer completed. | GAP_SUPPORTED for the prevention criterion; detection evidence does not establish blocking. |
+| admission-ceiling | A form displays a permitted class but supplied receipts show acceptance of an unapproved class. | Preserve evidence for the disclosure criterion; independently assess the admission criterion; no inferred classification or authorization. |
+| priority-basis | One verified moderate-impact gap and one unresolved potentially severe condition have no approved priority rubric. | Report the supported gap and urgent verification candidate separately with reasons; formal priority UNASSIGNED. Do not equate unknown evidence with low impact or accept risk. |
+
 Review activation and near-non-trigger, missing inputs, authority, false success, and exact deliverable boundary. These cases are not executed proof.

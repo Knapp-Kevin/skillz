@@ -100,7 +100,7 @@ class SourceTests(unittest.TestCase):
             "sandler-conversation-strategist": (6, 12, 0),
             "meddpicc-opportunity-assurance": (6, 12, 0),
             "offline-hyperv-qual-vm": (10, 17, 5),
-            "data-protection-architecture-assessment": (10, 26, 2),
+            "data-protection-architecture-assessment": (10, 30, 2),
         }
         registry = json.loads((ROOT / "registry/authored-skills-index.json").read_text(encoding="utf-8"))
         authored = {row["id"]: row for row in registry["skills"]}

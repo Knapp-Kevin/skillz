@@ -2,7 +2,7 @@
 name: data-protection-architecture-assessment
 description: "Assess existing data protection arrangements against approved classification and lifecycle requirements using evidence of controls, lineage and trust boundaries."
 metadata:
-  version: 0.2.1
+  version: 0.3.0
 ---
 
 # Data Protection Architecture Assessment
@@ -66,6 +66,11 @@ Report exactly one primary finding per version-bound criterion-object pair, with
 - Reassess findings when supporting receipts are retracted or integrity-disputed; preserve the original evidence history.
 - An empty or unknown required pair population cannot establish positive protection assurance.
 - Evaluate combined disclosure across lineage, findings and evidence references; restrict joinable metadata if the audience is not authorized.
+
+- Distinguish residency, processing location and remote custody; a region label proves none beyond its exact evidence.
+- Distinguish detection, notification and prevention; evidence of one cannot establish another.
+- Distinguish a declared classification ceiling from enforced admission and authorized processing.
+- Prioritize findings only by approved criteria; keep impact, evidence confidence and urgency separate.
 
 Use the detailed counterexamples in registers.md when adjudicating these gates.
 

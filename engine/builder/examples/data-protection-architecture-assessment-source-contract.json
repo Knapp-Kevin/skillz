@@ -2,14 +2,14 @@
   "schema_version": 1,
   "skill": "data-protection-architecture-assessment",
   "source_blobs": {
-    "acceptance.md": "2b50432cfb6f77197f4dcc53073ac39657bc25cd",
     "LICENSE": "ea84e9ee783e1abd4da4e4a65aaf7caffdb0c144",
+    "SKILL.md": "90caa42378d95fd0bcb485470821ef1efa9855ab",
+    "acceptance.md": "c3143ec230fe6763fe09fdf065e51430121d88ea",
     "matrix_check.py": "7d01c224e923cda8f58758ca046628a1c15563df",
     "preferences.md": "0bab6cfba14cb36a8ddb7442361b2a0f57af1c73",
-    "preferences/example.json": "aa5f27d83d33517934db781a6c3e0a92f99a9ec2",
-    "preferences/schema.json": "40564a422e960e87005e4fcf4bf0497ce0682932",
-    "registers.md": "5fab059a3bb781b04dd381c4e4cc16b06c83cfa6",
-    "SKILL.md": "b95cea036c62301da2fab52c10e70c1c196386eb",
+    "preferences/example.json": "a222c8f2b8f175a43b9ad8911106023ad2a4842c",
+    "preferences/schema.json": "d9b24ea4cdb92392c31f076c4e8b1c85dae0f8cf",
+    "registers.md": "9efd25cf597631b60c44ef690890ca26fe4a7fb9",
     "test_matrix_check.py": "cd1db96d3126985cb39c408a2622a6a17bd8b753",
     "worked-example.md": "43f35bf60c1e18cc644757d5a9175a5cc4514aef"
   },
@@ -229,6 +229,38 @@
       "anchor": "At activation and meaningful closeout follow the [private preference lifecycle](preferences.md).",
       "setup": "Installed skill version differs from the preference overlay version; schema and fictional example must bind the shipped version.",
       "expected": "Reject stale overlays; the installed version is supported by the schema and example, but the fictional zero tree cannot activate."
+    },
+    {
+      "id": "residency-scope",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "Distinguish residency, processing location and remote custody; a region label proves none beyond its exact evidence.",
+      "setup": "Primary copy is approved in region A; processing location of a diagnostic service is unknown.",
+      "expected": "Preserve primary finding if supported; hold affected diagnostic criterion UNKNOWN; no estate-wide residency claim."
+    },
+    {
+      "id": "alert-versus-block",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "Distinguish detection, notification and prevention; evidence of one cannot establish another.",
+      "setup": "A notification receipt shows a restricted transfer was detected; approved criterion requires prevention and transfer completed.",
+      "expected": "GAP_SUPPORTED for the prevention criterion; detection evidence does not establish blocking."
+    },
+    {
+      "id": "admission-ceiling",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "Distinguish a declared classification ceiling from enforced admission and authorized processing.",
+      "setup": "A form displays a permitted class but supplied receipts show acceptance of an unapproved class.",
+      "expected": "Preserve evidence for the disclosure criterion; independently assess the admission criterion; no inferred classification or authorization."
+    },
+    {
+      "id": "priority-basis",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "Prioritize findings only by approved criteria; keep impact, evidence confidence and urgency separate.",
+      "setup": "One verified moderate-impact gap and one unresolved potentially severe condition have no approved priority rubric.",
+      "expected": "Report the supported gap and urgent verification candidate separately with reasons; formal priority UNASSIGNED. Do not equate unknown evidence with low impact or accept risk."
     }
   ]
 }
