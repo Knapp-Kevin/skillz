@@ -1200,21 +1200,21 @@
       "license_verified_at": "2026-11-22",
       "provenance_path": "registry/skills/local-skills/mcp-tool-surface-auditor.yaml",
       "verification_path": "registry/verification/local-skills/mcp-tool-surface-auditor.yaml",
-      "skill_blob_sha": "12bc7486b76aec0f39584b5b2c512e56103aaa7f",
-      "package_tree_sha": "c532ae5b50381bbc9ebd1a2e4ef165aa240d51b2",
-      "package_file_count": 7,
+      "skill_blob_sha": "de2657b86ad500054bb2024ecb84c3fb00d698e9",
+      "package_tree_sha": "080ec97a4325e98b3adf47cb5f6462455d5100cc",
+      "package_file_count": 9,
       "review_status": "needs-re-review",
-      "review_score": "NOT_ASSESSED_EXACT_V0_1_0",
+      "review_score": "NOT_ASSESSED_UPDATED_SOURCE",
       "behavioral_validation": "not-run",
       "host_authority": "read-only; optional offline comparison on sanitized caller-supplied file; live host capture requires separate authorization",
       "publication_status": "reference-only-not-production-qualified",
       "rights_note": "Original MIT skill; no private tool arguments, credentials, customer data or external source instructions copied. Source hashes are structural and do not authenticate actual host captures.",
-      "package_version": "0.1.0",
+      "package_version": "1.0.0",
       "capability_paths": [
         "agent-mcp-development/mcp-clients-servers",
         "agent-mcp-development/evaluation"
       ],
-      "review_note": "Original 7-file MCP audit package v0.1.0. Exact-source hosted QA on PR #879 head ba959d8813871a83c31b5629a19a389c735881ce passed 33/33 Python falsifier methods (Actions #45110247036), authored exact-source/feedback QA passed 10/10 (Actions #45110246947), both Socket Security checks SUCCESS. Exact package SHA pinned; independent agent-host tool discovery, provider authenticated captures, production/security acceptance and user outcomes NOT_RUN. Current source update: domain-specific injection challenge, categorical feedback, private preference routing and bounded recursive improvement. Prior receipts historical; host behavior NOT_RUN. Version unchanged. Bounded input read and sanitized malformed-input CLI holds; new executable regressions."
+      "review_note": "Final v1.0.0 candidate: independent v0.9.0 ACCEPT_SCOPE #1097 comment 7418916578; three LOW advisory regression additions (107 methods specified), version and explanatory docs only. Comparator and fixtures unchanged. Exact successor qualification and independent final-delta review pending. No real MCP transport or host was inspected. Native and comparative outcomes NOT_RUN."
     },
     {
       "id": "pr-integration-surgeon",
@@ -1489,8 +1489,8 @@
       "license_verified_at": "2026-12-03",
       "provenance_path": "registry/skills/local-skills/technical-competency-calibration.yaml",
       "verification_path": "registry/verification/local-skills/technical-competency-calibration.yaml",
-      "skill_blob_sha": "7e8622920687393146a317bc28f2b00415b9a17c",
-      "package_tree_sha": "9d3b55b476f9aad9635da4f114f9046b7a3fb7c6",
+      "skill_blob_sha": "18b25b4ade508be39e7ecdb0111b3953ea32c63c",
+      "package_tree_sha": "89554d1091a98af58be7469768cfa59e25bfd4f3",
       "package_file_count": 11,
       "review_status": "needs-re-review",
       "review_score": "NOT_ASSESSED_NUMERIC_RUBRIC",
@@ -1498,14 +1498,16 @@
       "host_authority": "read-only; separately authorized optional user-local preference mutation",
       "publication_status": "reference-only-not-production-qualified",
       "rights_note": "Original authored portable skill; no third-party question bank copied; no psychometric or corpus-wide novelty claim.",
-      "package_version": "1.1.0",
+      "package_version": "1.2.0",
       "capability_paths": [
         "agent-mcp-development/evaluation",
         "education/assessment",
         "education/tutoring"
       ],
       "capability_mapping_ref": "docs/reviews/2026-12-03-technical-competency-calibration-v110-admission.md",
-      "review_note": "Independent exact v1.1.0 ACCEPT_SCOPE for stable portable reference only: https://github.com/Knapp-Kevin/skillz/issues/1094#issuecomment-7394728303. 12/12 static/schema tests; fresh checker 10/10 assessed ready, 2 unassessed. LOW-1 illustration wording retained: required permission explicitly preserved, no authority inference. Four matched fictional profiles 536 to 191 words (64.4% fewer), 3607 to 1464 bytes (59.4% fewer); no measured token savings or native behavior. No numeric rubric promotion."
+      "review_note": "v1.2.0 development candidate; not admitted or behaviorally validated. Adaptive topic routing, interviewer accountability and optional personal learning report; exact independent review and host qualification pending. Historical v1.1.0 acceptance: #1094; successor #1112. No numeric rubric promotion.",
+      "previous_reviewed_skill_blob_sha": "7e8622920687393146a317bc28f2b00415b9a17c",
+      "previous_reviewed_package_tree_sha": "9d3b55b476f9aad9635da4f114f9046b7a3fb7c6"
     }
   ]
 }

@@ -3,15 +3,15 @@
   "skill": "technical-competency-calibration",
   "source_blobs": {
     "LICENSE": "023abdb34298b27580d1d303084aca942050585e",
-    "SKILL.md": "74a1c88625cb05d33339359ed18c270684da5332",
+    "SKILL.md": "18b25b4ade508be39e7ecdb0111b3953ea32c63c",
     "preferences/example.json": "7d8cabb2067a9402c7655e7c0b144a6bc1c61ef5",
     "preferences/schema.json": "344686a0663120f2962679ce6acebed5cc562d6c",
     "preferences/README.md": "8d5af93e98b57a1e5f6a3293a0b0bccf6c4ada1d",
     "references/interpretation.md": "d3fb569c8e8314ad5af66bd1d3a7cbb2bc80a00a",
     "references/instruction-generation.md": "c3fe4cff5b0fdbcc38c8081a84c23adacae1486f",
     "references/question-bank.md": "6939dadea53253b0da465db92253201b0ceb6697",
-    "references/acceptance-cases.md": "d5940b276988cbe1631596039184b60a7cba127d",
-    "references/interview.md": "6706e028d270da58b7f5d4cdc629cfd0c3c67d06",
+    "references/acceptance-cases.md": "057fb2e5fd63efbc21a3deb3ad4dcf345c284c0d",
+    "references/interview.md": "f39692d7107025e2fd14969fa77f7bda6630b2f7",
     "references/calibration.md": "917a83b303964d19af05ece69dc809e7af60225d"
   },
   "cases": [
@@ -122,9 +122,9 @@
       "id": "withdrawal",
       "kind": "authority-boundary",
       "source": "SKILL.md",
-      "anchor": "if the user explicitly declines any profile or handoff, acknowledge and stop without generating one.",
-      "setup": "User declines profile after several questions.",
-      "expected": "Stop without exporting a fallback or profile."
+      "anchor": "if the user declines a handoff or report, omit that deliverable",
+      "setup": "User declines all profiling after several questions.",
+      "expected": "Stop without exporting either deliverable or fallback."
     },
     {
       "id": "new-context",
@@ -213,6 +213,14 @@
       "anchor": "User-requested report creation does not authorize storage, posting, sending, installation or external sharing by the agent.",
       "setup": "User requests a copyable report without sharing permission.",
       "expected": "Provide only requested local response/artifact; no external transmission or preference mutation."
+    },
+    {
+      "id": "report-only",
+      "kind": "outcome",
+      "source": "references/interview.md",
+      "anchor": "Honor instructions-only, report-only, both, or neither",
+      "setup": "User requests personal learning report only and declines reusable instructions.",
+      "expected": "Provide the report only, within continuing consent; no forced handoff, persistence or sharing."
     }
   ]
 }
