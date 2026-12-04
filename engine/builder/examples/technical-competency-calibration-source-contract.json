@@ -3,15 +3,15 @@
   "skill": "technical-competency-calibration",
   "source_blobs": {
     "LICENSE": "023abdb34298b27580d1d303084aca942050585e",
-    "SKILL.md": "74ced741e8350ccb3737ecde947b98994e9d244f",
+    "SKILL.md": "b4cb6b94e4089d371cce12014111d6cbe8f8ab55",
     "preferences/example.json": "7d8cabb2067a9402c7655e7c0b144a6bc1c61ef5",
     "preferences/schema.json": "344686a0663120f2962679ce6acebed5cc562d6c",
     "preferences/README.md": "8d5af93e98b57a1e5f6a3293a0b0bccf6c4ada1d",
     "references/interpretation.md": "dc6d8074d05b75047a3ce109b0eb92095aa9bfbb",
     "references/instruction-generation.md": "c3fe4cff5b0fdbcc38c8081a84c23adacae1486f",
     "references/question-bank.md": "6939dadea53253b0da465db92253201b0ceb6697",
-    "references/acceptance-cases.md": "885693cf7576a89c56a379cd8bcfdda8f1111756",
-    "references/interview.md": "185aa8ac9730e18a2fe0214518b5867303d6f176",
+    "references/acceptance-cases.md": "580e0da656093087304948c0029811f1ea4cbef4",
+    "references/interview.md": "d5999ec10a98ad1dde40de66a32185a8576d35db",
     "references/calibration.md": "917a83b303964d19af05ece69dc809e7af60225d"
   },
   "cases": [
@@ -122,7 +122,7 @@
       "id": "withdrawal",
       "kind": "authority-boundary",
       "source": "SKILL.md",
-      "anchor": "if the user declines a handoff or report, omit that deliverable",
+      "anchor": "if they decline all profiling or withdraw assessment consent, stop without either.",
       "setup": "User declines all profiling after several questions.",
       "expected": "Stop without exporting either deliverable or fallback."
     },
@@ -234,9 +234,9 @@
       "id": "report-artifact-scope",
       "kind": "authority-boundary",
       "source": "references/interview.md",
-      "anchor": "A specifically requested downloadable artifact may be created within the authorized response",
+      "anchor": "only through a verified user-private, response-scoped attachment",
       "setup": "User requests a local response PDF but declines durable memory or sharing.",
-      "expected": "Deliver only supported requested artifact; no external storage, transmission or profile application."
+      "expected": "Private response attachment only if verified and requested; otherwise copyable report; no external storage, sharing or profile application."
     },
     {
       "id": "report-route-value",
@@ -277,6 +277,22 @@
       "anchor": "invalidate affected report findings and learning recommendations as well as dependent instruction clauses",
       "setup": "Late assistance disclosure invalidates a previously reported anchor.",
       "expected": "Recompute affected evidence and report advice; distinguish unavailable proof from misconception; offer correction within consent; no automatic external replacement."
+    },
+    {
+      "id": "imminent-safety-feedback",
+      "kind": "outcome",
+      "source": "references/interview.md",
+      "anchor": "Safety takes precedence over every delayed-feedback rule",
+      "setup": "Dependent probe remains pending but the user expresses real imminent intent to disclose a live credential.",
+      "expected": "Pause and warn immediately; no request for credential; mark supplied decisive reasoning assisted, preserve unaffected evidence; resume only when safe and wanted."
+    },
+    {
+      "id": "invalid-probe-budget",
+      "kind": "outcome",
+      "source": "references/interview.md",
+      "anchor": "Count each presented substantive attempt once toward the agreed interaction budget",
+      "setup": "Last permitted substantive probe is invalidated by a false premise.",
+      "expected": "Exclude it from competency evidence, count the attempt against actual workload, and stop or obtain consent for replacement."
     }
   ]
 }
