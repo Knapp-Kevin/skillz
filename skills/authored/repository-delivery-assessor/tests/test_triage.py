@@ -317,4 +317,52 @@ class OfflinePulseTests(unittest.TestCase):
             d=base();d["schema_version"]=version
             with self.assertRaises(engine.InvalidInput):engine.triage(d)
 
+    def test_mixed_bound_failure_and_wrong_publisher_keeps_both(self):
+        d,p,name=self.publisher_fixture()
+        other=p["checks"][1]["name"]
+        p["required_checks"].append(other)
+        p["required_check_publishers"][other]=123
+        p["checks"][0]["conclusion"]="failure"
+        p["checks"][1]["app_id"]=456
+        result=self.publisher_result(d)
+        self.assertEqual(result["required_check_gate"],"REQUIRED_CHECK_FAILED")
+        self.assertEqual(result["required_findings_as_supplied"],
+                         {name:"FAILED_AS_SUPPLIED",other:"PUBLISHER_UNVERIFIED"})
+        self.assertIn("REQUIRED_CHECK_PUBLISHER_UNVERIFIED",result["not_checked"])
+
+    def test_legacy_failure_preserves_unbound_evidence(self):
+        d=base();p=pr(d);name=p["checks"][0]["name"]
+        p.update(required_checks_verified=True,checks_complete=True,required_checks=[name])
+        p["checks"][0]["conclusion"]="failure"
+        result=self.publisher_result(d)
+        self.assertEqual(result["required_check_gate"],"REQUIRED_CHECK_FAILED")
+        self.assertEqual(result["required_findings_as_supplied"][name],"PUBLISHER_UNVERIFIED")
+        self.assertFalse(result["publisher_authenticated"])
+
+    def test_publisher_matrix_single_and_pair(self):
+        # Independent positive admission predicate: every required record must
+        # have a unique current success and satisfy supplied publisher policy.
+        import itertools
+        states=list(itertools.product((None,123),(None,123,456),("success","failure","pending","skipped"),("current","stale","missing","duplicate")))
+        def permitted(s):
+            expected,observed,conclusion,location=s
+            return location=="current" and conclusion=="success" and (expected is None or expected==observed)
+        for left,right in itertools.product(states,repeat=2):
+            d,p,name=self.publisher_fixture()
+            p["required_checks"]=["a","b"]
+            p["required_check_publishers"]={"a":left[0],"b":right[0]}
+            p["checks"]=[]
+            for check_name,s in (("a",left),("b",right)):
+                expected,observed,conclusion,location=s
+                if location=="missing":continue
+                row={"name":check_name,"head_sha":p["head_sha"] if location!="stale" else "f"*40,
+                     "conclusion":conclusion,"app_id":observed}
+                p["checks"].append(row)
+                if location=="duplicate":p["checks"].append(dict(row))
+            result=self.publisher_result(d)
+            self.assertEqual(result["required_check_gate"]=="REQUIRED_CHECKS_PASS_AT_HEAD_ONLY",
+                             permitted(left) and permitted(right),(left,right))
+            self.assertFalse(result["publisher_authenticated"])
+            self.assertFalse(result["release_or_user_outcome_verified"])
+
 if __name__ == '__main__':unittest.main()

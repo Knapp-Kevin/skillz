@@ -6,7 +6,7 @@ metadata:
   author: Skillz Maintainers
   category: Software Engineering
   display-name: Repository Delivery Assessor
-  version: 1.5.0
+  version: 1.5.1
   license: MIT
 ---
 
@@ -216,7 +216,7 @@ is the truthful result. A genuinely verified empty required-check
 set yields NO_REQUIRED_CHECKS_DEFINED, not a green CI claim.
 A quiet project is not a deletion candidate.
 Schema 1 name-only success holds as REQUIRED_CHECK_PUBLISHER_UNVERIFIED.
-Schema 2 [publisher contract](components/delivery-evidence.md#publisher-bound-checks) requires explicit policy and observed app IDs. No offline authentication.
+Schema 2 [publisher contract](components/delivery-evidence.md#publisher-bound-checks) requires explicit policy and observed app IDs. No offline authentication. Preserve all per-check findings.
 
 The historical public PR #816 fixture records two exact-head Socket
 successes before merge and no requested reviewers. Required policy,

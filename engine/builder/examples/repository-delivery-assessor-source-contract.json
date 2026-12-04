@@ -2,15 +2,15 @@
   "schema_version": 1,
   "skill": "repository-delivery-assessor",
   "source_blobs": {
-    "SKILL.md": "cb92e9968c59f56f34405a10adc8f79fdf6d87c3",
-    "examples/acceptance.md": "d52054ff0eeb0c20f91a4c98f29c5733d1228192",
-    "scripts/triage.py": "e3e1795e6790f54894a72d5318c3658c48d3e297",
+    "SKILL.md": "49e0a34286cc2bc54ae629be4ce1691188aba4de",
+    "examples/acceptance.md": "a863e2caed6fbc4b4ed06c9c9524dbb206a2dd79",
+    "scripts/triage.py": "0ed1c684f435be4744dce01fea7449caeb5e535b",
     "components/issue-resolution.md": "b96b80ce0fc887e64b134f44bd0361d6b8560f24",
-    "components/delivery-evidence.md": "e0792e56d832546f255eab04d98669f9a6c14e43",
+    "components/delivery-evidence.md": "66cd86a69d28c32427c9c606d34fc945ace43310",
     "components/delivery-momentum.md": "d22d749e37b79ecedf2458310b19fad8c63f1e77",
     "examples/pr816-public-source-snapshot.json": "6bf5c2c5a64b928b08dc3bdfb8bde84aea0b1a26",
     "LICENSE": "023abdb34298b27580d1d303084aca942050585e",
-    "tests/test_triage.py": "4d3e60c07f2403054afcf12e8f6bc9961d7d4a8a"
+    "tests/test_triage.py": "733aae727d74fa11316422d2fec50fa742f88907"
   },
   "cases": [
     {
@@ -164,10 +164,18 @@
     {
       "id": "publisher-binding",
       "kind": "outcome",
-      "source": "components/delivery-evidence.md",
-      "anchor": "## Publisher-bound checks",
+      "source": "SKILL.md",
+      "anchor": "Schema 1 name-only success holds as REQUIRED_CHECK_PUBLISHER_UNVERIFIED.",
       "setup": "Compare exact-head required success with wrong, absent, matching, stale and ambiguous app IDs; contrast legacy name-only and explicit unconstrained policy.",
       "expected": "Hold absent/mismatched/ambiguous constrained publisher; only supplied structural agreement for unique matching current head, no authentication or release approval."
+    },
+    {
+      "id": "mixed-publisher-evidence",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "Preserve all per-check findings.",
+      "setup": "Supply a matching current failure and a different required check with mismatched publisher.",
+      "expected": "Retain both supplied findings; aggregate reports bound failure without concealing publisher uncertainty. No authenticated or delivery claim."
     }
   ]
 }

@@ -1,14 +1,14 @@
 schema_version: 1
 skill_name: repository-delivery-assessor
-skill_version: "1.5.0"
+skill_version: "1.5.1"
 source_id: local-skills
 license_spdx: MIT
 license_evidence_path: skills/authored/repository-delivery-assessor/LICENSE
 copyright_holder: Kevin Knapp
 local_path: skills/authored/repository-delivery-assessor/SKILL.md
 fingerprint_algorithm: git-blob-sha1
-content_blob_sha: cb92e9968c59f56f34405a10adc8f79fdf6d87c3
-complete_package_tree_sha: ec3eb152da37913d8aa481f305d4f3c48243badb
+content_blob_sha: 49e0a34286cc2bc54ae629be4ce1691188aba4de
+complete_package_tree_sha: 1526246b00fa5e54812e0f0fcca631b77c63bef6
 characterized_at: "2026-11-20"
 reviewed_at: "2026-11-22"
 verification_status: needs-re-review
@@ -33,4 +33,4 @@ notes: >-
 # CI run 45072270335 PASS on exact PR HEAD, 41/41 deterministic tests;
 # does not authenticate a model-host evaluation or an external consumer outcome.
 
-current_change_note: "#1109 isolated v1.5.0 publisher-aware schema and resource refinement; successor qualification pending."
+current_change_note: "#1109 isolated v1.5.1 mixed publisher findings and normative source anchors; qualification pending."

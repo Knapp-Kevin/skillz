@@ -133,3 +133,8 @@ model-host behavior or adversarial concurrent filesystem protection.
 
 - Schema 1 preserves raw exact-head results but name-only green required checks now hold, not qualify. Schema 2 matches expected app IDs against unique current-head observations; wrong or unknown source holds, regardless of reported success. A supplied null policy means explicitly unconstrained, not an unknown policy. Unknown policy remains unverified.
 - Duplicate current-head contexts, stale matching publishers, unsupported schemas and invalid IDs cannot yield a qualified result. Matching supplied IDs do not authenticate publisher provenance or establish merge/release approval.
+
+## v1.5.1 mixed publisher evidence and bounded combinations
+
+- A matching current-head failure alongside a mismatched publisher keeps both findings; aggregate reports failure, with separate publisher uncertainty. Do not lose the known failure behind a generic hold.
+- The executable pair matrix covers 96 states per check, 9,216 pairs; every passing aggregate must satisfy both current, unique, success and supplied publisher-policy predicates. All flags for authentication and delivery remain false. These are offline source tests, not host behavior.

@@ -127,12 +127,29 @@ def check_pr(pr, operator, schema=1):
                          "observed_app_id_at_head":at_head[0]["app_id"] if len(at_head) == 1 else None}
     known_failing = sorted(n for n, s in results.items() if s["at_head"].lower() in FAILING)
     known_pending = sorted(n for n, s in results.items() if s["at_head"].lower() in WAITING)
+    required_findings = {}
+    for name in required:
+        row = results[name]
+        binding = row["publisher_binding"]
+        if binding in {"LEGACY_UNBOUND", "UNVERIFIED", "MISMATCH"}:
+            finding = "PUBLISHER_UNVERIFIED"
+        elif row["at_head"].lower() in FAILING:
+            finding = "FAILED_AS_SUPPLIED"
+        elif row["at_head"].lower() in WAITING:
+            finding = "PENDING_AS_SUPPLIED"
+        elif row["at_head"] == "SUCCESS":
+            finding = "SUCCESS_AS_SUPPLIED"
+        else:
+            finding = "CHECK_UNVERIFIED"
+        required_findings[name] = finding
     if not pr["required_checks_verified"]:
         gate = "REQUIRED_SET_NOT_VERIFIED"
     elif not pr["checks_complete"]:
         gate = "CHECK_INVENTORY_INCOMPLETE"
     elif not required:
         gate = "NO_REQUIRED_CHECKS_DEFINED"
+    elif schema == 2 and "FAILED_AS_SUPPLIED" in required_findings.values():
+        gate = "REQUIRED_CHECK_FAILED"
     elif schema == 2 and any(results[n]["publisher_binding"] in {"UNVERIFIED", "MISMATCH"} for n in required):
         gate = "REQUIRED_CHECK_PUBLISHER_UNVERIFIED"
     elif any(results[n]["at_head"] in {"FAILURE", "TIMED_OUT", "ACTION_REQUIRED"} for n in required):
@@ -149,9 +166,11 @@ def check_pr(pr, operator, schema=1):
         "number":n, "head_sha":sha, "draft":pr["draft"], "author_is_operator":author.casefold() == operator.casefold(),
         "requested_operator_review":operator.casefold() in {q.casefold() for q in reviewers} and not pr["draft"],
         "check_evidence":results, "required_check_gate":gate,
+        "required_findings_as_supplied":required_findings,
         "known_failing_checks":known_failing, "known_pending_checks":known_pending,
         "not_checked": (["CHECK_INVENTORY_INCOMPLETE"] if not pr["checks_complete"] else []) +
-                       (["REQUIRED_CHECK_SET_NOT_VERIFIED"] if not pr["required_checks_verified"] else []),
+                       (["REQUIRED_CHECK_SET_NOT_VERIFIED"] if not pr["required_checks_verified"] else []) +
+                       (["REQUIRED_CHECK_PUBLISHER_UNVERIFIED"] if "PUBLISHER_UNVERIFIED" in required_findings.values() else []),
         "publisher_authenticated":False,
         "release_or_user_outcome_verified":False,
     }
