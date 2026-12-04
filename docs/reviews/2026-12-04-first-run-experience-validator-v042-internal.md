@@ -1,0 +1,9 @@
+# First-Run Experience Validator v0.4.2 internal decision consistency
+
+Prior 4cda587bffdc5d54c31d29d72c0a9cb28d062502 four hosted gates PASS (47371415869, 47371415668, 47371415882, 47371415644). Package ef7b049e84ea3e294df507f7c6ed65e42f84c0f3, SKILL 505b3e73bce86968d88e66cad4d7c9d438795f5a, 19,681 characters; seven MIT files, 70 fictional scenarios and 61 designed source cases (53 retained). Corrected conflation of failed attempts and recovered journeys, unsafe optional/shared paths, acceptance authority and unverified execution.
+
+## Internal abstract-model challenge
+
+Executed a bounded finite truth-table challenge in JavaScript during development. The model and separately expressed whitelist/Boolean oracle were compared across 2,048 two-attempt state assignments and 512 two-journey aggregate assignments, including inconsistent assignments. Zero disagreements. All 14 deliberately removed guards were detected. Recovery guard mutations: policy, recoverable category, retry limit, permitted transition, sequence completeness, safety and trial authority each detected once; cherry-pick mutation detected 384 times. Aggregate mutations: ignoring unsafe path 144; ignoring mandatory failure 112; ignoring unknown scope, empty scope, independent acceptance and owner authority each detected once.
+
+**Limit:** this is a bounded model of stipulated abstract inputs, not execution of SKILL.md, its instructions by an agent, an actual installer, evidence authentication, novice/user outcome or independent acceptance. The test does not establish that agents extract correct inputs from prose. A reference decision procedure can share assumptions with its oracle. Do not count these mutations as mutations of the skill source. No runtime added, no promotion or independent audit. Static successor gates pending.
