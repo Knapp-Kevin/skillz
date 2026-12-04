@@ -55,3 +55,11 @@ C7 example (fictional): H7, source C7 revision A, scenario S1/v1 and decision-re
 - An overall exercise pass cannot override an individual mandatory objective miss.
 - Distinguish established receipt provenance from unsupported authenticity assertions.
 - Bind each mandatory external prerequisite to evidence for the exact scenario conditions.
+
+## Comparative quality checks
+
+- Derive audience views from the same findings; never omit material gaps or uncertainty.
+- Assess authorization, criterion fit, timing and communication separately.
+- Trace every frozen objective to its decision, evidence, disposition and revalidation request.
+
+For executive summaries retain material gaps, scope limits and unresolved authority; use minimized role identifiers and link to authorized detailed findings. In the assessor matrix, retain per-dimension evidence and criterion references; do not average them into a readiness score. Record each missing trace as unresolved rather than silently excluding it.

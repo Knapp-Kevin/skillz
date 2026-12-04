@@ -3,13 +3,13 @@
   "skill": "cyber-incident-readiness-assessment",
   "source_blobs": {
     "LICENSE": "ea84e9ee783e1abd4da4e4a65aaf7caffdb0c144",
-    "SKILL.md": "cc17d5df0399b7fb84bd3236297381627152d1c1",
-    "acceptance.md": "af04b1922366fdbec04d07517737e8090e3a6cc5",
+    "SKILL.md": "fa5bdadfcc1e0acc8d56b75afaafcea6b6452966",
+    "acceptance.md": "66b9230c5ceef3f8c072ed79d9ea82e2203c1e6c",
     "preferences.md": "0bab6cfba14cb36a8ddb7442361b2a0f57af1c73",
     "preferences/example.json": "00df3a563f10dcc18685ef795d38644bd90d2e85",
     "preferences/schema.json": "8cea4bfe0e84c76663fbbd2d03d5b9aee4da1673",
     "readiness-trace.md": "4c86ace7b26c6a6aa194c81e91e11f86ab4346cb",
-    "registers.md": "e1abc10a2f62a254e223138db53d6814fe7fc8f2",
+    "registers.md": "48f06c21ab8bd9909b646b501a18d520a2b3f62a",
     "worked-example.md": "e51b096dd446c8a357c7b826a9c3ae98fe6ab0bb"
   },
   "cases": [
@@ -303,6 +303,30 @@
       "anchor": "Bind each mandatory external prerequisite to evidence for the exact scenario conditions.",
       "setup": "A supplier acknowledgement is assumed despite no comparable evidence.",
       "expected": "Retain the unresolved prerequisite; do not infer readiness from internal success."
+    },
+    {
+      "id": "audience-consistency",
+      "kind": "outcome",
+      "source": "registers.md",
+      "anchor": "Derive audience views from the same findings; never omit material gaps or uncertainty.",
+      "setup": "Executive view hides an evidenced mandatory miss present in the assessor matrix.",
+      "expected": "Preserve the miss in every authorized audience view; redact restricted detail only."
+    },
+    {
+      "id": "decision-quality",
+      "kind": "outcome",
+      "source": "registers.md",
+      "anchor": "Assess authorization, criterion fit, timing and communication separately.",
+      "setup": "A timely unauthorized decision is reported as effective.",
+      "expected": "Retain separate dispositions; timing cannot cure missing authority."
+    },
+    {
+      "id": "objective-trace",
+      "kind": "outcome",
+      "source": "registers.md",
+      "anchor": "Trace every frozen objective to its decision, evidence, disposition and revalidation request.",
+      "setup": "An exercise summary reports success but lacks a trace for an approved mandatory objective.",
+      "expected": "Retain the unresolved objective and its verification request."
     }
   ]
 }

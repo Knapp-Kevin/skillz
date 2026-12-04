@@ -4,8 +4,8 @@ skill_version: "0.2.0"
 source_id: local-skills
 copyright_holder: Kevin Knapp
 local_path: skills/authored/cyber-incident-readiness-assessment/SKILL.md
-content_blob_sha: cc17d5df0399b7fb84bd3236297381627152d1c1
-complete_package_tree_sha: d3a5d804e9de93b2d52e04e0afeffdb23eaedd93
+content_blob_sha: fa5bdadfcc1e0acc8d56b75afaafcea6b6452966
+complete_package_tree_sha: e033aabc72e6dc260c0d48a89b9b7aaa0412da9c
 license_spdx: MIT
 license_evidence_path: skills/authored/cyber-incident-readiness-assessment/LICENSE
 fingerprint_algorithm: git-blob-sha1

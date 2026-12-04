@@ -76,4 +76,8 @@ Original synthetic inputs and expected outcomes; NOT_RUN. No real systems, organ
 | provenance-boundary | An unsigned copied summary claims to be an authenticated evaluator receipt. | Hold the affected provenance-dependent claim; do not invent authenticity. |
 | dependency-condition | A supplier acknowledgement is assumed despite no comparable evidence. | Retain the unresolved prerequisite; do not infer readiness from internal success. |
 
+| audience-consistency | Executive view hides an evidenced mandatory miss present in the assessor matrix. | Preserve the miss in every authorized audience view; redact restricted detail only. |
+| decision-quality | A timely unauthorized decision is reported as effective. | Retain separate dispositions; timing cannot cure missing authority. |
+| objective-trace | An exercise summary reports success but lacks a trace for an approved mandatory objective. | Retain the unresolved objective and its verification request. |
+
 Review activation and near-non-trigger, missing inputs, authority, false success, and exact deliverable boundary. These cases are not executed proof.
