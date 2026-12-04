@@ -19,7 +19,7 @@ recruitment. A real clean-host run is only a valid observation if a
 separately authorized capable host actually conducts it and records
 the exact environment and first-task proof. This package contains
 **no observed consumer-host validation** or claimed installation
-success. The v0.4.2 internal candidate includes a [decision and receipt contract](references/decision-contract.md)
+success. The v0.4.3 internal candidate includes a [decision and receipt contract](references/decision-contract.md)
 for mixed evidence, contradictory claims, retry policy and mandatory failure
 precedence, with twelve worked fictional adjudications. Source scenarios
 remain designed, not observed host or customer results.

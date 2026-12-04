@@ -1,20 +1,20 @@
 schema_version: 1
 skill_name: first-run-experience-validator
-skill_version: "0.4.2"
+skill_version: "0.4.3"
 source_id: local-skills
 license_spdx: MIT
 license_evidence_path: skills/authored/first-run-experience-validator/LICENSE
 copyright_holder: Kevin Knapp
 local_path: skills/authored/first-run-experience-validator/SKILL.md
 fingerprint_algorithm: git-blob-sha1
-content_blob_sha: 505b3e73bce86968d88e66cad4d7c9d438795f5a
-complete_package_tree_sha: ef7b049e84ea3e294df507f7c6ed65e42f84c0f3
+content_blob_sha: ef9d6c57c88fba83948c58873431329da81f3743
+complete_package_tree_sha: 0a1844df8a2e7016b4d9b5065cb66790cc5a7bb0
 characterized_at: "2026-11-23"
 reviewed_at: "2026-11-23"
 verification_status: needs-re-review
-verification_basis: internal-v042-source-development-pending
+verification_basis: internal-v043-source-development-pending
 validation_status: not-run
-validation_note: "Internal v0.4.2 attempt/journey/decision reconciliation; 70 fictional scenarios, 61 designed source cases. Prior v0.4.1 four gates PASS. Abstract decision model: 2,560 assignments, 0 oracle disagreements, 14/14 model mutations detected; not execution of the skill. Successor static checks pending. No independent, native, novice, installation, user or comparative outcome."
+validation_note: "Internal v0.4.3 entrypoint consolidation; all 61 designed source cases and 70 fictional scenarios retained, 1,601 characters removed. Reconstructed abstract model harness retained outside package and rerun: 2,560 assignments, 0 disagreements, 14/14 model guards detected. Prior v0.4.2 four gates PASS. Exact successor static QA pending; no native, installation, novice, user, comparative or independent acceptance."
 rubric: docs/skill-verification.md
 rubric_score: "NOT_ASSESSED_UPDATED_SOURCE"
 tags:

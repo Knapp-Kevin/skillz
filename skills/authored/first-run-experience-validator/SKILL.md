@@ -6,7 +6,7 @@ metadata:
   author: Skillz Maintainers
   category: Software Engineering
   display-name: First-Run Experience Validator
-  version: 0.4.2
+  version: 0.4.3
   license: MIT
 ---
 
@@ -26,13 +26,11 @@ repository delivery audit studies development readiness. None proves that a
 novice can use the published product. This package requires no sibling skill,
 network connection, extra agent, scheduler or Skillz repository checkout.
 
-**Success contract:** On each specifically promised platform/persona, a
-genuinely fresh, supported environment following an identified public
-instruction revision can obtain the intended authentic artifact, safely
-install/configure it, perform one *meaningful* task, inspect the expected
-result and recover/clean up. Record the **actual** observation and actor.
-A status page, a green CI badge, a valid checksum, a started process, a
-screenshot or a simulated walkthrough is not equivalent to the outcome.
+**Success contract:** A promised persona on a fresh supported environment
+follows the identified public route, obtains the authentic artifact, safely
+installs/configures it, performs one *meaningful* task, verifies its output
+and completes required recovery/cleanup. Record the actual actor and evidence.
+CI, checksums, a launch, screenshots and simulation alone do not qualify.
 
 ## Intake: fix the identity and boundary
 
@@ -150,12 +148,9 @@ for deliberate negative tests. Neither is a host runtime requirement.
 
 ## Evidence grades and outcomes
 
-For each promised platform/journey, record the **strongest actually
-supported evidence**, not an optimistic grade inferred from weak data:
-These are evidence classes, not interchangeable numerical ranks. Novice
-use on a contaminated profile does not prove freshness; fresh-host use
-by a maintainer does not prove novice usability. Record all evidence axes
-and never lower the required grade after execution.
+For each journey record only supported evidence classes.
+These are evidence classes, not interchangeable numerical ranks.
+Novice and fresh-host evidence are independent; never lower the required grade.
 
 - `DESK_REVIEW`: instructions and artifacts inspected; no execution.
 - `AUTHOR_ENVIRONMENT_OBSERVED`: real use, but potentially contaminated
@@ -171,35 +166,30 @@ and never lower the required grade after execution.
   objective from an authorized user, tied to exact tested product and
   documentation. Never invent this from a survey or claim of passing tests.
 
-Classify **each** journey as `PASS_BOUNDED` (all required observed
-criteria met at its stated evidence grade), `FAIL_OBSERVED` (a real
-required step or meaningful task failed), `HOLD_INCOMPLETE` (missing
-identity, coverage, permission, clean baseline or receipt), or
-`NOT_RUN`. A desk review may find a **STATIC_DEFECT**, but cannot return
-execution PASS. An unverified report of a pass is a claim, not an
-observation. Platform coverage is a matrix, not a vote or average.
-A desk review can identify a static defect, but execution remains NOT_RUN.
-A safety or authority block is not an observed product failure.
-Bind evidence to the failing boundary; an invalid test environment is not
-a product failure, and a failed download need not have an installed digest. Record actual
-failed steps, retries and changed state; preserve the original failure.
+Classify each attempt and controlling journey separately:
+`PASS_BOUNDED` (all required criteria established), `FAIL_OBSERVED`
+(adequately observed required failure), `HOLD_INCOMPLETE` (required evidence
+missing, contradictory or inadmissible), `NOT_RUN` (no execution or claim).
+A desk review may find a **STATIC_DEFECT**, not execution PASS. A purported
+unverified execution is HOLD. A safety or authority block is not an observed
+product failure. Bind evidence to the failing boundary: invalid test setup
+is not a product failure; failed retrieval need not have an installed digest.
+Preserve every attempt's failure, actual intervention and changed state.
 Use the [decision and receipt contract](references/decision-contract.md) to
 resolve mixed evidence, contradictory receipts, required observations, retries
 and mandatory/optional paths. Its worked fictional records are not executions.
 
-**Release/first-run decision:** `NO_GO` for an adequately observed mandatory acceptance failure
-or established unsafe mandatory path; `EVIDENCE_HOLD` where required first-run evidence is
-missing; `ELIGIBLE_FOR_SIGNOFF` only for the expressly supported,
-actually tested journey(s) with independent acceptance and proper owner
-authority. Every mandatory journey must meet its predeclared evidence
-class, oracle, identity, authority and recovery requirements. An untested
+**Release/first-run decision:** `NO_GO` for established unsafe mandatory
+paths or unresolved observed mandatory failures under the fixed journey
+contract; `EVIDENCE_HOLD` for missing scope, evidence or acceptance;
+`ELIGIBLE_FOR_SIGNOFF` only for a nonempty enumerated mandatory set with
+all predeclared criteria satisfied, independent acceptance and owner
+authority. An untested
 mandatory route blocks aggregate eligibility while preserving bounded passes.
-Mandatory safety failure takes precedence over incompleteness. Any unresolved observed
-failure of a mandatory acceptance criterion blocks that journey's eligibility,
-regardless of severity; an unsafe mandatory path is NO_GO without executing it.
-Unverified failure claims are not observed failures. Explicitly
-exclude optional untested journeys. This skill does not approve a release or waive security,
-distribution authenticity, platform policy or consent requirements.
+NO_GO takes precedence over HOLD, regardless of failure severity. Optional
+unsafe paths stop; shared mandatory safety gaps cannot be excluded. A report
+of failure is not an observed failure. Explicitly exclude optional untested
+journeys; eligibility is not approval or a waiver of safety, rights or policy.
 
 ## Repair and retest loop
 
@@ -244,26 +234,18 @@ identify the smallest permitted discriminating action per blocked journey.
 Use [the report and handoff pattern](references/report-handoff.md) to separate
 first value from full acceptance and link next actions to actual evidence gaps.
 If inspection is enough to resolve a gap, do not escalate to execution.
-Deliver: `scope@doc/artifact revisions; promised persona/platforms;
-journey/step ledger; actual actor and environment; observation grade;
-PASS/FAIL/HOLD/NOT_RUN per platform; first-task proof; gaps; smallest
-repair; reset/retest; owner decision`. Separate instructions read,
-instructions proposed, commands **actually executed**, and visible
-user outcome. A completed checklist, merged PR or modified README is
-not a validated user experience.
+Separate instructions read, proposed actions, commands actually executed,
+and user outcomes. A completed checklist, PR or README is not validation.
 
-At the end of each meaningful execution, compare the delivered result
-to the original user objective, protected acceptance criteria, evidence
-and authority. Fix a bounded defect within current permission when
-possible; otherwise record why it remains unresolved. Create an
-optional reusable learning signal only for a demonstrable gap with a
-negative control and competing explanation, not for personal style.
-`NO_ACTION` is a valid improvement result. No automatic skill edits,
-memory writes, background monitoring or feedback submission.
+Compare the result with the objective, protected criteria, evidence and
+authority. Fix only permitted bounded defects or report unresolved gaps.
+A reusable improvement needs a demonstrable gap, negative control and
+competing explanation, not personal style. `NO_ACTION` is valid. No automatic
+skill edits, memory writes, monitoring or feedback.
 
 ## Multi-turn continuity when the work is not one-shot
 
-Treat follow-up messages as continuation of the active task unless the user explicitly changes its objective. Before the next substantive action, recover from available conversation or authorized artifacts: **objective, confirmed decisions, completed and uncompleted work, protected checks, blockers, and next acceptance step**. Do not invent unavailable history or claim persistent storage. Reconcile new instructions with this state; current user direction may change scope, but never silently remove safety, approval, source integrity or verification gates. Execute the next concrete step rather than repeatedly restating a plan. For longer work, provide a compact progress/handoff note showing what is done, what remains, and what evidence supports completion. Do not equate a drafted artifact, open PR, proposed test or green isolated check with the user's actual finished outcome. No autonomous follow-up, session creation or background execution is implied.
+Treat follow-up messages as continuation unless the objective changes. Recover from available authorized context: **objective, confirmed decisions, completed and uncompleted work, protected checks, blockers, and next acceptance step**. Do not invent unavailable history or claim persistent storage. Reconcile new scope; never silently remove safety, approval, source integrity or verification gates. Execute the next permitted step; report evidence, remaining work and blockers. Do not equate drafts, PRs or isolated checks with the user's actual finished outcome. No autonomous follow-up, session creation or background execution.
 
 ## Bounded recursive improvement and input security
 
