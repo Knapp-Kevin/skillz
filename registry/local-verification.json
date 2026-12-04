@@ -1021,8 +1021,8 @@
       "skill_name": "technical-competency-calibration",
       "local_path": "skills/authored/technical-competency-calibration/SKILL.md",
       "fingerprint_algorithm": "git-blob-sha1",
-      "content_blob_sha": "7e8622920687393146a317bc28f2b00415b9a17c",
-      "complete_package_tree_sha": "9d3b55b476f9aad9635da4f114f9046b7a3fb7c6",
+      "content_blob_sha": "b4cb6b94e4089d371cce12014111d6cbe8f8ab55",
+      "complete_package_tree_sha": "9c4f40c4316b6fe49a51096bc3153e3b294ef2dd",
       "verification_status": "unverified",
       "validation_status": "not-run",
       "rubric_score": "NOT_ASSESSED_NUMERIC_RUBRIC",
@@ -1048,8 +1048,10 @@
           "high"
         ]
       },
-      "notes": "Independent exact v1.1.0 ACCEPT_SCOPE for stable portable reference only: https://github.com/Knapp-Kevin/skillz/issues/1094#issuecomment-7394728303. 12/12 static/schema tests; fresh checker 10/10 assessed ready, 2 unassessed. LOW-1 illustration wording retained: required permission explicitly preserved, no authority inference. Four matched fictional profiles 536 to 191 words (64.4% fewer), 3607 to 1464 bytes (59.4% fewer); no measured token savings or native behavior. No numeric rubric promotion.",
-      "reviewed_at": "2026-12-03"
+      "notes": "Independent exact v1.2.0 ACCEPT_SCOPE for stable portable reference, source only: https://github.com/Knapp-Kevin/skillz/issues/1112#issuecomment-7422365995. F1–F4 resolved; 10/10 assessed hosts ready, 2 unassessed; six applicable independent test scripts passed, three hosted workflows passed. 32 A12 definitions and 33 source cases NOT_RUN as behavioral trials. Same-account contextual independence disclosed; owner gate and canonical delivery pending. No native, comparative, professional or PDF behavior claim or numeric rubric promotion. See docs/reviews/2026-12-04-technical-competency-calibration-v120-admission.md.",
+      "reviewed_at": "2026-12-04",
+      "previous_content_blob_sha": "7e8622920687393146a317bc28f2b00415b9a17c",
+      "previous_package_tree_sha": "9d3b55b476f9aad9635da4f114f9046b7a3fb7c6"
     },
     {
       "skill_name": "mcp-tool-surface-auditor",
