@@ -3,9 +3,9 @@
   "skill": "first-run-experience-validator",
   "source_blobs": {
     "LICENSE": "023abdb34298b27580d1d303084aca942050585e",
-    "README.md": "7b839e2c044079f9cf640bf642431ba5428d1f99",
+    "README.md": "751b1c90d8799f539e37fd47aa1d89fa7e126ff7",
     "SKILL.md": "d0aaf859c5967d43841d2c10900ef9cd6058383a",
-    "examples/acceptance.md": "e7ce2073a11d851728fa7f9deafb9d9766316ed2",
+    "examples/acceptance.md": "adfb9b59a331fd314a4ae2ee82652ae8b33f4169",
     "references/decision-contract.md": "c205b2a55639ab7710e1cbff33e4399e46830236",
     "templates/evidence-ledger.md": "eb04bdb468ca597ae5f987424fb01629a737fc73",
     "references/report-handoff.md": "7488404e7c2952943f0e0c78aa3e4cc428a21178"

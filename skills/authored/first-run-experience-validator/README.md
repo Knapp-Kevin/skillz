@@ -10,7 +10,7 @@ Start with [SKILL.md](SKILL.md). Copy the full directory into an
 authorized skill host. Use [templates/evidence-ledger.md](templates/evidence-ledger.md)
 to record one journey per persona/platform, and
 [examples/acceptance.md](examples/acceptance.md) to challenge false
-claims with 80 entirely fictional cases. No script, runtime, network,
+claims with 82 entirely fictional cases. No script, runtime, network,
 GitHub account, external verifier, sibling skill or project checkout
 is required for the method itself.
 

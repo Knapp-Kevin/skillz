@@ -1295,7 +1295,7 @@
       "provenance_path": "registry/skills/local-skills/first-run-experience-validator.yaml",
       "verification_path": "registry/verification/local-skills/first-run-experience-validator.yaml",
       "skill_blob_sha": "d0aaf859c5967d43841d2c10900ef9cd6058383a",
-      "package_tree_sha": "d0e5def18751ae7408c4c50b5ff960f77915897f",
+      "package_tree_sha": "e3a585d02d2853394976b1ca23425f740a983184",
       "package_file_count": 7,
       "review_status": "needs-re-review",
       "review_score": "NOT_ASSESSED_UPDATED_SOURCE",

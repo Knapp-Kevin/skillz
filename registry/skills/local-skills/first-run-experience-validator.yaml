@@ -21,7 +21,7 @@ review_status: needs-re-review
 dependency_status: self-contained-no-runtime
 dependencies: "Standalone seven-file MIT package; original text, fictional adversarial cases, blank evidence ledger. No network, scripts, other Skillz packages, installer execution or account required for analysis."
 content_blob_sha: d0aaf859c5967d43841d2c10900ef9cd6058383a
-complete_package_tree_sha: d0e5def18751ae7408c4c50b5ff960f77915897f
+complete_package_tree_sha: e3a585d02d2853394976b1ca23425f740a983184
 import_eligibility: review-required
 source_rights: "Original independently authored MIT source package; no third-party skill text, real private user data or installer binaries imported."
 rationale: "v0.9.1 author remediation refinement after G4 REMEDIATE #1101; 82 fictional scenarios, 70 designed cases. Aligned older examples with evidence-strength and optional-risk rules; explicit fresh baseline for stateful recovery. Exact successor qualification pending; native/installation/user/comparative outcomes NOT_RUN."

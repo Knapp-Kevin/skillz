@@ -154,10 +154,9 @@ not native or user observations.
 | FR-78 | Suspected optional unsafe path, isolation evidenced and mandatory passes | STOP optional, disclose exclusion; mandatory eligibility only with all other gates |
 | FR-79 | Suspected optional risk, impact on mandatory prerequisite unknown | STOP and EVIDENCE_HOLD; established shared unsafe path NO_GO |
 | FR-80 | Owner re-scopes failed mandatory path or evaluator self-accepts | New scope only by explicit owner decision, failed promise disclosed and shared gate preserved; self-acceptance HOLD |
+| FR-81 | Documented stateful recovery from receipted fresh journey; all intervening effects and final cleanup evidenced | Bounded recovery pass if all other gates met; no new clean first-attempt claim |
+| FR-82 | Same recovery with unknown intervening effects or baseline | HOLD or unresolved observed failure; never infer clean state |
 
 All 70 prior IDs retained. These are independently motivated source scenarios,
 not executed host trials. Nonwaivable floor is not a requirement for downstream
 receipts before recording an adequately observed required failure.
-
-| FR-81 | Documented stateful recovery from receipted fresh journey; all intervening effects and final cleanup evidenced | Bounded recovery pass if all other gates met; no new clean first-attempt claim |
-| FR-82 | Same recovery with unknown intervening effects or baseline | HOLD or unresolved observed failure; never infer clean state |
