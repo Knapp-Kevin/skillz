@@ -116,7 +116,7 @@
       "source": "SKILL.md",
       "anchor": "Count distinct approved alternatives once",
       "setup": "Two copies one alternative.",
-      "expected": "Count once."
+      "expected": "Count the distinct supported alternative once; do not satisfy a two-alternative threshold."
     },
     {
       "id": "partition",
@@ -220,7 +220,7 @@
       "source": "SKILL.md",
       "anchor": "An authorized exception is not proof of performance or a supplier admission decision.",
       "setup": "Owner accepts known gap.",
-      "expected": "Retain gap."
+      "expected": "Retain the original supported gap separately from the authorized exception."
     },
     {
       "id": "missing-evidence",
