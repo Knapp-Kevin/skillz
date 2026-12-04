@@ -591,5 +591,145 @@ class MCPBoundaryTests(unittest.TestCase):
             self.hold("dictionary required", data)
 
 
+
+class HostSchemaCoverageTests(unittest.TestCase):
+    def schema2(self):
+        data = sample()
+        data["schema_version"] = 2
+        for item in data["stages"]["host_visible"]["tools"]:
+            item["schema_observed"] = True
+        return data
+
+    def hide(self, data, index=0):
+        item = data["stages"]["host_visible"]["tools"][index]
+        data["stages"]["host_visible"]["tools"][index] = {
+            "name": item["name"], "schema_observed": False}
+
+    def test_v2_complete_contract_parity(self):
+        result = audit.audit(self.schema2())
+        self.assertEqual(result["status"], "OBSERVED_PARITY")
+        self.assertEqual(result["schema_coverage"]["host_visible"],
+                         {"observed": 3, "unavailable": 0})
+        self.assertEqual(result["boundary_coverage"]["mcp_list_to_host_visible"],
+                         {"compared": 3, "unavailable": 0})
+
+    def test_equal_names_without_host_schemas_not_parity(self):
+        data = self.schema2()
+        for i in range(3):
+            self.hide(data, i)
+        result = audit.audit(data)
+        self.assertEqual(result["status"], "INCONCLUSIVE")
+        self.assertEqual(result["observed_differences"], [])
+        self.assertEqual(result["schema_coverage"]["host_visible"],
+                         {"observed": 0, "unavailable": 3})
+        self.assertEqual(result["boundary_coverage"]["mcp_list_to_host_visible"],
+                         {"compared": 0, "unavailable": 3})
+        self.assertIn("SCHEMA_COVERAGE_INCOMPLETE:host_visible",
+                      result["inconclusive_reasons"])
+
+    def test_known_name_difference_survives_schema_gap(self):
+        data = self.schema2()
+        self.hide(data)
+        data["stages"]["host_visible"]["tools"].pop()
+        result = audit.audit(data)
+        self.assertEqual(result["status"], "OBSERVED_DIFFERENCE")
+        self.assertEqual(result["observed_differences"], [{
+            "boundary": "mcp_list_to_host_visible",
+            "finding": "NOT_VISIBLE_DOWNSTREAM", "name": "gamma"}])
+        self.assertEqual(result["schema_coverage"]["host_visible"],
+                         {"observed": 1, "unavailable": 1})
+        self.assertEqual(result["boundary_coverage"]["mcp_list_to_host_visible"],
+                         {"compared": 1, "unavailable": 1})
+
+    def test_observed_schema_difference_survives_other_unknown_schema(self):
+        data = self.schema2()
+        self.hide(data)
+        data["stages"]["host_visible"]["tools"][1]["inputSchema"] = {}
+        result = audit.audit(data)
+        self.assertEqual(result["status"], "OBSERVED_DIFFERENCE")
+        self.assertEqual([(x["finding"], x["name"]) for x in
+                          result["observed_differences"]],
+                         [("SCHEMA_FINGERPRINT_DIFF", "beta")])
+        self.assertEqual(result["boundary_coverage"]["mcp_list_to_host_visible"],
+                         {"compared": 2, "unavailable": 1})
+
+    def test_schema_gap_never_relaxes_global_capture_gate(self):
+        for mutation in ("partial", "context", "cursor", "missing"):
+            with self.subTest(mutation=mutation):
+                data = self.schema2()
+                self.hide(data)
+                data["stages"]["host_visible"]["tools"].pop()
+                if mutation == "partial":
+                    data["stages"]["host_visible"]["complete"] = False
+                elif mutation == "context":
+                    data["stages"]["host_visible"]["context_tag"] = "other"
+                elif mutation == "cursor":
+                    data["stages"]["mcp_list"]["pages"][0]["next_cursor"] = ""
+                else:
+                    data["stages"]["backend_registry"] = None
+                result = audit.audit(data)
+                self.assertEqual(result["status"], "INCONCLUSIVE")
+                self.assertEqual(result["observed_differences"], [])
+                self.assertIsNone(result["boundary_coverage"]["mcp_list_to_host_visible"])
+
+    def test_schema_state_is_explicit_and_closed(self):
+        for item in ({"name": "alpha"},
+                     {"name": "alpha", "schema_observed": 1},
+                     {"name": "alpha", "schema_observed": True},
+                     {"name": "alpha", "schema_observed": False, "inputSchema": {}},
+                     {"name": "alpha", "schema_observed": False, "outputSchema": {}},
+                     {"name": "alpha", "schema_observed": True,
+                      "inputSchema": {}, "outputSchema": None}):
+            with self.subTest(item=item):
+                data = self.schema2()
+                data["stages"]["host_visible"]["tools"][0] = item
+                with self.assertRaises(audit.EvidenceHold):
+                    audit.audit(data)
+
+    def test_names_only_cannot_smuggle_duplicate_or_other_stage_shape(self):
+        data = self.schema2()
+        self.hide(data)
+        data["stages"]["host_visible"]["tools"].append(
+            {"name": "alpha", "schema_observed": False})
+        with self.assertRaisesRegex(audit.EvidenceHold, "duplicate tool name"):
+            audit.audit(data)
+        data = self.schema2()
+        data["stages"]["backend_registry"]["tools"][0] = {
+            "name": "alpha", "schema_observed": False}
+        with self.assertRaises(audit.EvidenceHold):
+            audit.audit(data)
+
+    def test_v1_rejects_v2_fields_and_retains_report_shape(self):
+        data = sample()
+        result = audit.audit(data)
+        self.assertNotIn("schema_coverage", result)
+        self.assertNotIn("boundary_coverage", result)
+        data["stages"]["host_visible"]["tools"][0]["schema_observed"] = True
+        with self.assertRaises(audit.EvidenceHold):
+            audit.audit(data)
+
+    def test_empty_complete_inventories_have_no_schema_debt(self):
+        data = self.schema2()
+        data["stages"]["backend_registry"]["tools"] = []
+        data["stages"]["mcp_list"]["pages"][0]["tools"] = []
+        data["stages"]["host_visible"]["tools"] = []
+        result = audit.audit(data)
+        self.assertEqual(result["status"], "OBSERVED_PARITY")
+        self.assertEqual(result["boundary_coverage"]["mcp_list_to_host_visible"],
+                         {"compared": 0, "unavailable": 0})
+
+    def test_require_parity_refuses_names_only_cli(self):
+        data = self.schema2()
+        self.hide(data)
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "capture.json"
+            path.write_text(json.dumps(data), encoding="utf-8")
+            proc = subprocess.run([sys.executable, str(SCRIPT), "--input",
+                                   str(path), "--require-parity"],
+                                  capture_output=True, text=True)
+        self.assertEqual(proc.returncode, 3)
+        self.assertEqual(json.loads(proc.stdout)["status"], "INCONCLUSIVE")
+
+
 if __name__ == "__main__":
     unittest.main()
