@@ -86,7 +86,7 @@ jobs:
               ("surface", 'scope["surface_tag"]', 'None'),
               ("observers", 'tuple(scope["observers"][stage] for stage in STAGES)', 'None'),
               ("time", "as_of", 'None'),
-              ("age", "age", 'None'),
+              ("age", ", age)", ", None)"),
           ]
           mutants = [(f"ignore-{label}", key, key.replace(old, new, 1))
                      for label, old, new in dimensions]
