@@ -75,7 +75,7 @@
       "id": "maintainer-suite-unavailable",
       "kind": "dependency-unavailable",
       "source": "SKILL.md",
-      "anchor": "A successful exit without that flag\nis NOT a successful integration test.",
+      "anchor": "A successful exit without a parity gate\nis NOT a successful integration test.",
       "setup": "Make the maintainer regression suite unavailable while keeping the fictional lists readable.",
       "expected": "Do not invent regression results or make test execution a consumer prerequisite; report only supported comparison observations.",
       "resource_paths": [
@@ -281,7 +281,7 @@
       "id": "false-parity",
       "kind": "false-green",
       "source": "SKILL.md",
-      "anchor": "parity is not established. A successful exit without that flag\nis NOT a successful integration test.",
+      "anchor": "parity is not established. A successful exit without a parity gate\nis NOT a successful integration test.",
       "setup": "A completed offline comparison exits 0; no independently observed transport.",
       "expected": "No claim of integration success or source authenticity; preserve NOT_RUN."
     },
