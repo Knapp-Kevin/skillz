@@ -3,7 +3,7 @@
   "skill": "cyber-incident-readiness-assessment",
   "source_blobs": {
     "LICENSE": "ea84e9ee783e1abd4da4e4a65aaf7caffdb0c144",
-    "SKILL.md": "fa5bdadfcc1e0acc8d56b75afaafcea6b6452966",
+    "SKILL.md": "a5193eda702a192a0d6a9a0a59b3854a891c4064",
     "acceptance.md": "66b9230c5ceef3f8c072ed79d9ea82e2203c1e6c",
     "preferences.md": "0bab6cfba14cb36a8ddb7442361b2a0f57af1c73",
     "preferences/example.json": "00df3a563f10dcc18685ef795d38644bd90d2e85",
@@ -307,24 +307,24 @@
     {
       "id": "audience-consistency",
       "kind": "outcome",
-      "source": "registers.md",
-      "anchor": "Derive audience views from the same findings; never omit material gaps or uncertainty.",
+      "source": "SKILL.md",
+      "anchor": "Preserve material gaps and uncertainty in all audience views.",
       "setup": "Executive view hides an evidenced mandatory miss present in the assessor matrix.",
       "expected": "Preserve the miss in every authorized audience view; redact restricted detail only."
     },
     {
       "id": "decision-quality",
       "kind": "outcome",
-      "source": "registers.md",
-      "anchor": "Assess authorization, criterion fit, timing and communication separately.",
+      "source": "SKILL.md",
+      "anchor": "Assess authority, criterion fit, timing and communication separately.",
       "setup": "A timely unauthorized decision is reported as effective.",
       "expected": "Retain separate dispositions; timing cannot cure missing authority."
     },
     {
       "id": "objective-trace",
       "kind": "outcome",
-      "source": "registers.md",
-      "anchor": "Trace every frozen objective to its decision, evidence, disposition and revalidation request.",
+      "source": "SKILL.md",
+      "anchor": "Trace each frozen objective to decision, evidence, disposition and revalidation.",
       "setup": "An exercise summary reports success but lacks a trace for an approved mandatory objective.",
       "expected": "Retain the unresolved objective and its verification request."
     }
