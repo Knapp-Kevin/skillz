@@ -1021,5 +1021,82 @@ class DiagnosticGuidanceTests(unittest.TestCase):
             self.assertNotIn("next_checks_authorize_actions", report)
 
 
+
+class ScopedParityCLITests(unittest.TestCase):
+    def invoke(self, data, *flags):
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "capture.json"
+            path.write_text(json.dumps(data), encoding="utf-8")
+            return subprocess.run([sys.executable, str(SCRIPT), "--input", str(path),
+                                   *flags], capture_output=True, text=True)
+
+    def test_scoped_gate_refuses_legacy_parity_without_rewriting_report(self):
+        for data in (sample(), HostSchemaCoverageTests().schema2()):
+            proc = self.invoke(data, "--require-scoped-parity")
+            self.assertEqual(proc.returncode, 3, proc.stderr)
+            self.assertEqual(json.loads(proc.stdout), audit.audit(data))
+            self.assertEqual(self.invoke(data, "--require-parity").returncode, 0)
+
+    def test_scoped_gate_accepts_fresh_structural_parity(self):
+        data = ObservationScopeTests().scoped()
+        proc = self.invoke(data, "--require-scoped-parity")
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        self.assertFalse(json.loads(proc.stdout)["scope_binding_authenticated"])
+
+    def test_scoped_gate_refuses_difference_gap_and_stale(self):
+        for scenario in ("difference", "schema-gap", "stale"):
+            data = ObservationScopeTests().scoped()
+            if scenario == "difference":
+                data["stages"]["host_visible"]["tools"].pop()
+            elif scenario == "schema-gap":
+                HostSchemaCoverageTests().hide(data)
+            else:
+                data["expected_scope"]["as_of"] = "2026-11-22T20:05:01Z"
+            proc = self.invoke(data, "--require-scoped-parity")
+            self.assertEqual(proc.returncode, 3, (scenario, proc.stderr))
+            self.assertNotEqual(json.loads(proc.stdout)["status"], "OBSERVED_PARITY")
+
+    def test_scoped_gate_preserves_malformed_hold(self):
+        data = ObservationScopeTests().scoped()
+        del data["expected_scope"]
+        proc = self.invoke(data, "--require-scoped-parity")
+        self.assertEqual(proc.returncode, 2, proc.stderr)
+        self.assertIn("CAPTURE_HOLD", proc.stderr)
+        self.assertEqual(proc.stdout, "")
+
+    def test_both_flags_are_conjunctive(self):
+        self.assertEqual(self.invoke(sample(), "--require-parity",
+                                     "--require-scoped-parity").returncode, 3)
+        self.assertEqual(self.invoke(ObservationScopeTests().scoped(),
+                                     "--require-parity", "--require-scoped-parity").returncode, 0)
+
+    def test_public_cache_advisory_not_structural_failure(self):
+        data = ObservationScopeTests().scoped()
+        data["stages"]["mcp_list"]["pages"][0]["cacheScope"] = "public"
+        proc = self.invoke(data, "--require-scoped-parity")
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        self.assertIn("REVIEW_PUBLIC_CACHE_SCOPE_FOR_AUTH_DEPENDENCE",
+                      json.loads(proc.stdout)["advisories"])
+
+    def test_runnable_scoped_example_retains_partial_evidence(self):
+        path = ROOT / "examples" / "synthetic-scoped-mixed-coverage.json"
+        data = audit.load(path)
+        report = audit.audit(data)
+        self.assertEqual(report["status"], "OBSERVED_DIFFERENCE")
+        self.assertEqual(report["counts"], {
+            "backend_registry": 3, "mcp_list": 3, "host_visible": 2})
+        self.assertEqual(report["observed_differences"], [{
+            "boundary": "mcp_list_to_host_visible",
+            "finding": "NOT_VISIBLE_DOWNSTREAM", "name": "gamma"}])
+        self.assertEqual(report["schema_coverage"]["host_visible"],
+                         {"observed": 1, "unavailable": 1})
+        self.assertEqual(report["next_evidence_checks"], [
+            {"check": "OBTAIN_FULL_HOST_SCHEMAS", "target": "host_visible",
+             "basis": ["SCHEMA_COVERAGE_INCOMPLETE:host_visible"]},
+            {"check": "COMPARE_BOUNDARY_EVIDENCE", "target": "mcp_list_to_host_visible",
+             "basis": ["NOT_VISIBLE_DOWNSTREAM"]}])
+        self.assertEqual(self.invoke(data, "--require-scoped-parity").returncode, 3)
+
+
 if __name__ == "__main__":
     unittest.main()
