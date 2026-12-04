@@ -1056,7 +1056,7 @@
       "local_path": "skills/authored/mcp-tool-surface-auditor/SKILL.md",
       "fingerprint_algorithm": "git-blob-sha1",
       "content_blob_sha": "671ad20e1ea3270e42bb4aee74124ae6512c3cef",
-      "complete_package_tree_sha": "b0edca15e60a8e058520725269b20b51d3aa68be",
+      "complete_package_tree_sha": "be151b11f5aa5eb4ceb24877b2b8f4b8a9915940",
       "verification_status": "unverified",
       "validation_status": "not-run",
       "rubric_score": "NOT_ASSESSED_UPDATED_SOURCE",
@@ -1083,7 +1083,7 @@
           "high"
         ]
       },
-      "notes": "Offline 46/46 passed on 6af825c1 (run 47228252689 job 144688159177); script, fixture and test bytes identical on successor. Revocation wording clarified; original 12 cases retained plus 24 new cases in existing canonical contract. Exact successor gate and independent review pending. No real MCP transport or host was inspected; native outcomes NOT_RUN.",
+      "notes": "Internal red-first development only: predecessor 46/46 passed, but M1 timestamp overflow and L1-L3 coverage/portability gaps found. Successor executable suite pending; no offline pass asserted for changed test suite. No real MCP transport or host was inspected.",
       "reviewed_at": "2026-12-03"
     }
   ],

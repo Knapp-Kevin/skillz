@@ -463,5 +463,133 @@ class MCPBoundaryTests(unittest.TestCase):
         audit.check_json_depth(json.dumps('quote " ' + "[" * 200))
 
 
+    def test_timestamp_overflow_api(self):
+        for value in ("9999-12-31T23:59:59-01:00", "0001-01-01T00:00:00+01:00"):
+            with self.subTest(value=value):
+                data = sample()
+                data["stages"]["host_visible"]["captured_at"] = value
+                self.hold("invalid capture timestamp", data)
+
+    def test_timestamp_overflow_cli(self):
+        for value in ("9999-12-31T23:59:59-01:00", "0001-01-01T00:00:00+01:00"):
+            data = sample()
+            data["stages"]["host_visible"]["captured_at"] = value
+            with self.subTest(value=value), tempfile.TemporaryDirectory() as td:
+                path = Path(td) / "private.json"
+                path.write_text(json.dumps(data), encoding="utf8")
+                for flags in ([], ["--require-parity"]):
+                    run = subprocess.run([sys.executable, str(SCRIPT), "--input", str(path), *flags],
+                                         capture_output=True, text=True, timeout=5)
+                    self.assertEqual(run.returncode, 2)
+                    self.assertEqual(run.stdout, "")
+                    self.assertIn("CAPTURE_HOLD", run.stderr)
+                    self.assertNotIn("Traceback", run.stderr)
+                    self.assertNotIn(value, run.stderr)
+
+    def test_timestamp_portable_grammar(self):
+        for value in ("2026-11-22T20:00:00.1Z",
+                      "2026-11-23T01:30:00.000001+05:30",
+                      "2026-11-22T20:00:00+00:00"):
+            with self.subTest(value=value):
+                data = sample()
+                data["stages"]["host_visible"]["captured_at"] = value
+                self.assertEqual(self.observed(data)["status"], "OBSERVED_PARITY")
+        for value in ("20261122T200000+0000", "2026-11-22 20:00:00Z",
+                      "2026-11-22T20:00:00+00:60",
+                      "2026-11-22T20:00:00.1234567Z",
+                      "2026-11-22T20:00:00+01:00:30",
+                      "2026-02-30T20:00:00Z"):
+            with self.subTest(value=value):
+                data = sample()
+                data["stages"]["host_visible"]["captured_at"] = value
+                self.hold("invalid capture timestamp", data)
+
+    def test_literal_skew_boundary(self):
+        for stamp, status in (("2026-11-22T20:05:00Z", "OBSERVED_PARITY"),
+                              ("2026-11-22T20:05:00.000001Z", "INCONCLUSIVE"),
+                              ("2026-11-22T20:05:01Z", "INCONCLUSIVE")):
+            data = sample()
+            data["stages"]["host_visible"]["captured_at"] = stamp
+            self.assertEqual(self.observed(data)["status"], status)
+
+    def test_unsupported_protocol_strings(self):
+        for value in ("2024-11-05", "2026-07-29", ""):
+            data = sample()
+            data["protocol_revision"] = value
+            self.hold("unsupported protocol revision", data)
+
+    def test_literal_tool_limit_including_paginated_total(self):
+        tools = [tool("t%d" % i) for i in range(256)]
+        data = sample()
+        data["stages"]["backend_registry"]["tools"] = copy.deepcopy(tools)
+        data["stages"]["host_visible"]["tools"] = copy.deepcopy(tools)
+        pages = data["stages"]["mcp_list"]["pages"]
+        pages[0]["tools"] = copy.deepcopy(tools)
+        self.assertEqual(self.observed(data)["status"], "OBSERVED_PARITY")
+        data["stages"]["host_visible"]["tools"].append(tool("overflow"))
+        self.hold("unbounded or invalid tool list", data)
+        data["stages"]["host_visible"]["tools"].pop()
+        pages[0]["next_cursor"] = "more"
+        pages.append({"request_cursor": "more", "next_cursor": None,
+                      "ttlMs": 0, "cacheScope": "private", "tools": [tool("overflow")]})
+        self.hold("total MCP tools exceed bound", data)
+
+    def test_literal_page_limit_and_terminal_chain(self):
+        data = sample()
+        pages = []
+        for i in range(64):
+            pages.append({"request_cursor": None if i == 0 else "p%d" % i,
+                          "next_cursor": None if i == 63 else "p%d" % (i + 1),
+                          "ttlMs": 0, "cacheScope": "private",
+                          "tools": [tool(x) for x in ("alpha", "beta", "gamma")] if i == 0 else []})
+        data["stages"]["mcp_list"]["pages"] = pages
+        self.assertEqual(self.observed(data)["status"], "OBSERVED_PARITY")
+        pages[-1]["next_cursor"] = "p64"
+        pages.append({"request_cursor": "p64", "next_cursor": None,
+                      "ttlMs": 0, "cacheScope": "private", "tools": []})
+        self.hold("bounded and nonempty", data)
+        pages.pop()
+        pages[-1]["next_cursor"] = None
+        pages[1]["next_cursor"] = None
+        self.hold("extra page after terminal", data)
+
+    def test_literal_cursor_limit(self):
+        data = sample()
+        pages = data["stages"]["mcp_list"]["pages"]
+        pages[0]["next_cursor"] = "x" * 256
+        self.assertEqual(self.observed(data)["status"], "INCONCLUSIVE")
+        pages[0]["next_cursor"] = "x" * 257
+        self.hold("invalid MCP next cursor", data)
+
+    def test_literal_byte_limit_and_read_argument(self):
+        with tempfile.TemporaryDirectory() as td:
+            path = Path(td) / "capture.json"
+            raw = json.dumps(sample()).encode("utf8")
+            path.write_bytes(raw + b" " * (1048576 - len(raw)))
+            self.assertEqual(self.observed(audit.load(path))["status"], "OBSERVED_PARITY")
+            with path.open("ab") as out:
+                out.write(b" ")
+            with self.assertRaisesRegex(audit.EvidenceHold, "one MiB"):
+                audit.load(path)
+            path.write_bytes(raw)
+            stream = mock.MagicMock()
+            stream.__enter__.return_value = stream
+            stream.read.return_value = raw
+            with mock.patch.object(Path, "open", return_value=stream):
+                self.assertEqual(self.observed(audit.load(path))["status"], "OBSERVED_PARITY")
+            stream.read.assert_called_once_with(1048577)
+
+    def test_null_stage_is_unobserved_not_empty(self):
+        data = sample()
+        data["stages"]["host_visible"] = None
+        result = self.observed(data)
+        self.assertEqual(result["status"], "INCONCLUSIVE")
+        self.assertIsNone(result["counts"]["host_visible"])
+        self.assertEqual(result["observed_differences"], [])
+        for invalid in (False, []):
+            data["stages"]["host_visible"] = invalid
+            self.hold("dictionary required", data)
+
+
 if __name__ == "__main__":
     unittest.main()

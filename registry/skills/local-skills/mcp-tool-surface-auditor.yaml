@@ -1,4 +1,4 @@
-current_change_note: "Offline 46/46 passed on 6af825c1 (run 47228252689 job 144688159177); script, fixture and test bytes identical on successor. Revocation wording clarified; original 12 cases retained plus 24 new cases in existing canonical contract. Exact successor gate and independent review pending. No real MCP transport or host was inspected; native outcomes NOT_RUN."
+current_change_note: "Internal red-first development only: predecessor 46/46 passed, but M1 timestamp overflow and L1-L3 coverage/portability gaps found. Successor executable suite pending; no offline pass asserted for changed test suite. No real MCP transport or host was inspected."
 schema_version: 1
 skill_name: mcp-tool-surface-auditor
 display_name: "MCP Tool Surface Auditor"
@@ -21,7 +21,7 @@ review_status: needs-re-review
 dependency_status: self-contained-optional-python-stdlib
 dependencies: "Standalone 7-file first-party MIT skill; optional offline Python 3.9+ stdlib comparison script and 46 fictional regression methods. No server, tokens, API access, CI service, sibling skill or network needed."
 content_blob_sha: 671ad20e1ea3270e42bb4aee74124ae6512c3cef
-complete_package_tree_sha: b0edca15e60a8e058520725269b20b51d3aa68be
+complete_package_tree_sha: be151b11f5aa5eb4ceb24877b2b8f4b8a9915940
 import_eligibility: review-required
 source_rights: "First-party independently authored script, text, tests, fixtures and MIT license. External MCP specification is factual prior art and optional reference, not copied skill expression."
-rationale: "Offline 46/46 passed on 6af825c1 (run 47228252689 job 144688159177); script, fixture and test bytes identical on successor. Revocation wording clarified; original 12 cases retained plus 24 new cases in existing canonical contract. Exact successor gate and independent review pending. No real MCP transport or host was inspected; native outcomes NOT_RUN."
+rationale: "Internal red-first development only: predecessor 46/46 passed, but M1 timestamp overflow and L1-L3 coverage/portability gaps found. Successor executable suite pending; no offline pass asserted for changed test suite. No real MCP transport or host was inspected."

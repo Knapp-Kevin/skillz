@@ -8,7 +8,7 @@
     "examples/acceptance.md": "ce8a8e4ac810611f9ceef20962dd19f0d72cc81a",
     "examples/synthetic-18-versus-12.json": "a537bd577494be640f151a8d6dde8ceeeedddc45",
     "scripts/audit.py": "0fec457477a2c3988ad3ad668fc413507709f25e",
-    "tests/test_audit.py": "9a740d7d65c8cd70af82826344744d3b43da682d"
+    "tests/test_audit.py": "024989f77f3fbf6cc7b22ab5dd421e1bc89cf5a5"
   },
   "cases": [
     {

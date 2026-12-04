@@ -1201,7 +1201,7 @@
       "provenance_path": "registry/skills/local-skills/mcp-tool-surface-auditor.yaml",
       "verification_path": "registry/verification/local-skills/mcp-tool-surface-auditor.yaml",
       "skill_blob_sha": "671ad20e1ea3270e42bb4aee74124ae6512c3cef",
-      "package_tree_sha": "b0edca15e60a8e058520725269b20b51d3aa68be",
+      "package_tree_sha": "be151b11f5aa5eb4ceb24877b2b8f4b8a9915940",
       "package_file_count": 7,
       "review_status": "needs-re-review",
       "review_score": "NOT_ASSESSED_UPDATED_SOURCE",
@@ -1214,7 +1214,7 @@
         "agent-mcp-development/mcp-clients-servers",
         "agent-mcp-development/evaluation"
       ],
-      "review_note": "Offline 46/46 passed on 6af825c1 (run 47228252689 job 144688159177); script, fixture and test bytes identical on successor. Revocation wording clarified; original 12 cases retained plus 24 new cases in existing canonical contract. Exact successor gate and independent review pending. No real MCP transport or host was inspected; native outcomes NOT_RUN."
+      "review_note": "Internal red-first development only: predecessor 46/46 passed, but M1 timestamp overflow and L1-L3 coverage/portability gaps found. Successor executable suite pending; no offline pass asserted for changed test suite. No real MCP transport or host was inspected."
     },
     {
       "id": "pr-integration-surgeon",
