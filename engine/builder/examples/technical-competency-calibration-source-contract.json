@@ -3,15 +3,15 @@
   "skill": "technical-competency-calibration",
   "source_blobs": {
     "LICENSE": "023abdb34298b27580d1d303084aca942050585e",
-    "SKILL.md": "3e40237d96bd3ef856e8d5201058c0016bf5aa07",
+    "SKILL.md": "74ced741e8350ccb3737ecde947b98994e9d244f",
     "preferences/example.json": "7d8cabb2067a9402c7655e7c0b144a6bc1c61ef5",
     "preferences/schema.json": "344686a0663120f2962679ce6acebed5cc562d6c",
     "preferences/README.md": "8d5af93e98b57a1e5f6a3293a0b0bccf6c4ada1d",
-    "references/interpretation.md": "d3fb569c8e8314ad5af66bd1d3a7cbb2bc80a00a",
+    "references/interpretation.md": "dc6d8074d05b75047a3ce109b0eb92095aa9bfbb",
     "references/instruction-generation.md": "c3fe4cff5b0fdbcc38c8081a84c23adacae1486f",
     "references/question-bank.md": "6939dadea53253b0da465db92253201b0ceb6697",
-    "references/acceptance-cases.md": "86be585c0fd84b7b78b85c67592b929255e43f6e",
-    "references/interview.md": "51e7f2e49f8e0e9f603e5731b5c319e32e0f32a5",
+    "references/acceptance-cases.md": "885693cf7576a89c56a379cd8bcfdda8f1111756",
+    "references/interview.md": "185aa8ac9730e18a2fe0214518b5867303d6f176",
     "references/calibration.md": "917a83b303964d19af05ece69dc809e7af60225d"
   },
   "cases": [
@@ -261,6 +261,22 @@
       "anchor": "never embed the temporary ledger or raw interview transcript in the report",
       "setup": "User requests a personal learning report including raw evidence.",
       "expected": "Evidence-linked paraphrases, no ledger or transcript embedded; any separately requested transcript is outside report scope."
+    },
+    {
+      "id": "report-interpretation-sufficiency",
+      "kind": "outcome",
+      "source": "references/interpretation.md",
+      "anchor": "would not materially change the agreed communication or learning outputs",
+      "setup": "A neutral clarification would affect a requested learning report but not reusable communication advice.",
+      "expected": "Clarify if materially useful within budget; no communication-only stopping rule."
+    },
+    {
+      "id": "report-provenance-invalidation",
+      "kind": "outcome",
+      "source": "references/interpretation.md",
+      "anchor": "invalidate affected report findings and learning recommendations as well as dependent instruction clauses",
+      "setup": "Late assistance disclosure invalidates a previously reported anchor.",
+      "expected": "Recompute affected evidence and report advice; distinguish unavailable proof from misconception; offer correction within consent; no automatic external replacement."
     }
   ]
 }
