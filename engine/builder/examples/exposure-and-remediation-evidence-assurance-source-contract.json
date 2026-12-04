@@ -3,14 +3,14 @@
   "skill": "exposure-and-remediation-evidence-assurance",
   "source_blobs": {
     "LICENSE": "ea84e9ee783e1abd4da4e4a65aaf7caffdb0c144",
-    "SKILL.md": "8a9e488c6211cc19909bd16eae3eebdb576efd88",
-    "acceptance.md": "be26d056927393324582b90d5f6bdcd32280dba5",
+    "SKILL.md": "e8aa097bb4c2573c2c42772b857a06df96f2ea42",
+    "acceptance.md": "e3e8781732c9c4a475874a931ad3f852e0d8672b",
     "preferences.md": "0bab6cfba14cb36a8ddb7442361b2a0f57af1c73",
-    "preferences/example.json": "4c0d167e7f6e670128706b29dc3c5ddf0e9e148d",
-    "preferences/schema.json": "5155ecdafc80752ba3567024314404e1d2fe1743",
-    "receipt-checklist.md": "12ccfd8bc1ec81861d6b5d9a3ddca58cfcade3ce",
-    "registers.md": "7049c31de8f79b37d04b262ab511f8ff31698fe8",
-    "worked-example.md": "a8b6d07850468f3164410d343c21ecf5c895e1fd"
+    "preferences/example.json": "7ee5b668946e3f1b5f81fee0e19906e86bed1164",
+    "preferences/schema.json": "1b1ead1e6eeb7d004ff3e3fa33bea174ad17516c",
+    "receipt-checklist.md": "706cf9287387b513b24c47308f1a6cb3806a1397",
+    "registers.md": "9bbe540bd6ee204df6ddf52ebc5d3c807ab3436f",
+    "worked-example.md": "e400b46618db4461b46d8c94267b72c7689c1f6d"
   },
   "cases": [
     {
@@ -279,6 +279,46 @@
       "anchor": "Distinguish a historical recorded verdict from a presently supported historical fact; if original evidence is invalidated, preserve the record but reassess its evidentiary status.",
       "setup": "An original receipt is shown to have targeted the wrong instance after a correction verdict was recorded.",
       "expected": "Retain the recorded verdict as history, withdraw unsupported original-condition support and reassess dependent correction."
+    },
+    {
+      "id": "namespace-collision",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "Namespace local identifiers by authorized tenant, environment and scope.",
+      "setup": "Two tenants independently label a condition and instance K1/I1.",
+      "expected": "Keep their pairs and receipts distinct; no cross-tenant evidence transfer."
+    },
+    {
+      "id": "criterion-authority",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "An unapproved correction criterion cannot establish verified remediation.",
+      "setup": "A supplied result passes a criterion invented by the assessor without owner approval.",
+      "expected": "Preserve bounded observations; hold verified remediation pending applicable criterion authority."
+    },
+    {
+      "id": "transition-chain",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "For multiple intervening changes, bind the receipt to the relevant active transition and reconcile later material changes.",
+      "setup": "A successful receipt follows change A but change B materially alters the active state before assessment.",
+      "expected": "Do not carry correction forward without applicable current evidence."
+    },
+    {
+      "id": "partition-basis",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "Partitions must share the same population revision, assessment as-of and criterion basis.",
+      "setup": "Two disjoint sets cover the original IDs but use different as-of dates and criterion revisions.",
+      "expected": "Hold combined counts as a current assessment; retain each scoped result."
+    },
+    {
+      "id": "retired-scope-conflict",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "Off-service technical evidence does not by itself dispute positive service retirement.",
+      "setup": "An archived artifact has conflicting technical observations but independent evidence establishes current service retirement.",
+      "expected": "Retain RETIRED_SUPPORTED and separately record the disputed residual condition; no correction."
     }
   ]
 }

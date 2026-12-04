@@ -15,7 +15,7 @@ Use engagement-local pseudonymous typed IDs, explicitly authorized evidence and 
 
 ## Decision axes
 
-A public advisory, severity rating or reported exploitation elsewhere does not prove local applicability or compromise. Treat inventory presence, affected state, actual exposure and observed outcome separately; these are distinct propositions, not mandatory ordered stages. A supported original finding remains historical fact after correction.
+A public advisory, severity rating or reported exploitation elsewhere does not prove local applicability or compromise. Treat inventory presence, affected state, actual exposure and observed outcome separately; these are distinct propositions, not mandatory ordered stages. A supported original finding remains historical fact after correction only while its original evidentiary support remains valid; retain the historical recorded verdict even if that support is later invalidated.
 
 Original finding state: SUPPORTED, CONTRADICTED (positive contrary evidence for the original claim), UNVERIFIED, DISPUTED. Current remediation state: VERIFIED_FOR_CONDITION, MITIGATION_SUPPORTED, STILL_PRESENT, RETIRED_SUPPORTED, NOT_VERIFIED, INCONCLUSIVE. These states describe exact conditions and scope, not portfolio-level security. If underlying weakness persists but a bounded mitigation is supported, preserve PRESENT_SUPPORTED on the technical-presence axis and SUPPORTED_FOR_SCOPE on the mitigation axis. Technical presence states: PRESENT_SUPPORTED, ABSENCE_SUPPORTED, UNKNOWN, DISPUTED. Mitigation states: SUPPORTED_FOR_SCOPE, NOT_DEMONSTRATED, DISPUTED, NOT_ASSESSED. Historical correction or mitigation receipts must be retained separately from current status; changed conditions or expiry require revalidation. A contradicted original finding is not a fix; retain independently supported current absence if any and use NOT_VERIFIED with NO_CORRECTION_ESTABLISHED where no higher-priority current-state disposition applies. Exceptions never establish correction. If retirement removes an instance from service, retain historical condition and distinguish retirement from remediation. No ticket mutation.
 
@@ -27,7 +27,7 @@ Apply the following ordered routing to the **current** assessment scope, after i
 
 | Order | Evidence condition | One primary disposition |
 | --- | --- | --- |
-| 1 | Material unresolved conflict or incompatible scope prevents determining whether the instance is currently retired or in service, or whether the same in-scope current technical condition is present or absent | INCONCLUSIVE; preserve independent facts and reasons |
+| 1 | Material unresolved conflict or incompatible scope prevents determining whether the instance is currently retired or in service, or whether the same current technical condition in a potentially active in-scope instance is present or absent | INCONCLUSIVE; preserve independent facts and reasons |
 | 2 | Positive current scoped retirement evidence; no unresolved contrary service-state evidence | RETIRED_SUPPORTED; retain any historical or residual off-service weakness and do not infer correction |
 | 3 | Current comparable evidence establishes the condition is present in the in-scope active instance, and current bounded mitigation is independently supported against its approved criterion | MITIGATION_SUPPORTED; technical axis PRESENT_SUPPORTED is mandatory and explicit |
 | 4 | Current comparable evidence establishes the condition is present in the in-scope active instance, but current mitigation is unassessed, insufficient or disputed | STILL_PRESENT; preserve the mitigation state and any historical verification |
@@ -77,3 +77,12 @@ For a negative retest, bind relevant prerequisites and evidence of actual exerci
 - If an authorized criterion changes, preserve its predecessor and separately assess the successor; do not silently reclassify historical findings or compare unlike criteria.
 - Record who produced the evidence, who verified its underlying observations and the relevant conflicts or limits; a reviewer signature alone does not establish independent verification.
 - Distinguish a historical recorded verdict from a presently supported historical fact; if original evidence is invalidated, preserve the record but reassess its evidentiary status.
+
+## Final scope and authority checks
+
+- Namespace local identifiers by authorized tenant, environment and scope.
+- An unapproved correction criterion cannot establish verified remediation.
+- For multiple intervening changes, bind the receipt to the relevant active transition and reconcile later material changes.
+- Partitions must share the same population revision, assessment as-of and criterion basis.
+- Off-service technical evidence does not by itself dispute positive service retirement.
+Retirement routing is independent of residual archived technical conflicts unless they materially challenge the service-state claim. Preserve separately supported observations when criterion authority is missing; do not invent an approved pass. Do not combine different assessment bases merely because the pair identifiers are disjoint.

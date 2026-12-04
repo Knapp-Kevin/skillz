@@ -15,3 +15,5 @@ For C2/A the technical-presence state is PRESENT_SUPPORTED and the mitigation st
 If current comparable evidence establishes C1/A is present after rollback, use STILL_PRESENT (or MITIGATION_SUPPORTED if a current bounded mitigation is independently supported) and retain the earlier VERIFIED_FOR_CONDITION result as historical. If comparable current receipts conflict about C1/A presence, use INCONCLUSIVE and DISPUTED for the current technical axis. Do not treat an unrelated missing regression receipt as a conflict about presence.
 
 If C1/A's original receipt is later invalidated because it covered a different instance, retain the earlier recorded verdict and withdrawal reason, not an asserted historical fact. Reassess original support and dependent correction; independently supported current absence may survive without verified remediation.
+
+If the owner positively retires C1/B, conflicting observations about a retained archived build do not alone dispute retirement. Record RETIRED_SUPPORTED with residual technical state DISPUTED where appropriate, not verified correction. An identically labeled instance in another tenant is outside this evidence scope.

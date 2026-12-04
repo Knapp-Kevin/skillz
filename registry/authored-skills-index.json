@@ -1523,8 +1523,8 @@
       "copyright_holder": "Kevin Knapp",
       "provenance_path": "registry/skills/local-skills/exposure-and-remediation-evidence-assurance.yaml",
       "verification_path": "registry/verification/local-skills/exposure-and-remediation-evidence-assurance.yaml",
-      "skill_blob_sha": "8a9e488c6211cc19909bd16eae3eebdb576efd88",
-      "package_tree_sha": "0d6ff4b7d373f3ef06b5e6ef63311267d0c15663",
+      "skill_blob_sha": "e8aa097bb4c2573c2c42772b857a06df96f2ea42",
+      "package_tree_sha": "75c94c27859a25d7a10d973147b261d2e38e595e",
       "package_file_count": 9,
       "review_status": "needs-re-review",
       "review_score": "NOT_ASSESSED_UPDATED_SOURCE",
@@ -1532,11 +1532,11 @@
       "host_authority": "read-only",
       "publication_status": "reference-only-not-production-qualified",
       "rights_note": "Original development candidate; independent originality review pending.",
-      "package_version": "0.3.0",
+      "package_version": "0.9.0",
       "capability_paths": [
         "business/risk"
       ],
-      "review_note": "Author candidate; 71 portable and 33 source-bound planned cases; publisher path triage and two further comparator packages reviewed; exact successor CI and independent qualification pending."
+      "review_note": "Mature author candidate; 76 portable and 38 source-bound planned cases; exact successor qualification and independent G4 pending."
     }
   ]
 }

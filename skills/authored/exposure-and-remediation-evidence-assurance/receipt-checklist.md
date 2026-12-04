@@ -25,3 +25,5 @@ A report with all required fields filled can still contain fabricated or inappli
 
 - [ ] Reconcile distinct component occurrences and approved compound/successor predicates; preserve predecessor criteria and unsupported mandatory terms.
 - [ ] Record actual independent review scope, conflicts and dependencies; distinguish a recorded historical verdict from a still-supported historical fact after invalidation.
+
+- [ ] Confirm tenant-qualified IDs, approved criterion authority, relevant active transition and a common population/as-of/criterion basis before aggregation. Distinguish off-service evidence disputes from disputed retirement.

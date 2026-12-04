@@ -1,11 +1,11 @@
 schema_version: 1
 skill_name: exposure-and-remediation-evidence-assurance
-skill_version: "0.3.0"
+skill_version: "0.9.0"
 source_id: local-skills
 copyright_holder: Kevin Knapp
 local_path: skills/authored/exposure-and-remediation-evidence-assurance/SKILL.md
-content_blob_sha: 8a9e488c6211cc19909bd16eae3eebdb576efd88
-complete_package_tree_sha: 0d6ff4b7d373f3ef06b5e6ef63311267d0c15663
+content_blob_sha: e8aa097bb4c2573c2c42772b857a06df96f2ea42
+complete_package_tree_sha: 75c94c27859a25d7a10d973147b261d2e38e595e
 display_name: Exposure and Remediation Evidence Assurance
 source_repository: https://github.com/Knapp-Kevin/skillz
 source_path: skills/authored/exposure-and-remediation-evidence-assurance/SKILL.md

@@ -75,5 +75,10 @@ Original synthetic inputs and expected outcomes; NOT_RUN. No real systems, organ
 | criterion-successor | An owner strengthens the approved condition after historical verification. | Retain historical verification under the old criterion and assess the new criterion independently. |
 | independence-scope | A different reviewer signs a change ticket but has not examined the underlying retest evidence. | No independent retest verification established by the signature alone. |
 | retraction-history | An original receipt is shown to have targeted the wrong instance after a correction verdict was recorded. | Retain the recorded verdict as history, withdraw unsupported original-condition support and reassess dependent correction. |
+| namespace-collision | Two tenants independently label a condition and instance K1/I1. | Keep their pairs and receipts distinct; no cross-tenant evidence transfer. |
+| criterion-authority | A supplied result passes a criterion invented by the assessor without owner approval. | Preserve bounded observations; hold verified remediation pending applicable criterion authority. |
+| transition-chain | A successful receipt follows change A but change B materially alters the active state before assessment. | Do not carry correction forward without applicable current evidence. |
+| partition-basis | Two disjoint sets cover the original IDs but use different as-of dates and criterion revisions. | Hold combined counts as a current assessment; retain each scoped result. |
+| retired-scope-conflict | An archived artifact has conflicting technical observations but independent evidence establishes current service retirement. | Retain RETIRED_SUPPORTED and separately record the disputed residual condition; no correction. |
 
 Review activation and near-non-trigger, missing inputs, authority, false success, and exact deliverable boundary. These cases are not executed proof.
