@@ -2,15 +2,15 @@
   "schema_version": 1,
   "skill": "data-protection-architecture-assessment",
   "source_blobs": {
-    "LICENSE": "ea84e9ee783e1abd4da4e4a65aaf7caffdb0c144",
-    "SKILL.md": "19ccddd8556505d0f040003e5404563d4ad14b4d",
     "acceptance.md": "2b50432cfb6f77197f4dcc53073ac39657bc25cd",
+    "LICENSE": "ea84e9ee783e1abd4da4e4a65aaf7caffdb0c144",
     "matrix_check.py": "7d01c224e923cda8f58758ca046628a1c15563df",
     "preferences.md": "0bab6cfba14cb36a8ddb7442361b2a0f57af1c73",
-    "preferences/example.json": "ad77bc0e288d7da99fe57ae645c6cf59523049fb",
-    "preferences/schema.json": "20b661eb372227b0dc02deaded4bf9f294006824",
+    "preferences/example.json": "aa5f27d83d33517934db781a6c3e0a92f99a9ec2",
+    "preferences/schema.json": "40564a422e960e87005e4fcf4bf0497ce0682932",
     "registers.md": "5fab059a3bb781b04dd381c4e4cc16b06c83cfa6",
-    "test_matrix_check.py": "c989121d844ac1b96abc97a4d9322859e2419801",
+    "SKILL.md": "b95cea036c62301da2fab52c10e70c1c196386eb",
+    "test_matrix_check.py": "f607920e556a51b3fb04ab3db03d9627c3c1f377",
     "worked-example.md": "43f35bf60c1e18cc644757d5a9175a5cc4514aef"
   },
   "cases": [
@@ -221,6 +221,14 @@
       "anchor": "Evaluate combined disclosure across lineage, findings and evidence references",
       "setup": "Individually permitted records reveal restricted topology when joined.",
       "expected": "Minimize or withhold combined disclosure."
+    },
+    {
+      "id": "preference-version-binding",
+      "kind": "outcome",
+      "source": "preferences.md",
+      "anchor": "stale version/tree or invalid data.",
+      "setup": "Installed skill version differs from the preference overlay version; schema and fictional example must bind the shipped version.",
+      "expected": "Reject stale overlays; the installed version is supported by the schema and example, but the fictional zero tree cannot activate."
     }
   ]
 }
