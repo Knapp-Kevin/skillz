@@ -48,3 +48,10 @@ C7 example (fictional): H7, source C7 revision A, scenario S1/v1 and decision-re
 - Preserve clock provenance, synchronization limits and uncertainty; do not assert a timing pass or miss when the uncertainty crosses the approved boundary.
 - Hold only the disputed proposition when comparable receipts conflict; independently evidenced applicable shortfalls remain visible.
 - Do not retroactively narrow the frozen required population; any authorized revised assessment remains separate from the original omissions and results.
+
+- Require a noncircular delegation chain terminating in an independently evidenced root grant.
+- Reuse a receipt only for each explicitly evidenced criterion and condition set.
+- Separate authority at observation time from authority at assessment time.
+- An overall exercise pass cannot override an individual mandatory objective miss.
+- Distinguish established receipt provenance from unsupported authenticity assertions.
+- Bind each mandatory external prerequisite to evidence for the exact scenario conditions.

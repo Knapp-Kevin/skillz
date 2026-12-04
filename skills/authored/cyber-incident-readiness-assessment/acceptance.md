@@ -69,4 +69,11 @@ Original synthetic inputs and expected outcomes; NOT_RUN. No real systems, organ
 | conflict-locality | Two comparable receipts conflict on a communication objective, while a separate observed mandatory authority condition failed. | INCONCLUSIVE for disputed objective; retain the independent GAP_SUPPORTED. |
 | scope-exclusion | The reviewer excludes an unobserved required objective after the exercise to improve the apparent coverage. | Keep the omitted original objective unresolved and report both scopes separately. |
 
+| root-grant | Two roles delegate the same decision to each other without an original grant. | Hold the affected authority; circular references establish no grant. |
+| receipt-reuse | One observed communication is cited for unrelated mandatory objectives. | Support only the explicitly evidenced objective; retain unobserved requirements. |
+| temporal-grant | A valid rehearsal grant has since expired, or a current grant postdates rehearsal. | Retain historical observation without inferring authority in the other period. |
+| partial-objective | A successful exercise summary conceals a missed mandatory escalation. | Retain GAP_SUPPORTED for the evidenced miss. |
+| provenance-boundary | An unsigned copied summary claims to be an authenticated evaluator receipt. | Hold the affected provenance-dependent claim; do not invent authenticity. |
+| dependency-condition | A supplier acknowledgement is assumed despite no comparable evidence. | Retain the unresolved prerequisite; do not infer readiness from internal success. |
+
 Review activation and near-non-trigger, missing inputs, authority, false success, and exact deliverable boundary. These cases are not executed proof.

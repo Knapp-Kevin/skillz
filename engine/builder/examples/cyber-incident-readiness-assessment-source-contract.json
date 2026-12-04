@@ -3,13 +3,13 @@
   "skill": "cyber-incident-readiness-assessment",
   "source_blobs": {
     "LICENSE": "ea84e9ee783e1abd4da4e4a65aaf7caffdb0c144",
-    "SKILL.md": "589cb9ad0b85814afdbb61c23a78a02369135ba1",
-    "acceptance.md": "51960ac9c6797d416a42c880a268bdd7f9be38ef",
+    "SKILL.md": "cc17d5df0399b7fb84bd3236297381627152d1c1",
+    "acceptance.md": "af04b1922366fdbec04d07517737e8090e3a6cc5",
     "preferences.md": "0bab6cfba14cb36a8ddb7442361b2a0f57af1c73",
     "preferences/example.json": "00df3a563f10dcc18685ef795d38644bd90d2e85",
     "preferences/schema.json": "8cea4bfe0e84c76663fbbd2d03d5b9aee4da1673",
     "readiness-trace.md": "4c86ace7b26c6a6aa194c81e91e11f86ab4346cb",
-    "registers.md": "4792792b7e37344f5a02a712e9e24267774cc87c",
+    "registers.md": "e1abc10a2f62a254e223138db53d6814fe7fc8f2",
     "worked-example.md": "e51b096dd446c8a357c7b826a9c3ae98fe6ab0bb"
   },
   "cases": [
@@ -255,6 +255,54 @@
       "anchor": "A supported agent enforcement invariant does not establish organizational readiness or current incident authority",
       "setup": "Agent denial receipt is presented as human readiness proof.",
       "expected": "Evaluate the receiving criterion independently."
+    },
+    {
+      "id": "root-grant",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "Require a noncircular delegation chain terminating in an independently evidenced root grant.",
+      "setup": "Two roles delegate the same decision to each other without an original grant.",
+      "expected": "Hold the affected authority; circular references establish no grant."
+    },
+    {
+      "id": "receipt-reuse",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "Reuse a receipt only for each explicitly evidenced criterion and condition set.",
+      "setup": "One observed communication is cited for unrelated mandatory objectives.",
+      "expected": "Support only the explicitly evidenced objective; retain unobserved requirements."
+    },
+    {
+      "id": "temporal-grant",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "Separate authority at observation time from authority at assessment time.",
+      "setup": "A valid rehearsal grant has since expired, or a current grant postdates rehearsal.",
+      "expected": "Retain historical observation without inferring authority in the other period."
+    },
+    {
+      "id": "partial-objective",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "An overall exercise pass cannot override an individual mandatory objective miss.",
+      "setup": "A successful exercise summary conceals a missed mandatory escalation.",
+      "expected": "Retain GAP_SUPPORTED for the evidenced miss."
+    },
+    {
+      "id": "provenance-boundary",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "Distinguish established receipt provenance from unsupported authenticity assertions.",
+      "setup": "An unsigned copied summary claims to be an authenticated evaluator receipt.",
+      "expected": "Hold the affected provenance-dependent claim; do not invent authenticity."
+    },
+    {
+      "id": "dependency-condition",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "Bind each mandatory external prerequisite to evidence for the exact scenario conditions.",
+      "setup": "A supplier acknowledgement is assumed despite no comparable evidence.",
+      "expected": "Retain the unresolved prerequisite; do not infer readiness from internal success."
     }
   ]
 }
