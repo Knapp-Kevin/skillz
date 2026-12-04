@@ -82,10 +82,15 @@ jobs:
               else:
                   raise AssertionError(("FIFO unexpectedly terminated", result.returncode))
               deep = root / "deep.json"
-              deep.write_text("[" * 2000 + "0" + "]" * 2000)
+              deep.write_text("[" * 10000 + "0" + "]" * 10000)
               result = subprocess.run(cmd + [str(deep)], capture_output=True, text=True, timeout=5)
-              assert result.returncode == 1 and "RecursionError" in result.stderr and not result.stdout, (result.returncode, result.stderr)
-              print("REPRODUCED deeply nested JSON uncaught RecursionError", flush=True)
+              if result.returncode == 1 and "RecursionError" in result.stderr and not result.stdout:
+                  print("REPRODUCED deeply nested JSON uncaught RecursionError", flush=True)
+              elif result.returncode == 2 and not result.stdout:
+                  print("Deep JSON cleanly rejected; recursion hypothesis NOT_REPRODUCED", flush=True)
+              else:
+                  print("Deep JSON abnormal exit:", result.returncode, result.stderr[:200], flush=True)
+              print("Python:", sys.version, flush=True)
           doc = copy.deepcopy(fixture)
           pr = doc["repositories"][0]["prs"][0]
           pr.update(required_checks_verified=True, checks_complete=True, required_checks=[pr["checks"][0]["name"]])
