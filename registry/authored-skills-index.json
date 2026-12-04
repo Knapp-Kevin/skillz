@@ -1508,6 +1508,35 @@
       "review_note": "Independent exact v1.2.0 ACCEPT_SCOPE for stable portable reference, source only: https://github.com/Knapp-Kevin/skillz/issues/1112#issuecomment-7422365995. F1–F4 resolved; 10/10 assessed hosts ready, 2 unassessed; six applicable independent test scripts passed, three hosted workflows passed. 32 A12 definitions and 33 source cases NOT_RUN as behavioral trials. Same-account contextual independence disclosed; owner gate and canonical delivery pending. No native, comparative, professional or PDF behavior claim or numeric rubric promotion. See docs/reviews/2026-12-04-technical-competency-calibration-v120-admission.md.",
       "previous_reviewed_skill_blob_sha": "7e8622920687393146a317bc28f2b00415b9a17c",
       "previous_reviewed_package_tree_sha": "9d3b55b476f9aad9635da4f114f9046b7a3fb7c6"
+    },
+    {
+      "id": "cyber-incident-readiness-assessment",
+      "display_name": "Cyber Incident Readiness Assessment",
+      "source_class": "first-party-authored",
+      "origin_issue": "https://github.com/Knapp-Kevin/skillz/issues/1077",
+      "package_path": "skills/authored/cyber-incident-readiness-assessment",
+      "entrypoint": "skills/authored/cyber-incident-readiness-assessment/SKILL.md",
+      "source_repository": "https://github.com/Knapp-Kevin/skillz",
+      "license_spdx": "MIT",
+      "license_file": "skills/authored/cyber-incident-readiness-assessment/LICENSE",
+      "license_inheritance": "Original Skillz content only; independent originality review pending.",
+      "copyright_holder": "Kevin Knapp",
+      "provenance_path": "registry/skills/local-skills/cyber-incident-readiness-assessment.yaml",
+      "verification_path": "registry/verification/local-skills/cyber-incident-readiness-assessment.yaml",
+      "skill_blob_sha": "a5193eda702a192a0d6a9a0a59b3854a891c4064",
+      "package_tree_sha": "0b891e9a94fbd56547ddf1ad472c02dee8036ed5",
+      "package_file_count": 9,
+      "review_status": "needs-re-review",
+      "review_score": "NOT_ASSESSED_UPDATED_SOURCE",
+      "behavioral_validation": "not-run",
+      "host_authority": "read-only",
+      "publication_status": "reference-only-not-production-qualified",
+      "rights_note": "Original development candidate; independent originality review pending.",
+      "package_version": "0.2.0",
+      "capability_paths": [
+        "business/risk"
+      ],
+      "review_note": "Isolated author refinement; 71 portable and 39 source-bound planned cases; G3 pending, G4 deferred."
     }
   ]
 }
