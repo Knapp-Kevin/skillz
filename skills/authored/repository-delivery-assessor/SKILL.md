@@ -6,7 +6,7 @@ metadata:
   author: Skillz Maintainers
   category: Software Engineering
   display-name: Repository Delivery Assessor
-  version: 1.4.1
+  version: 1.4.2
   license: MIT
 ---
 
@@ -225,10 +225,10 @@ state, full PR enumeration and user-outcome verification as
 **not assessed**. It is not a current repository snapshot, and
 tests must not treat its success as a release qualification.
 
-The utility reads one explicitly provided JSON file (maximum 1 MiB),
-writes JSON only to stdout, performs no network access or repository
-mutation, does not execute issue/PR text, and rejects repositories
-outside the approved allowlist. Names and metadata should be
+The utility reads one regular JSON file (bounded 1 MiB, depth 64),
+writes JSON only to stdout, has no network or repository writes, never
+executes issue/PR text, and rejects out-of-allowlist repositories.
+Case-variant duplicate reviewer logins are invalid. Names and metadata should be
 minimized and sanitized by the authorized host before preparing the
 file. The tool does not authenticate the claims in the JSON input:
 capture real source URLs/revisions and approval evidence in the host
@@ -284,7 +284,7 @@ stopping condition; never create a new process merely to coordinate them.
 Decision hints `ADVANCE / REPAIR / SIMPLIFY / VERIFY / ESCALATE / PARK /
 CLOSE` are advice, not permission to bypass repository rules.
 
-### Standalone optional-file input boundary (v1.4.1)
+### Standalone optional-file input boundary
 
 When using the bundled Python command on a caller-selected local JSON
 input, reject the supplied **file and any symlinked path ancestor before

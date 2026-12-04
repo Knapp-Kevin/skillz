@@ -2,6 +2,7 @@
 import copy
 import importlib.util
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -184,5 +185,46 @@ class OfflinePulseTests(unittest.TestCase):
             p=Path(td)/'input.json';p.write_bytes(b' '* (engine.MAX_SIZE+1))
             out=subprocess.run([sys.executable,str(ROOT/'scripts'/'triage.py'),'--input',str(p)],capture_output=True,text=True)
             self.assertEqual(out.returncode,2)
+
+    def test_case_variant_duplicate_review_request_rejected(self):
+        self.assert_invalid(lambda d:pr(d).update(review_requests=['ExampleUser','exampleuser']))
+
+    def test_cli_rejects_nonregular_directory(self):
+        with tempfile.TemporaryDirectory() as td:
+            out=subprocess.run([sys.executable,str(ROOT/'scripts'/'triage.py'),'--input',td],
+                               capture_output=True,text=True,timeout=5)
+            self.assertEqual(out.returncode,2)
+            self.assertIn('regular file',out.stderr)
+            self.assertFalse(out.stdout)
+
+    @unittest.skipUnless(hasattr(os, 'mkfifo'), 'FIFO unavailable on host')
+    def test_cli_rejects_fifo_without_blocking(self):
+        with tempfile.TemporaryDirectory() as td:
+            path=Path(td)/'input.fifo'
+            os.mkfifo(path)
+            out=subprocess.run([sys.executable,str(ROOT/'scripts'/'triage.py'),'--input',str(path)],
+                               capture_output=True,text=True,timeout=5)
+            self.assertEqual(out.returncode,2)
+            self.assertIn('regular file',out.stderr)
+            self.assertFalse(out.stdout)
+
+    def test_cli_rejects_deep_json_cleanly(self):
+        with tempfile.TemporaryDirectory() as td:
+            path=Path(td)/'deep.json'
+            path.write_text('['*10000+'0'+']'*10000,encoding='utf-8')
+            out=subprocess.run([sys.executable,str(ROOT/'scripts'/'triage.py'),'--input',str(path)],
+                               capture_output=True,text=True,timeout=5)
+            self.assertEqual(out.returncode,2)
+            self.assertIn('JSON nesting exceeds limit',out.stderr)
+            self.assertNotIn('Traceback',out.stderr)
+            self.assertFalse(out.stdout)
+
+    def test_depth_guard_boundary(self):
+        engine.bounded_json_depth('['*engine.MAX_DEPTH+'0'+']'*engine.MAX_DEPTH)
+        with self.assertRaises(engine.InvalidInput):
+            engine.bounded_json_depth('['*(engine.MAX_DEPTH+1)+'0'+']'*(engine.MAX_DEPTH+1))
+
+    def test_depth_guard_ignores_escaped_string_delimiters(self):
+        engine.bounded_json_depth(json.dumps({'value':'"'+'['*100+'\\\\'+'}'*100}))
 
 if __name__ == '__main__':unittest.main()

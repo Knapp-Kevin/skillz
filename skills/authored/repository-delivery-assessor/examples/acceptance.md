@@ -121,3 +121,10 @@ model-host behavior or adversarial concurrent filesystem protection.
 
 - Explicit operator review request plus failed current-head release gate with unknown repair owner: show both, label ownership clarification separately from repair, retain exact SHA; route known other-owner blockers separately.
 - Closed issue and green CI but failed installation: surface actual failure, hold delivery, clarify owner and require repeat installation acceptance. No mutation or shipping claim.
+
+## v1.4.2 resource and identity regression targets
+
+- A FIFO or directory is rejected before opening content; a regular file is still accepted within the 1 MiB bounded read.
+- JSON depth 64 is allowed by the pre-parser; depth 65 or 10,000 is rejected cleanly. Escaped quotes and structural delimiters within strings do not count toward depth. JSON grammar is still enforced by the parser.
+- Case-variant duplicates of a reviewer login are invalid; one mixed-case requested login still matches the operator.
+- Name-only required-check success still lacks publisher binding. This separate reproduced gap remains open for the next candidate; do not interpret it as publisher authentication.

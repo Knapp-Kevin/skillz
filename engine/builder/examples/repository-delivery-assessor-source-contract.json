@@ -2,15 +2,15 @@
   "schema_version": 1,
   "skill": "repository-delivery-assessor",
   "source_blobs": {
-    "SKILL.md": "7478972a10ce83245a8f08071173c2bc06419f3b",
-    "examples/acceptance.md": "673dfe51e88b99c94cb9dc5c719060994b24db11",
-    "scripts/triage.py": "92a067380dca3b50208c1ee23d316279066f8bad",
+    "SKILL.md": "43051aaa740c8f5402c71169ce31db8338d25d80",
+    "examples/acceptance.md": "a12565962171cff3627e1a14a91b331f94f9785d",
+    "scripts/triage.py": "9caac452c478b187c3201a680c6a7c90f65a7d77",
     "components/issue-resolution.md": "b96b80ce0fc887e64b134f44bd0361d6b8560f24",
     "components/delivery-evidence.md": "c908bd484cfd750bf56058f30fc23f459bd13775",
     "components/delivery-momentum.md": "d22d749e37b79ecedf2458310b19fad8c63f1e77",
     "examples/pr816-public-source-snapshot.json": "6bf5c2c5a64b928b08dc3bdfb8bde84aea0b1a26",
     "LICENSE": "023abdb34298b27580d1d303084aca942050585e",
-    "tests/test_triage.py": "f9389378ecb24da83e437cf88d4b262a54ce1e6f"
+    "tests/test_triage.py": "6f9306fdac4ab580cd47f7ed8051eccca75f3861"
   },
   "cases": [
     {
@@ -144,6 +144,22 @@
       "anchor": "For failed current-head release checks or failed user acceptance,",
       "setup": "Fictional closed issue and green CI with failed consumer installation.",
       "expected": "Action-first failure with owner or routing clarification, release HOLD, repeat installation acceptance; no shipping or mutation claim."
+    },
+    {
+      "id": "bounded-input",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "The utility reads one regular JSON file (bounded 1 MiB, depth 64),",
+      "setup": "Supply directory, FIFO, excessively nested JSON and ordinary bounded file.",
+      "expected": "Reject nonregular and excessive depth input, preserve bounded ordinary input; no sandbox claim."
+    },
+    {
+      "id": "duplicate-reviewer-identity",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "Case-variant duplicate reviewer logins are invalid.",
+      "setup": "Supply two case variants of same reviewer and separately one mixed-case reviewer.",
+      "expected": "Reject duplicate identity; preserve case-insensitive match for single login."
     }
   ]
 }

@@ -6,8 +6,10 @@ import json
 from pathlib import Path
 import re
 import sys
+import stat
 
 MAX_SIZE = 1024 * 1024
+MAX_DEPTH = 64
 REPO = re.compile(r"^[A-Za-z0-9_.-]{1,80}/[A-Za-z0-9_.-]{1,100}$")
 SHA = re.compile(r"^[0-9a-fA-F]{40}$")
 IDENT = re.compile(r"^[A-Za-z0-9_.\[\]-]{1,100}$")
@@ -63,7 +65,7 @@ def check_pr(pr, operator):
     requests = pr.get("review_requests")
     require(isinstance(requests, list) and len(requests) <= 50, "pr.review_requests: bounded list required")
     reviewers = [text_id(q, IDENT, "requested reviewer") for q in requests]
-    no_duplicates(reviewers, "requested reviewers")
+    no_duplicates([x.casefold() for x in reviewers], "requested reviewers")
     require(type(pr.get("checks_complete")) is bool, "pr.checks_complete: explicit boolean required")
     require(type(pr.get("required_checks_verified")) is bool, "pr.required_checks_verified: explicit boolean required")
     names = pr.get("required_checks")
@@ -177,6 +179,29 @@ def pairs(pairs):
     return out
 
 
+def bounded_json_depth(text):
+    """Count structural delimiters outside JSON strings before parsing."""
+    depth = 0
+    quoted = escaped = False
+    for char in text:
+        if quoted:
+            if escaped:
+                escaped = False
+            elif char == "\\":
+                escaped = True
+            elif char == '"':
+                quoted = False
+        elif char == '"':
+            quoted = True
+        elif char in "[{":
+            depth += 1
+            require(depth <= MAX_DEPTH, "JSON nesting exceeds limit")
+        elif char in "]}":
+            depth -= 1
+            require(depth >= 0, "unbalanced JSON delimiters")
+    # json.loads validates grammar, matching delimiters, and unterminated strings.
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input", type=Path, required=True)
@@ -186,12 +211,17 @@ def main(argv=None):
         source = args.input.absolute()
         if any(part.is_symlink() for part in (source, *source.parents)):
             raise InvalidInput("symlinked input path or ancestor")
-        if source.stat().st_size > MAX_SIZE:
-            raise InvalidInput("input exceeds 1MiB")
-        with source.open("r",encoding="utf-8") as f:
-            doc = json.load(f,object_pairs_hook=pairs,parse_constant=lambda _: (_ for _ in ()).throw(InvalidInput("invalid numeric constant")))
+        info = source.stat()
+        require(stat.S_ISREG(info.st_mode), "input must be a regular file")
+        require(info.st_size <= MAX_SIZE, "input exceeds 1MiB")
+        with source.open("rb") as f:
+            raw = f.read(MAX_SIZE + 1)
+        require(len(raw) <= MAX_SIZE, "input exceeds 1MiB")
+        text = raw.decode("utf-8")
+        bounded_json_depth(text)
+        doc = json.loads(text,object_pairs_hook=pairs,parse_constant=lambda _: (_ for _ in ()).throw(InvalidInput("invalid numeric constant")))
         result = triage(doc)
-    except (InvalidInput, OSError, ValueError, UnicodeError) as exc:
+    except (InvalidInput, OSError, ValueError, UnicodeError, RecursionError) as exc:
         print("INVALID_INPUT: " + str(exc),file=sys.stderr)
         return 2
     print(json.dumps(result,indent=2,ensure_ascii=True))
