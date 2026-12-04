@@ -1,4 +1,4 @@
-current_change_note: "v0.9.1 F1-F4 and five advisories addressed in author successor after G4 REMEDIATE #1101 comment 7421669771; 80 fictional scenarios and 69 designed cases. Prior abstract model is limited self-consistency, not prose execution. Exact successor checks and independent adjudication pending; native/installation/user/comparative outcomes NOT_RUN."
+current_change_note: "v0.9.1 author remediation refinement after G4 REMEDIATE #1101; 82 fictional scenarios, 70 designed cases. Aligned older examples with evidence-strength and optional-risk rules; explicit fresh baseline for stateful recovery. Exact successor qualification pending; native/installation/user/comparative outcomes NOT_RUN."
 schema_version: 1
 skill_name: first-run-experience-validator
 display_name: "First-Run Experience Validator"
@@ -20,8 +20,8 @@ portability: high
 review_status: needs-re-review
 dependency_status: self-contained-no-runtime
 dependencies: "Standalone seven-file MIT package; original text, fictional adversarial cases, blank evidence ledger. No network, scripts, other Skillz packages, installer execution or account required for analysis."
-content_blob_sha: d9dee348a42a0b71f2bac050a88bd5b1bbb7eca9
-complete_package_tree_sha: 1fb9450c8c837f5eb4bb8656f1487ebcaade93b1
+content_blob_sha: d0aaf859c5967d43841d2c10900ef9cd6058383a
+complete_package_tree_sha: d0e5def18751ae7408c4c50b5ff960f77915897f
 import_eligibility: review-required
 source_rights: "Original independently authored MIT source package; no third-party skill text, real private user data or installer binaries imported."
-rationale: "v0.9.1 F1-F4 and five advisories addressed in author successor after G4 REMEDIATE #1101 comment 7421669771; 80 fictional scenarios and 69 designed cases. Prior abstract model is limited self-consistency, not prose execution. Exact successor checks and independent adjudication pending; native/installation/user/comparative outcomes NOT_RUN."
+rationale: "v0.9.1 author remediation refinement after G4 REMEDIATE #1101; 82 fictional scenarios, 70 designed cases. Aligned older examples with evidence-strength and optional-risk rules; explicit fresh baseline for stateful recovery. Exact successor qualification pending; native/installation/user/comparative outcomes NOT_RUN."

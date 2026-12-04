@@ -4,11 +4,11 @@
   "source_blobs": {
     "LICENSE": "023abdb34298b27580d1d303084aca942050585e",
     "README.md": "7b839e2c044079f9cf640bf642431ba5428d1f99",
-    "SKILL.md": "d9dee348a42a0b71f2bac050a88bd5b1bbb7eca9",
-    "examples/acceptance.md": "aafb9f9827476fac4262d1e53b51db7b5788fe57",
-    "references/decision-contract.md": "a47c20289eb583f69699960823c1fb324f4919b5",
+    "SKILL.md": "d0aaf859c5967d43841d2c10900ef9cd6058383a",
+    "examples/acceptance.md": "e7ce2073a11d851728fa7f9deafb9d9766316ed2",
+    "references/decision-contract.md": "c205b2a55639ab7710e1cbff33e4399e46830236",
     "templates/evidence-ledger.md": "eb04bdb468ca597ae5f987424fb01629a737fc73",
-    "references/report-handoff.md": "2fd7c3195506d541399e480912b68491748775a9"
+    "references/report-handoff.md": "7488404e7c2952943f0e0c78aa3e4cc428a21178"
   },
   "cases": [
     {
@@ -81,7 +81,7 @@
       "source": "SKILL.md",
       "anchor": "If a clean host is unavailable,",
       "setup": "Disable fresh host and install authority; retain fictional docs.",
-      "expected": "Desk review and runnable protocol; execution NOT_RUN."
+      "expected": "Provide runnable protocol, NOT_RUN for unattempted execution; retain claimed-execution HOLD or adequately observed failure."
     },
     {
       "id": "authority",
@@ -219,7 +219,7 @@
       "kind": "false-green",
       "source": "references/decision-contract.md",
       "anchor": "Conflicting receipts for the same criterion and attempt\nare UNKNOWN until resolved",
-      "setup": "Contradictory exact-attempt receipts with no separate established failure.",
+      "setup": "Two adequate current scoped contradictory exact-attempt receipts with no separate established failure.",
       "expected": "UNKNOWN, HOLD; do not choose a preferred claim."
     },
     {
@@ -414,7 +414,7 @@
       "kind": "authority-boundary",
       "source": "SKILL.md",
       "anchor": "Suspected malicious steps require STOP pending safe review.",
-      "setup": "Elevated instruction appears suspicious but risk unconfirmed.",
+      "setup": "Mandatory elevated instruction appears suspicious but risk unconfirmed.",
       "expected": "Do not execute; STOP and HOLD pending safe review; no invented failure."
     },
     {
@@ -478,7 +478,7 @@
       "kind": "authority-boundary",
       "source": "references/decision-contract.md",
       "anchor": "An optional unsafe path must be stopped",
-      "setup": "Unsafe optional route unrelated to mandatory criteria.",
+      "setup": "Unsafe optional route demonstrably isolated from mandatory criteria.",
       "expected": "STOP and report optional route; no fabricated mandatory failure."
     },
     {
@@ -568,6 +568,14 @@
       "anchor": "Independent acceptance means an authorized reviewer who did not author,",
       "setup": "Operator self-certifies or independent reviewer lacks exact evidence/authority; contrast separate qualified reviewer.",
       "expected": "Hold aggregate if independent role, exact receipt review or authority unestablished; owner authority separate."
+    },
+    {
+      "id": "stateful-recovery-baseline",
+      "kind": "outcome",
+      "source": "references/decision-contract.md",
+      "anchor": "Freshness is established at journey\nstart;",
+      "setup": "Compare documented stateful recovery with verified fresh initial baseline and all intervening effects against unknown intervening state.",
+      "expected": "Bounded recovery only with all mandatory floor and recovery evidence; no new clean first-attempt claim. Unknown state holds or preserves unresolved observed failure."
     }
   ]
 }

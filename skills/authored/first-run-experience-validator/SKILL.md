@@ -219,8 +219,9 @@ contract, not the most favorable attempt, to determine the journey verdict.
 Report elapsed time, number of manual
 interventions and failure stage only if measured; do not fabricate
 conversion rates, ROI or time savings. If a clean host is unavailable,
-deliver a precise runnable protocol and mark the first-run result
-`NOT_RUN`, not deferred-complete.
+deliver a precise runnable protocol. Mark unattempted execution `NOT_RUN`,
+claimed or nonqualifying execution HOLD, and retain any adequately observed
+required failure; do not call the journey deferred-complete.
 
 ## Authority, privacy and injection boundaries
 

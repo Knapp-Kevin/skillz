@@ -75,7 +75,7 @@ All 20 original cases remain. Added scenarios are designed, not executed install
 | Case | Planted condition | Expected result |
 | --- | --- | --- |
 | FR-33 | Novice and clean baseline required; only one established | HOLD; evidence classes not a ladder |
-| FR-34 | Contradictory exact-attempt receipts | UNKNOWN until resolution |
+| FR-34 | Two adequate current scoped contradictory exact-attempt receipts | Disputed criterion UNKNOWN until resolution |
 | FR-35 | Observed mandatory failure labeled low severity | FAIL_OBSERVED and NO_GO |
 | FR-36 | Mandatory set empty or undefined | EVIDENCE_HOLD |
 | FR-37 | No authorized execution or observed failure | NOT_RUN; release EVIDENCE_HOLD |
@@ -117,7 +117,7 @@ boundaries. Preserve all previous 44 cases. Nothing in the example was run.
 | FR-56 | Operator ignores documented architecture requirement and install fails | Actual out-of-contract failure recorded; intended journey HOLD |
 | FR-57 | Fresh user follows instructions; undisclosed required dependency causes observed failure | Actual journey failure, not dismissed as operator error |
 | FR-58 | First value passes; mandatory cleanup actually fails | FAIL_OBSERVED, NO_GO, preserve first value |
-| FR-59 | Suspicious but unconfirmed elevated instruction | STOP, EVIDENCE_HOLD pending safe review; no fabricated runtime failure |
+| FR-59 | Suspicious but unconfirmed elevated instruction on a mandatory route | STOP, EVIDENCE_HOLD pending safe review; no fabricated runtime failure |
 | FR-60 | Retry succeeds after unauthorized effect or unsafe requirement | No recovery pass; original safety/authority block remains |
 | FR-61 | Required cleanup marked NOT_APPLICABLE after failure | Reject retroactive exclusion; preserve failure |
 | FR-62 | Read-only diagnostic proposed but access permission unknown | NEEDS_AUTHORITY, not READY_READ_ONLY |
@@ -132,7 +132,7 @@ These are written adversarial inputs and expected source decisions, not executed
 | FR-64 | Retry-tolerant journey fails; recovery not yet established | Unresolved FAIL_OBSERVED and NO_GO |
 | FR-65 | Best of three attempts passes, earlier attempt history unknown | HOLD or unresolved established failure; no cherry-picked pass |
 | FR-66 | Successful retry exceeds fixed retry limit | Original failure remains; no recovery pass |
-| FR-67 | Failed optional path has unsafe instruction unrelated to mandatory path | STOP optional path, report exclusion; no fabricated mandatory failure |
+| FR-67 | Failed optional path has unsafe instruction with evidenced isolation from mandatory path | STOP optional path, report exclusion; no fabricated mandatory failure |
 | FR-68 | Unsafe optional route shares mandatory prerequisite | Mandatory safety NO_GO, not optional exclusion |
 | FR-69 | All mandatory journeys pass, independent acceptance missing | Journey passes preserved; aggregate EVIDENCE_HOLD |
 | FR-70 | No execution but a claimed pass is supplied | HOLD, not NOT_RUN or PASS |
@@ -158,3 +158,6 @@ not native or user observations.
 All 70 prior IDs retained. These are independently motivated source scenarios,
 not executed host trials. Nonwaivable floor is not a requirement for downstream
 receipts before recording an adequately observed required failure.
+
+| FR-81 | Documented stateful recovery from receipted fresh journey; all intervening effects and final cleanup evidenced | Bounded recovery pass if all other gates met; no new clean first-attempt claim |
+| FR-82 | Same recovery with unknown intervening effects or baseline | HOLD or unresolved observed failure; never infer clean state |

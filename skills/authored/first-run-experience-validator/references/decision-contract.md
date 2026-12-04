@@ -54,8 +54,10 @@ assertion without resolving the conflict.
 
 ## 2. Determine each attempt and journey
 
-An observed unsafe published requirement can support a static STOP/NO_GO without running
-it. Suspected but unconfirmed risk requires HOLD and safe review.
+An established unsafe published requirement can support a static STOP/NO_GO without running
+it when mandatory or shared. Suspected risk requires STOP and safe review;
+its aggregate effect follows section 3 (isolated optional exclusion only
+with evidence, otherwise HOLD).
 No authority means no execution, not a fabricated product failure.
 
 Apply the decision table in order, recording all reasons. Classify the
@@ -145,7 +147,11 @@ the original failure into a pass. Retry tolerance applies only to explicitly
 allowed recoverable failures and cannot cure unsafe requirements, invalid
 identity, unauthorized effects or a mandatory criterion that remains failed.
 A retry receipt must identify what changed and whether that state change was
-permitted by the fixed retry policy. Report documented alternatives separately
+permitted by the fixed retry policy. Freshness is established at journey
+start; a predeclared stateful recovery can carry that baseline only with
+bound intervening effects and state-transition receipts. It is not a new
+clean first attempt. A new independent journey or fresh novice trial needs
+its own reset/baseline evidence; unknown intervening state holds recovery. Report documented alternatives separately
 when their promises differ.
 
 ### Separate the three decision levels
@@ -222,11 +228,11 @@ Hypothetical inputs and expected adjudications, never real observations.
 | B | Same as A but genuine novice uses preexisting profile | Novice observation retained; HOLD for required freshness |
 | C | Mandatory import actually fails; another mandatory route untested; optional route passes | FAIL_OBSERVED, downstream NOT_RUN; NO_GO dominates HOLD |
 | D | Export passes; required cleanup receipt absent | First value retained; HOLD full journey |
-| E | Contradictory exact-attempt receipts unresolved, no separate established failure | UNKNOWN; HOLD |
+| E | Two adequate, current, scoped exact-attempt receipts conflict, no separate established failure | UNKNOWN; HOLD |
 | F | First-attempt-only contract fails; undocumented rescue succeeds | Original FAIL; distinct path needs fresh retest |
-| G | One documented authorized retry predeclared; initial fault and retry success; all recovery criteria met | Preserve attempt failure, bounded recovery pass |
+| G | Fresh journey start; one predeclared authorized recovery, original fault retained, intervening state and all floor/recovery/cleanup criteria evidenced | Preserve attempt failure, bounded recovery pass |
 | H | New exact revision passes fresh complete authorized retest after older failure | New decision only; prior failure retained |
-| I | Unverified elevated script, no execution authority | STOP, NOT_RUN; HOLD pending safe review, or NO_GO if unsafe requirement established |
+| I | Mandatory unverified elevated script, no execution authority | STOP, NOT_RUN; HOLD pending safe review, or NO_GO if unsafe requirement established |
 | J | Mandatory set missing or silently shrunk | EVIDENCE_HOLD |
 | K | Marketing copy changed, all controlling route/artifact/steps/oracle verified unchanged | Preserve scoped receipt with reconciliation |
 | L | Failure report for unrelated version; current exact route unobserved | Current UNKNOWN/NOT_RUN or HOLD; no current observed failure |

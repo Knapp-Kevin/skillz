@@ -72,6 +72,8 @@ Linux x64 and Windows ARM, both fresh environment and actual output,
 with cleanup verified; first-attempt success required. Optional keyboard
 navigation walkthrough is not needed for this particular release decision.
 A real novice is not required in F-01; no novice claim is permitted.
+Actor roles, permission and independent acceptance would be recorded against
+exact receipts; independent acceptance and owner authority remain separate.
 Docs D1, Linux artifact A1-L, Windows artifact A1-W. Oracle: create
 the fictional note, export to a sandbox, inspect exact text, then verify
 documented cleanup. Separate authorization for each isolated run; no
@@ -81,7 +83,7 @@ network/account/cost or privileged action beyond the approved path.
 
 | Journey | Required evidence and hypothetical receipts | First value | Cleanup | Disposition |
 | --- | --- | --- | --- | --- |
-| J-L | Fresh host and exact artifact verified, steps L1-L3 observed, output contains NOTE-42 (L4), cleanup L5 | PASS | PASS | PASS_BOUNDED |
+| J-L | Receipted fresh host, identified experienced test actor, exact public route and downloaded/installed artifact, authorized steps L1-L3 observed, output contains NOTE-42 (L4), all effects cleaned (L5) | PASS | PASS | PASS_BOUNDED |
 | J-W | Exact artifact and fresh baseline W1 verified; public step W2 requests an unavailable prerequisite; observed install fails | NOT_RUN | Required cleanup unverified | FAIL_OBSERVED |
 | J-K | Optional walkthrough; no observations | NOT_RUN | NOT_RUN, outside scope | NOT_RUN, excluded |
 

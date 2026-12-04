@@ -7,14 +7,14 @@ license_evidence_path: skills/authored/first-run-experience-validator/LICENSE
 copyright_holder: Kevin Knapp
 local_path: skills/authored/first-run-experience-validator/SKILL.md
 fingerprint_algorithm: git-blob-sha1
-content_blob_sha: d9dee348a42a0b71f2bac050a88bd5b1bbb7eca9
-complete_package_tree_sha: 1fb9450c8c837f5eb4bb8656f1487ebcaade93b1
+content_blob_sha: d0aaf859c5967d43841d2c10900ef9cd6058383a
+complete_package_tree_sha: d0e5def18751ae7408c4c50b5ff960f77915897f
 characterized_at: "2026-11-23"
 reviewed_at: "2026-11-23"
 verification_status: needs-re-review
 verification_basis: author-v091-remediation-pending-independent
 validation_status: not-run
-validation_note: "v0.9.1 F1-F4 and five advisories addressed in author successor after G4 REMEDIATE #1101 comment 7421669771; 80 fictional scenarios and 69 designed cases. Prior abstract model is limited self-consistency, not prose execution. Exact successor checks and independent adjudication pending; native/installation/user/comparative outcomes NOT_RUN."
+validation_note: "v0.9.1 author remediation refinement after G4 REMEDIATE #1101; 82 fictional scenarios, 70 designed cases. Aligned older examples with evidence-strength and optional-risk rules; explicit fresh baseline for stateful recovery. Exact successor qualification pending; native/installation/user/comparative outcomes NOT_RUN."
 rubric: docs/skill-verification.md
 rubric_score: "NOT_ASSESSED_UPDATED_SOURCE"
 tags:
