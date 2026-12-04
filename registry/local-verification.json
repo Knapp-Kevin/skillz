@@ -1055,8 +1055,8 @@
       "skill_name": "first-run-experience-validator",
       "local_path": "skills/authored/first-run-experience-validator/SKILL.md",
       "fingerprint_algorithm": "git-blob-sha1",
-      "content_blob_sha": "14a0578b40f58a7a34992976cf273c90d45f6ecf",
-      "complete_package_tree_sha": "8080641e3721e714a7f431864cf622d601548960",
+      "content_blob_sha": "103c379dea916b4e8e34457bd5e0b5db45f82e73",
+      "complete_package_tree_sha": "4f6a83fa5d8176980794c557f95fa71911067770",
       "verification_status": "unverified",
       "validation_status": "not-run",
       "rubric_score": "NOT_ASSESSED_UPDATED_SOURCE",
@@ -1086,7 +1086,7 @@
           "high"
         ]
       },
-      "notes": "Internal v0.2.0 first-run journey and evidence-contract development (#1101); 32 fictional scenarios, 23 normative source cases; exact static checks pending. No execution, independent maturity review, actual installer, fresh host, novice, user or comparative outcome observed.",
+      "notes": "Internal v0.3.0 decision/receipt contract; 44 fictional acceptance cases, 35 designed source cases, twelve worked fictional adjudications. Prior exact v0.2.0 four gates PASS; successor static QA pending. No actual installation, independent audit, native, novice, user or comparative outcome.",
       "reviewed_at": "2026-12-03"
     }
   ],

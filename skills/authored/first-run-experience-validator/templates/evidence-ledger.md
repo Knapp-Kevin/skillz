@@ -5,7 +5,9 @@ as `UNKNOWN` / `NOT_RUN`; never infer a pass from an empty cell.
 
 | Field | Recorded value |
 | --- | --- |
-| Journey ID; mandatory/optional; product promise and first meaningful task | |
+| Journey ID and contract revision; mandatory/optional rationale; promise and first task | |
+| Attempt ID, predecessor receipt; first-attempt or retry-tolerant policy | |
+| Required evidence axes and criteria (all must be satisfied) | |
 | Required evidence class; actual evidence class and receipt | |
 | Public entry/distribution route and documented alternatives | |
 | Target persona and prior-experience assumptions | |
@@ -22,6 +24,8 @@ as `UNKNOWN` / `NOT_RUN`; never infer a pass from an empty cell.
 | Identity: claim/inspected/corroborated; installed identity receipt | |
 | Independent baseline and actor evidence | |
 | Required recovery/cleanup state and receipt | |
+| Criterion disposition: SATISFIED/CONTRADICTED/UNKNOWN/NOT_APPLICABLE + evidence | |
+| Conflicting/stale/claimed receipt and resolution status | |
 | Undocumented intervention or state change | |
 | Unassessed dimensions and source links | |
 
@@ -38,6 +42,8 @@ as `UNKNOWN` / `NOT_RUN`; never infer a pass from an empty cell.
 | | UNKNOWN | UNKNOWN | NOT_RUN | NOT_RUN | NOT_RUN | UNKNOWN | HOLD |
 
 Do not average across journeys. Preserve bounded successes separately from mandatory holds.
+Apply the [decision and receipt contract](../references/decision-contract.md).
+An empty or unknown mandatory set is EVIDENCE_HOLD, not eligibility.
 
 ## Decision
 

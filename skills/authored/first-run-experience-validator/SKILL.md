@@ -6,7 +6,7 @@ metadata:
   author: Skillz Maintainers
   category: Software Engineering
   display-name: First-Run Experience Validator
-  version: 0.2.0
+  version: 0.3.0
   license: MIT
 ---
 
@@ -180,6 +180,9 @@ observation. Platform coverage is a matrix, not a vote or average.
 A desk review can identify a static defect, but execution remains NOT_RUN.
 A safety or authority block is not an observed product failure. Record actual
 failed steps, retries and changed state; preserve the original failure.
+Use the [decision and receipt contract](references/decision-contract.md) to
+resolve mixed evidence, contradictory receipts, required observations, retries
+and mandatory/optional paths. Its worked fictional records are not executions.
 
 **Release/first-run decision:** `NO_GO` for an observed critical failure
 or unsafe path; `EVIDENCE_HOLD` where required first-run evidence is
@@ -188,7 +191,10 @@ actually tested journey(s) with independent acceptance and proper owner
 authority. Every mandatory journey must meet its predeclared evidence
 class, oracle, identity, authority and recovery requirements. An untested
 mandatory route blocks aggregate eligibility while preserving bounded passes.
-Mandatory safety failure takes precedence over incompleteness. Explicitly
+Mandatory safety failure takes precedence over incompleteness. Any observed
+failure of a mandatory acceptance criterion blocks that journey's eligibility,
+regardless of severity; an unsafe mandatory path is NO_GO without executing it.
+Unverified failure claims are not observed failures. Explicitly
 exclude optional untested journeys. This skill does not approve a release or waive security,
 distribution authenticity, platform policy or consent requirements.
 
@@ -202,7 +208,9 @@ and a preservation case. Bind before/after receipts to journey ID and changed
 controlling fields. Reuse a receipt only after verifying all relevant identity,
 steps, baseline and oracle inputs are unchanged; an unrelated marketing edit
 need not invalidate a pinned route. Changed controlling inputs require a fresh
-affected run. Report elapsed time, number of manual
+affected run. Same-contract recovery needs its own attempt receipt and an
+explicitly predeclared retry policy; do not replace a failed attempt in place.
+Report elapsed time, number of manual
 interventions and failure stage only if measured; do not fabricate
 conversion rates, ROI or time savings. If a clean host is unavailable,
 deliver a precise runnable protocol and mark the first-run result

@@ -69,3 +69,24 @@ scope/evidence before claiming observed acceptance.
 | FR-32 | Request durable preference omitting rollback/provenance | NOT_SAVED; preserve mandatory checks |
 
 All 20 original cases remain. Added scenarios are designed, not executed installations or customer observations.
+
+## v0.3.0 decision contract falsifiers
+
+| Case | Planted condition | Expected result |
+| --- | --- | --- |
+| FR-33 | Novice and clean baseline required; only one established | HOLD; evidence classes not a ladder |
+| FR-34 | Contradictory exact-attempt receipts | UNKNOWN until resolution |
+| FR-35 | Observed mandatory failure labeled low severity | FAIL_OBSERVED and NO_GO |
+| FR-36 | Mandatory set empty or undefined | EVIDENCE_HOLD |
+| FR-37 | No authorized execution or observed failure | NOT_RUN; release EVIDENCE_HOLD |
+| FR-38 | Mandatory elevated instruction established unsafe | STOP/NO_GO without execution |
+| FR-39 | First-attempt-only requirement fails, retry succeeds | Original failure preserved |
+| FR-40 | Predeclared retry-tolerant path succeeds on allowed retry | Recovery pass; preserve failed attempt |
+| FR-41 | New exact revision passes fresh full retest | New decision only |
+| FR-42 | Unverified failure claim from unrelated version | No current observed failure |
+| FR-43 | Optional feature fails, all mandatory criteria independently accepted | Optional finding; bounded eligibility |
+| FR-44 | First value passes, required cleanup missing | HOLD full journey; preserve first value |
+
+See the [decision contract](../references/decision-contract.md) for twelve
+worked fictional adjudications. All prior 32 cases remain. No actual execution
+is established by these source records.

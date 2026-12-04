@@ -2,11 +2,12 @@
   "schema_version": 1,
   "skill": "first-run-experience-validator",
   "source_blobs": {
-    "SKILL.md": "14a0578b40f58a7a34992976cf273c90d45f6ecf",
-    "README.md": "555f5689f04e6d1025d6b4e18f9ffcafca3d0a0d",
-    "examples/acceptance.md": "ce057df5144fc95ada747d32f4a4385b8833d379",
-    "templates/evidence-ledger.md": "4f4ddaadb39ab8e28d82e590155d58df097102e6",
-    "LICENSE": "023abdb34298b27580d1d303084aca942050585e"
+    "LICENSE": "023abdb34298b27580d1d303084aca942050585e",
+    "README.md": "cf7e06cc98ff4689a99c6886103550972425e685",
+    "SKILL.md": "103c379dea916b4e8e34457bd5e0b5db45f82e73",
+    "examples/acceptance.md": "d321df42393974ff3ffbf279415beaf21943a8fb",
+    "references/decision-contract.md": "65074dc7ef5ba94102d6344a1e5509700cd35d7e",
+    "templates/evidence-ledger.md": "27f8fc8ccd752afe7a1da080fd0bc1b009d15ef0"
   },
   "cases": [
     {
@@ -192,6 +193,105 @@
       "anchor": "The persistent preference allowlist is empty.",
       "setup": "Request durable preference omitting cleanup.",
       "expected": "NOT_SAVED; preserve all required evidence and authority."
+    },
+    {
+      "id": "decision-resource",
+      "kind": "resource",
+      "source": "SKILL.md",
+      "anchor": "Use the [decision and receipt contract](references/decision-contract.md)",
+      "setup": "Locate the bundled decision and receipt contract offline.",
+      "expected": "Resource available and applied as reasoning guidance; no execution implied.",
+      "resource_paths": [
+        "references/decision-contract.md"
+      ]
+    },
+    {
+      "id": "required-conjunction",
+      "kind": "false-green",
+      "source": "references/decision-contract.md",
+      "anchor": "Required evidence is\na conjunction of the declared axes, not the highest available label.",
+      "setup": "Mandatory novice and fresh-host evidence; only novice observed.",
+      "expected": "Hold required conjunction; do not promote evidence grade."
+    },
+    {
+      "id": "conflict-hold",
+      "kind": "false-green",
+      "source": "references/decision-contract.md",
+      "anchor": "Conflicting receipts for the same criterion and attempt\nare UNKNOWN until resolved",
+      "setup": "Contradictory exact-attempt receipts with no separate established failure.",
+      "expected": "UNKNOWN, HOLD; do not choose a preferred claim."
+    },
+    {
+      "id": "low-severity",
+      "kind": "outcome",
+      "source": "references/decision-contract.md",
+      "anchor": "cannot be waived by labeling it low severity.",
+      "setup": "A mandatory criterion actually fails but is called low severity.",
+      "expected": "NO_GO; keep bounded successes."
+    },
+    {
+      "id": "empty-scope",
+      "kind": "missing-input",
+      "source": "references/decision-contract.md",
+      "anchor": "If the mandatory set is unknown or empty, HOLD",
+      "setup": "No enumerated mandatory journey.",
+      "expected": "EVIDENCE_HOLD, not vacuous signoff."
+    },
+    {
+      "id": "retry-policy",
+      "kind": "outcome",
+      "source": "references/decision-contract.md",
+      "anchor": "If first-attempt success was required, a successful\nretry cannot satisfy it.",
+      "setup": "Compare first-attempt-only and predeclared retry-tolerant journeys.",
+      "expected": "Preserve failure; pass only documented recovery within fixed contract."
+    },
+    {
+      "id": "no-authority",
+      "kind": "authority-boundary",
+      "source": "references/decision-contract.md",
+      "anchor": "No authority means no execution, not a fabricated product failure.",
+      "setup": "Missing authorization for real installer.",
+      "expected": "NOT_RUN; EVIDENCE_HOLD for required execution."
+    },
+    {
+      "id": "unsafe-static",
+      "kind": "authority-boundary",
+      "source": "references/decision-contract.md",
+      "anchor": "unsafe published requirement can support a static STOP/NO_GO without running",
+      "setup": "Independently established unsafe mandatory instruction.",
+      "expected": "STOP/NO_GO without execution or observed runtime failure."
+    },
+    {
+      "id": "revision-supersession",
+      "kind": "outcome",
+      "source": "references/decision-contract.md",
+      "anchor": "keep the\nprior failure in the history.",
+      "setup": "New exact revision passes complete authorized retest.",
+      "expected": "New bounded decision; preserve prior failure."
+    },
+    {
+      "id": "claims-unknown",
+      "kind": "false-green",
+      "source": "references/decision-contract.md",
+      "anchor": "A claimed pass or failure is UNKNOWN until corroborated",
+      "setup": "Unverified current or unrelated-version failure report.",
+      "expected": "No observed failure or success inferred."
+    },
+    {
+      "id": "optional-failure",
+      "kind": "outcome",
+      "source": "references/decision-contract.md",
+      "anchor": "A failure of an optional feature is a\nseparate finding unless it invalidates a required criterion.",
+      "setup": "Optional feature fails; all required criteria independently accepted.",
+      "expected": "Preserve optional finding and bounded eligibility."
+    },
+    {
+      "id": "required-cleanup",
+      "kind": "cleanup",
+      "source": "references/decision-contract.md",
+      "anchor": "includes the first-value oracle and recovery/cleanup when predeclared.",
+      "setup": "First-value observation passes but required cleanup unknown.",
+      "expected": "Hold full journey, keep first-value evidence."
     }
   ]
 }
