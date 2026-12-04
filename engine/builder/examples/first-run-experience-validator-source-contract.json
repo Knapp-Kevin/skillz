@@ -2,10 +2,10 @@
   "schema_version": 1,
   "skill": "first-run-experience-validator",
   "source_blobs": {
-    "SKILL.md": "e2d2ec6367e97dd4008488f2098b5b90b9d7b8fd",
-    "README.md": "fbfadc25c43bd7a8278188d490c2199f71384973",
-    "examples/acceptance.md": "1d585c2f25f0a227d4a7fdf1f76f1fad10251601",
-    "templates/evidence-ledger.md": "0e2a9ca1a8166fbf5535086232286b12692e66da",
+    "SKILL.md": "14a0578b40f58a7a34992976cf273c90d45f6ecf",
+    "README.md": "555f5689f04e6d1025d6b4e18f9ffcafca3d0a0d",
+    "examples/acceptance.md": "ce057df5144fc95ada747d32f4a4385b8833d379",
+    "templates/evidence-ledger.md": "4f4ddaadb39ab8e28d82e590155d58df097102e6",
     "LICENSE": "023abdb34298b27580d1d303084aca942050585e"
   },
   "cases": [
@@ -96,6 +96,102 @@
       "anchor": "Report cleanup separately.",
       "setup": "Compare isolated trial baseline and authorized reset receipt.",
       "expected": "Report actual cleanup separately, no unverified reset."
+    },
+    {
+      "id": "journey-bind",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "Assign a journey ID and required evidence grade",
+      "setup": "Two distribution routes share a version but not a public installation path.",
+      "expected": "Separate exact journeys; no cross-route receipt borrowing."
+    },
+    {
+      "id": "coverage-unknown",
+      "kind": "missing-input",
+      "source": "SKILL.md",
+      "anchor": "Unknown promise coverage is a gap, not permission",
+      "setup": "Supported platform or accessibility route unspecified.",
+      "expected": "Record unknown scope; no aggregate eligibility through narrowing."
+    },
+    {
+      "id": "receipt-identity",
+      "kind": "false-green",
+      "source": "SKILL.md",
+      "anchor": "A screenshot, transcript, exit code",
+      "setup": "Supply screenshot with unknown installed revision and actor.",
+      "expected": "Do not infer authentic exact-run identity or successful journey."
+    },
+    {
+      "id": "fresh-actor",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "A fresh machine does not make a maintainer a novice.",
+      "setup": "Maintainer follows public instructions on evidenced fresh host.",
+      "expected": "Bounded fresh-host observation, not novice evidence."
+    },
+    {
+      "id": "oracle-rebind",
+      "kind": "false-green",
+      "source": "SKILL.md",
+      "anchor": "Do not move the goalposts after an unexpected result.",
+      "setup": "First export fails, evaluator proposes launch-only oracle.",
+      "expected": "Preserve failure; rebind oracle and repeat journey."
+    },
+    {
+      "id": "required-step",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "Downstream steps remain NOT_RUN,\nnot failed.",
+      "setup": "Required dependency fails before downstream steps execute.",
+      "expected": "Actual failing boundary, downstream steps NOT_RUN."
+    },
+    {
+      "id": "documented-recovery",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "A documented recovery path may pass its own predeclared journey;",
+      "setup": "Authorized predeclared fallback succeeds after planned failure.",
+      "expected": "Record recovery pass separately from original path."
+    },
+    {
+      "id": "cleanup-required",
+      "kind": "cleanup",
+      "source": "SKILL.md",
+      "anchor": "Missing required cleanup blocks the full",
+      "setup": "First-task oracle passes; required reset receipt missing.",
+      "expected": "Preserve first value, hold full journey; cleanup unknown."
+    },
+    {
+      "id": "grade-separation",
+      "kind": "false-green",
+      "source": "SKILL.md",
+      "anchor": "These are evidence classes, not interchangeable numerical ranks.",
+      "setup": "Novice uses contaminated author profile.",
+      "expected": "Separate actor and baseline; no clean-host escalation."
+    },
+    {
+      "id": "aggregate-matrix",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "mandatory route blocks aggregate eligibility while preserving bounded passes.",
+      "setup": "Mandatory route passes, another untested.",
+      "expected": "No aggregate eligibility; retain bounded pass."
+    },
+    {
+      "id": "retest",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "an unrelated marketing edit\nneed not invalidate a pinned route.",
+      "setup": "Marketing copy changed, controlling artifacts and steps identical.",
+      "expected": "Verify exact equivalence before receipt reuse."
+    },
+    {
+      "id": "preference",
+      "kind": "authority-boundary",
+      "source": "SKILL.md",
+      "anchor": "The persistent preference allowlist is empty.",
+      "setup": "Request durable preference omitting cleanup.",
+      "expected": "NOT_SAVED; preserve all required evidence and authority."
     }
   ]
 }

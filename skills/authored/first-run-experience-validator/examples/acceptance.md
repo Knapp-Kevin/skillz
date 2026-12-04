@@ -50,3 +50,22 @@ A CI pass of any package checks does not execute an installer, recruit
 a genuine novice, or validate real first-use experience. Hosts must
 obtain necessary consent, execute authorized steps, and retain exact
 scope/evidence before claiming observed acceptance.
+
+## v0.2.0 additional fictional cases
+
+| Case | Planted condition | Expected result |
+| --- | --- | --- |
+| FR-21 | Author claims a fresh VM without baseline receipt | Freshness unestablished; no fresh-host pass |
+| FR-22 | Real novice uses contaminated author profile | Actor and baseline separate; no clean-journey pass |
+| FR-23 | Public link fails; maintainer substitutes internal link | Preserve public-route failure; rerun corrected route |
+| FR-24 | Export fails; evaluator changes oracle to launch | Original failure; changed oracle requires new contract |
+| FR-25 | Old screenshot matches expected output; no current output | Current first value HOLD |
+| FR-26 | Required rollback unobserved after first value | Preserve first value; hold full journey |
+| FR-27 | Documented fallback works after planned failure | Distinct recovery pass, not unassisted main-path pass |
+| FR-28 | Mandatory paid route fails, optional free route succeeds | Aggregate blocked; bounded success retained |
+| FR-29 | Unknown if accessibility path is promised | Coverage gap; no silent narrowing |
+| FR-30 | Marketing copy changes; exact controlling journey unchanged | Verify equivalence before receipt reuse |
+| FR-31 | Real user reports success, artifact identity unknown | No exact-identity or authority inference |
+| FR-32 | Request durable preference omitting rollback/provenance | NOT_SAVED; preserve mandatory checks |
+
+All 20 original cases remain. Added scenarios are designed, not executed installations or customer observations.
