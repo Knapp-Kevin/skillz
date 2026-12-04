@@ -1087,6 +1087,44 @@
       },
       "notes": "Final v1.0.0 candidate: independent v0.9.0 ACCEPT_SCOPE #1097 comment 7418916578; three LOW advisory regression additions (107 methods specified), version and explanatory docs only. Comparator and fixtures unchanged. Exact successor qualification and independent final-delta review pending. No real MCP transport or host was inspected. Native and comparative outcomes NOT_RUN.",
       "reviewed_at": "2026-12-03"
+    },
+    {
+      "skill_name": "first-run-experience-validator",
+      "local_path": "skills/authored/first-run-experience-validator/SKILL.md",
+      "fingerprint_algorithm": "git-blob-sha1",
+      "content_blob_sha": "7d5e02a0241bb16ffc805fc703678883486f6535",
+      "complete_package_tree_sha": "b9f52dff3052d090367cc8773a4f4c262a73ffe2",
+      "verification_status": "unverified",
+      "validation_status": "not-run",
+      "rubric_score": "19/20",
+      "tags": {
+        "use_case": [
+          "first-run",
+          "onboarding",
+          "installation-instructions",
+          "novice-acceptance"
+        ],
+        "lifecycle": [
+          "documentation",
+          "testing",
+          "release-readiness"
+        ],
+        "characteristic": [
+          "standalone",
+          "offline",
+          "read-only",
+          "evidence-limits",
+          "fail-closed"
+        ],
+        "authority": [
+          "read-only"
+        ],
+        "portability": [
+          "high"
+        ]
+      },
+      "notes": "Exact v1.0.0 independent G5 ACCEPT_SCOPE for stable portable reference, source only: https://github.com/Knapp-Kevin/skillz/issues/1101#issuecomment-7423040135; separate receipt 7422714130. Carried 19/20 static rubric, no material findings; 10/10 assessed profiles ready, 2 unassessed HOLD, 82 fictional scenarios and 70 source cases NOT_RUN. Context-only reviewer separation disclosed; owner admission/publication decision pending. Native, installation, professional, comparative and consumer outcomes NOT_RUN.",
+      "reviewed_at": "2026-12-04"
     }
   ],
   "retired_legacy_records": [
