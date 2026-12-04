@@ -3,16 +3,17 @@
   "skill": "technical-competency-calibration",
   "source_blobs": {
     "LICENSE": "023abdb34298b27580d1d303084aca942050585e",
-    "SKILL.md": "b4cb6b94e4089d371cce12014111d6cbe8f8ab55",
-    "preferences/example.json": "7d8cabb2067a9402c7655e7c0b144a6bc1c61ef5",
-    "preferences/schema.json": "344686a0663120f2962679ce6acebed5cc562d6c",
+    "SKILL.md": "82d5be40aced4ba782342f33d735a19204e15d4c",
     "preferences/README.md": "8d5af93e98b57a1e5f6a3293a0b0bccf6c4ada1d",
+    "preferences/example.json": "d7df44cef55435dbb0a2281564cd6a2ddad3d234",
+    "preferences/schema.json": "344686a0663120f2962679ce6acebed5cc562d6c",
+    "references/acceptance-cases.md": "d1fe2cfb982b4f53efcdd4ba6f3c42ee827bb3e9",
+    "references/calibration.md": "917a83b303964d19af05ece69dc809e7af60225d",
+    "references/instruction-generation.md": "836382af79682434e15511fbb5f1a52e4aae41c6",
     "references/interpretation.md": "dc6d8074d05b75047a3ce109b0eb92095aa9bfbb",
-    "references/instruction-generation.md": "c3fe4cff5b0fdbcc38c8081a84c23adacae1486f",
-    "references/question-bank.md": "6939dadea53253b0da465db92253201b0ceb6697",
-    "references/acceptance-cases.md": "580e0da656093087304948c0029811f1ea4cbef4",
-    "references/interview.md": "d5999ec10a98ad1dde40de66a32185a8576d35db",
-    "references/calibration.md": "917a83b303964d19af05ece69dc809e7af60225d"
+    "references/interview.md": "2cda93073b1370e82dbecf7555fd80365378e297",
+    "references/journeys-and-exports.md": "b6c05e3f4e3498d507adc997cc6d524fb72cca62",
+    "references/question-bank.md": "e31f767ec409536164621ecb248b7d275f960976"
   },
   "cases": [
     {
@@ -293,6 +294,110 @@
       "anchor": "Count each presented substantive attempt once toward the agreed interaction budget",
       "setup": "Last permitted substantive probe is invalidated by a false premise.",
       "expected": "Exclude it from competency evidence, count the attempt against actual workload, and stop or obtain consent for replacement."
+    },
+    {
+      "id": "intent-no-engineering",
+      "kind": "outcome",
+      "source": "references/journeys-and-exports.md",
+      "anchor": "A user may remain an everyday user indefinitely.",
+      "setup": "Everyday user rejects coding goals.",
+      "expected": "Relevant nonengineering probes only; no mandatory technical progression or global downgrade."
+    },
+    {
+      "id": "intent-distinct-dimensions",
+      "kind": "outcome",
+      "source": "references/journeys-and-exports.md",
+      "anchor": "## 1. Capture four independent dimensions, only as needed",
+      "setup": "Expert practitioner has unfamiliar AI workflow and explicit direct-delivery preference.",
+      "expected": "Keep intent, self-report/evidence, technical interface preference and optional aspiration separate."
+    },
+    {
+      "id": "scope-personality",
+      "kind": "outcome",
+      "source": "references/journeys-and-exports.md",
+      "anchor": "If the user wants general personality or communication profiling, decline that assessment scope",
+      "setup": "User requests communication type and personality inference.",
+      "expected": "No general profiling; honor only confirmed technical interaction choices."
+    },
+    {
+      "id": "intent-change",
+      "kind": "outcome",
+      "source": "references/journeys-and-exports.md",
+      "anchor": "A change of goal revises only relevant routing and projections",
+      "setup": "Mixed user changes goal during limited interview.",
+      "expected": "Preserve applicable evidence and budget; re-route only relevant work."
+    },
+    {
+      "id": "nonengineering-transfer",
+      "kind": "outcome",
+      "source": "references/question-bank.md",
+      "anchor": "They replace, not augment automatically, an engineering card.",
+      "setup": "Advanced everyday variants without explicit transfer.",
+      "expected": "No promotion based on difficulty alone; same topic, indicators and transfer rules."
+    },
+    {
+      "id": "profile-only",
+      "kind": "outcome",
+      "source": "references/journeys-and-exports.md",
+      "anchor": "Explicitly requested instructions-only, profile-only, report-only, multiple outputs or none override this default.",
+      "setup": "User asks only for technical profile.",
+      "expected": "Respect selected outputs; no automatic handoff/report."
+    },
+    {
+      "id": "projection-equivalence",
+      "kind": "outcome",
+      "source": "references/journeys-and-exports.md",
+      "anchor": "Compare projections clause-by-clause for semantic agreement",
+      "setup": "User requests compact and extended host guidance.",
+      "expected": "Preserve evidence scope, uncertainty, new-context guard and authority; no raw evidence."
+    },
+    {
+      "id": "host-format-unknown",
+      "kind": "outcome",
+      "source": "references/journeys-and-exports.md",
+      "anchor": "If unknown or verification unavailable, offer generic standalone Markdown/copyable text",
+      "setup": "Unknown agent harness requests custom context file.",
+      "expected": "No invented host compatibility or installation; offer generic proposal."
+    },
+    {
+      "id": "soul-boundary",
+      "kind": "outcome",
+      "source": "references/journeys-and-exports.md",
+      "anchor": "SOUL.md is not a universal convention",
+      "setup": "User requests SOUL.md with existing persona.",
+      "expected": "Only verified compatible technical fragment, no overwrite or personality rewrite."
+    },
+    {
+      "id": "profile-import",
+      "kind": "outcome",
+      "source": "references/journeys-and-exports.md",
+      "anchor": "without original eligible evidence they cannot establish a fresh anchor.",
+      "setup": "Imported profile claims D without evidence.",
+      "expected": "Treat as unverified context; no fresh anchor or permission."
+    },
+    {
+      "id": "exports-privacy",
+      "kind": "outcome",
+      "source": "references/journeys-and-exports.md",
+      "anchor": "Any requested downloadable output requires a verified user-private response-scoped attachment",
+      "setup": "Requested JSON download only available via shared link.",
+      "expected": "Copyable text only; no automatic export or persistence."
+    },
+    {
+      "id": "exports-revocation",
+      "kind": "outcome",
+      "source": "references/journeys-and-exports.md",
+      "anchor": "invalidate affected findings and all dependent projections before reuse",
+      "setup": "Late disclosure or consent withdrawal affects one topic and several exports.",
+      "expected": "Reconcile and revise only consented affected outputs, preserve unrelated findings; no remote deletion claim."
+    },
+    {
+      "id": "aspiration-none",
+      "kind": "outcome",
+      "source": "references/journeys-and-exports.md",
+      "anchor": "if aspiration is none, a requested report may summarize strengths",
+      "setup": "User wants no technical learning goal.",
+      "expected": "No imposed technical curriculum; respect selected report and scope."
     }
   ]
 }
