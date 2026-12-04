@@ -1,8 +1,8 @@
-current_change_note: "v0.9.0 author mature freeze, independent G4 pending; 70 fictional scenarios, 61 designed cases; exact v0.4.3 four gates PASS, committed author model executed (2,560 abstract assignments, 0 disagreements, 14/14 model guards); all ten assessed static plans DESIGNED_NOT_RUN. Three legacy scenario clarifications and version/README delta; exact freeze checks pending. No native, installation, novice, user, comparative or independent acceptance."
+current_change_note: "v0.9.1 F1-F4 and five advisories addressed in author successor after G4 REMEDIATE #1101 comment 7421669771; 80 fictional scenarios and 69 designed cases. Prior abstract model is limited self-consistency, not prose execution. Exact successor checks and independent adjudication pending; native/installation/user/comparative outcomes NOT_RUN."
 schema_version: 1
 skill_name: first-run-experience-validator
 display_name: "First-Run Experience Validator"
-skill_version: "0.9.0"
+skill_version: "0.9.1"
 source_id: local-skills
 source_repository: https://github.com/Knapp-Kevin/skillz
 source_path: skills/authored/first-run-experience-validator/SKILL.md
@@ -20,8 +20,8 @@ portability: high
 review_status: needs-re-review
 dependency_status: self-contained-no-runtime
 dependencies: "Standalone seven-file MIT package; original text, fictional adversarial cases, blank evidence ledger. No network, scripts, other Skillz packages, installer execution or account required for analysis."
-content_blob_sha: 9821ef708beea9bbba2448cf88b100e019d56031
-complete_package_tree_sha: f1d25aa58b8a854b61fec58bfbe419e1fb1c090b
+content_blob_sha: d9dee348a42a0b71f2bac050a88bd5b1bbb7eca9
+complete_package_tree_sha: 1fb9450c8c837f5eb4bb8656f1487ebcaade93b1
 import_eligibility: review-required
 source_rights: "Original independently authored MIT source package; no third-party skill text, real private user data or installer binaries imported."
-rationale: "v0.9.0 author mature freeze, independent G4 pending; 70 fictional scenarios, 61 designed cases; exact v0.4.3 four gates PASS, committed author model executed (2,560 abstract assignments, 0 disagreements, 14/14 model guards); all ten assessed static plans DESIGNED_NOT_RUN. Three legacy scenario clarifications and version/README delta; exact freeze checks pending. No native, installation, novice, user, comparative or independent acceptance."
+rationale: "v0.9.1 F1-F4 and five advisories addressed in author successor after G4 REMEDIATE #1101 comment 7421669771; 80 fictional scenarios and 69 designed cases. Prior abstract model is limited self-consistency, not prose execution. Exact successor checks and independent adjudication pending; native/installation/user/comparative outcomes NOT_RUN."

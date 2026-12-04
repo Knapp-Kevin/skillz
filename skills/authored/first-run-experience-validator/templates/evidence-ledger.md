@@ -8,7 +8,12 @@ as `UNKNOWN` / `NOT_RUN`; never infer a pass from an empty cell.
 | Journey ID and contract revision; mandatory/optional rationale; promise and first task | |
 | Attempt ID, predecessor receipt; first-attempt or retry-tolerant policy | |
 | Ordered attempt dispositions; controlling journey verdict and recovery rationale | |
-| Required evidence axes and criteria (all must be satisfied) | |
+| Nonwaivable first-run floor (fresh baseline, actor, exact identity, oracle) and additional required axes | |
+| Attempt slots consumed, prior actor exposure, novice eligibility and recovery actor | |
+| Every attempt's residual effects and required cleanup, evidence of no-effect exclusion | |
+| Independent acceptance role, separation, authority and exact receipt review | |
+| Optional risk STOP, evidence of isolation or shared/unknown impact | |
+| Re-scope authorization, original promise/verdict and disclosed failed scope | |
 | Required evidence class; actual evidence class and receipt | |
 | Public entry/distribution route and documented alternatives | |
 | Target persona and prior-experience assumptions | |

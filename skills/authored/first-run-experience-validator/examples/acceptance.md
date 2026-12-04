@@ -139,3 +139,22 @@ These are written adversarial inputs and expected source decisions, not executed
 
 All 62 prior scenarios retained. These are written source counterexamples,
 not native or user observations.
+
+## v0.9.1 independent-review counterexamples (F1–F5)
+
+| Case | Planted condition | Expected result |
+| --- | --- | --- |
+| FR-71 | Caller declares author-only evidence, exact output, owner and independent acceptance | Author observation retained; first-run HOLD; no eligibility |
+| FR-72 | Fresh baseline and actor established, oracle omitted by contract; launch only | HOLD, missing nonwaivable oracle; NOT_RUN if no execution |
+| FR-73 | Adequately observed required failure, bare contrary success claim | Failure retained; NO_GO, not conflict HOLD |
+| FR-74 | Two adequate current scoped observations genuinely contradict | Disputed criterion UNKNOWN/HOLD absent separate controlling failure |
+| FR-75 | First initiated attempt inadmissible; first-attempt-only; second passes | Slot consumed; original HOLD absent adequate failure, no recovery pass |
+| FR-76 | Same actor learned route in attempt one; novice promised on retry | No fresh novice claim; learned recovery separately; fresh qualified actor needed |
+| FR-77 | Last retry passes, earlier residual effects not accounted for | HOLD until required cleanup verified; observed required cleanup failure NO_GO |
+| FR-78 | Suspected optional unsafe path, isolation evidenced and mandatory passes | STOP optional, disclose exclusion; mandatory eligibility only with all other gates |
+| FR-79 | Suspected optional risk, impact on mandatory prerequisite unknown | STOP and EVIDENCE_HOLD; established shared unsafe path NO_GO |
+| FR-80 | Owner re-scopes failed mandatory path or evaluator self-accepts | New scope only by explicit owner decision, failed promise disclosed and shared gate preserved; self-acceptance HOLD |
+
+All 70 prior IDs retained. These are independently motivated source scenarios,
+not executed host trials. Nonwaivable floor is not a requirement for downstream
+receipts before recording an adequately observed required failure.

@@ -19,7 +19,11 @@ required evidence axes, actual evidence, first-value result, mandatory
 recovery/cleanup, execution disposition and controlling gap. Include optional
 exclusions explicitly. A single unsupported dimension never inherits
 coverage from another row. Keep failed historical attempts separate from
-the controlling current attempt. Do not count attempts as distinct promises.
+the controlling current attempt. Do not count attempts as distinct promises. Record consumed attempt slots,
+actor exposure, residual effects and cleanup across all attempts. Distinguish
+non-first-run observations from a full pass; report the mandatory floor and
+independent acceptance role/evidence. Report excluded optional risks and the
+evidence of isolation; disclose any authorized re-scope and original verdict.
 Report attempt and journey verdicts separately when documented recovery
 passes; aggregate the fixed journey contract, not the best attempt.
 
@@ -81,7 +85,7 @@ network/account/cost or privileged action beyond the approved path.
 | J-W | Exact artifact and fresh baseline W1 verified; public step W2 requests an unavailable prerequisite; observed install fails | NOT_RUN | Required cleanup unverified | FAIL_OBSERVED |
 | J-K | Optional walkthrough; no observations | NOT_RUN | NOT_RUN, outside scope | NOT_RUN, excluded |
 
-Overall: NO_GO for the two mandatory journeys at D1/A1. Keep Linux's
+Overall: aggregate NO_GO at D1/A1 due to the mandatory Windows failure. Keep Linux's
 bounded success. No claim of novice effectiveness, general platform coverage
 or release approval. The Windows failure is at its prerequisite boundary,
 not proof of a packaging defect. Hypotheses: missing documented dependency

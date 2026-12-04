@@ -18,6 +18,18 @@ novice, fresh baseline and real user outcome are independent requirements
 when specified; labels do not form a numeric ladder. Required evidence is
 a conjunction of the declared axes, not the highest available label.
 
+**Nonwaivable first-run floor.** Every full first-run pass requires adequate
+receipts for a fresh supported baseline, identified actor/role and relevant
+prior experience, exact public path and artifact/installed identity, and an
+observed predeclared meaningful first-value oracle. Required steps and any
+applicable recovery/cleanup must be established. An omitted oracle or floor
+axis makes the contract incomplete: HOLD for claimed execution, NOT_RUN if
+none; author-only or desk evidence remains explicitly non-first-run. Promised
+novice/user axes are additional, never replacements. This floor governs
+PASS_BOUNDED and aggregate eligibility even when the caller declares less.
+A failed required boundary can still be established before downstream
+receipts exist; the floor is for a full pass, not denial of a scoped failure.
+
 A receipt binds local receipt ID, journey/contract revision, attempt ID,
 applicable step, actor/environment, evidence location, observed facts, time
 or unknown time, authority and relevant identity. Minimize private evidence.
@@ -32,9 +44,13 @@ exclusion consistent with the fixed contract).
 
 A claimed pass or failure is UNKNOWN until corroborated at the needed level.
 Conflicting receipts for the same criterion and attempt
-are UNKNOWN until resolved, unless a separate established mandatory failure
-or unsafe path independently determines NO_GO. Do not average conflicting
-evidence or choose the newest assertion without resolving the conflict.
+are UNKNOWN until resolved **only when both are adequate, current and scoped
+for that criterion**. A bare, stale or inadmissible contrary claim cannot
+neutralize an adequately observed failure (or success); retain it separately
+as unverified. A genuinely conflicting adequate observation holds the disputed
+criterion, unless a separate established mandatory failure or unsafe path
+independently determines NO_GO. Do not average evidence or choose the newest
+assertion without resolving the conflict.
 
 ## 2. Determine each attempt and journey
 
@@ -44,7 +60,10 @@ No authority means no execution, not a fabricated product failure.
 
 Apply the decision table in order, recording all reasons. Classify the
 attempt first, then evaluate the journey under its fixed contract. A required criterion
-includes the first-value oracle and recovery/cleanup when predeclared.
+includes the nonwaivable first-run floor and applicable recovery/cleanup.
+Cleanup required by actual attempt effects, safety or the promise cannot be
+omitted by an incomplete declaration; a documented no-effect/no-cleanup case
+may be NOT_APPLICABLE with evidence.
 A failure of an optional feature is a
 separate finding unless it invalidates a required criterion.
 
@@ -53,7 +72,7 @@ separate finding unless it invalidates a required criterion.
 | Required step or oracle actually failed under adequate scoped observation | FAIL_OBSERVED; preserve failure; downstream unattempted steps NOT_RUN |
 | No execution and no evidence purporting to establish execution | NOT_RUN; retain desk findings and required next evidence |
 | No observed required failure, but a required criterion cannot be substantiated | HOLD_INCOMPLETE; preserve supported observations |
-| Every required criterion satisfied at predeclared grade/axes | PASS_BOUNDED; exact journey and attempt only |
+| Nonwaivable first-run floor and every additional required criterion satisfied at predeclared grade/axes | PASS_BOUNDED; exact journey and attempt only |
 
 Resolve the apparent overlap in these rows before classification: a failed
 criterion counts only when its observation is adequate for that precise
@@ -98,12 +117,28 @@ cleanup evidence is HOLD instead. Explicitly out-of-scope cleanup remains
 NOT_RUN with known remaining effects, not an observed cleanup pass.
 Required criteria cannot be relabeled NOT_APPLICABLE after failure. An
 exclusion requires the fixed contract or an explicitly new decision scope;
-never rewrite the historical verdict.
+never rewrite the historical verdict. Post-failure mandatory-to-optional
+re-designation needs explicit owner authorization for a new decision target,
+with the known failed promise disclosed and original NO_GO retained; it cannot
+remove a shared mandatory prerequisite or safety obligation. Do not describe
+the original scope as eligible.
 
 Preserve every attempt. A documented predeclared retry-tolerant journey may
 pass when all mandatory conditions, retry limits and final outcome match
 its contract. If first-attempt success was required, a successful
-retry cannot satisfy it. An unexpected rescue, undocumented dependency,
+retry cannot satisfy it. Any initiated attempt, including inadmissible setup,
+consumes its slot; a pre-execution desk check or STOP with no attempted path
+does not. Unknown attempt history prevents a pass. First-attempt-only with
+an inadmissible first attempt is HOLD, not FAIL_OBSERVED absent adequate
+failure; a later pass cannot cure that original contract. Only a distinct
+authorized fresh contract may be tested. A previously exposed actor is not a
+fresh novice for that route; learned recovery may be reported separately.
+For a promised novice retry, require a fresh qualified actor and baseline
+for the novice axis; do not call coached/learned recovery novice success.
+Track effects of every initiated attempt; required cleanup of residual effects
+must be verified even when the last attempt passes. Unknown applicability or
+cleanup is HOLD; adequate required cleanup failure remains FAIL_OBSERVED.
+An unexpected rescue, undocumented dependency,
 changed command or oracle changes the path; bind a distinct contract and
 rerun the whole affected journey in a fresh supported state. Do not turn
 the original failure into a pass. Retry tolerance applies only to explicitly
@@ -137,6 +172,12 @@ when their promises differ.
 Do not confuse permission to perform the trial with authority to approve
 its release. Independent acceptance and owner authority are separate
 aggregate requirements; they do not turn an incomplete journey into a pass.
+Independent acceptance means an authorized reviewer who did not author,
+operate or self-certify the evaluated attempt, reviews exact controlling
+contract/receipts and disposition in a separate context, records role,
+conflicts/limits and acceptance; a different account alone is insufficient.
+If separation, access, evidence or acceptance authority is unestablished,
+HOLD. This is distinct from owner approval and from skill-package G4.
 
 ## 3. Aggregate only the declared scope
 
@@ -156,7 +197,12 @@ For the controlling revisions/attempts, apply:
    acceptance and proper owner authority. Optional routes explicitly
    excluded or separately reported. An optional unsafe path must be stopped
    and recorded even when excluded; it blocks mandatory eligibility if it
-   affects a shared mandatory prerequisite or safety criterion. Eligibility
+   affects a shared mandatory prerequisite or safety criterion. Suspected
+   optional risk also stops that route. Exclusion is permitted only with
+   explicit optional status and evidenced isolation from mandatory promises,
+   effects and prerequisites; unknown impact or suspected mandatory/shared
+   risk is EVIDENCE_HOLD, established mandatory/shared unsafe path NO_GO.
+   Eligibility
    is not approval or release.
 
 A new controlling revision can supersede a prior failure for a new decision

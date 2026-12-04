@@ -10,7 +10,7 @@ Start with [SKILL.md](SKILL.md). Copy the full directory into an
 authorized skill host. Use [templates/evidence-ledger.md](templates/evidence-ledger.md)
 to record one journey per persona/platform, and
 [examples/acceptance.md](examples/acceptance.md) to challenge false
-claims with 70 entirely fictional cases. No script, runtime, network,
+claims with 80 entirely fictional cases. No script, runtime, network,
 GitHub account, external verifier, sibling skill or project checkout
 is required for the method itself.
 
@@ -19,7 +19,7 @@ recruitment. A real clean-host run is only a valid observation if a
 separately authorized capable host actually conducts it and records
 the exact environment and first-task proof. This package contains
 **no observed consumer-host validation** or claimed installation
-success. The v0.9.0 author release candidate includes a [decision and receipt contract](references/decision-contract.md)
+success. The v0.9.1 remediation candidate includes a [decision and receipt contract](references/decision-contract.md)
 for mixed evidence, contradictory claims, retry policy and mandatory failure
 precedence, with twelve worked fictional adjudications. Source scenarios
 remain designed, not observed host or customer results.
@@ -30,4 +30,4 @@ The v0.4.1 hardening distinguishes a corroborated public-route failure before ar
 
 Attempt, journey and aggregate decisions remain distinct even when a documented recovery satisfies the original contract. The internal finite decision-model challenge is development evidence, not a consuming-host trial.
 
-Stable portable-reference qualification remains pending independent review of this exact candidate.
+v0.9.0 received independent-context REMEDIATE. This successor addresses F1–F4 and advisories; fresh author checks and independent adjudication remain required. The earlier model is a limited abstract self-consistency check, not an oracle for prose or behavior.
