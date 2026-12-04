@@ -32,7 +32,7 @@ jobs:
   public-readback:
     if: ${{ !github.event.pull_request.draft }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 4
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -99,6 +99,16 @@ jobs:
           python3 -B scripts/build-authored-downloads.py --output "$dest/expected"
           repo=https://github.com/Knapp-Kevin/skillz/releases
           tag=authored-fdfbbe3a45a9acdfb21c5d0918671356e552aa96
+          # Publication and latest promotion may still be completing. Require actual matching bytes.
+          matched=false
+          for attempt in $(seq 1 18); do
+            if curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --connect-timeout 5 --max-time 10 --output "$dest/actual" "$repo/latest/download/authored-download-manifest.json" && cmp -s "$dest/expected/authored-download-manifest.json" "$dest/actual"; then
+              matched=true
+              break
+            fi
+            sleep 10
+          done
+          test "$matched" = true || { echo 'Exact canonical latest manifest not available'; exit 1; }
           for asset in authored-download-manifest.json mcp-tool-surface-auditor.zip mcp-tool-surface-auditor-claude.zip mcp-tool-surface-auditor-gemini.zip mcp-tool-surface-auditor-m365.zip; do
             for route in "download/$tag" latest/download; do
               curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --connect-timeout 10 --max-time 30 --output "$dest/actual" "$repo/$route/$asset"
