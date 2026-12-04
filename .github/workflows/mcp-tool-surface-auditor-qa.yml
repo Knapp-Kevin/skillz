@@ -31,3 +31,68 @@ jobs:
         run: |
           set -euo pipefail
           python3 -B -m unittest discover -s skills/authored/mcp-tool-surface-auditor/tests -p 'test_*.py' -v
+
+  mutation-challenge:
+    if: ${{ !github.event.pull_request.draft }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 7adb7aba5331249b375457b4c62e20e07592b9c0
+          persist-credentials: false
+      - name: Challenge exact candidate on disposable scratch copies
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -B - <<'PY'
+          from pathlib import Path
+          import ast, shutil, subprocess, sys, tempfile
+          package = Path("skills/authored/mcp-tool-surface-auditor")
+          source = (package / "scripts/audit.py").read_text(encoding="utf-8")
+          mutants = [
+              ("compare-unknown-schema", "if left[name] is not None and right[name] is not None and left[name] != right[name]:", "if left[name] != right[name]:"),
+              ("ignore-schema-gap", '"INCONCLUSIVE" if schema_gap else "OBSERVED_PARITY")', '"OBSERVED_PARITY")'),
+              ("ignore-future", "if when > as_of:", "if False:"),
+              ("ignore-age", "elif (as_of - when).total_seconds() > age:", "elif False:"),
+              ("age-exclusive", "(as_of - when).total_seconds() > age", "(as_of - when).total_seconds() >= age"),
+              ("ignore-surface", 'if surface != scope["surface_tag"]:', "if False:"),
+              ("ignore-observer", 'if observer != scope["observers"][stage]:', "if False:"),
+              ("ignore-page-after-stage", "if page_time > when:", "if False:"),
+              ("ignore-page-order", "if previous is not None and page_time < previous:", "if False:"),
+              ("ignore-scope-freshness-gate", "    reasons.extend(scope_reasons)\n    reasons.extend(freshness_reasons)", "    pass"),
+              ("false-scope-authentication", '"scope_binding_authenticated": False', '"scope_binding_authenticated": True'),
+              ("false-time-authentication", '"capture_time_authenticated": False', '"capture_time_authenticated": True'),
+              ("false-diagnostic-authority", '"next_checks_authorize_actions": False', '"next_checks_authorize_actions": True'),
+              ("drop-diagnostic-basis", '"basis": sorted(basis)', '"basis": []'),
+          ]
+          with tempfile.TemporaryDirectory() as td:
+              root = Path(td) / "package"
+              shutil.copytree(package, root)
+              script = root / "scripts/audit.py"
+              def suite():
+                  return subprocess.run([sys.executable, "-B", "-m", "unittest", "discover",
+                                         "-s", str(root / "tests"), "-p", "test_*.py", "-v"],
+                                        capture_output=True, text=True, timeout=30)
+              baseline = suite()
+              assert baseline.returncode == 0, baseline.stderr
+              assert "Ran 89 tests" in baseline.stderr, baseline.stderr
+              print("Baseline: 89 tests PASS", flush=True)
+              survivors = []
+              for label, old, new in mutants:
+                  assert source.count(old) == 1, f"Mutation anchor drift: {label}"
+                  changed = source.replace(old, new, 1)
+                  ast.parse(changed)
+                  script.write_text(changed, encoding="utf-8")
+                  run = suite()
+                  failures = [x for x in run.stderr.splitlines() if x.startswith(("FAIL: ", "ERROR: "))]
+                  assert "Ran 89 tests" in run.stderr, f"Invalid mutation execution: {label}\n{run.stderr}"
+                  if run.returncode and failures:
+                      print(f"KILLED {label}: {failures[0]}", flush=True)
+                  else:
+                      survivors.append(label)
+                      print(f"SURVIVED {label}", flush=True)
+              script.write_text(source, encoding="utf-8")
+              print(f"Mutation result: {len(mutants)-len(survivors)}/{len(mutants)} killed; survivors={survivors}", flush=True)
+              assert not survivors, survivors
+          PY
