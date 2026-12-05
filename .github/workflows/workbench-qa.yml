@@ -28,3 +28,71 @@ jobs:
           node docs/workbench/test.js
           node --check scripts/qa/test-workbench-browser.cjs
           node scripts/qa/test-workbench-browser.cjs
+
+  public-communication-readback:
+    if: ${{ !github.event.pull_request.draft }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: c252ad4d778b50ae2a9bef09c479b99ca94929a8
+          persist-credentials: false
+      - name: Verify anonymous communication assessment release routes
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib, json, pathlib, subprocess, tempfile, zipfile
+          root = pathlib.Path.cwd()
+          sha = "c252ad4d778b50ae2a9bef09c479b99ca94929a8"
+          slug = "communication-style-assessment"
+          tree = "374798a9aca4a06056c49946a8ed68e45880cb12"
+          blob = "01dfc477b4192de260a025cb56ef247e866a1b7b"
+          host = "https://github.com/Knapp-Kevin/skillz/releases/"
+          built=pathlib.Path(tempfile.mkdtemp(prefix="communication-local-build-"))/"new-output"
+          subprocess.run(["python3","-B","scripts/build-authored-downloads.py","--output",str(built)],check=True)
+          names=["authored-download-manifest.json"]+sorted(p.name for p in built.glob(slug+"*.zip"))
+          assert slug+".zip" in names and len(names)>1
+          expected={name:(len((built/name).read_bytes()),hashlib.sha256((built/name).read_bytes()).hexdigest()) for name in names}
+          print("LOCAL_SOURCE_BUILD_DIGESTS",expected,flush=True)
+          def fetch(url,out):
+              subprocess.run(["curl","--fail","--silent","--show-error","--location","--proto","=https","--proto-redir","=https","--connect-timeout","10","--max-time","30","--retry","2","--output",str(out),url],check=True)
+              return out.read_bytes()
+          def digest(data): return hashlib.sha256(data).hexdigest()
+          with tempfile.TemporaryDirectory() as tmp:
+              d=pathlib.Path(tmp)
+              import time
+              for attempt in range(12):
+                  try:
+                      data=fetch(host+"latest/download/authored-download-manifest.json",d/"manifest-probe.json")
+                      if digest(data)==expected["authored-download-manifest.json"][1]: break
+                  except subprocess.CalledProcessError: pass
+                  if attempt==11: raise AssertionError("Latest release not ready for exact source")
+                  time.sleep(10)
+              for route in ("download/authored-"+sha+"/","latest/download/"):
+                  for name,(size,hash_) in expected.items():
+                      data=fetch(host+route+name,d/name)
+                      assert (len(data),digest(data))==(size,hash_), (route,name,len(data),digest(data))
+                      print("PUBLIC_BYTES_OK",route+name,len(data),hash_,flush=True)
+              manifest=json.loads((d/"authored-download-manifest.json").read_bytes())
+              assert manifest["source_commit"]==sha
+              rows=[r for r in manifest["skills"] if r["id"]==slug]
+              assert len(rows)==1
+              row=rows[0]
+              assert (row["package_tree_sha"],row["skill_blob_sha"],row["license"])==(tree,blob,"MIT")
+              assert row["canonical"]=={"asset":slug+".zip","sha256":expected[slug+".zip"][1]}
+              hosts=row["hosts"]
+              assert {h for h,x in hosts.items() if x["status"]=="HOLD"}=={"chatgpt","openclaude-other"},hosts
+              ready=[x for x in hosts.values() if x["status"]=="PACKAGE_READY"]
+              assert len(ready)==10
+              assert all(x["asset"] in expected and x["sha256"]==expected[x["asset"]][1] and x["behavior"]=="NOT_TESTED" for x in ready)
+              assert all(not hosts[h]["asset"] and not hosts[h]["sha256"] for h in ("chatgpt","openclaude-other"))
+              folder=root/"skills/authored"/slug
+              files={p.relative_to(folder).as_posix():p.read_bytes() for p in folder.rglob("*") if p.is_file()}
+              with zipfile.ZipFile(d/(slug+".zip")) as z:
+                  assert len(z.namelist())==6 and z.testzip() is None
+                  assert {n:z.read(n) for n in z.namelist()}=={slug+"/"+n:b for n,b in files.items()}
+              print("MANIFEST_AND_CANONICAL_MEMBERS_OK",tree,blob,"10 ready; 2 held; 6 exact members",flush=True)
+
+          PY
