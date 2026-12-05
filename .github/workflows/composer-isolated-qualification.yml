@@ -1,4 +1,4 @@
-name: Composer isolated packaging and author trial (temporary)
+name: Composer frozen candidate and public dependency delivery readback (temporary)
 on:
   push:
     branches: [qual/composer-1132-20261205]
@@ -8,7 +8,7 @@ permissions:
 jobs:
   qualify-and-package:
     runs-on: ubuntu-24.04
-    timeout-minutes: 4
+    timeout-minutes: 6
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -19,13 +19,13 @@ jobs:
         run: |
           set -euo pipefail
           cp .github/qualification/composer-author-package.py "$RUNNER_TEMP/composer-author-package.py"
-          git fetch --no-tags --depth=1 origin 4b490aa88ed9a588614ca0fc52900b56fc196569
-          git checkout --detach 4b490aa88ed9a588614ca0fc52900b56fc196569
+          git fetch --no-tags --depth=1 origin fdc840a15c57072a5e4fe202bf6b7370d7d840c1
+          git checkout --detach fdc840a15c57072a5e4fe202bf6b7370d7d840c1
           python3 -B "$RUNNER_TEMP/composer-author-package.py"
       - name: Retain verified candidate archives and synthetic receipt
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: composer-0.3.3-verified-CANDIDATE
+          name: composer-0.9.0-verified-CANDIDATE
           path: ${{ runner.temp }}/composer-candidate/
           if-no-files-found: error
           retention-days: 7

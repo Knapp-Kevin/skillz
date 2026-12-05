@@ -10,8 +10,8 @@ OUT.mkdir(exist_ok=False)
 def git(*args): return subprocess.check_output(["git",*args])
 def sha(data): return hashlib.sha256(data).hexdigest()
 def blob(data): return hashlib.sha1(b"blob "+str(len(data)).encode()+b"\0"+data,usedforsecurity=False).hexdigest()
-assert git("rev-parse","HEAD").decode().strip()=="4b490aa88ed9a588614ca0fc52900b56fc196569"
-assert git("rev-parse","HEAD:"+P.relative_to(ROOT).as_posix()).decode().strip()=="2a50be6fc282f58290d00f33595d6d06a2a2a3f8"
+assert git("rev-parse","HEAD").decode().strip()=="fdc840a15c57072a5e4fe202bf6b7370d7d840c1"
+assert git("rev-parse","HEAD:"+P.relative_to(ROOT).as_posix()).decode().strip()=="68ef7f0311a29488292264156974740e1ecd08ff"
 manifest=json.loads((P/"pack.json").read_text())
 source={n:(P/n).read_bytes() for n in manifest["files"]}
 assert set(source)=={p.relative_to(P).as_posix() for p in P.rglob("*") if p.is_file()}
@@ -43,7 +43,7 @@ def verify_archive(path,wrapped,license_alias,host):
             assert check["validate"](d,check["load"](d))["status"]=="PACK_STRUCTURE_VALID_NOT_EXECUTED"
     artifacts.append({"asset":path.name,"sha256":sha(path.read_bytes()),"bytes":path.stat().st_size,"members":43,"host":host,"canonical_license_alias":license_alias})
     print("PASS: 43/43 archived member bytes, CRC, canonical inventory closure:",path.name)
-canonical=OUT/(SLUG+"-0.3.3-CANDIDATE.zip")
+canonical=OUT/(SLUG+"-0.9.0-CANDIDATE.zip")
 with zipfile.ZipFile(canonical,"x",compression=zipfile.ZIP_DEFLATED) as z:
     for name,data in sorted(source.items()):
         info=zipfile.ZipInfo(SLUG+"/"+name,date_time=(1980,1,1,0,0,0))
@@ -51,7 +51,7 @@ with zipfile.ZipFile(canonical,"x",compression=zipfile.ZIP_DEFLATED) as z:
         z.writestr(info,data,compress_type=zipfile.ZIP_DEFLATED)
 verify_archive(canonical,True,False,"canonical")
 for host,suffix in [("claude-apps","claude"),("gemini-apps","gemini"),("m365-copilot-chat","m365")]:
-    path=OUT/(SLUG+"-0.3.3-CANDIDATE-"+suffix+".zip")
+    path=OUT/(SLUG+"-0.9.0-CANDIDATE-"+suffix+".zip")
     h["write_zip"](P,host,str(path),reports[host])
     verify_archive(path,bool(h["HOSTS"][host].get("folder_wrapped")),"extensions" in h["HOSTS"][host],host)
 for host in ("github-copilot","claude-code","openai-codex","gemini-cli","hermes-agent","m365-agents-toolkit"):
@@ -105,7 +105,7 @@ assert v2["ids"]==["C1","T1"] and "unsolicited check-ins" not in v2["text"]
 assert floor in v2["text"] and "material prerequisites" in v2["text"]
 assert projection(active,{},"trial-r3")["text"] is None
 report="""# Fictional author walkthrough (not a real assessment or independent/native trial)
-Source: 4b490aa88ed9a588614ca0fc52900b56fc196569; Composer 0.3.3, candidate only. All inputs and approvals below are stipulated fictional data. No real person's profile, no installation.
+Source: fdc840a15c57072a5e4fe202bf6b7370d7d840c1; Composer 0.9.0, candidate only. All inputs and approvals below are stipulated fictional data. No real person's profile, no installation.
 ## Intake
 Six outputs selected; four modules consented in one routine-work context; 36 substantive item cap; no optional lenses, no import, no persistent profile. Routing and approval separate. Allocation: 4 communication, 3 technical, 20 Mini-IPIP, 6 motivation core, 1 support. 34 presented, 2 unused. A proposed 20-item batch with only 12 remaining is held, not administered.
 ## Communication report
@@ -124,5 +124,54 @@ Compatible contextual preferences: lead with a concise recommendation in routine
 report+=v1["text"]+"\n\n## Revision and withdrawal challenge\nA fictional correction to personality item 6 updates its report only; C1/T1/M1 have independent direct bases and remain. Then fictional withdrawal of motivation source revokes its report/guide contributions and M1; r1 becomes stale, not remotely deleted. Replacement r2 retains C1/T1 and floor:\n\n"+v2["text"]+"\n\nReport-only route: no clause approvals => no personalized prompt. Stop/withdrawal never revives on generic continue. These are author-emulated transitions, not an observed independent agent or production result.\n"
 (OUT/"FICTIONAL-author-journey.md").write_text(report,encoding="utf-8")
 print("PASS: bounded author projection reference fixture, 34/36 items, approved-only and withdrawal cases; actual native behavior NOT_TESTED")
-(OUT/"CANDIDATE-manifest.json").write_text(json.dumps({"status":"AUTHOR_CANDIDATE_NOT_ADMITTED_NOT_PUBLISHED","version":"0.3.3","source_commit":"4b490aa88ed9a588614ca0fc52900b56fc196569","package_tree":"2a50be6fc282f58290d00f33595d6d06a2a2a3f8","entrypoint_blob":blob(source["SKILL.md"]),"files":43,"dependency_pins":35,"host_static_admission":admission,"unassessed_hosts":h["unassessed_host_statuses"](),"assets":artifacts,"behavior":"AUTHOR_EMULATION_ONLY","independent_acceptance":"NOT_RUN","dependency_admission":"HOLD"},indent=2)+"\n")
+(OUT/"CANDIDATE-manifest.json").write_text(json.dumps({"status":"AUTHOR_CANDIDATE_NOT_ADMITTED_NOT_PUBLISHED","version":"0.9.0","source_commit":"fdc840a15c57072a5e4fe202bf6b7370d7d840c1","package_tree":"68ef7f0311a29488292264156974740e1ecd08ff","entrypoint_blob":blob(source["SKILL.md"]),"files":43,"dependency_pins":35,"host_static_admission":admission,"unassessed_hosts":h["unassessed_host_statuses"](),"assets":artifacts,"behavior":"AUTHOR_EMULATION_ONLY","independent_acceptance":"NOT_RUN","dependency_admission":"CANONICAL_ADMITTED; public route verification separately recorded"},indent=2)+"\n")
 print(json.dumps(artifacts,indent=2))
+
+# Public G7 readback: anonymous pinned and latest routes, actual bytes, no credentials.
+import urllib.request
+tag="authored-9e5fe1a45ef7d921339c47cbb54e01db85203e00"
+prefix="https://github.com/Knapp-Kevin/skillz/releases/"
+def remote(url):
+    req=urllib.request.Request(url,headers={"User-Agent":"Skillz-qualification-public-readback","Accept":"application/octet-stream"})
+    with urllib.request.urlopen(req,timeout=25) as res:
+        assert res.status==200
+        data=res.read(8*1024*1024+1)
+        assert len(data)<=8*1024*1024
+        return data
+def both(name):
+    a=remote(prefix+"download/"+tag+"/"+name)
+    b=remote(prefix+"latest/download/"+name)
+    assert a==b,name
+    return a
+mraw=both("authored-download-manifest.json")
+m=json.loads(mraw)
+assert m["source_commit"]=="9e5fe1a45ef7d921339c47cbb54e01db85203e00"
+count=2
+expected={
+"communication-style-assessment":("12629b8da81d601c8c95b4c9e8ae72b29be071e4","c4f23f742f5416e546d4d52803975d5780b8b1d1",6),
+"personality-assessment":("0b9e2685daa650be72971fbc03dcf7dc94ae663f","61989af76e70c24a2335c99357a75cf5c23135a5",8),
+"motivation-focus-assessment":("718ba89556395b75a497051ca37d9d07e10451a7","32c93f229706534ca9c5d11a487f8a598de2c1a6",9)}
+import io
+for slug,(tree,entry,files) in expected.items():
+    row=next(x for x in m["skills"] if x["id"]==slug)
+    assert row["package_tree_sha"]==tree and row["skill_blob_sha"]==entry
+    assert sum(v["status"]=="PACKAGE_READY" for v in row["hosts"].values())==10
+    assert sum(v["status"]=="HOLD" for v in row["hosts"].values())==2
+    assets={row["canonical"]["asset"]:row["canonical"]["sha256"]}
+    for v in row["hosts"].values():
+        if v["status"]=="PACKAGE_READY":
+            assert not v["asset"] in assets or assets[v["asset"]]==v["sha256"]
+            assets[v["asset"]]=v["sha256"]
+    for name,digest in assets.items():
+        data=both(name)
+        assert sha(data)==digest,(slug,name)
+        count+=2
+        if name==row["canonical"]["asset"]:
+            canonical_folder=ROOT/"skills"/"authored"/slug
+            local={slug+"/"+p.relative_to(canonical_folder).as_posix():p.read_bytes() for p in canonical_folder.rglob("*") if p.is_file()}
+            with zipfile.ZipFile(io.BytesIO(data)) as z:
+                assert len(local)==files and len(z.namelist())==files and set(z.namelist())==set(local)
+                assert z.testzip() is None and all(z.read(n)==v for n,v in local.items())
+        print("PASS: anonymous pinned/latest byte and SHA-256 readback",name,digest)
+print("PASS: public route checks",count,"canonical members",sum(v[2] for v in expected.values()))
+(OUT/"DEPENDENCY-PUBLIC-READBACK.json").write_text(json.dumps({"source_commit":"9e5fe1a45ef7d921339c47cbb54e01db85203e00","public_pinned_latest_checks":count,"canonical_members":23,"manifest_sha256":sha(mraw),"status":"PASS"},indent=2)+"\n")
