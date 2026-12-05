@@ -171,7 +171,13 @@
         "local-skills/source-debt-triage",
         "local-skills/agent-workspace-footprint-assessor",
         "local-skills/repository-delivery-assessor",
-        "local-skills/ci-guard"
+        "local-skills/ci-guard",
+        "local-skills/recursive-refinement-trace",
+        "local-skills/evidence-driven-refinement-loop",
+        "local-skills/pr-integration-surgeon",
+        "local-skills/release-evidence-reconciler",
+        "local-skills/first-run-experience-validator",
+        "local-skills/offline-hyperv-qual-vm"
       ],
       "qualified_essential_outcome_count": null,
       "qualification_status": "not-established-from-navigation-links",
@@ -386,7 +392,10 @@
       "governed_review_links": [
         "google-agents-cli/google-agents-cli-eval",
         "local-skills/agent-failure-boundary-analysis",
-        "local-skills/skill-trial-evidence-auditor"
+        "local-skills/skill-trial-evidence-auditor",
+        "local-skills/recursive-refinement-trace",
+        "local-skills/evidence-driven-refinement-loop",
+        "local-skills/technical-competency-calibration"
       ],
       "qualified_essential_outcome_count": null,
       "qualification_status": "not-established-from-navigation-links",
@@ -476,7 +485,11 @@
       "existing_capability_statements": [],
       "governed_review_links": [
         "local-skills/repository-delivery-assessor",
-        "local-skills/ci-guard"
+        "local-skills/ci-guard",
+        "local-skills/pr-integration-surgeon",
+        "local-skills/release-evidence-reconciler",
+        "local-skills/first-run-experience-validator",
+        "local-skills/offline-hyperv-qual-vm"
       ],
       "qualified_essential_outcome_count": null,
       "qualification_status": "not-established-from-navigation-links",
@@ -605,7 +618,8 @@
         "Review MCP tool provenance, data flows, dependencies, and trust boundaries"
       ],
       "governed_review_links": [
-        "local-skills/connector-capability-risk-review"
+        "local-skills/connector-capability-risk-review",
+        "local-skills/release-evidence-reconciler"
       ],
       "qualified_essential_outcome_count": null,
       "qualification_status": "not-established-from-navigation-links",
@@ -862,7 +876,8 @@
       ],
       "governed_review_links": [
         "local-skills/decision-record-steward",
-        "local-skills/decision-tradeoff-workbench"
+        "local-skills/decision-tradeoff-workbench",
+        "local-skills/effort-allocation-navigator"
       ],
       "qualified_essential_outcome_count": null,
       "qualification_status": "not-established-from-navigation-links",
@@ -2358,7 +2373,8 @@
       ],
       "governed_review_links": [
         "local-skills/personal-operations-control-board",
-        "local-skills/learning-evidence-progression"
+        "local-skills/learning-evidence-progression",
+        "local-skills/effort-allocation-navigator"
       ],
       "qualified_essential_outcome_count": null,
       "qualification_status": "not-established-from-navigation-links",
@@ -2382,7 +2398,8 @@
         "Triage incoming tasks and coordinate approved task pointers"
       ],
       "governed_review_links": [
-        "local-skills/personal-operations-control-board"
+        "local-skills/personal-operations-control-board",
+        "local-skills/effort-allocation-navigator"
       ],
       "qualified_essential_outcome_count": null,
       "qualification_status": "not-established-from-navigation-links",
@@ -2942,7 +2959,8 @@
       ],
       "governed_review_links": [
         "david-ondrej-skills/teach",
-        "mattpocock-skills/teach"
+        "mattpocock-skills/teach",
+        "local-skills/technical-competency-calibration"
       ],
       "qualified_essential_outcome_count": null,
       "qualification_status": "not-established-from-navigation-links",
@@ -2955,7 +2973,8 @@
       "essential_outcomes": [],
       "existing_capability_statements": [],
       "governed_review_links": [
-        "local-skills/learning-evidence-progression"
+        "local-skills/learning-evidence-progression",
+        "local-skills/technical-competency-calibration"
       ],
       "qualified_essential_outcome_count": null,
       "qualification_status": "not-established-from-navigation-links",
@@ -3292,7 +3311,8 @@
       "essential_outcomes": [],
       "existing_capability_statements": [],
       "governed_review_links": [
-        "local-skills/statement-variance-reviewer"
+        "local-skills/statement-variance-reviewer",
+        "local-skills/accounting-finance"
       ],
       "qualified_essential_outcome_count": null,
       "qualification_status": "not-established-from-navigation-links",
@@ -3312,7 +3332,8 @@
       ],
       "governed_review_links": [
         "local-skills/healthcare-contract-forensics",
-        "local-skills/statement-variance-reviewer"
+        "local-skills/statement-variance-reviewer",
+        "local-skills/accounting-finance"
       ],
       "qualified_essential_outcome_count": null,
       "qualification_status": "not-established-from-navigation-links",
@@ -3333,7 +3354,8 @@
         "Explain statement changes and financial context without investment or tax advice"
       ],
       "governed_review_links": [
-        "local-skills/statement-variance-reviewer"
+        "local-skills/statement-variance-reviewer",
+        "local-skills/accounting-finance"
       ],
       "qualified_essential_outcome_count": null,
       "qualification_status": "not-established-from-navigation-links",
@@ -3601,5 +3623,80 @@
       "law/regulatory-analysis"
     ],
     "evidence": "registry/capability-directory.json#capability_navigation_reconciliation_20261205_part3"
+  },
+  "authored_route_record_reconciliation_20261205": {
+    "date": "2026-12-05",
+    "parent": "31fbc5310a0f5f962b85c5ee1c062a3df5ab7ba3",
+    "scope": "Nine absent records restored from existing canonical indexed routes and exact verification companions. Navigation only; no new review, grade promotion, behavioral or reuse approval.",
+    "records": [
+      {
+        "id": "local-skills/recursive-refinement-trace",
+        "paths": [
+          "software-engineering/maintenance",
+          "agent-mcp-development/evaluation"
+        ]
+      },
+      {
+        "id": "local-skills/evidence-driven-refinement-loop",
+        "paths": [
+          "software-engineering/maintenance",
+          "agent-mcp-development/evaluation"
+        ]
+      },
+      {
+        "id": "local-skills/pr-integration-surgeon",
+        "paths": [
+          "software-engineering/maintenance",
+          "cloud-devops/ci-cd"
+        ]
+      },
+      {
+        "id": "local-skills/release-evidence-reconciler",
+        "paths": [
+          "software-engineering/maintenance",
+          "security/supply-chain",
+          "cloud-devops/ci-cd"
+        ]
+      },
+      {
+        "id": "local-skills/first-run-experience-validator",
+        "paths": [
+          "software-engineering/maintenance",
+          "cloud-devops/ci-cd"
+        ]
+      },
+      {
+        "id": "local-skills/offline-hyperv-qual-vm",
+        "paths": [
+          "software-engineering/maintenance",
+          "cloud-devops/ci-cd"
+        ]
+      },
+      {
+        "id": "local-skills/effort-allocation-navigator",
+        "paths": [
+          "time-productivity/task-systems",
+          "time-productivity/personal-planning",
+          "planning/decision-frameworks"
+        ]
+      },
+      {
+        "id": "local-skills/accounting-finance",
+        "paths": [
+          "finance/reporting",
+          "finance/budgeting",
+          "finance/financial-literacy"
+        ]
+      },
+      {
+        "id": "local-skills/technical-competency-calibration",
+        "paths": [
+          "agent-mcp-development/evaluation",
+          "education/assessment",
+          "education/tutoring"
+        ]
+      }
+    ],
+    "qualification": "unchanged"
   }
 }

@@ -16,7 +16,7 @@
     {
       "domain": "software-engineering",
       "display_name": "Software engineering",
-      "linked_reviewed_examples": 17,
+      "linked_reviewed_examples": 23,
       "subdomains_with_linked_examples": 6,
       "name_only_candidate_count": 28,
       "evidence_preview": [
@@ -1198,7 +1198,7 @@
     {
       "domain": "agent-mcp-development",
       "display_name": "Agent / MCP development",
-      "linked_reviewed_examples": 9,
+      "linked_reviewed_examples": 12,
       "subdomains_with_linked_examples": 6,
       "name_only_candidate_count": 17,
       "evidence_preview": [
@@ -1517,7 +1517,7 @@
     {
       "domain": "cloud-devops",
       "display_name": "Cloud / DevOps",
-      "linked_reviewed_examples": 4,
+      "linked_reviewed_examples": 8,
       "subdomains_with_linked_examples": 3,
       "name_only_candidate_count": 28,
       "evidence_preview": [
@@ -2069,7 +2069,7 @@
     {
       "domain": "security",
       "display_name": "Security",
-      "linked_reviewed_examples": 5,
+      "linked_reviewed_examples": 6,
       "subdomains_with_linked_examples": 5,
       "name_only_candidate_count": 7,
       "evidence_preview": [
@@ -2440,7 +2440,7 @@
     {
       "domain": "planning",
       "display_name": "Planning",
-      "linked_reviewed_examples": 4,
+      "linked_reviewed_examples": 5,
       "subdomains_with_linked_examples": 3,
       "name_only_candidate_count": 8,
       "evidence_preview": [
@@ -4385,7 +4385,7 @@
     {
       "domain": "time-productivity",
       "display_name": "Time / productivity",
-      "linked_reviewed_examples": 4,
+      "linked_reviewed_examples": 5,
       "subdomains_with_linked_examples": 4,
       "name_only_candidate_count": 16,
       "evidence_preview": [
@@ -4963,7 +4963,7 @@
     {
       "domain": "education",
       "display_name": "Education",
-      "linked_reviewed_examples": 4,
+      "linked_reviewed_examples": 5,
       "subdomains_with_linked_examples": 5,
       "name_only_candidate_count": 4,
       "evidence_preview": [
@@ -5168,7 +5168,7 @@
     {
       "domain": "finance",
       "display_name": "Finance",
-      "linked_reviewed_examples": 2,
+      "linked_reviewed_examples": 3,
       "subdomains_with_linked_examples": 3,
       "name_only_candidate_count": 2,
       "evidence_preview": [
@@ -12824,7 +12824,13 @@
             "local-skills/source-debt-triage",
             "local-skills/agent-workspace-footprint-assessor",
             "local-skills/repository-delivery-assessor",
-            "local-skills/ci-guard"
+            "local-skills/ci-guard",
+            "local-skills/recursive-refinement-trace",
+            "local-skills/evidence-driven-refinement-loop",
+            "local-skills/pr-integration-surgeon",
+            "local-skills/release-evidence-reconciler",
+            "local-skills/first-run-experience-validator",
+            "local-skills/offline-hyperv-qual-vm"
           ],
           "coverage_status": "partial-linked-evidence",
           "search_hints": [
@@ -15447,7 +15453,10 @@
           "matched_skill_ids": [
             "google-agents-cli/google-agents-cli-eval",
             "local-skills/agent-failure-boundary-analysis",
-            "local-skills/skill-trial-evidence-auditor"
+            "local-skills/skill-trial-evidence-auditor",
+            "local-skills/recursive-refinement-trace",
+            "local-skills/evidence-driven-refinement-loop",
+            "local-skills/technical-competency-calibration"
           ],
           "coverage_status": "partial-linked-evidence",
           "search_hints": [
@@ -16578,7 +16587,11 @@
           ],
           "matched_skill_ids": [
             "local-skills/repository-delivery-assessor",
-            "local-skills/ci-guard"
+            "local-skills/ci-guard",
+            "local-skills/pr-integration-surgeon",
+            "local-skills/release-evidence-reconciler",
+            "local-skills/first-run-experience-validator",
+            "local-skills/offline-hyperv-qual-vm"
           ],
           "coverage_status": "unassessed",
           "search_hints": [
@@ -19417,7 +19430,8 @@
             "Pinned connector tool-effect and data-flow analysis before any independent connection decision."
           ],
           "matched_skill_ids": [
-            "local-skills/connector-capability-risk-review"
+            "local-skills/connector-capability-risk-review",
+            "local-skills/release-evidence-reconciler"
           ],
           "coverage_status": "partial-linked-evidence",
           "search_hints": [
@@ -21156,7 +21170,8 @@
           ],
           "matched_skill_ids": [
             "local-skills/decision-record-steward",
-            "local-skills/decision-tradeoff-workbench"
+            "local-skills/decision-tradeoff-workbench",
+            "local-skills/effort-allocation-navigator"
           ],
           "coverage_status": "partial-linked-evidence",
           "search_hints": [
@@ -27409,7 +27424,8 @@
           ],
           "matched_skill_ids": [
             "local-skills/personal-operations-control-board",
-            "local-skills/learning-evidence-progression"
+            "local-skills/learning-evidence-progression",
+            "local-skills/effort-allocation-navigator"
           ],
           "coverage_status": "partial-linked-evidence",
           "search_hints": [
@@ -27434,7 +27450,8 @@
             "Create a scope-bound daily and inbox action board with explicit write approval."
           ],
           "matched_skill_ids": [
-            "local-skills/personal-operations-control-board"
+            "local-skills/personal-operations-control-board",
+            "local-skills/effort-allocation-navigator"
           ],
           "coverage_status": "partial-linked-evidence",
           "search_hints": [
@@ -29161,7 +29178,8 @@
           ],
           "matched_skill_ids": [
             "david-ondrej-skills/teach",
-            "mattpocock-skills/teach"
+            "mattpocock-skills/teach",
+            "local-skills/technical-competency-calibration"
           ],
           "coverage_status": "partial-linked-evidence",
           "search_hints": [
@@ -29216,7 +29234,8 @@
             "Decompose prerequisites into externally observable learning evidence and adaptation rules."
           ],
           "matched_skill_ids": [
-            "local-skills/learning-evidence-progression"
+            "local-skills/learning-evidence-progression",
+            "local-skills/technical-competency-calibration"
           ],
           "coverage_status": "unassessed",
           "search_hints": [
@@ -31000,7 +31019,8 @@
             "Reconcile authorized statement rows before claiming period variance or anomalies."
           ],
           "matched_skill_ids": [
-            "local-skills/statement-variance-reviewer"
+            "local-skills/statement-variance-reviewer",
+            "local-skills/accounting-finance"
           ],
           "coverage_status": "unassessed",
           "search_hints": [
@@ -31046,7 +31066,8 @@
           ],
           "matched_skill_ids": [
             "local-skills/healthcare-contract-forensics",
-            "local-skills/statement-variance-reviewer"
+            "local-skills/statement-variance-reviewer",
+            "local-skills/accounting-finance"
           ],
           "coverage_status": "partial-linked-evidence",
           "search_hints": [
@@ -31119,7 +31140,8 @@
             "Explain statement changes and financial context without investment or tax advice"
           ],
           "matched_skill_ids": [
-            "local-skills/statement-variance-reviewer"
+            "local-skills/statement-variance-reviewer",
+            "local-skills/accounting-finance"
           ],
           "coverage_status": "partial-linked-evidence",
           "search_hints": [
@@ -35064,9 +35086,256 @@
       "restriction": "Use only authorized customer and product sources; minimize private data and corroborate claims. Not market sizing, primary research recruitment, or product validation.",
       "unchanged_use_approved": false,
       "route_evidence_freshness": "PINNED_REVIEW_ENTRYPOINT_MATCH_CURRENT_UPSTREAM_NOT_ASSESSED"
+    },
+    {
+      "id": "local-skills/recursive-refinement-trace",
+      "source_id": "local-skills",
+      "skill_name": "recursive-refinement-trace",
+      "content_blob_sha": "40fbbf386f70128045eb4edd8e53a234e0cd4113",
+      "complete_package_tree_sha": "46f09ce08f3f58276792526ecd0ea7626155100a",
+      "verification_status": "needs-re-review",
+      "validation_status": "not-run",
+      "static_score": null,
+      "capability_paths": [
+        "software-engineering/maintenance",
+        "agent-mcp-development/evaluation"
+      ],
+      "evidence_path": "registry/verification/local-skills/recursive-refinement-trace.yaml",
+      "skill_path": "skills/authored/recursive-refinement-trace/SKILL.md",
+      "provenance_path": "registry/skills/local-skills/recursive-refinement-trace.yaml",
+      "source_license": "MIT first-party original material",
+      "source_role": "first-party",
+      "source_class": "first-party-authored",
+      "default_authority": "user-approved public/synthetic host-local write; read-only inspect/export",
+      "link_basis": "Existing canonical authored-index capability_paths; exact current verification companion cross-checked. Navigation only.",
+      "restriction": "Reference/discovery only; current review status and exact companion govern. No implied security, behavioral, production, installation or unchanged-use approval.",
+      "unchanged_use_approved": false,
+      "route_evidence_freshness": "CURRENT_SOURCE_IDENTITY_RECONCILED_NOT_REQUALIFIED",
+      "source_snapshot_revision": "31fbc5310a0f5f962b85c5ee1c062a3df5ab7ba3",
+      "verification_companion_blob_sha": "8aa0579e6a2509779c5d7750051f6494fa35105c"
+    },
+    {
+      "id": "local-skills/evidence-driven-refinement-loop",
+      "source_id": "local-skills",
+      "skill_name": "evidence-driven-refinement-loop",
+      "content_blob_sha": "1eec54fd8c2cfc0e9566a3dea5b9ccc2efdf151e",
+      "complete_package_tree_sha": "a7149c55be60305d5e296f00afc0f7c959ddaf82",
+      "verification_status": "needs-re-review",
+      "validation_status": "not-run",
+      "static_score": null,
+      "capability_paths": [
+        "software-engineering/maintenance",
+        "agent-mcp-development/evaluation"
+      ],
+      "evidence_path": "registry/verification/local-skills/evidence-driven-refinement-loop.yaml",
+      "skill_path": "skills/authored/evidence-driven-refinement-loop/SKILL.md",
+      "provenance_path": "registry/skills/local-skills/evidence-driven-refinement-loop.yaml",
+      "source_license": "MIT first-party original material",
+      "source_role": "first-party",
+      "source_class": "first-party-authored",
+      "default_authority": "read-only by default; bounded owner-approved artifact changes; host-attested user-local preference storage",
+      "link_basis": "Existing canonical authored-index capability_paths; exact current verification companion cross-checked. Navigation only.",
+      "restriction": "Reference/discovery only; current review status and exact companion govern. No implied security, behavioral, production, installation or unchanged-use approval.",
+      "unchanged_use_approved": false,
+      "route_evidence_freshness": "CURRENT_SOURCE_IDENTITY_RECONCILED_NOT_REQUALIFIED",
+      "source_snapshot_revision": "31fbc5310a0f5f962b85c5ee1c062a3df5ab7ba3",
+      "verification_companion_blob_sha": "932b6be7253929c3725ad13431461025ec349cf7"
+    },
+    {
+      "id": "local-skills/pr-integration-surgeon",
+      "source_id": "local-skills",
+      "skill_name": "pr-integration-surgeon",
+      "content_blob_sha": "5437a2a6b4a5e435919c398acd808cf03c5cb588",
+      "complete_package_tree_sha": "c028dfb8b24a5bed858d6a0d29c8ea936eb32f8f",
+      "verification_status": "needs-re-review",
+      "validation_status": "not-run",
+      "static_score": null,
+      "capability_paths": [
+        "software-engineering/maintenance",
+        "cloud-devops/ci-cd"
+      ],
+      "evidence_path": "registry/verification/local-skills/pr-integration-surgeon.yaml",
+      "skill_path": "skills/authored/pr-integration-surgeon/SKILL.md",
+      "provenance_path": "registry/skills/local-skills/pr-integration-surgeon.yaml",
+      "source_license": "MIT first-party original material",
+      "source_role": "first-party",
+      "source_class": "first-party-authored",
+      "default_authority": "read-only by default; caller-supplied sanitized local snapshot, no network or merge; mutations only through independent current GitHub authorization and actual checks",
+      "link_basis": "Existing canonical authored-index capability_paths; exact current verification companion cross-checked. Navigation only.",
+      "restriction": "Reference/discovery only; current review status and exact companion govern. No implied security, behavioral, production, installation or unchanged-use approval.",
+      "unchanged_use_approved": false,
+      "route_evidence_freshness": "CURRENT_SOURCE_IDENTITY_RECONCILED_NOT_REQUALIFIED",
+      "source_snapshot_revision": "31fbc5310a0f5f962b85c5ee1c062a3df5ab7ba3",
+      "verification_companion_blob_sha": "a95b66ea91b1dad5d94a864f2657da186a67c6cc"
+    },
+    {
+      "id": "local-skills/release-evidence-reconciler",
+      "source_id": "local-skills",
+      "skill_name": "release-evidence-reconciler",
+      "content_blob_sha": "ed4f5af6aa5ce249e762fb8062cb0dde04bbfcde",
+      "complete_package_tree_sha": "03f5d3a1daeb1a694144f0778b2d0f3ee0f2c206",
+      "verification_status": "needs-re-review",
+      "validation_status": "not-run",
+      "static_score": null,
+      "capability_paths": [
+        "software-engineering/maintenance",
+        "security/supply-chain",
+        "cloud-devops/ci-cd"
+      ],
+      "evidence_path": "registry/verification/local-skills/release-evidence-reconciler.yaml",
+      "skill_path": "skills/authored/release-evidence-reconciler/SKILL.md",
+      "provenance_path": "registry/skills/local-skills/release-evidence-reconciler.yaml",
+      "source_license": "MIT first-party original material",
+      "source_role": "first-party",
+      "source_class": "first-party-authored",
+      "default_authority": "read-only optional local file hashing of caller-authorized stable directory; no network, installation, publication, trust-store access or GitHub operations",
+      "link_basis": "Existing canonical authored-index capability_paths; exact current verification companion cross-checked. Navigation only.",
+      "restriction": "Reference/discovery only; current review status and exact companion govern. No implied security, behavioral, production, installation or unchanged-use approval.",
+      "unchanged_use_approved": false,
+      "route_evidence_freshness": "CURRENT_SOURCE_IDENTITY_RECONCILED_NOT_REQUALIFIED",
+      "source_snapshot_revision": "31fbc5310a0f5f962b85c5ee1c062a3df5ab7ba3",
+      "verification_companion_blob_sha": "68b45540f01691802a25504331a8a2e92dc309e7"
+    },
+    {
+      "id": "local-skills/first-run-experience-validator",
+      "source_id": "local-skills",
+      "skill_name": "first-run-experience-validator",
+      "content_blob_sha": "7d5e02a0241bb16ffc805fc703678883486f6535",
+      "complete_package_tree_sha": "b9f52dff3052d090367cc8773a4f4c262a73ffe2",
+      "verification_status": "needs-re-review",
+      "validation_status": "not-run",
+      "static_score": "19/20",
+      "capability_paths": [
+        "software-engineering/maintenance",
+        "cloud-devops/ci-cd"
+      ],
+      "evidence_path": "registry/verification/local-skills/first-run-experience-validator.yaml",
+      "skill_path": "skills/authored/first-run-experience-validator/SKILL.md",
+      "provenance_path": "registry/skills/local-skills/first-run-experience-validator.yaml",
+      "source_license": "MIT first-party original material",
+      "source_role": "first-party",
+      "source_class": "first-party-authored",
+      "default_authority": "read-only by default; clean-host execution only by separately approved capable operator",
+      "link_basis": "Existing canonical authored-index capability_paths; exact current verification companion cross-checked. Navigation only.",
+      "restriction": "Reference/discovery only; current review status and exact companion govern. No implied security, behavioral, production, installation or unchanged-use approval.",
+      "unchanged_use_approved": false,
+      "route_evidence_freshness": "CURRENT_SOURCE_IDENTITY_RECONCILED_NOT_REQUALIFIED",
+      "source_snapshot_revision": "31fbc5310a0f5f962b85c5ee1c062a3df5ab7ba3",
+      "verification_companion_blob_sha": "901eb6b2c3b27bee525bb2781233c919a46a0f2f"
+    },
+    {
+      "id": "local-skills/offline-hyperv-qual-vm",
+      "source_id": "local-skills",
+      "skill_name": "offline-hyperv-qual-vm",
+      "content_blob_sha": "a4ac3d7ebcc6c6c17326973322f47c68c92a052e",
+      "complete_package_tree_sha": "ac104e334f80ddfcf36150d57d09fc7e9f735781",
+      "verification_status": "needs-re-review",
+      "validation_status": "not-run",
+      "static_score": null,
+      "capability_paths": [
+        "software-engineering/maintenance",
+        "cloud-devops/ci-cd"
+      ],
+      "evidence_path": "registry/verification/local-skills/offline-hyperv-qual-vm.yaml",
+      "skill_path": "skills/authored/offline-hyperv-qual-vm/SKILL.md",
+      "provenance_path": "registry/skills/local-skills/offline-hyperv-qual-vm.yaml",
+      "source_license": "MIT first-party original material",
+      "source_role": "first-party",
+      "source_class": "first-party-authored",
+      "default_authority": "Read-only provision plan default; -Commit and PowerShell ShouldProcess plus explicit owner authorization needed for VM creation; credentials owner-only; no network; no guest test or deletion without separate authority",
+      "link_basis": "Existing canonical authored-index capability_paths; exact current verification companion cross-checked. Navigation only.",
+      "restriction": "Reference/discovery only; current review status and exact companion govern. No implied security, behavioral, production, installation or unchanged-use approval.",
+      "unchanged_use_approved": false,
+      "route_evidence_freshness": "CURRENT_SOURCE_IDENTITY_RECONCILED_NOT_REQUALIFIED",
+      "source_snapshot_revision": "31fbc5310a0f5f962b85c5ee1c062a3df5ab7ba3",
+      "verification_companion_blob_sha": "1ed439e6d2fbf366941f60568d944c2a958442f9"
+    },
+    {
+      "id": "local-skills/effort-allocation-navigator",
+      "source_id": "local-skills",
+      "skill_name": "effort-allocation-navigator",
+      "content_blob_sha": "a82572c88bd92457d2ee13913fb84decdea80ff6",
+      "complete_package_tree_sha": "351c4898ceb72d0de3abcf0058d9d0b3b1232e0c",
+      "verification_status": "needs-re-review",
+      "validation_status": "not-run",
+      "static_score": null,
+      "capability_paths": [
+        "time-productivity/task-systems",
+        "time-productivity/personal-planning",
+        "planning/decision-frameworks"
+      ],
+      "evidence_path": "registry/verification/local-skills/effort-allocation-navigator.yaml",
+      "skill_path": "skills/authored/effort-allocation-navigator/SKILL.md",
+      "provenance_path": "registry/skills/local-skills/effort-allocation-navigator.yaml",
+      "source_license": "MIT first-party original material",
+      "source_role": "first-party",
+      "source_class": "first-party-authored",
+      "default_authority": "Read-only recommendation and provisional task graph by default. No task-store writes, scheduled work, account enumeration, model calls or persistence. Level 2 action only with separate current owner scope, host permission and readback.",
+      "link_basis": "Existing canonical authored-index capability_paths; exact current verification companion cross-checked. Navigation only.",
+      "restriction": "Reference/discovery only; current review status and exact companion govern. No implied security, behavioral, production, installation or unchanged-use approval.",
+      "unchanged_use_approved": false,
+      "route_evidence_freshness": "CURRENT_SOURCE_IDENTITY_RECONCILED_NOT_REQUALIFIED",
+      "source_snapshot_revision": "31fbc5310a0f5f962b85c5ee1c062a3df5ab7ba3",
+      "verification_companion_blob_sha": "169f3bef27343256ad040ab6b7d1b2c911fd6c94"
+    },
+    {
+      "id": "local-skills/accounting-finance",
+      "source_id": "local-skills",
+      "skill_name": "accounting-finance",
+      "content_blob_sha": "67c8ef0fd51e3de883efab15a1a2712d64f3a155",
+      "complete_package_tree_sha": "4eaac7099ef9b2a87f657441eca6041974a67b20",
+      "verification_status": "needs-re-review",
+      "validation_status": "not-run",
+      "static_score": null,
+      "capability_paths": [
+        "finance/reporting",
+        "finance/budgeting",
+        "finance/financial-literacy"
+      ],
+      "evidence_path": "registry/verification/local-skills/accounting-finance.yaml",
+      "skill_path": "skills/authored/accounting-finance/SKILL.md",
+      "provenance_path": "registry/skills/local-skills/accounting-finance.yaml",
+      "source_license": "MIT first-party original material",
+      "source_role": "first-party",
+      "source_class": "first-party-authored",
+      "default_authority": "external-side-effect",
+      "link_basis": "Existing canonical authored-index capability_paths; exact current verification companion cross-checked. Navigation only.",
+      "restriction": "Reference/discovery only; current review status and exact companion govern. No implied security, behavioral, production, installation or unchanged-use approval.",
+      "unchanged_use_approved": false,
+      "route_evidence_freshness": "CURRENT_SOURCE_IDENTITY_RECONCILED_NOT_REQUALIFIED",
+      "source_snapshot_revision": "31fbc5310a0f5f962b85c5ee1c062a3df5ab7ba3",
+      "verification_companion_blob_sha": "7a889a3022b10c92bc3e6f9eef882fe60a8bb7ed"
+    },
+    {
+      "id": "local-skills/technical-competency-calibration",
+      "source_id": "local-skills",
+      "skill_name": "technical-competency-calibration",
+      "content_blob_sha": "65fbe1f10b50b2f7861b79ad7c4fd47a6d6ac8f3",
+      "complete_package_tree_sha": "4ded519e8e50b051a0618b1f52381d5098942473",
+      "verification_status": "needs-re-review",
+      "validation_status": "not-run",
+      "static_score": null,
+      "capability_paths": [
+        "agent-mcp-development/evaluation",
+        "education/assessment",
+        "education/tutoring"
+      ],
+      "evidence_path": "registry/verification/local-skills/technical-competency-calibration.yaml",
+      "skill_path": "skills/authored/technical-competency-calibration/SKILL.md",
+      "provenance_path": "registry/skills/local-skills/technical-competency-calibration.yaml",
+      "source_license": "MIT first-party original material",
+      "source_role": "first-party",
+      "source_class": "first-party-authored",
+      "default_authority": "read-only; separately authorized optional user-local preference mutation",
+      "link_basis": "Existing canonical authored-index capability_paths; exact current verification companion cross-checked. Navigation only.",
+      "restriction": "Reference/discovery only; current review status and exact companion govern. No implied security, behavioral, production, installation or unchanged-use approval.",
+      "unchanged_use_approved": false,
+      "route_evidence_freshness": "CURRENT_SOURCE_IDENTITY_RECONCILED_NOT_REQUALIFIED",
+      "source_snapshot_revision": "31fbc5310a0f5f962b85c5ee1c062a3df5ab7ba3",
+      "verification_companion_blob_sha": "4df1ceba0fe1045537f8ff9ffb3f0b6bb9fedc98"
     }
   ],
-  "identity_level_capability_links_mapped": 128,
+  "identity_level_capability_links_mapped": 137,
   "third_party_identity_links_remaining": 899,
   "population_accounting": {
     "owner_target": "Continuous expansion: discover, index and individually review every distinct eligible skill in each declared snapshot, while adding new sources, skills and revisions",
@@ -35129,13 +35398,13 @@
     "openai_plugins_capability_index_20261102": "registry/discovery/openai-plugins-capability-index-20261102.json",
     "j4flmao_agent_skills_capability_index_20261102": "registry/discovery/j4flmao-agent-skills-capability-index-20261102.json"
   },
-  "first_party_identity_links_mapped": 32,
+  "first_party_identity_links_mapped": 41,
   "third_party_identity_links_mapped": 96,
-  "unmapped_review_identity_count": 914,
+  "unmapped_review_identity_count": 905,
   "navigation_population": {
-    "mapped_first_party_distinct": 32,
+    "mapped_first_party_distinct": 41,
     "mapped_third_party_distinct": 96,
-    "mapped_total_distinct": 128,
+    "mapped_total_distinct": 137,
     "subdomains_with_evidence_linked_examples": 103,
     "total_subdomains": 247,
     "status": "Partial identity-level navigation from the dated evidence snapshot; current source freshness and eligibility require exact companion/package inspection.",
@@ -36707,5 +36976,132 @@
       "sales/sales-operations",
       "law/regulatory-analysis"
     ]
+  },
+  "authored_route_record_reconciliation_20261205": {
+    "date": "2026-12-05",
+    "parent": "31fbc5310a0f5f962b85c5ee1c062a3df5ab7ba3",
+    "scope": "Nine absent records restored from existing canonical indexed routes and exact verification companions. Navigation only; no new review, grade promotion, behavioral or reuse approval.",
+    "records": [
+      {
+        "id": "local-skills/recursive-refinement-trace",
+        "paths": [
+          "software-engineering/maintenance",
+          "agent-mcp-development/evaluation"
+        ],
+        "companion": "8aa0579e6a2509779c5d7750051f6494fa35105c",
+        "source": "40fbbf386f70128045eb4edd8e53a234e0cd4113",
+        "tree": "46f09ce08f3f58276792526ecd0ea7626155100a"
+      },
+      {
+        "id": "local-skills/evidence-driven-refinement-loop",
+        "paths": [
+          "software-engineering/maintenance",
+          "agent-mcp-development/evaluation"
+        ],
+        "companion": "932b6be7253929c3725ad13431461025ec349cf7",
+        "source": "1eec54fd8c2cfc0e9566a3dea5b9ccc2efdf151e",
+        "tree": "a7149c55be60305d5e296f00afc0f7c959ddaf82"
+      },
+      {
+        "id": "local-skills/pr-integration-surgeon",
+        "paths": [
+          "software-engineering/maintenance",
+          "cloud-devops/ci-cd"
+        ],
+        "companion": "a95b66ea91b1dad5d94a864f2657da186a67c6cc",
+        "source": "5437a2a6b4a5e435919c398acd808cf03c5cb588",
+        "tree": "c028dfb8b24a5bed858d6a0d29c8ea936eb32f8f"
+      },
+      {
+        "id": "local-skills/release-evidence-reconciler",
+        "paths": [
+          "software-engineering/maintenance",
+          "security/supply-chain",
+          "cloud-devops/ci-cd"
+        ],
+        "companion": "68b45540f01691802a25504331a8a2e92dc309e7",
+        "source": "ed4f5af6aa5ce249e762fb8062cb0dde04bbfcde",
+        "tree": "03f5d3a1daeb1a694144f0778b2d0f3ee0f2c206"
+      },
+      {
+        "id": "local-skills/first-run-experience-validator",
+        "paths": [
+          "software-engineering/maintenance",
+          "cloud-devops/ci-cd"
+        ],
+        "companion": "901eb6b2c3b27bee525bb2781233c919a46a0f2f",
+        "source": "7d5e02a0241bb16ffc805fc703678883486f6535",
+        "tree": "b9f52dff3052d090367cc8773a4f4c262a73ffe2"
+      },
+      {
+        "id": "local-skills/offline-hyperv-qual-vm",
+        "paths": [
+          "software-engineering/maintenance",
+          "cloud-devops/ci-cd"
+        ],
+        "companion": "1ed439e6d2fbf366941f60568d944c2a958442f9",
+        "source": "a4ac3d7ebcc6c6c17326973322f47c68c92a052e",
+        "tree": "ac104e334f80ddfcf36150d57d09fc7e9f735781"
+      },
+      {
+        "id": "local-skills/effort-allocation-navigator",
+        "paths": [
+          "time-productivity/task-systems",
+          "time-productivity/personal-planning",
+          "planning/decision-frameworks"
+        ],
+        "companion": "169f3bef27343256ad040ab6b7d1b2c911fd6c94",
+        "source": "a82572c88bd92457d2ee13913fb84decdea80ff6",
+        "tree": "351c4898ceb72d0de3abcf0058d9d0b3b1232e0c"
+      },
+      {
+        "id": "local-skills/accounting-finance",
+        "paths": [
+          "finance/reporting",
+          "finance/budgeting",
+          "finance/financial-literacy"
+        ],
+        "companion": "7a889a3022b10c92bc3e6f9eef882fe60a8bb7ed",
+        "source": "67c8ef0fd51e3de883efab15a1a2712d64f3a155",
+        "tree": "4eaac7099ef9b2a87f657441eca6041974a67b20"
+      },
+      {
+        "id": "local-skills/technical-competency-calibration",
+        "paths": [
+          "agent-mcp-development/evaluation",
+          "education/assessment",
+          "education/tutoring"
+        ],
+        "companion": "4df1ceba0fe1045537f8ff9ffb3f0b6bb9fedc98",
+        "source": "65fbe1f10b50b2f7861b79ad7c4fd47a6d6ac8f3",
+        "tree": "4ded519e8e50b051a0618b1f52381d5098942473"
+      }
+    ],
+    "checks": {
+      "oldRecordsUnchanged": true,
+      "externalUnchanged": true,
+      "parity": true,
+      "priorLinks": true,
+      "outcomesUnchanged": true,
+      "subdomainFieldsUnchanged": true,
+      "nineExactCompanions": true,
+      "newPaths": true,
+      "mappedRecords": true,
+      "counts": true,
+      "historyPreserved": true,
+      "noApproval": true
+    },
+    "first_party_mapped_before": 32,
+    "first_party_mapped_after": 41,
+    "external_mapped": 96,
+    "mapped_total": 137,
+    "linked_subdomains": 103,
+    "remaining_stale_records": 32,
+    "remaining_missing_records": 6,
+    "withheld": {
+      "id": "mcp-tool-surface-auditor",
+      "index": "not-run",
+      "companion": "passed-offline-contract-tests"
+    }
   }
 }
