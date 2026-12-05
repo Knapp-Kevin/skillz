@@ -444,8 +444,8 @@
       "license_verified_at": "2026-11-18",
       "provenance_path": "registry/skills/local-skills/agent-workspace-footprint-assessor.yaml",
       "verification_path": "registry/verification/local-skills/agent-workspace-footprint-assessor.yaml",
-      "skill_blob_sha": "fe0be55ac87f38de575652d26d7292b199628a57",
-      "package_tree_sha": "06de23836f18a40f927607d11a071726e5051020",
+      "skill_blob_sha": "6c8b943ddca268d73ae9c97f4623d569a6c3d4a1",
+      "package_tree_sha": "3751a165172addffaf3b2127ad5bc006770752e9",
       "package_file_count": 3,
       "review_status": "needs-re-review",
       "review_score": "NOT_ASSESSED_UPDATED_SOURCE",
@@ -454,7 +454,7 @@
       "publication_status": "reference-only-not-production-qualified",
       "rights_note": "Independent new text; historical comparator skills/agent-home-doctor/SKILL.md has uncertain original authorship and rights. Seven-word overlap comparison 0, not proof of legal distinctness.",
       "source_pr": "https://github.com/Knapp-Kevin/skillz/pull/746",
-      "package_version": "1.2.0",
+      "package_version": "1.2.1",
       "capability_paths": [
         "software-engineering/maintenance",
         "agent-mcp-development/agent-observability"
@@ -462,7 +462,7 @@
       "capability_mapping_ref": "registry/discovery/frostwulf-independent-safety-four-routing-20261118.json",
       "previous_reviewed_skill_blob_sha": "64e86c622b7242a6f0cd7f4489ce2525473fcfb2",
       "previous_reviewed_package_tree_sha": "8437369eaa92cecd6ce036ce4733f8e132f8caee",
-      "review_note": "Current package includes OPTIONAL sanitized agent-observed GitHub issue route and multi-turn task continuation with explicit authority; source fingerprint updated without publishing an arbitrary version bump. Source-only contract QA pending. Previous exact-source reviews/host tests refer to the former blob d790e403e59319df5b148b93f4b24e8971c0e692 and remain historical, not current-content validation. GitHub posting account is not anonymous. Current source update: domain-specific security and correctness boundaries, categorical feedback, private preference routing, bounded recursive improvement and new synthetic adversarial scenarios. Prior receipts historical; actual host behavior NOT_RUN. Version unchanged.",
+      "review_note": "v1.2.1 candidate #1187: scoped enumeration, viewer filtering, allocation and reclaim accounting, live-use and recovery dependencies, exact approval and recursive manifest, conditional destination, uncertain retry and per-object readback, comparable context cost. Fifteen new synthetic scenarios and sixteen source cases; empty durable preference allowlist. Existing optional mutating authority only; native NOT_RUN, independent review pending.",
       "default_authority": "read-only",
       "authority_note": "Optional filesystem move/delete/config edit only after exact-object user consent and suitable host operation; never from audit request."
     },
