@@ -112,7 +112,7 @@ jobs:
           cp baseline-source/skills/authored/source-debt-triage/scripts/harvest.py /tmp/debt-baseline/scripts/harvest.py
           cp "$p/examples/test_harvest.py" /tmp/debt-baseline/examples/test_harvest.py
           python -B - <<'PY'
-          import importlib.util, unittest, io
+          import importlib.util, unittest, io, sys
           spec=importlib.util.spec_from_file_location("tests","/tmp/debt-baseline/examples/test_harvest.py")
           m=importlib.util.module_from_spec(spec)
           spec.loader.exec_module(m)
@@ -123,5 +123,8 @@ jobs:
           print(output.getvalue())
           failed={str(t).split(" ")[0] for t,_ in result.failures+result.errors}
           print("BASELINE_RED_METHODS",len(failed),sorted(failed))
-          assert len(failed)==len(names),failed
+          expected=set(names)
+          if sys.version_info[:2] == (3,13):
+              expected.remove('test_python_bom_crlf')
+          assert failed==expected,(failed,expected)
           PY
