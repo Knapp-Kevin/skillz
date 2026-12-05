@@ -72,3 +72,9 @@ when safe, query/match evidence, observation time, entitlement check
 and per-source coverage. If access cannot be checked, withhold
 confidential cached content and disclose the access verification gap.
 Include NOT-SEARCHED sources instead of presenting them as empty.
+
+## Identity and disclosure ordering
+
+The scoped native identity is a tuple of provider namespace, tenant/account or otherwise uniquely bound source namespace, resource kind and native ID; revisions are a separate typed observation. Identical bare IDs from different tenants or resource kinds are not equal. Unknown components prohibit exact identity reconciliation. Duplicate observations of one revision may be collapsed only within the viewer-visible set and when evidence agrees; contradictory observations remain separately traceable and unresolved. An EXACT_BYTES edge does not merge ownership or authorization.
+
+The example above is an internal fictional record, not a safe display or proof of read access. Before materializing any view, establish actual current host entitlement for the intended viewer, exact object/revision and output context. Filter unauthorized/unknown/stale items and relationship evidence before scoring, graph traversal, deduplication, counts, facets or snippets. Do not include opaque hidden IDs or placeholders that disclose existence. Restrict source roster and coverage receipts by the same rule. A graph path through a hidden node cannot support a visible inferred edge. Display only evidence the viewer may receive, and describe inaccessible scope generically when necessary.

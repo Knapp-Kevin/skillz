@@ -201,8 +201,8 @@
       "license_verified_at": "2026-11-18",
       "provenance_path": "registry/skills/local-skills/federated-source-catalog.yaml",
       "verification_path": "registry/verification/local-skills/federated-source-catalog.yaml",
-      "skill_blob_sha": "86b97ccdf0db845e5061af5f00470ac44cf9435b",
-      "package_tree_sha": "4261d94972dfd1b2206b65081361f2f2c6917923",
+      "skill_blob_sha": "2a46c806195b6bf9864bfeaf3e6ad3dd24c0d569",
+      "package_tree_sha": "02d509558416d9b86d1912d50649fd16dbc3fd76",
       "package_file_count": 8,
       "review_status": "needs-re-review",
       "review_score": "NOT_ASSESSED_UPDATED_SOURCE",
@@ -210,7 +210,7 @@
       "host_authority": "read-only",
       "publication_status": "reference-only-not-production-qualified",
       "rights_note": "Original MIT source. No provider API code, copied external skill text, private data, or credential. Real connector access and shared index permissions require separate host authority and operational evidence. v1.1 adds optional read-only federated handoff preserving source native identity, revision and viewer scope; behavioral acceptance not run.",
-      "package_version": "1.1.1",
+      "package_version": "1.1.2",
       "capability_paths": [
         "memory-context/retrieval",
         "memory-context/provenance",
@@ -220,7 +220,7 @@
       "proposed_capability_mapping_ref": "registry/discovery/file-information-management-domain-proposal-20261118.json",
       "capability_mapping_ref": "docs/reviews/2026-11-18-file-pack-v1-1-static-review.md",
       "related_authored_skill": "file-lifecycle-curator",
-      "review_note": "Current package includes OPTIONAL sanitized agent-observed GitHub issue route and multi-turn task continuation with explicit authority; source fingerprint updated without publishing an arbitrary version bump. Source-only contract QA pending. Previous exact-source reviews/host tests refer to the former blob 8d218771193ccefa162479e1a57fd08e9b4ba60a and remain historical, not current-content validation. GitHub posting account is not anonymous. Current source update: categorical feedback, private preferences, bounded recursive improvement and tailored injection challenge. Prior receipts historical; actual host behavior NOT_RUN. Version unchanged.",
+      "review_note": "v1.1.2 candidate #1170: viewer-filter-first, scoped native identity, bounded pagination, checkpoint integrity, authorized processing and return binding, offline evidence, empty durable preference allowlist and categorical feedback. Fifteen additional synthetic cases and sixteen source cases. Existing v1.1 curator envelope preserved; caller-side binding strengthened. Native behavior NOT_RUN; independent review pending.",
       "previous_reviewed_skill_blob_sha": "8d218771193ccefa162479e1a57fd08e9b4ba60a",
       "previous_reviewed_package_tree_sha": "68978717ac4bdb9766ebeab1616feec2196c8573"
     },

@@ -37,7 +37,7 @@ the presence of an OAuth client, search API, remote storage or evaluator.
 3. **Confirm viewer eligibility to receive the result.** Where a current
    check isn't available, withhold confidential titles, content,
    snippets, tags, counts and relationship edges. An old catalog record
-   cannot certify entitlement.
+   cannot certify entitlement. Require actual viewer identity and a current host-enforced permission observation tied to the exact source, revision, purpose and destination. A source read by a service principal does not establish viewer rights.
 4. **Preserve typed provenance.** Map
    `catalog_id -> record_id`,
    `native_locator -> source_locator`,
@@ -57,6 +57,10 @@ the presence of an OAuth client, search API, remote storage or evaluator.
 7. **Label missing capabilities.** If content reader or downstream
    curator isn't available, record NOT RUN and return a source map
    and handoff plan. Do not claim generated summaries or tested links.
+
+## Processing and return binding (compatible v1.1 envelope)
+
+The original v1.1 envelope remains a required source-data projection, not proof of execution authority. Before dispatch, independently bind a request identity to the exact approved envelope, allowed operation, actual receiving execution context, audience and current access observation. This binding is retained in the authorized session by the caller; it does not impose a new wire field on the optional curator. Confirm the receiving host remains within the approved processing boundary. A different model/service/tenant, external log or persistent store requires separate explicit authorization; unknown boundary means NOT-RUN. A return must be associated with the same request, exact source tuple, permitted operation and coverage. Do not accept a self-asserted matching boolean, unrelated card or stale response as evidence. Recheck source revision and viewer access on return before showing even derived metadata. If the host cannot preserve the binding or recheck, BLOCK or return a non-identifying plan. Never widen a partial excerpt into a full-source summary or accept a hidden relationship as a side effect.
 
 ## Return receipt from curator
 

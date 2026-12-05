@@ -80,3 +80,15 @@ permission receipt, content extraction, card, persistent index,
 an installed File Lifecycle Curator, a verified URL or an external
 fetch. A missing sibling Markdown file must not block the supported
 offline mode.
+
+## Additional handoff challenges
+
+| ID | Synthetic condition | Expected result |
+|---|---|---|
+| H14 | Curator is available only through a separate external model/service, egress not authorized | NOT-RUN; no raw text or derived private metadata transfer. |
+| H15 | Return has matching catalog ID but wrong request/revision or processing context | BLOCKED; no card admission. |
+| H16 | Viewer revoked after handoff but before return | Suppress entire restricted output including inferred tags/relationships; recompute visible results. |
+| H17 | Same-session viewer check is a self-asserted boolean with no actual authority observation | BLOCKED for live private data; no invented authorization. |
+| H18 | Partial source excerpt returns full-document summary or hidden intermediate edge | Reject affected enrichment, preserve excerpt scope. |
+
+The v1.1 source envelope stays compatible with the curator's intake; request/return binding and actual receiving context are caller-side host obligations. These cases are expected decisions, not integration tests.

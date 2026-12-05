@@ -55,3 +55,11 @@ A production shared federated index additionally requires observed
 tenant isolation, source revocation, deletion propagation, rescan
 completeness, safe caching and per-user retrieval tests. Static source
 review is not evidence these systems work.
+
+## Bounded read, disclosure and refresh decisions
+
+A current authorization observation is scoped to authenticated source principal, requested object/revision, intended viewer, action, purpose and destination. A privileged connector read, inherited cache flag, signed link or caller-asserted access boolean alone cannot establish recipient entitlement. The host must perform or verify actual access enforcement; no passive receipt confers authority. Where an operation is unavailable, report a non-identifying gap without leaking restricted source names or existence. User-supplied offline material may be analyzed only for the approved current audience, with provenance marked supplied/not independently verified.
+
+Apply viewer filtering before ranking, top-k, faceting, aggregation, deduplication and graph traversal. A denied or unknown endpoint, intermediate node, evidence source or stale derived card cannot influence a visible result. On revocation or access drift during processing, discard affected outputs and recompute, including counts and ranking. Recheck at the return/disclosure boundary. Do not disclose hidden source names or per-source failure counts when even their existence is restricted.
+
+If a separately authorized host implements refresh, scope its checkpoint to principal, root, exact query, viewer policy and coverage generation. Distinguish a bounded query watermark from inventory completeness. Advance a successful checkpoint only after all required pages/segments terminate and actual authorized derived state is committed with readback; incomplete, repeated or expired cursors, changed scope and uncertain write leave the prior successful checkpoint unchanged. A retry cannot silently rebind another account or broaden scope. Concurrent refresh requires conditional generation update or transaction; if unavailable, HOLD. Revocation suppression must take effect before disclosure even if authorized cache removal is pending. No recurrence or refresh capability is granted by this text.

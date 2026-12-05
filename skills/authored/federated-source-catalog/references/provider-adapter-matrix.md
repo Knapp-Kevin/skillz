@@ -71,3 +71,7 @@ Do not hallucinate a plugin, API or complete permission map.
   https://docs.github.com/en/rest/repos/contents
 - GitHub Git trees:
   https://docs.github.com/en/rest/git/trees
+
+## Enumeration chain integrity
+
+Record an operation identity bound to the approved source principal, root, exact query/filter and sort, page budget, observation window and any provider snapshot token. A complete bounded search is not a full inventory. Require a successful explicit terminal response and coverage of every requested segment. Detect repeated cursor/page IDs and nonprogress; stop PARTIAL rather than loop or falsely complete. Repeated native IDs may reflect provider pagination overlap, so count observed distinct scoped object/revision identities only after viewer authorization; contradictory observations are unresolved. A scope change, expired token, truncation, denied segment or unavailable terminal proof blocks complete status. Never infer a snapshot guarantee from a cursor alone.

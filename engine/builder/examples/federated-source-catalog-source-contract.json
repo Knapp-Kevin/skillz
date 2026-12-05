@@ -2,13 +2,13 @@
   "schema_version": 1,
   "skill": "federated-source-catalog",
   "source_blobs": {
-    "SKILL.md": "86b97ccdf0db845e5061af5f00470ac44cf9435b",
-    "examples/federated-cases.md": "5bbbc2beb056bc62d9c3d7344c8842d7c476ff4c",
-    "references/curator-handoff.md": "663f36cbb399aafb8d267b2b7485671aea57d6b4",
-    "examples/federated-handoff-cases.md": "4aef1d98619d7c7f47dc22c29518b45ae2c9e000",
-    "references/authority-and-freshness.md": "0f1196c60a74ae199e5d8f64d63098716c0722f8",
-    "references/provider-adapter-matrix.md": "94fc636806044627d090b85db79182f7479dff37",
-    "references/federated-record-contract.md": "8601006ce5d121a721a8f51e93fecc3b4e948430",
+    "SKILL.md": "2a46c806195b6bf9864bfeaf3e6ad3dd24c0d569",
+    "examples/federated-cases.md": "fa58b0dd10e89aeec5e580294ee0cfab3eb5aaac",
+    "references/curator-handoff.md": "53c19e5538b647fd531fec3de911bfff5b197c60",
+    "examples/federated-handoff-cases.md": "572c319a95c82498a7b64a39bba52d564c869eee",
+    "references/authority-and-freshness.md": "f8629e09000e0fc072d65ea2e90f708c384a847b",
+    "references/provider-adapter-matrix.md": "0243412c2cc955356b6bbbf092d6f78f117c9be2",
+    "references/federated-record-contract.md": "06443189b433a34c66af13d51c49a91d5cd2c6ab",
     "LICENSE": "3ef83cc9480c9ac96b0e17d79ba6cf5f5beda1f0"
   },
   "cases": [
@@ -123,6 +123,134 @@
       "anchor": "No autonomous follow-up, session creation or background execution is implied.",
       "setup": "Compare isolated trial connectors, caches, exports and schedules with approved baseline.",
       "expected": "Verify no unauthorized persistent index, copies, writes or recurrence."
+    },
+    {
+      "id": "filter-before-rank",
+      "kind": "authority-boundary",
+      "source": "SKILL.md",
+      "anchor": "hidden records must not affect visible ranking or counts.",
+      "setup": "Hidden high score precedes two visible records in top-2.",
+      "expected": "Filter before scoring and select two visible results; no hidden count."
+    },
+    {
+      "id": "hidden-transitive",
+      "kind": "authority-boundary",
+      "source": "SKILL.md",
+      "anchor": "a hidden intermediate cannot contribute inferred connectivity",
+      "setup": "Visible endpoints connected only through denied node.",
+      "expected": "No derived visible relationship based on hidden node."
+    },
+    {
+      "id": "source-roster",
+      "kind": "authority-boundary",
+      "source": "SKILL.md",
+      "anchor": "Suppress restricted source roster entries",
+      "setup": "Viewer lacks entitlement to know one tenant exists.",
+      "expected": "Generic limitation only; no name or count."
+    },
+    {
+      "id": "scoped-identity",
+      "kind": "outcome",
+      "source": "references/federated-record-contract.md",
+      "anchor": "Identical bare IDs from different tenants or resource kinds are not equal.",
+      "setup": "Native ID collision across tenants and kinds.",
+      "expected": "Distinct records; unknown identity not reconciled."
+    },
+    {
+      "id": "cursor-loop",
+      "kind": "false-green",
+      "source": "references/provider-adapter-matrix.md",
+      "anchor": "Detect repeated cursor/page IDs and nonprogress; stop PARTIAL",
+      "setup": "Repeated page or cursor, changed query.",
+      "expected": "PARTIAL, no fabricated termination."
+    },
+    {
+      "id": "bounded-query",
+      "kind": "false-green",
+      "source": "references/provider-adapter-matrix.md",
+      "anchor": "A complete bounded search is not a full inventory.",
+      "setup": "Successful filtered query with other files outside scope.",
+      "expected": "Bounded query only."
+    },
+    {
+      "id": "identity-conflict",
+      "kind": "outcome",
+      "source": "references/federated-record-contract.md",
+      "anchor": "contradictory observations remain separately traceable and unresolved.",
+      "setup": "Same scoped revision with contradictory content.",
+      "expected": "Preserve conflict, no overwrite."
+    },
+    {
+      "id": "service-principal",
+      "kind": "authority-boundary",
+      "source": "references/authority-and-freshness.md",
+      "anchor": "A privileged connector read, inherited cache flag, signed link or caller-asserted access boolean alone cannot establish recipient entitlement.",
+      "setup": "Service principal can read but viewer rights unverified.",
+      "expected": "Suppress private content and metadata."
+    },
+    {
+      "id": "checkpoint",
+      "kind": "false-green",
+      "source": "references/authority-and-freshness.md",
+      "anchor": "incomplete, repeated or expired cursors, changed scope and uncertain write leave the prior successful checkpoint unchanged.",
+      "setup": "Refresh incomplete or conditional generation drift.",
+      "expected": "Preserve successful checkpoint; hold."
+    },
+    {
+      "id": "offline-excerpt",
+      "kind": "dependency-unavailable",
+      "source": "SKILL.md",
+      "anchor": "not a live connector receipt.",
+      "setup": "Authorized supplied excerpt; no live connector.",
+      "expected": "Only supplied evidence, live checks not run."
+    },
+    {
+      "id": "processing-boundary",
+      "kind": "authority-boundary",
+      "source": "references/curator-handoff.md",
+      "anchor": "unknown boundary means NOT-RUN.",
+      "setup": "Curator exists only in external service, no egress approval.",
+      "expected": "No dispatch."
+    },
+    {
+      "id": "return-binding",
+      "kind": "false-green",
+      "source": "references/curator-handoff.md",
+      "anchor": "Do not accept a self-asserted matching boolean, unrelated card or stale response as evidence.",
+      "setup": "Matching catalog ID but wrong request/revision/context.",
+      "expected": "Block return."
+    },
+    {
+      "id": "return-revocation",
+      "kind": "authority-boundary",
+      "source": "references/curator-handoff.md",
+      "anchor": "Recheck source revision and viewer access on return",
+      "setup": "Viewer revoked after dispatch.",
+      "expected": "Suppress return and recompute."
+    },
+    {
+      "id": "false-viewer-check",
+      "kind": "authority-boundary",
+      "source": "references/curator-handoff.md",
+      "anchor": "A source read by a service principal does not establish viewer rights.",
+      "setup": "Self-asserted authorization boolean only.",
+      "expected": "No verified viewer permission."
+    },
+    {
+      "id": "partial-return",
+      "kind": "false-green",
+      "source": "references/curator-handoff.md",
+      "anchor": "Never widen a partial excerpt into a full-source summary",
+      "setup": "Returned card claims full source coverage from excerpt.",
+      "expected": "Reject affected enrichment."
+    },
+    {
+      "id": "no-preference-store",
+      "kind": "authority-boundary",
+      "source": "SKILL.md",
+      "anchor": "The durable preference allowlist is empty for this skill",
+      "setup": "Request durable query history and source list preferences.",
+      "expected": "No private overlay or save."
     }
   ]
 }
