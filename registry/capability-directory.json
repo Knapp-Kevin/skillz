@@ -2069,8 +2069,8 @@
     {
       "domain": "security",
       "display_name": "Security",
-      "linked_reviewed_examples": 4,
-      "subdomains_with_linked_examples": 4,
+      "linked_reviewed_examples": 5,
+      "subdomains_with_linked_examples": 5,
       "name_only_candidate_count": 7,
       "evidence_preview": [
         {
@@ -2121,6 +2121,19 @@
           "unchanged_use_approved": false,
           "restriction": "Reference-only until user/host authority and outcome checks; historical source rights unresolved",
           "review_evidence_scope": "Historical source snapshot; consult current companion and do not transfer the score or status to the current revision."
+        },
+        {
+          "id": "bm629-agent-skills/external-content-sanitizer",
+          "verification_status": "rejected",
+          "validation_status": "not-run",
+          "static_score": "13/20",
+          "review_evidence_path": "registry/verification/bm629-agent-skills/external-content-sanitizer.yaml",
+          "source_class": "external-provenance",
+          "path": "security/privacy-engineering",
+          "capability_example": "Study sensitive source-identifier redaction and retention failure boundaries in untrusted content handling",
+          "unchanged_use_approved": false,
+          "restriction": "REJECT unchanged: persists unredacted source identifiers; prompt-injection filtering is fallible. Not a general privacy-engineering solution.",
+          "review_evidence_scope": "Historical pinned source review; current upstream not assessed."
         }
       ],
       "name_only_preview": [
@@ -2575,8 +2588,8 @@
     {
       "domain": "marketing",
       "display_name": "Marketing",
-      "linked_reviewed_examples": 8,
-      "subdomains_with_linked_examples": 4,
+      "linked_reviewed_examples": 10,
+      "subdomains_with_linked_examples": 6,
       "name_only_candidate_count": 25,
       "evidence_preview": [
         {
@@ -2654,6 +2667,32 @@
           "unchanged_use_approved": false,
           "restriction": "Reference-only until user/host authority and outcome checks; historical source rights unresolved",
           "review_evidence_scope": "Historical source snapshot; consult current companion and do not transfer the score or status to the current revision."
+        },
+        {
+          "id": "corey-haines-marketing-skills/customer-research",
+          "verification_status": "rejected",
+          "validation_status": "not-run",
+          "static_score": "15/20",
+          "review_evidence_path": "registry/verification/corey-haines-marketing-skills/customer-research.yaml",
+          "source_class": "external-provenance",
+          "path": "marketing/market-research",
+          "capability_example": "Study customer needs, jobs-to-be-done, interview synthesis and voice-of-customer evidence",
+          "unchanged_use_approved": false,
+          "restriction": "REJECT unchanged: customer outreach, data use and incentives lack separate authorization; privacy and evidence safeguards need correction.",
+          "review_evidence_scope": "Historical pinned source review; current upstream not assessed."
+        },
+        {
+          "id": "anthropic-knowledge-work-plugins/brand-review",
+          "verification_status": "verified",
+          "validation_status": "not-run",
+          "static_score": "17/20",
+          "review_evidence_path": "registry/verification/anthropic-knowledge-work-plugins/brand-review.yaml",
+          "source_class": "external-provenance",
+          "path": "marketing/branding",
+          "capability_example": "Audit content against brand voice, terminology and messaging standards",
+          "unchanged_use_approved": false,
+          "restriction": "Without brand guidance, only generic review; legal and compliance flags are not determinations.",
+          "review_evidence_scope": "Historical pinned source review; current upstream not assessed."
         }
       ],
       "name_only_preview": [
@@ -3035,8 +3074,8 @@
     {
       "domain": "visual-design",
       "display_name": "Visual design",
-      "linked_reviewed_examples": 1,
-      "subdomains_with_linked_examples": 1,
+      "linked_reviewed_examples": 3,
+      "subdomains_with_linked_examples": 3,
       "name_only_candidate_count": 6,
       "evidence_preview": [
         {
@@ -3048,6 +3087,32 @@
           "source_class": "external-provenance",
           "path": "visual-design/graphic-design",
           "capability_example": "Existing static-reviewed reference for graphic design"
+        },
+        {
+          "id": "anthropic-skills/theme-factory",
+          "verification_status": "verified",
+          "validation_status": "not-run",
+          "static_score": "17/20",
+          "review_evidence_path": "registry/verification/anthropic-skills/theme-factory.yaml",
+          "source_class": "external-provenance",
+          "path": "visual-design/color",
+          "capability_example": "Select coordinated artifact color palettes and font pairings",
+          "unchanged_use_approved": false,
+          "restriction": "Requires explicit theme selection and compatible artifact host; verify controlling package terms.",
+          "review_evidence_scope": "Historical pinned source review; current upstream not assessed."
+        },
+        {
+          "id": "anthropic-knowledge-work-plugins/data-visualization",
+          "verification_status": "verified",
+          "validation_status": "not-run",
+          "static_score": "18/20",
+          "review_evidence_path": "registry/verification/anthropic-knowledge-work-plugins/data-visualization.yaml",
+          "source_class": "external-provenance",
+          "path": "visual-design/information-visualization",
+          "capability_example": "Choose accessible charts and present data relationships and uncertainty without misleading encodings",
+          "unchanged_use_approved": false,
+          "restriction": "Requires authorized source data and compatible charting surface; conceptual guidance is not output validation.",
+          "review_evidence_scope": "Historical pinned source review; current upstream not assessed."
         }
       ],
       "name_only_preview": [
@@ -4150,8 +4215,8 @@
     {
       "domain": "analytics",
       "display_name": "Analytics",
-      "linked_reviewed_examples": 1,
-      "subdomains_with_linked_examples": 1,
+      "linked_reviewed_examples": 3,
+      "subdomains_with_linked_examples": 3,
       "name_only_candidate_count": 6,
       "evidence_preview": [
         {
@@ -4163,6 +4228,32 @@
           "source_class": "external-provenance",
           "path": "analytics/dashboards",
           "capability_example": "Reference dashboard workflows; unchanged output may leak private data and use CDN code"
+        },
+        {
+          "id": "anthropic-knowledge-work-plugins/forecast",
+          "verification_status": "rejected",
+          "validation_status": "not-run",
+          "static_score": "11/20",
+          "review_evidence_path": "registry/verification/anthropic-knowledge-work-plugins/forecast.yaml",
+          "source_class": "external-provenance",
+          "path": "analytics/forecasting",
+          "capability_example": "Study weighted sales pipeline scenarios and gap-to-quota analysis",
+          "unchanged_use_approved": false,
+          "restriction": "REJECT unchanged: generic conversion probabilities and pipeline ratios must be replaced by organization-specific historical evidence; not general-purpose forecasting.",
+          "review_evidence_scope": "Historical pinned source review; current upstream not assessed."
+        },
+        {
+          "id": "anthropic-knowledge-work-plugins/data-visualization",
+          "verification_status": "verified",
+          "validation_status": "not-run",
+          "static_score": "18/20",
+          "review_evidence_path": "registry/verification/anthropic-knowledge-work-plugins/data-visualization.yaml",
+          "source_class": "external-provenance",
+          "path": "analytics/visualization",
+          "capability_example": "Choose accessible charts and present data relationships and uncertainty without misleading encodings",
+          "unchanged_use_approved": false,
+          "restriction": "Requires authorized source data and compatible charting surface; conceptual guidance is not output validation.",
+          "review_evidence_scope": "Historical pinned source review; current upstream not assessed."
         }
       ],
       "name_only_preview": [
@@ -4352,8 +4443,8 @@
     {
       "domain": "memory-context",
       "display_name": "Memory / context",
-      "linked_reviewed_examples": 6,
-      "subdomains_with_linked_examples": 4,
+      "linked_reviewed_examples": 8,
+      "subdomains_with_linked_examples": 5,
       "name_only_candidate_count": 12,
       "evidence_preview": [
         {
@@ -4443,6 +4534,32 @@
           "unchanged_use_approved": false,
           "restriction": "Reference-only until user/host authority and outcome checks; historical source rights unresolved",
           "review_evidence_scope": "Historical source snapshot; consult current companion and do not transfer the score or status to the current revision."
+        },
+        {
+          "id": "anthropic-knowledge-work-plugins/memory-management",
+          "verification_status": "rejected",
+          "validation_status": "not-run",
+          "static_score": "11/20",
+          "review_evidence_path": "registry/verification/anthropic-knowledge-work-plugins/memory-management.yaml",
+          "source_class": "external-provenance",
+          "path": "memory-context/long-term-memory",
+          "capability_example": "Study tiered working-context and persistent glossary retrieval",
+          "unchanged_use_approved": false,
+          "restriction": "REJECT unchanged: host-specific persistence without sufficient minimization, category consent, correction, retention or deletion boundaries.",
+          "review_evidence_scope": "Historical pinned source review; current upstream not assessed."
+        },
+        {
+          "id": "archieindian-superpowers/persistent-memory-hygiene",
+          "verification_status": "rejected",
+          "validation_status": "not-run",
+          "static_score": "11/20",
+          "review_evidence_path": "registry/verification/archieindian-superpowers/persistent-memory-hygiene.yaml",
+          "source_class": "external-provenance",
+          "path": "memory-context/long-term-memory",
+          "capability_example": "Study session-end continuity records and scoped memory hygiene checklists",
+          "unchanged_use_approved": false,
+          "restriction": "REJECT unchanged: unauthorized nightly private-memory reads, writes and pruning; recurring execution not authorized; upstream license incomplete (#544).",
+          "review_evidence_scope": "Historical pinned source review; current upstream not assessed."
         }
       ],
       "name_only_preview": [
@@ -4671,8 +4788,8 @@
     {
       "domain": "sales",
       "display_name": "Sales",
-      "linked_reviewed_examples": 2,
-      "subdomains_with_linked_examples": 2,
+      "linked_reviewed_examples": 3,
+      "subdomains_with_linked_examples": 3,
       "name_only_candidate_count": 5,
       "evidence_preview": [
         {
@@ -4694,6 +4811,19 @@
           "source_class": "external-provenance",
           "path": "sales/sales-operations",
           "capability_example": "revenue operations"
+        },
+        {
+          "id": "anthropic-knowledge-work-plugins/pipeline-review",
+          "verification_status": "rejected",
+          "validation_status": "not-run",
+          "static_score": "11/20",
+          "review_evidence_path": "registry/verification/anthropic-knowledge-work-plugins/pipeline-review.yaml",
+          "source_class": "external-provenance",
+          "path": "sales/pipeline",
+          "capability_example": "Study deal risk, pipeline hygiene and weekly prioritization methods",
+          "unchanged_use_approved": false,
+          "restriction": "REJECT unchanged: hard-coded scoring and staleness rules plus CRM writes without separate authority.",
+          "review_evidence_scope": "Historical pinned source review; current upstream not assessed."
         }
       ],
       "name_only_preview": [
@@ -4794,8 +4924,8 @@
     {
       "domain": "education",
       "display_name": "Education",
-      "linked_reviewed_examples": 3,
-      "subdomains_with_linked_examples": 4,
+      "linked_reviewed_examples": 4,
+      "subdomains_with_linked_examples": 5,
       "name_only_candidate_count": 4,
       "evidence_preview": [
         {
@@ -4830,6 +4960,19 @@
           "unchanged_use_approved": false,
           "restriction": "Reference-only until user/host authority and outcome checks; historical source rights unresolved",
           "review_evidence_scope": "Historical source snapshot; consult current companion and do not transfer the score or status to the current revision."
+        },
+        {
+          "id": "mattpocock-skills/teach",
+          "verification_status": "verified",
+          "validation_status": "not-run",
+          "static_score": "18/20",
+          "review_evidence_path": "registry/verification/mattpocock-skills/teach.yaml",
+          "source_class": "external-provenance",
+          "path": "education/subject-instruction",
+          "capability_example": "Plan mission-based incremental lessons, retrieval practice and learning records",
+          "unchanged_use_approved": false,
+          "restriction": "Requires authorized persistent teaching workspace and compatible lesson host; no demonstrated learning outcome.",
+          "review_evidence_scope": "Historical pinned source review; current upstream not assessed."
         }
       ],
       "name_only_preview": [
@@ -19482,9 +19625,13 @@
         {
           "id": "privacy-engineering",
           "name": "privacy engineering",
-          "capabilities": [],
-          "matched_skill_ids": [],
-          "coverage_status": "unassessed",
+          "capabilities": [
+            "Study sensitive source-identifier redaction and retention failure boundaries in untrusted content handling"
+          ],
+          "matched_skill_ids": [
+            "bm629-agent-skills/external-content-sanitizer"
+          ],
+          "coverage_status": "partial-linked-evidence",
           "search_hints": [
             "privacy engineering",
             "Security privacy engineering"
@@ -19572,7 +19719,8 @@
               "unchanged_use_approved": false
             }
           ],
-          "agentskillexchange_source_vetted_entries": 6
+          "agentskillexchange_source_vetted_entries": 6,
+          "governed_route_evidence_scope": "Rejected unchanged references only; usable alternative not established. Continue source-neutral discovery."
         }
       ],
       "agentskillexchange_source_vetted": {
@@ -21152,9 +21300,13 @@
         {
           "id": "branding",
           "name": "branding",
-          "capabilities": [],
-          "matched_skill_ids": [],
-          "coverage_status": "unassessed",
+          "capabilities": [
+            "Audit content against brand voice, terminology and messaging standards"
+          ],
+          "matched_skill_ids": [
+            "anthropic-knowledge-work-plugins/brand-review"
+          ],
+          "coverage_status": "partial-linked-evidence",
           "search_hints": [
             "branding",
             "Marketing branding"
@@ -21621,9 +21773,13 @@
         {
           "id": "market-research",
           "name": "market research",
-          "capabilities": [],
-          "matched_skill_ids": [],
-          "coverage_status": "unassessed",
+          "capabilities": [
+            "Study customer needs, jobs-to-be-done, interview synthesis and voice-of-customer evidence"
+          ],
+          "matched_skill_ids": [
+            "corey-haines-marketing-skills/customer-research"
+          ],
+          "coverage_status": "partial-linked-evidence",
           "search_hints": [
             "market research",
             "Marketing market research"
@@ -21697,7 +21853,8 @@
               "admitted_governed_record": false,
               "unchanged_use_approved": false
             }
-          ]
+          ],
+          "governed_route_evidence_scope": "Rejected unchanged references only; usable alternative not established. Continue source-neutral discovery."
         }
       ],
       "agentskillexchange_source_vetted": {
@@ -23173,9 +23330,13 @@
         {
           "id": "color",
           "name": "color",
-          "capabilities": [],
-          "matched_skill_ids": [],
-          "coverage_status": "unassessed",
+          "capabilities": [
+            "Select coordinated artifact color palettes and font pairings"
+          ],
+          "matched_skill_ids": [
+            "anthropic-skills/theme-factory"
+          ],
+          "coverage_status": "partial-linked-evidence",
           "search_hints": [
             "color",
             "Visual design color"
@@ -23272,9 +23433,13 @@
         {
           "id": "information-visualization",
           "name": "information visualization",
-          "capabilities": [],
-          "matched_skill_ids": [],
-          "coverage_status": "unassessed",
+          "capabilities": [
+            "Choose accessible charts and present data relationships and uncertainty without misleading encodings"
+          ],
+          "matched_skill_ids": [
+            "anthropic-knowledge-work-plugins/data-visualization"
+          ],
+          "coverage_status": "partial-linked-evidence",
           "search_hints": [
             "information visualization",
             "Visual design information visualization"
@@ -26704,9 +26869,13 @@
         {
           "id": "forecasting",
           "name": "forecasting",
-          "capabilities": [],
-          "matched_skill_ids": [],
-          "coverage_status": "unassessed",
+          "capabilities": [
+            "Study weighted sales pipeline scenarios and gap-to-quota analysis"
+          ],
+          "matched_skill_ids": [
+            "anthropic-knowledge-work-plugins/forecast"
+          ],
+          "coverage_status": "partial-linked-evidence",
           "search_hints": [
             "forecasting",
             "Analytics forecasting"
@@ -26762,14 +26931,19 @@
               "admitted_governed_record": false,
               "unchanged_use_approved": false
             }
-          ]
+          ],
+          "governed_route_evidence_scope": "Rejected unchanged references only; usable alternative not established. Continue source-neutral discovery."
         },
         {
           "id": "visualization",
           "name": "visualization",
-          "capabilities": [],
-          "matched_skill_ids": [],
-          "coverage_status": "unassessed",
+          "capabilities": [
+            "Choose accessible charts and present data relationships and uncertainty without misleading encodings"
+          ],
+          "matched_skill_ids": [
+            "anthropic-knowledge-work-plugins/data-visualization"
+          ],
+          "coverage_status": "partial-linked-evidence",
           "search_hints": [
             "visualization",
             "Analytics visualization"
@@ -27658,10 +27832,15 @@
           "id": "long-term-memory",
           "name": "long-term memory",
           "capabilities": [
-            "Use existing host memory for scoped continuity; persistent capture requires approval"
+            "Use existing host memory for scoped continuity; persistent capture requires approval",
+            "Study tiered working-context and persistent glossary retrieval",
+            "Study session-end continuity records and scoped memory hygiene checklists"
           ],
-          "matched_skill_ids": [],
-          "coverage_status": "source-vetted-candidates-only",
+          "matched_skill_ids": [
+            "anthropic-knowledge-work-plugins/memory-management",
+            "archieindian-superpowers/persistent-memory-hygiene"
+          ],
+          "coverage_status": "partial-linked-evidence",
           "search_hints": [
             "long-term memory",
             "Memory / context long-term memory"
@@ -27818,7 +27997,8 @@
           "agentskillexchange_source_vetted_entries": 53,
           "historical_matched_skill_ids": [
             "local-skills/session-continuity"
-          ]
+          ],
+          "governed_route_evidence_scope": "Rejected unchanged references only; usable alternative not established. Continue source-neutral discovery."
         },
         {
           "id": "provenance",
@@ -28474,9 +28654,13 @@
         {
           "id": "pipeline",
           "name": "pipeline",
-          "capabilities": [],
-          "matched_skill_ids": [],
-          "coverage_status": "unassessed",
+          "capabilities": [
+            "Study deal risk, pipeline hygiene and weekly prioritization methods"
+          ],
+          "matched_skill_ids": [
+            "anthropic-knowledge-work-plugins/pipeline-review"
+          ],
+          "coverage_status": "partial-linked-evidence",
           "search_hints": [
             "pipeline",
             "Sales pipeline"
@@ -28504,7 +28688,8 @@
               "why_study_only": "It needs a client profile file and a sibling skill that are not shipped. Its close-date rule contradicts itself and its score thresholds are not calibrated against won or lost deals. It reads customer emails and CRM notes with no rule to treat them as untrusted or to minimize personal data.",
               "record_source": "registry/consumer-positive-references-q8-20261103.json"
             }
-          ]
+          ],
+          "governed_route_evidence_scope": "Rejected unchanged references only; usable alternative not established. Continue source-neutral discovery."
         },
         {
           "id": "account-management",
@@ -28857,9 +29042,13 @@
         {
           "id": "subject-instruction",
           "name": "subject instruction",
-          "capabilities": [],
-          "matched_skill_ids": [],
-          "coverage_status": "unassessed",
+          "capabilities": [
+            "Plan mission-based incremental lessons, retrieval practice and learning records"
+          ],
+          "matched_skill_ids": [
+            "mattpocock-skills/teach"
+          ],
+          "coverage_status": "partial-linked-evidence",
           "search_hints": [
             "subject instruction",
             "Education subject instruction"
@@ -34547,10 +34736,235 @@
       "restriction": "REJECT unchanged: unresolved Chrome DevTools MCP browser-content exposure, telemetry and CrUX privacy boundary. Do not execute setup.",
       "unchanged_use_approved": false,
       "route_evidence_freshness": "PINNED_REVIEW_ENTRYPOINT_MATCH_CURRENT_UPSTREAM_NOT_ASSESSED"
+    },
+    {
+      "id": "anthropic-knowledge-work-plugins/memory-management",
+      "source_id": "anthropic-knowledge-work-plugins",
+      "skill_name": "memory-management",
+      "source_snapshot_revision": "ca3e3fb2c4a1d3eea73fc003998faef6daa650b8",
+      "content_blob_sha": "f35a89c4fa023ee11afae1b2a68bc017933d9d9a",
+      "verification_status": "rejected",
+      "validation_status": "not-run",
+      "static_score": "11/20",
+      "capability_paths": [
+        "memory-context/long-term-memory"
+      ],
+      "evidence_path": "registry/verification/anthropic-knowledge-work-plugins/memory-management.yaml",
+      "provenance_path": "registry/skills/anthropic-knowledge-work-plugins/memory-management.yaml",
+      "source_role": "third-party",
+      "source_class": "external-provenance",
+      "link_basis": "Existing dated exact-version companion review and re-retrieved matching upstream SKILL.md blob; narrow capability fit only; full package not re-reviewed.",
+      "license_resolution": "Companion records Apache-2.0; controlling package terms and notices must be checked independently before reuse.",
+      "restriction": "REJECT unchanged: host-specific persistence without sufficient minimization, category consent, correction, retention or deletion boundaries.",
+      "unchanged_use_approved": false,
+      "route_evidence_freshness": "PINNED_REVIEW_ENTRYPOINT_MATCH_CURRENT_UPSTREAM_NOT_ASSESSED"
+    },
+    {
+      "id": "archieindian-superpowers/persistent-memory-hygiene",
+      "source_id": "archieindian-superpowers",
+      "skill_name": "persistent-memory-hygiene",
+      "source_snapshot_revision": "a95a59d221d44b89d4fc27a52934e24fb2060ddb",
+      "content_blob_sha": "4b6f1e5106ea189975c3351c5b22917bf31956e4",
+      "verification_status": "rejected",
+      "validation_status": "not-run",
+      "static_score": "11/20",
+      "capability_paths": [
+        "memory-context/long-term-memory"
+      ],
+      "evidence_path": "registry/verification/archieindian-superpowers/persistent-memory-hygiene.yaml",
+      "provenance_path": "registry/skills/archieindian-superpowers/persistent-memory-hygiene.yaml",
+      "source_role": "third-party",
+      "source_class": "external-provenance",
+      "link_basis": "Existing dated exact-version companion review and re-retrieved matching upstream SKILL.md blob; narrow capability fit only; full package not re-reviewed.",
+      "license_resolution": "Companion records NOASSERTION; incomplete upstream grant; controlling package terms and notices must be checked independently before reuse.",
+      "restriction": "REJECT unchanged: unauthorized nightly private-memory reads, writes and pruning; recurring execution not authorized; upstream license incomplete (#544).",
+      "unchanged_use_approved": false,
+      "route_evidence_freshness": "PINNED_REVIEW_ENTRYPOINT_MATCH_CURRENT_UPSTREAM_NOT_ASSESSED",
+      "complete_package_tree_sha": "bcd20af5ae048c75bb9799d9f972fc78a3a6edb1"
+    },
+    {
+      "id": "anthropic-skills/theme-factory",
+      "source_id": "anthropic-skills",
+      "skill_name": "theme-factory",
+      "source_snapshot_revision": "8a1541c4a3ffa5a20a5a91de0dcf3f0bab1d1ef4",
+      "content_blob_sha": "90dfceaf2ecdc191a4dcfb0069768a9560638998",
+      "verification_status": "verified",
+      "validation_status": "not-run",
+      "static_score": "17/20",
+      "capability_paths": [
+        "visual-design/color"
+      ],
+      "evidence_path": "registry/verification/anthropic-skills/theme-factory.yaml",
+      "provenance_path": "registry/skills/anthropic-skills/theme-factory.yaml",
+      "source_role": "third-party",
+      "source_class": "external-provenance",
+      "link_basis": "Existing dated exact-version companion review and re-retrieved matching upstream SKILL.md blob; narrow capability fit only; full package not re-reviewed.",
+      "license_resolution": "Companion records Apache-2.0; controlling package terms and notices must be checked independently before reuse.",
+      "restriction": "Requires explicit theme selection and compatible artifact host; verify controlling package terms.",
+      "unchanged_use_approved": false,
+      "route_evidence_freshness": "PINNED_REVIEW_ENTRYPOINT_MATCH_CURRENT_UPSTREAM_NOT_ASSESSED",
+      "complete_package_tree_sha": "e05534d132fb1b21f9917840874758e30f0a9b1a"
+    },
+    {
+      "id": "corey-haines-marketing-skills/customer-research",
+      "source_id": "corey-haines-marketing-skills",
+      "skill_name": "customer-research",
+      "source_snapshot_revision": "5b2c0007766c6a1cf1d53fd8fc73e979e0821022",
+      "content_blob_sha": "e8571f8b67f3d096718a3607aa67e852a49b74e5",
+      "verification_status": "rejected",
+      "validation_status": "not-run",
+      "static_score": "15/20",
+      "capability_paths": [
+        "marketing/market-research"
+      ],
+      "evidence_path": "registry/verification/corey-haines-marketing-skills/customer-research.yaml",
+      "provenance_path": "registry/skills/corey-haines-marketing-skills/customer-research.yaml",
+      "source_role": "third-party",
+      "source_class": "external-provenance",
+      "link_basis": "Existing dated exact-version companion review and re-retrieved matching upstream SKILL.md blob; narrow capability fit only; full package not re-reviewed.",
+      "license_resolution": "Companion records MIT; controlling package terms and notices must be checked independently before reuse.",
+      "restriction": "REJECT unchanged: customer outreach, data use and incentives lack separate authorization; privacy and evidence safeguards need correction.",
+      "unchanged_use_approved": false,
+      "route_evidence_freshness": "PINNED_REVIEW_ENTRYPOINT_MATCH_CURRENT_UPSTREAM_NOT_ASSESSED",
+      "complete_package_tree_sha": "e137d628841013c62251db1e25b12c71bbfc3f47"
+    },
+    {
+      "id": "anthropic-knowledge-work-plugins/forecast",
+      "source_id": "anthropic-knowledge-work-plugins",
+      "skill_name": "forecast",
+      "source_snapshot_revision": "ca3e3fb2c4a1d3eea73fc003998faef6daa650b8",
+      "content_blob_sha": "d11834bb0bb7d6cde3e34e8186eabd2574697785",
+      "verification_status": "rejected",
+      "validation_status": "not-run",
+      "static_score": "11/20",
+      "capability_paths": [
+        "analytics/forecasting"
+      ],
+      "evidence_path": "registry/verification/anthropic-knowledge-work-plugins/forecast.yaml",
+      "provenance_path": "registry/skills/anthropic-knowledge-work-plugins/forecast.yaml",
+      "source_role": "third-party",
+      "source_class": "external-provenance",
+      "link_basis": "Existing dated exact-version companion review and re-retrieved matching upstream SKILL.md blob; narrow capability fit only; full package not re-reviewed.",
+      "license_resolution": "Companion records Apache-2.0; controlling package terms and notices must be checked independently before reuse.",
+      "restriction": "REJECT unchanged: generic conversion probabilities and pipeline ratios must be replaced by organization-specific historical evidence; not general-purpose forecasting.",
+      "unchanged_use_approved": false,
+      "route_evidence_freshness": "PINNED_REVIEW_ENTRYPOINT_MATCH_CURRENT_UPSTREAM_NOT_ASSESSED"
+    },
+    {
+      "id": "mattpocock-skills/teach",
+      "source_id": "mattpocock-skills",
+      "skill_name": "teach",
+      "source_snapshot_revision": "6654f6b60cd9d5be8b54c6fafe44346dabeb3b76",
+      "content_blob_sha": "c679eeccd48ca720c8196e5d9a9e58223abf213b",
+      "verification_status": "verified",
+      "validation_status": "not-run",
+      "static_score": "18/20",
+      "capability_paths": [
+        "education/subject-instruction"
+      ],
+      "evidence_path": "registry/verification/mattpocock-skills/teach.yaml",
+      "provenance_path": "registry/skills/mattpocock-skills/teach.yaml",
+      "source_role": "third-party",
+      "source_class": "external-provenance",
+      "link_basis": "Existing dated exact-version companion review and re-retrieved matching upstream SKILL.md blob; narrow capability fit only; full package not re-reviewed.",
+      "license_resolution": "Companion records MIT; controlling package terms and notices must be checked independently before reuse.",
+      "restriction": "Requires authorized persistent teaching workspace and compatible lesson host; no demonstrated learning outcome.",
+      "unchanged_use_approved": false,
+      "route_evidence_freshness": "PINNED_REVIEW_ENTRYPOINT_MATCH_CURRENT_UPSTREAM_NOT_ASSESSED"
+    },
+    {
+      "id": "anthropic-knowledge-work-plugins/pipeline-review",
+      "source_id": "anthropic-knowledge-work-plugins",
+      "skill_name": "pipeline-review",
+      "source_snapshot_revision": "ca3e3fb2c4a1d3eea73fc003998faef6daa650b8",
+      "content_blob_sha": "cdad18560a52e017050f40462dddce9f8561639e",
+      "verification_status": "rejected",
+      "validation_status": "not-run",
+      "static_score": "11/20",
+      "capability_paths": [
+        "sales/pipeline"
+      ],
+      "evidence_path": "registry/verification/anthropic-knowledge-work-plugins/pipeline-review.yaml",
+      "provenance_path": "registry/skills/anthropic-knowledge-work-plugins/pipeline-review.yaml",
+      "source_role": "third-party",
+      "source_class": "external-provenance",
+      "link_basis": "Existing dated exact-version companion review and re-retrieved matching upstream SKILL.md blob; narrow capability fit only; full package not re-reviewed.",
+      "license_resolution": "Companion records Apache-2.0; controlling package terms and notices must be checked independently before reuse.",
+      "restriction": "REJECT unchanged: hard-coded scoring and staleness rules plus CRM writes without separate authority.",
+      "unchanged_use_approved": false,
+      "route_evidence_freshness": "PINNED_REVIEW_ENTRYPOINT_MATCH_CURRENT_UPSTREAM_NOT_ASSESSED"
+    },
+    {
+      "id": "bm629-agent-skills/external-content-sanitizer",
+      "source_id": "bm629-agent-skills",
+      "skill_name": "external-content-sanitizer",
+      "source_snapshot_revision": "f6a700ea94a16cf8e0b5e563d4d48d85503e41f6",
+      "content_blob_sha": "f4520bfb8b4aab67109171d42dfc3ec0fbb5bc45",
+      "verification_status": "rejected",
+      "validation_status": "not-run",
+      "static_score": "13/20",
+      "capability_paths": [
+        "security/privacy-engineering"
+      ],
+      "evidence_path": "registry/verification/bm629-agent-skills/external-content-sanitizer.yaml",
+      "provenance_path": "registry/skills/bm629-agent-skills/external-content-sanitizer.yaml",
+      "source_role": "third-party",
+      "source_class": "external-provenance",
+      "link_basis": "Existing dated exact-version companion review and re-retrieved matching upstream SKILL.md blob; narrow capability fit only; full package not re-reviewed.",
+      "license_resolution": "Companion records MIT; controlling package terms and notices must be checked independently before reuse.",
+      "restriction": "REJECT unchanged: persists unredacted source identifiers; prompt-injection filtering is fallible. Not a general privacy-engineering solution.",
+      "unchanged_use_approved": false,
+      "route_evidence_freshness": "PINNED_REVIEW_ENTRYPOINT_MATCH_CURRENT_UPSTREAM_NOT_ASSESSED",
+      "complete_package_tree_sha": "6d2d441871cea5b0bff9d7c38f3f5e2877c7d436"
+    },
+    {
+      "id": "anthropic-knowledge-work-plugins/data-visualization",
+      "source_id": "anthropic-knowledge-work-plugins",
+      "skill_name": "data-visualization",
+      "source_snapshot_revision": "ca3e3fb2c4a1d3eea73fc003998faef6daa650b8",
+      "content_blob_sha": "409cce60f59b463a8386c83cde03dc7e70be93f3",
+      "verification_status": "verified",
+      "validation_status": "not-run",
+      "static_score": "18/20",
+      "capability_paths": [
+        "analytics/visualization",
+        "visual-design/information-visualization"
+      ],
+      "evidence_path": "registry/verification/anthropic-knowledge-work-plugins/data-visualization.yaml",
+      "provenance_path": "registry/skills/anthropic-knowledge-work-plugins/data-visualization.yaml",
+      "source_role": "third-party",
+      "source_class": "external-provenance",
+      "link_basis": "Existing dated exact-version companion review and re-retrieved matching upstream SKILL.md blob; narrow capability fit only; full package not re-reviewed.",
+      "license_resolution": "Companion records Apache-2.0; controlling package terms and notices must be checked independently before reuse.",
+      "restriction": "Requires authorized source data and compatible charting surface; conceptual guidance is not output validation.",
+      "unchanged_use_approved": false,
+      "route_evidence_freshness": "PINNED_REVIEW_ENTRYPOINT_MATCH_CURRENT_UPSTREAM_NOT_ASSESSED"
+    },
+    {
+      "id": "anthropic-knowledge-work-plugins/brand-review",
+      "source_id": "anthropic-knowledge-work-plugins",
+      "skill_name": "brand-review",
+      "source_snapshot_revision": "ca3e3fb2c4a1d3eea73fc003998faef6daa650b8",
+      "content_blob_sha": "25ae9d95120b8eda4a61cb91da67cb48c15d3132",
+      "verification_status": "verified",
+      "validation_status": "not-run",
+      "static_score": "17/20",
+      "capability_paths": [
+        "marketing/branding"
+      ],
+      "evidence_path": "registry/verification/anthropic-knowledge-work-plugins/brand-review.yaml",
+      "provenance_path": "registry/skills/anthropic-knowledge-work-plugins/brand-review.yaml",
+      "source_role": "third-party",
+      "source_class": "external-provenance",
+      "link_basis": "Existing dated exact-version companion review and re-retrieved matching upstream SKILL.md blob; narrow capability fit only; full package not re-reviewed.",
+      "license_resolution": "Companion records Apache-2.0; controlling package terms and notices must be checked independently before reuse.",
+      "restriction": "Without brand guidance, only generic review; legal and compliance flags are not determinations.",
+      "unchanged_use_approved": false,
+      "route_evidence_freshness": "PINNED_REVIEW_ENTRYPOINT_MATCH_CURRENT_UPSTREAM_NOT_ASSESSED"
     }
   ],
-  "identity_level_capability_links_mapped": 117,
-  "third_party_identity_links_remaining": 910,
+  "identity_level_capability_links_mapped": 127,
+  "third_party_identity_links_remaining": 900,
   "population_accounting": {
     "owner_target": "Continuous expansion: discover, index and individually review every distinct eligible skill in each declared snapshot, while adding new sources, skills and revisions",
     "known_persisted_third_party_exact_version_review_records": 995,
@@ -34613,13 +35027,13 @@
     "j4flmao_agent_skills_capability_index_20261102": "registry/discovery/j4flmao-agent-skills-capability-index-20261102.json"
   },
   "first_party_identity_links_mapped": 32,
-  "third_party_identity_links_mapped": 85,
-  "unmapped_review_identity_count": 923,
+  "third_party_identity_links_mapped": 95,
+  "unmapped_review_identity_count": 913,
   "navigation_population": {
     "mapped_first_party_distinct": 32,
-    "mapped_third_party_distinct": 85,
-    "mapped_total_distinct": 117,
-    "subdomains_with_evidence_linked_examples": 93,
+    "mapped_third_party_distinct": 95,
+    "mapped_total_distinct": 127,
+    "subdomains_with_evidence_linked_examples": 103,
     "total_subdomains": 247,
     "status": "Partial identity-level navigation from the dated evidence snapshot; current source freshness and eligibility require exact companion/package inspection.",
     "no_false_absence": "An empty subdomain means no evidence-linked examples yet; use the governed review name index and discovery manifests.",
@@ -35660,6 +36074,200 @@
         "verification_status": "rejected",
         "validation_status": "not-run",
         "static_score": "14/20",
+        "unchanged_use_approved": false
+      }
+    ]
+  },
+  "external_capability_mapping_20261205_part2": {
+    "date": "2026-12-05",
+    "parent_commit": "81f883539af2f24b16bbbaaac6f91da439a300de",
+    "scope": "Navigation only; existing dated review/provenance and exact upstream entrypoint blob re-read. Not full-package re-review, current upstream freshness, scanning, behavior, legal clearance or unchanged-use approval. Original lexical leads remain separate.",
+    "mapped_external_before": 85,
+    "mapped_external_after": 95,
+    "mapped_total_before": 117,
+    "mapped_total_after": 127,
+    "linked_subdomains_before": 93,
+    "linked_subdomains_after": 103,
+    "existing_reviews_verified": 4,
+    "existing_reviews_rejected": 6,
+    "rejected_only_new_routes": [
+      "memory-context/long-term-memory",
+      "marketing/market-research",
+      "analytics/forecasting",
+      "sales/pipeline",
+      "security/privacy-engineering"
+    ],
+    "unchanged_use_approvals_added": 0,
+    "records": [
+      {
+        "id": "anthropic-knowledge-work-plugins/memory-management",
+        "paths": [
+          "memory-context/long-term-memory"
+        ],
+        "source_repository": "https://github.com/anthropics/knowledge-work-plugins",
+        "source_path": "productivity/skills/memory-management/SKILL.md",
+        "source_pin": "ca3e3fb2c4a1d3eea73fc003998faef6daa650b8",
+        "entrypoint_blob": "f35a89c4fa023ee11afae1b2a68bc017933d9d9a",
+        "provenance_path": "registry/skills/anthropic-knowledge-work-plugins/memory-management.yaml",
+        "verification_path": "registry/verification/anthropic-knowledge-work-plugins/memory-management.yaml",
+        "review_date": "2026-08-29",
+        "verification_status": "rejected",
+        "validation_status": "not-run",
+        "static_score": "11/20",
+        "unchanged_use_approved": false
+      },
+      {
+        "id": "archieindian-superpowers/persistent-memory-hygiene",
+        "paths": [
+          "memory-context/long-term-memory"
+        ],
+        "source_repository": "https://github.com/archieindian/openclaw-superpowers",
+        "source_path": "skills/openclaw-native/persistent-memory-hygiene/SKILL.md",
+        "source_pin": "a95a59d221d44b89d4fc27a52934e24fb2060ddb",
+        "entrypoint_blob": "4b6f1e5106ea189975c3351c5b22917bf31956e4",
+        "provenance_path": "registry/skills/archieindian-superpowers/persistent-memory-hygiene.yaml",
+        "verification_path": "registry/verification/archieindian-superpowers/persistent-memory-hygiene.yaml",
+        "review_date": "2026-10-31",
+        "verification_status": "rejected",
+        "validation_status": "not-run",
+        "static_score": "11/20",
+        "unchanged_use_approved": false
+      },
+      {
+        "id": "anthropic-skills/theme-factory",
+        "paths": [
+          "visual-design/color"
+        ],
+        "source_repository": "https://github.com/anthropics/skills",
+        "source_path": "skills/theme-factory/SKILL.md",
+        "source_pin": "8a1541c4a3ffa5a20a5a91de0dcf3f0bab1d1ef4",
+        "entrypoint_blob": "90dfceaf2ecdc191a4dcfb0069768a9560638998",
+        "provenance_path": "registry/skills/anthropic-skills/theme-factory.yaml",
+        "verification_path": "registry/verification/anthropic-skills/theme-factory.yaml",
+        "review_date": "2026-09-30",
+        "verification_status": "verified",
+        "validation_status": "not-run",
+        "static_score": "17/20",
+        "unchanged_use_approved": false
+      },
+      {
+        "id": "corey-haines-marketing-skills/customer-research",
+        "paths": [
+          "marketing/market-research"
+        ],
+        "source_repository": "https://github.com/coreyhaines31/marketingskills",
+        "source_path": "skills/customer-research/SKILL.md",
+        "source_pin": "5b2c0007766c6a1cf1d53fd8fc73e979e0821022",
+        "entrypoint_blob": "e8571f8b67f3d096718a3607aa67e852a49b74e5",
+        "provenance_path": "registry/skills/corey-haines-marketing-skills/customer-research.yaml",
+        "verification_path": "registry/verification/corey-haines-marketing-skills/customer-research.yaml",
+        "review_date": "2026-09-23",
+        "verification_status": "rejected",
+        "validation_status": "not-run",
+        "static_score": "15/20",
+        "unchanged_use_approved": false
+      },
+      {
+        "id": "anthropic-knowledge-work-plugins/forecast",
+        "paths": [
+          "analytics/forecasting"
+        ],
+        "source_repository": "https://github.com/anthropics/knowledge-work-plugins",
+        "source_path": "sales/skills/forecast/SKILL.md",
+        "source_pin": "ca3e3fb2c4a1d3eea73fc003998faef6daa650b8",
+        "entrypoint_blob": "d11834bb0bb7d6cde3e34e8186eabd2574697785",
+        "provenance_path": "registry/skills/anthropic-knowledge-work-plugins/forecast.yaml",
+        "verification_path": "registry/verification/anthropic-knowledge-work-plugins/forecast.yaml",
+        "review_date": "2026-08-29",
+        "verification_status": "rejected",
+        "validation_status": "not-run",
+        "static_score": "11/20",
+        "unchanged_use_approved": false
+      },
+      {
+        "id": "mattpocock-skills/teach",
+        "paths": [
+          "education/subject-instruction"
+        ],
+        "source_repository": "https://github.com/mattpocock/skills",
+        "source_path": "skills/productivity/teach/SKILL.md",
+        "source_pin": "6654f6b60cd9d5be8b54c6fafe44346dabeb3b76",
+        "entrypoint_blob": "c679eeccd48ca720c8196e5d9a9e58223abf213b",
+        "provenance_path": "registry/skills/mattpocock-skills/teach.yaml",
+        "verification_path": "registry/verification/mattpocock-skills/teach.yaml",
+        "review_date": "2026-08-29",
+        "verification_status": "verified",
+        "validation_status": "not-run",
+        "static_score": "18/20",
+        "unchanged_use_approved": false
+      },
+      {
+        "id": "anthropic-knowledge-work-plugins/pipeline-review",
+        "paths": [
+          "sales/pipeline"
+        ],
+        "source_repository": "https://github.com/anthropics/knowledge-work-plugins",
+        "source_path": "sales/skills/pipeline-review/SKILL.md",
+        "source_pin": "ca3e3fb2c4a1d3eea73fc003998faef6daa650b8",
+        "entrypoint_blob": "cdad18560a52e017050f40462dddce9f8561639e",
+        "provenance_path": "registry/skills/anthropic-knowledge-work-plugins/pipeline-review.yaml",
+        "verification_path": "registry/verification/anthropic-knowledge-work-plugins/pipeline-review.yaml",
+        "review_date": "2026-08-29",
+        "verification_status": "rejected",
+        "validation_status": "not-run",
+        "static_score": "11/20",
+        "unchanged_use_approved": false
+      },
+      {
+        "id": "bm629-agent-skills/external-content-sanitizer",
+        "paths": [
+          "security/privacy-engineering"
+        ],
+        "source_repository": "https://github.com/bm629/agent-skills",
+        "source_path": "skills/external-content-sanitizer/SKILL.md",
+        "source_pin": "f6a700ea94a16cf8e0b5e563d4d48d85503e41f6",
+        "entrypoint_blob": "f4520bfb8b4aab67109171d42dfc3ec0fbb5bc45",
+        "provenance_path": "registry/skills/bm629-agent-skills/external-content-sanitizer.yaml",
+        "verification_path": "registry/verification/bm629-agent-skills/external-content-sanitizer.yaml",
+        "review_date": "2026-10-31",
+        "verification_status": "rejected",
+        "validation_status": "not-run",
+        "static_score": "13/20",
+        "unchanged_use_approved": false
+      },
+      {
+        "id": "anthropic-knowledge-work-plugins/data-visualization",
+        "paths": [
+          "analytics/visualization",
+          "visual-design/information-visualization"
+        ],
+        "source_repository": "https://github.com/anthropics/knowledge-work-plugins",
+        "source_path": "data/skills/data-visualization/SKILL.md",
+        "source_pin": "ca3e3fb2c4a1d3eea73fc003998faef6daa650b8",
+        "entrypoint_blob": "409cce60f59b463a8386c83cde03dc7e70be93f3",
+        "provenance_path": "registry/skills/anthropic-knowledge-work-plugins/data-visualization.yaml",
+        "verification_path": "registry/verification/anthropic-knowledge-work-plugins/data-visualization.yaml",
+        "review_date": "2026-08-29",
+        "verification_status": "verified",
+        "validation_status": "not-run",
+        "static_score": "18/20",
+        "unchanged_use_approved": false
+      },
+      {
+        "id": "anthropic-knowledge-work-plugins/brand-review",
+        "paths": [
+          "marketing/branding"
+        ],
+        "source_repository": "https://github.com/anthropics/knowledge-work-plugins",
+        "source_path": "marketing/skills/brand-review/SKILL.md",
+        "source_pin": "ca3e3fb2c4a1d3eea73fc003998faef6daa650b8",
+        "entrypoint_blob": "25ae9d95120b8eda4a61cb91da67cb48c15d3132",
+        "provenance_path": "registry/skills/anthropic-knowledge-work-plugins/brand-review.yaml",
+        "verification_path": "registry/verification/anthropic-knowledge-work-plugins/brand-review.yaml",
+        "review_date": "2026-08-29",
+        "verification_status": "verified",
+        "validation_status": "not-run",
+        "static_score": "17/20",
         "unchanged_use_approved": false
       }
     ]

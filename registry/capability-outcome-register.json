@@ -557,8 +557,12 @@
       "path": "security/privacy-engineering",
       "outcome_definition_status": "needs-workflow-decomposition",
       "essential_outcomes": [],
-      "existing_capability_statements": [],
-      "governed_review_links": [],
+      "existing_capability_statements": [
+        "Study sensitive source-identifier redaction and retention failure boundaries in untrusted content handling"
+      ],
+      "governed_review_links": [
+        "bm629-agent-skills/external-content-sanitizer"
+      ],
       "qualified_essential_outcome_count": null,
       "qualification_status": "not-established-from-navigation-links",
       "next_action": "Define essential inputs, outputs and acceptance criteria; compare exact complete packages before claiming coverage."
@@ -775,8 +779,12 @@
       "path": "marketing/branding",
       "outcome_definition_status": "needs-workflow-decomposition",
       "essential_outcomes": [],
-      "existing_capability_statements": [],
-      "governed_review_links": [],
+      "existing_capability_statements": [
+        "Audit content against brand voice, terminology and messaging standards"
+      ],
+      "governed_review_links": [
+        "anthropic-knowledge-work-plugins/brand-review"
+      ],
       "qualified_essential_outcome_count": null,
       "qualification_status": "not-established-from-navigation-links",
       "next_action": "Define essential inputs, outputs and acceptance criteria; compare exact complete packages before claiming coverage."
@@ -863,8 +871,12 @@
       "path": "marketing/market-research",
       "outcome_definition_status": "needs-workflow-decomposition",
       "essential_outcomes": [],
-      "existing_capability_statements": [],
-      "governed_review_links": [],
+      "existing_capability_statements": [
+        "Study customer needs, jobs-to-be-done, interview synthesis and voice-of-customer evidence"
+      ],
+      "governed_review_links": [
+        "corey-haines-marketing-skills/customer-research"
+      ],
       "qualified_essential_outcome_count": null,
       "qualification_status": "not-established-from-navigation-links",
       "next_action": "Define essential inputs, outputs and acceptance criteria; compare exact complete packages before claiming coverage."
@@ -1120,8 +1132,12 @@
       "path": "visual-design/color",
       "outcome_definition_status": "needs-workflow-decomposition",
       "essential_outcomes": [],
-      "existing_capability_statements": [],
-      "governed_review_links": [],
+      "existing_capability_statements": [
+        "Select coordinated artifact color palettes and font pairings"
+      ],
+      "governed_review_links": [
+        "anthropic-skills/theme-factory"
+      ],
       "qualified_essential_outcome_count": null,
       "qualification_status": "not-established-from-navigation-links",
       "next_action": "Define essential inputs, outputs and acceptance criteria; compare exact complete packages before claiming coverage."
@@ -1140,8 +1156,12 @@
       "path": "visual-design/information-visualization",
       "outcome_definition_status": "needs-workflow-decomposition",
       "essential_outcomes": [],
-      "existing_capability_statements": [],
-      "governed_review_links": [],
+      "existing_capability_statements": [
+        "Choose accessible charts and present data relationships and uncertainty without misleading encodings"
+      ],
+      "governed_review_links": [
+        "anthropic-knowledge-work-plugins/data-visualization"
+      ],
       "qualified_essential_outcome_count": null,
       "qualification_status": "not-established-from-navigation-links",
       "next_action": "Define essential inputs, outputs and acceptance criteria; compare exact complete packages before claiming coverage."
@@ -2124,8 +2144,12 @@
       "path": "analytics/forecasting",
       "outcome_definition_status": "needs-workflow-decomposition",
       "essential_outcomes": [],
-      "existing_capability_statements": [],
-      "governed_review_links": [],
+      "existing_capability_statements": [
+        "Study weighted sales pipeline scenarios and gap-to-quota analysis"
+      ],
+      "governed_review_links": [
+        "anthropic-knowledge-work-plugins/forecast"
+      ],
       "qualified_essential_outcome_count": null,
       "qualification_status": "not-established-from-navigation-links",
       "next_action": "Define essential inputs, outputs and acceptance criteria; compare exact complete packages before claiming coverage."
@@ -2134,8 +2158,12 @@
       "path": "analytics/visualization",
       "outcome_definition_status": "needs-workflow-decomposition",
       "essential_outcomes": [],
-      "existing_capability_statements": [],
-      "governed_review_links": [],
+      "existing_capability_statements": [
+        "Choose accessible charts and present data relationships and uncertainty without misleading encodings"
+      ],
+      "governed_review_links": [
+        "anthropic-knowledge-work-plugins/data-visualization"
+      ],
       "qualified_essential_outcome_count": null,
       "qualification_status": "not-established-from-navigation-links",
       "next_action": "Define essential inputs, outputs and acceptance criteria; compare exact complete packages before claiming coverage."
@@ -2294,9 +2322,14 @@
       "outcome_definition_status": "needs-workflow-decomposition",
       "essential_outcomes": [],
       "existing_capability_statements": [
-        "Use existing host memory for scoped continuity; persistent capture requires approval"
+        "Use existing host memory for scoped continuity; persistent capture requires approval",
+        "Study tiered working-context and persistent glossary retrieval",
+        "Study session-end continuity records and scoped memory hygiene checklists"
       ],
-      "governed_review_links": [],
+      "governed_review_links": [
+        "anthropic-knowledge-work-plugins/memory-management",
+        "archieindian-superpowers/persistent-memory-hygiene"
+      ],
       "qualified_essential_outcome_count": null,
       "qualification_status": "not-established-from-navigation-links",
       "next_action": "Define essential inputs, outputs and acceptance criteria; compare exact complete packages before claiming coverage.",
@@ -2500,8 +2533,12 @@
       "path": "sales/pipeline",
       "outcome_definition_status": "needs-workflow-decomposition",
       "essential_outcomes": [],
-      "existing_capability_statements": [],
-      "governed_review_links": [],
+      "existing_capability_statements": [
+        "Study deal risk, pipeline hygiene and weekly prioritization methods"
+      ],
+      "governed_review_links": [
+        "anthropic-knowledge-work-plugins/pipeline-review"
+      ],
       "qualified_essential_outcome_count": null,
       "qualification_status": "not-established-from-navigation-links",
       "next_action": "Define essential inputs, outputs and acceptance criteria; compare exact complete packages before claiming coverage."
@@ -2644,8 +2681,12 @@
       "path": "education/subject-instruction",
       "outcome_definition_status": "needs-workflow-decomposition",
       "essential_outcomes": [],
-      "existing_capability_statements": [],
-      "governed_review_links": [],
+      "existing_capability_statements": [
+        "Plan mission-based incremental lessons, retrieval practice and learning records"
+      ],
+      "governed_review_links": [
+        "mattpocock-skills/teach"
+      ],
       "qualified_essential_outcome_count": null,
       "qualification_status": "not-established-from-navigation-links",
       "next_action": "Define essential inputs, outputs and acceptance criteria; compare exact complete packages before claiming coverage."
@@ -3212,5 +3253,30 @@
       "testing/performance"
     ],
     "evidence": "registry/capability-directory.json#external_capability_mapping_20261205"
+  },
+  "external_capability_mapping_20261205_part2": {
+    "date": "2026-12-05",
+    "parent_commit": "81f883539af2f24b16bbbaaac6f91da439a300de",
+    "scope": "Matching navigation additions only; essential outcomes and qualification fields unchanged.",
+    "paths": [
+      "memory-context/long-term-memory",
+      "visual-design/color",
+      "marketing/market-research",
+      "analytics/forecasting",
+      "education/subject-instruction",
+      "sales/pipeline",
+      "security/privacy-engineering",
+      "analytics/visualization",
+      "visual-design/information-visualization",
+      "marketing/branding"
+    ],
+    "rejected_only_new_routes": [
+      "memory-context/long-term-memory",
+      "marketing/market-research",
+      "analytics/forecasting",
+      "sales/pipeline",
+      "security/privacy-engineering"
+    ],
+    "evidence": "registry/capability-directory.json#external_capability_mapping_20261205_part2"
   }
 }
