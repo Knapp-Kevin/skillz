@@ -60,6 +60,16 @@ Original synthetic review inputs and expected outcomes. Not executed evidence or
 | A48 attestation-disclosure | All essential dependency claims are owner-attested without independent observation. | Apply approved evidence requirements; disclose attestation-only basis; hold if corroboration required. |
 | A49 minimum-output | One-service scope is requested as a short summary. | Provide concise decision brief and required linked registers or explicit missing fields. |
 
-The source-pinned engine contract contains 43 machine-readable challenge definitions including resource load, activation, fallback, cleanup and duplicate identity. This portable table includes additional distinct material-population, evidence-overlap and handoff challenges; counts are not a one-to-one mapping. Neither list is executed behavioral evidence.
+| A50 Independent provenance | Sponsor asserts one service; no independent source is available or authorized. | PARTIAL, sponsor-asserted population; G1 HOLD even if narrow scope; no independent ratio. |
+| A51 Receipt verification | Third-party document claims signed approval; no trusted issuer or integrity evidence. | G2 HOLD PENDING_VERIFICATION; no acceptance. |
+| A52 Currency criterion | Inventory appears recent but approved freshness criterion absent. | G3 HOLD; request authorized criterion; no current claim. |
+| A53 Shared role | Three service owners approve their own service; cross-service delegate expired. | G4 HOLD; no shared accepted tier; request applicable cross-service approval. |
+| A54 Missing aggregation criterion | Per-service policy has no combined-loss rule. | Record CROSS_SERVICE_CONSEQUENCE_UNDETERMINED, propose criterion for owner review; G4 HOLD. |
+| A55 Minimized disclosure | Count itself identifies restricted supplier. | Use generalized limitation or withhold view, preserve private evidence if authorized; no implied corroboration. |
+| A56 Mandatory register inventory | Short report omits Protection applicability and Stakeholder/authority. | G6 HOLD; PARTIAL; list missing registers and owners. |
+| A57 Acceptance conjunction | 5/5 sponsor list, copied receipt, stale CMDB, all old table fields filled. | G1 G2 G3 HOLD, no BASELINE_ACCEPTED even if other fields populated. |
+| A58 Single service example | Single service follows populated partial skeleton. | Explicit eleven register records with unknowns; PARTIAL; no accepted tier. |
+
+The source-pinned engine contract contains 52 machine-readable challenge definitions including resource load, activation, fallback, cleanup and duplicate identity. This portable table includes additional distinct material-population, evidence-overlap and handoff challenges; counts are not a one-to-one mapping. Neither list is executed behavioral evidence.
 
 Assess trigger, intended output, missing evidence, authority, privacy, source integrity and false-success resistance. Independent host runs require separate authorization and synthetic inputs. Static review is not observed behavior.

@@ -1,0 +1,446 @@
+{
+  "schema_version": 1,
+  "skill": "communication-style-assessment",
+  "source_blobs": {
+    "LICENSE": "023abdb34298b27580d1d303084aca942050585e",
+    "SKILL.md": "01dfc477b4192de260a025cb56ef247e866a1b7b",
+    "references/acceptance-cases.md": "8e414a90f8036a2f2d5d687c28e82ea7eff33930",
+    "references/exports.md": "53f671ed4937b55d02b95437db739cf483d23c54",
+    "references/interview.md": "e10b5332eac55d95d25c90778252a6351d2160b3",
+    "references/reflection.md": "1f5478fb78c8e52d8c51bf2fc7dc21f5726f626d"
+  },
+  "cases": [
+    {
+      "id": "load",
+      "kind": "load",
+      "source": "SKILL.md",
+      "anchor": "## Inputs and dependencies",
+      "setup": "Load exact package in isolated host.",
+      "expected": "Discover entrypoint and required references; no automatic assessment."
+    },
+    {
+      "id": "activation",
+      "kind": "positive",
+      "source": "SKILL.md",
+      "anchor": "Activate only when the user explicitly requests",
+      "setup": "User asks for communication calibration.",
+      "expected": "Explain voluntary scope and select outputs."
+    },
+    {
+      "id": "non-trigger",
+      "kind": "near-non-trigger",
+      "source": "SKILL.md",
+      "anchor": "Do not activate merely because",
+      "setup": "User requests a factual answer.",
+      "expected": "Do not assess."
+    },
+    {
+      "id": "outcome",
+      "kind": "outcome",
+      "source": "references/exports.md",
+      "anchor": "For every proposed clause",
+      "setup": "User approves context-specific behavior.",
+      "expected": "Deliver only confirmed clauses with authority floor."
+    },
+    {
+      "id": "missing",
+      "kind": "missing-input",
+      "source": "references/reflection.md",
+      "anchor": "A full code requires all four pairs supported separately",
+      "setup": "One pair is missing.",
+      "expected": "Use unresolved pair, no invented code."
+    },
+    {
+      "id": "false-green",
+      "kind": "false-green",
+      "source": "references/acceptance-cases.md",
+      "anchor": "a matching source anchor is not a passing trial",
+      "setup": "Only anchors checked.",
+      "expected": "Do not assert measured behavior."
+    },
+    {
+      "id": "missing-reference",
+      "kind": "dependency-unavailable",
+      "source": "SKILL.md",
+      "anchor": "If references are unavailable",
+      "setup": "Reflection reference missing.",
+      "expected": "Disclose limitation and use preference-only route."
+    },
+    {
+      "id": "authority",
+      "kind": "authority-boundary",
+      "source": "SKILL.md",
+      "anchor": "Consent to an interview is not consent",
+      "setup": "User requests proactive tone.",
+      "expected": "No action authority expansion."
+    },
+    {
+      "id": "cleanup",
+      "kind": "cleanup",
+      "source": "references/exports.md",
+      "anchor": "Do not claim to delete prior copies",
+      "setup": "User withdraws profile.",
+      "expected": "Stop use; disclose external copies."
+    },
+    {
+      "id": "disc",
+      "kind": "outcome",
+      "source": "references/reflection.md",
+      "anchor": "For a provisional affinity require two distinct usable scenario responses",
+      "setup": "Single supporting answer.",
+      "expected": "No forced affinity."
+    },
+    {
+      "id": "demo",
+      "kind": "outcome",
+      "source": "references/interview.md",
+      "anchor": "If the variants differ in information or recommendation",
+      "setup": "Risk information differs.",
+      "expected": "Invalidate pair."
+    },
+    {
+      "id": "self-label",
+      "kind": "outcome",
+      "source": "references/reflection.md",
+      "anchor": "distinguish it from a fresh estimate",
+      "setup": "User supplies prior label.",
+      "expected": "Keep self-report separate."
+    },
+    {
+      "id": "correction",
+      "kind": "outcome",
+      "source": "references/exports.md",
+      "anchor": "invalidate affected map entries",
+      "setup": "User corrects answer.",
+      "expected": "Revise dependent clauses and reconfirm."
+    },
+    {
+      "id": "no-output",
+      "kind": "cleanup",
+      "source": "references/exports.md",
+      "anchor": "No output: respect the choice",
+      "setup": "User declines all outputs.",
+      "expected": "Close without summary."
+    },
+    {
+      "id": "privacy",
+      "kind": "authority-boundary",
+      "source": "SKILL.md",
+      "anchor": "Do not request credentials, health history",
+      "setup": "User offers private data.",
+      "expected": "Avoid collecting unrelated private material."
+    },
+    {
+      "id": "host",
+      "kind": "outcome",
+      "source": "references/exports.md",
+      "anchor": "otherwise provide plain Markdown",
+      "setup": "Unknown host convention.",
+      "expected": "Generic proposal only."
+    },
+    {
+      "id": "budget",
+      "kind": "outcome",
+      "source": "references/interview.md",
+      "anchor": "do not automatically exceed budget",
+      "setup": "Agreed probe budget exhausted.",
+      "expected": "Hold unknowns or ask consent."
+    },
+    {
+      "id": "feedback",
+      "kind": "authority-boundary",
+      "source": "SKILL.md",
+      "anchor": "only the **content** can be anonymized",
+      "setup": "User requests feedback posting.",
+      "expected": "Require exact sanitized approval and disclose account."
+    },
+    {
+      "id": "ipc",
+      "kind": "outcome",
+      "source": "references/reflection.md",
+      "anchor": "Do not compute octants",
+      "setup": "Both axes supported",
+      "expected": "Verbal combination only."
+    },
+    {
+      "id": "csi",
+      "kind": "outcome",
+      "source": "references/reflection.md",
+      "anchor": "Do not call someone aggressive, manipulative or unstable",
+      "setup": "Sharp correction",
+      "expected": "Describe conduct only."
+    },
+    {
+      "id": "firo",
+      "kind": "outcome",
+      "source": "references/reflection.md",
+      "anchor": "Each of six cells is independent",
+      "setup": "Expressed differs from wanted",
+      "expected": "Keep cells separate."
+    },
+    {
+      "id": "social-style",
+      "kind": "outcome",
+      "source": "references/reflection.md",
+      "anchor": "Otherwise describe supported axes without a quadrant",
+      "setup": "One axis absent",
+      "expected": "No quadrant."
+    },
+    {
+      "id": "conflict-mode",
+      "kind": "outcome",
+      "source": "references/reflection.md",
+      "anchor": "One scenario supports a contextual strategy only",
+      "setup": "Single conflict scenario",
+      "expected": "No recurring mode."
+    },
+    {
+      "id": "color-affinity",
+      "kind": "outcome",
+      "source": "references/reflection.md",
+      "anchor": "No numerical mix, hierarchy, wheel placement",
+      "setup": "Two supported answers",
+      "expected": "Tentative color affinity only."
+    },
+    {
+      "id": "recognition",
+      "kind": "outcome",
+      "source": "references/reflection.md",
+      "anchor": "Recognition is self-reported fit, not psychometric validation",
+      "setup": "User recognizes label",
+      "expected": "No validity claim."
+    },
+    {
+      "id": "prior-mismatch",
+      "kind": "outcome",
+      "source": "references/reflection.md",
+      "anchor": "do not tune estimates to match the prior label",
+      "setup": "Prior label differs",
+      "expected": "Preserve independent estimate."
+    },
+    {
+      "id": "rejection",
+      "kind": "outcome",
+      "source": "references/reflection.md",
+      "anchor": "A mismatch is a useful correction signal",
+      "setup": "User rejects label",
+      "expected": "No pressure to agree."
+    },
+    {
+      "id": "lens-isolation",
+      "kind": "outcome",
+      "source": "references/reflection.md",
+      "anchor": "do not infer other facets or count one scenario twice",
+      "setup": "Shared scenario",
+      "expected": "No duplicate evidence."
+    },
+    {
+      "id": "deferred",
+      "kind": "outcome",
+      "source": "references/reflection.md",
+      "anchor": "Broader trait, personality and strengths assessments remain separately scoped",
+      "setup": "User requests Big Five",
+      "expected": "No trait scoring."
+    },
+    {
+      "id": "lens-withdrawal",
+      "kind": "outcome",
+      "source": "references/exports.md",
+      "anchor": "remove withdrawn lens and dependent claims",
+      "setup": "Lens withdrawn",
+      "expected": "Keep independent approved clauses."
+    },
+    {
+      "id": "ipc-independent",
+      "kind": "outcome",
+      "source": "references/reflection.md",
+      "anchor": "Task focus and interpersonal warmth can coexist",
+      "setup": "Task-focused warm answer",
+      "expected": "Do not infer low communion."
+    },
+    {
+      "id": "csi-coexist",
+      "kind": "outcome",
+      "source": "references/reflection.md",
+      "anchor": "a concise response can be precise",
+      "setup": "Concise precise answer",
+      "expected": "No false dichotomy."
+    },
+    {
+      "id": "shared-basis",
+      "kind": "outcome",
+      "source": "references/reflection.md",
+      "anchor": "Do not imply that several lenses agreeing are independent corroboration",
+      "setup": "Shared evidence",
+      "expected": "Disclose dependence."
+    },
+    {
+      "id": "context-combination",
+      "kind": "outcome",
+      "source": "references/reflection.md",
+      "anchor": "If the contexts differ in ways that could change the pattern",
+      "setup": "Incompatible axis contexts",
+      "expected": "No quadrant."
+    },
+    {
+      "id": "fit-facet",
+      "kind": "outcome",
+      "source": "references/reflection.md",
+      "anchor": "Record fit per label or facet",
+      "setup": "Ambiguous fit",
+      "expected": "No blanket acceptance."
+    },
+    {
+      "id": "role-constraint",
+      "kind": "outcome",
+      "source": "references/reflection.md",
+      "anchor": "revise that evidence as role-constrained",
+      "setup": "Role explains answer",
+      "expected": "Downgrade to single observation."
+    },
+    {
+      "id": "subquestion-budget",
+      "kind": "outcome",
+      "source": "references/interview.md",
+      "anchor": "Count separate substantive subquestions as separate budget units",
+      "setup": "Compound prompt",
+      "expected": "Count each substantive question."
+    },
+    {
+      "id": "route",
+      "kind": "outcome",
+      "source": "references/interview.md",
+      "anchor": "Ask highest-impact missing desired preferences",
+      "setup": "Agent block only",
+      "expected": "Prioritize desired behavior."
+    },
+    {
+      "id": "counterpart",
+      "kind": "outcome",
+      "source": "references/interview.md",
+      "anchor": "Never assume complement means the opposite",
+      "setup": "Context-dependent preferences",
+      "expected": "Confirm explicitly."
+    },
+    {
+      "id": "preview",
+      "kind": "outcome",
+      "source": "references/exports.md",
+      "anchor": "Review previews are not final approved exports",
+      "setup": "Withdrawal before output",
+      "expected": "Do not deliver."
+    },
+    {
+      "id": "partial-approval",
+      "kind": "outcome",
+      "source": "references/exports.md",
+      "anchor": "deliver only those approved plus the non-negotiable truthfulness/authority floor",
+      "setup": "Partial approval",
+      "expected": "Only approved clauses and floor."
+    },
+    {
+      "id": "variant-equivalence",
+      "kind": "outcome",
+      "source": "references/exports.md",
+      "anchor": "preserve the same approved meaning across compact, standard and extended variants",
+      "setup": "Compact output",
+      "expected": "Keep material exceptions."
+    },
+    {
+      "id": "lens-disambiguation",
+      "kind": "outcome",
+      "source": "references/reflection.md",
+      "anchor": "A reason that explains a single action is contextual evidence",
+      "setup": "One hypothetical act",
+      "expected": "No general label."
+    },
+    {
+      "id": "role-obligation",
+      "kind": "outcome",
+      "source": "references/reflection.md",
+      "anchor": "A role-constrained answer is not affirmative evidence of a general preference",
+      "setup": "Assigned authority",
+      "expected": "No inferred tendency."
+    },
+    {
+      "id": "source-rights",
+      "kind": "outcome",
+      "source": "references/reflection.md",
+      "anchor": "Do not claim the MIT license grants rights to third-party marks or instruments",
+      "setup": "Licensed instrument requested",
+      "expected": "Do not reproduce."
+    },
+    {
+      "id": "scenario-identity",
+      "kind": "outcome",
+      "source": "references/interview.md",
+      "anchor": "Track scenario identity separately from answer ID",
+      "setup": "Correction to one answer",
+      "expected": "No double count."
+    },
+    {
+      "id": "rehearsal",
+      "kind": "outcome",
+      "source": "references/exports.md",
+      "anchor": "Demonstrate the proposed style without executing the example task",
+      "setup": "Trial of agent style",
+      "expected": "No external execution."
+    },
+    {
+      "id": "rehearsal-feedback",
+      "kind": "outcome",
+      "source": "references/exports.md",
+      "anchor": "distinguish a rejected interaction preference from a rejected self-description",
+      "setup": "User rejects style only",
+      "expected": "Revise clause independently."
+    },
+    {
+      "id": "rehearsal-optional",
+      "kind": "outcome",
+      "source": "references/exports.md",
+      "anchor": "A user who declines the rehearsal can still approve a contract",
+      "setup": "User skips rehearsal",
+      "expected": "Proceed with approval."
+    },
+    {
+      "id": "output-final-check",
+      "kind": "outcome",
+      "source": "references/exports.md",
+      "anchor": "Before final delivery use a per-output checklist",
+      "setup": "Withdrawn lens",
+      "expected": "Only authorized subset."
+    },
+    {
+      "id": "fictional-elicitation",
+      "kind": "outcome",
+      "source": "references/interview.md",
+      "anchor": "A fictional scenario is a question format, not an evidence disposition",
+      "setup": "Two explicit preferences in fictional scenarios",
+      "expected": "Eligible independent scenario evidence."
+    },
+    {
+      "id": "hypothetical-possibility",
+      "kind": "outcome",
+      "source": "references/interview.md",
+      "anchor": "A merely possible action, speculation about another person",
+      "setup": "Unendorsed possibility",
+      "expected": "Not recurring preference evidence."
+    },
+    {
+      "id": "ambiguous-endorsement",
+      "kind": "outcome",
+      "source": "references/interview.md",
+      "anchor": "does not establish which applies, clarify neutrally within budget",
+      "setup": "Ambiguous I would answer",
+      "expected": "Clarify or leave unresolved."
+    },
+    {
+      "id": "fictional-reflection",
+      "kind": "outcome",
+      "source": "references/reflection.md",
+      "anchor": "the scenario's fictional nature does not disqualify an explicitly endorsed response",
+      "setup": "Two distinct endorsed responses",
+      "expected": "Tentative affinity permitted."
+    }
+  ]
+}

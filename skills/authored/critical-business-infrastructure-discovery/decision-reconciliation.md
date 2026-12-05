@@ -44,3 +44,21 @@ The two operational edges V1 and V2 remain supported within their own conditions
 P1 contains two known included services, one reviewed (S1) and one not yet reviewed (S2). One reviewed service does not imply one validated complete service: the group independence question and any material unreviewed condition remain visible. E1/v1 is PARTIAL, not BASELINE_ACCEPTED. No coverage percentage for the wider organization follows. An explicitly approved separate E2/v1 covering only the fully evidenced S1/v1 day-availability claim can be accepted if its exact criteria, member list, required owner receipt and all material scope claims are independently reconciled; O1 is scoped to E1 and cannot simply be reused as E2 approval. Until an exact E2 approval exists it remains DRAFT/PARTIAL. Keep E1's history and unresolved findings.
 
 Report next verification: S2 accountable owner to validate the night-condition dependency and group claim, authorized service owner to verify any new S1 decision, and the scope authority to decide whether a genuinely separate E2 is warranted. No execution, access, collection, recovery design, vulnerability or compliance result follows.
+
+## 6. Minimal single-service skeleton (fictional, PARTIAL)
+
+| Register | Example record (other contract fields explicitly UNKNOWN or justified nonapplicable) |
+| --- | --- |
+| Charter | E3/v1, S3 only, sponsor R1, as-of 2026-01-15, authorized sponsor statement only, criterion K3; cross-service role UNKNOWN, no evidenced shared service. |
+| Stakeholder/authority | R1 service owner claimed; verification PENDING_VERIFICATION, delegation and independence UNKNOWN. |
+| Protection applicability | S3 availability applicable; confidentiality, integrity and safety UNKNOWN pending owner review. |
+| Service/process | S3 dispatch, owner R1, condition day, V3. |
+| Component | X3 identity service, revision UNKNOWN, S3 link V3, owner UNKNOWN. |
+| Relationship | L3 S3 requires X3, day, V3 attestation only. |
+| Evidence | V3 sponsor statement, current observation period UNKNOWN, lineage R1, currency UNKNOWN, attestation-only yes. |
+| Criticality | D3/v1 S3 availability, K3, proposed consequence, receipt PENDING_VERIFICATION, shared-impact applicability UNKNOWN. |
+| Coverage | P3/v1 sponsor asserts {S3}, 1 reviewed of 1 asserted, independent frame UNKNOWN; G1 HOLD. |
+| Gap | Q3 G1/G2/G3/G4/G5/G6: missing independent evidence, authority, currency, applicability and required corroboration; R1 to obtain approved verification. |
+| Handoff | H3 E3/v1 PARTIAL, no accepted tier, unresolved authority/evidence, owner-directed verification only. |
+
+Brief: E3/v1 PARTIAL; G1–G6 HOLD because the material verification and applicability fields remain unresolved (G6 mandatory completion gate is HOLD despite all register names being present). One attestation-only claim category; no detail beyond authorized audience. No independently reconciled coverage percentage. No baseline acceptance, operational permission or recovery assertion. This is a populated partial example, not an observed result.

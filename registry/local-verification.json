@@ -1021,8 +1021,8 @@
       "skill_name": "technical-competency-calibration",
       "local_path": "skills/authored/technical-competency-calibration/SKILL.md",
       "fingerprint_algorithm": "git-blob-sha1",
-      "content_blob_sha": "7e8622920687393146a317bc28f2b00415b9a17c",
-      "complete_package_tree_sha": "9d3b55b476f9aad9635da4f114f9046b7a3fb7c6",
+      "content_blob_sha": "65fbe1f10b50b2f7861b79ad7c4fd47a6d6ac8f3",
+      "complete_package_tree_sha": "4ded519e8e50b051a0618b1f52381d5098942473",
       "verification_status": "unverified",
       "validation_status": "not-run",
       "rubric_score": "NOT_ASSESSED_NUMERIC_RUBRIC",
@@ -1048,8 +1048,116 @@
           "high"
         ]
       },
-      "notes": "Independent exact v1.1.0 ACCEPT_SCOPE for stable portable reference only: https://github.com/Knapp-Kevin/skillz/issues/1094#issuecomment-7394728303. 12/12 static/schema tests; fresh checker 10/10 assessed ready, 2 unassessed. LOW-1 illustration wording retained: required permission explicitly preserved, no authority inference. Four matched fictional profiles 536 to 191 words (64.4% fewer), 3607 to 1464 bytes (59.4% fewer); no measured token savings or native behavior. No numeric rubric promotion.",
+      "notes": "Independent exact v1.3.0 ACCEPT_SCOPE for stable portable reference, source only: https://github.com/Knapp-Kevin/skillz/issues/1129#issuecomment-7426876032. No material findings; N1/N2 retained as non-blocking advisories, N3 addressed by staged admission metadata. Targeted checker 10/10 assessed package-ready, 2 unassessed; 12 independent regression scripts and 3 exact-head hosted workflows passed. 31 A13 definitions and 59 source cases NOT_RUN as behavioral trials. Contextual same-account independence disclosed; owner gate, integrated-head checks and canonical delivery pending. No native, comparative, professional or psychometric validation or numeric rubric promotion. See docs/reviews/2026-12-04-technical-competency-calibration-v130-admission.md.",
+      "reviewed_at": "2026-12-04",
+      "previous_content_blob_sha": "b4cb6b94e4089d371cce12014111d6cbe8f8ab55",
+      "previous_package_tree_sha": "9c4f40c4316b6fe49a51096bc3153e3b294ef2dd"
+    },
+    {
+      "skill_name": "mcp-tool-surface-auditor",
+      "local_path": "skills/authored/mcp-tool-surface-auditor/SKILL.md",
+      "fingerprint_algorithm": "git-blob-sha1",
+      "content_blob_sha": "de2657b86ad500054bb2024ecb84c3fb00d698e9",
+      "complete_package_tree_sha": "080ec97a4325e98b3adf47cb5f6462455d5100cc",
+      "verification_status": "unverified",
+      "validation_status": "not-run",
+      "rubric_score": "NOT_ASSESSED_UPDATED_SOURCE",
+      "tags": {
+        "use_case": [
+          "mcp-debugging",
+          "connector-visibility",
+          "contract-drift"
+        ],
+        "lifecycle": [
+          "evaluation",
+          "verification"
+        ],
+        "characteristic": [
+          "privacy-bounded",
+          "offline",
+          "evidence-first",
+          "fail-closed"
+        ],
+        "authority": [
+          "read-only"
+        ],
+        "portability": [
+          "high"
+        ]
+      },
+      "notes": "Final v1.0.0 candidate: independent v0.9.0 ACCEPT_SCOPE #1097 comment 7418916578; three LOW advisory regression additions (107 methods specified), version and explanatory docs only. Comparator and fixtures unchanged. Exact successor qualification and independent final-delta review pending. No real MCP transport or host was inspected. Native and comparative outcomes NOT_RUN.",
       "reviewed_at": "2026-12-03"
+    },
+    {
+      "skill_name": "first-run-experience-validator",
+      "local_path": "skills/authored/first-run-experience-validator/SKILL.md",
+      "fingerprint_algorithm": "git-blob-sha1",
+      "content_blob_sha": "7d5e02a0241bb16ffc805fc703678883486f6535",
+      "complete_package_tree_sha": "b9f52dff3052d090367cc8773a4f4c262a73ffe2",
+      "verification_status": "unverified",
+      "validation_status": "not-run",
+      "rubric_score": "19/20",
+      "tags": {
+        "use_case": [
+          "first-run",
+          "onboarding",
+          "installation-instructions",
+          "novice-acceptance"
+        ],
+        "lifecycle": [
+          "documentation",
+          "testing",
+          "release-readiness"
+        ],
+        "characteristic": [
+          "standalone",
+          "offline",
+          "read-only",
+          "evidence-limits",
+          "fail-closed"
+        ],
+        "authority": [
+          "read-only"
+        ],
+        "portability": [
+          "high"
+        ]
+      },
+      "notes": "Exact v1.0.0 independent G5 ACCEPT_SCOPE for stable portable reference, source only: https://github.com/Knapp-Kevin/skillz/issues/1101#issuecomment-7423040135; separate receipt 7422714130. Carried 19/20 static rubric, no material findings; 10/10 assessed profiles ready, 2 unassessed HOLD, 82 fictional scenarios and 70 source cases NOT_RUN. Context-only reviewer separation disclosed; owner admission/publication decision pending. Native, installation, professional, comparative and consumer outcomes NOT_RUN.",
+      "reviewed_at": "2026-12-04"
+    },
+    {
+      "skill_name": "communication-style-assessment",
+      "local_path": "skills/authored/communication-style-assessment/SKILL.md",
+      "fingerprint_algorithm": "git-blob-sha1",
+      "content_blob_sha": "01dfc477b4192de260a025cb56ef247e866a1b7b",
+      "complete_package_tree_sha": "374798a9aca4a06056c49946a8ed68e45880cb12",
+      "verification_status": "unverified",
+      "validation_status": "not-run",
+      "rubric_score": "NOT_ASSESSED_NUMERIC_RUBRIC",
+      "tags": {
+        "use_case": [
+          "communication",
+          "evaluation"
+        ],
+        "lifecycle": [
+          "discovery",
+          "design"
+        ],
+        "characteristic": [
+          "evidence-first",
+          "human-review",
+          "safety-bounded"
+        ],
+        "authority": [
+          "generate-only"
+        ],
+        "portability": [
+          "high"
+        ]
+      },
+      "notes": "Independent exact v0.9.1 ACCEPT_SCOPE for stable portable source reference only: https://github.com/Knapp-Kevin/skillz/issues/1141#issuecomment-7429873717. Seven static regression suites (167 checks) passed; ten assessed host packaging profiles ready, two unassessed; three hosted workflows passed. Four single-run controlled emulation scripts reported successful, not native host tests. 92 behavioral definitions NOT_RUN as suite; 54 source anchors verified. Seven reviewer advisories, unrelated registry validation failures, vendor rights owner confirmation and contextual same-account independence limitations retained. Owner gate, integrated-head checks and actual delivery pending. No numeric rubric, professional, psychometric or production validation. See docs/reviews/2026-12-04-communication-style-assessment-v091-admission.md.",
+      "reviewed_at": "2026-12-04"
     }
   ],
   "retired_legacy_records": [

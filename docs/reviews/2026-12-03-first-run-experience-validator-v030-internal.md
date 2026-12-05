@@ -1,0 +1,3 @@
+# First-Run Experience Validator v0.3.0 internal development
+
+Predecessor 0d56ae0289cf42e9749a39dfaed65bb0692c3f6f: all four hosted gates PASS (47237814511, 47237814490, 47237814575, 47237814603). Successor package 4f6a83fa5d8176980794c557f95fa71911067770, SKILL 103c379dea916b4e8e34457bd5e0b5db45f82e73. Decision precedence closes a gap: mandatory noncritical failure cannot be waived, empty scope is HOLD, evidence axes conjunctive, conflicts unresolved, retry and supersession explicit. Six MIT files; 32 prior fictional scenarios and 23 prior source cases retained, 12 additional each; 12 worked fictional adjudications. No independent audit or native/installation outcome. Static successor gates pending; no merge or publication.

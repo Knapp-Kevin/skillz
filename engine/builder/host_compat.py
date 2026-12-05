@@ -199,7 +199,7 @@ CLAUDE_DISCOVERY = {
         "Organize authorized files, classify, summarize, index, tag, deduplicate and plan reversible archives; visualize progress and maintain opt-in checkpoints. Read-only by default.",
     ),
     "first-run-experience-validator": (
-        "e2d2ec6367e97dd4008488f2098b5b90b9d7b8fd",
+        "7d5e02a0241bb16ffc805fc703678883486f6535",
         "Validate fresh-user onboarding against published instructions and a meaningful first outcome. Distinguish desk review, author tests, clean-host and novice evidence from green CI.",
     ),
     "healthcare-contract-forensics": (
@@ -207,7 +207,7 @@ CLAUDE_DISCOVERY = {
         "Audit authorized employer healthcare, PBM and benefits contracts for fees, rebates, opaque compensation, billing and audit restrictions. Not clinical advice or personal plan selection.",
     ),
     "mcp-tool-surface-auditor": (
-        "12bc7486b76aec0f39584b5b2c512e56103aaa7f",
+        "de2657b86ad500054bb2024ecb84c3fb00d698e9",
         "Compare captured backend tool registry, complete MCP tools/list and host-visible tool inventories. Locate observed differences without inventing cause, access or host support.",
     ),
     "meddpicc-opportunity-assurance": (

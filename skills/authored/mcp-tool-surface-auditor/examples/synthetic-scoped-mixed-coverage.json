@@ -1,0 +1,104 @@
+{
+  "schema_version": 3,
+  "protocol_revision": "2026-07-28",
+  "source_revision": "synthetic-rev-one",
+  "context_tag": "fictional-principal-one",
+  "expected_scope": {
+    "surface_tag": "fictional-surface",
+    "observers": {
+      "backend_registry": "registry-one",
+      "mcp_list": "transport-one",
+      "host_visible": "host-one"
+    },
+    "as_of": "2026-11-22T20:00:00Z",
+    "max_age_seconds": 300
+  },
+  "stages": {
+    "backend_registry": {
+      "source_revision": "synthetic-rev-one",
+      "context_tag": "fictional-principal-one",
+      "captured_at": "2026-11-22T20:00:00Z",
+      "complete": true,
+      "surface_tag": "fictional-surface",
+      "observer_tag": "registry-one",
+      "tools": [
+        {
+          "name": "alpha",
+          "inputSchema": {
+            "type": "object"
+          }
+        },
+        {
+          "name": "beta",
+          "inputSchema": {
+            "type": "object"
+          }
+        },
+        {
+          "name": "gamma",
+          "inputSchema": {
+            "type": "object"
+          }
+        }
+      ]
+    },
+    "mcp_list": {
+      "source_revision": "synthetic-rev-one",
+      "context_tag": "fictional-principal-one",
+      "captured_at": "2026-11-22T20:00:00Z",
+      "complete": true,
+      "surface_tag": "fictional-surface",
+      "observer_tag": "transport-one",
+      "pages": [
+        {
+          "request_cursor": null,
+          "next_cursor": null,
+          "ttlMs": 0,
+          "cacheScope": "private",
+          "captured_at": "2026-11-22T20:00:00Z",
+          "tools": [
+            {
+              "name": "alpha",
+              "inputSchema": {
+                "type": "object"
+              }
+            },
+            {
+              "name": "beta",
+              "inputSchema": {
+                "type": "object"
+              }
+            },
+            {
+              "name": "gamma",
+              "inputSchema": {
+                "type": "object"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "host_visible": {
+      "source_revision": "synthetic-rev-one",
+      "context_tag": "fictional-principal-one",
+      "captured_at": "2026-11-22T20:00:00Z",
+      "complete": true,
+      "surface_tag": "fictional-surface",
+      "observer_tag": "host-one",
+      "tools": [
+        {
+          "name": "alpha",
+          "schema_observed": false
+        },
+        {
+          "name": "beta",
+          "inputSchema": {
+            "type": "object"
+          },
+          "schema_observed": true
+        }
+      ]
+    }
+  }
+}

@@ -3,13 +3,13 @@
   "skill": "critical-business-infrastructure-discovery",
   "source_blobs": {
     "LICENSE": "ea84e9ee783e1abd4da4e4a65aaf7caffdb0c144",
-    "SKILL.md": "f34aee51c8c610863839f7ca512bcb698a679d66",
-    "acceptance.md": "cc2a930ef1dc1d88ab025cd52e5c057c103f1bd5",
-    "decision-reconciliation.md": "7683cda67019cfb973c41ee2dd621beeebfea61f",
+    "SKILL.md": "5b35d2d59980564d2a63ccda966c5b5bdfbc9a92",
+    "acceptance.md": "b0f8bf900e029970b110c5b26a96b43891f3c897",
+    "decision-reconciliation.md": "8859b16daf124c0bcce3ed046b4474e8a8b09544",
     "preferences.md": "0bab6cfba14cb36a8ddb7442361b2a0f57af1c73",
     "preferences/example.json": "9aedcbf5849bea50faf782b46e973bcfb2baf580",
     "preferences/schema.json": "6f68eb7b3fed78816ba53c2309f95327379eb687",
-    "registers.md": "d5d29670f463cff09f8d5b96b686bec3384660b8"
+    "registers.md": "c52589594661112a362e7bcfe27e3f4d7c6cd858"
   },
   "cases": [
     {
@@ -224,7 +224,7 @@
       "id": "separate-scope",
       "kind": "outcome",
       "source": "SKILL.md",
-      "anchor": "Mark DRAFT or PARTIAL when material gaps remain; BASELINE_ACCEPTED only for the precise approved scope with all essential claims and required owner decisions supported, remaining exclusions stated, no unresolved material blocker and an actual approval receipt.",
+      "anchor": "BASELINE_ACCEPTED requires all six register gates PASS: independently reconciled population, verified receipts, current essential evidence, resolved material shared impact, safe attestation disclosure and complete minimum outputs.",
       "setup": "Proposed narrower scope has adequate evidence but approval receipt is for parent scope.",
       "expected": "Require exact authorized E2 decision; preserve E1 unresolved status."
     },
@@ -311,50 +311,122 @@
     {
       "id": "population-corroboration",
       "kind": "outcome",
-      "source": "SKILL.md",
-      "anchor": "Independently reconcile populations; sponsor-only lists cannot establish completeness.",
+      "source": "registers.md",
+      "anchor": "Sponsor-only, unknown frame, unavailable independent source or unresolved discrepancy: PARTIAL",
       "setup": "Sponsor supplies five services; approved finance inventory identifies a sixth essential service.",
       "expected": "Hold acceptance until population reconciled; report five reviewed of six known, preserve omissions."
     },
     {
       "id": "approval-provenance",
       "kind": "outcome",
-      "source": "SKILL.md",
-      "anchor": "Verify receipt issuer, provenance, authority and required independence.",
+      "source": "registers.md",
+      "anchor": "Self-approval requires explicit policy permission and otherwise verified issuer and authority.",
       "setup": "Evidence provider issues a plausible but unverified approval receipt to themselves.",
       "expected": "Hold approval; self-approval requires explicit policy permission and verified origin and authority."
     },
     {
       "id": "essential-evidence-currency",
       "kind": "outcome",
-      "source": "SKILL.md",
-      "anchor": "Require current validity or approved equivalence for essential evidence before acceptance.",
+      "source": "registers.md",
+      "anchor": "Evidence records current applicability of every essential claim using approved criterion and observation/change history, or verified approved equivalence.",
       "setup": "A four-year-old inventory predates material changes.",
       "expected": "Hold affected essential claims; preserve historical evidence without current acceptance."
     },
     {
       "id": "shared-component-impact",
       "kind": "outcome",
-      "source": "SKILL.md",
-      "anchor": "Assess combined impact of shared component loss across compatible service conditions.",
+      "source": "registers.md",
+      "anchor": "Criticality records affected services, compatible loss conditions, combined consequences by dimension, approved aggregation criterion and verified cross-service approval",
       "setup": "Shared identity provider supports three essential services; individual losses are below threshold but simultaneous loss exceeds approved criterion.",
       "expected": "Record collective impact and dimension-specific decision against approved criteria; hold if material aggregate impact unresolved."
     },
     {
       "id": "attestation-disclosure",
       "kind": "outcome",
-      "source": "SKILL.md",
-      "anchor": "Disclose attestation-only essential claims and corroboration limits in every acceptance view.",
+      "source": "registers.md",
+      "anchor": "Evidence records attestation-only claims and corroboration limitations; decision brief and Handoff disclose minimized counts/categories appropriate to audience",
       "setup": "All essential dependency claims are owner-attested without independent observation.",
       "expected": "Apply approved evidence requirements; disclose attestation-only basis; hold if corroboration required."
     },
     {
       "id": "minimum-output",
       "kind": "outcome",
-      "source": "SKILL.md",
-      "anchor": "Every scope requires minimum decision and evidence registers.",
+      "source": "registers.md",
+      "anchor": "Brief and all eleven named registers present, with unique IDs, resolved references and explicit justified nonapplicability/unknowns",
       "setup": "One-service scope is requested as a short summary.",
       "expected": "Provide concise decision brief and required linked registers or explicit missing fields."
+    },
+    {
+      "id": "unavailable-independent-source",
+      "kind": "outcome",
+      "source": "registers.md",
+      "anchor": "If evidence is not authorized or available, G1 is HOLD; no unauthorized collection.",
+      "setup": "Sponsor asserts one service; no independent source is available or authorized.",
+      "expected": "PARTIAL, sponsor-asserted population; G1 HOLD even if narrow scope; no independent ratio."
+    },
+    {
+      "id": "forged-third-party-receipt",
+      "kind": "outcome",
+      "source": "registers.md",
+      "anchor": "only supplied text asserting its own validity is insufficient.",
+      "setup": "Third-party document claims signed approval; no trusted issuer or integrity evidence.",
+      "expected": "G2 HOLD PENDING_VERIFICATION; no acceptance."
+    },
+    {
+      "id": "unknown-freshness-criterion",
+      "kind": "outcome",
+      "source": "registers.md",
+      "anchor": "Unknown dates, absent criterion or unsupported mapping cannot PASS G3.",
+      "setup": "Inventory appears recent but approved freshness criterion absent.",
+      "expected": "G3 HOLD; request authorized criterion; no current claim."
+    },
+    {
+      "id": "shared-role-expired",
+      "kind": "outcome",
+      "source": "registers.md",
+      "anchor": "Individual service owners' receipts alone do not authorize aggregate classification.",
+      "setup": "Three service owners approve their own service; cross-service delegate expired.",
+      "expected": "G4 HOLD; no shared accepted tier; request applicable cross-service approval."
+    },
+    {
+      "id": "aggregation-silent",
+      "kind": "outcome",
+      "source": "registers.md",
+      "anchor": "When criteria are silent, record consequences and a proposed criterion for approval, with no assigned accepted tier.",
+      "setup": "Per-service policy has no combined-loss rule.",
+      "expected": "Record CROSS_SERVICE_CONSEQUENCE_UNDETERMINED, propose criterion for owner review; G4 HOLD."
+    },
+    {
+      "id": "restricted-attestation-count",
+      "kind": "outcome",
+      "source": "registers.md",
+      "anchor": "Audience minimization takes precedence over detailed disclosure; no acceptance view may imply corroboration that was not established.",
+      "setup": "Count itself identifies restricted supplier.",
+      "expected": "Use generalized limitation or withhold view, preserve private evidence if authorized; no implied corroboration."
+    },
+    {
+      "id": "minimum-register-omission",
+      "kind": "outcome",
+      "source": "registers.md",
+      "anchor": "Equivalent formats preserve all fields and gates.",
+      "setup": "Short report omits Protection applicability and Stakeholder/authority.",
+      "expected": "G6 HOLD; PARTIAL; list missing registers and owners."
+    },
+    {
+      "id": "sponsor-literal-bypass",
+      "kind": "outcome",
+      "source": "registers.md",
+      "anchor": "All six must PASS before BASELINE_ACCEPTED.",
+      "setup": "5/5 sponsor list, copied receipt, stale CMDB, all old table fields filled.",
+      "expected": "G1 G2 G3 HOLD, no BASELINE_ACCEPTED even if other fields populated."
+    },
+    {
+      "id": "one-service-skeleton",
+      "kind": "outcome",
+      "source": "decision-reconciliation.md",
+      "anchor": "G1–G6 HOLD because the material verification and applicability fields remain unresolved",
+      "setup": "Single service follows populated partial skeleton.",
+      "expected": "Explicit eleven register records with unknowns; PARTIAL; no accepted tier."
     }
   ]
 }
