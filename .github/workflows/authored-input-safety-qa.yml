@@ -7,7 +7,7 @@ on:
 permissions:
   contents: read
 jobs:
-  navigator-baseline:
+  navigator-mature:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     strategy:
@@ -17,41 +17,41 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          ref: 3363cea15cf249198e30336bda08adecc5fdbf4d
+          ref: 176c188a332ca633c61042eb0a1ff342accb8f13
           persist-credentials: false
       - uses: actions/setup-python@v6
         with:
           python-version: ${{ matrix.python-version }}
-      - name: Exact baseline and synthetic decision challenges
+      - name: Exact mature source regressions and targeted sixth mutation
         shell: bash
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = "3363cea15cf249198e30336bda08adecc5fdbf4d"
-          test "$(git rev-parse HEAD:skills/authored/effort-allocation-navigator)" = "351c4898ceb72d0de3abcf0058d9d0b3b1232e0c"
+          test "$(git rev-parse HEAD)" = "176c188a332ca633c61042eb0a1ff342accb8f13"
+          test "$(git rev-parse HEAD:skills/authored/effort-allocation-navigator)" = "d323a66db499a8097f0125f30d8597c64f30bf1d"
+          test "$(git rev-parse HEAD:skills/authored/effort-allocation-navigator/SKILL.md)" = "f0626f522bfc0149885aff78ef7e5e941cadef11"
           cd skills/authored/effort-allocation-navigator
           python -B -m unittest discover -s tests -p 'test_*.py' -v
           PYTHONPATH=tests python -B - <<'PY'
-          import copy, json, os, sys, tempfile, subprocess
+          import json, os, subprocess, sys, tempfile, types, unittest
           from pathlib import Path
           from unittest.mock import patch
-          from test_continuity import planner, task, snap
-          print("Python",sys.version,flush=True)
-          def primary(data, label):
-              result=planner.plan(data)
-              print(label, result["mode"], json.dumps(result["choices"]),flush=True)
+          import test_boundary_remediation as tests
+          source=Path(tests.planner.__file__).read_text(encoding="utf-8")
+          anchor='if task["state"] == "done" and key not in identity_holds:'
+          assert source.count(anchor)==1
+          mutant=types.ModuleType("scope_mutant")
+          mutant.__file__=tests.planner.__file__
+          exec(compile(source.replace(anchor,'if task["state"] == "done":',1),mutant.__file__,"exec"),mutant.__dict__)
+          result=unittest.TestResult()
+          with patch.object(tests,"planner",mutant):
+              tests.BoundaryTests("test_off_goal_unverified_protected_done_not_hidden").run(result)
+          assert result.testsRun==1 and len(result.failures)==2 and not result.errors
+          print("SIXTH_MUTATION_DETECTED 2/2 assertion failures, no errors",flush=True)
           with tempfile.TemporaryDirectory() as tmp:
               root=Path(tmp)
               f=root/"tasks.json"
-              good=json.dumps(snap(task("work"))).encode()
-              f.write_bytes(good)
-              assert planner.read_input(f)==json.loads(good)
-              with patch.object(Path,"read_bytes",return_value=b" "*(planner.MAX_BYTES+1)+good) as reader:
-                  try:
-                      planner.read_input(f)
-                  except planner.Invalid:
-                      print("POST_STAT_GROWTH rejected after unrestricted read",reader.called,reader.call_args,flush=True)
-                  else:
-                      print("POST_STAT_GROWTH accepted",flush=True)
+              f.write_text(json.dumps(tests.snap(tests.task("work"))))
+              assert tests.planner.read_input(f)["tasks"][0]["id"]=="work"
               alias=root/"alias"
               alias.symlink_to(f)
               linked=root/"linked"
@@ -59,77 +59,26 @@ jobs:
               fifo=root/"pipe"
               os.mkfifo(fifo)
               for path in (alias,linked/"tasks.json",fifo):
-                  res=subprocess.run([sys.executable,"-B","scripts/plan.py","--input",str(path)],capture_output=True,text=True,timeout=5)
-                  print("INPUT_CONTROL",path.name,res.returncode,res.stdout.strip(),flush=True)
-                  assert res.returncode==2 and json.loads(res.stdout)["status"]=="INVALID_INPUT"
-          before=snap(task("work",state="doing"))
-          after=snap(task("work",state="doing",external_blocker=True),day="2026-11-24")
-          print("RESUME_EXTERNAL_BLOCK",planner.compare_snapshots(before,after)["resume_candidate_ids"],flush=True)
-          before=snap(task("approval"),task("work",state="doing"))
-          after=snap(task("approval"),task("work",state="doing",depends_on=["approval"]),day="2026-11-24")
-          print("RESUME_DEPENDENCY_BLOCK",planner.compare_snapshots(before,after)["resume_candidate_ids"],flush=True)
-          before=snap(task("gate",kind="milestone",state="doing",effort_minutes=None,value=None))
-          print("RESUME_MILESTONE",planner.compare_snapshots(before,copy.deepcopy(before))["resume_candidate_ids"],flush=True)
-          before=snap(task("prep",label="Old work"),task("gate",depends_on=["prep"]),task("ship",depends_on=["gate"]))
-          after=snap(task("prep",label="Other work",state="done"),task("gate",state="done",depends_on=["prep"]),task("ship",depends_on=["gate"]),day="2026-11-24")
-          delta=planner.compare_snapshots(before,after)
-          print("TRANSITIVE_IDENTITY",json.dumps({k:delta[k] for k in ("identity_review_ids","completed_claim_ids","newly_ready_ids")}),flush=True)
-          before=snap(task("prep",label="Old work"),task("ship",depends_on=["prep"]))
-          after=snap(task("prep",label="Other work",state="done"),task("ship",depends_on=["prep"]),day="2026-11-24")
-          delta=planner.compare_snapshots(before,after)
-          print("DIRECT_IDENTITY",json.dumps({k:delta[k] for k in ("identity_review_ids","completed_claim_ids","newly_ready_ids")}),flush=True)
-          safe=task("safety-work",obligation="safety")
-          deadline_unknown=task("deadline-work",due_date="2026-11-24",deadline_evidence="owner-confirmed",effort_minutes=None)
-          deadline_gate=task("deadline-gate",kind="milestone",due_date="2026-11-24",deadline_evidence="owner-confirmed",effort_minutes=None,value=None)
-          primary(snap(safe,deadline_unknown),"LANE_DEADLINE_UNKNOWN")
-          primary(snap(safe,deadline_gate),"LANE_DEADLINE_MILESTONE")
-          primary(snap(safe,task("deadline-work",due_date="2026-11-24",deadline_evidence="owner-confirmed")),"LANE_SCORED_CONTROL")
-          primary(snap(task("safety-work",obligation="safety",effort_minutes=None),task("deadline-work",due_date="2026-11-24",deadline_evidence="owner-confirmed")),"LANE_SAFETY_UNKNOWN_CONTROL")
-          primary(snap(task("gate",kind="milestone",effort_minutes=None,value=None),task("safety-delivery",depends_on=["gate"],obligation="safety"),task("chore")),"LANE_SAFETY_DEPENDENCY_GATE")
+                  result=subprocess.run([sys.executable,"-B","scripts/plan.py","--input",str(path)],capture_output=True,text=True,timeout=5)
+                  assert result.returncode==2 and json.loads(result.stdout)["status"]=="INVALID_INPUT"
+                  print("INPUT_CONTROL",path.name,"PASS",flush=True)
           PY
-
-  indexed-discovery:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 5
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        with:
-          ref: 3363cea15cf249198e30336bda08adecc5fdbf4d
-          persist-credentials: false
-      - name: Broader indexed comparator discovery
+      - name: Static host admission (not native loading or behavior)
+        if: matrix.python-version == '3.11'
         shell: bash
         run: |
           set -euo pipefail
-          python3 -B - <<'PY'
-          import json,re
+          python -B engine/builder/host_compat.py --skill effort-allocation-navigator --require-authored-ready > /tmp/navigator-host.json
+          python -B - <<'PY'
+          import json
           from pathlib import Path
-          d=Path("registry/discovery")
-          rx=re.compile(r"prioriti[sz]|task[-_ ](?:triage|plan|priorit|rank|manag)|effort[-_ ](?:alloc|estimat)|critical[-_ ]path|dependenc(?:y|ies)[-_ ](?:graph|map|plan)|backlog[-_ ](?:triage|priorit|groom)|adhd|focus[-_ ](?:plan|task|session)|(?:decision|priority)[-_ ](?:matrix|framework)|eisenhower|time[-_ ](?:block|manag)|productivity[-_ ](?:coach|plan)|sprint[-_ ]plan",re.I)
-          families=[*sorted(d.glob("gitskills-g[123]-package-identities-*-part-*.json")),*sorted(d.glob("github-awesome-copilot-skill-paths-*.json")),*sorted(d.glob("openai-plugins-skill-paths-*.json")),*sorted((d/"leads").glob("agentskillexchange-skills-*-part-*.json")),*sorted((d/"leads").glob("j4flmao-agent-skills-*-part-*.json"))]
-          assert len(families)==26, [(str(p)) for p in families]
-          total=0
-          for p in families:
-              j=json.loads(p.read_text())
-              rows=[]
-              def walk(obj,context=None):
-                  if isinstance(obj,dict):
-                      context={**(context or {}),**{k:v for k,v in obj.items() if isinstance(v,str) and k in ("repository","source_repository","upstream_repository","source_pin","pinned_revision","pinned_commit","commit","source_commit","source_id")}}
-                      path=next((v for k,v in obj.items() if k in ("path","skill_path","entrypoint","canonical_path","source_path") and isinstance(v,str) and v.lower().endswith("skill.md")),None)
-                      if path:
-                          rows.append((path,context,{k:v for k,v in obj.items() if isinstance(v,str) and "sha" in k}))
-                      for v in obj.values():
-                          if isinstance(v,(list,dict)): walk(v,context)
-                  elif isinstance(obj,list):
-                      if obj and isinstance(obj[0],str) and obj[0].lower().endswith("skill.md"):
-                          rows.append((obj[0],context or {},obj[1:3]))
-                      else:
-                          for v in obj:
-                              if isinstance(v,(list,dict)): walk(v,context)
-              walk(j)
-              total+=len(rows)
-              hits=[row for row in rows if rx.search(row[0])]
-              print(p.name,"path records",len(rows),"matches",len(hits),"top keys",list(j)[:8],flush=True)
-              for row in hits:
-                  print("LEAD",json.dumps(row,sort_keys=True),flush=True)
-          print("Total parsed path records",total,flush=True)
+          d=json.loads(Path("/tmp/navigator-host.json").read_text())
+          assert len(d["results"])==10 and all(r["package_ready"] for r in d["results"])
+          assert d["host_qualification"]=="NOT_TESTED"
+          for r in d["results"]:
+              print("STATIC_HOST",r["host"],r["package_ready"],r.get("host_loaded"),r.get("behavior_tested"))
+          print("UNASSESSED",json.dumps(d["unassessed_hosts"]))
+          contract=json.loads(Path("engine/builder/examples/effort-allocation-navigator-source-contract.json").read_text())
+          assert len(contract["cases"])==29
+          print("DESIGNED_SOURCE_CASES",len(contract["cases"]),"NATIVE_NOT_RUN")
           PY
