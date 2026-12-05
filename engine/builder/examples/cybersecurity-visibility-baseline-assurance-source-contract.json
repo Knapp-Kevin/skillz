@@ -7,8 +7,8 @@
     "acceptance.md": "8e3c4ff4a73d55f857be70c87498841c37dba5b7",
     "coverage_check.py": "f294448921ebd8f7a07f87f3a20a4d1bb227d33e",
     "preferences.md": "0bab6cfba14cb36a8ddb7442361b2a0f57af1c73",
-    "preferences/example.json": "1b5b06f7268d1af1e0e9e4cc60704a5c21af43cf",
-    "preferences/schema.json": "79e2b3e27aa7f7d6b3d7985a6e202eae06c6e1c7",
+    "preferences/example.json": "bded2792fd26821ed524a8465972c20133ef5b22",
+    "preferences/schema.json": "192d58cbd97eb7ce34ac3f193f24a579ef1f1810",
     "registers.md": "8c5add4b013131db7f726f10be514f72fda2d9dd",
     "test_coverage_check.py": "8a8833639630f651ab7d0a1510d18c0620e8e873"
   },
