@@ -129,32 +129,32 @@
     {
       "id": "regular-input",
       "kind": "outcome",
-      "source": "scripts/score.py",
-      "anchor": "def check_regular(info):",
+      "source": "SKILL.md",
+      "anchor": "Reject nonregular and multiply linked inputs, including named pipes.",
       "setup": "Use regular and multiply linked synthetic files and a FIFO.",
       "expected": "Ordinary file works; unsafe types rejected."
     },
     {
       "id": "bounded-read",
       "kind": "outcome",
-      "source": "scripts/score.py",
-      "anchor": "while len(data) <= MAX_BYTES:",
+      "source": "SKILL.md",
+      "anchor": "Read through a bounded descriptor (at most 1 MiB plus one detection\nbyte); compare file identity and metadata before and after reading.",
       "setup": "Simulate growth past the input bound.",
       "expected": "Reject before parsing oversized bytes."
     },
     {
       "id": "invalid-json",
       "kind": "outcome",
-      "source": "scripts/score.py",
-      "anchor": "parse_float=Decimal, parse_int=bounded_int,",
+      "source": "SKILL.md",
+      "anchor": "Malformed or deeply nested JSON and excessive integer tokens must\nfail without emitting a result",
       "setup": "Supply nested and excessive integer JSON.",
       "expected": "Nonzero exit, no traceback or result."
     },
     {
       "id": "private-diagnostic",
       "kind": "outcome",
-      "source": "scripts/score.py",
-      "anchor": "safe_messages = {",
+      "source": "SKILL.md",
+      "anchor": "or disclosing paths or arbitrary field\nnames.",
       "setup": "Supply private filename and malformed field markers.",
       "expected": "Fixed safe diagnostics only."
     },
