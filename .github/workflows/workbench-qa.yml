@@ -50,7 +50,7 @@ jobs:
           tree = "4ded519e8e50b051a0618b1f52381d5098942473"
           blob = "65fbe1f10b50b2f7861b79ad7c4fd47a6d6ac8f3"
           host = "https://github.com/Knapp-Kevin/skillz/releases/"
-          built=pathlib.Path(tempfile.mkdtemp(prefix="tcc-local-build-"))
+          built=pathlib.Path(tempfile.mkdtemp(prefix="tcc-local-build-"))/"new-output"
           subprocess.run(["python3","-B","scripts/build-authored-downloads.py","--output",str(built)],check=True)
           names=["authored-download-manifest.json",slug+".zip",slug+"-gemini.zip",slug+"-m365.zip"]
           expected={name:(len((built/name).read_bytes()),hashlib.sha256((built/name).read_bytes()).hexdigest()) for name in names}
