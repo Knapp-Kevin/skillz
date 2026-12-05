@@ -1,0 +1,32 @@
+# Optional recognizable framework reflection
+
+## Scope and rights
+This is original, informal reflection using publicly described concepts, not an official assessment. Do not administer, score or reproduce proprietary questionnaires, licensed scoring keys, graphics or reports. Do not claim equivalent results, psychometric reliability, predictive validity, norms or endorsement. The concepts are separate lenses; no conversion between DISC and Jungian labels. Use only explicit user answers to the selected framework's original probes. No inferential shortcuts from writing style, occupation, communication preferences, demographic or health information. A user may supply a prior result voluntarily; distinguish it from a fresh estimate, and do not demand proof or retrieve the original report.
+
+Conceptual sources for maintainer review (not runtime dependencies): Interpersonal Circumplex agency and communion (https://pubmed.ncbi.nlm.nih.gov/19667139/); expressed/wanted interpersonal behavior (FIRO concepts); Communication Styles Inventory (https://doi.org/10.1177/0093650211413571); DISC-style blends (https://www.discprofile.com/disc-styles); Jungian preference pairs (https://www.myersbriggs.org/my-mbti-personality-type/the-mbti-preferences/); copyright boundaries (https://www.myersbriggs.org/using-type-as-a-professional/mbti-permission-trademarks/). Original questions below are not borrowed instrument items. No validation of the short interview is established.
+
+## DISC-style reflection
+Explore four recognizable descriptive affinities, not a scored profile. D: taking charge, moving toward outcomes; I: engaging and persuading through interaction; S: supporting continuity and cooperation; C: attending to criteria, precision and quality. These are simplified descriptions, not official definitions, and none is better. One person can express all four in different situations.
+
+Original probes, each with free response and an optional neutral follow-up:
+- D01: A shared project has stalled. What part would you naturally take: suggest a direction, generate enthusiasm, help the group coordinate, inspect what is unclear, something else? Why?
+- D02: A change to an agreed plan is proposed. What do you tend to do first and what matters most to you?
+- D03: A group has competing ideas and a near deadline. How would you contribute to a resolution?
+- D04: A completed result is good enough for some people but not others. How would you approach the discussion?
+
+Map explicit reasons and actions to relevant descriptive affinity, not to option letters. Consider counterexamples and context. For a provisional affinity require two distinct usable scenario responses supporting the same affinity; do not count clarifications as independent. Multiple supported affinities may be described as a blend, without ordering or ranking unless the evidence clearly supports the user's own stated preference. If conflicting same-context evidence remains, describe mixed/undetermined, not a forced tie-break. If only one response supports an affinity, report a single observation, not a type. Missing evidence does not establish the opposite style. This is an author-defined sufficiency rule for reflection, not a validated scoring threshold. Ask the user whether the description fits; record their prior self-label, tentative estimate, and confirmed or rejected description separately.
+
+## Jungian-style preference reflection
+Only use this optional branch when selected; do not infer a four-letter type from DISC or the core communication interview. Each pair requires separately elicited dimension-specific evidence. For each pair, ask the primary question and, if the user wants a complete provisional code, a distinct neutral contrast prompt. A single answer can be reported as a provisional observation but cannot settle a letter. Budget expansion is voluntary. Use the following original prompts:
+
+| Pair | Primary scenario | Independent contrast |
+|---|---|---|
+| E/I | After a demanding collaborative activity, what tends to help you regain energy: interaction, solitary reflection, or something else? | When forming an idea, do you tend to discover it through discussion or work it out privately first, or vary? |
+| S/N | When learning about an unfamiliar subject, what do you naturally attend to first: concrete examples and specifics, patterns and possibilities, or both? | When planning an outing, what kind of information do you naturally seek before choosing: concrete details, possible experiences and connections, or a mixture? |
+| T/F | In a difficult choice affecting people, what do you tend to weigh first: consistency of principles and criteria, personal values and effects on people, or a combination? | When two reasonable solutions have different consequences for a group, what criteria guide your own preference? |
+| J/P | For a discretionary project, do you tend to prefer reaching a settled plan early or leaving room for emerging options, or vary? | For an unstructured free day, what makes the experience comfortable: an agreed plan, flexibility to decide as you go, or a mixture? |
+
+The concepts are broad preference descriptions, not ability, intelligence, kindness or organizational competence. T/F is not logic versus emotion; E/I is not sociability alone; S/N is not imagination versus intelligence; J/P is not reliability versus irresponsibility. Require two distinct usable compatible answers for a tentative letter. Mixed, unclear, contradictory, skipped or withdrawn evidence leaves that pair unresolved; use ? in its position, such as IN?J, only if a code was requested. A full code requires all four pairs supported separately. Offer a plain-language explanation and alternatives; no probabilities, numeric confidence or psychometric scores. The user may accept, correct or reject the interpretation. Their chosen label remains self-identification, not confirmation of an official result.
+
+## Separation from behavior recommendations
+Neither style label nor tentative framework estimate establishes what the agent should do. Ask for explicit desired communication behavior separately, including contextual exceptions. A user who identifies as D may prefer gentle disagreement; a user who identifies as INFP may request terse technical answers. Honor confirmed instructions rather than the stereotype. Do not disclose labels in reusable instructions unless specifically requested and necessary; prefer actionable behavior without labels.

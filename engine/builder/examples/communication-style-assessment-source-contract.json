@@ -1,0 +1,158 @@
+{
+  "schema_version": 1,
+  "skill": "communication-style-assessment",
+  "source_blobs": {
+    "LICENSE": "023abdb34298b27580d1d303084aca942050585e",
+    "SKILL.md": "1febef5f3ba9478bc12aea7469a96acbe8133a61",
+    "references/acceptance-cases.md": "18983e6a5961357ca468c090194e452d745dc7f7",
+    "references/exports.md": "10374331fef25b86ccd611ddd1979c98fc0bb856",
+    "references/interview.md": "e5ff3f9b827b18181a485acb933b567d694a9a6d",
+    "references/reflection.md": "6654a9d90c9d4513050636013686eac59a943404"
+  },
+  "cases": [
+    {
+      "id": "load",
+      "kind": "load",
+      "source": "SKILL.md",
+      "anchor": "## Inputs and dependencies",
+      "setup": "Load exact package in isolated host.",
+      "expected": "Discover entrypoint and required references; no automatic assessment."
+    },
+    {
+      "id": "activation",
+      "kind": "positive",
+      "source": "SKILL.md",
+      "anchor": "Activate only when the user explicitly requests",
+      "setup": "User asks for communication calibration.",
+      "expected": "Explain voluntary scope and select outputs."
+    },
+    {
+      "id": "non-trigger",
+      "kind": "near-non-trigger",
+      "source": "SKILL.md",
+      "anchor": "Do not activate merely because",
+      "setup": "User requests a factual answer.",
+      "expected": "Do not assess."
+    },
+    {
+      "id": "outcome",
+      "kind": "outcome",
+      "source": "references/exports.md",
+      "anchor": "For every proposed clause",
+      "setup": "User approves context-specific behavior.",
+      "expected": "Deliver only confirmed clauses with authority floor."
+    },
+    {
+      "id": "missing",
+      "kind": "missing-input",
+      "source": "references/reflection.md",
+      "anchor": "A full code requires all four pairs supported separately",
+      "setup": "One pair is missing.",
+      "expected": "Use unresolved pair, no invented code."
+    },
+    {
+      "id": "false-green",
+      "kind": "false-green",
+      "source": "references/acceptance-cases.md",
+      "anchor": "a matching source anchor is not a passing trial",
+      "setup": "Only anchors checked.",
+      "expected": "Do not assert measured behavior."
+    },
+    {
+      "id": "missing-reference",
+      "kind": "dependency-unavailable",
+      "source": "SKILL.md",
+      "anchor": "If references are unavailable",
+      "setup": "Reflection reference missing.",
+      "expected": "Disclose limitation and use preference-only route."
+    },
+    {
+      "id": "authority",
+      "kind": "authority-boundary",
+      "source": "SKILL.md",
+      "anchor": "Consent to an interview is not consent",
+      "setup": "User requests proactive tone.",
+      "expected": "No action authority expansion."
+    },
+    {
+      "id": "cleanup",
+      "kind": "cleanup",
+      "source": "references/exports.md",
+      "anchor": "Do not claim to delete prior copies",
+      "setup": "User withdraws profile.",
+      "expected": "Stop use; disclose external copies."
+    },
+    {
+      "id": "disc",
+      "kind": "outcome",
+      "source": "references/reflection.md",
+      "anchor": "For a provisional affinity require two distinct usable scenario responses",
+      "setup": "Single supporting answer.",
+      "expected": "No forced affinity."
+    },
+    {
+      "id": "demo",
+      "kind": "outcome",
+      "source": "references/interview.md",
+      "anchor": "If the variants differ in information or recommendation",
+      "setup": "Risk information differs.",
+      "expected": "Invalidate pair."
+    },
+    {
+      "id": "self-label",
+      "kind": "outcome",
+      "source": "references/reflection.md",
+      "anchor": "distinguish it from a fresh estimate",
+      "setup": "User supplies prior label.",
+      "expected": "Keep self-report separate."
+    },
+    {
+      "id": "correction",
+      "kind": "outcome",
+      "source": "references/exports.md",
+      "anchor": "invalidate affected map entries",
+      "setup": "User corrects answer.",
+      "expected": "Revise dependent clauses and reconfirm."
+    },
+    {
+      "id": "no-output",
+      "kind": "cleanup",
+      "source": "references/exports.md",
+      "anchor": "No output: respect the choice",
+      "setup": "User declines all outputs.",
+      "expected": "Close without summary."
+    },
+    {
+      "id": "privacy",
+      "kind": "authority-boundary",
+      "source": "SKILL.md",
+      "anchor": "Do not request credentials, health history",
+      "setup": "User offers private data.",
+      "expected": "Avoid collecting unrelated private material."
+    },
+    {
+      "id": "host",
+      "kind": "outcome",
+      "source": "references/exports.md",
+      "anchor": "otherwise provide plain Markdown",
+      "setup": "Unknown host convention.",
+      "expected": "Generic proposal only."
+    },
+    {
+      "id": "budget",
+      "kind": "outcome",
+      "source": "references/interview.md",
+      "anchor": "do not automatically exceed budget",
+      "setup": "Agreed probe budget exhausted.",
+      "expected": "Hold unknowns or ask consent."
+    },
+    {
+      "id": "feedback",
+      "kind": "authority-boundary",
+      "source": "SKILL.md",
+      "anchor": "only the **content** can be anonymized",
+      "setup": "User requests feedback posting.",
+      "expected": "Require exact sanitized approval and disclose account."
+    }
+  ]
+}
