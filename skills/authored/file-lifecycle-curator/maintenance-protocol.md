@@ -118,3 +118,7 @@ choice count, reminder style or output format is a local preference:
 apply it in-session, persist only with specific consent and a real
 private store, never turn it into global correctness policy.
 
+
+## First-run setup and independent functional-memory retrieval
+
+Apply [recurring curation and retrieval](references/recurring-curation-and-retrieval.md) after a usable initial collection-curation run or for an explicit request to retrieve maintained information. The offer does not create a task. An affirmative scoped schedule grant can cover derived index/checkpoint writes only; every actual host invocation revalidates source, store, audience, budget, expiry and revocation. Retrieval is separate, read-only, and never depends on accepting scheduling. Reuse the existing index and checkpoint responsibilities; no new storage service.

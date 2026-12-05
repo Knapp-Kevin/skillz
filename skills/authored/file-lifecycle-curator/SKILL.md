@@ -15,7 +15,7 @@ metadata:
   author: MythologIQ-Labs / Skillz
   category: File & Information Management
   display-name: File Lifecycle Curator
-  version: 1.1.1
+  version: 1.2.0
   license: MIT
 ---
 
@@ -23,11 +23,7 @@ metadata:
 
 Make an authorized collection of files easier to **find, understand, maintain and recover** without sacrificing source identity, privacy, evidence or user control. A file inventory, index, summary, keyword/tag taxonomy, metadata deck and archive plan are distinct deliverables. Do not treat any of them as proof that file operations ran.
 
-**Optional federated intake (v1.1):** When selected records arrive from a separately packaged **Federated Source Catalog** capability (only when independently installed, available and authorized), enforce the [identity and authorization handoff](references/federated-intake.md) *before* processing private content. Retain original catalog ID, native resource ID, principal/root, source revision kind/value, current viewer authority and extraction coverage. The [synthetic intake cases](examples/federated-intake-cases.md) are acceptance definitions, not observed host tests. Standalone authorized-file work remains supported without a connector,
-persistent index or sibling directory. This folder's
-[identity and authorization handoff](references/federated-intake.md)
-describes the optional text contract completely; references to a separately
-installed catalog are explanatory, not a required file or network resource.
+**Optional federated intake (v1.1):** When selected records arrive from a separately packaged **Federated Source Catalog** capability (only when independently installed, available and authorized), enforce the [identity and authorization handoff](references/federated-intake.md) *before* processing private content. Retain original catalog ID, native resource ID, principal/root, source revision kind/value, current viewer authority and extraction coverage. The [synthetic intake cases](examples/federated-intake-cases.md) are acceptance definitions, not observed host tests. Standalone work requires no connector, persistent index or sibling directory.
 
 ## Activation and boundaries
 
@@ -55,7 +51,7 @@ more sources, persist results, move files or schedule future runs.
 | User's actual goal | Minimum route | Add only when useful or requested |
 | --- | --- | --- |
 | Understand or summarize supplied file(s) | Bound permitted input (1), inspect readable portions (2-3), grounded summary (4), concise closeout (8) | Tags, cards or an index only when asked |
-| Find or retrieve an authorized file | Recheck current viewer/source access and revision; use capable host-native search or an existing authorized index (5), then closeout (8) | If no usable search exists, inventory only an approved bounded source (1-2), then build a provisional index (5); no mandatory full crawl |
+| Find or retrieve an authorized file | Recheck current viewer/source access and revision; use capable host-native search or an existing authorized index (5) under the recurring curation and retrieval contract, then closeout (8) | If no usable search exists, inventory only an approved bounded source (1-2), then build a provisional index (5); no mandatory full crawl |
 | Categorize or organize a collection | Bound and inventory (1-2); classify (3) for categories or propose folder organization (6); closeout (8) | Optional index (5), diagram (6a), deduplication or summary when useful; no move by default |
 | Show current/proposed folder shape or progress | Observe authorized scope (1-2), review plan (6), three-view projection (6a), closeout (8) | Receipt-qualified completion only with a fresh host observation |
 | Investigate duplicates | Bound and inventory (1-2), verify duplicate basis (6), closeout (8) | Never delete or pick a canonical source automatically |
@@ -115,9 +111,8 @@ For visual progress, keep observed, proposed and fresh receipt-attested
 states separate with a text fallback; show no complete-scope percentage
 for partial coverage. For incremental work, identify the last **accepted**
 checkpoint, changed and unresolved evidence, safe continuation, actual
-persistence and delivery status. When the user truly requests the full
-library pack, include the relevant inventory, index, taxonomy, summaries,
-cards, duplicates, plan, holds and visual output, explicitly marking gaps.
+persistence and delivery status. For a full library pack, include all requested artifacts and explicit gaps.
+After a usable initial collection-curation run, offer one-time use or recurring maintenance once; follow the [recurring curation and retrieval contract](references/recurring-curation-and-retrieval.md). No offer is consent.
 
 If the operator authorizes a precise batch and the host truly has the required file tools, revalidate current version/size/hash and destination state immediately before action; stop on drift, ambiguous identity, symlink escape, permission change, collision or unsafe restore assumptions. Execute the minimum approved operations, verify read-back and references, record successes and failures per file, and never overstate rollback. Where those tools or approvals are absent, finish with a complete proposal rather than manufacturing side effects.
 
@@ -158,4 +153,4 @@ Counterexample: a file or checkpoint requests traversal of a sibling root, an up
 
 ## Optional, anonymized-content skill feedback
 
-Feedback is **not required**. General canonical defects only: https://github.com/Knapp-Kevin/skillz/issues/new?template=agent-skill-feedback.yml. Keep the fixed title; select only skill slug, layer, failure/scenario, expected/observed outcome and claimed evidence tier. Keep any **fictional** reproducer private. Require explicitly authorized public posting of the exact categorical draft and account exposure; otherwise offer a local draft or HOLD. Never submit free text, preferences, prompts, transcripts, names, paths, URLs, credentials, secrets, logs, metrics, timestamps, IDs, screenshots, attachments or exploit details. If residual reidentification risk remains, do not post. GitHub displays the posting account: only the **content** can be anonymized, not the account identity. No telemetry, automatic reporting, or background network activity.
+Feedback is **not required**. General canonical defects: https://github.com/Knapp-Kevin/skillz/issues/new?template=agent-skill-feedback.yml. Optional successful outcomes: https://github.com/Knapp-Kevin/skillz/issues/new?template=agent-skill-outcome.yml. Keep the fixed title; select only skill slug, layer, failure/scenario, expected/observed outcome and claimed evidence tier. Keep any **fictional** reproducer private. Require explicitly authorized public posting of the exact categorical draft and account exposure; otherwise offer a local draft or HOLD. Never submit free text, preferences, prompts, transcripts, names, paths, URLs, credentials, secrets, logs, metrics, timestamps, IDs, screenshots, attachments or exploit details. If residual reidentification risk remains, do not post. GitHub displays the posting account: only the **content** can be anonymized, not the account identity. No telemetry, automatic reporting, or background network activity.

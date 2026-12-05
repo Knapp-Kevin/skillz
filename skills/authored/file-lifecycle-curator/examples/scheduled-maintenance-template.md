@@ -105,3 +105,7 @@ Your recurring trigger does not add permissions or waive safety rules.
 These are expected behaviors, NOT evidence of an agent-host trial. Any
 actual schedule creation or update needs separate user approval and
 the tool's own actual post-write verification.
+
+## First-run approval and functional memory
+
+Use the [recurring curation and retrieval contract](../references/recurring-curation-and-retrieval.md). Explicitly offer one-time or recurring work once after a usable baseline. Bind the exact approved configuration and read back the actual scheduler identity and settings; a proposal or trigger is NOT_CONFIGURED. Standing derived-write approval never authorizes source mutations. Retrieval is a separate current-access check and does not require a scheduled task.
