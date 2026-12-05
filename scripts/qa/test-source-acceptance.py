@@ -257,7 +257,7 @@ class SourceTests(unittest.TestCase):
         run = subprocess.run([sys.executable, "-B", "-m", "unittest",
                               "test_coverage_check"], cwd=package,
                              capture_output=True, text=True, timeout=30, check=True)
-        self.assertIn("Ran 6 tests", run.stderr)
+        self.assertIn("Ran 8 tests", run.stderr)
         self.assertIn("OK", run.stderr)
 
     def test_ci_guard_offline_nested_overlap_oracle(self):
