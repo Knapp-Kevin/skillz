@@ -5,7 +5,7 @@ source_id: local-skills
 copyright_holder: Kevin Knapp
 local_path: skills/authored/cybersecurity-visibility-baseline-assurance/SKILL.md
 content_blob_sha: c78476b7686faa25616e8754567bdb94806b6df0
-complete_package_tree_sha: b0dda7a20caf6ebb4f73c7b8b2c4c8cf8d2b3125
+complete_package_tree_sha: c4a9e92faf11da03a346eaf324872d5b476cca4d
 display_name: Cybersecurity Visibility Baseline Assurance
 source_repository: https://github.com/Knapp-Kevin/skillz
 source_path: skills/authored/cybersecurity-visibility-baseline-assurance/SKILL.md
