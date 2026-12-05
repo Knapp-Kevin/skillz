@@ -2,7 +2,7 @@
   "schema_version": 1,
   "skill": "personality-assessment",
   "source_blobs": {
-    "SKILL.md": "f52b2284fc755ff03f4b3cdad6b881a915225ca3",
+    "SKILL.md": "61989af76e70c24a2335c99357a75cf5c23135a5",
     "LICENSE": "023abdb34298b27580d1d303084aca942050585e",
     "references/instruments.json": "482ece62ef057fcbabf79e1e2b601c1b9af326c3",
     "references/assessment.md": "66c3eab935ff734881ffe7dbcf9164fa815e0e10",

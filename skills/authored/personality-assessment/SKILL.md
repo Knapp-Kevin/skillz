@@ -3,7 +3,7 @@ name: personality-assessment
 description: Conduct voluntary standalone personality self-assessment with public-domain trait measures, optional familiar framework reflection, and user-reviewed portable profiles.
 metadata:
   display-name: Personality Assessment
-  version: 0.9.2
+  version: 1.0.0
   author: Skillz Maintainers
   category: Memory & Agent Operations
   license: MIT
