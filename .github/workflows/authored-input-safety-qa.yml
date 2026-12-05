@@ -94,6 +94,11 @@ jobs:
         with:
           ref: d90d6d2329b76995f4af979645aa7f010bbea119
           persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 4fb31309db9fd72a677c31222fb841c15cabbac7
+          path: baseline-source
+          persist-credentials: false
       - uses: actions/setup-python@v6
         with:
           python-version: ${{ matrix.python }}
@@ -103,7 +108,8 @@ jobs:
           p=skills/authored/source-debt-triage
           python -B "$p/examples/test_harvest.py"
           mkdir -p /tmp/debt-baseline/scripts /tmp/debt-baseline/examples
-          git show 4fb31309db9fd72a677c31222fb841c15cabbac7:skills/authored/source-debt-triage/scripts/harvest.py > /tmp/debt-baseline/scripts/harvest.py
+          test "$(git -C baseline-source rev-parse HEAD)" = "4fb31309db9fd72a677c31222fb841c15cabbac7"
+          cp baseline-source/skills/authored/source-debt-triage/scripts/harvest.py /tmp/debt-baseline/scripts/harvest.py
           cp "$p/examples/test_harvest.py" /tmp/debt-baseline/examples/test_harvest.py
           python -B - <<'PY'
           import importlib.util, unittest, io
