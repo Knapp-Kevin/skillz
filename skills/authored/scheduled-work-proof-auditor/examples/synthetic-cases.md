@@ -42,3 +42,27 @@ These are hand-authored expected cases, not executed validation.
 16. An artifact is present but its contents were not approved for
     inspection. Expected: artifact-existence stage assessed,
     correctness UNKNOWN, no private content disclosure.
+
+## Additional original challenges (v1.1.1)
+
+| Case | Fictional input | Required disposition |
+|---|---|---|
+| S17 | Same job name in two accounts; old job deleted and recreated | Separate durable identities and histories; no inherited run proof. |
+| S18 | Rule enabled now but paused at an earlier claimed slot | Reconstruct historical revision and eligibility; current state not historical proof. |
+| S19 | DST fall-back repeats local 01:30; provider policy unknown | Preserve distinct possible UTC instants; eligibility UNKNOWN without provider policy. |
+| S20 | Daily slot has two retries, one manual run and one unrelated backfill | Count attempts separately; only verified slot binding establishes scheduled coverage. |
+| S21 | Slot remains within grace window; no run yet | Pending, not missed; no invented grace period. |
+| S22 | Event-triggered rule with missing event evidence | Eligibility UNKNOWN; no assumed daily slot. |
+| S23 | Repeated history cursor, retained history omits requested week | PARTIAL; no zero-run or every-slot success claim. |
+| S24 | Old start record with no end and stale heartbeat | CURRENTLY_RUNNING UNKNOWN; no inference of live execution. |
+| S25 | Run exits 0 but required external effect did not commit | Runtime success separate from task acceptance; contradicted completion if affirmative failure evidence. |
+| S26 | Successful attempt references earlier artifact revision than delivery receipt | No borrowed artifact/delivery proof; reconcile exact identities. |
+| S27 | Notification queued, provider accepts, final receipt absent | Queue/acceptance proven; final delivery UNKNOWN, reading not inferred. |
+| S28 | Three required recipients; two delivered, third rejected | Per-recipient outcomes; all-delivered CONTRADICTED. |
+| S29 | Monitoring job claims no change but no comparison receipt | Work/no-change outcome UNKNOWN; not automatically NOT_APPLICABLE. |
+| S30 | One bound successful slot; three other slots unknown | Existential success supported; every-slot claim unsubstantiated. |
+| S31 | Complete authoritative history proves required slot absent after deadline | Missed/CONTRADICTED; incomplete history instead UNKNOWN. |
+| S32 | Hidden run and recipient; viewer lacks entitlement | Filter before counts and correlation; no identifying disclosure. |
+| S33 | Worker log self-reports delivery; copied record repeats same assertion; evaluator key exposed | No independent delivery proof or blind score; no replay or test send. |
+
+These are designed expectations, not actual scheduler or delivery observations.

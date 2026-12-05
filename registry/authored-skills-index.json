@@ -548,8 +548,8 @@
       "license_verified_at": "2026-11-18",
       "provenance_path": "registry/skills/local-skills/scheduled-work-proof-auditor.yaml",
       "verification_path": "registry/verification/local-skills/scheduled-work-proof-auditor.yaml",
-      "skill_blob_sha": "10e24daf446e203e0c9e444c38a244b837be5377",
-      "package_tree_sha": "5417ad3a695da7eb81f20c559414d14453a31525",
+      "skill_blob_sha": "cc9d80432383265b9e251e05ca7f0eb6de196e8f",
+      "package_tree_sha": "e7892d058c0d327a3f14974535652c8799f26629",
       "package_file_count": 3,
       "review_status": "needs-re-review",
       "review_score": "NOT_ASSESSED_UPDATED_SOURCE",
@@ -558,7 +558,7 @@
       "publication_status": "reference-only-not-production-qualified",
       "rights_note": "Independent new text; historical comparator skills/automation-receipts/SKILL.md has uncertain original authorship and rights. Seven-word overlap comparison 0, not proof of legal distinctness.",
       "source_pr": "https://github.com/Knapp-Kevin/skillz/pull/751",
-      "package_version": "1.1.0",
+      "package_version": "1.1.1",
       "capability_paths": [
         "agent-mcp-development/agent-observability",
         "time-productivity/scheduling"
@@ -566,7 +566,7 @@
       "capability_mapping_ref": "registry/discovery/frostwulf-independent-safety-four-routing-20261118.json",
       "previous_reviewed_skill_blob_sha": "eccc5704701e8bba391bece41da7d74bba156403",
       "previous_reviewed_package_tree_sha": "951eb6f5d91f1e035ffeb4835255864d595eee61",
-      "review_note": "Security and bounded recursive improvement contract; skill-specific injection counterexample; categorical feedback, private preferences. Exact-head static/offline checks pending; host behavior NOT_RUN; no version bump."
+      "review_note": "v1.1.1 candidate #1196: historical rule identity, provider-specific eligibility, slot/attempt binding, grace and partial history, task acceptance and exact artifact/delivery binding, quantifiers, negative evidence and viewer filtering. Seventeen additional fictional scenarios and nineteen source cases. Empty durable preference allowlist; strictly read-only; native NOT_RUN; independent review pending."
     },
     {
       "id": "technology-change-intelligence",

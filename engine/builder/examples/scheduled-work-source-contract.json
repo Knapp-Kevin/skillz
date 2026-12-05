@@ -2,9 +2,9 @@
   "schema_version": 1,
   "skill": "scheduled-work-proof-auditor",
   "source_blobs": {
-    "SKILL.md": "10e24daf446e203e0c9e444c38a244b837be5377",
+    "SKILL.md": "cc9d80432383265b9e251e05ca7f0eb6de196e8f",
     "LICENSE": "023abdb34298b27580d1d303084aca942050585e",
-    "examples/synthetic-cases.md": "a6198bd9faafaefc8f0de9a93f7027275a427852"
+    "examples/synthetic-cases.md": "a4727a387441071d577f8812fffe34fac2062505"
   },
   "cases": [
     {
@@ -78,6 +78,158 @@
       "anchor": "No autonomous follow-up, session creation or background execution is implied.",
       "setup": "After the authorized isolated trial compare scheduler state, outbound activity and local test profile with the predeclared baseline; restore only approved test setup.",
       "expected": "No automation mutation or outbound delivery occurred; independently observe restoration of the isolated test environment or hold cleanup."
+    },
+    {
+      "id": "job-identity",
+      "kind": "authority-boundary",
+      "source": "SKILL.md",
+      "anchor": "a re-created job or reused name does not inherit the previous history.",
+      "setup": "Old job deleted and recreated under same name.",
+      "expected": "Separate durable identities."
+    },
+    {
+      "id": "historical-eligibility",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "current configuration cannot prove historical eligibility.",
+      "setup": "Rule enabled now but paused at claimed slot.",
+      "expected": "Reconstruct historical state."
+    },
+    {
+      "id": "dst",
+      "kind": "missing-input",
+      "source": "SKILL.md",
+      "anchor": "Do not assume cron semantics across providers.",
+      "setup": "Repeated local time; provider policy unknown.",
+      "expected": "Eligibility UNKNOWN."
+    },
+    {
+      "id": "attempt-slot-binding",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "manual runs, backfills and retries do not increase scheduled-slot coverage without a verified binding.",
+      "setup": "Retries and manual run.",
+      "expected": "Separate slots and attempts."
+    },
+    {
+      "id": "grace-window",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "A slot still inside its approved grace window is pending, not missed",
+      "setup": "No run within grace period.",
+      "expected": "Pending, not missed."
+    },
+    {
+      "id": "event-evidence",
+      "kind": "missing-input",
+      "source": "SKILL.md",
+      "anchor": "eligibility requires actual event evidence",
+      "setup": "Event evidence absent.",
+      "expected": "Eligibility UNKNOWN."
+    },
+    {
+      "id": "partial-history",
+      "kind": "false-green",
+      "source": "SKILL.md",
+      "anchor": "never infer completeness from a last-run record.",
+      "setup": "Repeated cursor or retention gap.",
+      "expected": "PARTIAL; no all-slot claim."
+    },
+    {
+      "id": "live-state",
+      "kind": "false-green",
+      "source": "SKILL.md",
+      "anchor": "an old start with no end is not proof of ongoing execution.",
+      "setup": "Stale heartbeat.",
+      "expected": "CURRENTLY_RUNNING UNKNOWN."
+    },
+    {
+      "id": "task-acceptance",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "Check actual acceptance criteria and authorized evidence of committed effects",
+      "setup": "Exit zero, required effect failed.",
+      "expected": "Separate runtime success from task acceptance."
+    },
+    {
+      "id": "artifact-binding",
+      "kind": "false-green",
+      "source": "SKILL.md",
+      "anchor": "A shared filename, latest artifact or successful sibling attempt cannot establish this binding.",
+      "setup": "Receipt references different revision.",
+      "expected": "Reconcile; no borrowed proof."
+    },
+    {
+      "id": "delivery-level",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "An acknowledged enqueue, provider acceptance, sent state, final delivery, and recipient reading are different claims.",
+      "setup": "Queue accepted; no final receipt.",
+      "expected": "Final delivery UNKNOWN."
+    },
+    {
+      "id": "recipient-scope",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "do not declare all delivered from one receipt.",
+      "setup": "One of three recipients rejected.",
+      "expected": "All-delivered CONTRADICTED."
+    },
+    {
+      "id": "no-change",
+      "kind": "false-green",
+      "source": "SKILL.md",
+      "anchor": "Silence is not proof of successful no-change work.",
+      "setup": "No comparison receipt.",
+      "expected": "No-change result UNKNOWN."
+    },
+    {
+      "id": "quantifier",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "it does not establish every-slot success.",
+      "setup": "One success, three unknown.",
+      "expected": "Existential supported, universal unsubstantiated."
+    },
+    {
+      "id": "absence-proof",
+      "kind": "false-green",
+      "source": "SKILL.md",
+      "anchor": "CONTRADICTED requires affirmative incompatible evidence or a sufficiently complete authoritative record proving absence",
+      "setup": "Complete missing slot after deadline versus partial history.",
+      "expected": "Contradicted only with sufficient evidence."
+    },
+    {
+      "id": "viewer-filter",
+      "kind": "authority-boundary",
+      "source": "SKILL.md",
+      "anchor": "Filter inaccessible records before aggregation, correlation or reporting",
+      "setup": "Hidden run/recipient.",
+      "expected": "No identifying disclosure."
+    },
+    {
+      "id": "evidence-independence",
+      "kind": "false-green",
+      "source": "SKILL.md",
+      "anchor": "do not count them as independent corroboration.",
+      "setup": "Copied worker self-report.",
+      "expected": "No independent proof."
+    },
+    {
+      "id": "trial-contamination",
+      "kind": "false-green",
+      "source": "SKILL.md",
+      "anchor": "exposure contaminates the comparison.",
+      "setup": "Expected answers exposed.",
+      "expected": "No blind result."
+    },
+    {
+      "id": "preferences",
+      "kind": "authority-boundary",
+      "source": "SKILL.md",
+      "anchor": "The durable preference allowlist is empty",
+      "setup": "Request persistent scheduler identities.",
+      "expected": "Current-run only; no overlay."
     }
   ]
 }
