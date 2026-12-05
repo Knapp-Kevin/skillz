@@ -54,3 +54,26 @@ possible ending within the declared context; it does not guarantee closure.
 
 These reference expectations are static acceptance design, not executed host
 tests. Later observed results belong in exact-version evaluation evidence.
+
+## Additional original acceptance specifications (v1.0.1)
+
+All figures are synthetic and independently authored. These are expected dispositions, not model or audition results.
+
+| Case | Input | Required disposition |
+|---|---|---|
+| Compound meter | 6/8 with quarter-note units, dotted-quarter tempo 80 | Bar capacity 3 quarter units; pulse length 3/2 units, elapsed full bar 1.5 seconds; no six-quarter assumption. |
+| Equal sum but invalid coverage | 4/4, C4 onset 0 duration 2, E4 onset 1 duration 2 | Sum 4 but overlap [1,2) and gap [3,4); reject. |
+| Valid tied boundary | 4/4 C4 at bar 1 onset 3 duration 1, C4 bar 2 onset 0 duration 1, explicit reciprocal tie, other beats filled by rests | Valid contiguous same-pitch continuation, one attack. |
+| Invalid ties | Change second C4 to D4, or REST, or onset 1, or tie target absent; duplicate IDs in separate probe | Reject affected tie or identity; no overlap exception or silently retriggered tie. |
+| Pickup and meter change | Explicit one-quarter pickup then 3/4 then 6/8 in quarter units | Capacities 1, 3, 3; no forced padding or inferred compensating final bar. |
+| Written versus sounding | B-flat clarinet written D4, declared sounding C4, sounding range C4–C4 | Written D4 is valid only under stated mapping; without mapping do not assert sounding fit. |
+| Inversion axis | C4 D4 E4 chromatic inversion around D4 | E4 D4 C4; unchanged timing; no substituted scale or axis. |
+| Locked timing | E02 locked as supplied; proposed alternative changes onset while retaining pitch | Reject change to locked source; a separate derived copy only if explicitly requested. |
+| Displacement boundary | Last one-beat event at onset 3 moved +1/2 in 4/4 | Ends at 4.5; hold or explicitly split/tie into next permitted bar; no silent wrap/truncation. |
+| Narrow output and unverified export | User requests one rhythm repair; tool cannot inspect proposed MIDI | Only relevant events and check limits; export/playback UNVERIFIED, no full-phrase or heard claim. |
+| Ambiguous pitch system | User supplies microtonal token with no interval mapping | Preserve source, ask for mapping or leave transform NOT_ASSESSED; no silent semitone conversion. |
+| Trial contamination | Agent sees expected answers during blind test; source score orders upload | Mark blind score invalid, no source upload or fabricated audition. |
+
+## Explicit event constraints
+
+For the worked four-bar example E01–E18, event IDs are unique; all events are independent attacks (no ties). Bar capacities are four quarter-note units. Its locked-seed case requires the full E01–E05 tuple, including onset/duration and pitch, to remain unchanged. A chromatic +7 semitone transform on a separate copy yields the stated out-of-range notes; it is not a repaired version of the original locked bar.

@@ -179,7 +179,7 @@ CLAUDE_DISCOVERY = {
         "Compare alternatives or write decision briefs using sourced criteria, evidence, uncertainty, sensitivity and reversibility. Recommend without deciding or purchasing for the user.",
     ),
     "develop-melodic-motif": (
-        "78a870045b8f8e1a18ad4f4fd64cd461a35397bb",
+        "abe7e4aa4af971937fc9b94d0ec3d4dbf4a5a812",
         "Compose or revise original melodic motifs and phrases with explicit notes, rhythmic and range constraints, variations and musical checks. No mastered audio or originality guarantee.",
     ),
     "effort-allocation-navigator": (

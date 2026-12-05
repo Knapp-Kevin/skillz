@@ -1,21 +1,20 @@
 schema_version: 1
 skill_name: develop-melodic-motif
-skill_version: 1.0.0
+skill_version: 1.0.1
 source_id: local-skills
 license_spdx: MIT
 license_evidence_path: skills/authored/develop-melodic-motif/LICENSE
 copyright_holder: Kevin Knapp
 local_path: skills/authored/develop-melodic-motif/SKILL.md
 fingerprint_algorithm: git-blob-sha1
-content_blob_sha: 78a870045b8f8e1a18ad4f4fd64cd461a35397bb
-complete_package_tree_sha: 660b3cfdf86ae8221e0d28ee982a3135036a24ed
+content_blob_sha: abe7e4aa4af971937fc9b94d0ec3d4dbf4a5a812
+complete_package_tree_sha: ca80374b47407e4423fd0355d6226b9be44da6b6
 characterized_at: '2026-11-17'
 reviewed_at: '2026-11-17'
 verification_status: needs-re-review
-verification_basis: updated-feedback-and-multiturn-text-pending-exact-source-review
+verification_basis: v101-melodic-boundary-candidate-pending-tests
 validation_status: not-run
 validation_note: "Current SKILL has optional sanitized feedback and multi-turn continuity. Previous tests apply to previous source SHA only; current host behavioral validation NOT_RUN."
-  Incomplete is not validated.
 behavioral_evidence_path: docs/evals/2026-11-17-melody-motif-bounded-pilot.md
 rubric: docs/skill-verification.md
 rubric_score: "NOT_ASSESSED_UPDATED_SOURCE"
@@ -38,3 +37,5 @@ tags:
   - high
 notes: Complete original three-file MIT package inspected; no required executable or account. Source comparison and dimensional
   rationales in docs/reviews/2026-11-17-melody-and-capability-scope.md. No security scanner execution or unchanged-use approval.
+
+# v1.0.1 candidate #1167: twelve new authored fixtures and thirteen source cases; native NOT_RUN.

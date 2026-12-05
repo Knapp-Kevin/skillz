@@ -133,8 +133,8 @@
       "license_verified_at": "2026-11-17",
       "provenance_path": "registry/skills/local-skills/develop-melodic-motif.yaml",
       "verification_path": "registry/verification/local-skills/develop-melodic-motif.yaml",
-      "skill_blob_sha": "78a870045b8f8e1a18ad4f4fd64cd461a35397bb",
-      "package_tree_sha": "660b3cfdf86ae8221e0d28ee982a3135036a24ed",
+      "skill_blob_sha": "abe7e4aa4af971937fc9b94d0ec3d4dbf4a5a812",
+      "package_tree_sha": "ca80374b47407e4423fd0355d6226b9be44da6b6",
       "package_file_count": 3,
       "review_status": "needs-re-review",
       "review_score": "NOT_ASSESSED_UPDATED_SOURCE",
@@ -142,14 +142,14 @@
       "host_authority": "generate-only",
       "publication_status": "reference-only-not-production-qualified",
       "rights_note": "Independent expression and examples; no global novelty or resemblance clearance claimed.",
-      "package_version": "1.0.0",
+      "package_version": "1.0.1",
       "capability_paths": [
         "music-composition/melody"
       ],
       "capability_mapping_ref": "docs/reviews/2026-11-17-melody-and-capability-scope.md",
       "previous_reviewed_skill_blob_sha": "daa9645531208e3f1df730792b984ac2afac5a03",
       "previous_reviewed_package_tree_sha": "3342392bab431158deae93792dc87efe23e45397",
-      "review_note": "Current package includes OPTIONAL sanitized agent-observed GitHub issue route and multi-turn task continuation with explicit authority; source fingerprint updated without publishing an arbitrary version bump. Source-only contract QA pending. Previous exact-source reviews/host tests refer to the former blob daa9645531208e3f1df730792b984ac2afac5a03 and remain historical, not current-content validation. GitHub posting account is not anonymous."
+      "review_note": "v1.0.1 candidate #1167: explicit meter/tempo units, exact event coverage, tie integrity, unique identity, locked fields, transformations, written/sounding pitch, honest export/audition, empty durable preferences and categorical feedback. Twelve additional designed fixtures and thirteen source cases. Prior bounded pilot historical; current native behavior NOT_RUN; independent review pending."
     },
     {
       "id": "file-lifecycle-curator",

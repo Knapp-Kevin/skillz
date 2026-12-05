@@ -1,7 +1,7 @@
 schema_version: 1
 skill_name: develop-melodic-motif
 display_name: Develop a Melodic Motif
-skill_version: 1.0.0
+skill_version: 1.0.1
 source_id: local-skills
 source_repository: https://github.com/Knapp-Kevin/skillz
 source_path: skills/authored/develop-melodic-motif/SKILL.md
@@ -20,10 +20,12 @@ review_status: needs-re-review
 dependency_status: self-contained-text-package
 dependencies: Task brief and authorized musical material; text output requires no external tool. Listening, transcription,
   MIDI export and file edits need available host capabilities and applicable action authority.
-content_blob_sha: 78a870045b8f8e1a18ad4f4fd64cd461a35397bb
-complete_package_tree_sha: 660b3cfdf86ae8221e0d28ee982a3135036a24ed
+content_blob_sha: abe7e4aa4af971937fc9b94d0ec3d4dbf4a5a812
+complete_package_tree_sha: ca80374b47407e4423fd0355d6226b9be44da6b6
 authored_index_path: registry/authored-skills-index.json
 import_eligibility: review-required
 rationale: Original, independently expressed constrained melody-development procedure and original event-table example. Complete
   three-file package statically reviewed at 18/20. One bounded text-agent pilot executed; representative behavioral suite
   and musical audition remain incomplete. No third-party skill text, book excerpts, scores or assets incorporated. See docs/reviews/2026-11-17-melody-and-capability-scope.md
+
+# v1.0.1 candidate #1167: exact-source qualification pending; historical pilot only.
