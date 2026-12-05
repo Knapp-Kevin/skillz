@@ -2,14 +2,14 @@
   "schema_version": 1,
   "skill": "personality-assessment",
   "source_blobs": {
-    "SKILL.md": "c1421f8cc7bd27e70bb2451bc6530be523efc5b7",
+    "SKILL.md": "5be5a9d197d77bb3c442c63839ec1368fba53ff0",
     "LICENSE": "023abdb34298b27580d1d303084aca942050585e",
     "references/instruments.json": "482ece62ef057fcbabf79e1e2b601c1b9af326c3",
-    "references/assessment.md": "1df46b959e39e30c6d9bf3eebc47d999dd1111a9",
+    "references/assessment.md": "4cf696567e6c12ec8927f7c107bbf6352adbacfd",
     "references/reflection.md": "5392183be38143218ed98ac49d377b1cb87b0e75",
-    "references/exports.md": "de2b2baafce8f74cb3429a359c9539a980cf7210",
-    "references/acceptance-cases.md": "8d7503133fc26822457e0ac0c11eb7e745322c62",
-    "scripts/score.py": "a67e42b23f5978a15199d7e741578b55df284afb"
+    "references/exports.md": "26d9522416fce2e0e1f63133461d53def21cc46e",
+    "references/acceptance-cases.md": "3999e6740105885d7408926b73bf6b84092f45ea",
+    "scripts/score.py": "6c877870db1da695c3a1e58221d65915f61637e9"
   },
   "cases": [
     {
@@ -465,6 +465,54 @@
       "anchor": "A report may be partial and reviewed, or arithmetically complete and not yet reviewed",
       "setup": "Partial report confirmed by respondent.",
       "expected": "Separate coverage and review status."
+    },
+    {
+      "id": "author-source-review",
+      "kind": "positive",
+      "source": "references/assessment.md",
+      "anchor": "The author comparison is a manual source review, not a machine-parsed independent audit or psychometric study.",
+      "setup": "Review the author comparison of seven public source keys.",
+      "expected": "Record source reconciliation separately from independent review and psychometric validation."
+    },
+    {
+      "id": "source-position-oracle",
+      "kind": "positive",
+      "source": "references/assessment.md",
+      "anchor": "The oracle is not constructed from the loaded bank",
+      "setup": "Run source-position checks across the entire retained bank.",
+      "expected": "Check fixed expected membership and direction, not only bank-derived arithmetic."
+    },
+    {
+      "id": "altered-bank",
+      "kind": "authority-boundary",
+      "source": "references/assessment.md",
+      "anchor": "altered bytes are rejected even when the resulting JSON remains valid",
+      "setup": "Modify whitespace or key in a copy of the bank.",
+      "expected": "Reject before scoring because the source fingerprint differs."
+    },
+    {
+      "id": "journey-broad",
+      "kind": "outcome",
+      "source": "references/exports.md",
+      "anchor": "reduces E to 14/20, mean 3.5",
+      "setup": "Correct a fictional broad-route rating.",
+      "expected": "Replace affected score and disclose partial coverage."
+    },
+    {
+      "id": "journey-targeted",
+      "kind": "outcome",
+      "source": "references/exports.md",
+      "anchor": "CUR becomes 18/20, mean 4.5",
+      "setup": "Complete a fictional selected curiosity facet after a skip.",
+      "expected": "Report only selected scope, without official rank."
+    },
+    {
+      "id": "journey-review",
+      "kind": "positive",
+      "source": "references/exports.md",
+      "anchor": "Do not claim REVIEWED unless the user actually reviewed the specific current revision",
+      "setup": "Arithmetic complete but user has not reviewed report.",
+      "expected": "Distinguish score completion from current revision approval."
     }
   ]
 }

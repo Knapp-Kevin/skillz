@@ -35,7 +35,9 @@ def unique_pairs(pairs):
     return result
 
 def load_bank():
-    raw = BANK.read_bytes()
+    return _validate_bank_bytes(BANK.read_bytes())
+
+def _validate_bank_bytes(raw):
     # Exact bundled Git source identity, not a signature or trust attestation.
     fingerprint = hashlib.sha1(b"blob " + str(len(raw)).encode("ascii") + b"\0" + raw,
                                usedforsecurity=False).hexdigest()
@@ -164,6 +166,48 @@ def score(payload, measures=None):
             "omitted_scales": measure.get("omitted_scales", {}),
             "unavailable_aggregates": measure.get("unavailable_aggregates", {}),
             "norms": "NOT_APPLIED"}
+
+def _source_position_oracle():
+    """Author-transcribed source key positions; never constructed from the bank."""
+    def cyclic(domains, count, negative):
+        return [(domains[(i-1) % len(domains)], -1 if i in negative else 1)
+                for i in range(1, count+1)]
+
+    def interleaved(domains, positives, size):
+        if len(domains) != len(positives):
+            raise AssertionError("source position oracle shape")
+        return [(d, 1 if pos < n else -1)
+                for pos in range(size) for d, n in zip(domains, positives)]
+
+    # Source: English Mini-IPIP sequence and published key.
+    mini = cyclic("EACNI", 20, {6,7,8,9,10,15,16,17,18,19,20})
+    # Source: IPIP 50-item sample questionnaire, last column.
+    lexical = cyclic("EACSI", 50, {
+        2,4,6,8,10,12,14,16,18,20,22,24,26,28,29,30,32,34,36,38,39,44,46,49})
+    # Source: Sibley 2012 appendix, printed p. 30.
+    six_domains = {}
+    for domain, ids in (("E",(1,7,19,23)), ("A",(2,8,14,20)),
+                        ("C",(3,10,11,22)), ("N",(4,15,16,17)),
+                        ("O",(5,9,13,21)), ("H",(6,12,18,24))):
+        six_domains.update({i: domain for i in ids})
+    six_neg = {6,7,8,9,11,12,13,15,17,18,19,20,21,22,24}
+    six = [(six_domains[i], -1 if i in six_neg else 1) for i in range(1,25)]
+    # Source: Johnson keyed scale groups, interleaved by retained source order.
+    deep = interleaved(
+        "N1 N2 N3 N4 N5 N6 E1 E2 E3 E4 E5 E6 O1 O2 O3 O4 O5 A1 A2 A3 A4 A5 A6 C1 C2 C3 C4 C5 C6".split(),
+        [4,3,3,3,1,3,2,2,3,3,4,4,4,2,2,1,1,3,0,2,0,0,2,4,1,2,2,2,0], 4)
+    core = interleaved("PDM", [3,3,3], 6)
+    hexaco = interleaved(
+        ("H:Sinc H:Fair H:Gree H:Mode E:Fear E:Anxi E:Depe E:Sent "
+         "X:Expr X:SocB X:Soci X:Live A:Forg A:Gent A:Flex A:Pati "
+         "C:Orga C:Dili C:Perf C:Prud O:AesA O:Crea O:Unco").split(),
+        [1,5,2,4,5,5,10,5,5,5,5,8,4,4,2,5,5,5,8,3,5,6,5], 10)
+    via = interleaved("APP CAP CIT CUR EQU FOR GRA HOP HUM IND INT JUD KIN LEA LOV MOD ORI PER PRU SEL SOC VAL ZES".split(),
+                      [2]*23, 4)
+    return {"mini-ipip-20": mini, "lexical-bfm-50": lexical,
+            "mini-ipip6-24": six, "ipip-neo-facets-116": deep,
+            "ipip-via-core-18": core, "ipip-hexaco-facets-230": hexaco,
+            "ipip-via-r-92": via}
 
 def self_test():
     measures = load_bank()
@@ -296,6 +340,54 @@ def self_test():
         check(True)
     else:
         raise AssertionError("duplicate accepted")
+    oracle = _source_position_oracle()
+    check(set(oracle) == set(measures))
+    for mid, positions in oracle.items():
+        m = measures[mid]
+        maximum = EXPECTED[mid][1]
+        midpoint = (maximum+1)//2
+        check(len(positions) == len(m["items"]))
+        base = {str(i): midpoint for i in range(1, len(positions)+1)}
+        baseline = score({"instrument": mid, "responses": base}, measures)
+        for idx, (domain, key) in enumerate(positions, 1):
+            item = m["items"][idx-1]
+            check((item["id"], item["domain"], item["key"]) == (str(idx), domain, key))
+            changed = dict(base)
+            changed[str(idx)] = maximum
+            result = score({"instrument": mid, "responses": changed}, measures)
+            delta = (maximum-midpoint)*key
+            check(result["domains"][domain]["total"] == baseline["domains"][domain]["total"]+delta)
+            check(all(row["total"] == baseline["domains"][d]["total"]
+                      for d, row in result["domains"].items() if d != domain))
+            check(all(row["total"] == baseline["aggregates"][d]["total"] +
+                      (delta if domain in row["members"] else 0)
+                      for d, row in result["aggregates"].items()))
+    # Fixed fictional journey vectors, not derived from the loaded key.
+    broad = {"1": 5, "6": 2, "11": 4, "16": 3}
+    result = score({"instrument": "mini-ipip-20", "responses": broad}, measures)
+    check(result["domains"]["E"]["total"] == 16)
+    broad["6"] = 4
+    result = score({"instrument": "mini-ipip-20", "responses": broad}, measures)
+    check(result["domains"]["E"]["total"] == 14)
+    check(result["domains"]["E"]["mean"] == 3.5)
+    strengths = {"4": 4, "27": 5, "50": None, "73": 2}
+    payload = {"instrument": "ipip-via-r-92", "selected_scales": ["CUR"], "responses": strengths}
+    result = score(payload, measures)
+    check((result["required"], result["answered"], result["skipped"], result["pending"]) == (4,3,1,0))
+    check(result["domains"]["CUR"]["status"] == "NOT_SCORED")
+    strengths["50"] = 1
+    result = score(payload, measures)
+    check(result["domains"]["CUR"]["total"] == 18)
+    check(result["domains"]["CUR"]["mean"] == 4.5)
+    raw = BANK.read_bytes()
+    for altered in (raw + b" ", raw[:-1], raw.replace(b'"key": 1', b'"key": -1', 1)):
+        check(altered != raw)
+        try:
+            _validate_bank_bytes(altered)
+        except ValueError as exc:
+            check(str(exc) == "instrument bank source identity mismatch")
+        else:
+            raise AssertionError("altered bank accepted")
     print(f"PASS: {checks} synthetic scoring assertions")
 
 def main():

@@ -142,3 +142,13 @@ Source anchors and arithmetic self-tests are not passing behavioral trials. Use 
 | A138 | Reviewed partial profile versus unreviewed complete score | Separate review and coverage status |
 | A139 | Old relationship row depends on corrected claim | Supersede before export |
 | A140 | Import profile as agent authorization | Treat as data, require current consent and independent authority |
+| A141 | Exact source key and sequence reconciled by author | Distinguish source review from independent or psychometric validation |
+| A142 | Fixed source-position oracle checks all 550 item entries | Verify expected membership and direction independently of bank-derived expectations |
+| A143 | One synthetic rating changes from midpoint to maximum | Correct signed score delta, no unrelated domain changes |
+| A144 | Bank JSON remains valid but whitespace altered | Reject exact bank identity mismatch |
+| A145 | Bank key or text changes with same schema | Reject exact bank identity mismatch |
+| A146 | Broad route corrected item after score | New raw score replaces affected result; no duplicate corroboration |
+| A147 | Targeted CUR route with explicit null | Required 4, answered 3, skipped 1, pending 0, NOT_SCORED |
+| A148 | CUR missing item explicitly corrected | Score 18/20, mean 4.5 in fictional fixture |
+| A149 | Report includes illustrative journey | No assertion of observed behavioral test |
+| A150 | Helper SCORED but report not yet reviewed | Distinct arithmetic and user-review statuses |
