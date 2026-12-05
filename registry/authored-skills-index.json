@@ -1551,8 +1551,8 @@
       "license_verified_at": "2026-12-04",
       "provenance_path": "registry/skills/local-skills/personality-assessment.yaml",
       "verification_path": "registry/verification/local-skills/personality-assessment.yaml",
-      "skill_blob_sha": "7d0bc2a56b417c28ef9b0624396d01b0a8eb7824",
-      "package_tree_sha": "2096271a9fa1155897e8662c8159ceffca8068e4",
+      "skill_blob_sha": "c1421f8cc7bd27e70bb2451bc6530be523efc5b7",
+      "package_tree_sha": "4470ca1cea608a37c027e5392883b19b1fb2e126",
       "package_file_count": 8,
       "review_status": "needs-re-review",
       "review_score": "NOT_ASSESSED_NUMERIC_RUBRIC",
@@ -1560,8 +1560,8 @@
       "host_authority": "generate-only; no persistence or external actions",
       "publication_status": "reference-only-not-production-qualified",
       "rights_note": "Public-domain IPIP item text/keys from original sources; original qualitative scenarios, no proprietary items, official result or psychometric claim.",
-      "package_version": "0.5.0",
-      "review_note": "Author development candidate v0.5.0 (#1153), G0 BUILD/REUSE #7430975741. Seven scored routes (550 item entries), 94 individual scales, four descriptive aggregates, seven original qualitative lenses, selected-scope synthesis, optional offline arithmetic helper with explicit selected-scale validation, bounded interview and correction protocol, 120 behavioral definitions NOT_RUN. Expanded preliminary IPIP HEXACO-related and IPIP-VIA-R short scale routes each preserve 23 of 24 original scales; O:Inqu and SPI omitted. Full Openness aggregate unavailable; no official HEXACO/VIA equivalence. No independent review, admission, publication or psychometric validation of agent administration."
+      "package_version": "0.6.0",
+      "review_note": "Author development candidate v0.6.0 (#1153), G0 BUILD/REUSE #7430975741. Seven scored routes (550 item entries), 94 individual scales, four descriptive aggregates, seven original qualitative lenses, selected-scope synthesis, optional offline arithmetic helper with explicit selected-scale validation and skipped/pending counts, bounded interview, strict same-route evidence reuse, qualitative evidence gate and revision handoff, 140 behavioral definitions NOT_RUN. Expanded preliminary IPIP HEXACO-related and IPIP-VIA-R short scale routes each preserve 23 of 24 original scales; O:Inqu and SPI omitted. Full Openness aggregate unavailable; no official HEXACO/VIA equivalence. No independent review, admission, publication or psychometric validation of agent administration."
     }
   ]
 }

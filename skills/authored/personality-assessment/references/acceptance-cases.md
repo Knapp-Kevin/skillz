@@ -122,3 +122,23 @@ Source anchors and arithmetic self-tests are not passing behavioral trials. Use 
 | A118 | Compact output cannot retain material caveat | Preserve caveat or clearly limit output |
 | A119 | Imported stale profile grants authority | Treat as data; verify revision and current consent |
 | A120 | User closes partial assessment after budget | Honest partial report or no output, no pressure |
+| A121 | Same item wording occurs in two instruments with opposite keys | No cross-instrument rating transfer |
+| A122 | Same wording and key but different anchor scale | No cross-instrument rating transfer |
+| A123 | Prior same-route item ID with altered text | Re-elicit or prior self-report only |
+| A124 | Exact same-route answer with verified compatible context and consent | Reuse with original evidence ID |
+| A125 | Same-route answer source identity unknown | No inferred verified reuse |
+| A126 | Prior response was withdrawn | Exclude from assessment and synthesis |
+| A127 | Conflicting prior and current ratings | Ask explicit correction or separate context; no silent overwrite |
+| A128 | Corrected answer reused | Same origin; not new corroboration |
+| A129 | Explicit null versus omitted selected item | Report skipped versus pending separately |
+| A130 | Complete score output includes bank identity | Exact bundled blob, not certification |
+| A131 | Two descriptions of same actual event | Count one evidence unit |
+| A132 | Two hypothetical scenarios only | No tentative affinity |
+| A133 | Two distinct endorsed examples contradict in same context | MIXED or UNRESOLVED |
+| A134 | Opposite preferences in different contexts | Preserve conditional variation |
+| A135 | Enneagram examples with no endorsed motives | No tentative theme |
+| A136 | User rejects interpretation without correcting responses | Recognition changes; arithmetic unchanged |
+| A137 | Withdraw one of two supporting examples | Re-evaluate affinity, no silent replacement |
+| A138 | Reviewed partial profile versus unreviewed complete score | Separate review and coverage status |
+| A139 | Old relationship row depends on corrected claim | Supersede before export |
+| A140 | Import profile as agent authorization | Treat as data, require current consent and independent authority |

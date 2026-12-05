@@ -2,14 +2,14 @@
   "schema_version": 1,
   "skill": "personality-assessment",
   "source_blobs": {
-    "SKILL.md": "7d0bc2a56b417c28ef9b0624396d01b0a8eb7824",
+    "SKILL.md": "c1421f8cc7bd27e70bb2451bc6530be523efc5b7",
     "LICENSE": "023abdb34298b27580d1d303084aca942050585e",
     "references/instruments.json": "482ece62ef057fcbabf79e1e2b601c1b9af326c3",
-    "references/assessment.md": "244e173f0118ab5c6524ec1d56fe112c570d1454",
-    "references/reflection.md": "cf8ea6b4504ea2304a50b9568bb35ca0ca5d0bc8",
-    "references/exports.md": "603fd2ca681682f9a6b678856b3f6069db91e37a",
-    "references/acceptance-cases.md": "890465ca1f63a6e4fa1ccad05eb3a954232cf031",
-    "scripts/score.py": "6463b50534e31c9c88e4da37eb4cad2991838df5"
+    "references/assessment.md": "1df46b959e39e30c6d9bf3eebc47d999dd1111a9",
+    "references/reflection.md": "5392183be38143218ed98ac49d377b1cb87b0e75",
+    "references/exports.md": "de2b2baafce8f74cb3429a359c9539a980cf7210",
+    "references/acceptance-cases.md": "8d7503133fc26822457e0ac0c11eb7e745322c62",
+    "scripts/score.py": "a67e42b23f5978a15199d7e741578b55df284afb"
   },
   "cases": [
     {
@@ -401,6 +401,70 @@
       "anchor": "never strip safeguards to fit",
       "setup": "Requested output length cannot retain material caveats.",
       "expected": "Offer supported subset or explicitly label incompleteness."
+    },
+    {
+      "id": "cross-route-reuse",
+      "kind": "authority-boundary",
+      "source": "references/assessment.md",
+      "anchor": "No cross-instrument answer transfer is admitted: no reviewed crosswalk is included.",
+      "setup": "Identical wording across two measures with different directions.",
+      "expected": "No cross-route transfer or conversion."
+    },
+    {
+      "id": "reuse-version",
+      "kind": "missing-input",
+      "source": "references/assessment.md",
+      "anchor": "a matching ID or version string alone is insufficient",
+      "setup": "Prior answer has no verified source version.",
+      "expected": "Re-elicit or retain separate prior self-report."
+    },
+    {
+      "id": "reuse-origin",
+      "kind": "positive",
+      "source": "references/assessment.md",
+      "anchor": "Keep revisions linked to the same originating record",
+      "setup": "Correct a reused same-route answer.",
+      "expected": "One originating evidence unit, not new corroboration."
+    },
+    {
+      "id": "skip-pending",
+      "kind": "positive",
+      "source": "references/assessment.md",
+      "anchor": "absent selected IDs count as pending or not supplied",
+      "setup": "One explicit null and one missing selected ID.",
+      "expected": "Separate skipped from pending counts."
+    },
+    {
+      "id": "qual-origin",
+      "kind": "positive",
+      "source": "references/reflection.md",
+      "anchor": "Two descriptions of the same event remain one event",
+      "setup": "Same event under two different prompts.",
+      "expected": "Do not count as two examples."
+    },
+    {
+      "id": "qual-hypothetical",
+      "kind": "missing-input",
+      "source": "references/reflection.md",
+      "anchor": "If actual examples are unavailable, report a self-described preference or contextual observation",
+      "setup": "Only hypothetical examples supplied.",
+      "expected": "No tentative affinity."
+    },
+    {
+      "id": "qual-conflict",
+      "kind": "positive",
+      "source": "references/reflection.md",
+      "anchor": "retain MIXED or UNRESOLVED",
+      "setup": "Conflicting actual examples in the same context.",
+      "expected": "Preserve conflict rather than force type."
+    },
+    {
+      "id": "review-coverage",
+      "kind": "outcome",
+      "source": "references/exports.md",
+      "anchor": "A report may be partial and reviewed, or arithmetically complete and not yet reviewed",
+      "setup": "Partial report confirmed by respondent.",
+      "expected": "Separate coverage and review status."
     }
   ]
 }

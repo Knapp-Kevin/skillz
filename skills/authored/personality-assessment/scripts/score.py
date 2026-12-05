@@ -6,6 +6,7 @@ import sys
 from pathlib import Path
 
 BANK = Path(__file__).resolve().parents[1] / "references" / "instruments.json"
+BANK_BLOB = "482ece62ef057fcbabf79e1e2b601c1b9af326c3"
 EXPECTED = {
     "mini-ipip-20": (20, 5, {d: 4 for d in "EACNI"}),
     "lexical-bfm-50": (50, 5, {d: 10 for d in "EACSI"}),
@@ -38,7 +39,7 @@ def load_bank():
     # Exact bundled Git source identity, not a signature or trust attestation.
     fingerprint = hashlib.sha1(b"blob " + str(len(raw)).encode("ascii") + b"\0" + raw,
                                usedforsecurity=False).hexdigest()
-    if fingerprint != "482ece62ef057fcbabf79e1e2b601c1b9af326c3":
+    if fingerprint != BANK_BLOB:
         raise ValueError("instrument bank source identity mismatch")
     data = json.loads(raw.decode("utf-8"), object_pairs_hook=unique_pairs)
     if type(data.get("schema_version")) is not int or data["schema_version"] != 3:
@@ -124,11 +125,14 @@ def score(payload, measures=None):
         n = len(selected)
         if domain not in scope:
             result[domain] = {"name": name, "answered": 0, "required": 0,
-                              "eligible": n, "possible_min": None, "possible_max": None,
+                              "eligible": n, "skipped": 0, "pending": 0, "possible_min": None, "possible_max": None,
                               "missing": [], "status": "NOT_ADMINISTERED", "total": None, "mean": None}
             continue
         missing = [i["id"] for i in selected if responses.get(i["id"]) is None]
+        skipped = sum(i["id"] in responses and responses[i["id"]] is None for i in selected)
+        pending = sum(i["id"] not in responses for i in selected)
         row = {"name": name, "answered": n-len(missing), "required": n, "eligible": n,
+               "skipped": skipped, "pending": pending,
                "possible_min": n, "possible_max": maximum*n, "missing": missing,
                "status": "NOT_SCORED" if missing else "SCORED", "total": None, "mean": None}
         if not missing:
@@ -143,11 +147,15 @@ def score(payload, measures=None):
         total = None if missing else sum(result[m]["total"] for m in members)
         aggregates[domain] = {"members": members, "required": n,
                               "answered": sum(result[m]["answered"] for m in members),
+                              "skipped": sum(result[m]["skipped"] for m in members),
+                              "pending": sum(result[m]["pending"] for m in members),
                               "possible_min": n, "possible_max": maximum*n,
                               "missing_scales": missing,
                               "status": "NOT_SCORED" if missing else "SCORED",
                               "total": total, "mean": None if missing else total/n}
-    return {"instrument": mid, "bank_schema_version": 3,
+    return {"instrument": mid, "bank_schema_version": 3, "bank_git_blob": BANK_BLOB,
+            "skipped": sum(v is None for v in responses.values()),
+            "pending": len(selected_items) - len(responses),
             "rating_min": 1, "rating_max": maximum,
             "answered": sum(v is not None for v in responses.values()), "required": len(selected_items),
             "eligible": len(items), "selection_provenance": "EXPLICIT_INPUT" if explicit_scope else "UNSPECIFIED",
@@ -265,6 +273,23 @@ def self_test():
         check(unspecified["selection_provenance"] == "UNSPECIFIED")
         check(all(row["status"] == "NOT_SCORED" for row in unspecified["domains"].values()))
     rejects({"instrument": "mini-ipip-20", "selected_scales": ["E"], "responses": {}})
+    for mid, m in measures.items():
+        first, second = m["items"][:2]
+        payload = {"instrument": mid, "responses": {first["id"]: None, second["id"]: 3}}
+        report = score(payload, measures)
+        check(report["bank_git_blob"] == BANK_BLOB)
+        check(report["skipped"] == 1 and report["pending"] == len(m["items"])-2)
+        check(report["answered"] + report["skipped"] + report["pending"] == report["required"])
+        for row in list(report["domains"].values()) + list(report["aggregates"].values()):
+            check(row["answered"] + row["skipped"] + row["pending"] == row["required"])
+        check(report["domains"][first["domain"]]["skipped"] == 1)
+        if mid in ("ipip-hexaco-facets-230", "ipip-via-r-92"):
+            domain = first["domain"]
+            report = score({"instrument": mid, "selected_scales": [domain],
+                            "responses": {first["id"]: None}}, measures)
+            check(report["skipped"] == 1 and report["pending"] == report["required"]-1)
+            check(all(row["pending"] == row["skipped"] == 0
+                      for d, row in report["domains"].items() if d != domain))
     try:
         json.loads('{"1":1,"1":2}', object_pairs_hook=unique_pairs)
     except ValueError:
