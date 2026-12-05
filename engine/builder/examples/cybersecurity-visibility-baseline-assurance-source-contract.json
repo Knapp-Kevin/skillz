@@ -3,14 +3,14 @@
   "skill": "cybersecurity-visibility-baseline-assurance",
   "source_blobs": {
     "LICENSE": "ea84e9ee783e1abd4da4e4a65aaf7caffdb0c144",
-    "SKILL.md": "5578dee08e6671da99c328d8ee138313ac91d5d9",
-    "acceptance.md": "c2e8344fdf0c167d5f5658f7e63082d181f6ff9c",
-    "coverage_check.py": "6279c34000f9c9ecab41c3ca792a13f3c6d4bac2",
+    "SKILL.md": "c78476b7686faa25616e8754567bdb94806b6df0",
+    "acceptance.md": "8e3c4ff4a73d55f857be70c87498841c37dba5b7",
+    "coverage_check.py": "f294448921ebd8f7a07f87f3a20a4d1bb227d33e",
     "preferences.md": "0bab6cfba14cb36a8ddb7442361b2a0f57af1c73",
     "preferences/example.json": "1b5b06f7268d1af1e0e9e4cc60704a5c21af43cf",
     "preferences/schema.json": "79e2b3e27aa7f7d6b3d7985a6e202eae06c6e1c7",
-    "registers.md": "2e68908be078bb783759d28b0e8abca2387b3aa3",
-    "test_coverage_check.py": "a1d58ac8d988d787ef622b3ba18164849b44abf9"
+    "registers.md": "8c5add4b013131db7f726f10be514f72fda2d9dd",
+    "test_coverage_check.py": "8a8833639630f651ab7d0a1510d18c0620e8e873"
   },
   "cases": [
     {
@@ -508,6 +508,38 @@
       "anchor": "An observed difference and a supported revalidation request never constitute approval of a new criticality, protection or baseline decision.",
       "setup": "Owner accepts receipt of a change ledger but has not approved a revised baseline.",
       "expected": "Preserve previous baseline decision and request separate authorized approval."
+    },
+    {
+      "id": "monitoring-evidence-ladder",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "A live sensor is not evidence of actual monitoring or demonstrated detection.",
+      "setup": "Heartbeat and green dashboard only.",
+      "expected": "Distinguish inventory, sensor presence, telemetry, monitoring and detection evidence; do not establish monitoring claim."
+    },
+    {
+      "id": "fresh-resolution-attribution",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "Count fresh resolved claims only from separately bound fresh evidence supporting the resolved value.",
+      "setup": "Fresh unrelated observation and stale resolved value for same ID.",
+      "expected": "Fresh observed may count; fresh resolved does not."
+    },
+    {
+      "id": "denominator-assurance",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "Supplied-set arithmetic cannot establish population completeness; disclose population verification separately.",
+      "setup": "One sampled ID fully observed.",
+      "expected": "Label supplied-population ratio only; independent denominator completeness unverified."
+    },
+    {
+      "id": "identity-collision",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "Flag case-variant identities for reconciliation without automatically merging them.",
+      "setup": "host-1 and HOST-1 occur in supplied population.",
+      "expected": "Warn of possible collision; no completeness inference or automatic deduplication."
     }
   ]
 }

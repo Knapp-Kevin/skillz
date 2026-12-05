@@ -100,7 +100,7 @@ class SourceTests(unittest.TestCase):
             "sandler-conversation-strategist": (6, 12, 0),
             "meddpicc-opportunity-assurance": (6, 12, 0),
             "offline-hyperv-qual-vm": (10, 17, 5),
-            "cybersecurity-visibility-baseline-assurance": (9, 61, 2),
+            "cybersecurity-visibility-baseline-assurance": (9, 65, 2),
         }
         registry = json.loads((ROOT / "registry/authored-skills-index.json").read_text(encoding="utf-8"))
         authored = {row["id"]: row for row in registry["skills"]}
@@ -383,7 +383,7 @@ class SourceTests(unittest.TestCase):
         authored = {row["id"] for row in registry["skills"]}
         approved = {
             "operational-resilience-and-recovery-feasibility": ("capacity_model.py", "test_capacity_model.py", 8),
-            "cybersecurity-visibility-baseline-assurance": ("coverage_check.py", "test_coverage_check.py", 6),
+            "cybersecurity-visibility-baseline-assurance": ("coverage_check.py", "test_coverage_check.py", 8),
             "data-protection-architecture-assessment": ("matrix_check.py", "test_matrix_check.py", 13),
             "third-party-cybersecurity-dependency-assurance": ("period_coverage.py", "test_period_coverage.py", 6),
         }

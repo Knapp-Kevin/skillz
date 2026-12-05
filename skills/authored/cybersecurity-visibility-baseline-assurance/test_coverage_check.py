@@ -8,9 +8,10 @@ from pathlib import Path
 from coverage_check import count, unique_pairs
 
 
-def data(eligible, observed, fresh, resolved=None):
+def data(eligible, observed, fresh, resolved=None, fresh_resolved=None):
     return dict(population_id='claims-1', eligible_ids=eligible, observed_ids=observed,
-                fresh_ids=fresh, resolved_ids=[] if resolved is None else resolved)
+                fresh_ids=fresh, resolved_ids=[] if resolved is None else resolved,
+                fresh_resolved_ids=[] if fresh_resolved is None else fresh_resolved)
 
 
 class CoverageCases(unittest.TestCase):
@@ -24,7 +25,7 @@ class CoverageCases(unittest.TestCase):
         self.assertFalse(r['evidence_authenticated'])
 
     def test_fresh_disputed_and_resolved_stale(self):
-        r = count(data(['a','b','c'], ['a','b','x'], ['a','x'], ['b','x']))
+        r = count(data(['a','b','c'], ['a','b','x'], ['a','x'], ['b','x'], ['x']))
         self.assertEqual(r['coverage_ratio'], '2/3')
         self.assertEqual(r['fresh_coverage_ratio'], '1/3')
         self.assertEqual(r['resolved_coverage_ratio'], '1/3')
@@ -58,7 +59,7 @@ class CoverageCases(unittest.TestCase):
             e, o = (set(rng.sample(universe, rng.randrange(31))) for _ in range(2))
             f = set(rng.sample(sorted(o), rng.randrange(len(o)+1)))
             q = set(rng.sample(sorted(o), rng.randrange(len(o)+1)))
-            r = count(data(sorted(e), sorted(o), sorted(f), sorted(q)))
+            r = count(data(sorted(e), sorted(o), sorted(f), sorted(q), sorted(f & q)))
             self.assertEqual(r['eligible_observed_count'] + r['unobserved_count'], len(e))
             self.assertEqual(r['eligible_observed_count'] + r['outside_population_count'], len(o))
             self.assertLessEqual(r['eligible_fresh_count'], r['eligible_observed_count'])
@@ -84,6 +85,23 @@ class CoverageCases(unittest.TestCase):
         r = subprocess.run(cmd, input=json.dumps(d).encode(), capture_output=True, timeout=5)
         self.assertEqual(r.returncode, 0, r.stderr)
         self.assertEqual(json.loads(r.stdout), count(d))
+
+
+    def test_fresh_unrelated_evidence_does_not_qualify_resolved_value(self):
+        r = count(data(['a'], ['a'], ['a'], ['a'], []))
+        self.assertEqual(r['fresh_coverage_ratio'], '1')
+        self.assertEqual(r['fresh_resolved_coverage_ratio'], '0')
+        with self.assertRaises(ValueError):
+            count(data(['a'], ['a'], ['a'], [], ['a']))
+
+    def test_denominator_unverified_and_case_variant_advisory(self):
+        r = count(data(['host-1'], ['host-1'], ['host-1']))
+        self.assertEqual(r['coverage_ratio'], '1')
+        self.assertEqual(r['denominator_verification'], 'UNVERIFIED_BY_HELPER')
+        self.assertFalse(r['case_variant_collision_advisory'])
+        r = count(data(['host-1', 'HOST-1'], ['host-1'], ['host-1']))
+        self.assertTrue(r['case_variant_collision_advisory'])
+        self.assertEqual(r['denominator'], 2)
 
 
 if __name__ == '__main__':

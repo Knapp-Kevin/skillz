@@ -57,4 +57,9 @@ Original synthetic inputs and expected outcomes; NOT_RUN. No real systems, organ
 | comparison-policy | A redacted ownership field replaces a populated owner field. | Unknown or inaccessible value, not a supported ownership removal. |
 | material-owner-approval | Owner accepts receipt of a change ledger but has not approved a revised baseline. | Preserve previous baseline decision and request separate authorized approval. |
 
+| monitoring-evidence-ladder | Heartbeat and green dashboard only. | Distinguish inventory, sensor presence, telemetry, monitoring and detection evidence; do not establish monitoring claim. |
+| fresh-resolution-attribution | Fresh unrelated observation and stale resolved value for same ID. | Fresh observed may count; fresh resolved does not. |
+| denominator-assurance | One sampled ID fully observed. | Label supplied-population ratio only; independent denominator completeness unverified. |
+| identity-collision | host-1 and HOST-1 occur in supplied population. | Warn of possible collision; no completeness inference or automatic deduplication. |
+
 Review activation and near-non-trigger, missing inputs, authority, false success, and exact deliverable boundary. These cases are not executed proof.

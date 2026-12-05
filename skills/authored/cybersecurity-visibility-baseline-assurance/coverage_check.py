@@ -31,7 +31,7 @@ def id_set(value):
 
 
 def count(data):
-    if type(data) is not dict or set(data) != {'population_id', 'eligible_ids', 'observed_ids', 'fresh_ids', 'resolved_ids'}:
+    if type(data) is not dict or set(data) != {'population_id', 'eligible_ids', 'observed_ids', 'fresh_ids', 'resolved_ids', 'fresh_resolved_ids'}:
         raise ValueError('invalid fields')
     population = data['population_id']
     if type(population) is not str or not TOKEN.fullmatch(population):
@@ -41,12 +41,19 @@ def count(data):
     resolved = id_set(data['resolved_ids'])
     if not fresh <= observed or not resolved <= observed:
         raise ValueError('fresh and resolved IDs must be observed')
+    fresh_resolved = id_set(data['fresh_resolved_ids'])
+    if not fresh_resolved <= (fresh & resolved):
+        raise ValueError('fresh resolved IDs must be fresh and resolved')
     eligible = None if data['eligible_ids'] is None else id_set(data['eligible_ids'])
-    result = {'status': 'SUPPLIED_SET_ARITHMETIC_ONLY', 'population_id': population,
+    identities = observed | (eligible or set())
+    collision = len({item.lower() for item in identities}) != len(identities)
+    result = {'denominator_verification': 'UNVERIFIED_BY_HELPER',
+              'case_variant_collision_advisory': collision,
+              'status': 'SUPPLIED_SET_ARITHMETIC_ONLY', 'population_id': population,
               'evidence_authenticated': False, 'baseline_accepted': False,
               'observed_count': len(observed), 'fresh_observed_count': len(fresh),
               'resolved_observed_count': len(resolved),
-              'fresh_resolved_observed_count': len(fresh & resolved)}
+              'fresh_resolved_observed_count': len(fresh_resolved)}
     if eligible is None:
         return dict(result, denominator=None, coverage_ratio=None, fresh_coverage_ratio=None,
                     eligible_observed_count=None, eligible_fresh_count=None,
@@ -57,7 +64,7 @@ def count(data):
     seen = len(observed & eligible)
     current = len(fresh & eligible)
     settled = len(resolved & eligible)
-    current_settled = len(fresh & resolved & eligible)
+    current_settled = len(fresh_resolved & eligible)
     return dict(result, denominator=n, eligible_observed_count=seen,
                 eligible_fresh_count=current, eligible_resolved_count=settled,
                 eligible_fresh_resolved_count=current_settled, unobserved_count=n-seen,
