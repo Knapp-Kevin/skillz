@@ -63,6 +63,14 @@ class RecurringAccessTests(unittest.TestCase):
     def test_exact_approval_required(self):
         altered={**self.config,"cadence":"hourly"}
         self.assertEqual(self.setup_status(approved_config=altered),"NOT_CONFIGURED_APPROVAL_REQUIRED")
+    def test_approval_and_readback_do_not_coerce_bool_to_integer(self):
+        changed={**self.config,"derived_writes":1}
+        self.assertEqual(self.setup_status(approved_config=changed),"NOT_CONFIGURED_APPROVAL_REQUIRED")
+        changed={**self.config,"max_cost_units":False}
+        self.assertEqual(self.setup_status(approved_config=changed),"NOT_CONFIGURED_APPROVAL_REQUIRED")
+        receipt=dict(scheduler_id="schedule-one",config=changed,enabled=True,readback_verified=True)
+        self.assertEqual(self.setup_status(lookup="existing",receipt=receipt),"SCHEDULER_READBACK_HOLD")
+
     def test_proposal_not_configured(self):
         self.assertEqual(self.setup_status(),"APPROVED_PROPOSAL_NOT_CONFIGURED")
     def test_unknown_existing_task_prevents_duplicate_proposal(self):

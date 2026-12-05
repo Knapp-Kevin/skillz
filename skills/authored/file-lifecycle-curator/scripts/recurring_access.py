@@ -1,4 +1,5 @@
 """Pure first-run schedule and retrieval evidence decisions; no host operations."""
+import json
 import reconcile
 
 CONFIG = {"scope", "cadence", "timezone", "store_id", "delivery_id",
@@ -33,6 +34,15 @@ def _config(config, scope, now):
     return reconcile.timestamp(config["expires_at"]) > now
 
 
+def _same_config(left, right):
+    # Python considers True == 1 and False == 0; exact approval must not.
+    try:
+        return json.dumps(left, sort_keys=True, allow_nan=False) == json.dumps(
+            right, sort_keys=True, allow_nan=False)
+    except (TypeError, ValueError, RecursionError):
+        return False
+
+
 def setup_decision(scope, now, *, usable_baseline, choice, scheduler_available,
                    current_authority, config=None, approved_config=None,
                    lookup="unknown", receipt=None):
@@ -55,7 +65,7 @@ def setup_decision(scope, now, *, usable_baseline, choice, scheduler_available,
                        else "ON_DEMAND_SCHEDULER_UNAVAILABLE")
     if not scheduler_available:
         return _status("ON_DEMAND_SCHEDULER_UNAVAILABLE")
-    if config is None or approved_config != config:
+    if config is None or not _same_config(approved_config, config):
         return _status("NOT_CONFIGURED_APPROVAL_REQUIRED")
     if not _config(config, scope, now):
         return _status("EXPIRED_GRANT_HOLD")
@@ -68,7 +78,7 @@ def setup_decision(scope, now, *, usable_baseline, choice, scheduler_available,
     # An existing task is never replaced just because readback disagrees.
     if (type(receipt) is not dict or
             set(receipt) != {"scheduler_id", "config", "enabled", "readback_verified"}
-            or receipt["config"] != config or receipt["enabled"] is not True
+            or not _same_config(receipt["config"], config) or receipt["enabled"] is not True
             or receipt["readback_verified"] is not True):
         return _status("SCHEDULER_READBACK_HOLD")
     reconcile.token(receipt["scheduler_id"])

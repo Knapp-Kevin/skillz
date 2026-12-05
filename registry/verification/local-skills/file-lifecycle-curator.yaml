@@ -8,7 +8,7 @@ copyright_holder: Kevin Knapp
 local_path: skills/authored/file-lifecycle-curator/SKILL.md
 fingerprint_algorithm: git-blob-sha1
 content_blob_sha: ec1efc4996e57f05c5bf6f61eb7dc78c9743b167
-complete_package_tree_sha: 8e08afc28aa42043d20bb3c74d207f1d79e32e30
+complete_package_tree_sha: a1a93f535b510347c23c359eaec0de127b73c935
 characterized_at: '2026-11-18'
 reviewed_at: '2026-11-24'
 verification_status: needs-re-review
@@ -91,4 +91,4 @@ notes: >-
 # Prior blob 9849a98323956fe8ad6cd01fba5fab0c54dd0ffa, tree 57a5f84e5a2ff1c44e8c848408b1a2903958abb9 are historical.
 # Skill version unchanged; exact source re-review pending; host behavior NOT TESTED.
 
-# v1.2.0 candidate #1146: first-run recurring offer, exact scheduler approval/readback decision, independently permission-bound functional-memory retrieval, 16 new defined regressions; no live scheduler/index or source mutation. Exact qualification and independent review pending.
+# v1.2.0 candidate #1146: first-run recurring offer, exact scheduler approval/readback decision, independently permission-bound functional-memory retrieval, 17 new defined regressions; no live scheduler/index or source mutation. Exact qualification and independent review pending.

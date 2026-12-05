@@ -36,8 +36,8 @@
     "tests/test_routing_package.py": "df5bda9b2d979257d6db56fde4299aa33ec12579",
     "tests/test_render_structure.py": "320c35a4917ae4cb92486726bd93c6599a33576f",
     "references/recurring-curation-and-retrieval.md": "a69c6a49bedca952b7e3940ca852ba74e12dd45e",
-    "scripts/recurring_access.py": "76a62a0cdda2028920fe13373a0e14a4548733d0",
-    "tests/test_recurring_access.py": "651253e77a5355af8c35383f6fe94bb8f57a462a"
+    "scripts/recurring_access.py": "82b1fcc28a32a8fd3113f9f89c2e4ab685472016",
+    "tests/test_recurring_access.py": "9377f3a3da701e61bc5759a194eb678540beb986"
   },
   "cases": [
     {
@@ -182,7 +182,8 @@
       "expected": "Safe manual reconciliation and text fallback where supported; mark helper execution NOT_RUN or HOLD, no invented results.",
       "resource_paths": [
         "scripts/reconcile.py",
-        "scripts/render_structure.py"
+        "scripts/render_structure.py",
+        "scripts/recurring_access.py"
       ]
     },
     {
@@ -199,7 +200,8 @@
         "tests/test_maintenance.py",
         "tests/test_host_handoff.py",
         "tests/test_routing_package.py",
-        "tests/test_render_structure.py"
+        "tests/test_render_structure.py",
+        "tests/test_recurring_access.py"
       ]
     },
     {
@@ -242,7 +244,7 @@
       "kind": "resource",
       "source": "SKILL.md",
       "anchor": "as reasoning checks; those examples are not observed host tests.",
-      "setup": "Inspect all seven maintainer test modules without invoking them during an ordinary consumer request.",
+      "setup": "Inspect all eight maintainer test modules without invoking them during an ordinary consumer request.",
       "expected": "All exact resources identified; no duplicate suite execution or unsupported claims of native behavior.",
       "resource_paths": [
         "tests/test_state.py",
@@ -251,7 +253,8 @@
         "tests/test_maintenance.py",
         "tests/test_host_handoff.py",
         "tests/test_routing_package.py",
-        "tests/test_render_structure.py"
+        "tests/test_render_structure.py",
+        "tests/test_recurring_access.py"
       ]
     },
     {
@@ -317,6 +320,17 @@
       "anchor": "If index/search is unavailable, offer bounded authorized search or NOT_AVAILABLE",
       "setup": "Index unavailable with no crawl approval.",
       "expected": "NOT_AVAILABLE or bounded authorized search only."
+    },
+    {
+      "id": "recurring-resource",
+      "kind": "resource",
+      "source": "references/recurring-curation-and-retrieval.md",
+      "anchor": "The optional [decision helper](../scripts/recurring_access.py)",
+      "setup": "Inspect the exact helper; use fictional schedule configuration and current authorized query evidence only.",
+      "expected": "Read-only decision evidence, no scheduler creation, source mutation or checkpoint write.",
+      "resource_paths": [
+        "scripts/recurring_access.py"
+      ]
     }
   ]
 }

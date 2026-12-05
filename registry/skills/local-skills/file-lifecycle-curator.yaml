@@ -1,4 +1,4 @@
-current_change_note: "v1.2.0 candidate #1146: first-run recurring offer, exact scheduler approval/readback decision, independently permission-bound functional-memory retrieval, 16 new defined regressions; no live scheduler/index or source mutation. Exact qualification and independent review pending."
+current_change_note: "v1.2.0 candidate #1146: first-run recurring offer, exact scheduler approval/readback decision, independently permission-bound functional-memory retrieval, 17 new defined regressions; no live scheduler/index or source mutation. Exact qualification and independent review pending."
 schema_version: 1
 skill_name: file-lifecycle-curator
 display_name: File Lifecycle Curator
@@ -26,7 +26,7 @@ dependencies: >-
   with user-approved local private storage. No scheduler, connector, network
   account, source file mutation or automatic retention/deletion included.
 content_blob_sha: ec1efc4996e57f05c5bf6f61eb7dc78c9743b167
-complete_package_tree_sha: 8e08afc28aa42043d20bb3c74d207f1d79e32e30
+complete_package_tree_sha: a1a93f535b510347c23c359eaec0de127b73c935
 authored_index_path: registry/authored-skills-index.json
 import_eligibility: review-required
 rationale: >-
