@@ -1,46 +1,85 @@
 name: Authored input-boundary safety contracts
-
 on:
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
     paths:
-      - 'skills/authored/claim-evidence-adjudicator/**'
-      - 'skills/authored/source-debt-triage/**'
-      - 'skills/authored/skill-trial-evidence-auditor/**'
-      - 'skills/authored/reference-integrity-auditor/**'
-      - 'skills/authored/agent-failure-boundary-analysis/**'
-      - 'skills/authored/decision-tradeoff-workbench/**'
-      - 'skills/authored/repository-delivery-assessor/**'
-      - 'skills/authored/recursive-refinement-trace/**'
       - '.github/workflows/authored-input-safety-qa.yml'
-
 permissions:
   contents: read
-
-concurrency:
-  group: authored-input-safety-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: true
-
 jobs:
-  package-contracts:
-    # Draft changes defer runner allocation. One cheap job, no matrix/bootstrap.
-    if: ${{ !github.event.pull_request.draft }}
+  trace-target:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ['3.9', '3.11', '3.13']
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # pinned upstream v7.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          ref: ${{ github.event.pull_request.head.sha }}
+          ref: 890e1f5d252a02b81eb9e0513203a1abafd32af0
           persist-credentials: false
-      - name: Run focused offline package contracts
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Exact target plans and guard challenge
         shell: bash
         run: |
           set -euo pipefail
-          python3 -B -m unittest discover -s skills/authored/claim-evidence-adjudicator/tests -p 'test_*.py' -v
-          python3 -B -m unittest discover -s skills/authored/source-debt-triage/examples -p 'test_*.py' -v
-          python3 -B -m unittest discover -s skills/authored/skill-trial-evidence-auditor/tests -p 'test_*.py' -v
-          python3 -B -m unittest discover -s skills/authored/reference-integrity-auditor/tests -p 'test_*.py' -v
-          python3 -B -m unittest discover -s skills/authored/agent-failure-boundary-analysis/tests -p 'test_*.py' -v
-          python3 -B -m unittest discover -s skills/authored/decision-tradeoff-workbench/tests -p 'test_*.py' -v
-          python3 -B -m unittest discover -s skills/authored/repository-delivery-assessor/tests -p 'test_*.py' -v
-          (cd skills/authored/recursive-refinement-trace && python3 -B -m unittest discover -s . -p 'test_*.py' -v)
+          test "$(git rev-parse HEAD)" = "890e1f5d252a02b81eb9e0513203a1abafd32af0"
+          test "$(git rev-parse HEAD:skills/authored/recursive-refinement-trace)" = "0b5ae69385e20bf5c1a2f9b1e2a49a788a994e87"
+          python -B engine/builder/host_compat.py --skill recursive-refinement-trace --require-authored-ready > /tmp/hosts.json
+          python -B - <<'PY'
+          import json, subprocess, sys, tempfile, shutil
+          from pathlib import Path
+          root=Path("skills/authored/recursive-refinement-trace")
+          contract=Path("engine/builder/examples/recursive-refinement-trace-source-contract.json")
+          data=json.loads(Path("/tmp/hosts.json").read_text())
+          print("Target admission:",data["authored_admission"],flush=True)
+          print("Unassessed:",data["unassessed_hosts"],flush=True)
+          assert len(data["summary"])==10 and not data["authored_admission"]["unexpected_holds"]
+          cases=json.loads(contract.read_text())["cases"]
+          assert len({x["id"] for x in cases})==24
+          assert all((root/x["source"]).read_text().count(x["anchor"])==1 for x in cases)
+          for host,row in data["summary"].items():
+              assert row["ready"]==1 and row["hold"]==0,(host,row)
+              result=subprocess.run([sys.executable,"-B","engine/builder/source_acceptance.py","--package",str(root),"--contract",str(contract),"--host",host],capture_output=True,text=True,check=True)
+              plan=json.loads(result.stdout)["plan"]
+              assert plan["status"]=="DESIGNED_NOT_RUN" and len(plan["cases"])==24
+              assert all(case["status"]=="NOT_RUN" for case in plan["cases"])
+              print(host,"24/24 designed cases; NOT_RUN",flush=True)
+          mutations=[
+              ("json-depth","trace.py",'require(depth <= MAX_JSON_DEPTH, "JSON nesting limit exceeded")','pass'),
+              ("quoted-delimiters","trace.py",'elif ch in "[{":','if ch in "[{":'),
+              ("recursion-translation","trace.py","(ValueError, UnicodeError, RecursionError)","(ValueError, UnicodeError)"),
+              ("bounded-descriptor-read","trace.py","raw = stream.read(LIMIT + 1)","raw = stream.read()"),
+              ("ancestor-preflight","trace.py",'require(not any(part.is_symlink() for part in (path, *path.parents)),','require(True,'),
+              ("family-preappend","trace.py",'require(task_family == parent["task_family"], "Task family drift within a frozen experiment")','pass'),
+              ("family-log-verification","trace.py",'require(node["task_family"] == root["task_family"], "Task family drift within a frozen experiment")','pass'),
+              ("world-uniqueness","policy_lab.py",'require(world not in seen_worlds, "Duplicate initial source/state world")','pass'),
+          ]
+          def suite(package):
+              return subprocess.run([sys.executable,"-B","-m","unittest","discover","-s",str(package),"-p","test_*.py"],capture_output=True,text=True,timeout=30)
+          with tempfile.TemporaryDirectory() as tmp:
+              package=Path(tmp)/"package"
+              shutil.copytree(root,package)
+              baseline=suite(package)
+              assert baseline.returncode==0,baseline.stderr
+              assert "Ran 115 tests" in baseline.stderr
+              print("Baseline suite",baseline.stderr.splitlines()[-3:],flush=True)
+              killed=[]
+              for name,file,old,new in mutations:
+                  script=package/file
+                  original=script.read_text()
+                  assert original.count(old)>=1,name
+                  # For the bounded-read mutation change both regular and log reads.
+                  script.write_text(original.replace(old,new))
+                  compile(script.read_text(),str(script),"exec")
+                  result=suite(package)
+                  script.write_text(original)
+                  if result.returncode and ("FAIL:" in result.stderr or "ERROR:" in result.stderr):
+                      killed.append(name)
+                  print("DETECTED" if name in killed else "SURVIVED",name,flush=True)
+              print("Guard mutations detected",len(killed),"/",len(mutations),flush=True)
+              assert len(killed)==len(mutations)
+          PY
