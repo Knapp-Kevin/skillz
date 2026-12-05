@@ -1,20 +1,20 @@
 schema_version: 1
 skill_name: technology-change-intelligence
-skill_version: "1.2.5"
+skill_version: "1.2.6"
 source_id: local-skills
 license_spdx: MIT
 license_evidence_path: skills/authored/technology-change-intelligence/LICENSE
 copyright_holder: Kevin Knapp
 local_path: skills/authored/technology-change-intelligence/SKILL.md
 fingerprint_algorithm: git-blob-sha1
-content_blob_sha: cea048fbe0e74de7f5e508e988e6c5f077bb3a5e
-complete_package_tree_sha: c8be22460b55e307c9d7bb0944b01adae1740018
+content_blob_sha: 21170c902bc517e824adc230cff4ee4d576af173
+complete_package_tree_sha: b24fb72bc816012a86235d1579f236c480e7c799
 characterized_at: "2026-11-19"
 reviewed_at: "2026-11-20"
 verification_status: needs-re-review
-verification_basis: specialist-integration-gate-correction-pending-native-review
+verification_basis: v126-change-evidence-candidate-pending-tests
 validation_status: not-run
-validation_note: "Current SKILL has optional sanitized feedback and multi-turn continuity. Previous tests apply to previous source SHA only; current host behavioral validation NOT_RUN. Four specialist integration gates clarified for prior rejection, cancellation, cost/outage and MCP rollback; earlier ratings historical; native behavior NOT_RUN."
+validation_note: "v1.2.6 exact candidate; prior results historical; native behavior NOT_RUN."
 rubric: docs/skill-verification.md
 rubric_score: "NOT_ASSESSED_UPDATED_SOURCE"
 tags:

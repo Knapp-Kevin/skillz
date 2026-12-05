@@ -24,3 +24,7 @@ not invented normalization or confidence.
 Multi-topic reports do not infer private relevance from a public query.
 Use the user's supplied stack and objectives only within approved scope;
 otherwise provide generic potential impact with NOT_ASSESSED status.
+
+## Decision-level comparison
+
+For pricing, preserve currency, effective date, billing unit, tier/region, cache/input/output distinctions, included quota, minimums and any required tool/runtime charges. A quoted price and estimated workload cost are not an actual invoice; show comparable source-backed operands, conversions and assumptions or mark UNCOMPARABLE. For performance, separate workload, sample and run units, metric definitions, hardware, precision, context, batching, latency percentile, throughput, warm/cold state, uncertainty and resource constraints. Distinguish percentage points, relative change and absolute cost. No winner from materially mismatched conditions; a normalized calculation does not repair missing experimental controls. For deployment implications, evaluate the exact authorized target against the affected version/interface and effective conditions; avoid automatic upgrade or adoption. Specify a bounded verification, expected success/failure, rollback trigger where applicable and unresolved prerequisites without executing it.

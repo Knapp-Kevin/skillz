@@ -255,7 +255,7 @@ CLAUDE_DISCOVERY = {
         "Audit codebase maintenance annotations as risk-ranked evidence-bound work; distinguish actionable defects, uncertain markers and obsolete remarks. No automatic edits.",
     ),
     "technology-change-intelligence": (
-        "cea048fbe0e74de7f5e508e988e6c5f077bb3a5e",
+        "21170c902bc517e824adc230cff4ee4d576af173",
         "Deliver interest-led, evidence-grounded technology updates on models, providers, protocols, research, tools or standards. Optional portable profiles, no implied scheduling or subscriptions.",
     ),
 }

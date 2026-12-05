@@ -1,0 +1,3 @@
+# Technology Change Intelligence v1.2.6 (#1199)
+
+Baseline 4fb31309db9fd72a677c31222fb841c15cabbac7, tree c8be22460b55e307c9d7bb0944b01adae1740018; eleven original MIT members, six refined; license, catalog (17 named profiles), open-topic routing and prior specialist gates preserved. Historical 19/20 review not current evidence. Sixteen additional fictional challenges, seventeen source cases (36 total). Exact date/identity, applicability, inspection coverage, pricing/performance comparability, revocation and privacy, bounded improvement and categorical feedback. No live technology intelligence, subscription, schedule, storage or native behavior. Exact static qualification and bounded comparative discovery pending. Independent G4 required.
