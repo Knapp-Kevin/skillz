@@ -150,7 +150,7 @@
       "required": true,
       "fallback": null,
       "authority": "read-only",
-      "output": "Selected distinct reviewed reports and/or one approved portable instruction block, or explicit no-output.",
+      "output": "Selected distinct reports with truthful review status and/or one approved portable instruction block, or explicit no-output.",
       "origin": "original",
       "source_identity": "NONE",
       "rights_basis": "ORIGINAL"
