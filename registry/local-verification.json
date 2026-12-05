@@ -1021,8 +1021,8 @@
       "skill_name": "technical-competency-calibration",
       "local_path": "skills/authored/technical-competency-calibration/SKILL.md",
       "fingerprint_algorithm": "git-blob-sha1",
-      "content_blob_sha": "b4cb6b94e4089d371cce12014111d6cbe8f8ab55",
-      "complete_package_tree_sha": "9c4f40c4316b6fe49a51096bc3153e3b294ef2dd",
+      "content_blob_sha": "65fbe1f10b50b2f7861b79ad7c4fd47a6d6ac8f3",
+      "complete_package_tree_sha": "4ded519e8e50b051a0618b1f52381d5098942473",
       "verification_status": "unverified",
       "validation_status": "not-run",
       "rubric_score": "NOT_ASSESSED_NUMERIC_RUBRIC",
@@ -1048,10 +1048,10 @@
           "high"
         ]
       },
-      "notes": "Independent exact v1.2.0 ACCEPT_SCOPE for stable portable reference, source only: https://github.com/Knapp-Kevin/skillz/issues/1112#issuecomment-7422365995. F1–F4 resolved; 10/10 assessed hosts ready, 2 unassessed; six applicable independent test scripts passed, three hosted workflows passed. 32 A12 definitions and 33 source cases NOT_RUN as behavioral trials. Same-account contextual independence disclosed; owner gate and canonical delivery pending. No native, comparative, professional or PDF behavior claim or numeric rubric promotion. See docs/reviews/2026-12-04-technical-competency-calibration-v120-admission.md.",
+      "notes": "Independent exact v1.3.0 ACCEPT_SCOPE for stable portable reference, source only: https://github.com/Knapp-Kevin/skillz/issues/1129#issuecomment-7426876032. No material findings; N1/N2 retained as non-blocking advisories, N3 addressed by staged admission metadata. Targeted checker 10/10 assessed package-ready, 2 unassessed; 12 independent regression scripts and 3 exact-head hosted workflows passed. 31 A13 definitions and 59 source cases NOT_RUN as behavioral trials. Contextual same-account independence disclosed; owner gate, integrated-head checks and canonical delivery pending. No native, comparative, professional or psychometric validation or numeric rubric promotion. See docs/reviews/2026-12-04-technical-competency-calibration-v130-admission.md.",
       "reviewed_at": "2026-12-04",
-      "previous_content_blob_sha": "7e8622920687393146a317bc28f2b00415b9a17c",
-      "previous_package_tree_sha": "9d3b55b476f9aad9635da4f114f9046b7a3fb7c6"
+      "previous_content_blob_sha": "b4cb6b94e4089d371cce12014111d6cbe8f8ab55",
+      "previous_package_tree_sha": "9c4f40c4316b6fe49a51096bc3153e3b294ef2dd"
     },
     {
       "skill_name": "mcp-tool-surface-auditor",
