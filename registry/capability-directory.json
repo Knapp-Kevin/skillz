@@ -16,8 +16,8 @@
     {
       "domain": "software-engineering",
       "display_name": "Software engineering",
-      "linked_reviewed_examples": 15,
-      "subdomains_with_linked_examples": 4,
+      "linked_reviewed_examples": 17,
+      "subdomains_with_linked_examples": 6,
       "name_only_candidate_count": 28,
       "evidence_preview": [
         {
@@ -149,6 +149,32 @@
           "unchanged_use_approved": false,
           "restriction": "Exact-package static review only, no host acceptance or measured pipeline savings.",
           "review_evidence_scope": "Historical source snapshot; consult current companion and do not transfer the score or status to the current revision."
+        },
+        {
+          "id": "vercel-agent-skills/vercel-react-native-skills",
+          "verification_status": "verified",
+          "validation_status": "not-run",
+          "static_score": "16/20",
+          "review_evidence_path": "registry/verification/vercel-agent-skills/vercel-react-native-skills.yaml",
+          "source_class": "external-provenance",
+          "path": "software-engineering/mobile",
+          "capability_example": "Review React Native and Expo list performance, animation and native UI patterns",
+          "unchanged_use_approved": false,
+          "restriction": "Framework-specific recommendations require project-context validation.",
+          "review_evidence_scope": "Historical pinned source review; current upstream not assessed."
+        },
+        {
+          "id": "addyosmani-agent-skills/api-and-interface-design",
+          "verification_status": "verified",
+          "validation_status": "not-run",
+          "static_score": "19/20",
+          "review_evidence_path": "registry/verification/addyosmani-agent-skills/api-and-interface-design.yaml",
+          "source_class": "external-provenance",
+          "path": "software-engineering/apis",
+          "capability_example": "Design stable API contracts, validation, errors and compatibility",
+          "unchanged_use_approved": false,
+          "restriction": "Verify actual interface behavior and compatibility.",
+          "review_evidence_scope": "Historical pinned source review; current upstream not assessed."
         }
       ],
       "name_only_preview": [
@@ -791,8 +817,8 @@
     {
       "domain": "testing",
       "display_name": "Testing",
-      "linked_reviewed_examples": 2,
-      "subdomains_with_linked_examples": 2,
+      "linked_reviewed_examples": 4,
+      "subdomains_with_linked_examples": 4,
       "name_only_candidate_count": 10,
       "evidence_preview": [
         {
@@ -814,6 +840,32 @@
           "source_class": "external-provenance",
           "path": "testing/end-to-end",
           "capability_example": "Reference browser QA methods; unchanged skill rejected due unapproved setup and side effects"
+        },
+        {
+          "id": "mattpocock-skills/tdd",
+          "verification_status": "verified",
+          "validation_status": "not-run",
+          "static_score": "19/20",
+          "review_evidence_path": "registry/verification/mattpocock-skills/tdd.yaml",
+          "source_class": "external-provenance",
+          "path": "testing/unit-integration",
+          "capability_example": "Develop public-interface tests in incremental red-green slices",
+          "unchanged_use_approved": false,
+          "restriction": "Requires agreed test seams, runnable harness and separate mutation authority.",
+          "review_evidence_scope": "Historical pinned source review; current upstream not assessed."
+        },
+        {
+          "id": "cloudflare-skills/web-perf",
+          "verification_status": "rejected",
+          "validation_status": "not-run",
+          "static_score": "14/20",
+          "review_evidence_path": "registry/verification/cloudflare-skills/web-perf.yaml",
+          "source_class": "external-provenance",
+          "path": "testing/performance",
+          "capability_example": "Study browser performance trace analysis and prioritization",
+          "unchanged_use_approved": false,
+          "restriction": "REJECT unchanged: unresolved Chrome DevTools MCP browser-content exposure, telemetry and CrUX privacy boundary. Do not execute setup.",
+          "review_evidence_scope": "Historical pinned source review; current upstream not assessed."
         }
       ],
       "name_only_preview": [
@@ -2375,8 +2427,8 @@
     {
       "domain": "planning",
       "display_name": "Planning",
-      "linked_reviewed_examples": 3,
-      "subdomains_with_linked_examples": 2,
+      "linked_reviewed_examples": 4,
+      "subdomains_with_linked_examples": 3,
       "name_only_candidate_count": 8,
       "evidence_preview": [
         {
@@ -2414,6 +2466,19 @@
           "unchanged_use_approved": false,
           "restriction": "Reference-only until user/host authority and outcome checks; historical source rights unresolved",
           "review_evidence_scope": "Historical source snapshot; consult current companion and do not transfer the score or status to the current revision."
+        },
+        {
+          "id": "anthropic-knowledge-work-plugins/roadmap-update",
+          "verification_status": "verified",
+          "validation_status": "not-run",
+          "static_score": "16/20",
+          "review_evidence_path": "registry/verification/anthropic-knowledge-work-plugins/roadmap-update.yaml",
+          "source_class": "external-provenance",
+          "path": "planning/roadmapping",
+          "capability_example": "Reprioritize roadmaps using capacity, dependencies and explicit tradeoffs",
+          "unchanged_use_approved": false,
+          "restriction": "Capacity heuristics are contextual; tracker access requires authority.",
+          "review_evidence_scope": "Historical pinned source review; current upstream not assessed."
         }
       ],
       "name_only_preview": [
@@ -2633,8 +2698,8 @@
     {
       "domain": "product",
       "display_name": "Product",
-      "linked_reviewed_examples": 2,
-      "subdomains_with_linked_examples": 2,
+      "linked_reviewed_examples": 3,
+      "subdomains_with_linked_examples": 3,
       "name_only_candidate_count": 13,
       "evidence_preview": [
         {
@@ -2656,6 +2721,19 @@
           "source_class": "external-provenance",
           "path": "product/discovery",
           "capability_example": "Existing static-reviewed reference for discovery"
+        },
+        {
+          "id": "corey-haines-marketing-skills/ab-testing",
+          "verification_status": "rejected",
+          "validation_status": "not-run",
+          "static_score": "13/20",
+          "review_evidence_path": "registry/verification/corey-haines-marketing-skills/ab-testing.yaml",
+          "source_class": "external-provenance",
+          "path": "product/experimentation",
+          "capability_example": "Study experiment hypotheses, metrics, guardrails and documentation",
+          "unchanged_use_approved": false,
+          "restriction": "REJECT unchanged: inconsistent sample-size guidance and misleading significance interpretation; correct statistics before use.",
+          "review_evidence_scope": "Historical pinned source review; current upstream not assessed."
         }
       ],
       "name_only_preview": [
@@ -8503,9 +8581,13 @@
         {
           "id": "mobile",
           "name": "mobile",
-          "capabilities": [],
-          "matched_skill_ids": [],
-          "coverage_status": "unassessed",
+          "capabilities": [
+            "Review React Native and Expo list performance, animation and native UI patterns"
+          ],
+          "matched_skill_ids": [
+            "vercel-agent-skills/vercel-react-native-skills"
+          ],
+          "coverage_status": "partial-linked-evidence",
           "search_hints": [
             "mobile",
             "Software engineering mobile"
@@ -9471,9 +9553,13 @@
         {
           "id": "apis",
           "name": "APIs",
-          "capabilities": [],
-          "matched_skill_ids": [],
-          "coverage_status": "unassessed",
+          "capabilities": [
+            "Design stable API contracts, validation, errors and compatibility"
+          ],
+          "matched_skill_ids": [
+            "addyosmani-agent-skills/api-and-interface-design"
+          ],
+          "coverage_status": "partial-linked-evidence",
           "search_hints": [
             "APIs",
             "Software engineering APIs"
@@ -13059,10 +13145,13 @@
             "Compare TUnit lifecycle, assertions and migration patterns",
             "Design xUnit facts, theories and fixture isolation",
             "Design JUnit Jupiter parameterized and nested tests",
-            "Review Jest mocking, async tests and snapshot assertions"
+            "Review Jest mocking, async tests and snapshot assertions",
+            "Develop public-interface tests in incremental red-green slices"
           ],
-          "matched_skill_ids": [],
-          "coverage_status": "unassessed",
+          "matched_skill_ids": [
+            "mattpocock-skills/tdd"
+          ],
+          "coverage_status": "partial-linked-evidence",
           "search_hints": [
             "unit/integration",
             "Testing unit/integration"
@@ -13653,9 +13742,13 @@
         {
           "id": "performance",
           "name": "performance",
-          "capabilities": [],
-          "matched_skill_ids": [],
-          "coverage_status": "unassessed",
+          "capabilities": [
+            "Study browser performance trace analysis and prioritization"
+          ],
+          "matched_skill_ids": [
+            "cloudflare-skills/web-perf"
+          ],
+          "coverage_status": "partial-linked-evidence",
           "search_hints": [
             "performance",
             "Testing performance"
@@ -20796,9 +20889,13 @@
         {
           "id": "roadmapping",
           "name": "roadmapping",
-          "capabilities": [],
-          "matched_skill_ids": [],
-          "coverage_status": "unassessed",
+          "capabilities": [
+            "Reprioritize roadmaps using capacity, dependencies and explicit tradeoffs"
+          ],
+          "matched_skill_ids": [
+            "anthropic-knowledge-work-plugins/roadmap-update"
+          ],
+          "coverage_status": "partial-linked-evidence",
           "search_hints": [
             "roadmapping",
             "Planning roadmapping"
@@ -21951,9 +22048,13 @@
         {
           "id": "experimentation",
           "name": "experimentation",
-          "capabilities": [],
-          "matched_skill_ids": [],
-          "coverage_status": "unassessed",
+          "capabilities": [
+            "Study experiment hypotheses, metrics, guardrails and documentation"
+          ],
+          "matched_skill_ids": [
+            "corey-haines-marketing-skills/ab-testing"
+          ],
+          "coverage_status": "partial-linked-evidence",
           "search_hints": [
             "experimentation",
             "Product experimentation"
@@ -34313,10 +34414,143 @@
         "validation_status": "not-run",
         "verification_path": "registry/verification/local-skills/skill-trial-evidence-auditor.yaml"
       }
+    },
+    {
+      "id": "vercel-agent-skills/vercel-react-native-skills",
+      "source_id": "vercel-agent-skills",
+      "skill_name": "vercel-react-native-skills",
+      "source_snapshot_revision": "f8a72b9603728bb92a217a879b7e62e43ad76c81",
+      "content_blob_sha": "73401865dd7440a43c5243b107a3763e0d2f4aae",
+      "verification_status": "verified",
+      "validation_status": "not-run",
+      "static_score": "16/20",
+      "capability_paths": [
+        "software-engineering/mobile"
+      ],
+      "evidence_path": "registry/verification/vercel-agent-skills/vercel-react-native-skills.yaml",
+      "provenance_path": "registry/skills/vercel-agent-skills/vercel-react-native-skills.yaml",
+      "source_role": "third-party",
+      "source_class": "external-provenance",
+      "link_basis": "Existing dated exact-version companion review and re-retrieved matching upstream SKILL.md blob; narrow capability fit only; full package not re-reviewed.",
+      "license_resolution": "Companion records MIT; controlling package terms and notices must be checked before reuse.",
+      "restriction": "Framework-specific recommendations require project-context validation.",
+      "unchanged_use_approved": false,
+      "route_evidence_freshness": "PINNED_REVIEW_ENTRYPOINT_MATCH_CURRENT_UPSTREAM_NOT_ASSESSED"
+    },
+    {
+      "id": "addyosmani-agent-skills/api-and-interface-design",
+      "source_id": "addyosmani-agent-skills",
+      "skill_name": "api-and-interface-design",
+      "source_snapshot_revision": "f63ec56a3cc936408d792956ae583c3c96a825bd",
+      "content_blob_sha": "820d6d981f90b7802e0ea8b75bb966a3d78b8d0f",
+      "verification_status": "verified",
+      "validation_status": "not-run",
+      "static_score": "19/20",
+      "capability_paths": [
+        "software-engineering/apis"
+      ],
+      "evidence_path": "registry/verification/addyosmani-agent-skills/api-and-interface-design.yaml",
+      "provenance_path": "registry/skills/addyosmani-agent-skills/api-and-interface-design.yaml",
+      "source_role": "third-party",
+      "source_class": "external-provenance",
+      "link_basis": "Existing dated exact-version companion review and re-retrieved matching upstream SKILL.md blob; narrow capability fit only; full package not re-reviewed.",
+      "license_resolution": "Companion records MIT; controlling package terms and notices must be checked before reuse.",
+      "restriction": "Verify actual interface behavior and compatibility.",
+      "unchanged_use_approved": false,
+      "route_evidence_freshness": "PINNED_REVIEW_ENTRYPOINT_MATCH_CURRENT_UPSTREAM_NOT_ASSESSED"
+    },
+    {
+      "id": "mattpocock-skills/tdd",
+      "source_id": "mattpocock-skills",
+      "skill_name": "tdd",
+      "source_snapshot_revision": "6654f6b60cd9d5be8b54c6fafe44346dabeb3b76",
+      "content_blob_sha": "8fc086710806190ee7c4baa32089cb877a75736a",
+      "verification_status": "verified",
+      "validation_status": "not-run",
+      "static_score": "19/20",
+      "capability_paths": [
+        "testing/unit-integration"
+      ],
+      "evidence_path": "registry/verification/mattpocock-skills/tdd.yaml",
+      "provenance_path": "registry/skills/mattpocock-skills/tdd.yaml",
+      "source_role": "third-party",
+      "source_class": "external-provenance",
+      "link_basis": "Existing dated exact-version companion review and re-retrieved matching upstream SKILL.md blob; narrow capability fit only; full package not re-reviewed.",
+      "license_resolution": "Companion records MIT; controlling package terms and notices must be checked before reuse.",
+      "restriction": "Requires agreed test seams, runnable harness and separate mutation authority.",
+      "unchanged_use_approved": false,
+      "route_evidence_freshness": "PINNED_REVIEW_ENTRYPOINT_MATCH_CURRENT_UPSTREAM_NOT_ASSESSED"
+    },
+    {
+      "id": "anthropic-knowledge-work-plugins/roadmap-update",
+      "source_id": "anthropic-knowledge-work-plugins",
+      "skill_name": "roadmap-update",
+      "source_snapshot_revision": "ca3e3fb2c4a1d3eea73fc003998faef6daa650b8",
+      "content_blob_sha": "b879e5b38b2c57a7bb8d45f97261d1e5c81f4b0d",
+      "verification_status": "verified",
+      "validation_status": "not-run",
+      "static_score": "16/20",
+      "capability_paths": [
+        "planning/roadmapping"
+      ],
+      "evidence_path": "registry/verification/anthropic-knowledge-work-plugins/roadmap-update.yaml",
+      "provenance_path": "registry/skills/anthropic-knowledge-work-plugins/roadmap-update.yaml",
+      "source_role": "third-party",
+      "source_class": "external-provenance",
+      "link_basis": "Existing dated exact-version companion review and re-retrieved matching upstream SKILL.md blob; narrow capability fit only; full package not re-reviewed.",
+      "license_resolution": "Companion records Apache-2.0; controlling package terms and notices must be checked before reuse.",
+      "restriction": "Capacity heuristics are contextual; tracker access requires authority.",
+      "unchanged_use_approved": false,
+      "route_evidence_freshness": "PINNED_REVIEW_ENTRYPOINT_MATCH_CURRENT_UPSTREAM_NOT_ASSESSED"
+    },
+    {
+      "id": "corey-haines-marketing-skills/ab-testing",
+      "source_id": "corey-haines-marketing-skills",
+      "skill_name": "ab-testing",
+      "source_snapshot_revision": "5b2c0007766c6a1cf1d53fd8fc73e979e0821022",
+      "content_blob_sha": "e3f999719ccc2aa408d107d24b3e662b88f079a3",
+      "verification_status": "rejected",
+      "validation_status": "not-run",
+      "static_score": "13/20",
+      "capability_paths": [
+        "product/experimentation"
+      ],
+      "evidence_path": "registry/verification/corey-haines-marketing-skills/ab-testing.yaml",
+      "provenance_path": "registry/skills/corey-haines-marketing-skills/ab-testing.yaml",
+      "source_role": "third-party",
+      "source_class": "external-provenance",
+      "link_basis": "Existing dated exact-version companion review and re-retrieved matching upstream SKILL.md blob; narrow capability fit only; full package not re-reviewed.",
+      "license_resolution": "Companion records MIT; controlling package terms and notices must be checked before reuse.",
+      "restriction": "REJECT unchanged: inconsistent sample-size guidance and misleading significance interpretation; correct statistics before use.",
+      "unchanged_use_approved": false,
+      "route_evidence_freshness": "PINNED_REVIEW_ENTRYPOINT_MATCH_CURRENT_UPSTREAM_NOT_ASSESSED",
+      "complete_package_tree_sha": "f9d3b11d01ea9367d3b8635ec134b0691aefc853"
+    },
+    {
+      "id": "cloudflare-skills/web-perf",
+      "source_id": "cloudflare-skills",
+      "skill_name": "web-perf",
+      "source_snapshot_revision": "f96bff754e428838818017f75817f0f9428acd48",
+      "content_blob_sha": "0fb166e8e8cb12e42dff4a40905ee4d3d626fcda",
+      "verification_status": "rejected",
+      "validation_status": "not-run",
+      "static_score": "14/20",
+      "capability_paths": [
+        "testing/performance"
+      ],
+      "evidence_path": "registry/verification/cloudflare-skills/web-perf.yaml",
+      "provenance_path": "registry/skills/cloudflare-skills/web-perf.yaml",
+      "source_role": "third-party",
+      "source_class": "external-provenance",
+      "link_basis": "Existing dated exact-version companion review and re-retrieved matching upstream SKILL.md blob; narrow capability fit only; full package not re-reviewed.",
+      "license_resolution": "Companion records Apache-2.0; controlling package terms and notices must be checked before reuse.",
+      "restriction": "REJECT unchanged: unresolved Chrome DevTools MCP browser-content exposure, telemetry and CrUX privacy boundary. Do not execute setup.",
+      "unchanged_use_approved": false,
+      "route_evidence_freshness": "PINNED_REVIEW_ENTRYPOINT_MATCH_CURRENT_UPSTREAM_NOT_ASSESSED"
     }
   ],
-  "identity_level_capability_links_mapped": 111,
-  "third_party_identity_links_remaining": 916,
+  "identity_level_capability_links_mapped": 117,
+  "third_party_identity_links_remaining": 910,
   "population_accounting": {
     "owner_target": "Continuous expansion: discover, index and individually review every distinct eligible skill in each declared snapshot, while adding new sources, skills and revisions",
     "known_persisted_third_party_exact_version_review_records": 995,
@@ -34379,13 +34613,13 @@
     "j4flmao_agent_skills_capability_index_20261102": "registry/discovery/j4flmao-agent-skills-capability-index-20261102.json"
   },
   "first_party_identity_links_mapped": 32,
-  "third_party_identity_links_mapped": 79,
-  "unmapped_review_identity_count": 929,
+  "third_party_identity_links_mapped": 85,
+  "unmapped_review_identity_count": 923,
   "navigation_population": {
     "mapped_first_party_distinct": 32,
-    "mapped_third_party_distinct": 79,
-    "mapped_total_distinct": 111,
-    "subdomains_with_evidence_linked_examples": 87,
+    "mapped_third_party_distinct": 85,
+    "mapped_total_distinct": 117,
+    "subdomains_with_evidence_linked_examples": 93,
     "total_subdomains": 247,
     "status": "Partial identity-level navigation from the dated evidence snapshot; current source freshness and eligibility require exact companion/package inspection.",
     "no_false_absence": "An empty subdomain means no evidence-linked examples yet; use the governed review name index and discovery manifests.",
@@ -35320,8 +35554,114 @@
     "authored_mapped_source_revision_drift": 32,
     "unmapped_current_authored": 13,
     "unmapped_current_external": 916,
-    "scope": "Identity membership and accounting only; old review evidence is preserved, no source re-review, new mapping, grading, rights, security or behavioral promotion.",
+    "scope": "Identity membership and accounting only; old review evidence is preserved, no source re-review, new mapping, grading, rights, security or behavioral promotion. This block describes the retirement-only parent checkpoint, before the external mapping tranche below.",
     "history_lookup": "registry/governed-review-name-index.json retired_legacy_ids; registry/migration/frostwulf-independent-replacement-ledger-20261118.json",
     "outcome_register_active_route_discrepancies": 38
+  },
+  "external_capability_mapping_20261205": {
+    "date": "2026-12-05",
+    "parent_commit": "3cd1b6cd6d4be53135d619c1b4f4322cac7ad1bf",
+    "scope": "Navigation only. Existing review/provenance and exact upstream entrypoint blob re-read, not a full package re-review, current upstream freshness check, scanner run, behavior test, rights clearance or unchanged-use approval. Existing lexical hints retained as separate discovery evidence.",
+    "mapped_external_before": 79,
+    "mapped_external_after": 85,
+    "mapped_total_before": 111,
+    "mapped_total_after": 117,
+    "linked_subdomains_before": 87,
+    "linked_subdomains_after": 93,
+    "existing_reviews_verified": 4,
+    "existing_reviews_rejected": 2,
+    "unchanged_use_approvals_added": 0,
+    "records": [
+      {
+        "id": "vercel-agent-skills/vercel-react-native-skills",
+        "path": "software-engineering/mobile",
+        "source_repository": "https://github.com/vercel-labs/agent-skills",
+        "source_path": "skills/react-native-skills/SKILL.md",
+        "source_pin": "f8a72b9603728bb92a217a879b7e62e43ad76c81",
+        "entrypoint_blob": "73401865dd7440a43c5243b107a3763e0d2f4aae",
+        "provenance_path": "registry/skills/vercel-agent-skills/vercel-react-native-skills.yaml",
+        "verification_path": "registry/verification/vercel-agent-skills/vercel-react-native-skills.yaml",
+        "review_date": "2026-08-29",
+        "verification_status": "verified",
+        "validation_status": "not-run",
+        "static_score": "16/20",
+        "unchanged_use_approved": false
+      },
+      {
+        "id": "addyosmani-agent-skills/api-and-interface-design",
+        "path": "software-engineering/apis",
+        "source_repository": "https://github.com/addyosmani/agent-skills",
+        "source_path": "skills/api-and-interface-design/SKILL.md",
+        "source_pin": "f63ec56a3cc936408d792956ae583c3c96a825bd",
+        "entrypoint_blob": "820d6d981f90b7802e0ea8b75bb966a3d78b8d0f",
+        "provenance_path": "registry/skills/addyosmani-agent-skills/api-and-interface-design.yaml",
+        "verification_path": "registry/verification/addyosmani-agent-skills/api-and-interface-design.yaml",
+        "review_date": "2026-08-29",
+        "verification_status": "verified",
+        "validation_status": "not-run",
+        "static_score": "19/20",
+        "unchanged_use_approved": false
+      },
+      {
+        "id": "mattpocock-skills/tdd",
+        "path": "testing/unit-integration",
+        "source_repository": "https://github.com/mattpocock/skills",
+        "source_path": "skills/engineering/tdd/SKILL.md",
+        "source_pin": "6654f6b60cd9d5be8b54c6fafe44346dabeb3b76",
+        "entrypoint_blob": "8fc086710806190ee7c4baa32089cb877a75736a",
+        "provenance_path": "registry/skills/mattpocock-skills/tdd.yaml",
+        "verification_path": "registry/verification/mattpocock-skills/tdd.yaml",
+        "review_date": "2026-08-29",
+        "verification_status": "verified",
+        "validation_status": "not-run",
+        "static_score": "19/20",
+        "unchanged_use_approved": false
+      },
+      {
+        "id": "anthropic-knowledge-work-plugins/roadmap-update",
+        "path": "planning/roadmapping",
+        "source_repository": "https://github.com/anthropics/knowledge-work-plugins",
+        "source_path": "product-management/skills/roadmap-update/SKILL.md",
+        "source_pin": "ca3e3fb2c4a1d3eea73fc003998faef6daa650b8",
+        "entrypoint_blob": "b879e5b38b2c57a7bb8d45f97261d1e5c81f4b0d",
+        "provenance_path": "registry/skills/anthropic-knowledge-work-plugins/roadmap-update.yaml",
+        "verification_path": "registry/verification/anthropic-knowledge-work-plugins/roadmap-update.yaml",
+        "review_date": "2026-08-29",
+        "verification_status": "verified",
+        "validation_status": "not-run",
+        "static_score": "16/20",
+        "unchanged_use_approved": false
+      },
+      {
+        "id": "corey-haines-marketing-skills/ab-testing",
+        "path": "product/experimentation",
+        "source_repository": "https://github.com/coreyhaines31/marketingskills",
+        "source_path": "skills/ab-testing/SKILL.md",
+        "source_pin": "5b2c0007766c6a1cf1d53fd8fc73e979e0821022",
+        "entrypoint_blob": "e3f999719ccc2aa408d107d24b3e662b88f079a3",
+        "provenance_path": "registry/skills/corey-haines-marketing-skills/ab-testing.yaml",
+        "verification_path": "registry/verification/corey-haines-marketing-skills/ab-testing.yaml",
+        "review_date": "2026-09-20",
+        "verification_status": "rejected",
+        "validation_status": "not-run",
+        "static_score": "13/20",
+        "unchanged_use_approved": false
+      },
+      {
+        "id": "cloudflare-skills/web-perf",
+        "path": "testing/performance",
+        "source_repository": "https://github.com/cloudflare/skills",
+        "source_path": "skills/web-perf/SKILL.md",
+        "source_pin": "f96bff754e428838818017f75817f0f9428acd48",
+        "entrypoint_blob": "0fb166e8e8cb12e42dff4a40905ee4d3d626fcda",
+        "provenance_path": "registry/skills/cloudflare-skills/web-perf.yaml",
+        "verification_path": "registry/verification/cloudflare-skills/web-perf.yaml",
+        "review_date": "2026-08-29",
+        "verification_status": "rejected",
+        "validation_status": "not-run",
+        "static_score": "14/20",
+        "unchanged_use_approved": false
+      }
+    ]
   }
 }

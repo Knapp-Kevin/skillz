@@ -37,8 +37,12 @@
       "path": "software-engineering/mobile",
       "outcome_definition_status": "needs-workflow-decomposition",
       "essential_outcomes": [],
-      "existing_capability_statements": [],
-      "governed_review_links": [],
+      "existing_capability_statements": [
+        "Review React Native and Expo list performance, animation and native UI patterns"
+      ],
+      "governed_review_links": [
+        "vercel-agent-skills/vercel-react-native-skills"
+      ],
       "qualified_essential_outcome_count": null,
       "qualification_status": "not-established-from-navigation-links",
       "next_action": "Define essential inputs, outputs and acceptance criteria; compare exact complete packages before claiming coverage."
@@ -57,8 +61,12 @@
       "path": "software-engineering/apis",
       "outcome_definition_status": "needs-workflow-decomposition",
       "essential_outcomes": [],
-      "existing_capability_statements": [],
-      "governed_review_links": [],
+      "existing_capability_statements": [
+        "Design stable API contracts, validation, errors and compatibility"
+      ],
+      "governed_review_links": [
+        "addyosmani-agent-skills/api-and-interface-design"
+      ],
       "qualified_essential_outcome_count": null,
       "qualification_status": "not-established-from-navigation-links",
       "next_action": "Define essential inputs, outputs and acceptance criteria; compare exact complete packages before claiming coverage."
@@ -176,9 +184,12 @@
         "Compare TUnit lifecycle, assertions and migration patterns",
         "Design xUnit facts, theories and fixture isolation",
         "Design JUnit Jupiter parameterized and nested tests",
-        "Review Jest mocking, async tests and snapshot assertions"
+        "Review Jest mocking, async tests and snapshot assertions",
+        "Develop public-interface tests in incremental red-green slices"
       ],
-      "governed_review_links": [],
+      "governed_review_links": [
+        "mattpocock-skills/tdd"
+      ],
       "qualified_essential_outcome_count": null,
       "qualification_status": "not-established-from-navigation-links",
       "next_action": "Define essential inputs, outputs and acceptance criteria; compare exact complete packages before claiming coverage."
@@ -202,8 +213,12 @@
       "path": "testing/performance",
       "outcome_definition_status": "needs-workflow-decomposition",
       "essential_outcomes": [],
-      "existing_capability_statements": [],
-      "governed_review_links": [],
+      "existing_capability_statements": [
+        "Study browser performance trace analysis and prioritization"
+      ],
+      "governed_review_links": [
+        "cloudflare-skills/web-perf"
+      ],
       "qualified_essential_outcome_count": null,
       "qualification_status": "not-established-from-navigation-links",
       "next_action": "Define essential inputs, outputs and acceptance criteria; compare exact complete packages before claiming coverage."
@@ -708,8 +723,12 @@
       "path": "planning/roadmapping",
       "outcome_definition_status": "needs-workflow-decomposition",
       "essential_outcomes": [],
-      "existing_capability_statements": [],
-      "governed_review_links": [],
+      "existing_capability_statements": [
+        "Reprioritize roadmaps using capacity, dependencies and explicit tradeoffs"
+      ],
+      "governed_review_links": [
+        "anthropic-knowledge-work-plugins/roadmap-update"
+      ],
       "qualified_essential_outcome_count": null,
       "qualification_status": "not-established-from-navigation-links",
       "next_action": "Define essential inputs, outputs and acceptance criteria; compare exact complete packages before claiming coverage."
@@ -905,8 +924,12 @@
       "path": "product/experimentation",
       "outcome_definition_status": "needs-workflow-decomposition",
       "essential_outcomes": [],
-      "existing_capability_statements": [],
-      "governed_review_links": [],
+      "existing_capability_statements": [
+        "Study experiment hypotheses, metrics, guardrails and documentation"
+      ],
+      "governed_review_links": [
+        "corey-haines-marketing-skills/ab-testing"
+      ],
       "qualified_essential_outcome_count": null,
       "qualification_status": "not-established-from-navigation-links",
       "next_action": "Define essential inputs, outputs and acceptance criteria; compare exact complete packages before claiming coverage."
@@ -3175,5 +3198,19 @@
     "retired_link_occurrences": 58,
     "scope": "Retired identities removed from current navigation links and retained in historical_governed_review_links. Existing outcome definitions, qualification states and other dated route evidence unchanged.",
     "active_route_discrepancies_with_directory": 38
+  },
+  "external_capability_mapping_20261205": {
+    "date": "2026-12-05",
+    "parent_commit": "3cd1b6cd6d4be53135d619c1b4f4322cac7ad1bf",
+    "scope": "Six matching navigation additions only; essential outcomes and qualification fields unchanged.",
+    "paths": [
+      "software-engineering/mobile",
+      "software-engineering/apis",
+      "testing/unit-integration",
+      "planning/roadmapping",
+      "product/experimentation",
+      "testing/performance"
+    ],
+    "evidence": "registry/capability-directory.json#external_capability_mapping_20261205"
   }
 }
