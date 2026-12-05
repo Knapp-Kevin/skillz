@@ -684,8 +684,8 @@
       "license_verified_at": "2026-11-18",
       "provenance_path": "registry/skills/local-skills/research-question-dossier.yaml",
       "verification_path": "registry/verification/local-skills/research-question-dossier.yaml",
-      "skill_blob_sha": "f7894613890cceb3805903fb3e0143ab98abaa63",
-      "package_tree_sha": "223aaf9e20571ed3d6ba890a9852541605172825",
+      "skill_blob_sha": "a7d29892296b144fcaf7feba189c287b32139ec8",
+      "package_tree_sha": "440cdf0140eedb2e2face15313bbc7b35e7ffeff",
       "package_file_count": 6,
       "review_status": "needs-re-review",
       "review_score": "NOT_ASSESSED_UPDATED_SOURCE",
@@ -694,7 +694,7 @@
       "publication_status": "reference-only-not-production-qualified",
       "rights_note": "New independently written package; legacy comparator(s): deep-dive. Normalized seven-token windows show no exact overlaps with these historic SKILL.md files. This is not legal originality or global corpus novelty proof.",
       "source_pr": "https://github.com/Knapp-Kevin/skillz/pull/745",
-      "package_version": "1.1.0",
+      "package_version": "1.2.0",
       "capability_paths": [
         "research/synthesis",
         "research/source-discovery"
@@ -702,7 +702,7 @@
       "capability_mapping_ref": "registry/discovery/frostwulf-independent-final-twelve-routing-20261118.json",
       "previous_reviewed_skill_blob_sha": "be5e60add3642754ac89d9d28c51077f13515ed9",
       "previous_reviewed_package_tree_sha": "6b20ef72ae84c263685f471d7967387c3ae98153",
-      "review_note": "Current package includes OPTIONAL sanitized agent-observed GitHub issue route and multi-turn task continuation with explicit authority; source fingerprint updated without publishing an arbitrary version bump. Source-only contract QA pending. Previous exact-source reviews/host tests refer to the former blob a3901f753726fa4ffc2605277608b5244ad1a5b0 and remain historical, not current-content validation. GitHub posting account is not anonymous. 2026-12-01 #1033 bounded adaptation reconciliation: existing choices and executable behavior retained; common lifecycle plus outcome feedback; exact prior review evidence remains historical. Native behavior NOT_RUN."
+      "review_note": "v1.2.0 candidate #1212: claim-specific lineage, source access and absence boundaries, retrieval budgets and correction propagation. Prose-only; independent review and native behavior pending."
     },
     {
       "id": "professional-market-evidence-scout",

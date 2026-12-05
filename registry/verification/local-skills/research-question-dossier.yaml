@@ -1,20 +1,20 @@
 schema_version: 1
 skill_name: research-question-dossier
-skill_version: "1.1.0"
+skill_version: "1.2.0"
 source_id: local-skills
 license_spdx: MIT
 license_evidence_path: skills/authored/research-question-dossier/LICENSE
 copyright_holder: Kevin Knapp
 local_path: skills/authored/research-question-dossier/SKILL.md
 fingerprint_algorithm: git-blob-sha1
-content_blob_sha: f7894613890cceb3805903fb3e0143ab98abaa63
-complete_package_tree_sha: 223aaf9e20571ed3d6ba890a9852541605172825
+content_blob_sha: a7d29892296b144fcaf7feba189c287b32139ec8
+complete_package_tree_sha: 440cdf0140eedb2e2face15313bbc7b35e7ffeff
 characterized_at: "2026-11-18"
 reviewed_at: "2026-11-18"
 verification_status: needs-re-review
-verification_basis: updated-feedback-and-multiturn-text-pending-exact-source-review
+verification_basis: v120-claim-lineage-candidate-pending-review
 validation_status: not-run
-validation_note: "Current SKILL has optional sanitized feedback and multi-turn continuity. Previous tests apply to previous source SHA only; current host behavioral validation NOT_RUN."
+validation_note: "v1.2.0 candidate; prior evidence historical; native behavior NOT_RUN."
 rubric: docs/skill-verification.md
 rubric_score: "NOT_ASSESSED_UPDATED_SOURCE"
 tags:
@@ -24,7 +24,7 @@ tags:
   authority: [read-only]
   portability: [high]
 notes: >-
-  Current original three-file v1.1 source static review 18/20, with
+  Historical original three-file v1.1 source static review 18/20, with
   independently written functional corrections: docs/reviews/2026-11-18-research-parity-v1-1.md.
   Host tests and paired legacy behavior not run, 1.5x not proven.
 
