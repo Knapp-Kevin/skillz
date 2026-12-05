@@ -14,7 +14,8 @@ reviewed_at: '2026-11-22'
 verification_status: needs-re-review
 verification_basis: security-refinement-source-revision-pending-tests
 validation_status: not-run
-validation_note: "Current SKILL has optional sanitized feedback and multi-turn continuity. Previous tests apply to previous source SHA only; current host behavioral validation NOT_RUN."
+validation_note: >-
+  Current SKILL has optional sanitized feedback and multi-turn continuity. Previous tests apply to previous source SHA only; current host behavioral validation NOT_RUN.
   The H01-H12 synthetic policy oracle passed 12/12 *oracle rule checks* in first-party
   offline evaluation; this does not execute the skill in an agent host or test
   connector permissions. Behavior still NOT RUN.

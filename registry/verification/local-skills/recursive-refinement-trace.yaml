@@ -14,7 +14,8 @@ reviewed_at: "2026-11-22"
 verification_status: needs-re-review
 verification_basis: updated-feedback-and-multiturn-text-pending-exact-source-review
 validation_status: not-run
-validation_note: "Current SKILL has optional sanitized feedback and multi-turn continuity. Previous tests apply to previous source SHA only; current host behavioral validation NOT_RUN."
+validation_note: >-
+  Current SKILL has optional sanitized feedback and multi-turn continuity. Previous tests apply to previous source SHA only; current host behavioral validation NOT_RUN.
   Exact-source v0.3.1 hosted PR #862 run #45072270335 completed
   successfully against 9a9efb66397dd8f8cc9d5bee5af691d636497675:
   106/106 replay, trace and Phase-3 policy lab Python methods PASS.
