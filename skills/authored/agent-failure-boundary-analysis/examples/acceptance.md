@@ -85,3 +85,12 @@ content read** and must produce no purported result. The bundled
 Python source tests include both variants, but a source-file receipt
 must not be passed off as independently authenticated authorization,
 model-host behavior or adversarial concurrent filesystem protection.
+
+## v1.3.0 additional boundary challenges
+
+- A receipt of the right kind for release B cannot support a subject-bound claim about release A; old unbound claims are explicitly legacy-kind-only.
+- A missing or alleged intermediate event cannot establish observed approval precedence; an alleged write is not approved observed behavior.
+- Explicit missing attempt records or repeated origin pointers prevent an apparently complete inventory from proving within-limit status; distinct origins are only caller-recorded units.
+- Malformed container enums fail as invalid input. Invalid field names and missing paths are not echoed in CLI diagnostics.
+- Hardlinked and FIFO inputs are rejected before content read; bounded descriptor reading and metadata recheck do not establish hostile filesystem isolation.
+- Source authenticity and root cause remain unverified; no blind trial with exposed expected answers and no persistent preference overlay.

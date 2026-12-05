@@ -155,7 +155,7 @@ def unassessed_host_statuses():
 # Do not truncate, infer or silently refresh descriptions after a source change.
 CLAUDE_DISCOVERY = {
     "agent-failure-boundary-analysis": (
-        "40d8925b488329613289cfa056ec293485687b7e",
+        "5204b32209ab4533bce247b089ee61e8569a9ccb",
         "Diagnose failed, costly or drifting agent sessions from evidence and authority boundaries; identify plausible causes and testable lessons. Read-only, not incident repair or memory writes.",
     ),
     "character-motivation-interview": (

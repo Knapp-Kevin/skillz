@@ -616,8 +616,8 @@
       "license_verified_at": "2026-11-18",
       "provenance_path": "registry/skills/local-skills/agent-failure-boundary-analysis.yaml",
       "verification_path": "registry/verification/local-skills/agent-failure-boundary-analysis.yaml",
-      "skill_blob_sha": "40d8925b488329613289cfa056ec293485687b7e",
-      "package_tree_sha": "5050fe4278bfcfe7d383ee09f119e79f6c242374",
+      "skill_blob_sha": "5204b32209ab4533bce247b089ee61e8569a9ccb",
+      "package_tree_sha": "2ca680ea1d29c6592c0b0af87a3c83737b48da9a",
       "package_file_count": 6,
       "review_status": "needs-re-review",
       "review_score": "NOT_ASSESSED_UPDATED_SOURCE",
@@ -626,7 +626,7 @@
       "publication_status": "reference-only-not-production-qualified",
       "rights_note": "New independently written package; legacy comparator(s): agent-postmortem. Normalized seven-token windows show no exact overlaps with these historic SKILL.md files. This is not legal originality or global corpus novelty proof.",
       "source_pr": "https://github.com/Knapp-Kevin/skillz/pull/739",
-      "package_version": "1.2.1",
+      "package_version": "1.3.0",
       "capability_paths": [
         "agent-mcp-development/evaluation",
         "security/incident-response"
@@ -634,7 +634,7 @@
       "capability_mapping_ref": "registry/discovery/frostwulf-independent-final-twelve-routing-20261118.json",
       "previous_reviewed_skill_blob_sha": "4a114972587060c79ee6df852526a0a047abd3c2",
       "previous_reviewed_package_tree_sha": "426391a3bea7e75f364fe86da8845dee2718f8a5",
-      "review_note": "Security and bounded recursive improvement contract; skill-specific injection counterexample; categorical feedback, private preferences. Exact-head static/offline checks pending; host behavior NOT_RUN; no version bump."
+      "review_note": "v1.3.0 candidate #1202; optional subject binding and explicit legacy scope, observed-only approval chain, conservative attempt accounting, malformed enum refusal, bounded descriptor read and redacted diagnostics. Twelve added regression methods; independent review and native behavior pending."
     },
     {
       "id": "decision-tradeoff-workbench",

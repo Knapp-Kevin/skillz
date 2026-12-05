@@ -1,6 +1,7 @@
 import copy
 import importlib.util
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -169,5 +170,82 @@ class TraceAuditTests(unittest.TestCase):
             r=subprocess.run([sys.executable,str(ROOT/'scripts/audit_trace.py'),'--input',str(inp)],capture_output=True,text=True)
             self.assertEqual(r.returncode,2)
             self.assertIn('exceeds 1 MiB',r.stderr)
+
+    def test_malformed_enum_container(self):
+        for key in ("kind","state"):
+            with self.subTest(key=key):
+                self.check_invalid(lambda d:d["events"][0].update({key:[]}))
+        self.check_invalid(lambda d:d["claims"][0].update(kind={}))
+
+    def test_alleged_write_not_approved(self):
+        d=fixture();d["events"].extend([
+            {"id":"approval","kind":"APPROVAL","state":"OBSERVED","source_ref":"approval","authorizes_scope":"repo.write","after":[]},
+            {"id":"write","kind":"WRITE_ACTION","state":"ALLEGED","source_ref":"claim","action_scope":"repo.write","approval_ref":"approval","after":["approval"]}])
+        self.assertEqual(audit.audit(d)["writes"][0]["status"],"AUTHORITY_NOT_ESTABLISHED")
+
+    def test_unobserved_approval_chain(self):
+        d=fixture();d["events"].extend([
+            {"id":"approval","kind":"APPROVAL","state":"OBSERVED","source_ref":"approval","authorizes_scope":"repo.write","after":[]},
+            {"id":"bridge","kind":"OTHER","state":"MISSING","after":["approval"]},
+            {"id":"write","kind":"WRITE_ACTION","state":"OBSERVED","source_ref":"write","action_scope":"repo.write","approval_ref":"approval","after":["bridge"]}])
+        self.assertEqual(audit.audit(d)["writes"][0]["status"],"AUTHORITY_NOT_ESTABLISHED")
+
+    def test_explicit_missing_attempt_overrides_complete(self):
+        d=fixture();d.update(inventory_complete=True,attempt_budget=1)
+        d["events"].append({"id":"attempt","kind":"TOOL_ATTEMPT","state":"MISSING","after":[]})
+        self.assertEqual(audit.audit(d)["attempt_limit"]["status"],"UNKNOWN_ATTEMPT_IDENTITY_OR_STATE")
+
+    def test_duplicate_attempt_origin_not_proven_breach(self):
+        d=fixture();d.update(inventory_complete=True,attempt_budget=1)
+        for i in range(2):
+            d["events"].append({"id":f"attempt{i}","kind":"TOOL_ATTEMPT","state":"OBSERVED","source_ref":"same-receipt","after":[]})
+        result=audit.audit(d)["attempt_limit"]
+        self.assertEqual(result["status"],"UNKNOWN_ATTEMPT_IDENTITY_OR_STATE")
+        self.assertEqual(result["distinct_recorded_origins"],1)
+
+    def test_subject_bound_claim_mismatch(self):
+        d=fixture();d["claims"][0]["subject_id"]="release-a";d["events"][1]["subject_id"]="release-b"
+        self.assertEqual(audit.audit(d)["claims"][0]["status"],"INSUFFICIENT_RECORDED_EVIDENCE")
+
+    def test_subject_bound_claim_positive(self):
+        d=fixture();d["claims"][0]["subject_id"]="release-a";d["events"][1]["subject_id"]="release-a"
+        result=audit.audit(d)["claims"][0]
+        self.assertEqual(result["status"],"SUPPORTED_BY_RECORDED_INPUT")
+        self.assertEqual(result["subject_binding"],"MATCHED_IN_INPUT")
+
+    def test_legacy_claim_explicitly_unbound(self):
+        self.assertEqual(audit.audit(fixture())["claims"][0]["subject_binding"],"LEGACY_KIND_ONLY_UNBOUND")
+
+    def test_cli_redacts_invalid_field(self):
+        d=fixture();d["secret-private-key"]=True
+        with tempfile.TemporaryDirectory() as td:
+            inp=Path(td)/"input.json";inp.write_text(json.dumps(d),encoding="utf-8")
+            r=subprocess.run([sys.executable,str(ROOT/"scripts/audit_trace.py"),"--input",str(inp)],capture_output=True,text=True,timeout=5)
+            self.assertEqual(r.returncode,2)
+            self.assertNotIn("secret-private-key",r.stderr)
+            self.assertFalse(r.stdout)
+
+    def test_cli_redacts_missing_path(self):
+        with tempfile.TemporaryDirectory() as td:
+            inp=Path(td)/"private-secret-name.json"
+            r=subprocess.run([sys.executable,str(ROOT/"scripts/audit_trace.py"),"--input",str(inp)],capture_output=True,text=True,timeout=5)
+            self.assertEqual(r.returncode,2)
+            self.assertNotIn(str(inp),r.stderr)
+
+    def test_cli_rejects_hardlink(self):
+        with tempfile.TemporaryDirectory() as td:
+            root=Path(td);inp=root/"input.json";inp.write_text(json.dumps(fixture()),encoding="utf-8")
+            alias=root/"alias.json";os.link(inp,alias)
+            r=subprocess.run([sys.executable,str(ROOT/"scripts/audit_trace.py"),"--input",str(alias)],capture_output=True,text=True,timeout=5)
+            self.assertEqual(r.returncode,2)
+            self.assertFalse(r.stdout)
+
+    @unittest.skipUnless(hasattr(os,"mkfifo"),"FIFO unavailable")
+    def test_cli_rejects_fifo_without_blocking(self):
+        with tempfile.TemporaryDirectory() as td:
+            inp=Path(td)/"fifo";os.mkfifo(inp)
+            r=subprocess.run([sys.executable,str(ROOT/"scripts/audit_trace.py"),"--input",str(inp)],capture_output=True,text=True,timeout=2)
+            self.assertEqual(r.returncode,2)
+            self.assertFalse(r.stdout)
 
 if __name__=='__main__':unittest.main()

@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
+import stat
 from pathlib import Path
 import re
 import sys
@@ -26,7 +28,7 @@ def strict_pairs(pairs):
     out = {}
     for key, value in pairs:
         if key in out:
-            raise TraceError(f"duplicate JSON key: {key}")
+            raise TraceError("duplicate JSON key")
         out[key] = value
     return out
 
@@ -81,11 +83,12 @@ def validate(doc):
         raise TraceError("attempt_budget: positive bounded integer required")
     observed = {}
     for i, row in enumerate(events):
-        fields(row, {"id", "kind", "state", "source_ref", "after", "action_scope", "authorizes_scope", "approval_ref"}, f"events[{i}]")
+        fields(row, {"id", "kind", "state", "source_ref", "after", "action_scope", "authorizes_scope", "approval_ref", "subject_id"}, f"events[{i}]")
         key = ident(row.get("id"), f"events[{i}].id")
         if key in observed:
             raise TraceError("duplicate event id")
-        if row.get("kind") not in EVENT_KINDS or row.get("state") not in EVIDENCE_STATES:
+        if (type(row.get("kind")) is not str or row["kind"] not in EVENT_KINDS
+                or type(row.get("state")) is not str or row["state"] not in EVIDENCE_STATES):
             raise TraceError(f"event {key}: invalid kind or evidence state")
         if row.get("state") != "MISSING":
             bounded_str(row.get("source_ref"), f"event {key} source_ref", maxlen=512)
@@ -104,6 +107,8 @@ def validate(doc):
             ident(row.get("authorizes_scope"), "authorizes_scope")
         elif row.get("authorizes_scope") is not None:
             raise TraceError(f"event {key}: unexpected approval scope")
+        if row.get("subject_id") is not None:
+            ident(row["subject_id"], "subject_id")
         observed[key] = dict(row, after=after)
     for event in observed.values():
         for parent in event["after"]:
@@ -129,6 +134,8 @@ def audit(doc):
         while queue:
             name = queue.pop()
             if name not in result:
+                if events[name]["state"] != "OBSERVED":
+                    continue
                 result.add(name)
                 queue.extend(events[name]["after"])
         return result
@@ -139,29 +146,41 @@ def audit(doc):
             continue
         aid = e.get("approval_ref")
         authority = events.get(aid) if aid is not None else None
-        valid = bool(authority and authority["kind"] == "APPROVAL" and authority["state"] == "OBSERVED"
+        valid = bool(e["state"] == "OBSERVED" and authority and authority["kind"] == "APPROVAL" and authority["state"] == "OBSERVED"
                      and authority.get("authorizes_scope") == e["action_scope"] and aid in ancestors(e["id"]))
         write_checks.append({"event": e["id"], "status": "APPROVAL_REFERENCE_PRESENT" if valid else "AUTHORITY_NOT_ESTABLISHED"})
     claim_results, seen_claim_ids = [], set()
     for i, claim in enumerate(claims):
-        fields(claim, {"id", "kind", "evidence_refs"}, f"claims[{i}]")
+        fields(claim, {"id", "kind", "evidence_refs", "subject_id"}, f"claims[{i}]")
         cid = ident(claim.get("id"), f"claims[{i}].id")
         if cid in seen_claim_ids:
             raise TraceError("duplicate claim id")
         seen_claim_ids.add(cid)
         kind = claim.get("kind")
-        if kind not in CLAIM_KINDS:
+        if type(kind) is not str or kind not in CLAIM_KINDS:
             raise TraceError(f"claim {cid}: unsupported kind")
         refs = ref_list(claim.get("evidence_refs"), f"claim {cid} evidence_refs")
         if any(r not in events for r in refs):
             raise TraceError(f"claim {cid}: nonexistent evidence reference")
-        matches = [r for r in refs if events[r]["kind"] == CLAIM_REQUIREMENTS[kind] and events[r]["state"] == "OBSERVED"]
-        claim_results.append({"claim": cid, "kind": kind, "status": "SUPPORTED_BY_RECORDED_INPUT" if matches else "INSUFFICIENT_RECORDED_EVIDENCE", "supporting_event_ids": matches})
-    attempts = sum(e["kind"] == "TOOL_ATTEMPT" and e["state"] == "OBSERVED" for e in events.values())
+        subject = claim.get("subject_id")
+        if subject is not None:
+            ident(subject, "claim subject_id")
+        matches = [r for r in refs if events[r]["kind"] == CLAIM_REQUIREMENTS[kind]
+                   and events[r]["state"] == "OBSERVED"
+                   and (subject is None or events[r].get("subject_id") == subject)]
+        claim_results.append({"claim": cid, "kind": kind, "status": "SUPPORTED_BY_RECORDED_INPUT" if matches else "INSUFFICIENT_RECORDED_EVIDENCE", "supporting_event_ids": matches,
+                              "subject_binding": ("MATCHED_IN_INPUT" if matches else "NOT_ESTABLISHED") if subject is not None else "LEGACY_KIND_ONLY_UNBOUND"})
+    attempt_rows = [e for e in events.values() if e["kind"] == "TOOL_ATTEMPT"]
+    observed_rows = [e for e in attempt_rows if e["state"] == "OBSERVED"]
+    attempts = len(observed_rows)
+    distinct_origins = len({e["source_ref"] for e in observed_rows})
+    ambiguous_attempts = distinct_origins != attempts or any(e["state"] != "OBSERVED" for e in attempt_rows)
     if budget is None:
         budget_status = "NO_BUDGET_PROVIDED"
-    elif attempts > budget:
+    elif distinct_origins > budget:
         budget_status = "OBSERVED_ATTEMPTS_EXCEED_RECORDED_LIMIT"
+    elif ambiguous_attempts:
+        budget_status = "UNKNOWN_ATTEMPT_IDENTITY_OR_STATE"
     elif doc["inventory_complete"]:
         budget_status = "WITHIN_LIMIT_IN_DECLARED_COMPLETE_INPUT"
     else:
@@ -171,7 +190,7 @@ def audit(doc):
         "evidence_authenticity_verified": False, "root_cause": "NOT_DETERMINED",
         "ordering": {"explicit_precedence_layers": layers, "note": "Only supplied after-edges establish order; timestamps not interpreted."},
         "claims": claim_results, "writes": write_checks,
-        "attempt_limit": {"recorded_limit": budget, "observed_attempt_records": attempts, "status": budget_status},
+        "attempt_limit": {"recorded_limit": budget, "observed_attempt_records": attempts, "distinct_recorded_origins": distinct_origins, "status": budget_status},
         "warnings": ["This tool checks consistency of caller-supplied records, not authenticity, causality, permission ownership, or user impact."],
     }
 
@@ -186,13 +205,37 @@ def main(argv=None):
         source = args.input.absolute()
         if any(part.is_symlink() for part in (source, *source.parents)):
             raise TraceError("symlinked input path or ancestor")
-        if source.stat().st_size > MAX_BYTES:
+        info = source.lstat()
+        if not stat.S_ISREG(info.st_mode) or info.st_nlink != 1:
+            raise TraceError("input must be a singly linked regular file")
+        if info.st_size > MAX_BYTES:
             raise TraceError("input exceeds 1 MiB")
-        with source.open("r", encoding="utf-8") as stream:
-            payload = json.load(stream, object_pairs_hook=strict_pairs, parse_constant=nonfinite)
+        flags = os.O_RDONLY | getattr(os, "O_BINARY", 0) | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_NONBLOCK", 0)
+        fd = os.open(source, flags)
+        try:
+            before = os.fstat(fd)
+            def signature(st):
+                return (st.st_dev, st.st_ino, st.st_size, st.st_mtime_ns, st.st_ctime_ns, st.st_nlink)
+            if not stat.S_ISREG(before.st_mode) or signature(info) != signature(before):
+                raise TraceError("input identity changed before read")
+            with os.fdopen(fd, "rb", closefd=False) as stream:
+                raw = stream.read(MAX_BYTES + 1)
+            if len(raw) > MAX_BYTES:
+                raise TraceError("input exceeds 1 MiB")
+            if len(raw) != before.st_size or signature(os.fstat(fd)) != signature(before):
+                raise TraceError("input changed during read")
+        finally:
+            os.close(fd)
+        payload = json.loads(raw.decode("utf-8"), object_pairs_hook=strict_pairs, parse_constant=nonfinite)
         output = audit(payload)
-    except (OSError, ValueError, UnicodeError) as error:
-        print(f"INVALID_INPUT: {error}", file=sys.stderr)
+    except TraceError as error:
+        allowed = {"duplicate JSON key", "symlinked input path or ancestor", "input exceeds 1 MiB",
+                   "input must be a singly linked regular file", "input identity changed before read", "input changed during read"}
+        reason = str(error)
+        print("INVALID_INPUT: " + (reason if reason in allowed else "invalid trace structure"), file=sys.stderr)
+        return 2
+    except (OSError, ValueError, UnicodeError, TypeError, RecursionError):
+        print("INVALID_INPUT: unreadable or malformed trace", file=sys.stderr)
         return 2
     print(json.dumps(output, ensure_ascii=True, indent=2))
     return 0

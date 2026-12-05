@@ -1,8 +1,8 @@
-current_change_note: "Security and bounded recursive refinement; exact-head qualification pending; no version bump."
+current_change_note: "v1.3.0 candidate #1202; exact qualification pending."
 schema_version: 1
 skill_name: agent-failure-boundary-analysis
 display_name: "Agent Failure Boundary Analysis"
-skill_version: "1.2.1"
+skill_version: "1.3.0"
 source_id: local-skills
 source_repository: https://github.com/Knapp-Kevin/skillz
 source_path: skills/authored/agent-failure-boundary-analysis/SKILL.md
@@ -20,14 +20,14 @@ portability: high
 review_status: needs-re-review
 dependency_status: self-contained-optional-python-stdlib
 dependencies: "Six-file portable package; optional Python 3.9+ stdlib trace-checker, governed host fallback"
-content_blob_sha: 40d8925b488329613289cfa056ec293485687b7e
-complete_package_tree_sha: 5050fe4278bfcfe7d383ee09f119e79f6c242374
+content_blob_sha: 5204b32209ab4533bce247b089ee61e8569a9ccb
+complete_package_tree_sha: 2ca680ea1d29c6592c0b0af87a3c83737b48da9a
 historical_comparators: "skills/agent-postmortem/SKILL.md"
 historical_origin_status: "Historical author marker/account ownership known, underlying authorship and rights not proven"
 rights_resolution: "Only new independently drafted content MIT; legacy files unchanged"
 import_eligibility: review-required
 rationale: >-
-  Current v1.2.1 exact-source standalone input-boundary and original
+  Historical v1.2.1 exact-source standalone input-boundary and original
   functional method suite qualified against GitHub Actions PR #862,
   run #45072270335, head 9a9efb66397dd8f8cc9d5bee5af691d636497675:
   33/33 Python methods PASS, including the new file and ancestor
@@ -36,6 +36,6 @@ rationale: >-
   The source checker does not independently authenticate input rights,
   consent, external host behavior, benefit or concurrent path-swap safety.
 
-# 2026-11-22: exact current source and 207/207 combined suite receipt
+# 2026-11-22: historical source and 207/207 combined suite receipt
 # https://github.com/Knapp-Kevin/skillz/actions/runs/45072270335
 # Behavior in a consuming model host and real-user outcomes NOT_RUN.
