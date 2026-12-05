@@ -1,14 +1,14 @@
 schema_version: 1
 skill_name: communication-style-assessment
-skill_version: "0.2.0"
+skill_version: "0.3.0"
 source_id: local-skills
 license_spdx: MIT
 license_evidence_path: skills/authored/communication-style-assessment/LICENSE
 copyright_holder: Kevin Knapp
 local_path: skills/authored/communication-style-assessment/SKILL.md
 fingerprint_algorithm: git-blob-sha1
-content_blob_sha: 7731d605c4a8f6993a3186c127a923eb7063b15a
-complete_package_tree_sha: c89090d7b2962ee8eb5cf4b9d7b978e3ad480864
+content_blob_sha: 9000595df2ca720d60c12ce84eac9e22fea01c0e
+complete_package_tree_sha: ed35d59e1a78060ad821a90a296b17c8c7f40066
 characterized_at: "2026-12-04"
 verification_status: needs-re-review
 verification_basis: author-development-candidate
@@ -22,4 +22,4 @@ tags:
   authority: [generate-only]
   portability: high
 notes: >-
-  Author development candidate v0.2.0 (#1141), not admitted or independently reviewed. G0 BUILD disposition #7428881082. Original voluntary communication reflection and agent instructions; 60 behavioral definitions NOT_RUN; no official instrument, native behavior or psychometric validation. No publication authorization.
+  Author development candidate v0.3.0 (#1141), not admitted or independently reviewed. G0 BUILD disposition #7428881082. Original voluntary communication reflection and agent instructions; 76 behavioral definitions NOT_RUN; no official instrument, native behavior or psychometric validation. No publication authorization.

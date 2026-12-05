@@ -1524,8 +1524,8 @@
       "license_verified_at": "2026-12-04",
       "provenance_path": "registry/skills/local-skills/communication-style-assessment.yaml",
       "verification_path": "registry/verification/local-skills/communication-style-assessment.yaml",
-      "skill_blob_sha": "7731d605c4a8f6993a3186c127a923eb7063b15a",
-      "package_tree_sha": "c89090d7b2962ee8eb5cf4b9d7b978e3ad480864",
+      "skill_blob_sha": "9000595df2ca720d60c12ce84eac9e22fea01c0e",
+      "package_tree_sha": "ed35d59e1a78060ad821a90a296b17c8c7f40066",
       "package_file_count": 6,
       "review_status": "needs-re-review",
       "review_score": "NOT_ASSESSED_NUMERIC_RUBRIC",
@@ -1533,8 +1533,8 @@
       "host_authority": "generate-only; no persistence or external actions",
       "publication_status": "reference-only-not-production-qualified",
       "rights_note": "Original informal reflection; no proprietary instrument items or scoring; no official equivalence or psychometric claim.",
-      "package_version": "0.2.0",
-      "review_note": "Author development candidate v0.2.0 (#1141), not admitted or independently reviewed. G0 BUILD disposition #7428881082. Original voluntary communication reflection and agent instructions; 60 behavioral definitions NOT_RUN; no official instrument, native behavior or psychometric validation. No publication authorization."
+      "package_version": "0.3.0",
+      "review_note": "Author development candidate v0.3.0 (#1141), not admitted or independently reviewed. G0 BUILD disposition #7428881082. Original voluntary communication reflection and agent instructions; 76 behavioral definitions NOT_RUN; no official instrument, native behavior or psychometric validation. No publication authorization."
     }
   ]
 }
