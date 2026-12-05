@@ -5,8 +5,10 @@ from __future__ import annotations
 import argparse
 from decimal import Decimal, InvalidOperation
 import json
+import os
 from pathlib import Path
 import re
+import stat
 import sys
 
 MAX_BYTES = 1024 * 1024
@@ -21,13 +23,13 @@ def distinct_pairs(pairs):
     output = {}
     for k, v in pairs:
         if k in output:
-            raise InputError(f"duplicate JSON field: {k}")
+            raise InputError("duplicate JSON field")
         output[k] = v
     return output
 
 
 def invalid_constant(value):
-    raise InputError(f"invalid JSON constant: {value}")
+    raise InputError("invalid JSON constant")
 
 
 def numeric(value, name, *, minimum=Decimal(0), maximum=Decimal(1000)):
@@ -191,23 +193,80 @@ def score(doc):
             'base': base, 'scenarios': scenario_results}
 
 
+def bounded_int(token):
+    if len(token.lstrip('-')) > 64:
+        raise InputError('integer token too large')
+    return int(token)
+
+
+def file_identity(info):
+    return (info.st_dev, info.st_ino, info.st_mode, info.st_nlink,
+            info.st_size, info.st_mtime_ns, info.st_ctime_ns)
+
+
+def check_regular(info):
+    if not stat.S_ISREG(info.st_mode) or info.st_nlink != 1:
+        raise InputError('input must be a singly linked regular file')
+    if info.st_size > MAX_BYTES:
+        raise InputError('input too large')
+
+
+def read_input(path):
+    # Lexical ancestor checks plus a bounded descriptor read; not a hostile
+    # filesystem sandbox. The host must provide stable, authorized input.
+    source = path.absolute()
+    if any(part.is_symlink() for part in (source, *source.parents)):
+        raise InputError('symlinked input path or ancestor')
+    before = source.lstat()
+    check_regular(before)
+    flags = os.O_RDONLY | getattr(os, 'O_BINARY', 0)
+    flags |= getattr(os, 'O_NOFOLLOW', 0) | getattr(os, 'O_NONBLOCK', 0)
+    fd = os.open(source, flags)
+    try:
+        opened = os.fstat(fd)
+        check_regular(opened)
+        if file_identity(before) != file_identity(opened):
+            raise InputError('input changed during read')
+        data = bytearray()
+        while len(data) <= MAX_BYTES:
+            chunk = os.read(fd, min(65536, MAX_BYTES + 1 - len(data)))
+            if not chunk:
+                break
+            data.extend(chunk)
+        if len(data) > MAX_BYTES:
+            raise InputError('input too large')
+        after = os.fstat(fd)
+        check_regular(after)
+        if (file_identity(opened) != file_identity(after)
+                or len(data) != after.st_size
+                or file_identity(after) != file_identity(source.lstat())
+                or any(part.is_symlink() for part in (source, *source.parents))):
+            raise InputError('input changed during read')
+        return data.decode('utf-8')
+    finally:
+        os.close(fd)
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--input', required=True, type=Path, help='Explicitly supplied local JSON file')
     args = p.parse_args(argv)
     try:
-        # Lexical refusal happens before stat/open; hostile concurrent path
-        # replacement requires a separate host-enforced stable snapshot.
-        source_path = args.input.absolute()
-        if any(part.is_symlink() for part in (source_path, *source_path.parents)):
-            raise InputError('symlinked input path or ancestor')
-        if source_path.stat().st_size > MAX_BYTES:
-            raise InputError('input too large')
-        with source_path.open('r', encoding='utf-8') as source:
-            doc = json.load(source, object_pairs_hook=distinct_pairs, parse_float=Decimal, parse_constant=invalid_constant)
+        doc = json.loads(read_input(args.input), object_pairs_hook=distinct_pairs,
+                         parse_float=Decimal, parse_int=bounded_int,
+                         parse_constant=invalid_constant)
         result = score(doc)
-    except (InputError, OSError, UnicodeError, json.JSONDecodeError) as exc:
-        print(f'INVALID_INPUT: {exc}', file=sys.stderr)
+    except (ValueError, OSError, UnicodeError, RecursionError, InvalidOperation) as exc:
+        # Only fixed, known messages may leave this boundary. Input values,
+        # paths and unsupported field names may contain confidential data.
+        safe_messages = {
+            'duplicate JSON field', 'symlinked input path or ancestor',
+            'input too large', 'input changed during read',
+            'input must be a singly linked regular file',
+            'integer token too large', 'invalid JSON constant',
+        }
+        message = str(exc) if isinstance(exc, InputError) and str(exc) in safe_messages else 'invalid or unreadable decision input'
+        print(f'INVALID_INPUT: {message}', file=sys.stderr)
         return 2
     print(json.dumps(result, indent=2, ensure_ascii=True))
     return 0
