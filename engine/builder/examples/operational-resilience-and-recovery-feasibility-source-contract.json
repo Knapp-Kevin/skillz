@@ -3,7 +3,7 @@
   "skill": "operational-resilience-and-recovery-feasibility",
   "source_blobs": {
     "LICENSE": "ea84e9ee783e1abd4da4e4a65aaf7caffdb0c144",
-    "SKILL.md": "6f549d8cf462606065253adc2f3ae60829747066",
+    "SKILL.md": "0cb284871557bed06c06aecd1d845f9c2ef06544",
     "acceptance.md": "4fea6c2622a9384389b52f368a91c7dd56c37605",
     "capacity_model.py": "c25504f33e82794cbbfab951acc66dc28bc70b9b",
     "preferences.md": "0bab6cfba14cb36a8ddb7442361b2a0f57af1c73",
@@ -241,7 +241,7 @@
       "id": "aggregation",
       "kind": "outcome",
       "source": "SKILL.md",
-      "anchor": "if no supported miss but material contradictory applicability/evidence remains, INCONCLUSIVE; otherwise insufficient evidence is NOT_DEMONSTRATED.",
+      "anchor": "if no supported shortfall but material contradictory applicability/evidence remains, INCONCLUSIVE; otherwise insufficient evidence is NOT_DEMONSTRATED.",
       "setup": "One supported miss, one conflict, one absent observation.",
       "expected": "Aggregate supported shortfall; preserve per-target outcomes."
     },
