@@ -166,7 +166,7 @@
       "provenance_path": "registry/skills/local-skills/file-lifecycle-curator.yaml",
       "verification_path": "registry/verification/local-skills/file-lifecycle-curator.yaml",
       "skill_blob_sha": "ec1efc4996e57f05c5bf6f61eb7dc78c9743b167",
-      "package_tree_sha": "4e32ed02e17e38ad20f722a6becfb5db36968bec",
+      "package_tree_sha": "dc436b5032d6684884414ea189d9426a4df577b9",
       "package_file_count": 36,
       "review_status": "needs-re-review",
       "review_score": "NOT_ASSESSED_UPDATED_SOURCE",

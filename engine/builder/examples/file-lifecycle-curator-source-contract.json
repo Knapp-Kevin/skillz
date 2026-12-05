@@ -35,7 +35,7 @@
     "tests/test_host_handoff.py": "884d28118c5881df3bd26e30fdae6b70b926787e",
     "tests/test_routing_package.py": "df5bda9b2d979257d6db56fde4299aa33ec12579",
     "tests/test_render_structure.py": "320c35a4917ae4cb92486726bd93c6599a33576f",
-    "references/recurring-curation-and-retrieval.md": "3388fc3c2672ae04eeb3f05b8b0fde47b3be8245",
+    "references/recurring-curation-and-retrieval.md": "a0801493dfc99eaf302e4a173648a3c7a78ec9a7",
     "scripts/recurring_access.py": "aa002a5228e93db7e516738dd2b3bde4e1bb138a",
     "tests/test_recurring_access.py": "c21dbd42998a38f24ebec3edb27b33164147bf5b"
   },
