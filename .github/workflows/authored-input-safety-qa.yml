@@ -7,7 +7,7 @@ on:
 permissions:
   contents: read
 jobs:
-  reference-baseline:
+  reference-mature:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     strategy:
@@ -17,107 +17,33 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          ref: 4fb31309db9fd72a677c31222fb841c15cabbac7
+          ref: 0ac68fa83dd5e70658802f3d73252e36cc49f615
           persist-credentials: false
       - uses: actions/setup-python@v6
         with:
           python-version: ${{ matrix.python-version }}
-      - name: Baseline and bounded synthetic counterexamples
-        shell: bash
+      - name: Exact mature source and mutation suite
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = "4fb31309db9fd72a677c31222fb841c15cabbac7"
-          test "$(git rev-parse HEAD:skills/authored/reference-integrity-auditor)" = "0662ec9bc1d01ce77312c54966ee462be0b9f390"
+          test "$(git rev-parse HEAD)" = "0ac68fa83dd5e70658802f3d73252e36cc49f615"
+          test "$(git rev-parse HEAD:skills/authored/reference-integrity-auditor)" = "3eb9e36a09d1f9145b648867bdfeafd148fdedfc"
           cd skills/authored/reference-integrity-auditor
           python -B -m unittest discover -s tests -p 'test_*.py' -v
-          PYTHONPATH=tests python -B - <<'PY'
-          import contextlib, copy, io, json, os, subprocess, sys, tempfile
-          from pathlib import Path
-          from unittest.mock import patch
-          from test_audit_graph import mod, original, row
-          print("PYTHON",sys.version,flush=True)
-          def report(name, result):
-              print("PROBE",name,json.dumps(result,sort_keys=True),flush=True)
-          with tempfile.TemporaryDirectory() as td:
-              root=Path(td)
-              path=root/"valid.json"
-              good=json.dumps(original()).encode()
-              path.write_bytes(good)
-              r,w=os.pipe()
-              os.write(w,good)
-              os.close(w)
-              with os.fdopen(r,"rb") as pipe:
-                  out,err=io.StringIO(),io.StringIO()
-                  with patch.object(Path,"open",return_value=pipe),contextlib.redirect_stdout(out),contextlib.redirect_stderr(err):
-                      code=mod.main(["--input",str(path)])
-                  report("NONREGULAR_SUBSTITUTED_DESCRIPTOR",{"exit":code,"accepted":code==0})
-              alias=root/"alias"
-              alias.symlink_to(path)
-              ancestor=root/"ancestor"
-              ancestor.symlink_to(root,target_is_directory=True)
-              fifo=root/"fifo"
-              os.mkfifo(fifo)
-              for p in (alias,ancestor/"valid.json",fifo):
-                  run=subprocess.run([sys.executable,"-B","scripts/audit_graph.py","--input",str(p)],capture_output=True,text=True,timeout=5)
-                  assert run.returncode==2 and not run.stdout
-                  report("ORDINARY_NONREGULAR_CONTROL",{"path_kind":p.name,"exit":run.returncode})
-          d=original()
-          d["nodes"].extend([{"id":"consumer","visible":True,"revision":"r1"},{"id":"top","visible":True,"revision":"r1"}])
-          e=copy.deepcopy(d["edges"][0]);e.update(id="upstream",source="consumer",target="entrypoint");e["lookup"]["state"]="NOT_RUN";d["edges"].append(e)
-          e=copy.deepcopy(d["edges"][0]);e.update(id="top-edge",source="top",target="consumer");d["edges"].append(e)
-          report("MIXED_UNCERTAIN_TRANSITIVE",mod.audit(d)["impacts"][0])
-          d=row("HTTP_404",source_current=False)
-          report("STALE_UNPROVEN_IMPACT",{"finding":mod.audit(d)["findings"][0],"impact":mod.audit(d)["impacts"][0]})
-          d=row(anchor="VALID",anchor_renderer_verified=False)
-          report("RELATIVE_ANCHOR_NO_RENDERER",mod.audit(d)["findings"][0])
-          d=row("REDIRECT",redirect_verified=True);d["edges"][0]["target"]="unindexed"
-          report("REDIRECT_UNINDEXED",mod.audit(d)["findings"][0])
-          d=row("ABSENT",absence_proven=True,target_current=None)
-          report("ABSENT_KNOWN_LOCATOR_CONTROL",mod.audit(d)["findings"][0])
-          d=original();d["nodes"].append({"id":"hidden-private","visible":False,"revision":"r1"});d["enumeration"]["sources_complete"]=True
-          d["changes"].append({"id":"hidden-change","node":"hidden-private","operation":"MOVE"})
-          a=mod.audit(d);assert "hidden-private" not in json.dumps(a) and "hidden-change" not in json.dumps(a) and not a["orphan_candidates_within_approved_scope"]
-          report("HIDDEN_CHANGE_CONTROL",{"coverage":a["orphan_coverage"],"privacy_limited":a["privacy_limited"]})
-          for field in ("source_current","target_current"):
-              d=original();d["edges"][0]["lookup"].pop(field)
-              try: a=mod.audit(d);report("OMITTED_"+field,{"accepted":True,"status":a["findings"][0]["status"]})
-              except mod.InvalidInput: report("OMITTED_"+field,{"accepted":False})
-          PY
-  indexed-discovery:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 5
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        with:
-          ref: 4fb31309db9fd72a677c31222fb841c15cabbac7
-          persist-credentials: false
-      - name: Pinned indexed comparator screen
+      - name: Static admission
+        if: matrix.python-version == '3.11'
         run: |
-          python3 -B - <<'PY'
-          import json,re
+          set -euo pipefail
+          python -B engine/builder/host_compat.py --skill reference-integrity-auditor --require-authored-ready > /tmp/reference-host.json
+          python -B - <<'PY'
+          import json
           from pathlib import Path
-          d=Path("registry/discovery")
-          rx=re.compile(r"(?:reference|link|citation|anchor)[-_ ](?:integrity|audit|check|validat|verif|repair|rot)|(?:broken|dead|stale|orphan)[-_ ](?:link|reference|document|file)|dependency[-_ ](?:graph|map|audit)|backlink|cross[-_ ]reference|impact[-_ ]analy",re.I)
-          families=[*sorted(d.glob("gitskills-g[123]-package-identities-*-part-*.json")),*sorted(d.glob("github-awesome-copilot-skill-paths-*.json")),*sorted(d.glob("openai-plugins-skill-paths-*.json")),*sorted((d/"leads").glob("agentskillexchange-skills-*-part-*.json")),*sorted((d/"leads").glob("j4flmao-agent-skills-*-part-*.json"))]
-          total=hits=0
-          for p in families:
-              rows=[]
-              def walk(obj,ctx=None):
-                  if isinstance(obj,dict):
-                      ctx={**(ctx or {}),**{k:v for k,v in obj.items() if isinstance(v,str) and k in ("repository","source_repository","upstream_repository","source_pin","pinned_revision","pinned_commit","commit","source_commit","source_id")}}
-                      path=next((v for k,v in obj.items() if k in ("path","skill_path","entrypoint","canonical_path","source_path") and isinstance(v,str) and v.lower().endswith("skill.md")),None)
-                      if path: rows.append((path,ctx))
-                      for v in obj.values():
-                          if isinstance(v,(dict,list)): walk(v,ctx)
-                  elif isinstance(obj,list):
-                      if obj and isinstance(obj[0],str) and obj[0].lower().endswith("skill.md"): rows.append((obj[0],ctx or {}))
-                      else:
-                          for v in obj:
-                              if isinstance(v,(dict,list)): walk(v,ctx)
-              walk(json.loads(p.read_text()))
-              total+=len(rows)
-              matches=[x for x in rows if rx.search(x[0])]
-              hits+=len(matches)
-              for x in matches: print("LEAD",json.dumps(x,sort_keys=True))
-          print("DISCOVERY_TOTAL",len(families),total,hits)
+          d=json.loads(Path("/tmp/reference-host.json").read_text())
+          assert len(d["results"])==10 and all(r["package_ready"] for r in d["results"])
+          assert d["host_qualification"]=="NOT_TESTED"
+          for r in d["results"]:
+              print("STATIC_HOST",r["host"],r["package_ready"],r.get("host_loaded"),r.get("behavior_tested"))
+          print("UNASSESSED",json.dumps(d["unassessed_hosts"]))
+          c=json.loads(Path("engine/builder/examples/reference-integrity-auditor-source-contract.json").read_text())
+          assert len(c["cases"])==21
+          print("DESIGNED_CASES",len(c["cases"]),"NATIVE_NOT_RUN")
           PY
