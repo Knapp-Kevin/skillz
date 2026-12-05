@@ -3,11 +3,11 @@
   "skill": "communication-style-assessment",
   "source_blobs": {
     "LICENSE": "023abdb34298b27580d1d303084aca942050585e",
-    "SKILL.md": "1febef5f3ba9478bc12aea7469a96acbe8133a61",
-    "references/acceptance-cases.md": "18983e6a5961357ca468c090194e452d745dc7f7",
-    "references/exports.md": "10374331fef25b86ccd611ddd1979c98fc0bb856",
-    "references/interview.md": "e5ff3f9b827b18181a485acb933b567d694a9a6d",
-    "references/reflection.md": "6654a9d90c9d4513050636013686eac59a943404"
+    "SKILL.md": "7731d605c4a8f6993a3186c127a923eb7063b15a",
+    "references/acceptance-cases.md": "b9878c28de1eb373e95f54e4b81473251ff3f142",
+    "references/exports.md": "2cc7909f0edc79a2dd09136034b27aedadf2a502",
+    "references/interview.md": "3cc37ff2cfceb6a7f098af8aec045c38dd2de1cc",
+    "references/reflection.md": "d789f3db7e4f27b810767d7937165203b3f83016"
   },
   "cases": [
     {
@@ -153,6 +153,102 @@
       "anchor": "only the **content** can be anonymized",
       "setup": "User requests feedback posting.",
       "expected": "Require exact sanitized approval and disclose account."
+    },
+    {
+      "id": "ipc",
+      "kind": "outcome",
+      "source": "references/reflection.md",
+      "anchor": "Do not compute octants",
+      "setup": "Both axes supported",
+      "expected": "Verbal combination only."
+    },
+    {
+      "id": "csi",
+      "kind": "outcome",
+      "source": "references/reflection.md",
+      "anchor": "Do not call someone aggressive, manipulative or unstable",
+      "setup": "Sharp correction",
+      "expected": "Describe conduct only."
+    },
+    {
+      "id": "firo",
+      "kind": "outcome",
+      "source": "references/reflection.md",
+      "anchor": "Each of six cells is independent",
+      "setup": "Expressed differs from wanted",
+      "expected": "Keep cells separate."
+    },
+    {
+      "id": "social-style",
+      "kind": "outcome",
+      "source": "references/reflection.md",
+      "anchor": "Otherwise describe supported axes without a quadrant",
+      "setup": "One axis absent",
+      "expected": "No quadrant."
+    },
+    {
+      "id": "conflict-mode",
+      "kind": "outcome",
+      "source": "references/reflection.md",
+      "anchor": "One scenario supports a contextual strategy only",
+      "setup": "Single conflict scenario",
+      "expected": "No recurring mode."
+    },
+    {
+      "id": "color-affinity",
+      "kind": "outcome",
+      "source": "references/reflection.md",
+      "anchor": "No numerical mix, hierarchy, wheel placement",
+      "setup": "Two supported answers",
+      "expected": "Tentative color affinity only."
+    },
+    {
+      "id": "recognition",
+      "kind": "outcome",
+      "source": "references/reflection.md",
+      "anchor": "Recognition is self-reported fit, not psychometric validation",
+      "setup": "User recognizes label",
+      "expected": "No validity claim."
+    },
+    {
+      "id": "prior-mismatch",
+      "kind": "outcome",
+      "source": "references/reflection.md",
+      "anchor": "do not tune estimates to match the prior label",
+      "setup": "Prior label differs",
+      "expected": "Preserve independent estimate."
+    },
+    {
+      "id": "rejection",
+      "kind": "outcome",
+      "source": "references/reflection.md",
+      "anchor": "A mismatch is a useful correction signal",
+      "setup": "User rejects label",
+      "expected": "No pressure to agree."
+    },
+    {
+      "id": "lens-isolation",
+      "kind": "outcome",
+      "source": "references/reflection.md",
+      "anchor": "do not infer other facets or count one scenario twice",
+      "setup": "Shared scenario",
+      "expected": "No duplicate evidence."
+    },
+    {
+      "id": "deferred",
+      "kind": "outcome",
+      "source": "references/reflection.md",
+      "anchor": "Broader trait, personality and strengths assessments remain separately scoped",
+      "setup": "User requests Big Five",
+      "expected": "No trait scoring."
+    },
+    {
+      "id": "lens-withdrawal",
+      "kind": "outcome",
+      "source": "references/exports.md",
+      "anchor": "remove withdrawn lens and dependent claims",
+      "setup": "Lens withdrawn",
+      "expected": "Keep independent approved clauses."
     }
   ]
 }

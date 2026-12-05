@@ -1,7 +1,7 @@
 # Optional recognizable framework reflection
 
 ## Scope and rights
-This is original, informal reflection using publicly described concepts, not an official assessment. Do not administer, score or reproduce proprietary questionnaires, licensed scoring keys, graphics or reports. Do not claim equivalent results, psychometric reliability, predictive validity, norms or endorsement. The concepts are separate lenses; no conversion between DISC and Jungian labels. Use only explicit user answers to the selected framework's original probes. No inferential shortcuts from writing style, occupation, communication preferences, demographic or health information. A user may supply a prior result voluntarily; distinguish it from a fresh estimate, and do not demand proof or retrieve the original report.
+This is original, informal reflection using publicly described concepts, not an official assessment. Do not administer, score or reproduce proprietary questionnaires, licensed scoring keys, graphics or reports. Do not claim equivalent results, psychometric reliability, predictive validity, norms or endorsement. The concepts are separate lenses; no conversion between any framework labels or dimensions. Use only explicit user answers to the selected framework's original probes. No inferential shortcuts from writing style, occupation, communication preferences, demographic or health information. A user may supply a prior result voluntarily; distinguish it from a fresh estimate, and do not demand proof or retrieve the original report.
 
 Conceptual sources for maintainer review (not runtime dependencies): Interpersonal Circumplex agency and communion (https://pubmed.ncbi.nlm.nih.gov/19667139/); expressed/wanted interpersonal behavior (FIRO concepts); Communication Styles Inventory (https://doi.org/10.1177/0093650211413571); DISC-style blends (https://www.discprofile.com/disc-styles); Jungian preference pairs (https://www.myersbriggs.org/my-mbti-personality-type/the-mbti-preferences/); copyright boundaries (https://www.myersbriggs.org/using-type-as-a-professional/mbti-permission-trademarks/). Original questions below are not borrowed instrument items. No validation of the short interview is established.
 
@@ -30,3 +30,78 @@ The concepts are broad preference descriptions, not ability, intelligence, kindn
 
 ## Separation from behavior recommendations
 Neither style label nor tentative framework estimate establishes what the agent should do. Ask for explicit desired communication behavior separately, including contextual exceptions. A user who identifies as D may prefer gentle disagreement; a user who identifies as INFP may request terse technical answers. Honor confirmed instructions rather than the stereotype. Do not disclose labels in reusable instructions unless specifically requested and necessary; prefer actionable behavior without labels.
+
+## Additional communication-specific lenses
+
+Offer these independently when relevant; do not administer all by default. Each is original informal reflection, not the named instrument. For each facet record lens, prompt ID, scenario, context, explicit answer and disposition. A single response supports only a situated observation. Two distinct compatible scenario units for the same facet in comparable contexts support a tentative recurring tendency; same-event follow-ups are not independent. Conflicting or insufficient evidence stays mixed or undetermined. One scenario may cover multiple explicitly answered facets only with the user's knowledge and selection; do not infer other facets or count one scenario twice for a facet. Corrections supersede affected evidence. These are qualitative author-defined rules, not validated thresholds.
+
+### Interpersonal Circumplex (IPC) concepts
+Purpose: conversational direction (agency) and interpersonal connection (communion); neither measures competence or morality. Source: https://pubmed.ncbi.nlm.nih.gov/19667139/ . No IPIP items or scoring keys used.
+
+| Facet | Original primary prompt | Original contrast |
+|---|---|---|
+| Agency | P01: A planning discussion has no facilitator. How much would you steer it? | P02: Another person offers a workable approach. How do you decide whether to guide, share direction or follow? |
+| Communion | P03: A teammate reports a routine setback. How would you respond? | P04: In a brief meeting with a new collaborator, how do you balance connection and task focus? |
+
+Describe steering/shared/yielding direction and connection-oriented/task-oriented or mixed behavior separately. If both axes have support, offer a verbal combined pattern. Do not compute octants or infer dominance/submission prescriptions. Ask separately how much initiative and warmth the agent should provide.
+
+### Communication Styles Inventory (CSI)-informed behaviors
+Purpose: descriptive behaviors using the research dimensions as conceptual inspiration (https://doi.org/10.1177/0093650211413571). Not a reproduction of CSI scales. Offer only selected facets.
+
+| Facet | Original primary prompt | Original contrast |
+|---|---|---|
+| Expressiveness | Q01: How would you present a new idea? | Q02: How would you share a small success? |
+| Preciseness | Q03: What details belong in your decision summary? | Q04: How would you convey several task constraints? |
+| Disagreement conduct (verbal aggressiveness research) | Q05: What words would you use to flag a proposal's error? | Q06: How would you proceed if a disagreement persisted? |
+| Questioningness | Q07: What would you ask about an unexpected explanation? | Q08: How do you use questions when exploring an unfamiliar topic? |
+| Emotional expression | Q09: How would you communicate disappointment in a result? | Q10: How would you communicate a pleasant surprise? |
+| Audience framing (impression management research) | Q11: How would you present an idea to a skeptical group? | Q12: What would you change when reporting a mistake to a different audience? |
+
+Report explicitly described behaviors: animated/restrained, specific/summary-first, challenging/tactful, exploratory/statement-first, reaction-sharing/reserved, audience-adaptive/consistent framing, contextual or unknown. These are not validated scale poles. Do not call someone aggressive, manipulative or unstable or infer motives. Ask separately about desired agent expression, specificity, challenge, questioning, acknowledgement and framing; never propose misleading presentation.
+
+### FIRO-informed expressed/wanted preferences
+Purpose: distinguish what the user initiates from what they want from a collaborator. Source: https://www.themyersbriggs.com/en-us/access-resources/articles/measuring-behaviors-of-leaders . No official FIRO-B scoring or needs diagnosis.
+
+| Area | Expressed prompt | Wanted prompt |
+|---|---|---|
+| Inclusion/involvement | F01: How do you invite others into a shared discussion? | F02: How would you like others to involve you? |
+| Control/influence | F03: How much do you guide a shared decision? | F04: How much direction or choice framing do you want? |
+| Affection concept, bounded to professional warmth | F05: How do you acknowledge a collaborator's experience? | F06: What kind of acknowledgement would you want from them? |
+
+Each of six cells is independent. One explicit answer supports a stated preference for its context, not a recurring tendency; ask a contrast in another comparable situation if needed. Never infer expressed from wanted or vice versa. Do not ask about intimacy or attachment. Confirm wanted agent involvement, choice framing and professional warmth; no emotional dependency or decision authority follows.
+
+### SOCIAL STYLE-inspired conversation patterns
+Purpose: how someone puts views forward (ask/tell) and displays reactions (controlled/expressive). Source: https://tracom.com/social-style-training/model . This is not its commercial observer assessment.
+
+| Axis | Original primary prompt | Original contrast |
+|---|---|---|
+| Ask/tell | S01: A meeting needs a decision. How would you raise your preferred option? | S02: A proposal seems incomplete. How would you introduce your concern? |
+| Reaction display | S03: A discussion produces a surprising result. How would you express your reaction? | S04: When a meeting becomes frustrating, what would you share or keep private? |
+
+With both axes independently supported, offer the familiar affinity: tell/reserved resembles Driving; tell/expressive resembles Expressive; ask/reserved resembles Analytical; ask/expressive resembles Amiable. Otherwise describe supported axes without a quadrant. Asking is not passivity; reserved does not mean unempathic. Confirm desired agent directness and visible warmth separately.
+
+### Conflict modes (Thomas-Kilmann concepts)
+Purpose: context-specific disagreement strategy. Source: https://kilmanndiagnostics.com/assessments/tki-faqs/ . No TKI instrument or scoring.
+
+- K01: Two reasonable project options conflict under time pressure. What would you do and whose concerns would it address?
+- K02: A low-priority disagreement is consuming a meeting. What would you do and why?
+- K03: A consequential choice has risks and both sides have legitimate needs. How would you approach resolution?
+- K04: A collaborator prefers a different reversible decision. How would you handle it?
+
+Map explicit strategies: prioritize own position (competing); address both sides' needs (collaborating); trade concessions (compromising); postpone/disengage (avoiding); yield own preference (accommodating). One scenario supports a contextual strategy only; two comparable supporting scenarios may justify a tentative recurring mode. Differences across stakes are useful. No universally preferred mode or automatic matching. Confirm desired agent challenge, negotiation, deferral and alternatives while retaining material risk disclosure.
+
+### Insights Discovery-inspired color affinities
+Purpose: familiar color vocabulary for communication tendencies, not the commercial evaluator or personal profile. Sources: https://developers.insights.com/documentation/model and https://www.insights.com/us/products/insights-discovery/ . Offer original descriptive color reflection only if selected, not a conversion from DISC/Jungian answers or reproduction of wheel, items, scores or branded report.
+
+- I01: A new project begins. What would you naturally emphasize when talking about it: moving to a decision, exploring possibilities together, ensuring people are heard, checking details, or another approach? Explain.
+- I02: A conversation stalls because people disagree. What would you contribute and why?
+- I03: Someone asks you to explain a complex plan. How would you present it?
+- I04: A last-minute change arrives. What concerns would you raise first, and how?
+
+Describe supported communication affinities in familiar vocabulary: Fiery Red (direction and action), Sunshine Yellow (interaction and exploration), Earth Green (consideration and cooperation), Cool Blue (deliberation and precision). These are original simplified descriptors, not official color scoring. Require two independently supporting scenario units per tentative affinity; allow multiple, context-specific or undetermined affinities. No numerical mix, hierarchy, wheel placement or forced primary color. Ask user to confirm fit and desired agent behavior independently.
+
+### Recognition and user verification
+
+A recognizable label is a useful reflection output, not a diagnosis or proof of accuracy. Offer the plain-language lens menu: DISC, Jungian, agency/connection, detailed communication behaviors, give/receive preferences, ask/tell and reaction display, disagreement approaches, color affinities, prior-label-only, or none. Explain why each lens may help. For selected lenses show supported labels prominently alongside concrete answer-based reasons, contexts, plausible alternatives and unresolved facets. When the user has a prior label, if they agree, elicit new answers before comparing it; do not tune estimates to match the prior label. Accept fits, partly fits, does not fit, unsure or decline. Ask which specific description fits or fails and why, without demanding agreement. Do not use vague flattering statements that fit nearly everyone. Preserve prior label, independently derived estimate and user-endorsed description separately. Recognition is self-reported fit, not psychometric validation. A mismatch is a useful correction signal, not a failure to persuade. Do not merge labels into a unified type or let labels prescribe agent behavior. Practical utility may be explored with balanced paired demonstrations, not claimed from recognition alone.
+
+Big Five, HEXACO, Enneagram and CliftonStrengths may be accepted as voluntary prior labels/descriptions only. Broader trait, personality and strengths assessments remain separately scoped; do not imply those modules are available. No scoring or estimates of those models here.
