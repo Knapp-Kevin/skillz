@@ -1,4 +1,4 @@
-name: Composer source-contract and Workbench preparation (temporary)
+name: Workbench prepared snapshot regression (temporary)
 on:
   push:
     branches: [qual/composer-1132-20261205]
@@ -6,24 +6,26 @@ on:
 permissions:
   contents: read
 jobs:
-  verify-preparation:
+  verify-catalog:
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 4
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-      - name: Validate exact source contract and prepared catalog
+      - name: Verify current catalog without fabricating capability mappings
         run: |
           set -euo pipefail
-          cp .github/qualification/composer-source-contract-candidate.json "$RUNNER_TEMP/"
           cp .github/qualification/workbench-catalog-candidate.js "$RUNNER_TEMP/"
-          cp .github/qualification/composer-integration-preflight.py "$RUNNER_TEMP/"
+          cp .github/qualification/workbench-test-candidate.js "$RUNNER_TEMP/"
+          cp .github/qualification/workbench-readme-candidate.md "$RUNNER_TEMP/"
           git fetch --no-tags --depth=1 origin fdc840a15c57072a5e4fe202bf6b7370d7d840c1
           git checkout --detach fdc840a15c57072a5e4fe202bf6b7370d7d840c1
           test "$(git rev-parse HEAD)" = fdc840a15c57072a5e4fe202bf6b7370d7d840c1
-          python3 -B "$RUNNER_TEMP/composer-integration-preflight.py"
           cp "$RUNNER_TEMP/workbench-catalog-candidate.js" docs/workbench/catalog.js
+          cp "$RUNNER_TEMP/workbench-test-candidate.js" docs/workbench/test.js
+          cp "$RUNNER_TEMP/workbench-readme-candidate.md" docs/workbench/README.md
           node --check docs/workbench/catalog.js
+          node --check docs/workbench/test.js
           node docs/workbench/test.js
           node scripts/qa/test-workbench-browser.cjs
