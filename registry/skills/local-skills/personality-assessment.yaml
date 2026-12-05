@@ -1,7 +1,7 @@
 schema_version: 1
 skill_name: personality-assessment
 display_name: "Personality Assessment"
-skill_version: "0.4.0"
+skill_version: "0.5.0"
 source_id: local-skills
 source_repository: https://github.com/Knapp-Kevin/skillz
 source_path: skills/authored/personality-assessment/SKILL.md
@@ -19,9 +19,9 @@ portability: high
 review_status: needs-re-review
 dependency_status: self-contained
 dependencies: "Eight-file standalone development candidate; optional Python 3 standard-library scorer, no network."
-content_blob_sha: 49fa1897853f7e57df5e90274a317a7139ac233b
-complete_package_tree_sha: ff5de84843f29d96e1bd370e1ae63546f8bc4d61
+content_blob_sha: 7d0bc2a56b417c28ef9b0624396d01b0a8eb7824
+complete_package_tree_sha: 2096271a9fa1155897e8662c8159ceffca8068e4
 import_eligibility: review-required
 source_rights: "Original MIT-authored material and public-domain IPIP items/keys; no copied proprietary instruments."
 rationale: >-
-  Author development candidate v0.4.0 (#1153), G0 BUILD/REUSE #7430975741. Seven scored routes (550 item entries), 94 individual scales, four descriptive aggregates, seven original qualitative lenses, selected-scope synthesis, optional offline arithmetic helper, 100 behavioral definitions NOT_RUN. Expanded preliminary IPIP HEXACO-related and IPIP-VIA-R short scale routes each preserve 23 of 24 original scales; O:Inqu and SPI omitted. Full Openness aggregate unavailable; no official HEXACO/VIA equivalence. No independent review, admission, publication or psychometric validation of agent administration.
+  Author development candidate v0.5.0 (#1153), G0 BUILD/REUSE #7430975741. Seven scored routes (550 item entries), 94 individual scales, four descriptive aggregates, seven original qualitative lenses, selected-scope synthesis, optional offline arithmetic helper with explicit selected-scale validation, bounded interview and correction protocol, 120 behavioral definitions NOT_RUN. Expanded preliminary IPIP HEXACO-related and IPIP-VIA-R short scale routes each preserve 23 of 24 original scales; O:Inqu and SPI omitted. Full Openness aggregate unavailable; no official HEXACO/VIA equivalence. No independent review, admission, publication or psychometric validation of agent administration.

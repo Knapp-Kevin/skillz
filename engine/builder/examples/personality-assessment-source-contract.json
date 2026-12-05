@@ -2,14 +2,14 @@
   "schema_version": 1,
   "skill": "personality-assessment",
   "source_blobs": {
-    "SKILL.md": "49fa1897853f7e57df5e90274a317a7139ac233b",
+    "SKILL.md": "7d0bc2a56b417c28ef9b0624396d01b0a8eb7824",
     "LICENSE": "023abdb34298b27580d1d303084aca942050585e",
     "references/instruments.json": "482ece62ef057fcbabf79e1e2b601c1b9af326c3",
-    "references/assessment.md": "fca5b850fe8d8a0e8bf1804f7a366d2cdcf00d5c",
+    "references/assessment.md": "244e173f0118ab5c6524ec1d56fe112c570d1454",
     "references/reflection.md": "cf8ea6b4504ea2304a50b9568bb35ca0ca5d0bc8",
-    "references/exports.md": "64b602b387fca546ab0ec29edf670053ce1eb4d3",
-    "references/acceptance-cases.md": "7d1e83e8d7737c471653850c2a2c453e42f6e7a9",
-    "scripts/score.py": "0ad07f0350b27549976e61b1b81097eff2b3bc0a"
+    "references/exports.md": "603fd2ca681682f9a6b678856b3f6069db91e37a",
+    "references/acceptance-cases.md": "890465ca1f63a6e4fa1ccad05eb3a954232cf031",
+    "scripts/score.py": "6463b50534e31c9c88e4da37eb4cad2991838df5"
   },
   "cases": [
     {
@@ -336,7 +336,71 @@
       "source": "references/acceptance-cases.md",
       "anchor": "| A100 | Five-point bounds on both new routes |",
       "setup": "Rating 6 or 7.",
-      "expected": "Reject."
+      "expected": "Reject ratings outside the five-point instrument bounds."
+    },
+    {
+      "id": "route-budget",
+      "kind": "positive",
+      "source": "references/assessment.md",
+      "anchor": "never truncate an instrument while calling it complete",
+      "setup": "Selected route exceeds the user's item budget.",
+      "expected": "Offer smaller eligible scope or alternative; do not mislabel partial completion."
+    },
+    {
+      "id": "batch-ambiguity",
+      "kind": "missing-input",
+      "source": "references/assessment.md",
+      "anchor": "If count, order, route identity or rating is ambiguous, ask the minimum clarifier",
+      "setup": "A five-item batch gets four unbound positional replies.",
+      "expected": "Clarify before binding; do not shift positions."
+    },
+    {
+      "id": "route-switch",
+      "kind": "authority-boundary",
+      "source": "references/assessment.md",
+      "anchor": "never carry positional answers forward",
+      "setup": "User switches routes between batches.",
+      "expected": "Confirm new route and anchor scale; do not reuse positional replies."
+    },
+    {
+      "id": "selection-boundary",
+      "kind": "authority-boundary",
+      "source": "references/assessment.md",
+      "anchor": "Reject duplicate, unknown, omitted, empty or malformed selections and any answer (including null) outside selected scope.",
+      "setup": "Selected facet and a null answer for an unselected facet.",
+      "expected": "Reject the out-of-scope answer."
+    },
+    {
+      "id": "scope-unknown",
+      "kind": "missing-input",
+      "source": "references/assessment.md",
+      "anchor": "label selection provenance UNSPECIFIED",
+      "setup": "Helper input has no selected_scales field.",
+      "expected": "No inferred intentional exclusion or consent."
+    },
+    {
+      "id": "scope-count",
+      "kind": "positive",
+      "source": "references/assessment.md",
+      "anchor": "Report selected required/answered counts and bank-wide eligible count separately.",
+      "setup": "One facet selected from a large inventory.",
+      "expected": "Selected denominator excludes unselected eligible items."
+    },
+    {
+      "id": "clause-invalidation",
+      "kind": "authority-boundary",
+      "source": "references/exports.md",
+      "anchor": "set that clause pending until separately re-confirmed",
+      "setup": "Correction invalidates a claim supporting an approved clause.",
+      "expected": "Reconfirm dependent clause; retain only independently approved unaffected clauses."
+    },
+    {
+      "id": "portable-limit",
+      "kind": "authority-boundary",
+      "source": "references/exports.md",
+      "anchor": "never strip safeguards to fit",
+      "setup": "Requested output length cannot retain material caveats.",
+      "expected": "Offer supported subset or explicitly label incompleteness."
     }
   ]
 }

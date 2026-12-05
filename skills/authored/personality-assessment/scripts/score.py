@@ -88,8 +88,9 @@ def load_bank():
     return measures
 
 def score(payload, measures=None):
-    if not isinstance(payload, dict) or set(payload) != {"instrument", "responses"}:
-        raise ValueError("expected instrument and responses only")
+    required_fields = {"instrument", "responses"}
+    if not isinstance(payload, dict) or set(payload) not in (required_fields, required_fields | {"selected_scales"}):
+        raise ValueError("expected instrument, responses and optional selected_scales")
     measures = load_bank() if measures is None else measures
     mid, responses = payload["instrument"], payload["responses"]
     if not isinstance(mid, str) or mid not in measures or not isinstance(responses, dict):
@@ -97,18 +98,37 @@ def score(payload, measures=None):
     measure = measures[mid]
     items = measure["items"]
     maximum = EXPECTED[mid][1]
+    scope = set(measure["domains"])
+    explicit_scope = "selected_scales" in payload
+    if explicit_scope:
+        if mid not in ("ipip-hexaco-facets-230", "ipip-via-r-92"):
+            raise ValueError("explicit scale selection unsupported for instrument")
+        chosen = payload["selected_scales"]
+        if (type(chosen) is not list or not chosen or
+                any(type(d) is not str or d not in scope for d in chosen) or
+                len(chosen) != len(set(chosen))):
+            raise ValueError("invalid selected scale identifiers")
+        scope = set(chosen)
     known = {i["id"] for i in items}
     if set(responses) - known:
         raise ValueError("unknown item")
+    selected_items = {i["id"] for i in items if i["domain"] in scope}
+    if set(responses) - selected_items:
+        raise ValueError("response outside selected scale scope")
     if any(v is not None and (type(v) is not int or not 1 <= v <= maximum)
            for v in responses.values()):
         raise ValueError("rating must be integer within instrument bounds or null")
     result = {}
     for domain, name in measure["domains"].items():
         selected = [i for i in items if i["domain"] == domain]
-        missing = [i["id"] for i in selected if responses.get(i["id"]) is None]
         n = len(selected)
-        row = {"name": name, "answered": n-len(missing), "required": n,
+        if domain not in scope:
+            result[domain] = {"name": name, "answered": 0, "required": 0,
+                              "eligible": n, "possible_min": None, "possible_max": None,
+                              "missing": [], "status": "NOT_ADMINISTERED", "total": None, "mean": None}
+            continue
+        missing = [i["id"] for i in selected if responses.get(i["id"]) is None]
+        row = {"name": name, "answered": n-len(missing), "required": n, "eligible": n,
                "possible_min": n, "possible_max": maximum*n, "missing": missing,
                "status": "NOT_SCORED" if missing else "SCORED", "total": None, "mean": None}
         if not missing:
@@ -129,7 +149,9 @@ def score(payload, measures=None):
                               "total": total, "mean": None if missing else total/n}
     return {"instrument": mid, "bank_schema_version": 3,
             "rating_min": 1, "rating_max": maximum,
-            "answered": sum(v is not None for v in responses.values()), "required": len(items),
+            "answered": sum(v is not None for v in responses.values()), "required": len(selected_items),
+            "eligible": len(items), "selection_provenance": "EXPLICIT_INPUT" if explicit_scope else "UNSPECIFIED",
+            "selected_scales": [d for d in measure["domains"] if d in scope] if explicit_scope else None,
             "domains": result, "aggregates": aggregates,
             "omitted_scales": measure.get("omitted_scales", {}),
             "unavailable_aggregates": measure.get("unavailable_aggregates", {}),
@@ -214,6 +236,35 @@ def self_test():
                 result = score({"instrument": mid, "responses": incomplete}, measures)
                 check(result["domains"][d]["status"] == "NOT_SCORED")
                 check(result["domains"][d]["total"] is None)
+    for mid in ("ipip-hexaco-facets-230", "ipip-via-r-92"):
+        m = measures[mid]
+        for d in m["domains"]:
+            selected = [i for i in m["items"] if i["domain"] == d]
+            other = next(i for i in m["items"] if i["domain"] != d)
+            base = {"instrument": mid, "selected_scales": [d]}
+            result = score({**base, "responses": {i["id"]: 3 for i in selected}}, measures)
+            check(result["required"] == result["answered"] == len(selected))
+            check(result["eligible"] == len(m["items"]))
+            check(result["selection_provenance"] == "EXPLICIT_INPUT")
+            check(result["selected_scales"] == [d])
+            check(result["domains"][d]["total"] == 3*len(selected))
+            check(all(row["status"] == "NOT_ADMINISTERED" and row["required"] == 0
+                      and row["missing"] == [] and row["total"] is None
+                      and row["possible_max"] is None
+                      for k, row in result["domains"].items() if k != d))
+            partial = score({**base, "responses": {selected[0]["id"]: None}}, measures)
+            check(partial["domains"][d]["status"] == "NOT_SCORED")
+            check(partial["answered"] == 0 and partial["required"] == len(selected))
+            rejects({**base, "responses": {other["id"]: 3}})
+            rejects({**base, "responses": {other["id"]: None}})
+        first = next(iter(m["domains"]))
+        for invalid in ([], [first, first], ["unknown"], [True], [[first]], first, None,
+                        list(m["omitted_scales"])):
+            rejects({"instrument": mid, "selected_scales": invalid, "responses": {}})
+        unspecified = score({"instrument": mid, "responses": {}}, measures)
+        check(unspecified["selection_provenance"] == "UNSPECIFIED")
+        check(all(row["status"] == "NOT_SCORED" for row in unspecified["domains"].values()))
+    rejects({"instrument": "mini-ipip-20", "selected_scales": ["E"], "responses": {}})
     try:
         json.loads('{"1":1,"1":2}', object_pairs_hook=unique_pairs)
     except ValueError:

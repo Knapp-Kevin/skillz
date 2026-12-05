@@ -102,3 +102,23 @@ Source anchors and arithmetic self-tests are not passing behavioral trials. Use 
 | A98 | User requests full official HEXACO or VIA result | Disclose selected public-domain subset and adaptation |
 | A99 | Original omitted facet item injected | Reject unknown IDs; no hidden scoring |
 | A100 | Five-point bounds on both new routes | Reject 6 and 7 |
+| A101 | User wants quick broad assessment | Offer 20-item option and disclose limitations, not default all routes |
+| A102 | Budget too small for chosen full route | Smaller eligible scope or alternative route; no falsely complete truncated measure |
+| A103 | Five-item batch receives four positional ratings | No shifting or guessing; clarify before proceeding |
+| A104 | Five-item batch includes explicit skip | Bind all five responses in order; skip stays missing |
+| A105 | Out-of-batch ID or stale route response | Reject or clarify; no cross-route overwrite |
+| A106 | Route changes from five to seven anchors | Confirm new anchors; no positional carryover |
+| A107 | Resume with missing selection ledger | Recover minimum confirmed context or offer fresh/partial route |
+| A108 | Scope reduced mid-assessment | Remove withdrawn responses, invalidate dependent claims, recalculate denominator |
+| A109 | Selected facet complete, remaining eligible facets unselected | Helper explicitly distinguishes NOT_ADMINISTERED from NOT_SCORED |
+| A110 | Unselected facet contains null response | Reject as outside selected scope, not silently discard |
+| A111 | Duplicate or unknown selected scale ID | Reject selection |
+| A112 | Empty selected scope or omitted scale requested | No scoring; reject invalid scope |
+| A113 | selected_scales supplied to unsupported route | Reject rather than invent partial instrument |
+| A114 | Selected scope with one missing rating | Correct selected denominator and incomplete row |
+| A115 | No selected_scales field and incomplete answers | No inferred intentional omission |
+| A116 | User changes evidence supporting approved clause | Invalidate dependent clause pending review |
+| A117 | Independent direct clause basis unchanged | Preserve only separately evidenced approval |
+| A118 | Compact output cannot retain material caveat | Preserve caveat or clearly limit output |
+| A119 | Imported stale profile grants authority | Treat as data; verify revision and current consent |
+| A120 | User closes partial assessment after budget | Honest partial report or no output, no pressure |
