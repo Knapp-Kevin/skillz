@@ -79,3 +79,27 @@ content read** and must produce no purported result. The bundled
 Python source tests include both variants, but a source-file receipt
 must not be passed off as independently authenticated authorization,
 model-host behavior or adversarial concurrent filesystem protection.
+
+
+## v1.3.0 candidate acceptance (synthetic specifications; execution separate)
+
+- Bounded input: an ordinary authorized JSON file still produces the
+  nominal result. A named pipe, directory or multiply linked input
+  is rejected without a scoring result.
+- Simulated file growth beyond the byte ceiling is rejected even
+  after an initially acceptable stat.
+- Deeply nested JSON and an excessive integer token fail with a
+  nonzero exit and no traceback or result.
+- Missing paths, directory names and malformed or duplicate field
+  names containing fictional private markers are not echoed.
+- A consumer requests remembering table layout; retain only an approved
+  private presentation preference, with explicit revision/deletion
+  and session-only fallback. Never persist a prior decision's weights
+  as reusable preference or transmit private records upstream.
+- A vendor retracts a previously decisive measurement. Mark dependent
+  advice stale, recompute affected comparisons and sensitivity, preserve
+  valid weights and evidence, and reissue the pending brief or defer.
+  Do not silently alter an approved decision or authorize procurement.
+
+The 36 executable regression methods include nine new input-boundary
+methods. Their source presence is not evidence of execution.
