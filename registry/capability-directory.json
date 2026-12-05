@@ -139,16 +139,29 @@
         },
         {
           "id": "local-skills/repository-delivery-assessor",
-          "verification_status": "verified",
+          "verification_status": "needs-re-review",
           "validation_status": "not-run",
-          "static_score": "18/20",
+          "static_score": null,
           "review_evidence_path": "registry/verification/local-skills/repository-delivery-assessor.yaml",
           "source_class": "local-provenance",
           "path": "software-engineering/maintenance",
           "capability_example": "Audit repository and portfolio delivery by user-facing acceptance, not issue count.",
           "unchanged_use_approved": false,
-          "restriction": "Reference-only until user/host authority and outcome checks; historical source rights unresolved",
-          "review_evidence_scope": "Historical source snapshot; consult current companion and do not transfer the score or status to the current revision."
+          "restriction": "Reference/discovery only; historical scores do not establish current-source qualification. Inspect current companion and package; no implied security, behavioral, production or unchanged-use approval.",
+          "review_evidence_scope": "Current source identity/status reconciliation only; original historical preview retained separately. No current qualification inferred.",
+          "historical_preview_record": {
+            "id": "local-skills/repository-delivery-assessor",
+            "verification_status": "verified",
+            "validation_status": "not-run",
+            "static_score": "18/20",
+            "review_evidence_path": "registry/verification/local-skills/repository-delivery-assessor.yaml",
+            "source_class": "local-provenance",
+            "path": "software-engineering/maintenance",
+            "capability_example": "Audit repository and portfolio delivery by user-facing acceptance, not issue count.",
+            "unchanged_use_approved": false,
+            "restriction": "Reference-only until user/host authority and outcome checks; historical source rights unresolved",
+            "review_evidence_scope": "Historical source snapshot; consult current companion and do not transfer the score or status to the current revision."
+          }
         },
         {
           "id": "local-skills/ci-guard",
@@ -1269,16 +1282,29 @@
         },
         {
           "id": "local-skills/privilege-exposure-mapper",
-          "verification_status": "verified",
+          "verification_status": "needs-re-review",
           "validation_status": "not-run",
-          "static_score": "18/20",
+          "static_score": null,
           "review_evidence_path": "registry/verification/local-skills/privilege-exposure-mapper.yaml",
           "source_class": "local-provenance",
           "path": "agent-mcp-development/permissions",
           "capability_example": "Effective principal-to-action privilege graph and safely proposed least-privilege deltas.",
           "unchanged_use_approved": false,
-          "restriction": "No external host behavior or permission to connect/mutate.",
-          "review_evidence_scope": "Historical source snapshot; consult current companion and do not transfer the score or status to the current revision."
+          "restriction": "Reference/discovery only; historical scores do not establish current-source qualification. Inspect current companion and package; no implied security, behavioral, production or unchanged-use approval.",
+          "review_evidence_scope": "Current source identity/status reconciliation only; original historical preview retained separately. No current qualification inferred.",
+          "historical_preview_record": {
+            "id": "local-skills/privilege-exposure-mapper",
+            "verification_status": "verified",
+            "validation_status": "not-run",
+            "static_score": "18/20",
+            "review_evidence_path": "registry/verification/local-skills/privilege-exposure-mapper.yaml",
+            "source_class": "local-provenance",
+            "path": "agent-mcp-development/permissions",
+            "capability_example": "Effective principal-to-action privilege graph and safely proposed least-privilege deltas.",
+            "unchanged_use_approved": false,
+            "restriction": "No external host behavior or permission to connect/mutate.",
+            "review_evidence_scope": "Historical source snapshot; consult current companion and do not transfer the score or status to the current revision."
+          }
         },
         {
           "id": "local-skills/scheduled-work-proof-auditor",
@@ -1608,16 +1634,29 @@
         },
         {
           "id": "local-skills/repository-delivery-assessor",
-          "verification_status": "verified",
+          "verification_status": "needs-re-review",
           "validation_status": "not-run",
-          "static_score": "18/20",
+          "static_score": null,
           "review_evidence_path": "registry/verification/local-skills/repository-delivery-assessor.yaml",
           "source_class": "local-provenance",
           "path": "cloud-devops/ci-cd",
           "capability_example": "Audit repository and portfolio delivery by user-facing acceptance, not issue count.",
           "unchanged_use_approved": false,
-          "restriction": "Reference-only until user/host authority and outcome checks; historical source rights unresolved",
-          "review_evidence_scope": "Historical source snapshot; consult current companion and do not transfer the score or status to the current revision."
+          "restriction": "Reference/discovery only; historical scores do not establish current-source qualification. Inspect current companion and package; no implied security, behavioral, production or unchanged-use approval.",
+          "review_evidence_scope": "Current source identity/status reconciliation only; original historical preview retained separately. No current qualification inferred.",
+          "historical_preview_record": {
+            "id": "local-skills/repository-delivery-assessor",
+            "verification_status": "verified",
+            "validation_status": "not-run",
+            "static_score": "18/20",
+            "review_evidence_path": "registry/verification/local-skills/repository-delivery-assessor.yaml",
+            "source_class": "local-provenance",
+            "path": "cloud-devops/ci-cd",
+            "capability_example": "Audit repository and portfolio delivery by user-facing acceptance, not issue count.",
+            "unchanged_use_approved": false,
+            "restriction": "Reference-only until user/host authority and outcome checks; historical source rights unresolved",
+            "review_evidence_scope": "Historical source snapshot; consult current companion and do not transfer the score or status to the current revision."
+          }
         },
         {
           "id": "local-skills/ci-guard",
@@ -2176,16 +2215,29 @@
         },
         {
           "id": "local-skills/privilege-exposure-mapper",
-          "verification_status": "verified",
+          "verification_status": "needs-re-review",
           "validation_status": "not-run",
-          "static_score": "18/20",
+          "static_score": null,
           "review_evidence_path": "registry/verification/local-skills/privilege-exposure-mapper.yaml",
           "source_class": "local-provenance",
           "path": "security/identity-access",
           "capability_example": "Effective principal-to-action privilege graph and safely proposed least-privilege deltas.",
           "unchanged_use_approved": false,
-          "restriction": "No external host behavior or permission to connect/mutate.",
-          "review_evidence_scope": "Historical source snapshot; consult current companion and do not transfer the score or status to the current revision."
+          "restriction": "Reference/discovery only; historical scores do not establish current-source qualification. Inspect current companion and package; no implied security, behavioral, production or unchanged-use approval.",
+          "review_evidence_scope": "Current source identity/status reconciliation only; original historical preview retained separately. No current qualification inferred.",
+          "historical_preview_record": {
+            "id": "local-skills/privilege-exposure-mapper",
+            "verification_status": "verified",
+            "validation_status": "not-run",
+            "static_score": "18/20",
+            "review_evidence_path": "registry/verification/local-skills/privilege-exposure-mapper.yaml",
+            "source_class": "local-provenance",
+            "path": "security/identity-access",
+            "capability_example": "Effective principal-to-action privilege graph and safely proposed least-privilege deltas.",
+            "unchanged_use_approved": false,
+            "restriction": "No external host behavior or permission to connect/mutate.",
+            "review_evidence_scope": "Historical source snapshot; consult current companion and do not transfer the score or status to the current revision."
+          }
         },
         {
           "id": "local-skills/agent-failure-boundary-analysis",
@@ -2380,16 +2432,29 @@
         },
         {
           "id": "local-skills/research-methods-appraiser",
-          "verification_status": "verified",
+          "verification_status": "needs-re-review",
           "validation_status": "not-run",
-          "static_score": "18/20",
+          "static_score": null,
           "review_evidence_path": "registry/verification/local-skills/research-methods-appraiser.yaml",
           "source_class": "local-provenance",
           "path": "research/literature-review",
           "capability_example": "Experimental-design and reproducibility ladder review of research claims.",
           "unchanged_use_approved": false,
-          "restriction": "Exact-package static-review only; legacy rights and host behavioral approval not established.",
-          "review_evidence_scope": "Historical source snapshot; consult current companion and do not transfer the score or status to the current revision."
+          "restriction": "Reference/discovery only; historical scores do not establish current-source qualification. Inspect current companion and package; no implied security, behavioral, production or unchanged-use approval.",
+          "review_evidence_scope": "Current source identity/status reconciliation only; original historical preview retained separately. No current qualification inferred.",
+          "historical_preview_record": {
+            "id": "local-skills/research-methods-appraiser",
+            "verification_status": "verified",
+            "validation_status": "not-run",
+            "static_score": "18/20",
+            "review_evidence_path": "registry/verification/local-skills/research-methods-appraiser.yaml",
+            "source_class": "local-provenance",
+            "path": "research/literature-review",
+            "capability_example": "Experimental-design and reproducibility ladder review of research claims.",
+            "unchanged_use_approved": false,
+            "restriction": "Exact-package static-review only; legacy rights and host behavioral approval not established.",
+            "review_evidence_scope": "Historical source snapshot; consult current companion and do not transfer the score or status to the current revision."
+          }
         },
         {
           "id": "local-skills/technology-change-intelligence",
@@ -3549,15 +3614,28 @@
         },
         {
           "id": "local-skills/narrative-scene-gap-audit",
-          "verification_status": "verified",
+          "verification_status": "needs-re-review",
           "validation_status": "not-run",
-          "static_score": "18/20",
+          "static_score": null,
           "review_evidence_path": "registry/verification/local-skills/narrative-scene-gap-audit.yaml",
           "source_class": "first-party-authored",
           "path": "game-design/narrative-design",
           "capability_example": "Audit linear game story beat causality, not interactive branching behavior",
           "unchanged_use_approved": false,
-          "review_evidence_scope": "Historical source snapshot; consult current companion and do not transfer the score or status to the current revision."
+          "review_evidence_scope": "Current source identity/status reconciliation only; original historical preview retained separately. No current qualification inferred.",
+          "restriction": "Reference/discovery only; historical scores do not establish current-source qualification. Inspect current companion and package; no implied security, behavioral, production or unchanged-use approval.",
+          "historical_preview_record": {
+            "id": "local-skills/narrative-scene-gap-audit",
+            "verification_status": "verified",
+            "validation_status": "not-run",
+            "static_score": "18/20",
+            "review_evidence_path": "registry/verification/local-skills/narrative-scene-gap-audit.yaml",
+            "source_class": "first-party-authored",
+            "path": "game-design/narrative-design",
+            "capability_example": "Audit linear game story beat causality, not interactive branching behavior",
+            "unchanged_use_approved": false,
+            "review_evidence_scope": "Historical source snapshot; consult current companion and do not transfer the score or status to the current revision."
+          }
         },
         {
           "id": "local-skills/character-motivation-interview",
@@ -3669,15 +3747,28 @@
         },
         {
           "id": "local-skills/narrative-scene-gap-audit",
-          "verification_status": "verified",
+          "verification_status": "needs-re-review",
           "validation_status": "not-run",
-          "static_score": "18/20",
+          "static_score": null,
           "review_evidence_path": "registry/verification/local-skills/narrative-scene-gap-audit.yaml",
           "source_class": "first-party-authored",
           "path": "fiction-narrative-worldbuilding/plotting",
           "capability_example": "Audit a story scene sequence for missing causal steps, setup and payoff",
           "unchanged_use_approved": false,
-          "review_evidence_scope": "Historical source snapshot; consult current companion and do not transfer the score or status to the current revision."
+          "review_evidence_scope": "Current source identity/status reconciliation only; original historical preview retained separately. No current qualification inferred.",
+          "restriction": "Reference/discovery only; historical scores do not establish current-source qualification. Inspect current companion and package; no implied security, behavioral, production or unchanged-use approval.",
+          "historical_preview_record": {
+            "id": "local-skills/narrative-scene-gap-audit",
+            "verification_status": "verified",
+            "validation_status": "not-run",
+            "static_score": "18/20",
+            "review_evidence_path": "registry/verification/local-skills/narrative-scene-gap-audit.yaml",
+            "source_class": "first-party-authored",
+            "path": "fiction-narrative-worldbuilding/plotting",
+            "capability_example": "Audit a story scene sequence for missing causal steps, setup and payoff",
+            "unchanged_use_approved": false,
+            "review_evidence_scope": "Historical source snapshot; consult current companion and do not transfer the score or status to the current revision."
+          }
         },
         {
           "id": "local-skills/character-motivation-interview",
@@ -4063,14 +4154,27 @@
         },
         {
           "id": "local-skills/file-lifecycle-curator",
-          "verification_status": "verified",
+          "verification_status": "needs-re-review",
           "validation_status": "not-run",
-          "static_score": "18/20",
+          "static_score": null,
           "review_evidence_path": "registry/verification/local-skills/file-lifecycle-curator.yaml",
           "source_class": "first-party-authored",
           "path": "technical-writing/documentation-ia",
           "capability_example": "Organize a file library into a documented taxonomy with metadata cards, keyword tags and reversible proposals",
-          "review_evidence_scope": "Historical source snapshot; consult current companion and do not transfer the score or status to the current revision."
+          "review_evidence_scope": "Current source identity/status reconciliation only; original historical preview retained separately. No current qualification inferred.",
+          "unchanged_use_approved": false,
+          "restriction": "Reference/discovery only; historical scores do not establish current-source qualification. Inspect current companion and package; no implied security, behavioral, production or unchanged-use approval.",
+          "historical_preview_record": {
+            "id": "local-skills/file-lifecycle-curator",
+            "verification_status": "verified",
+            "validation_status": "not-run",
+            "static_score": "18/20",
+            "review_evidence_path": "registry/verification/local-skills/file-lifecycle-curator.yaml",
+            "source_class": "first-party-authored",
+            "path": "technical-writing/documentation-ia",
+            "capability_example": "Organize a file library into a documented taxonomy with metadata cards, keyword tags and reversible proposals",
+            "review_evidence_scope": "Historical source snapshot; consult current companion and do not transfer the score or status to the current revision."
+          }
         }
       ],
       "name_only_preview": [
@@ -4339,15 +4443,28 @@
         },
         {
           "id": "local-skills/narrative-scene-gap-audit",
-          "verification_status": "verified",
+          "verification_status": "needs-re-review",
           "validation_status": "not-run",
-          "static_score": "18/20",
+          "static_score": null,
           "review_evidence_path": "registry/verification/local-skills/narrative-scene-gap-audit.yaml",
           "source_class": "first-party-authored",
           "path": "video-film/screenwriting",
           "capability_example": "Audit screenwriting scene causality, continuity and setup/payoff",
           "unchanged_use_approved": false,
-          "review_evidence_scope": "Historical source snapshot; consult current companion and do not transfer the score or status to the current revision."
+          "review_evidence_scope": "Current source identity/status reconciliation only; original historical preview retained separately. No current qualification inferred.",
+          "restriction": "Reference/discovery only; historical scores do not establish current-source qualification. Inspect current companion and package; no implied security, behavioral, production or unchanged-use approval.",
+          "historical_preview_record": {
+            "id": "local-skills/narrative-scene-gap-audit",
+            "verification_status": "verified",
+            "validation_status": "not-run",
+            "static_score": "18/20",
+            "review_evidence_path": "registry/verification/local-skills/narrative-scene-gap-audit.yaml",
+            "source_class": "first-party-authored",
+            "path": "video-film/screenwriting",
+            "capability_example": "Audit screenwriting scene causality, continuity and setup/payoff",
+            "unchanged_use_approved": false,
+            "review_evidence_scope": "Historical source snapshot; consult current companion and do not transfer the score or status to the current revision."
+          }
         },
         {
           "id": "local-skills/character-motivation-interview",
@@ -4427,16 +4544,29 @@
         },
         {
           "id": "local-skills/personal-operations-control-board",
-          "verification_status": "verified",
+          "verification_status": "needs-re-review",
           "validation_status": "not-run",
-          "static_score": "17/20",
+          "static_score": null,
           "review_evidence_path": "registry/verification/local-skills/personal-operations-control-board.yaml",
           "source_class": "local-provenance",
           "path": "communication/organizational-communication",
           "capability_example": "Create a scope-bound daily and inbox action board with explicit write approval.",
           "unchanged_use_approved": false,
-          "restriction": "Reference-only until user/host authority and outcome checks; historical source rights unresolved",
-          "review_evidence_scope": "Historical source snapshot; consult current companion and do not transfer the score or status to the current revision."
+          "restriction": "Reference/discovery only; historical scores do not establish current-source qualification. Inspect current companion and package; no implied security, behavioral, production or unchanged-use approval.",
+          "review_evidence_scope": "Current source identity/status reconciliation only; original historical preview retained separately. No current qualification inferred.",
+          "historical_preview_record": {
+            "id": "local-skills/personal-operations-control-board",
+            "verification_status": "verified",
+            "validation_status": "not-run",
+            "static_score": "17/20",
+            "review_evidence_path": "registry/verification/local-skills/personal-operations-control-board.yaml",
+            "source_class": "local-provenance",
+            "path": "communication/organizational-communication",
+            "capability_example": "Create a scope-bound daily and inbox action board with explicit write approval.",
+            "unchanged_use_approved": false,
+            "restriction": "Reference-only until user/host authority and outcome checks; historical source rights unresolved",
+            "review_evidence_scope": "Historical source snapshot; consult current companion and do not transfer the score or status to the current revision."
+          }
         },
         {
           "id": "local-skills/work-period-evidence-reporter",
@@ -4652,16 +4782,29 @@
         },
         {
           "id": "local-skills/personal-operations-control-board",
-          "verification_status": "verified",
+          "verification_status": "needs-re-review",
           "validation_status": "not-run",
-          "static_score": "17/20",
+          "static_score": null,
           "review_evidence_path": "registry/verification/local-skills/personal-operations-control-board.yaml",
           "source_class": "local-provenance",
           "path": "time-productivity/task-systems",
           "capability_example": "Create a scope-bound daily and inbox action board with explicit write approval.",
           "unchanged_use_approved": false,
-          "restriction": "Reference-only until user/host authority and outcome checks; historical source rights unresolved",
-          "review_evidence_scope": "Historical source snapshot; consult current companion and do not transfer the score or status to the current revision."
+          "restriction": "Reference/discovery only; historical scores do not establish current-source qualification. Inspect current companion and package; no implied security, behavioral, production or unchanged-use approval.",
+          "review_evidence_scope": "Current source identity/status reconciliation only; original historical preview retained separately. No current qualification inferred.",
+          "historical_preview_record": {
+            "id": "local-skills/personal-operations-control-board",
+            "verification_status": "verified",
+            "validation_status": "not-run",
+            "static_score": "17/20",
+            "review_evidence_path": "registry/verification/local-skills/personal-operations-control-board.yaml",
+            "source_class": "local-provenance",
+            "path": "time-productivity/task-systems",
+            "capability_example": "Create a scope-bound daily and inbox action board with explicit write approval.",
+            "unchanged_use_approved": false,
+            "restriction": "Reference-only until user/host authority and outcome checks; historical source rights unresolved",
+            "review_evidence_scope": "Historical source snapshot; consult current companion and do not transfer the score or status to the current revision."
+          }
         },
         {
           "id": "local-skills/work-period-evidence-reporter",
@@ -4678,14 +4821,27 @@
         },
         {
           "id": "local-skills/learning-evidence-progression",
-          "verification_status": "verified",
+          "verification_status": "needs-re-review",
           "validation_status": "not-run",
-          "static_score": "18/20",
+          "static_score": null,
           "review_evidence_path": "registry/verification/local-skills/learning-evidence-progression.yaml",
           "source_class": "local-provenance",
           "path": "time-productivity/personal-planning",
           "capability_example": "Plan weekly learning workload with demonstrable checkpoints and recovery",
-          "review_evidence_scope": "Historical source snapshot; consult current companion and do not transfer the score or status to the current revision."
+          "review_evidence_scope": "Current source identity/status reconciliation only; original historical preview retained separately. No current qualification inferred.",
+          "unchanged_use_approved": false,
+          "restriction": "Reference/discovery only; historical scores do not establish current-source qualification. Inspect current companion and package; no implied security, behavioral, production or unchanged-use approval.",
+          "historical_preview_record": {
+            "id": "local-skills/learning-evidence-progression",
+            "verification_status": "verified",
+            "validation_status": "not-run",
+            "static_score": "18/20",
+            "review_evidence_path": "registry/verification/local-skills/learning-evidence-progression.yaml",
+            "source_class": "local-provenance",
+            "path": "time-productivity/personal-planning",
+            "capability_example": "Plan weekly learning workload with demonstrable checkpoints and recovery",
+            "review_evidence_scope": "Historical source snapshot; consult current companion and do not transfer the score or status to the current revision."
+          }
         }
       ],
       "name_only_preview": [
@@ -4746,58 +4902,123 @@
         },
         {
           "id": "local-skills/file-lifecycle-curator",
-          "verification_status": "verified",
+          "verification_status": "needs-re-review",
           "validation_status": "not-run",
-          "static_score": "18/20",
+          "static_score": null,
           "review_evidence_path": "registry/verification/local-skills/file-lifecycle-curator.yaml",
           "source_class": "first-party-authored",
           "path": "memory-context/retrieval",
           "capability_example": "Retrieve authorized documents using source-grounded metadata, normalized keyword tags and freshness-aware file indexes",
-          "review_evidence_scope": "Historical source snapshot; consult current companion and do not transfer the score or status to the current revision."
+          "review_evidence_scope": "Current source identity/status reconciliation only; original historical preview retained separately. No current qualification inferred.",
+          "unchanged_use_approved": false,
+          "restriction": "Reference/discovery only; historical scores do not establish current-source qualification. Inspect current companion and package; no implied security, behavioral, production or unchanged-use approval.",
+          "historical_preview_record": {
+            "id": "local-skills/file-lifecycle-curator",
+            "verification_status": "verified",
+            "validation_status": "not-run",
+            "static_score": "18/20",
+            "review_evidence_path": "registry/verification/local-skills/file-lifecycle-curator.yaml",
+            "source_class": "first-party-authored",
+            "path": "memory-context/retrieval",
+            "capability_example": "Retrieve authorized documents using source-grounded metadata, normalized keyword tags and freshness-aware file indexes",
+            "review_evidence_scope": "Historical source snapshot; consult current companion and do not transfer the score or status to the current revision."
+          }
         },
         {
           "id": "local-skills/file-lifecycle-curator",
-          "verification_status": "verified",
+          "verification_status": "needs-re-review",
           "validation_status": "not-run",
-          "static_score": "18/20",
+          "static_score": null,
           "review_evidence_path": "registry/verification/local-skills/file-lifecycle-curator.yaml",
           "source_class": "first-party-authored",
           "path": "memory-context/summarization",
           "capability_example": "Summarize authorized file contents with extraction coverage, source locators and explicit uncertainty",
-          "review_evidence_scope": "Historical source snapshot; consult current companion and do not transfer the score or status to the current revision."
+          "review_evidence_scope": "Current source identity/status reconciliation only; original historical preview retained separately. No current qualification inferred.",
+          "unchanged_use_approved": false,
+          "restriction": "Reference/discovery only; historical scores do not establish current-source qualification. Inspect current companion and package; no implied security, behavioral, production or unchanged-use approval.",
+          "historical_preview_record": {
+            "id": "local-skills/file-lifecycle-curator",
+            "verification_status": "verified",
+            "validation_status": "not-run",
+            "static_score": "18/20",
+            "review_evidence_path": "registry/verification/local-skills/file-lifecycle-curator.yaml",
+            "source_class": "first-party-authored",
+            "path": "memory-context/summarization",
+            "capability_example": "Summarize authorized file contents with extraction coverage, source locators and explicit uncertainty",
+            "review_evidence_scope": "Historical source snapshot; consult current companion and do not transfer the score or status to the current revision."
+          }
         },
         {
           "id": "local-skills/federated-source-catalog",
-          "verification_status": "verified",
+          "verification_status": "needs-re-review",
           "validation_status": "not-run",
-          "static_score": "18/20",
+          "static_score": null,
           "review_evidence_path": "registry/verification/local-skills/federated-source-catalog.yaml",
           "source_class": "first-party-authored",
           "path": "memory-context/retrieval",
           "capability_example": "Locate and cite currently accessible files and records across authorized connector scopes with transparent source coverage",
-          "review_evidence_scope": "Historical source snapshot; consult current companion and do not transfer the score or status to the current revision."
+          "review_evidence_scope": "Current source identity/status reconciliation only; original historical preview retained separately. No current qualification inferred.",
+          "unchanged_use_approved": false,
+          "restriction": "Reference/discovery only; historical scores do not establish current-source qualification. Inspect current companion and package; no implied security, behavioral, production or unchanged-use approval.",
+          "historical_preview_record": {
+            "id": "local-skills/federated-source-catalog",
+            "verification_status": "verified",
+            "validation_status": "not-run",
+            "static_score": "18/20",
+            "review_evidence_path": "registry/verification/local-skills/federated-source-catalog.yaml",
+            "source_class": "first-party-authored",
+            "path": "memory-context/retrieval",
+            "capability_example": "Locate and cite currently accessible files and records across authorized connector scopes with transparent source coverage",
+            "review_evidence_scope": "Historical source snapshot; consult current companion and do not transfer the score or status to the current revision."
+          }
         },
         {
           "id": "local-skills/federated-source-catalog",
-          "verification_status": "verified",
+          "verification_status": "needs-re-review",
           "validation_status": "not-run",
-          "static_score": "18/20",
+          "static_score": null,
           "review_evidence_path": "registry/verification/local-skills/federated-source-catalog.yaml",
           "source_class": "first-party-authored",
           "path": "memory-context/provenance",
           "capability_example": "Reconcile source-native file IDs, snapshots, permissions and cross-source relationships without false identity merges",
-          "review_evidence_scope": "Historical source snapshot; consult current companion and do not transfer the score or status to the current revision."
+          "review_evidence_scope": "Current source identity/status reconciliation only; original historical preview retained separately. No current qualification inferred.",
+          "unchanged_use_approved": false,
+          "restriction": "Reference/discovery only; historical scores do not establish current-source qualification. Inspect current companion and package; no implied security, behavioral, production or unchanged-use approval.",
+          "historical_preview_record": {
+            "id": "local-skills/federated-source-catalog",
+            "verification_status": "verified",
+            "validation_status": "not-run",
+            "static_score": "18/20",
+            "review_evidence_path": "registry/verification/local-skills/federated-source-catalog.yaml",
+            "source_class": "first-party-authored",
+            "path": "memory-context/provenance",
+            "capability_example": "Reconcile source-native file IDs, snapshots, permissions and cross-source relationships without false identity merges",
+            "review_evidence_scope": "Historical source snapshot; consult current companion and do not transfer the score or status to the current revision."
+          }
         },
         {
           "id": "local-skills/reference-integrity-auditor",
-          "verification_status": "verified",
+          "verification_status": "needs-re-review",
           "validation_status": "not-run",
-          "static_score": "18/20",
+          "static_score": null,
           "review_evidence_path": "registry/verification/local-skills/reference-integrity-auditor.yaml",
           "source_class": "first-party-authored",
           "path": "memory-context/provenance",
           "capability_example": "Audit revision-bound citation and relationship links across authorized sources without hidden-target disclosure",
-          "review_evidence_scope": "Historical source snapshot; consult current companion and do not transfer the score or status to the current revision."
+          "review_evidence_scope": "Current source identity/status reconciliation only; original historical preview retained separately. No current qualification inferred.",
+          "unchanged_use_approved": false,
+          "restriction": "Reference/discovery only; historical scores do not establish current-source qualification. Inspect current companion and package; no implied security, behavioral, production or unchanged-use approval.",
+          "historical_preview_record": {
+            "id": "local-skills/reference-integrity-auditor",
+            "verification_status": "verified",
+            "validation_status": "not-run",
+            "static_score": "18/20",
+            "review_evidence_path": "registry/verification/local-skills/reference-integrity-auditor.yaml",
+            "source_class": "first-party-authored",
+            "path": "memory-context/provenance",
+            "capability_example": "Audit revision-bound citation and relationship links across authorized sources without hidden-target disclosure",
+            "review_evidence_scope": "Historical source snapshot; consult current companion and do not transfer the score or status to the current revision."
+          }
         },
         {
           "id": "anthropic-knowledge-work-plugins/source-management",
@@ -4952,15 +5173,28 @@
       "evidence_preview": [
         {
           "id": "local-skills/healthcare-contract-forensics",
-          "verification_status": "verified",
+          "verification_status": "needs-re-review",
           "validation_status": "not-run",
-          "static_score": "19/20",
+          "static_score": null,
           "review_evidence_path": "registry/verification/local-skills/healthcare-contract-forensics.yaml",
           "source_class": "first-party-authored",
           "path": "business/risk",
           "capability_example": "Identify healthcare/PBM contractual cost and governance risks",
           "unchanged_use_approved": false,
-          "review_evidence_scope": "Historical source snapshot; consult current companion and do not transfer the score or status to the current revision."
+          "review_evidence_scope": "Current source identity/status reconciliation only; original historical preview retained separately. No current qualification inferred.",
+          "restriction": "Reference/discovery only; historical scores do not establish current-source qualification. Inspect current companion and package; no implied security, behavioral, production or unchanged-use approval.",
+          "historical_preview_record": {
+            "id": "local-skills/healthcare-contract-forensics",
+            "verification_status": "verified",
+            "validation_status": "not-run",
+            "static_score": "19/20",
+            "review_evidence_path": "registry/verification/local-skills/healthcare-contract-forensics.yaml",
+            "source_class": "first-party-authored",
+            "path": "business/risk",
+            "capability_example": "Identify healthcare/PBM contractual cost and governance risks",
+            "unchanged_use_approved": false,
+            "review_evidence_scope": "Historical source snapshot; consult current companion and do not transfer the score or status to the current revision."
+          }
         },
         {
           "id": "local-skills/decision-record-steward",
@@ -5196,27 +5430,53 @@
       "evidence_preview": [
         {
           "id": "local-skills/professional-market-evidence-scout",
-          "verification_status": "verified",
+          "verification_status": "needs-re-review",
           "validation_status": "not-run",
-          "static_score": "17/20",
+          "static_score": null,
           "review_evidence_path": "registry/verification/local-skills/professional-market-evidence-scout.yaml",
           "source_class": "local-provenance",
           "path": "career/job-search",
           "capability_example": "Deduplicate dated role evidence and assess market fit with explicit compensation units.",
           "unchanged_use_approved": false,
-          "restriction": "Reference-only until user/host authority and outcome checks; historical source rights unresolved",
-          "review_evidence_scope": "Historical source snapshot; consult current companion and do not transfer the score or status to the current revision."
+          "restriction": "Reference/discovery only; historical scores do not establish current-source qualification. Inspect current companion and package; no implied security, behavioral, production or unchanged-use approval.",
+          "review_evidence_scope": "Current source identity/status reconciliation only; original historical preview retained separately. No current qualification inferred.",
+          "historical_preview_record": {
+            "id": "local-skills/professional-market-evidence-scout",
+            "verification_status": "verified",
+            "validation_status": "not-run",
+            "static_score": "17/20",
+            "review_evidence_path": "registry/verification/local-skills/professional-market-evidence-scout.yaml",
+            "source_class": "local-provenance",
+            "path": "career/job-search",
+            "capability_example": "Deduplicate dated role evidence and assess market fit with explicit compensation units.",
+            "unchanged_use_approved": false,
+            "restriction": "Reference-only until user/host authority and outcome checks; historical source rights unresolved",
+            "review_evidence_scope": "Historical source snapshot; consult current companion and do not transfer the score or status to the current revision."
+          }
         },
         {
           "id": "local-skills/learning-evidence-progression",
-          "verification_status": "verified",
+          "verification_status": "needs-re-review",
           "validation_status": "not-run",
-          "static_score": "18/20",
+          "static_score": null,
           "review_evidence_path": "registry/verification/local-skills/learning-evidence-progression.yaml",
           "source_class": "local-provenance",
           "path": "career/professional-development",
           "capability_example": "Plan professional skill acquisition using source-checked lessons and applied checkpoints",
-          "review_evidence_scope": "Historical source snapshot; consult current companion and do not transfer the score or status to the current revision."
+          "review_evidence_scope": "Current source identity/status reconciliation only; original historical preview retained separately. No current qualification inferred.",
+          "unchanged_use_approved": false,
+          "restriction": "Reference/discovery only; historical scores do not establish current-source qualification. Inspect current companion and package; no implied security, behavioral, production or unchanged-use approval.",
+          "historical_preview_record": {
+            "id": "local-skills/learning-evidence-progression",
+            "verification_status": "verified",
+            "validation_status": "not-run",
+            "static_score": "18/20",
+            "review_evidence_path": "registry/verification/local-skills/learning-evidence-progression.yaml",
+            "source_class": "local-provenance",
+            "path": "career/professional-development",
+            "capability_example": "Plan professional skill acquisition using source-checked lessons and applied checkpoints",
+            "review_evidence_scope": "Historical source snapshot; consult current companion and do not transfer the score or status to the current revision."
+          }
         }
       ],
       "name_only_preview": [],
@@ -5289,16 +5549,29 @@
         },
         {
           "id": "local-skills/learning-evidence-progression",
-          "verification_status": "verified",
+          "verification_status": "needs-re-review",
           "validation_status": "not-run",
-          "static_score": "18/20",
+          "static_score": null,
           "review_evidence_path": "registry/verification/local-skills/learning-evidence-progression.yaml",
           "source_class": "local-provenance",
           "path": "education/curriculum",
           "capability_example": "Decompose prerequisites into externally observable learning evidence and adaptation rules.",
           "unchanged_use_approved": false,
-          "restriction": "Reference-only until user/host authority and outcome checks; historical source rights unresolved",
-          "review_evidence_scope": "Historical source snapshot; consult current companion and do not transfer the score or status to the current revision."
+          "restriction": "Reference/discovery only; historical scores do not establish current-source qualification. Inspect current companion and package; no implied security, behavioral, production or unchanged-use approval.",
+          "review_evidence_scope": "Current source identity/status reconciliation only; original historical preview retained separately. No current qualification inferred.",
+          "historical_preview_record": {
+            "id": "local-skills/learning-evidence-progression",
+            "verification_status": "verified",
+            "validation_status": "not-run",
+            "static_score": "18/20",
+            "review_evidence_path": "registry/verification/local-skills/learning-evidence-progression.yaml",
+            "source_class": "local-provenance",
+            "path": "education/curriculum",
+            "capability_example": "Decompose prerequisites into externally observable learning evidence and adaptation rules.",
+            "unchanged_use_approved": false,
+            "restriction": "Reference-only until user/host authority and outcome checks; historical source rights unresolved",
+            "review_evidence_scope": "Historical source snapshot; consult current companion and do not transfer the score or status to the current revision."
+          }
         },
         {
           "id": "mattpocock-skills/teach",
@@ -5433,15 +5706,28 @@
         },
         {
           "id": "local-skills/healthcare-contract-forensics",
-          "verification_status": "verified",
+          "verification_status": "needs-re-review",
           "validation_status": "not-run",
-          "static_score": "19/20",
+          "static_score": null,
           "review_evidence_path": "registry/verification/local-skills/healthcare-contract-forensics.yaml",
           "source_class": "first-party-authored",
           "path": "law/contracts",
           "capability_example": "Examine evidence-backed healthcare/PBM contract clauses, rebates and audit rights",
           "unchanged_use_approved": false,
-          "review_evidence_scope": "Historical source snapshot; consult current companion and do not transfer the score or status to the current revision."
+          "review_evidence_scope": "Current source identity/status reconciliation only; original historical preview retained separately. No current qualification inferred.",
+          "restriction": "Reference/discovery only; historical scores do not establish current-source qualification. Inspect current companion and package; no implied security, behavioral, production or unchanged-use approval.",
+          "historical_preview_record": {
+            "id": "local-skills/healthcare-contract-forensics",
+            "verification_status": "verified",
+            "validation_status": "not-run",
+            "static_score": "19/20",
+            "review_evidence_path": "registry/verification/local-skills/healthcare-contract-forensics.yaml",
+            "source_class": "first-party-authored",
+            "path": "law/contracts",
+            "capability_example": "Examine evidence-backed healthcare/PBM contract clauses, rebates and audit rights",
+            "unchanged_use_approved": false,
+            "review_evidence_scope": "Historical source snapshot; consult current companion and do not transfer the score or status to the current revision."
+          }
         }
       ],
       "name_only_preview": [
@@ -5474,15 +5760,28 @@
       "evidence_preview": [
         {
           "id": "local-skills/healthcare-contract-forensics",
-          "verification_status": "verified",
+          "verification_status": "needs-re-review",
           "validation_status": "not-run",
-          "static_score": "19/20",
+          "static_score": null,
           "review_evidence_path": "registry/verification/local-skills/healthcare-contract-forensics.yaml",
           "source_class": "first-party-authored",
           "path": "finance/reporting",
           "capability_example": "Reconcile healthcare/PBM contract financial amounts to approved source rows",
           "unchanged_use_approved": false,
-          "review_evidence_scope": "Historical source snapshot; consult current companion and do not transfer the score or status to the current revision."
+          "review_evidence_scope": "Current source identity/status reconciliation only; original historical preview retained separately. No current qualification inferred.",
+          "restriction": "Reference/discovery only; historical scores do not establish current-source qualification. Inspect current companion and package; no implied security, behavioral, production or unchanged-use approval.",
+          "historical_preview_record": {
+            "id": "local-skills/healthcare-contract-forensics",
+            "verification_status": "verified",
+            "validation_status": "not-run",
+            "static_score": "19/20",
+            "review_evidence_path": "registry/verification/local-skills/healthcare-contract-forensics.yaml",
+            "source_class": "first-party-authored",
+            "path": "finance/reporting",
+            "capability_example": "Reconcile healthcare/PBM contract financial amounts to approved source rows",
+            "unchanged_use_approved": false,
+            "review_evidence_scope": "Historical source snapshot; consult current companion and do not transfer the score or status to the current revision."
+          }
         },
         {
           "id": "local-skills/statement-variance-reviewer",
@@ -34585,11 +34884,11 @@
       "id": "local-skills/federated-source-catalog",
       "source_id": "local-skills",
       "skill_name": "federated-source-catalog",
-      "content_blob_sha": "5f4859515de5d073a939d439f1d75e1084d4404e",
-      "complete_package_tree_sha": "b9add6ba4162fb1ad190dca20aa3fdee67d3e1c1",
-      "verification_status": "verified",
+      "content_blob_sha": "86b97ccdf0db845e5061af5f00470ac44cf9435b",
+      "complete_package_tree_sha": "4261d94972dfd1b2206b65081361f2f2c6917923",
+      "verification_status": "needs-re-review",
       "validation_status": "not-run",
-      "static_score": "18/20",
+      "static_score": null,
       "capability_paths": [
         "memory-context/retrieval",
         "memory-context/provenance",
@@ -34604,27 +34903,57 @@
       "authority_tags": [
         "read-only"
       ],
-      "link_basis": "2026-11-18 v1.1 exact complete-package static review includes optional source identity + authorization-preserving federated handoff; behavior not run.",
-      "restriction": "No live connector/host behavioral acceptance, shared index ACL enforcement or file mutation; cross-source handoff specified but host execution NOT RUN.",
+      "link_basis": "Existing indexed capability paths; current identity and status reconciled against exact verification companion. Historical mapping evidence retained separately.",
+      "restriction": "Reference/discovery only; historical scores do not establish current-source qualification. Inspect current companion and package; no implied security, behavioral, production or unchanged-use approval.",
       "unchanged_use_approved": false,
-      "route_evidence_freshness": "HISTORICAL_SOURCE_MAPPING_CURRENT_REVISION_NOT_REQUALIFIED",
-      "current_source_identity": {
-        "skill_blob_sha": "86b97ccdf0db845e5061af5f00470ac44cf9435b",
-        "package_tree_sha": "4261d94972dfd1b2206b65081361f2f2c6917923",
-        "verification_status": "needs-re-review",
+      "route_evidence_freshness": "CURRENT_SOURCE_IDENTITY_RECONCILED_NOT_REQUALIFIED",
+      "source_snapshot_revision": "d8f4c1477b5151c787e59cae1db0061c4f33af14",
+      "verification_companion_blob_sha": "c8b0fdc3e6ac08a9b05f225fc27734d70cac9bbe",
+      "historical_source_record": {
+        "id": "local-skills/federated-source-catalog",
+        "source_id": "local-skills",
+        "skill_name": "federated-source-catalog",
+        "content_blob_sha": "5f4859515de5d073a939d439f1d75e1084d4404e",
+        "complete_package_tree_sha": "b9add6ba4162fb1ad190dca20aa3fdee67d3e1c1",
+        "verification_status": "verified",
         "validation_status": "not-run",
-        "verification_path": "registry/verification/local-skills/federated-source-catalog.yaml"
+        "static_score": "18/20",
+        "capability_paths": [
+          "memory-context/retrieval",
+          "memory-context/provenance",
+          "technical-writing/documentation-ia"
+        ],
+        "evidence_path": "registry/verification/local-skills/federated-source-catalog.yaml",
+        "skill_path": "skills/authored/federated-source-catalog/SKILL.md",
+        "provenance_path": "registry/skills/local-skills/federated-source-catalog.yaml",
+        "source_license": "Original six-file MIT package",
+        "source_role": "first-party",
+        "source_class": "first-party-authored",
+        "authority_tags": [
+          "read-only"
+        ],
+        "link_basis": "2026-11-18 v1.1 exact complete-package static review includes optional source identity + authorization-preserving federated handoff; behavior not run.",
+        "restriction": "No live connector/host behavioral acceptance, shared index ACL enforcement or file mutation; cross-source handoff specified but host execution NOT RUN.",
+        "unchanged_use_approved": false,
+        "route_evidence_freshness": "HISTORICAL_SOURCE_MAPPING_CURRENT_REVISION_NOT_REQUALIFIED",
+        "current_source_identity": {
+          "skill_blob_sha": "86b97ccdf0db845e5061af5f00470ac44cf9435b",
+          "package_tree_sha": "4261d94972dfd1b2206b65081361f2f2c6917923",
+          "verification_status": "needs-re-review",
+          "validation_status": "not-run",
+          "verification_path": "registry/verification/local-skills/federated-source-catalog.yaml"
+        }
       }
     },
     {
       "id": "local-skills/file-lifecycle-curator",
       "source_id": "local-skills",
       "skill_name": "file-lifecycle-curator",
-      "content_blob_sha": "4d9387a3698252c7f92c0a4cbed415f789155c79",
-      "complete_package_tree_sha": "31f63a762ead720db8c390017c235e6602f3ffd8",
-      "verification_status": "verified",
+      "content_blob_sha": "5a8dd109c88b118e6ccb6371901ba0b316de58fd",
+      "complete_package_tree_sha": "87a8db631fd2a9b84a92e5a886d983d3c1437e18",
+      "verification_status": "needs-re-review",
       "validation_status": "not-run",
-      "static_score": "18/20",
+      "static_score": null,
       "capability_paths": [
         "memory-context/retrieval",
         "memory-context/summarization",
@@ -34639,27 +34968,57 @@
       "authority_tags": [
         "read-only"
       ],
-      "link_basis": "2026-11-18 v1.1 exact complete-package static review includes optional source identity + authorization-preserving federated handoff; behavior not run.",
-      "restriction": "No live connector/host behavioral acceptance, shared index ACL enforcement or file mutation; cross-source handoff specified but host execution NOT RUN.",
+      "link_basis": "Existing indexed capability paths; current identity and status reconciled against exact verification companion. Historical mapping evidence retained separately.",
+      "restriction": "Reference/discovery only; historical scores do not establish current-source qualification. Inspect current companion and package; no implied security, behavioral, production or unchanged-use approval.",
       "unchanged_use_approved": false,
-      "route_evidence_freshness": "HISTORICAL_SOURCE_MAPPING_CURRENT_REVISION_NOT_REQUALIFIED",
-      "current_source_identity": {
-        "skill_blob_sha": "5a8dd109c88b118e6ccb6371901ba0b316de58fd",
-        "package_tree_sha": "87a8db631fd2a9b84a92e5a886d983d3c1437e18",
-        "verification_status": "needs-re-review",
+      "route_evidence_freshness": "CURRENT_SOURCE_IDENTITY_RECONCILED_NOT_REQUALIFIED",
+      "source_snapshot_revision": "d8f4c1477b5151c787e59cae1db0061c4f33af14",
+      "verification_companion_blob_sha": "28e52348930aff59f0643738c1e9654fa32800f9",
+      "historical_source_record": {
+        "id": "local-skills/file-lifecycle-curator",
+        "source_id": "local-skills",
+        "skill_name": "file-lifecycle-curator",
+        "content_blob_sha": "4d9387a3698252c7f92c0a4cbed415f789155c79",
+        "complete_package_tree_sha": "31f63a762ead720db8c390017c235e6602f3ffd8",
+        "verification_status": "verified",
         "validation_status": "not-run",
-        "verification_path": "registry/verification/local-skills/file-lifecycle-curator.yaml"
+        "static_score": "18/20",
+        "capability_paths": [
+          "memory-context/retrieval",
+          "memory-context/summarization",
+          "technical-writing/documentation-ia"
+        ],
+        "evidence_path": "registry/verification/local-skills/file-lifecycle-curator.yaml",
+        "skill_path": "skills/authored/file-lifecycle-curator/SKILL.md",
+        "provenance_path": "registry/skills/local-skills/file-lifecycle-curator.yaml",
+        "source_license": "Original five-file MIT package",
+        "source_role": "first-party",
+        "source_class": "first-party-authored",
+        "authority_tags": [
+          "read-only"
+        ],
+        "link_basis": "2026-11-18 v1.1 exact complete-package static review includes optional source identity + authorization-preserving federated handoff; behavior not run.",
+        "restriction": "No live connector/host behavioral acceptance, shared index ACL enforcement or file mutation; cross-source handoff specified but host execution NOT RUN.",
+        "unchanged_use_approved": false,
+        "route_evidence_freshness": "HISTORICAL_SOURCE_MAPPING_CURRENT_REVISION_NOT_REQUALIFIED",
+        "current_source_identity": {
+          "skill_blob_sha": "5a8dd109c88b118e6ccb6371901ba0b316de58fd",
+          "package_tree_sha": "87a8db631fd2a9b84a92e5a886d983d3c1437e18",
+          "verification_status": "needs-re-review",
+          "validation_status": "not-run",
+          "verification_path": "registry/verification/local-skills/file-lifecycle-curator.yaml"
+        }
       }
     },
     {
       "id": "local-skills/healthcare-contract-forensics",
       "source_id": "local-skills",
       "skill_name": "healthcare-contract-forensics",
-      "content_blob_sha": "5a304a552678ad88f4fa239abf28fe52b20bbab6",
-      "complete_package_tree_sha": "587d29e9a1275efcb8f20437bbc5479d36d1f5b3",
-      "verification_status": "verified",
+      "content_blob_sha": "6d8303ac175a5ca5bc76b895a22870f17a2a5872",
+      "complete_package_tree_sha": "1b21d3497b0048dd964bbb13b98402618eb534eb",
+      "verification_status": "needs-re-review",
       "validation_status": "not-run",
-      "static_score": "19/20",
+      "static_score": null,
       "capability_paths": [
         "law/contracts",
         "business/risk",
@@ -34674,27 +35033,57 @@
       "authority_tags": [
         "read-only"
       ],
-      "link_basis": "individual pinned exact-package first-party static review and bounded capability fit",
-      "restriction": "Discoverable reference; not behaviorally tested or approved for unchanged operation",
+      "link_basis": "Existing indexed capability paths; current identity and status reconciled against exact verification companion. Historical mapping evidence retained separately.",
+      "restriction": "Reference/discovery only; historical scores do not establish current-source qualification. Inspect current companion and package; no implied security, behavioral, production or unchanged-use approval.",
       "unchanged_use_approved": false,
-      "route_evidence_freshness": "HISTORICAL_SOURCE_MAPPING_CURRENT_REVISION_NOT_REQUALIFIED",
-      "current_source_identity": {
-        "skill_blob_sha": "6d8303ac175a5ca5bc76b895a22870f17a2a5872",
-        "package_tree_sha": "1b21d3497b0048dd964bbb13b98402618eb534eb",
-        "verification_status": "needs-re-review",
+      "route_evidence_freshness": "CURRENT_SOURCE_IDENTITY_RECONCILED_NOT_REQUALIFIED",
+      "source_snapshot_revision": "d8f4c1477b5151c787e59cae1db0061c4f33af14",
+      "verification_companion_blob_sha": "206645a0d3f88e1579e33848f55202d1edb43791",
+      "historical_source_record": {
+        "id": "local-skills/healthcare-contract-forensics",
+        "source_id": "local-skills",
+        "skill_name": "healthcare-contract-forensics",
+        "content_blob_sha": "5a304a552678ad88f4fa239abf28fe52b20bbab6",
+        "complete_package_tree_sha": "587d29e9a1275efcb8f20437bbc5479d36d1f5b3",
+        "verification_status": "verified",
         "validation_status": "not-run",
-        "verification_path": "registry/verification/local-skills/healthcare-contract-forensics.yaml"
+        "static_score": "19/20",
+        "capability_paths": [
+          "law/contracts",
+          "business/risk",
+          "finance/reporting"
+        ],
+        "evidence_path": "registry/verification/local-skills/healthcare-contract-forensics.yaml",
+        "skill_path": "skills/authored/healthcare-contract-forensics/SKILL.md",
+        "provenance_path": "registry/skills/local-skills/healthcare-contract-forensics.yaml",
+        "source_license": "MIT first-party original material",
+        "source_role": "first-party",
+        "source_class": "first-party-authored",
+        "authority_tags": [
+          "read-only"
+        ],
+        "link_basis": "individual pinned exact-package first-party static review and bounded capability fit",
+        "restriction": "Discoverable reference; not behaviorally tested or approved for unchanged operation",
+        "unchanged_use_approved": false,
+        "route_evidence_freshness": "HISTORICAL_SOURCE_MAPPING_CURRENT_REVISION_NOT_REQUALIFIED",
+        "current_source_identity": {
+          "skill_blob_sha": "6d8303ac175a5ca5bc76b895a22870f17a2a5872",
+          "package_tree_sha": "1b21d3497b0048dd964bbb13b98402618eb534eb",
+          "verification_status": "needs-re-review",
+          "validation_status": "not-run",
+          "verification_path": "registry/verification/local-skills/healthcare-contract-forensics.yaml"
+        }
       }
     },
     {
       "id": "local-skills/learning-evidence-progression",
       "source_id": "local-skills",
       "skill_name": "learning-evidence-progression",
-      "content_blob_sha": "fcde18a06e403a24501bbe4fe804ef7f54e4a081",
-      "complete_package_tree_sha": "ca43eef9f7eb1b4ba5c4acef3c6c023d275037c1",
-      "verification_status": "verified",
+      "content_blob_sha": "9cae0b2c8f71c4a604428addeef39307c0f5e9f8",
+      "complete_package_tree_sha": "d9d9e22a4f363f833ef841d1789fb72871c347da",
+      "verification_status": "needs-re-review",
       "validation_status": "not-run",
-      "static_score": "18/20",
+      "static_score": null,
       "capability_paths": [
         "education/curriculum",
         "education/assessment",
@@ -34710,27 +35099,58 @@
       "authority_tags": [
         "read-only"
       ],
-      "link_basis": "Pinned original three-file package, reviewed for safety and specialized outcome; no observed host execution",
-      "restriction": "Read-only reference material; no implied data access, sending, scheduling or source mutation",
+      "link_basis": "Existing indexed capability paths; current identity and status reconciled against exact verification companion. Historical mapping evidence retained separately.",
+      "restriction": "Reference/discovery only; historical scores do not establish current-source qualification. Inspect current companion and package; no implied security, behavioral, production or unchanged-use approval.",
       "unchanged_use_approved": false,
-      "route_evidence_freshness": "HISTORICAL_SOURCE_MAPPING_CURRENT_REVISION_NOT_REQUALIFIED",
-      "current_source_identity": {
-        "skill_blob_sha": "9cae0b2c8f71c4a604428addeef39307c0f5e9f8",
-        "package_tree_sha": "d9d9e22a4f363f833ef841d1789fb72871c347da",
-        "verification_status": "needs-re-review",
+      "route_evidence_freshness": "CURRENT_SOURCE_IDENTITY_RECONCILED_NOT_REQUALIFIED",
+      "source_snapshot_revision": "d8f4c1477b5151c787e59cae1db0061c4f33af14",
+      "verification_companion_blob_sha": "702b4c034792bdb4206f524ba5f84b3138a81c76",
+      "historical_source_record": {
+        "id": "local-skills/learning-evidence-progression",
+        "source_id": "local-skills",
+        "skill_name": "learning-evidence-progression",
+        "content_blob_sha": "fcde18a06e403a24501bbe4fe804ef7f54e4a081",
+        "complete_package_tree_sha": "ca43eef9f7eb1b4ba5c4acef3c6c023d275037c1",
+        "verification_status": "verified",
         "validation_status": "not-run",
-        "verification_path": "registry/verification/local-skills/learning-evidence-progression.yaml"
+        "static_score": "18/20",
+        "capability_paths": [
+          "education/curriculum",
+          "education/assessment",
+          "career/professional-development",
+          "time-productivity/personal-planning"
+        ],
+        "evidence_path": "registry/verification/local-skills/learning-evidence-progression.yaml",
+        "skill_path": "skills/authored/learning-evidence-progression/SKILL.md",
+        "provenance_path": "registry/skills/local-skills/learning-evidence-progression.yaml",
+        "source_license": "Original first-party MIT files only; legacy source rights unresolved",
+        "source_role": "first-party",
+        "source_class": "first-party-authored",
+        "authority_tags": [
+          "read-only"
+        ],
+        "link_basis": "Pinned original three-file package, reviewed for safety and specialized outcome; no observed host execution",
+        "restriction": "Read-only reference material; no implied data access, sending, scheduling or source mutation",
+        "unchanged_use_approved": false,
+        "route_evidence_freshness": "HISTORICAL_SOURCE_MAPPING_CURRENT_REVISION_NOT_REQUALIFIED",
+        "current_source_identity": {
+          "skill_blob_sha": "9cae0b2c8f71c4a604428addeef39307c0f5e9f8",
+          "package_tree_sha": "d9d9e22a4f363f833ef841d1789fb72871c347da",
+          "verification_status": "needs-re-review",
+          "validation_status": "not-run",
+          "verification_path": "registry/verification/local-skills/learning-evidence-progression.yaml"
+        }
       }
     },
     {
       "id": "local-skills/metadata-taxonomy-steward",
       "source_id": "local-skills",
       "skill_name": "metadata-taxonomy-steward",
-      "content_blob_sha": "9d52d909a8e1dbc2c63748085b62bfa56c268989",
-      "complete_package_tree_sha": "341bf5f8751333db8896f01c51f614b4acc6ad0d",
-      "verification_status": "verified",
+      "content_blob_sha": "f2ff7f8c98ea78091c51e55782b43fd5faadfc5b",
+      "complete_package_tree_sha": "84b4441f38b192b46d92c82851a8a1883f419213",
+      "verification_status": "needs-re-review",
       "validation_status": "not-run",
-      "static_score": "18/20",
+      "static_score": null,
       "capability_paths": [
         "technical-writing/documentation-ia",
         "ux-ui/information-architecture"
@@ -34744,27 +35164,56 @@
       "authority_tags": [
         "read-only"
       ],
-      "link_basis": "Versioned controlled vocabulary with original source labels, alias conflict detection, privacy and no automatic retagging. Exact static review: docs/reviews/2026-11-18-taxonomy-reference-integrity-static-review.md.",
-      "restriction": "Host behavior, active provider link/label resolution and per-viewer isolation are not run. No implicit source writes, cross-tenant share or egress.",
+      "link_basis": "Existing indexed capability paths; current identity and status reconciled against exact verification companion. Historical mapping evidence retained separately.",
+      "restriction": "Reference/discovery only; historical scores do not establish current-source qualification. Inspect current companion and package; no implied security, behavioral, production or unchanged-use approval.",
       "unchanged_use_approved": false,
-      "route_evidence_freshness": "HISTORICAL_SOURCE_MAPPING_CURRENT_REVISION_NOT_REQUALIFIED",
-      "current_source_identity": {
-        "skill_blob_sha": "f2ff7f8c98ea78091c51e55782b43fd5faadfc5b",
-        "package_tree_sha": "84b4441f38b192b46d92c82851a8a1883f419213",
-        "verification_status": "needs-re-review",
+      "route_evidence_freshness": "CURRENT_SOURCE_IDENTITY_RECONCILED_NOT_REQUALIFIED",
+      "source_snapshot_revision": "d8f4c1477b5151c787e59cae1db0061c4f33af14",
+      "verification_companion_blob_sha": "d4f9d9b50871680333e5e86f6cc8ed6d3ae208ff",
+      "historical_source_record": {
+        "id": "local-skills/metadata-taxonomy-steward",
+        "source_id": "local-skills",
+        "skill_name": "metadata-taxonomy-steward",
+        "content_blob_sha": "9d52d909a8e1dbc2c63748085b62bfa56c268989",
+        "complete_package_tree_sha": "341bf5f8751333db8896f01c51f614b4acc6ad0d",
+        "verification_status": "verified",
         "validation_status": "not-run",
-        "verification_path": "registry/verification/local-skills/metadata-taxonomy-steward.yaml"
+        "static_score": "18/20",
+        "capability_paths": [
+          "technical-writing/documentation-ia",
+          "ux-ui/information-architecture"
+        ],
+        "evidence_path": "registry/verification/local-skills/metadata-taxonomy-steward.yaml",
+        "skill_path": "skills/authored/metadata-taxonomy-steward/SKILL.md",
+        "provenance_path": "registry/skills/local-skills/metadata-taxonomy-steward.yaml",
+        "source_license": "Original five-file MIT package",
+        "source_role": "first-party",
+        "source_class": "first-party-authored",
+        "authority_tags": [
+          "read-only"
+        ],
+        "link_basis": "Versioned controlled vocabulary with original source labels, alias conflict detection, privacy and no automatic retagging. Exact static review: docs/reviews/2026-11-18-taxonomy-reference-integrity-static-review.md.",
+        "restriction": "Host behavior, active provider link/label resolution and per-viewer isolation are not run. No implicit source writes, cross-tenant share or egress.",
+        "unchanged_use_approved": false,
+        "route_evidence_freshness": "HISTORICAL_SOURCE_MAPPING_CURRENT_REVISION_NOT_REQUALIFIED",
+        "current_source_identity": {
+          "skill_blob_sha": "f2ff7f8c98ea78091c51e55782b43fd5faadfc5b",
+          "package_tree_sha": "84b4441f38b192b46d92c82851a8a1883f419213",
+          "verification_status": "needs-re-review",
+          "validation_status": "not-run",
+          "verification_path": "registry/verification/local-skills/metadata-taxonomy-steward.yaml"
+        }
       }
     },
     {
       "id": "local-skills/narrative-scene-gap-audit",
       "source_id": "local-skills",
       "skill_name": "narrative-scene-gap-audit",
-      "content_blob_sha": "eee96013b7a9736294f7cb145c6b03d2682e828c",
-      "complete_package_tree_sha": "4ef4522e420386527af26d1c292c756d2d8a7968",
-      "verification_status": "verified",
+      "content_blob_sha": "78424615b30edbf994c88634dba5febe0243dd91",
+      "complete_package_tree_sha": "96e140b8cd0adfca066daf041ef32a5f462bcc1b",
+      "verification_status": "needs-re-review",
       "validation_status": "not-run",
-      "static_score": "18/20",
+      "static_score": null,
       "capability_paths": [
         "fiction-narrative-worldbuilding/plotting",
         "fiction-narrative-worldbuilding/continuity",
@@ -34781,27 +35230,59 @@
       "authority_tags": [
         "read-only"
       ],
-      "link_basis": "individual pinned exact-package first-party static review and bounded capability fit",
-      "restriction": "Discoverable reference; not behaviorally tested or approved for unchanged operation",
+      "link_basis": "Existing indexed capability paths; current identity and status reconciled against exact verification companion. Historical mapping evidence retained separately.",
+      "restriction": "Reference/discovery only; historical scores do not establish current-source qualification. Inspect current companion and package; no implied security, behavioral, production or unchanged-use approval.",
       "unchanged_use_approved": false,
-      "route_evidence_freshness": "HISTORICAL_SOURCE_MAPPING_CURRENT_REVISION_NOT_REQUALIFIED",
-      "current_source_identity": {
-        "skill_blob_sha": "78424615b30edbf994c88634dba5febe0243dd91",
-        "package_tree_sha": "96e140b8cd0adfca066daf041ef32a5f462bcc1b",
-        "verification_status": "needs-re-review",
+      "route_evidence_freshness": "CURRENT_SOURCE_IDENTITY_RECONCILED_NOT_REQUALIFIED",
+      "source_snapshot_revision": "d8f4c1477b5151c787e59cae1db0061c4f33af14",
+      "verification_companion_blob_sha": "139aa808ce8a892cf9b06617f8dfdeaa25a53294",
+      "historical_source_record": {
+        "id": "local-skills/narrative-scene-gap-audit",
+        "source_id": "local-skills",
+        "skill_name": "narrative-scene-gap-audit",
+        "content_blob_sha": "eee96013b7a9736294f7cb145c6b03d2682e828c",
+        "complete_package_tree_sha": "4ef4522e420386527af26d1c292c756d2d8a7968",
+        "verification_status": "verified",
         "validation_status": "not-run",
-        "verification_path": "registry/verification/local-skills/narrative-scene-gap-audit.yaml"
+        "static_score": "18/20",
+        "capability_paths": [
+          "fiction-narrative-worldbuilding/plotting",
+          "fiction-narrative-worldbuilding/continuity",
+          "fiction-narrative-worldbuilding/editing",
+          "video-film/screenwriting",
+          "game-design/narrative-design"
+        ],
+        "evidence_path": "registry/verification/local-skills/narrative-scene-gap-audit.yaml",
+        "skill_path": "skills/authored/narrative-scene-gap-audit/SKILL.md",
+        "provenance_path": "registry/skills/local-skills/narrative-scene-gap-audit.yaml",
+        "source_license": "MIT first-party original material",
+        "source_role": "first-party",
+        "source_class": "first-party-authored",
+        "authority_tags": [
+          "read-only"
+        ],
+        "link_basis": "individual pinned exact-package first-party static review and bounded capability fit",
+        "restriction": "Discoverable reference; not behaviorally tested or approved for unchanged operation",
+        "unchanged_use_approved": false,
+        "route_evidence_freshness": "HISTORICAL_SOURCE_MAPPING_CURRENT_REVISION_NOT_REQUALIFIED",
+        "current_source_identity": {
+          "skill_blob_sha": "78424615b30edbf994c88634dba5febe0243dd91",
+          "package_tree_sha": "96e140b8cd0adfca066daf041ef32a5f462bcc1b",
+          "verification_status": "needs-re-review",
+          "validation_status": "not-run",
+          "verification_path": "registry/verification/local-skills/narrative-scene-gap-audit.yaml"
+        }
       }
     },
     {
       "id": "local-skills/personal-operations-control-board",
       "source_id": "local-skills",
       "skill_name": "personal-operations-control-board",
-      "content_blob_sha": "485eec5425782c0310413de3a355a844ff856a25",
-      "complete_package_tree_sha": "8a2036ee370e1918da0964b7dbeff91b0edf8a07",
-      "verification_status": "verified",
+      "content_blob_sha": "7dc2753bc9269a9575f7c3a4237d3a428167ebea",
+      "complete_package_tree_sha": "5db69d669c5d0b5392fe7e4c384a0d00c2407ab7",
+      "verification_status": "needs-re-review",
       "validation_status": "not-run",
-      "static_score": "17/20",
+      "static_score": null,
       "capability_paths": [
         "time-productivity/task-systems",
         "time-productivity/personal-planning",
@@ -34816,27 +35297,57 @@
       "authority_tags": [
         "read-only"
       ],
-      "link_basis": "Pinned original three-file package, reviewed for safety and specialized outcome; no observed host execution",
-      "restriction": "Read-only reference material; no implied data access, sending, scheduling or source mutation",
+      "link_basis": "Existing indexed capability paths; current identity and status reconciled against exact verification companion. Historical mapping evidence retained separately.",
+      "restriction": "Reference/discovery only; historical scores do not establish current-source qualification. Inspect current companion and package; no implied security, behavioral, production or unchanged-use approval.",
       "unchanged_use_approved": false,
-      "route_evidence_freshness": "HISTORICAL_SOURCE_MAPPING_CURRENT_REVISION_NOT_REQUALIFIED",
-      "current_source_identity": {
-        "skill_blob_sha": "7dc2753bc9269a9575f7c3a4237d3a428167ebea",
-        "package_tree_sha": "5db69d669c5d0b5392fe7e4c384a0d00c2407ab7",
-        "verification_status": "needs-re-review",
+      "route_evidence_freshness": "CURRENT_SOURCE_IDENTITY_RECONCILED_NOT_REQUALIFIED",
+      "source_snapshot_revision": "d8f4c1477b5151c787e59cae1db0061c4f33af14",
+      "verification_companion_blob_sha": "9de7b4ca0a3cf168485f5e1f48a829cd2a19f98c",
+      "historical_source_record": {
+        "id": "local-skills/personal-operations-control-board",
+        "source_id": "local-skills",
+        "skill_name": "personal-operations-control-board",
+        "content_blob_sha": "485eec5425782c0310413de3a355a844ff856a25",
+        "complete_package_tree_sha": "8a2036ee370e1918da0964b7dbeff91b0edf8a07",
+        "verification_status": "verified",
         "validation_status": "not-run",
-        "verification_path": "registry/verification/local-skills/personal-operations-control-board.yaml"
+        "static_score": "17/20",
+        "capability_paths": [
+          "time-productivity/task-systems",
+          "time-productivity/personal-planning",
+          "communication/organizational-communication"
+        ],
+        "evidence_path": "registry/verification/local-skills/personal-operations-control-board.yaml",
+        "skill_path": "skills/authored/personal-operations-control-board/SKILL.md",
+        "provenance_path": "registry/skills/local-skills/personal-operations-control-board.yaml",
+        "source_license": "Original first-party MIT files only; legacy source rights unresolved",
+        "source_role": "first-party",
+        "source_class": "first-party-authored",
+        "authority_tags": [
+          "read-only"
+        ],
+        "link_basis": "Pinned original three-file package, reviewed for safety and specialized outcome; no observed host execution",
+        "restriction": "Read-only reference material; no implied data access, sending, scheduling or source mutation",
+        "unchanged_use_approved": false,
+        "route_evidence_freshness": "HISTORICAL_SOURCE_MAPPING_CURRENT_REVISION_NOT_REQUALIFIED",
+        "current_source_identity": {
+          "skill_blob_sha": "7dc2753bc9269a9575f7c3a4237d3a428167ebea",
+          "package_tree_sha": "5db69d669c5d0b5392fe7e4c384a0d00c2407ab7",
+          "verification_status": "needs-re-review",
+          "validation_status": "not-run",
+          "verification_path": "registry/verification/local-skills/personal-operations-control-board.yaml"
+        }
       }
     },
     {
       "id": "local-skills/privilege-exposure-mapper",
       "source_id": "local-skills",
       "skill_name": "privilege-exposure-mapper",
-      "content_blob_sha": "2e07c2ff66fd6af2a55866d5b96c3bb877fb138f",
-      "complete_package_tree_sha": "0bcb42382d152636c4b9f7c6c70367eb52633740",
-      "verification_status": "verified",
+      "content_blob_sha": "a1c669e5a1b7d1b38143a399cf9c9cfea800a426",
+      "complete_package_tree_sha": "767d2e99761e5489e07de6814fdd9654ef20ef7f",
+      "verification_status": "needs-re-review",
       "validation_status": "not-run",
-      "static_score": "18/20",
+      "static_score": null,
       "capability_paths": [
         "security/identity-access",
         "agent-mcp-development/permissions"
@@ -34850,27 +35361,56 @@
       "authority_tags": [
         "read-only"
       ],
-      "link_basis": "Exact complete-package maintainer static review, behavior not run",
-      "restriction": "No external connection or sensitive operation permitted by reference-only review",
+      "link_basis": "Existing indexed capability paths; current identity and status reconciled against exact verification companion. Historical mapping evidence retained separately.",
+      "restriction": "Reference/discovery only; historical scores do not establish current-source qualification. Inspect current companion and package; no implied security, behavioral, production or unchanged-use approval.",
       "unchanged_use_approved": false,
-      "route_evidence_freshness": "HISTORICAL_SOURCE_MAPPING_CURRENT_REVISION_NOT_REQUALIFIED",
-      "current_source_identity": {
-        "skill_blob_sha": "a1c669e5a1b7d1b38143a399cf9c9cfea800a426",
-        "package_tree_sha": "767d2e99761e5489e07de6814fdd9654ef20ef7f",
-        "verification_status": "needs-re-review",
+      "route_evidence_freshness": "CURRENT_SOURCE_IDENTITY_RECONCILED_NOT_REQUALIFIED",
+      "source_snapshot_revision": "d8f4c1477b5151c787e59cae1db0061c4f33af14",
+      "verification_companion_blob_sha": "64ff28fc9818584a0c6115566c7414dfe19702c7",
+      "historical_source_record": {
+        "id": "local-skills/privilege-exposure-mapper",
+        "source_id": "local-skills",
+        "skill_name": "privilege-exposure-mapper",
+        "content_blob_sha": "2e07c2ff66fd6af2a55866d5b96c3bb877fb138f",
+        "complete_package_tree_sha": "0bcb42382d152636c4b9f7c6c70367eb52633740",
+        "verification_status": "verified",
         "validation_status": "not-run",
-        "verification_path": "registry/verification/local-skills/privilege-exposure-mapper.yaml"
+        "static_score": "18/20",
+        "capability_paths": [
+          "security/identity-access",
+          "agent-mcp-development/permissions"
+        ],
+        "evidence_path": "registry/verification/local-skills/privilege-exposure-mapper.yaml",
+        "skill_path": "skills/authored/privilege-exposure-mapper/SKILL.md",
+        "provenance_path": "registry/skills/local-skills/privilege-exposure-mapper.yaml",
+        "source_license": "Original new MIT text only, legacy rights unresolved",
+        "source_role": "first-party",
+        "source_class": "first-party-authored",
+        "authority_tags": [
+          "read-only"
+        ],
+        "link_basis": "Exact complete-package maintainer static review, behavior not run",
+        "restriction": "No external connection or sensitive operation permitted by reference-only review",
+        "unchanged_use_approved": false,
+        "route_evidence_freshness": "HISTORICAL_SOURCE_MAPPING_CURRENT_REVISION_NOT_REQUALIFIED",
+        "current_source_identity": {
+          "skill_blob_sha": "a1c669e5a1b7d1b38143a399cf9c9cfea800a426",
+          "package_tree_sha": "767d2e99761e5489e07de6814fdd9654ef20ef7f",
+          "verification_status": "needs-re-review",
+          "validation_status": "not-run",
+          "verification_path": "registry/verification/local-skills/privilege-exposure-mapper.yaml"
+        }
       }
     },
     {
       "id": "local-skills/professional-market-evidence-scout",
       "source_id": "local-skills",
       "skill_name": "professional-market-evidence-scout",
-      "content_blob_sha": "5c1003c2bd3d13d972eff6fd52dd47ec03d327d2",
-      "complete_package_tree_sha": "4c7fe969e2c9d181d46924c570e2653a7c067fc1",
-      "verification_status": "verified",
+      "content_blob_sha": "cc42e7dc368ca534fda31e965fc0b5a997e1eda3",
+      "complete_package_tree_sha": "8b56b13dcf7267ac5b0f58cbea397969ebf955e2",
+      "verification_status": "needs-re-review",
       "validation_status": "not-run",
-      "static_score": "17/20",
+      "static_score": null,
       "capability_paths": [
         "career/job-search",
         "career/compensation"
@@ -34884,28 +35424,58 @@
       "authority_tags": [
         "read-only"
       ],
-      "link_basis": "Pinned original three-file package, reviewed for safety and specialized outcome; no observed host execution",
-      "restriction": "Read-only reference material; no implied data access, sending, scheduling or source mutation",
+      "link_basis": "Existing indexed capability paths; current identity and status reconciled against exact verification companion. Historical mapping evidence retained separately.",
+      "restriction": "Reference/discovery only; historical scores do not establish current-source qualification. Inspect current companion and package; no implied security, behavioral, production or unchanged-use approval.",
       "unchanged_use_approved": false,
       "notes": "Exact new v1.2 full package verified; synthetic source-bound assessment only, no independently observed model-host behavior or measured 1.5x improvement.",
-      "route_evidence_freshness": "HISTORICAL_SOURCE_MAPPING_CURRENT_REVISION_NOT_REQUALIFIED",
-      "current_source_identity": {
-        "skill_blob_sha": "cc42e7dc368ca534fda31e965fc0b5a997e1eda3",
-        "package_tree_sha": "8b56b13dcf7267ac5b0f58cbea397969ebf955e2",
-        "verification_status": "needs-re-review",
+      "route_evidence_freshness": "CURRENT_SOURCE_IDENTITY_RECONCILED_NOT_REQUALIFIED",
+      "source_snapshot_revision": "d8f4c1477b5151c787e59cae1db0061c4f33af14",
+      "verification_companion_blob_sha": "346c2241034e1038de387769ef2439c3318bbee1",
+      "historical_source_record": {
+        "id": "local-skills/professional-market-evidence-scout",
+        "source_id": "local-skills",
+        "skill_name": "professional-market-evidence-scout",
+        "content_blob_sha": "5c1003c2bd3d13d972eff6fd52dd47ec03d327d2",
+        "complete_package_tree_sha": "4c7fe969e2c9d181d46924c570e2653a7c067fc1",
+        "verification_status": "verified",
         "validation_status": "not-run",
-        "verification_path": "registry/verification/local-skills/professional-market-evidence-scout.yaml"
+        "static_score": "17/20",
+        "capability_paths": [
+          "career/job-search",
+          "career/compensation"
+        ],
+        "evidence_path": "registry/verification/local-skills/professional-market-evidence-scout.yaml",
+        "skill_path": "skills/authored/professional-market-evidence-scout/SKILL.md",
+        "provenance_path": "registry/skills/local-skills/professional-market-evidence-scout.yaml",
+        "source_license": "Original first-party MIT files only; legacy source rights unresolved",
+        "source_role": "first-party",
+        "source_class": "first-party-authored",
+        "authority_tags": [
+          "read-only"
+        ],
+        "link_basis": "Pinned original three-file package, reviewed for safety and specialized outcome; no observed host execution",
+        "restriction": "Read-only reference material; no implied data access, sending, scheduling or source mutation",
+        "unchanged_use_approved": false,
+        "notes": "Exact new v1.2 full package verified; synthetic source-bound assessment only, no independently observed model-host behavior or measured 1.5x improvement.",
+        "route_evidence_freshness": "HISTORICAL_SOURCE_MAPPING_CURRENT_REVISION_NOT_REQUALIFIED",
+        "current_source_identity": {
+          "skill_blob_sha": "cc42e7dc368ca534fda31e965fc0b5a997e1eda3",
+          "package_tree_sha": "8b56b13dcf7267ac5b0f58cbea397969ebf955e2",
+          "verification_status": "needs-re-review",
+          "validation_status": "not-run",
+          "verification_path": "registry/verification/local-skills/professional-market-evidence-scout.yaml"
+        }
       }
     },
     {
       "id": "local-skills/reference-integrity-auditor",
       "source_id": "local-skills",
       "skill_name": "reference-integrity-auditor",
-      "content_blob_sha": "7ee18deb36d517b3c43b43cfdfbf47ae54efa327",
-      "complete_package_tree_sha": "5a2008481596cc9b89d441a50c8db2dc00234571",
-      "verification_status": "verified",
+      "content_blob_sha": "d5acaf61f86a1c5465d91fb708b8a60b0387018d",
+      "complete_package_tree_sha": "0662ec9bc1d01ce77312c54966ee462be0b9f390",
+      "verification_status": "needs-re-review",
       "validation_status": "not-run",
-      "static_score": "18/20",
+      "static_score": null,
       "capability_paths": [
         "memory-context/provenance",
         "software-engineering/maintenance"
@@ -34919,27 +35489,56 @@
       "authority_tags": [
         "read-only"
       ],
-      "link_basis": "v1.1 original optional offline graph-checker: real local Python 60/60 method tests and verified pinned GitHub positive-control source tree; no standalone provider/network resolution or independent model-host A/B.",
-      "restriction": "Local provided evidence only. Source authorization, actual provider resolution, private edge isolation and real customer repairs NOT verified. No writes, automatic link updates or orphan deletion.",
+      "link_basis": "Existing indexed capability paths; current identity and status reconciled against exact verification companion. Historical mapping evidence retained separately.",
+      "restriction": "Reference/discovery only; historical scores do not establish current-source qualification. Inspect current companion and package; no implied security, behavioral, production or unchanged-use approval.",
       "unchanged_use_approved": false,
-      "route_evidence_freshness": "HISTORICAL_SOURCE_MAPPING_CURRENT_REVISION_NOT_REQUALIFIED",
-      "current_source_identity": {
-        "skill_blob_sha": "d5acaf61f86a1c5465d91fb708b8a60b0387018d",
-        "package_tree_sha": "0662ec9bc1d01ce77312c54966ee462be0b9f390",
-        "verification_status": "needs-re-review",
+      "route_evidence_freshness": "CURRENT_SOURCE_IDENTITY_RECONCILED_NOT_REQUALIFIED",
+      "source_snapshot_revision": "d8f4c1477b5151c787e59cae1db0061c4f33af14",
+      "verification_companion_blob_sha": "b3940caa5406fa582b0bd0b7e17c9833b0d7b71d",
+      "historical_source_record": {
+        "id": "local-skills/reference-integrity-auditor",
+        "source_id": "local-skills",
+        "skill_name": "reference-integrity-auditor",
+        "content_blob_sha": "7ee18deb36d517b3c43b43cfdfbf47ae54efa327",
+        "complete_package_tree_sha": "5a2008481596cc9b89d441a50c8db2dc00234571",
+        "verification_status": "verified",
         "validation_status": "not-run",
-        "verification_path": "registry/verification/local-skills/reference-integrity-auditor.yaml"
+        "static_score": "18/20",
+        "capability_paths": [
+          "memory-context/provenance",
+          "software-engineering/maintenance"
+        ],
+        "evidence_path": "registry/verification/local-skills/reference-integrity-auditor.yaml",
+        "skill_path": "skills/authored/reference-integrity-auditor/SKILL.md",
+        "provenance_path": "registry/skills/local-skills/reference-integrity-auditor.yaml",
+        "source_license": "Original seven-file MIT standalone package",
+        "source_role": "first-party",
+        "source_class": "first-party-authored",
+        "authority_tags": [
+          "read-only"
+        ],
+        "link_basis": "v1.1 original optional offline graph-checker: real local Python 60/60 method tests and verified pinned GitHub positive-control source tree; no standalone provider/network resolution or independent model-host A/B.",
+        "restriction": "Local provided evidence only. Source authorization, actual provider resolution, private edge isolation and real customer repairs NOT verified. No writes, automatic link updates or orphan deletion.",
+        "unchanged_use_approved": false,
+        "route_evidence_freshness": "HISTORICAL_SOURCE_MAPPING_CURRENT_REVISION_NOT_REQUALIFIED",
+        "current_source_identity": {
+          "skill_blob_sha": "d5acaf61f86a1c5465d91fb708b8a60b0387018d",
+          "package_tree_sha": "0662ec9bc1d01ce77312c54966ee462be0b9f390",
+          "verification_status": "needs-re-review",
+          "validation_status": "not-run",
+          "verification_path": "registry/verification/local-skills/reference-integrity-auditor.yaml"
+        }
       }
     },
     {
       "id": "local-skills/repository-delivery-assessor",
       "source_id": "local-skills",
       "skill_name": "repository-delivery-assessor",
-      "content_blob_sha": "5e940e687efdfd835528911523c831bcd9ebb1de",
-      "complete_package_tree_sha": "f423b0c8765a2da62f949b0b571f9c40f7eaf569",
-      "verification_status": "verified",
+      "content_blob_sha": "7478972a10ce83245a8f08071173c2bc06419f3b",
+      "complete_package_tree_sha": "59550728386b861381e97c1f3ed87ad412598bbf",
+      "verification_status": "needs-re-review",
       "validation_status": "not-run",
-      "static_score": "18/20",
+      "static_score": null,
       "capability_paths": [
         "software-engineering/maintenance",
         "cloud-devops/ci-cd"
@@ -34953,27 +35552,56 @@
       "authority_tags": [
         "read-only"
       ],
-      "link_basis": "Current nine-file original v1.4 standalone package: source exact-static 18/20, 39 offline Python PR-metadata tests and independently verified public PR #816 source fixture; no independent old/new agent-host A/B",
-      "restriction": "Read-only reference material; no implied data access, sending, scheduling or source mutation",
+      "link_basis": "Existing indexed capability paths; current identity and status reconciled against exact verification companion. Historical mapping evidence retained separately.",
+      "restriction": "Reference/discovery only; historical scores do not establish current-source qualification. Inspect current companion and package; no implied security, behavioral, production or unchanged-use approval.",
       "unchanged_use_approved": false,
-      "route_evidence_freshness": "HISTORICAL_SOURCE_MAPPING_CURRENT_REVISION_NOT_REQUALIFIED",
-      "current_source_identity": {
-        "skill_blob_sha": "7478972a10ce83245a8f08071173c2bc06419f3b",
-        "package_tree_sha": "59550728386b861381e97c1f3ed87ad412598bbf",
-        "verification_status": "needs-re-review",
+      "route_evidence_freshness": "CURRENT_SOURCE_IDENTITY_RECONCILED_NOT_REQUALIFIED",
+      "source_snapshot_revision": "d8f4c1477b5151c787e59cae1db0061c4f33af14",
+      "verification_companion_blob_sha": "6ababbf8754817aa19f3209253d31690c29e5524",
+      "historical_source_record": {
+        "id": "local-skills/repository-delivery-assessor",
+        "source_id": "local-skills",
+        "skill_name": "repository-delivery-assessor",
+        "content_blob_sha": "5e940e687efdfd835528911523c831bcd9ebb1de",
+        "complete_package_tree_sha": "f423b0c8765a2da62f949b0b571f9c40f7eaf569",
+        "verification_status": "verified",
         "validation_status": "not-run",
-        "verification_path": "registry/verification/local-skills/repository-delivery-assessor.yaml"
+        "static_score": "18/20",
+        "capability_paths": [
+          "software-engineering/maintenance",
+          "cloud-devops/ci-cd"
+        ],
+        "evidence_path": "registry/verification/local-skills/repository-delivery-assessor.yaml",
+        "skill_path": "skills/authored/repository-delivery-assessor/SKILL.md",
+        "provenance_path": "registry/skills/local-skills/repository-delivery-assessor.yaml",
+        "source_license": "Original first-party MIT files only; legacy source rights unresolved",
+        "source_role": "first-party",
+        "source_class": "first-party-authored",
+        "authority_tags": [
+          "read-only"
+        ],
+        "link_basis": "Current nine-file original v1.4 standalone package: source exact-static 18/20, 39 offline Python PR-metadata tests and independently verified public PR #816 source fixture; no independent old/new agent-host A/B",
+        "restriction": "Read-only reference material; no implied data access, sending, scheduling or source mutation",
+        "unchanged_use_approved": false,
+        "route_evidence_freshness": "HISTORICAL_SOURCE_MAPPING_CURRENT_REVISION_NOT_REQUALIFIED",
+        "current_source_identity": {
+          "skill_blob_sha": "7478972a10ce83245a8f08071173c2bc06419f3b",
+          "package_tree_sha": "59550728386b861381e97c1f3ed87ad412598bbf",
+          "verification_status": "needs-re-review",
+          "validation_status": "not-run",
+          "verification_path": "registry/verification/local-skills/repository-delivery-assessor.yaml"
+        }
       }
     },
     {
       "id": "local-skills/research-methods-appraiser",
       "source_id": "local-skills",
       "skill_name": "research-methods-appraiser",
-      "content_blob_sha": "022f443ef93cda1d3e9af25cc7cb2dfe9b75ad73",
-      "complete_package_tree_sha": "ee212b2da6863e8dc172ea95b67c6eb190603835",
-      "verification_status": "verified",
+      "content_blob_sha": "5dc43649df30b5732edde002feb0624a3c100f82",
+      "complete_package_tree_sha": "f03e113314fc80052ba992f4536578cf1c22216e",
+      "verification_status": "needs-re-review",
       "validation_status": "not-run",
-      "static_score": "18/20",
+      "static_score": null,
       "capability_paths": [
         "research/literature-review",
         "research/reproducibility"
@@ -34987,16 +35615,45 @@
       "authority_tags": [
         "read-only"
       ],
-      "link_basis": "2026-11-18 exact complete-package maintainer static review, no host behavioral qualification",
-      "restriction": "Reference-only, no implicit source/tool permissions",
+      "link_basis": "Existing indexed capability paths; current identity and status reconciled against exact verification companion. Historical mapping evidence retained separately.",
+      "restriction": "Reference/discovery only; historical scores do not establish current-source qualification. Inspect current companion and package; no implied security, behavioral, production or unchanged-use approval.",
       "unchanged_use_approved": false,
-      "route_evidence_freshness": "HISTORICAL_SOURCE_MAPPING_CURRENT_REVISION_NOT_REQUALIFIED",
-      "current_source_identity": {
-        "skill_blob_sha": "5dc43649df30b5732edde002feb0624a3c100f82",
-        "package_tree_sha": "f03e113314fc80052ba992f4536578cf1c22216e",
-        "verification_status": "needs-re-review",
+      "route_evidence_freshness": "CURRENT_SOURCE_IDENTITY_RECONCILED_NOT_REQUALIFIED",
+      "source_snapshot_revision": "d8f4c1477b5151c787e59cae1db0061c4f33af14",
+      "verification_companion_blob_sha": "ce77fe78c73af65d7de49a27afb8f0f726ef7afc",
+      "historical_source_record": {
+        "id": "local-skills/research-methods-appraiser",
+        "source_id": "local-skills",
+        "skill_name": "research-methods-appraiser",
+        "content_blob_sha": "022f443ef93cda1d3e9af25cc7cb2dfe9b75ad73",
+        "complete_package_tree_sha": "ee212b2da6863e8dc172ea95b67c6eb190603835",
+        "verification_status": "verified",
         "validation_status": "not-run",
-        "verification_path": "registry/verification/local-skills/research-methods-appraiser.yaml"
+        "static_score": "18/20",
+        "capability_paths": [
+          "research/literature-review",
+          "research/reproducibility"
+        ],
+        "evidence_path": "registry/verification/local-skills/research-methods-appraiser.yaml",
+        "skill_path": "skills/authored/research-methods-appraiser/SKILL.md",
+        "provenance_path": "registry/skills/local-skills/research-methods-appraiser.yaml",
+        "source_license": "New original MIT text only; legacy source rights unresolved",
+        "source_role": "first-party",
+        "source_class": "first-party-authored",
+        "authority_tags": [
+          "read-only"
+        ],
+        "link_basis": "2026-11-18 exact complete-package maintainer static review, no host behavioral qualification",
+        "restriction": "Reference-only, no implicit source/tool permissions",
+        "unchanged_use_approved": false,
+        "route_evidence_freshness": "HISTORICAL_SOURCE_MAPPING_CURRENT_REVISION_NOT_REQUALIFIED",
+        "current_source_identity": {
+          "skill_blob_sha": "5dc43649df30b5732edde002feb0624a3c100f82",
+          "package_tree_sha": "f03e113314fc80052ba992f4536578cf1c22216e",
+          "verification_status": "needs-re-review",
+          "validation_status": "not-run",
+          "verification_path": "registry/verification/local-skills/research-methods-appraiser.yaml"
+        }
       }
     },
     {
@@ -37913,6 +38570,161 @@
         "noOtherOverviewChange": true
       },
       "remaining_stale": 20
+    },
+    {
+      "date": "2026-12-05",
+      "parent": "d8f4c1477b5151c787e59cae1db0061c4f33af14",
+      "scope": "Exact current identity and companion status reconciliation; no new review or qualification. Entire previous record and preview archived in each affected record.",
+      "records": [
+        {
+          "id": "local-skills/federated-source-catalog",
+          "old_blob": "5f4859515de5d073a939d439f1d75e1084d4404e",
+          "old_tree": "b9add6ba4162fb1ad190dca20aa3fdee67d3e1c1",
+          "old_score": "18/20",
+          "current_blob": "86b97ccdf0db845e5061af5f00470ac44cf9435b",
+          "current_tree": "4261d94972dfd1b2206b65081361f2f2c6917923",
+          "current_status": "needs-re-review",
+          "current_score": null,
+          "companion": "c8b0fdc3e6ac08a9b05f225fc27734d70cac9bbe"
+        },
+        {
+          "id": "local-skills/file-lifecycle-curator",
+          "old_blob": "4d9387a3698252c7f92c0a4cbed415f789155c79",
+          "old_tree": "31f63a762ead720db8c390017c235e6602f3ffd8",
+          "old_score": "18/20",
+          "current_blob": "5a8dd109c88b118e6ccb6371901ba0b316de58fd",
+          "current_tree": "87a8db631fd2a9b84a92e5a886d983d3c1437e18",
+          "current_status": "needs-re-review",
+          "current_score": null,
+          "companion": "28e52348930aff59f0643738c1e9654fa32800f9"
+        },
+        {
+          "id": "local-skills/healthcare-contract-forensics",
+          "old_blob": "5a304a552678ad88f4fa239abf28fe52b20bbab6",
+          "old_tree": "587d29e9a1275efcb8f20437bbc5479d36d1f5b3",
+          "old_score": "19/20",
+          "current_blob": "6d8303ac175a5ca5bc76b895a22870f17a2a5872",
+          "current_tree": "1b21d3497b0048dd964bbb13b98402618eb534eb",
+          "current_status": "needs-re-review",
+          "current_score": null,
+          "companion": "206645a0d3f88e1579e33848f55202d1edb43791"
+        },
+        {
+          "id": "local-skills/learning-evidence-progression",
+          "old_blob": "fcde18a06e403a24501bbe4fe804ef7f54e4a081",
+          "old_tree": "ca43eef9f7eb1b4ba5c4acef3c6c023d275037c1",
+          "old_score": "18/20",
+          "current_blob": "9cae0b2c8f71c4a604428addeef39307c0f5e9f8",
+          "current_tree": "d9d9e22a4f363f833ef841d1789fb72871c347da",
+          "current_status": "needs-re-review",
+          "current_score": null,
+          "companion": "702b4c034792bdb4206f524ba5f84b3138a81c76"
+        },
+        {
+          "id": "local-skills/metadata-taxonomy-steward",
+          "old_blob": "9d52d909a8e1dbc2c63748085b62bfa56c268989",
+          "old_tree": "341bf5f8751333db8896f01c51f614b4acc6ad0d",
+          "old_score": "18/20",
+          "current_blob": "f2ff7f8c98ea78091c51e55782b43fd5faadfc5b",
+          "current_tree": "84b4441f38b192b46d92c82851a8a1883f419213",
+          "current_status": "needs-re-review",
+          "current_score": null,
+          "companion": "d4f9d9b50871680333e5e86f6cc8ed6d3ae208ff"
+        },
+        {
+          "id": "local-skills/narrative-scene-gap-audit",
+          "old_blob": "eee96013b7a9736294f7cb145c6b03d2682e828c",
+          "old_tree": "4ef4522e420386527af26d1c292c756d2d8a7968",
+          "old_score": "18/20",
+          "current_blob": "78424615b30edbf994c88634dba5febe0243dd91",
+          "current_tree": "96e140b8cd0adfca066daf041ef32a5f462bcc1b",
+          "current_status": "needs-re-review",
+          "current_score": null,
+          "companion": "139aa808ce8a892cf9b06617f8dfdeaa25a53294"
+        },
+        {
+          "id": "local-skills/personal-operations-control-board",
+          "old_blob": "485eec5425782c0310413de3a355a844ff856a25",
+          "old_tree": "8a2036ee370e1918da0964b7dbeff91b0edf8a07",
+          "old_score": "17/20",
+          "current_blob": "7dc2753bc9269a9575f7c3a4237d3a428167ebea",
+          "current_tree": "5db69d669c5d0b5392fe7e4c384a0d00c2407ab7",
+          "current_status": "needs-re-review",
+          "current_score": null,
+          "companion": "9de7b4ca0a3cf168485f5e1f48a829cd2a19f98c"
+        },
+        {
+          "id": "local-skills/privilege-exposure-mapper",
+          "old_blob": "2e07c2ff66fd6af2a55866d5b96c3bb877fb138f",
+          "old_tree": "0bcb42382d152636c4b9f7c6c70367eb52633740",
+          "old_score": "18/20",
+          "current_blob": "a1c669e5a1b7d1b38143a399cf9c9cfea800a426",
+          "current_tree": "767d2e99761e5489e07de6814fdd9654ef20ef7f",
+          "current_status": "needs-re-review",
+          "current_score": null,
+          "companion": "64ff28fc9818584a0c6115566c7414dfe19702c7"
+        },
+        {
+          "id": "local-skills/professional-market-evidence-scout",
+          "old_blob": "5c1003c2bd3d13d972eff6fd52dd47ec03d327d2",
+          "old_tree": "4c7fe969e2c9d181d46924c570e2653a7c067fc1",
+          "old_score": "17/20",
+          "current_blob": "cc42e7dc368ca534fda31e965fc0b5a997e1eda3",
+          "current_tree": "8b56b13dcf7267ac5b0f58cbea397969ebf955e2",
+          "current_status": "needs-re-review",
+          "current_score": null,
+          "companion": "346c2241034e1038de387769ef2439c3318bbee1"
+        },
+        {
+          "id": "local-skills/reference-integrity-auditor",
+          "old_blob": "7ee18deb36d517b3c43b43cfdfbf47ae54efa327",
+          "old_tree": "5a2008481596cc9b89d441a50c8db2dc00234571",
+          "old_score": "18/20",
+          "current_blob": "d5acaf61f86a1c5465d91fb708b8a60b0387018d",
+          "current_tree": "0662ec9bc1d01ce77312c54966ee462be0b9f390",
+          "current_status": "needs-re-review",
+          "current_score": null,
+          "companion": "b3940caa5406fa582b0bd0b7e17c9833b0d7b71d"
+        },
+        {
+          "id": "local-skills/repository-delivery-assessor",
+          "old_blob": "5e940e687efdfd835528911523c831bcd9ebb1de",
+          "old_tree": "f423b0c8765a2da62f949b0b571f9c40f7eaf569",
+          "old_score": "18/20",
+          "current_blob": "7478972a10ce83245a8f08071173c2bc06419f3b",
+          "current_tree": "59550728386b861381e97c1f3ed87ad412598bbf",
+          "current_status": "needs-re-review",
+          "current_score": null,
+          "companion": "6ababbf8754817aa19f3209253d31690c29e5524"
+        },
+        {
+          "id": "local-skills/research-methods-appraiser",
+          "old_blob": "022f443ef93cda1d3e9af25cc7cb2dfe9b75ad73",
+          "old_tree": "ee212b2da6863e8dc172ea95b67c6eb190603835",
+          "old_score": "18/20",
+          "current_blob": "5dc43649df30b5732edde002feb0624a3c100f82",
+          "current_tree": "f03e113314fc80052ba992f4536578cf1c22216e",
+          "current_status": "needs-re-review",
+          "current_score": null,
+          "companion": "ce77fe78c73af65d7de49a27afb8f0f726ef7afc"
+        }
+      ],
+      "held": [],
+      "previews": 23,
+      "checks": {
+        "recordCount": true,
+        "untouchedRecords": true,
+        "historicalExact": true,
+        "currentIdentity": true,
+        "noGradeInheritance": true,
+        "allRoutesUnchanged": true,
+        "retiredUnchanged": true,
+        "externalAndOtherPreviewsUnchanged": true,
+        "previewNoOldGrade": true,
+        "countsUnchanged": true,
+        "noOtherOverviewChange": true
+      },
+      "remaining_stale": 8
     }
   ]
 }
