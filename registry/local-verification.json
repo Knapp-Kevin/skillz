@@ -1130,8 +1130,8 @@
       "skill_name": "communication-style-assessment",
       "local_path": "skills/authored/communication-style-assessment/SKILL.md",
       "fingerprint_algorithm": "git-blob-sha1",
-      "content_blob_sha": "9000595df2ca720d60c12ce84eac9e22fea01c0e",
-      "complete_package_tree_sha": "ed35d59e1a78060ad821a90a296b17c8c7f40066",
+      "content_blob_sha": "4d815c98635137591d0c9ce775d88f159acf4064",
+      "complete_package_tree_sha": "4a19ca7b5558edde10d1a3f93eccc8e8b9e49326",
       "verification_status": "unverified",
       "validation_status": "not-run",
       "rubric_score": "NOT_ASSESSED_NUMERIC_RUBRIC",
@@ -1156,7 +1156,7 @@
           "high"
         ]
       },
-      "notes": "Author development candidate v0.3.0 (#1141), not admitted or independently reviewed. G0 BUILD disposition #7428881082. Original voluntary communication reflection and agent instructions; 76 behavioral definitions NOT_RUN; no official instrument, native behavior or psychometric validation. No publication authorization."
+      "notes": "Author development candidate v0.9.0 (#1141), not admitted or independently reviewed. G0 BUILD disposition #7428881082. Original voluntary communication reflection and agent instructions; 88 behavioral definitions NOT_RUN; no official instrument, native behavior or psychometric validation. No publication authorization."
     }
   ],
   "retired_legacy_records": [

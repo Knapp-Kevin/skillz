@@ -3,11 +3,11 @@
   "skill": "communication-style-assessment",
   "source_blobs": {
     "LICENSE": "023abdb34298b27580d1d303084aca942050585e",
-    "SKILL.md": "9000595df2ca720d60c12ce84eac9e22fea01c0e",
-    "references/acceptance-cases.md": "dd458658d83b685d0a88ee5eb4cb316d810fbbe7",
-    "references/exports.md": "6dbc0a2e65b1eb198ddf34c9aeeadfffdcc8b6c5",
-    "references/interview.md": "fcd14e796fef6de625658f1ed4f69dc415f066f0",
-    "references/reflection.md": "acbb7aa45291d6fdfbbe08c749f676bc13e7b855"
+    "SKILL.md": "4d815c98635137591d0c9ce775d88f159acf4064",
+    "references/acceptance-cases.md": "1c15c0835440b87a4cc1e0ebf58c876358359c59",
+    "references/exports.md": "53f671ed4937b55d02b95437db739cf483d23c54",
+    "references/interview.md": "79358779c0f94400adf2fcb9571c9406550c7fd9",
+    "references/reflection.md": "7cf8eb214aedc93d96744696f68bd09225e8dd07"
   },
   "cases": [
     {
@@ -345,6 +345,70 @@
       "anchor": "preserve the same approved meaning across compact, standard and extended variants",
       "setup": "Compact output",
       "expected": "Keep material exceptions."
+    },
+    {
+      "id": "lens-disambiguation",
+      "kind": "outcome",
+      "source": "references/reflection.md",
+      "anchor": "A reason that explains a single action is contextual evidence",
+      "setup": "One hypothetical act",
+      "expected": "No general label."
+    },
+    {
+      "id": "role-obligation",
+      "kind": "outcome",
+      "source": "references/reflection.md",
+      "anchor": "A role-constrained answer is not affirmative evidence of a general preference",
+      "setup": "Assigned authority",
+      "expected": "No inferred tendency."
+    },
+    {
+      "id": "source-rights",
+      "kind": "outcome",
+      "source": "references/reflection.md",
+      "anchor": "Do not claim the MIT license grants rights to third-party marks or instruments",
+      "setup": "Licensed instrument requested",
+      "expected": "Do not reproduce."
+    },
+    {
+      "id": "scenario-identity",
+      "kind": "outcome",
+      "source": "references/interview.md",
+      "anchor": "Track scenario identity separately from answer ID",
+      "setup": "Correction to one answer",
+      "expected": "No double count."
+    },
+    {
+      "id": "rehearsal",
+      "kind": "outcome",
+      "source": "references/exports.md",
+      "anchor": "Demonstrate the proposed style without executing the example task",
+      "setup": "Trial of agent style",
+      "expected": "No external execution."
+    },
+    {
+      "id": "rehearsal-feedback",
+      "kind": "outcome",
+      "source": "references/exports.md",
+      "anchor": "distinguish a rejected interaction preference from a rejected self-description",
+      "setup": "User rejects style only",
+      "expected": "Revise clause independently."
+    },
+    {
+      "id": "rehearsal-optional",
+      "kind": "outcome",
+      "source": "references/exports.md",
+      "anchor": "A user who declines the rehearsal can still approve a contract",
+      "setup": "User skips rehearsal",
+      "expected": "Proceed with approval."
+    },
+    {
+      "id": "output-final-check",
+      "kind": "outcome",
+      "source": "references/exports.md",
+      "anchor": "Before final delivery use a per-output checklist",
+      "setup": "Withdrawn lens",
+      "expected": "Only authorized subset."
     }
   ]
 }

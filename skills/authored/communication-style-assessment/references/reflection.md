@@ -43,7 +43,7 @@ Purpose: conversational direction (agency) and interpersonal connection (communi
 | Agency | P01: A planning discussion has no facilitator. How much would you steer it? | P02: Another person offers a workable approach. How do you decide whether to guide, share direction or follow? |
 | Communion | P03: A teammate reports a routine setback. How would you respond? | P04: In a brief meeting with a new collaborator, how much interpersonal connection would you seek, and how would you express it? |
 
-Describe steering/shared/yielding direction and connection-seeking, interpersonally distant, or mixed behavior separately. If both axes have support, offer a verbal combined pattern. Do not compute octants or infer dominance/submission prescriptions. Task focus and interpersonal warmth can coexist; never use efficiency or brevity as evidence of low communion. Reference for conceptual independence: https://pmc.ncbi.nlm.nih.gov/articles/PMC3780453/ . Ask separately how much initiative and warmth the agent should provide.
+Describe steering/shared/yielding direction and connection-seeking, interpersonally distant, or mixed behavior separately. If both axes have support, offer a verbal combined pattern. Do not compute octants or infer dominance/submission prescriptions. Task focus and interpersonal warmth can coexist; never use efficiency or brevity as evidence of low communion. Reference for distinct conceptual dimensions: https://pubmed.ncbi.nlm.nih.gov/16430329/ . Within-person correlations can differ; do not assert statistical independence for each user (https://pmc.ncbi.nlm.nih.gov/articles/PMC3780453/). Ask separately how much initiative and warmth the agent should provide.
 
 ### Communication Styles Inventory (CSI)-informed behaviors
 Purpose: descriptive behaviors using the research dimensions as conceptual inspiration (https://doi.org/10.1177/0093650211413571). Not a reproduction of CSI scales. Offer only selected facets.
@@ -128,3 +128,24 @@ Scenario D01: "I would propose a decision and identify the tradeoffs so we can m
 Scenario P01 describes directing a meeting while welcoming everyone's input; P02 describes sharing direction when others have a workable approach. Agency is contextual; communion is not low merely because both replies focus on work. If the user answered only P01 and P02, do not derive a recurring communion pattern from them unless separately consented, explicitly probed and independently supported. Report the sampled situations without a combined quadrant.
 
 For color or SOCIAL STYLE reflection, do not present official brand graphics or imply authorized brand assessment. Label each result "informal [framework]-inspired reflection" in the report. All eight lenses retain their distinct terminology, evidence boundaries and consent.
+
+## Evidence interpretation guardrails by lens
+
+Use the following as disambiguation rules, not additional scoring keys. A reason that explains a single action is contextual evidence; recurring tendencies require the existing independent-scenario rule. A user may explicitly describe more than one tendency in the same answer. Do not infer the missing opposite, treat options as a keyed test, or assign a label because the language sounds similar.
+
+| Lens | Evidence that may support a selected facet | Insufficient or counterexample |
+|---|---|---|
+| DISC | Explicit preference to set direction (D), rally through interaction (I), maintain group cooperation or continuity (S), apply standards and check details (C) | Meeting a deadline by obligation; one precise sentence; a prior label alone |
+| Jungian | Explicit preference for outward engagement or inward reflection (E/I), concrete information or possibilities (S/N), criteria or personal values in judgment (T/F), settling plans or leaving options open (J/P) | Social skill, intelligence, empathy, job duties, punctuality; do not equate those with a letter |
+| IPC | Expressed preference for influencing direction (agency) and for interpersonal connection (communion), independently | Brevity, technical expertise, disagreement, or workload alone |
+| CSI-informed | Concrete described behavior in the particular selected facet | Motive attribution, moral character, diagnosis or a general style label from one facet |
+| FIRO-informed | User explicitly describes what they initiate or want in involvement, direction or professional acknowledgement | Assuming reciprocity, inferring a psychological need, conflating warmth with affection |
+| SOCIAL STYLE-inspired | Explicit self-reported manner of advocating (asking/telling) and displaying reactions (reserved/expressive) | Number of questions asked in this chat, forceful wording, friendliness alone |
+| Conflict modes | Explicit strategy and treatment of both parties' concerns in the scenario | Outcome alone, agreement for safety, a concession required by authority |
+| Insights-inspired | Explicit direction/action, social exploration, supportive cooperation or deliberate precision | DISC label, favorite color, color preference or official score claims |
+
+For conflicting descriptions, ask a neutral contrast only if it will change the output and remains within the agreed budget. Example: "Was that what you preferred, what the situation required, or both?" A role-constrained answer is not affirmative evidence of a general preference unless the user separately says the same behavior is their preference. Avoid leading prompts naming a target type. If the user expressly wants to interpret an existing official result, explain only the public concepts and the user's own supplied description, not instrument-specific score interpretation.
+
+## Framework source and rights boundaries
+
+Use named frameworks only for explanatory identification of public concepts, not as the name, branding or source of this original assessment. Keep all proprietary names attributed to the relevant model; no affiliation or endorsement is implied. DISC and Jungian: original qualitative prompts, no imported OSPP item bank or MBTI material; OSPP development licenses are noncommercial/share-alike (https://openpsychometrics.org/tests/ODAT/development/ and https://openpsychometrics.org/tests/OJTS/development/). IPC: published concept and study references, no IPIP item or key reuse. CSI, FIRO, SOCIAL STYLE, conflict modes and Insights: original scenarios; no reproduction of questionnaires, proprietary keys, branded charts, norm tables or report templates. Do not claim the MIT license grants rights to third-party marks or instruments. Model descriptions do not validate this skill's interview. If rights or source identity is uncertain, omit the disputed material and retain generic preference-only behavior; never fetch or copy a proprietary test at runtime.
