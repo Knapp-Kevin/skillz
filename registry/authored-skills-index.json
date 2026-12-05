@@ -375,8 +375,8 @@
       "license_verified_at": "2026-11-18",
       "provenance_path": "registry/skills/local-skills/source-debt-triage.yaml",
       "verification_path": "registry/verification/local-skills/source-debt-triage.yaml",
-      "skill_blob_sha": "e7a20e87ec8b5514e4eafc0658ab23b71c60b1c7",
-      "package_tree_sha": "7f7aec96cce319d93003764c4b589e277bb2f1c6",
+      "skill_blob_sha": "d1bdee62b07b1ec21e6c3e50152c99a0cdcea0c5",
+      "package_tree_sha": "92b83f22907cb522bdd0599e3d5e020748b5ff76",
       "package_file_count": 5,
       "review_status": "needs-re-review",
       "review_score": "NOT_ASSESSED_UPDATED_SOURCE",
@@ -385,14 +385,14 @@
       "publication_status": "reference-only-not-production-qualified",
       "rights_note": "Original first-party source scanner and fixtures. Archived TODO Harvester used solely as pinned capability and command comparator; account ownership does not confer copyright.",
       "source_pr": "https://github.com/Knapp-Kevin/skillz/pull/750",
-      "package_version": "1.2.1",
+      "package_version": "1.3.0",
       "capability_paths": [
         "software-engineering/maintenance"
       ],
       "capability_mapping_ref": "docs/reviews/2026-11-20-source-debt-v1-2-executable-harvest-review.md",
       "previous_reviewed_skill_blob_sha": "fdd0f7d5b4e3996e6bd440751385ee537ca100c0",
       "previous_reviewed_package_tree_sha": "bb92a4ea4130ca50c0b110d96ab439f1498d741f",
-      "review_note": "Current package includes OPTIONAL sanitized agent-observed GitHub issue route and multi-turn task continuation with explicit authority; source fingerprint updated without publishing an arbitrary version bump. Source-only contract QA pending. Previous exact-source reviews/host tests refer to the former blob c7cceef7235e7b52c5ea333956930ad95f5093e6 and remain historical, not current-content validation. GitHub posting account is not anonymous. Current source update: domain-specific injection challenge, categorical feedback, private preference routing and bounded recursive improvement. Prior receipts historical; host behavior NOT_RUN. Version unchanged. Nonregular source files skipped; bounded reads and incomplete directory enumeration hold complete coverage."
+      "review_note": "v1.3.0 candidate #1181: conservative lexical boundaries, C++ raw strings/Rust lifetimes, encodings/newline locators, same-line ordinals, bounded attempted reads/entries/bytes, hardlink/device exclusions and direct API limits. Four files refined; fourteen new executable regression methods and eight source cases; historical tests not exact current qualification. No new dependencies or mutation authority. Native NOT_RUN, independent review pending."
     },
     {
       "id": "decision-record-steward",

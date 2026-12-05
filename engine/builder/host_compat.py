@@ -251,7 +251,7 @@ CLAUDE_DISCOVERY = {
         "Audit skill trial evidence: frozen design, assigned outcomes, protected gates, paired statistics, resources and cohort continuity. Not a runner or host proof.",
     ),
     "source-debt-triage": (
-        "e7a20e87ec8b5514e4eafc0658ab23b71c60b1c7",
+        "d1bdee62b07b1ec21e6c3e50152c99a0cdcea0c5",
         "Audit codebase maintenance annotations as risk-ranked evidence-bound work; distinguish actionable defects, uncertain markers and obsolete remarks. No automatic edits.",
     ),
     "technology-change-intelligence": (

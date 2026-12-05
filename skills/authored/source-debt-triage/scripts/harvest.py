@@ -24,6 +24,8 @@ APPROXIMATE = {".js", ".jsx", ".ts", ".tsx"}
 SKIP_DIRS = frozenset({".git", "node_modules", "vendor", "dist", "build", ".venv", "__pycache__"})
 MAX_FILE_BYTES = 1_500_000
 MAX_FILES = 4000
+MAX_ENTRIES = 20000
+MAX_TOTAL_BYTES = 64_000_000
 
 
 def python_comments(text: str) -> tuple[list[tuple[int, str]], str]:
@@ -51,14 +53,35 @@ def c_comments(text: str, ext: str) -> tuple[list[tuple[int, str]], str]:
     comments = []
     n, i, line = len(text), 0, 1
     approximate = ext in APPROXIMATE
+    if ext in {".c", ".h", ".cc", ".cpp", ".hpp"} and re.search(r"\\\n|\?\?/|^\s*#\s*(?:if|ifdef|ifndef|elif|else|endif)\b", text, re.M):
+        approximate = True
+    if ext == ".java" and (re.search(r"\\u+[0-9a-fA-F]{4}", text) or '"""' in text):
+        approximate = True
     while i < n:
         ch = text[i]
         if ch == "\n":
             line += 1
             i += 1
             continue
+        if ext in {".c", ".h", ".cc", ".cpp", ".hpp"} and text.startswith('R"', i):
+            m = re.match(r'R"([^()\\\s\x00-\x1f\x7f]{0,16})\(', text[i:i+19])
+            if m:
+                end = ")" + m.group(1) + '"'
+                start = i + len(m.group(0))
+                stop = text.find(end, start)
+                if stop < 0:
+                    return comments, "PARSE_INCOMPLETE"
+                line += text.count("\n", i, stop + len(end))
+                i = stop + len(end)
+                continue
+            approximate = True
+        if ext == ".rs" and ch == "'":
+            lifetime = re.compile(r"'[A-Za-z_][A-Za-z_0-9]*").match(text, i)
+            if lifetime and text[lifetime.end():lifetime.end()+1] != "'":
+                i = lifetime.end()
+                continue
         if ext == ".rs" and ch == "r":
-            m = re.match(r'r(#{0,32})"', text[i:])
+            m = re.match(r'r(#{0,255})"', text[i:i+257])
             if m:
                 end = '"' + m.group(1)
                 start = i + len(m.group(0))
@@ -121,6 +144,8 @@ def c_comments(text: str, ext: str) -> tuple[list[tuple[int, str]], str]:
 
 
 def inspect(root: Path, max_rows: int = 100) -> dict:
+    if type(max_rows) is not int or not 0 <= max_rows <= 10000:
+        raise ValueError("max_rows must be in 0..10000")
     # Do not let Path.resolve() silently follow a caller-selected
     # symlinked root or parent before the authorized boundary is checked.
     # This is a lexical preflight, not a TOCTOU-proof filesystem sandbox:
@@ -131,15 +156,23 @@ def inspect(root: Path, max_rows: int = 100) -> dict:
     root = root.resolve(strict=True)
     if not root.is_dir():
         raise ValueError("Root must be a directory")
+    root_device = root.stat().st_dev
     markers = []
     counts = {kind: 0 for kind in ("TODO", "FIXME", "HACK", "XXX")}
     states, skipped = {}, []
-    unsupported = scanned = omitted = 0
+    unsupported = scanned = omitted = attempted = visited = bytes_read = 0
     stopped_at_limit = False
     def traversal_error(_error):
         # Do not echo the OS error or a possibly private absolute path.
         skipped.append({"path": "(withheld)", "reason": "directory-enumeration-failed"})
     for folder, dirs, files in os.walk(root, topdown=True, onerror=traversal_error, followlinks=False):
+        # This bounds processing, not os.walk directory-list allocation.
+        if visited + len(dirs) + len(files) > MAX_ENTRIES:
+            stopped_at_limit = True
+            skipped.append({"path": "(withheld)", "reason": "entry-budget-exhausted"})
+            dirs[:] = []
+            break
+        visited += len(dirs) + len(files)
         kept = []
         for d in sorted(dirs):
             p = Path(folder) / d
@@ -149,7 +182,13 @@ def inspect(root: Path, max_rows: int = 100) -> dict:
             if d in SKIP_DIRS or p.is_symlink():
                 skipped.append({"path": p.relative_to(root).as_posix(), "reason": "excluded-directory-or-symlink"})
             else:
-                kept.append(d)
+                try:
+                    if p.is_mount() or p.lstat().st_dev != root_device:
+                        skipped.append({"path": p.relative_to(root).as_posix(), "reason": "mount-or-device-boundary"})
+                    else:
+                        kept.append(d)
+                except OSError:
+                    skipped.append({"path": p.relative_to(root).as_posix(), "reason": "directory-stat-failed"})
         dirs[:] = kept
         for filename in sorted(files):
             p = Path(folder) / filename
@@ -161,38 +200,63 @@ def inspect(root: Path, max_rows: int = 100) -> dict:
             if ext not in PYTHON | C_STYLE:
                 unsupported += 1
                 continue
-            if scanned >= MAX_FILES:
+            if attempted >= MAX_FILES or bytes_read >= MAX_TOTAL_BYTES:
                 stopped_at_limit = True
                 omitted += 1
                 continue
+            attempted += 1
             try:
                 info = p.lstat()
                 if not stat.S_ISREG(info.st_mode):
                     skipped.append({"path": rel, "reason": "nonregular-file"})
                     continue
+                if info.st_nlink != 1 or info.st_dev != root_device:
+                    skipped.append({"path": rel, "reason": "hardlink-or-device-boundary"})
+                    continue
                 if info.st_size > MAX_FILE_BYTES:
                     skipped.append({"path": rel, "reason": "file-too-large"})
                     continue
+                remaining = MAX_TOTAL_BYTES - bytes_read
+                if info.st_size > remaining:
+                    stopped_at_limit = True
+                    skipped.append({"path": rel, "reason": "byte-budget-exhausted"})
+                    continue
+                reserved = min(MAX_FILE_BYTES + 1, remaining)
+                bytes_read += reserved
                 with p.open("rb") as stream:
-                    raw = stream.read(MAX_FILE_BYTES + 1)
+                    raw = stream.read(reserved)
+                if len(raw) != info.st_size:
+                    skipped.append({"path": rel, "reason": "size-changed-or-incomplete-read"})
+                    continue
+                bytes_read -= reserved - len(raw)
                 if len(raw) > MAX_FILE_BYTES:
                     skipped.append({"path": rel, "reason": "file-too-large"})
                     continue
-                content = raw.decode("utf-8")
-            except (OSError, UnicodeError):
+                encoding = tokenize.detect_encoding(io.BytesIO(raw).readline)[0] if ext in PYTHON else "utf-8-sig"
+                if encoding.lower().replace("_", "-") not in {"utf-8", "utf-8-sig", "ascii", "iso-8859-1", "latin-1"}:
+                    skipped.append({"path": rel, "reason": "unsupported-source-encoding"})
+                    continue
+                content = raw.decode(encoding).replace("\r\n", "\n").replace("\r", "\n")
+            except (OSError, UnicodeError, SyntaxError, LookupError):
                 skipped.append({"path": rel, "reason": "unreadable-or-not-utf8"})
                 continue
             scanned += 1
             found, state = python_comments(content) if ext in PYTHON else c_comments(content, ext)
             states[state] = states.get(state, 0) + 1
+            occurrence_by_line = {}
             for startline, comment in found:
+                position = startline
+                previous_offset = 0
                 for m in MARKER.finditer(comment):
                     kind = m.group(1).upper()
-                    position = startline + comment.count("\n", 0, m.start())
+                    position += comment.count("\n", previous_offset, m.start())
+                    previous_offset = m.start()
                     counts[kind] += 1
+                    occurrence_by_line[position] = occurrence_by_line.get(position, 0) + 1
                     if len(markers) < max_rows:
                         markers.append({
                             "file": rel, "line": position, "kind": kind,
+                            "line_occurrence": occurrence_by_line[position],
                             "subsystem": rel.split("/", 1)[0] if "/" in rel else "(root)",
                             "triage": "UNREVIEWED", "age": "AGE_UNKNOWN",
                             "tokenization": state,
@@ -207,14 +271,18 @@ def inspect(root: Path, max_rows: int = 100) -> dict:
         "scan_status": "PARTIAL" if partial else "COMPLETE_FOR_SUPPORTED_LEXICAL_PARSERS",
         "counts": counts, "markers_detected": total,
         "markers_reported": len(markers), "markers_not_shown": total - len(markers),
-        "source_files_scanned": scanned, "non_source_files_not_assessed": unsupported,
+        "source_files_scanned": scanned, "source_files_attempted": attempted,
+        "entries_observed": visited, "read_budget_charged_bytes": bytes_read,
+        "non_source_files_not_assessed": unsupported,
         "skipped": skipped, "skipped_count": len(skipped),
         "files_beyond_scan_limit": omitted, "tokenization_states": states,
         "markers": markers,
         "limitations": [
             "No age, issue status, root cause or triage disposition established",
             "Python comment tokens exact for parsable input; C-like lexical scan is not compiler parsing",
-            "JS/TS regex, template interpolation and conditional preprocessors need review",
+            "JS/TS regex/templates, C/C++ preprocessing and Java Unicode/text blocks need review",
+            "Entry budget bounds processing, not os.walk allocation; host isolation and resource limits required",
+            "Hardlinks and detected mounts/device crossings skipped; not a sandbox against bind mounts or concurrent changes",
             "Generated/vendor directories excluded by declared scope, not confirmed provenance",
             "Untracked/worktree changes possible; caller must pin revision and review diff",
             "Marker text intentionally not printed to prevent source-secret leakage",

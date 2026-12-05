@@ -165,6 +165,81 @@ class HarvestAcceptance(unittest.TestCase):
         self.assertNotIn("curl", str(r["markers"]))
         self.assertEqual(r["markers"][0]["kind"], "TODO")
 
+    def test_cpp_raw_string_ignores_embedded_comment(self):
+        r = self.inspect({"a.cpp": 'auto x = R"tag(a " // TODO fake\n)tag";\n// FIXME real\n'})
+        self.assertEqual(r["counts"]["TODO"], 0)
+        self.assertEqual(r["counts"]["FIXME"], 1)
+
+    def test_rust_lifetime_does_not_swallow_comment(self):
+        r = self.inspect({"a.rs": "fn f(x: &'static str) { }\n// TODO real\n"})
+        self.assertEqual(r["counts"]["TODO"], 1)
+        self.assertEqual(r["scan_status"], "COMPLETE_FOR_SUPPORTED_LEXICAL_PARSERS")
+
+    def test_c_splice_requires_review(self):
+        r = self.inspect({"a.c": "// comment " + chr(92) + "\nTODO continued\n"})
+        self.assertEqual(r["scan_status"], "PARTIAL")
+
+    def test_c_conditional_requires_review(self):
+        r = self.inspect({"a.c": "#if 0\n// TODO inactive\n#endif\n"})
+        self.assertEqual(r["scan_status"], "PARTIAL")
+
+    def test_java_unicode_requires_review(self):
+        r = self.inspect({"a.java": chr(92) + "u002f" + chr(92) + "u002f TODO encoded\n"})
+        self.assertEqual(r["scan_status"], "PARTIAL")
+
+    def test_java_text_block_requires_review(self):
+        r = self.inspect({"a.java": 'String s = """\n// TODO fake\n""";\n'})
+        self.assertEqual(r["scan_status"], "PARTIAL")
+
+    def test_python_bom_crlf(self):
+        r = self.inspect({"a.py": "\ufeff# TODO\r\n# FIXME\r\n"})
+        self.assertEqual(r["scan_status"], "COMPLETE_FOR_SUPPORTED_LEXICAL_PARSERS")
+        self.assertEqual([m["line"] for m in r["markers"]], [1, 2])
+
+    def test_cr_only_lines(self):
+        r = self.inspect({"a.c": "// TODO\r// FIXME\r"})
+        self.assertEqual([m["line"] for m in r["markers"]], [1, 2])
+
+    def test_distinct_occurrence_identity(self):
+        r = self.inspect({"a.py": "# TODO TODO FIXME\n"})
+        self.assertEqual([m["line_occurrence"] for m in r["markers"]], [1, 2, 3])
+
+    def test_attempt_budget_counts_failed_reads(self):
+        tmp, root = fixture({"a.py": "", "b.py": "# TODO\n"})
+        self.addCleanup(tmp.cleanup)
+        (root / "a.py").write_bytes(b"\xff")
+        with patch.object(harvest, "MAX_FILES", 1):
+            r = harvest.inspect(root)
+        self.assertEqual(r["source_files_attempted"], 1)
+        self.assertEqual(r["markers_detected"], 0)
+        self.assertEqual(r["scan_status"], "PARTIAL")
+
+    def test_entry_budget_stops_processing(self):
+        with patch.object(harvest, "MAX_ENTRIES", 1, create=True):
+            r = self.inspect({"a.py": "# TODO\n", "b.py": "# FIXME\n"})
+        self.assertEqual(r["scan_status"], "PARTIAL")
+        self.assertEqual(r["markers_detected"], 0)
+
+    def test_total_byte_budget(self):
+        with patch.object(harvest, "MAX_TOTAL_BYTES", 7, create=True):
+            r = self.inspect({"a.py": "# TODO\n", "b.py": "# FIXME\n"})
+        self.assertEqual(r["markers_detected"], 1)
+        self.assertEqual(r["scan_status"], "PARTIAL")
+        self.assertLessEqual(r["read_budget_charged_bytes"], 7)
+
+    def test_hardlink_skipped(self):
+        tmp, root = fixture({"a.py": "# TODO\n"})
+        self.addCleanup(tmp.cleanup)
+        os.link(root / "a.py", root / "b.py")
+        r = harvest.inspect(root)
+        self.assertEqual(r["markers_detected"], 0)
+        self.assertEqual(r["scan_status"], "PARTIAL")
+
+    def test_invalid_direct_api_limit(self):
+        for limit in (-1, True, 10001):
+            with self.subTest(limit=limit), self.assertRaises(ValueError):
+                self.inspect({"a.py": "# TODO\n"}, max_rows=limit)
+
     def test_compare_actual_legacy_grep_to_new_comment_context(self):
         tmp, root = fixture({
             "src/a.py": '# TODO real\ns="FIXME fake"\nfix_HACK = 10\n',
