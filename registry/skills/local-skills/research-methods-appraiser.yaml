@@ -1,7 +1,7 @@
 schema_version: 1
 skill_name: research-methods-appraiser
 display_name: "Research Methods Appraiser"
-skill_version: "1.1.0"
+skill_version: "1.1.1"
 source_id: local-skills
 source_repository: https://github.com/Knapp-Kevin/skillz
 source_path: skills/authored/research-methods-appraiser/SKILL.md
@@ -19,13 +19,15 @@ portability: high
 review_status: needs-re-review
 dependency_status: self-contained-text-package
 dependencies: "Host access to scoped sources as authorized; no bundled runtime or credentials"
-content_blob_sha: 5dc43649df30b5732edde002feb0624a3c100f82
-complete_package_tree_sha: f03e113314fc80052ba992f4536578cf1c22216e
+content_blob_sha: 1250adf1cbabbb2a7bdbd8fb03931558caa4ccbc
+complete_package_tree_sha: 372e3e40626087fef496176ee0a7fd97ddb1c2f0
 historical_comparator: skills/paper-digest/SKILL.md
 historical_origin_status: "Repository account and author marker identified; underlying authorship and licensing unknown"
 rights_resolution: "New original instructions and synthetic examples MIT; historical source not imported or relicensed"
 import_eligibility: review-required
-rationale: "Exact current v1.1 package static reviewed 18/20; source-specific functional remediation in docs/reviews/2026-11-18-research-parity-v1-1.md. No host validation."
+rationale: "Historical v1.1 package static reviewed 18/20; source-specific functional remediation in docs/reviews/2026-11-18-research-parity-v1-1.md. No host validation."
 
 # #1033: bounded consumer adaptation delta; prior exact source receipts remain historical.
 # Current native behavior and storage are NOT_RUN. No new consumer runtime.
+
+# v1.1.1 candidate #1178; exact qualification pending.

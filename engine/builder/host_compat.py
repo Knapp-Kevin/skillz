@@ -239,7 +239,7 @@ CLAUDE_DISCOVERY = {
         "Create, improve or audit repository READMEs, onboarding, badges, navigation, links and evidence-backed claims. Not for changing product features, governance or releases.",
     ),
     "research-methods-appraiser": (
-        "5dc43649df30b5732edde002feb0624a3c100f82",
+        "1250adf1cbabbb2a7bdbd8fb03931558caa4ccbc",
         "Appraise scientific or technical research design, measurements, baselines and replication evidence for engineering adoption decisions. Not abstract paraphrasing.",
     ),
     "sandler-conversation-strategist": (

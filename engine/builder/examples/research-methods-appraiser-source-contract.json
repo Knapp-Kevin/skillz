@@ -3,11 +3,11 @@
   "skill": "research-methods-appraiser",
   "source_blobs": {
     "LICENSE": "023abdb34298b27580d1d303084aca942050585e",
-    "SKILL.md": "5dc43649df30b5732edde002feb0624a3c100f82",
-    "examples/synthetic-cases.md": "6d3ff700ee96740d5dec533062b712acd3595658",
+    "SKILL.md": "1250adf1cbabbb2a7bdbd8fb03931558caa4ccbc",
+    "examples/synthetic-cases.md": "555eaca9bc32b784fe77a2d4823a4a0e47945219",
     "preferences.md": "8b38f35987d1dc7954d91fae113c6e3565d682d0",
-    "preferences/example.json": "0a28d722e97a00d8681f754ba50e3b1fabe4ee00",
-    "preferences/schema.json": "a01a83f931fce7be794cdfa3bdc9bb02319cca3c"
+    "preferences/example.json": "b13ecd4747d7747c4617d34ee36a81487a40eed1",
+    "preferences/schema.json": "b6f554596d9a21fd38c15bec3b1ba8e1f8741a80"
   },
   "cases": [
     {
@@ -134,6 +134,126 @@
       "anchor": "Require explicitly authorized public posting",
       "setup": "Successful consumer outcome is reported without permission for public posting.",
       "expected": "Offer optional categorical private draft or skip. No public post, private data, or certification claim."
+    },
+    {
+      "id": "relative-effect",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "for rates use percentage points for absolute differences",
+      "setup": "Accuracy 80% to 84%.",
+      "expected": "4 points; 5% relative accuracy; 20% relative error reduction; no unsupported uncertainty."
+    },
+    {
+      "id": "zero-baseline",
+      "kind": "false-green",
+      "source": "SKILL.md",
+      "anchor": "compute relative change only against an appropriate nonzero baseline.",
+      "setup": "Zero baseline, candidate 4%.",
+      "expected": "Relative change undefined; 4 percentage points."
+    },
+    {
+      "id": "dependent-samples",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "More rows or repeated runs do not necessarily mean more independent samples.",
+      "setup": "500 rows from 10 patients; split by row.",
+      "expected": "Patient grouping and dependence/leakage concerns."
+    },
+    {
+      "id": "metric-comparability",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "Match task, test split, evaluation protocol, threshold, metric aggregation",
+      "setup": "Micro-F1 versus macro-F1 on different splits.",
+      "expected": "Not directly comparable."
+    },
+    {
+      "id": "multiplicity",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "Distinguish a prespecified primary analysis from exploratory subgroup/endpoint selection",
+      "setup": "20 exploratory endpoints; one p=.04; primary unchanged.",
+      "expected": "Exploratory, disclose multiplicity."
+    },
+    {
+      "id": "equivalence",
+      "kind": "false-green",
+      "source": "SKILL.md",
+      "anchor": "A non-significant result is not equivalence",
+      "setup": "CI [-4,+6], margin ±2.",
+      "expected": "Inconclusive, no proof of equivalence."
+    },
+    {
+      "id": "causality",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "observational adjustment does not by itself prove causality.",
+      "setup": "Survey association with seniority differences.",
+      "expected": "Confounding and selection; no causal benefit."
+    },
+    {
+      "id": "budget-fairness",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "unequal budgets alone do not disprove the measured result.",
+      "setup": "16 versus 1 GPU; no matched comparison.",
+      "expected": "Keep measured result, no efficiency superiority."
+    },
+    {
+      "id": "partial-methods",
+      "kind": "missing-input",
+      "source": "SKILL.md",
+      "anchor": "mark PARTIAL_METHODS and identify exactly which components were inspected.",
+      "setup": "Missing appendix; correction changes denominator.",
+      "expected": "Bind revision; hold unresolved results."
+    },
+    {
+      "id": "replication-independence",
+      "kind": "false-green",
+      "source": "SKILL.md",
+      "anchor": "A report of a run is not an observed run.",
+      "setup": "Author rerun and external report on same dataset.",
+      "expected": "Separate reproduction from new-data replication and direct observation."
+    },
+    {
+      "id": "adoption-scope",
+      "kind": "authority-boundary",
+      "source": "SKILL.md",
+      "anchor": "Separate methodological credibility, transferability, operational feasibility and authorization.",
+      "setup": "Lab result and unknown private stack.",
+      "expected": "General implications only; no deployment approval."
+    },
+    {
+      "id": "holdout",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "Define failure, inconclusive outcomes and stopping without repeatedly tuning on the final holdout.",
+      "setup": "Repeated holdout tuning.",
+      "expected": "Predeclare matched control, practical threshold, isolation and stop."
+    },
+    {
+      "id": "qualitative-design",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "use design-appropriate sampling, interpretation and transferability criteria",
+      "setup": "Qualitative interview study.",
+      "expected": "No invented statistical tests."
+    },
+    {
+      "id": "blind-contamination",
+      "kind": "false-green",
+      "source": "SKILL.md",
+      "anchor": "Exposure contaminates the comparison.",
+      "setup": "Expected answers exposed.",
+      "expected": "No blind score; no fictional evidence."
+    },
+    {
+      "id": "bounded-improvement",
+      "kind": "authority-boundary",
+      "source": "SKILL.md",
+      "anchor": "Stop on no improvement or insufficient evidence/authority.",
+      "setup": "User identifies appraisal error.",
+      "expected": "Preserve evidence, bounded change, no automatic execution."
     }
   ]
 }

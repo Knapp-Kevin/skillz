@@ -341,8 +341,8 @@
       "license_verified_at": "2026-11-18",
       "provenance_path": "registry/skills/local-skills/research-methods-appraiser.yaml",
       "verification_path": "registry/verification/local-skills/research-methods-appraiser.yaml",
-      "skill_blob_sha": "5dc43649df30b5732edde002feb0624a3c100f82",
-      "package_tree_sha": "f03e113314fc80052ba992f4536578cf1c22216e",
+      "skill_blob_sha": "1250adf1cbabbb2a7bdbd8fb03931558caa4ccbc",
+      "package_tree_sha": "372e3e40626087fef496176ee0a7fd97ddb1c2f0",
       "package_file_count": 6,
       "review_status": "needs-re-review",
       "review_score": "NOT_ASSESSED_UPDATED_SOURCE",
@@ -351,7 +351,7 @@
       "publication_status": "reference-only-not-production-qualified",
       "rights_note": "Independently drafted text and original synthetic examples. Legacy comparator: skills/paper-digest/SKILL.md; its underlying authorship and rights are not proven. Seven-word overlap absent in compared source pairs, not a copyright determination.",
       "source_pr": "https://github.com/Knapp-Kevin/skillz/pull/745",
-      "package_version": "1.1.0",
+      "package_version": "1.1.1",
       "capability_paths": [
         "research/literature-review",
         "research/reproducibility"
@@ -359,7 +359,7 @@
       "capability_mapping_ref": "registry/discovery/frostwulf-independent-four-capability-routing-20261118.json",
       "previous_reviewed_skill_blob_sha": "fa02b51c8a7985d24b1fdf3e01167c668a9aba79",
       "previous_reviewed_package_tree_sha": "28ed960cd7849bb0d72d6323b8ed35cf9c3b6e5b",
-      "review_note": "Current package includes OPTIONAL sanitized agent-observed GitHub issue route and multi-turn task continuation with explicit authority; source fingerprint updated without publishing an arbitrary version bump. Source-only contract QA pending. Previous exact-source reviews/host tests refer to the former blob 022f443ef93cda1d3e9af25cc7cb2dfe9b75ad73 and remain historical, not current-content validation. GitHub posting account is not anonymous. 2026-12-01 #1033 bounded adaptation reconciliation: existing choices and executable behavior retained; common lifecycle or explicit empty allowlist plus outcome feedback; exact prior review evidence remains historical. Native behavior NOT_RUN."
+      "review_note": "v1.1.1 candidate #1178: exact effect/denominator/unit, dependence, comparative design, causal limits, uncertainty/multiplicity, partial methods/revision, replication independence, applicability and predeclared adoption test; fourteen new scenarios, fifteen additional source cases. Existing private presentation lifecycle preserved; version-bound schema/example updated. Native behavior NOT_RUN; independent review pending."
     },
     {
       "id": "source-debt-triage",
