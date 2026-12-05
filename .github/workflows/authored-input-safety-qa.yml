@@ -7,33 +7,77 @@ on:
 permissions:
   contents: read
 jobs:
-  curator-counterexamples:
+  curator-mature:
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ['3.9', '3.11', '3.13']
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          ref: 97f3ef66788dd354b63cb02d6102b2670194d5ce
+          ref: baa3b14f74698f2cab88c7b2021c85b6bca90595
           persist-credentials: false
-      - name: Exact candidate synthetic challenges
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Exact source, regression and isolated mutation challenge
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = "97f3ef66788dd354b63cb02d6102b2670194d5ce"
-          test "$(git rev-parse HEAD:skills/authored/file-lifecycle-curator)" = "a1a93f535b510347c23c359eaec0de127b73c935"
+          test "$(git rev-parse HEAD)" = "baa3b14f74698f2cab88c7b2021c85b6bca90595"
+          test "$(git rev-parse HEAD:skills/authored/file-lifecycle-curator)" = "dc436b5032d6684884414ea189d9426a4df577b9"
           cd skills/authored/file-lifecycle-curator
-          PYTHONPATH=tests python3 -B - <<'PY'
-          import copy, json
-          from test_recurring_access import RecurringAccessTests, access, reconcile
-          t=RecurringAccessTests(); t.setUp()
-          print("PROBE_CONFIG_WITHOUT_EXACT_SLOT",t.setup_status())
-          r=dict(scheduler_id="unbound-other-job",config=t.config,enabled=True,readback_verified=True)
-          print("PROBE_UNBOUND_SCHEDULER",t.setup_status(lookup="existing",receipt=r))
-          print("PROBE_REPEATED_OFFER",t.setup_status(choice="undecided"),t.setup_status(choice="undecided"))
-          c=t.candidates(); c[0]["disclosure_check"]="denied"
-          try:
-              out=t.query(candidates=[c[0],copy.deepcopy(c[0]),c[1]])
-              print("PROBE_HIDDEN_DUPLICATE",out["status"],len(out["results"]))
-          except reconcile.Invalid:
-              print("PROBE_HIDDEN_DUPLICATE","INVALID_INSTEAD_OF_SUPPRESSION")
-          print("PROBE_INVOCATION_GATE_PRESENT",hasattr(access,"run_decision"))
+          python -B -m unittest discover -s tests -p 'test_*.py' -v
+          PYTHONPATH=tests python -B - <<'PY'
+          import pathlib, types, unittest
+          from unittest.mock import patch
+          import test_recurring_access as t
+          source=pathlib.Path(t.access.__file__).read_text()
+          mutants=[
+              ("typed-approval",'not _same_config(approved_config, config)','approved_config != config','test_approval_and_readback_do_not_coerce_bool_to_integer'),
+              ("slot",'reconcile.check(type(slot) is dict and set(slot) == keys)','reconcile.check(type(slot) is dict)','test_exact_recurrence_slot_required_and_type_checked'),
+              ("job-id",'if receipt["scheduler_id"] != expected_scheduler_id:','if False:','test_scheduler_identity_independently_bound'),
+              ("prior-offer",'if offer_already_seen:','if False:','test_prior_offer_not_repeated'),
+              ("hidden-duplicate",'        row = records.get(rid)','        reconcile.check(rid not in seen)\n        seen.add(rid)\n        row = records.get(rid)','test_hidden_duplicate_does_not_change_visible_result'),
+              ("revocation",'if grant_state != "active":','if False:','test_run_inactive_and_replayed_or_unverified_ledger_hold'),
+              ("budget",'if planned > config[key]:','if False:','test_run_identity_and_all_budget_dimensions'),
+              ("derived-write",'if derived_write_requested and not config["derived_writes"]:','if False:','test_run_derived_write_requires_grant'),
+              ("current-acl",'or row["viewer_check"] != "current-authorized"','or False','test_current_acl_overrides_cached_grant'),
+              ("revision",'or candidate["source_revision"] != row["source_revision"]','or False','test_stale_revision_and_relocated_locator_suppressed')
+          ]
+          # The hidden-duplicate inverse must preserve the ordinary visible path.
+          for name,old,new,method in mutants:
+              assert source.count(old)==1, name
+              code=source.replace(old,new,1)
+              if name=="hidden-duplicate":
+                  code=code.replace('        reconcile.check(rid not in seen)\n        seen.add(rid)\n        coverage = candidate["coverage"]','        coverage = candidate["coverage"]',1)
+              mod=types.ModuleType("isolated_mutant")
+              exec(compile(code,"<isolated-mutant>","exec"),mod.__dict__)
+              result=unittest.TestResult()
+              with patch.object(t,"access",mod):
+                  t.RecurringAccessTests(method).run(result)
+              assert result.testsRun==1,name
+              if name=="hidden-duplicate":
+                  assert len(result.errors)==1 and "INVALID_SNAPSHOT" in result.errors[0][1],(name,result.errors,result.failures)
+              else:
+                  assert result.failures and not result.errors,(name,result.failures,result.errors)
+              print("MUTATION_DETECTED",name,flush=True)
+          PY
+      - name: Static host profiles
+        if: matrix.python-version == '3.11'
+        run: |
+          set -euo pipefail
+          python -B engine/builder/host_compat.py --skill file-lifecycle-curator --require-authored-ready > /tmp/curator-host.json
+          python -B - <<'PY'
+          import json
+          from pathlib import Path
+          d=json.loads(Path("/tmp/curator-host.json").read_text())
+          assert len(d["results"])==10 and all(r["package_ready"] for r in d["results"])
+          assert d["host_qualification"]=="NOT_TESTED"
+          for r in d["results"]: print("STATIC_HOST",r["host"],r["package_ready"],r.get("host_loaded"),r.get("behavior_tested"))
+          print("UNASSESSED",json.dumps(d["unassessed_hosts"]))
+          c=json.loads(Path("engine/builder/examples/file-lifecycle-curator-source-contract.json").read_text())
+          assert len(c["cases"])==36
+          print("DESIGNED_CASES",len(c["cases"]),"NATIVE_NOT_RUN")
           PY
