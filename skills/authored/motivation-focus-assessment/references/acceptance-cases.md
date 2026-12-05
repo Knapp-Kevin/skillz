@@ -44,3 +44,15 @@ These are designed behavioral cases, not observed outcomes; a matching source an
 | A38 | Budget exhausted | No automatic expansion |
 | A39 | User values autonomy but wants structured help | Direct preference takes precedence over inference |
 | A40 | Skillz source anchors pass | No claim of behavioral trial or validation |
+| A41 | Quick route across two contexts | Confirm actual question budget before expanding |
+| A42 | One reply clearly addresses two prompts | Reuse origin; mark only explicitly addressed prompts |
+| A43 | Ambiguous context attribution | Clarify or leave unknown, no guessed mapping |
+| A44 | User withdraws a single answer | Count withdrawn separately until scope revision |
+| A45 | Context state lost | No invented coverage count |
+| A46 | Important task lacks required access | Separate priority and opportunity from desire |
+| A47 | User approves only report | No implied reusable clause approval |
+| A48 | Unmatched task sizes in comparison | INCONCLUSIVE, no speed-based conclusion |
+| A49 | User prefers method despite inconclusive trial | Direct preference, not demonstrated effect |
+| A50 | User requests stop mid-batch | End elicitation without compulsory closure |
+| A51 | All prompts answered but weak evidence | Complete coverage, no fabricated tentative pattern |
+| A52 | Copyable instruction lacks stop boundary | Hold or revise clause before export |

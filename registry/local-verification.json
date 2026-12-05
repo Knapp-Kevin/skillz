@@ -1158,6 +1158,38 @@
       },
       "notes": "Independent exact v0.9.1 ACCEPT_SCOPE for stable portable source reference only: https://github.com/Knapp-Kevin/skillz/issues/1141#issuecomment-7429873717. Seven static regression suites (167 checks) passed; ten assessed host packaging profiles ready, two unassessed; three hosted workflows passed. Four single-run controlled emulation scripts reported successful, not native host tests. 92 behavioral definitions NOT_RUN as suite; 54 source anchors verified. Seven reviewer advisories, unrelated registry validation failures, vendor rights owner confirmation and contextual same-account independence limitations retained. Owner gate, integrated-head checks and actual delivery pending. No numeric rubric, professional, psychometric or production validation. See docs/reviews/2026-12-04-communication-style-assessment-v091-admission.md.",
       "reviewed_at": "2026-12-04"
+    },
+    {
+      "skill_name": "motivation-focus-assessment",
+      "local_path": "skills/authored/motivation-focus-assessment/SKILL.md",
+      "fingerprint_algorithm": "git-blob-sha1",
+      "content_blob_sha": "e9bcc1fcf2061bf6b5bcf16a400ddf026c0a76e6",
+      "complete_package_tree_sha": "514fe2e99434a03449dbbbd4789a94726adff3fb",
+      "verification_status": "unverified",
+      "validation_status": "not-run",
+      "rubric_score": "NOT_ASSESSED_NUMERIC_RUBRIC",
+      "tags": {
+        "use_case": [
+          "communication",
+          "evaluation"
+        ],
+        "lifecycle": [
+          "discovery",
+          "design"
+        ],
+        "characteristic": [
+          "evidence-first",
+          "human-review",
+          "safety-bounded"
+        ],
+        "authority": [
+          "generate-only"
+        ],
+        "portability": [
+          "high"
+        ]
+      },
+      "notes": "Author development candidate v0.2.0 (#1174), G0 BUILD #7432270914. Six original non-scored dimensions; quick/full/targeted and preference-only routes, bounded context-aware prompt ledger, optional user-run comparisons, user-reviewed profile and separately approved support clauses. 52 behavioral definitions NOT_RUN. No third-party questionnaire imports, normative score, clinical inference, independent review, admission or publication."
     }
   ],
   "retired_legacy_records": [

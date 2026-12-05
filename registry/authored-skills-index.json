@@ -1535,6 +1535,33 @@
       "rights_note": "Original informal reflection; no proprietary instrument items or scoring; no official equivalence or psychometric claim.",
       "package_version": "0.9.1",
       "review_note": "Independent exact v0.9.1 ACCEPT_SCOPE for stable portable source reference only: https://github.com/Knapp-Kevin/skillz/issues/1141#issuecomment-7429873717. Seven static regression suites (167 checks) passed; ten assessed host packaging profiles ready, two unassessed; three hosted workflows passed. Four single-run controlled emulation scripts reported successful, not native host tests. 92 behavioral definitions NOT_RUN as suite; 54 source anchors verified. Seven reviewer advisories, unrelated registry validation failures, vendor rights owner confirmation and contextual same-account independence limitations retained. Owner gate, integrated-head checks and actual delivery pending. No numeric rubric, professional, psychometric or production validation. See docs/reviews/2026-12-04-communication-style-assessment-v091-admission.md."
+    },
+    {
+      "id": "motivation-focus-assessment",
+      "display_name": "Motivation & Focus Assessment",
+      "source_class": "first-party-authored",
+      "origin_issue": "https://github.com/Knapp-Kevin/skillz/issues/1174",
+      "package_path": "skills/authored/motivation-focus-assessment",
+      "entrypoint": "skills/authored/motivation-focus-assessment/SKILL.md",
+      "source_repository": "https://github.com/Knapp-Kevin/skillz",
+      "license_spdx": "MIT",
+      "license_file": "skills/authored/motivation-focus-assessment/LICENSE",
+      "license_inheritance": "Original authored instructions and fictional scenarios; bundled MIT license.",
+      "copyright_holder": "Kevin Knapp",
+      "license_verified_at": "2026-12-05",
+      "provenance_path": "registry/skills/local-skills/motivation-focus-assessment.yaml",
+      "verification_path": "registry/verification/local-skills/motivation-focus-assessment.yaml",
+      "skill_blob_sha": "e9bcc1fcf2061bf6b5bcf16a400ddf026c0a76e6",
+      "package_tree_sha": "514fe2e99434a03449dbbbd4789a94726adff3fb",
+      "package_file_count": 6,
+      "review_status": "needs-re-review",
+      "review_score": "NOT_ASSESSED_NUMERIC_RUBRIC",
+      "behavioral_validation": "not-run",
+      "host_authority": "generate-only; no persistence or external actions",
+      "publication_status": "reference-only-not-production-qualified",
+      "rights_note": "Original concept-informed non-scored prompts and scenarios; no proprietary questionnaire or scoring, no validated measure claim.",
+      "package_version": "0.2.0",
+      "review_note": "Author development candidate v0.2.0 (#1174), G0 BUILD #7432270914. Six original non-scored dimensions; quick/full/targeted and preference-only routes, bounded context-aware prompt ledger, optional user-run comparisons, user-reviewed profile and separately approved support clauses. 52 behavioral definitions NOT_RUN. No third-party questionnaire imports, normative score, clinical inference, independent review, admission or publication."
     }
   ]
 }
