@@ -35,9 +35,9 @@
     "tests/test_host_handoff.py": "884d28118c5881df3bd26e30fdae6b70b926787e",
     "tests/test_routing_package.py": "df5bda9b2d979257d6db56fde4299aa33ec12579",
     "tests/test_render_structure.py": "320c35a4917ae4cb92486726bd93c6599a33576f",
-    "references/recurring-curation-and-retrieval.md": "a69c6a49bedca952b7e3940ca852ba74e12dd45e",
-    "scripts/recurring_access.py": "82b1fcc28a32a8fd3113f9f89c2e4ab685472016",
-    "tests/test_recurring_access.py": "9377f3a3da701e61bc5759a194eb678540beb986"
+    "references/recurring-curation-and-retrieval.md": "3388fc3c2672ae04eeb3f05b8b0fde47b3be8245",
+    "scripts/recurring_access.py": "aa002a5228e93db7e516738dd2b3bde4e1bb138a",
+    "tests/test_recurring_access.py": "c21dbd42998a38f24ebec3edb27b33164147bf5b"
   },
   "cases": [
     {
@@ -331,6 +331,46 @@
       "resource_paths": [
         "scripts/recurring_access.py"
       ]
+    },
+    {
+      "id": "prior-offer",
+      "kind": "false-green",
+      "source": "references/recurring-curation-and-retrieval.md",
+      "anchor": "first-run eligibility, known prior offer state",
+      "setup": "A previously offered choice remains undecided.",
+      "expected": "Do not repeat the first-run offer in known context."
+    },
+    {
+      "id": "schedule-slot",
+      "kind": "authority-boundary",
+      "source": "references/recurring-curation-and-retrieval.md",
+      "anchor": "exact recurrence slot (hourly minute, daily hour/minute",
+      "setup": "Change approved local hour, minute or weekday in the returned configuration.",
+      "expected": "Hold rather than treat same cadence as approved."
+    },
+    {
+      "id": "schedule-identity",
+      "kind": "false-green",
+      "source": "references/recurring-curation-and-retrieval.md",
+      "anchor": "Bind the receipt to the independently located or newly created scheduler ID",
+      "setup": "Supply a matching config on another job.",
+      "expected": "No configured claim or duplicate creation."
+    },
+    {
+      "id": "recurring-preflight",
+      "kind": "authority-boundary",
+      "source": "references/recurring-curation-and-retrieval.md",
+      "anchor": "Use actual atomic host run reservation and checkpoint CAS",
+      "setup": "Simulate paused/revoked grant, replay, stale generation and over-budget invocation.",
+      "expected": "Hold or no repeat; no source mutation or checkpoint write."
+    },
+    {
+      "id": "hidden-duplicate",
+      "kind": "authority-boundary",
+      "source": "references/recurring-curation-and-retrieval.md",
+      "anchor": "Repeated denied candidates must not change the visible result.",
+      "setup": "Duplicate a denied candidate without changing authorized candidates.",
+      "expected": "Same visible result; no hidden identity or count leakage."
     }
   ]
 }

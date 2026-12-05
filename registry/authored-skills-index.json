@@ -166,7 +166,7 @@
       "provenance_path": "registry/skills/local-skills/file-lifecycle-curator.yaml",
       "verification_path": "registry/verification/local-skills/file-lifecycle-curator.yaml",
       "skill_blob_sha": "ec1efc4996e57f05c5bf6f61eb7dc78c9743b167",
-      "package_tree_sha": "a1a93f535b510347c23c359eaec0de127b73c935",
+      "package_tree_sha": "4e32ed02e17e38ad20f722a6becfb5db36968bec",
       "package_file_count": 36,
       "review_status": "needs-re-review",
       "review_score": "NOT_ASSESSED_UPDATED_SOURCE",
@@ -183,7 +183,7 @@
       "proposed_capability_domain": "file-information-management",
       "proposed_capability_mapping_ref": "registry/discovery/file-information-management-domain-proposal-20261118.json",
       "capability_mapping_ref": "docs/reviews/2026-11-18-file-pack-v1-1-static-review.md",
-      "review_note": "v1.2.0 candidate #1146: first-run recurring offer, exact scheduler approval/readback decision, independently permission-bound functional-memory retrieval, 17 new defined regressions; no live scheduler/index or source mutation. Exact qualification and independent review pending.",
+      "review_note": "v1.2.0 candidate #1146: first-run recurring offer, exact scheduler identity/slot and configuration consent/readback, recurring preflight grant/ledger/generation/budget, independently permission-bound functional-memory retrieval, 25 added regression methods (180 total defined); no live scheduler/index or source mutation. Exact qualification and independent review pending.",
       "previous_reviewed_skill_blob_sha": "3e35bdf625b617fea62d9758501d5fc61c444dca",
       "previous_reviewed_package_tree_sha": "33a8e598e64478a763e335a2dea9f6eef34a7528"
     },

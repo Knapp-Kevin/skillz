@@ -15,9 +15,9 @@ def snapshot():
 
 
 def config(scope):
-    return {"scope": scope, "cadence": "daily", "timezone": "America/New_York",
+    return {"scope": scope, "cadence": "daily", "schedule_slot": {"hour": 9, "minute": 30}, "timezone": "America/New_York",
             "store_id": "private-store", "delivery_id": "private-audience",
-            "exclusions": ["secret-root"], "max_files": 50, "max_seconds": 300,
+            "exclusions": ["secret-root"], "max_depth": 5, "max_files": 50, "max_seconds": 300,
             "max_cost_units": 0, "expires_at": "2027-01-01T00:00:00-05:00",
             "report_no_change": False, "derived_writes": True, "grant_id": "grant-one"}
 
@@ -31,7 +31,7 @@ class RecurringAccessTests(unittest.TestCase):
         self.scope = self.current["scope"]
         self.config = config(self.scope)
         self.kw = dict(usable_baseline=True, choice="accept", scheduler_available=True,
-                       current_authority=True, config=self.config,
+                       current_authority=True, offer_already_seen=False, config=self.config,
                        approved_config=copy.deepcopy(self.config), lookup="none")
 
     def setup_status(self, **changes):
@@ -69,7 +69,7 @@ class RecurringAccessTests(unittest.TestCase):
         changed={**self.config,"max_cost_units":False}
         self.assertEqual(self.setup_status(approved_config=changed),"NOT_CONFIGURED_APPROVAL_REQUIRED")
         receipt=dict(scheduler_id="schedule-one",config=changed,enabled=True,readback_verified=True)
-        self.assertEqual(self.setup_status(lookup="existing",receipt=receipt),"SCHEDULER_READBACK_HOLD")
+        self.assertEqual(self.setup_status(lookup="existing",expected_scheduler_id="schedule-one",receipt=receipt),"SCHEDULER_READBACK_HOLD")
 
     def test_proposal_not_configured(self):
         self.assertEqual(self.setup_status(),"APPROVED_PROPOSAL_NOT_CONFIGURED")
@@ -77,9 +77,9 @@ class RecurringAccessTests(unittest.TestCase):
         self.assertEqual(self.setup_status(lookup="unknown"),"SCHEDULER_LOOKUP_HOLD")
     def test_existing_readback_must_match(self):
         receipt=dict(scheduler_id="schedule-one",config=self.config,enabled=True,readback_verified=True)
-        self.assertEqual(self.setup_status(lookup="existing",receipt=receipt),"MATCHING_SCHEDULER_READBACK_CALLER_ASSERTED")
+        self.assertEqual(self.setup_status(lookup="existing",expected_scheduler_id="schedule-one",receipt=receipt),"MATCHING_SCHEDULER_READBACK_CALLER_ASSERTED")
         for key,value in (("enabled",False),("readback_verified",False),("config",{**self.config,"cadence":"weekly"})):
-            self.assertEqual(self.setup_status(lookup="existing",receipt={**receipt,key:value}),"SCHEDULER_READBACK_HOLD")
+            self.assertEqual(self.setup_status(lookup="existing",expected_scheduler_id="schedule-one",receipt={**receipt,key:value}),"SCHEDULER_READBACK_HOLD")
         self.assertEqual(self.setup_status(receipt=receipt),"SCHEDULER_READBACK_HOLD")
     def test_expiry_and_revocation(self):
         expired={**self.config,"expires_at":"2026-12-04T12:00:00-05:00"}
@@ -129,6 +129,78 @@ class RecurringAccessTests(unittest.TestCase):
         out=self.query(candidates=candidates)
         self.assertEqual(out["status"],"NO_CURRENTLY_DISCLOSABLE_RESULT")
         self.assertNotIn(candidates[0]["record_id"],json.dumps(out))
+    def test_prior_offer_not_repeated(self):
+        self.assertEqual(self.setup_status(choice="undecided",offer_already_seen=True),
+                         "OFFER_ALREADY_PRESENTED")
+
+    def test_exact_recurrence_slot_required_and_type_checked(self):
+        for slot in (None, {"hour": 9}, {"hour": True, "minute": 30}, {"hour": 24, "minute": 0}):
+            changed={**self.config,"schedule_slot":slot}
+            with self.assertRaises(reconcile.Invalid):
+                self.setup_status(config=changed,approved_config=changed)
+        missing=copy.deepcopy(self.config); del missing["schedule_slot"]
+        with self.assertRaises(reconcile.Invalid):
+            self.setup_status(config=missing,approved_config=missing)
+        changed={**self.config,"schedule_slot":{"hour": 10,"minute": 30}}
+        self.assertEqual(self.setup_status(approved_config=changed),"NOT_CONFIGURED_APPROVAL_REQUIRED")
+        receipt=dict(scheduler_id="schedule-one",config=changed,enabled=True,readback_verified=True)
+        self.assertEqual(self.setup_status(lookup="existing",expected_scheduler_id="schedule-one",receipt=receipt),
+                         "SCHEDULER_READBACK_HOLD")
+
+    def test_scheduler_identity_independently_bound(self):
+        receipt=dict(scheduler_id="schedule-one",config=self.config,enabled=True,readback_verified=True)
+        self.assertEqual(self.setup_status(lookup="existing",receipt=receipt),"SCHEDULER_READBACK_HOLD")
+        self.assertEqual(self.setup_status(lookup="existing",expected_scheduler_id="other-job",receipt=receipt),
+                         "SCHEDULER_READBACK_HOLD")
+        self.assertEqual(self.setup_status(expected_scheduler_id="schedule-one"),"SCHEDULER_READBACK_HOLD")
+
+    def test_hidden_duplicate_does_not_change_visible_result(self):
+        candidates=self.candidates()
+        candidates[0]["disclosure_check"]="denied"
+        self.assertEqual(self.query(candidates=candidates),
+                         self.query(candidates=[candidates[0],copy.deepcopy(candidates[0]),candidates[1]]))
+
+    def run_preview(self, **changes):
+        receipt=dict(scheduler_id="schedule-one",config=self.config,enabled=True,readback_verified=True)
+        args=dict(config=self.config,approved_config=copy.deepcopy(self.config),
+                  expected_scheduler_id="schedule-one",invocation_scheduler_id="schedule-one",
+                  receipt=receipt,current_authority=True,grant_state="active",run_id="run-one",
+                  run_state="new",expected_generation=2,observed_generation=2,
+                  planned_depth=3,planned_files=10,planned_seconds=30,planned_cost_units=0,
+                  derived_write_requested=True)
+        return access.run_decision(self.scope,"2026-12-04T12:00:00-05:00",**{**args,**changes})
+
+    def test_run_preview_does_not_execute(self):
+        out=self.run_preview()
+        self.assertEqual(out["status"],"PREFLIGHT_CALLER_ASSERTED_NOT_EXECUTED")
+        for key in ("checkpoint_written","scheduler_created","source_operations_executed"):
+            self.assertIs(out[key],False)
+
+    def test_run_inactive_and_replayed_or_unverified_ledger_hold(self):
+        for state in ("paused","revoked","unknown"):
+            self.assertEqual(self.run_preview(grant_state=state)["status"],"GRANT_INACTIVE_HOLD")
+        self.assertEqual(self.run_preview(current_authority=False)["status"],"ACCESS_HOLD")
+        self.assertEqual(self.run_preview(run_state="accepted")["status"],"ACCEPTED_RUN_NO_REPEAT")
+        for state in ("in-progress","unknown"):
+            self.assertEqual(self.run_preview(run_state=state)["status"],"RUN_LEDGER_HOLD")
+        self.assertEqual(self.run_preview(observed_generation=3)["status"],"GENERATION_CONFLICT")
+
+    def test_run_identity_and_all_budget_dimensions(self):
+        self.assertEqual(self.run_preview(invocation_scheduler_id="wrong-job")["status"],
+                         "INVOCATION_IDENTITY_HOLD")
+        for key,value in (("planned_depth",6),("planned_files",51),("planned_seconds",301),("planned_cost_units",1)):
+            self.assertEqual(self.run_preview(**{key:value})["status"],"BUDGET_HOLD")
+        with self.assertRaises(reconcile.Invalid):
+            self.run_preview(planned_files=True)
+
+    def test_run_derived_write_requires_grant(self):
+        config={**self.config,"derived_writes":False}
+        receipt=dict(scheduler_id="schedule-one",config=config,enabled=True,readback_verified=True)
+        args=dict(config=config,approved_config=config,receipt=receipt)
+        self.assertEqual(self.run_preview(**args)["status"],"DERIVED_WRITE_NOT_APPROVED")
+        self.assertEqual(self.run_preview(**args,derived_write_requested=False)["status"],
+                         "PREFLIGHT_CALLER_ASSERTED_NOT_EXECUTED")
+
     def test_metadata_cannot_claim_summary(self):
         candidates=self.candidates();candidates[0]["coverage"]="metadata"
         with self.assertRaises(reconcile.Invalid): self.query(candidates=candidates)
