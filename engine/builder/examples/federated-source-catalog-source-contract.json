@@ -2,7 +2,7 @@
   "schema_version": 1,
   "skill": "federated-source-catalog",
   "source_blobs": {
-    "SKILL.md": "2a46c806195b6bf9864bfeaf3e6ad3dd24c0d569",
+    "SKILL.md": "6d8d4f4a0de192bef1fb3a8eae1043b33434b040",
     "examples/federated-cases.md": "fa58b0dd10e89aeec5e580294ee0cfab3eb5aaac",
     "references/curator-handoff.md": "53c19e5538b647fd531fec3de911bfff5b197c60",
     "examples/federated-handoff-cases.md": "572c319a95c82498a7b64a39bba52d564c869eee",

@@ -191,7 +191,7 @@ CLAUDE_DISCOVERY = {
         "Refine or harden actual skills, prompts, documents, code and workflows via bounded repairs, adversarial tests and regression evidence. Do not equate checklists with improvement.",
     ),
     "federated-source-catalog": (
-        "2a46c806195b6bf9864bfeaf3e6ad3dd24c0d569",
+        "6d8d4f4a0de192bef1fb3a8eae1043b33434b040",
         "Discover, inventory, reconcile, search and cite authorized local, cloud and repository sources using native identities, tags, freshness and permission boundaries. Read-only by default.",
     ),
     "file-lifecycle-curator": (

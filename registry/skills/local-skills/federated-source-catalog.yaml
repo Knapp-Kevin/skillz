@@ -23,8 +23,8 @@ dependencies: >-
   Text-only catalog planning requires supplied source details. Live federation
   requires independently connected, authorized host source tools. No bundled
   OAuth/client, storage, index, sync, watcher, or deletion runtime.
-content_blob_sha: 2a46c806195b6bf9864bfeaf3e6ad3dd24c0d569
-complete_package_tree_sha: 02d509558416d9b86d1912d50649fd16dbc3fd76
+content_blob_sha: 6d8d4f4a0de192bef1fb3a8eae1043b33434b040
+complete_package_tree_sha: 4bcf1b4d956189e9c8f19a9df5778901ae387388
 authored_index_path: registry/authored-skills-index.json
 import_eligibility: review-required
 rationale: >-
