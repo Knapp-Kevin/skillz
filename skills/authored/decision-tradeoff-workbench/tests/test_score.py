@@ -161,5 +161,89 @@ class ScoreTests(unittest.TestCase):
             self.assertEqual(run.returncode,2)
             self.assertIn('input too large',run.stderr)
 
+
+    def run_input(self, path):
+        return subprocess.run([sys.executable, str(ROOT/'scripts'/'score.py'),
+                               '--input', str(path)], capture_output=True,
+                              text=True, timeout=3)
+
+    def assert_invalid(self, run):
+        self.assertEqual(run.returncode, 2, run.stderr)
+        self.assertFalse(run.stdout)
+        self.assertTrue(run.stderr.startswith('INVALID_INPUT:'))
+        self.assertNotIn('Traceback', run.stderr)
+
+    def test_cli_refuses_fifo_without_blocking(self):
+        import os
+        if not hasattr(os, 'mkfifo'):
+            self.skipTest('FIFO unavailable on this platform')
+        with tempfile.TemporaryDirectory() as td:
+            path = Path(td)/'pipe'
+            os.mkfifo(path)
+            self.assert_invalid(self.run_input(path))
+
+    def test_cli_refuses_hardlinked_input(self):
+        import os
+        with tempfile.TemporaryDirectory() as td:
+            path = Path(td)/'data.json'
+            path.write_text(json.dumps(fixture()), encoding='utf-8')
+            alias = Path(td)/'alias.json'
+            os.link(path, alias)
+            self.assert_invalid(self.run_input(alias))
+
+    def test_cli_directory_refusal_is_sanitized(self):
+        with tempfile.TemporaryDirectory() as td:
+            path = Path(td)/'PRIVATE_DIRECTORY_MARKER'
+            path.mkdir()
+            run = self.run_input(path)
+            self.assert_invalid(run)
+            self.assertNotIn('PRIVATE_DIRECTORY_MARKER', run.stderr)
+
+    def test_cli_missing_path_is_sanitized(self):
+        with tempfile.TemporaryDirectory() as td:
+            run = self.run_input(Path(td)/'PRIVATE_PATH_MARKER')
+            self.assert_invalid(run)
+            self.assertNotIn('PRIVATE_PATH_MARKER', run.stderr)
+
+    def test_cli_duplicate_key_is_sanitized(self):
+        with tempfile.TemporaryDirectory() as td:
+            path = Path(td)/'input.json'
+            path.write_text('{"PRIVATE_KEY_MARKER":1,"PRIVATE_KEY_MARKER":2}', encoding='utf-8')
+            run = self.run_input(path)
+            self.assert_invalid(run)
+            self.assertNotIn('PRIVATE_KEY_MARKER', run.stderr)
+
+    def test_cli_unknown_key_is_sanitized(self):
+        with tempfile.TemporaryDirectory() as td:
+            path = Path(td)/'input.json'
+            d = fixture()
+            d['PRIVATE_FIELD_MARKER'] = 1
+            path.write_text(json.dumps(d), encoding='utf-8')
+            run = self.run_input(path)
+            self.assert_invalid(run)
+            self.assertNotIn('PRIVATE_FIELD_MARKER', run.stderr)
+
+    def test_cli_deeply_nested_json_fails_cleanly(self):
+        with tempfile.TemporaryDirectory() as td:
+            path = Path(td)/'input.json'
+            path.write_text('[' * 2000 + '0' + ']' * 2000, encoding='utf-8')
+            self.assert_invalid(self.run_input(path))
+
+    def test_cli_excessive_integer_token_fails_cleanly(self):
+        with tempfile.TemporaryDirectory() as td:
+            path = Path(td)/'input.json'
+            path.write_text('{"schema_version":' + '9' * 5000 + '}', encoding='utf-8')
+            self.assert_invalid(self.run_input(path))
+
+    def test_descriptor_read_rejects_growth_past_limit(self):
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as td:
+            path = Path(td)/'input.json'
+            path.write_bytes(b'{}')
+            with patch.object(score, 'MAX_BYTES', 8):
+                with patch.object(score.os, 'read', return_value=b' ' * 9):
+                    with self.assertRaises(score.InputError):
+                        score.read_input(path)
+
 if __name__ == '__main__':
     unittest.main()
