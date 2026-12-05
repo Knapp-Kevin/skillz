@@ -13,11 +13,11 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          ref: a33deab370a98ce0c56074aff2744f1d5610f8c1
+          ref: 13cfd1f0ff1dc02786afb2ed56196bebcd9ee9dd
           persist-credentials: false
       - run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = "a33deab370a98ce0c56074aff2744f1d5610f8c1"
+          test "$(git rev-parse HEAD)" = "13cfd1f0ff1dc02786afb2ed56196bebcd9ee9dd"
           test "$(git rev-parse HEAD:skills/authored/scheduled-work-proof-auditor)" = "e7892d058c0d327a3f14974535652c8799f26629"
           python3 -B - <<'PY'
           import hashlib,json,re,subprocess
