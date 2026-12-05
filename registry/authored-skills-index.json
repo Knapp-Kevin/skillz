@@ -514,8 +514,8 @@
       "license_verified_at": "2026-11-18",
       "provenance_path": "registry/skills/local-skills/privilege-exposure-mapper.yaml",
       "verification_path": "registry/verification/local-skills/privilege-exposure-mapper.yaml",
-      "skill_blob_sha": "a1c669e5a1b7d1b38143a399cf9c9cfea800a426",
-      "package_tree_sha": "767d2e99761e5489e07de6814fdd9654ef20ef7f",
+      "skill_blob_sha": "13a71f53d1dfb157c620e1920318e4347d746d35",
+      "package_tree_sha": "01c5914d9544a024fd7610ede412be6b76ef1751",
       "package_file_count": 3,
       "review_status": "needs-re-review",
       "review_score": "NOT_ASSESSED_UPDATED_SOURCE",
@@ -524,7 +524,7 @@
       "publication_status": "reference-only-not-production-qualified",
       "rights_note": "Independent new text; historical comparator skills/permissions-review/SKILL.md has uncertain original authorship and rights. Seven-word overlap comparison 0, not proof of legal distinctness.",
       "source_pr": "https://github.com/Knapp-Kevin/skillz/pull/746",
-      "package_version": "1.1.0",
+      "package_version": "1.1.1",
       "capability_paths": [
         "security/identity-access",
         "agent-mcp-development/permissions"
@@ -532,7 +532,7 @@
       "capability_mapping_ref": "registry/discovery/frostwulf-independent-safety-four-routing-20261118.json",
       "previous_reviewed_skill_blob_sha": "7e1b0048bc244a4903ec2011b319e16317779970",
       "previous_reviewed_package_tree_sha": "d4a6a4b07469ee6753fa7da0164db4c9a39787ec",
-      "review_note": "Security and bounded recursive improvement contract; skill-specific injection counterexample; categorical feedback, private preferences. Exact-head static/offline checks pending; host behavior NOT_RUN; no version bump."
+      "review_note": "v1.1.1 candidate #1193: qualified principal/resource identities, actual provider policy composition, bounded graph and compatible paths, usage-window denominators, recovery and residual grants, exact narrowing proposals, viewer filtering and recurring scope. Sixteen additional fictional scenarios and seventeen source cases; empty durable preference allowlist. Strict read-only boundary unchanged; native NOT_RUN; independent review pending."
     },
     {
       "id": "scheduled-work-proof-auditor",
