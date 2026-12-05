@@ -221,7 +221,7 @@
       "source": "references/specialist-source-acquisition.md",
       "anchor": "Do not count a search result, inaccessible link or unreviewed page as a consulted full source.",
       "setup": "Snippet claims win.",
-      "expected": "Lead only."
+      "expected": "Treat as a discovery lead only, not consulted full source or reproduced performance."
     },
     {
       "id": "bounded-absence",
