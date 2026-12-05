@@ -3,7 +3,7 @@ name: communication-style-assessment
 description: Explore voluntary communication preferences, optional familiar style reflections, and user-approved AI collaboration instructions through a brief adaptive interview.
 metadata:
   display-name: Communication Style Assessment
-  version: 0.9.0
+  version: 0.9.1
   author: Skillz Maintainers
   category: Memory & Agent Operations
   license: MIT

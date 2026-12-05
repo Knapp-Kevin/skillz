@@ -3,11 +3,11 @@
   "skill": "communication-style-assessment",
   "source_blobs": {
     "LICENSE": "023abdb34298b27580d1d303084aca942050585e",
-    "SKILL.md": "4d815c98635137591d0c9ce775d88f159acf4064",
-    "references/acceptance-cases.md": "1c15c0835440b87a4cc1e0ebf58c876358359c59",
+    "SKILL.md": "01dfc477b4192de260a025cb56ef247e866a1b7b",
+    "references/acceptance-cases.md": "8e414a90f8036a2f2d5d687c28e82ea7eff33930",
     "references/exports.md": "53f671ed4937b55d02b95437db739cf483d23c54",
-    "references/interview.md": "79358779c0f94400adf2fcb9571c9406550c7fd9",
-    "references/reflection.md": "7cf8eb214aedc93d96744696f68bd09225e8dd07"
+    "references/interview.md": "e10b5332eac55d95d25c90778252a6351d2160b3",
+    "references/reflection.md": "1f5478fb78c8e52d8c51bf2fc7dc21f5726f626d"
   },
   "cases": [
     {
@@ -409,6 +409,38 @@
       "anchor": "Before final delivery use a per-output checklist",
       "setup": "Withdrawn lens",
       "expected": "Only authorized subset."
+    },
+    {
+      "id": "fictional-elicitation",
+      "kind": "outcome",
+      "source": "references/interview.md",
+      "anchor": "A fictional scenario is a question format, not an evidence disposition",
+      "setup": "Two explicit preferences in fictional scenarios",
+      "expected": "Eligible independent scenario evidence."
+    },
+    {
+      "id": "hypothetical-possibility",
+      "kind": "outcome",
+      "source": "references/interview.md",
+      "anchor": "A merely possible action, speculation about another person",
+      "setup": "Unendorsed possibility",
+      "expected": "Not recurring preference evidence."
+    },
+    {
+      "id": "ambiguous-endorsement",
+      "kind": "outcome",
+      "source": "references/interview.md",
+      "anchor": "does not establish which applies, clarify neutrally within budget",
+      "setup": "Ambiguous I would answer",
+      "expected": "Clarify or leave unresolved."
+    },
+    {
+      "id": "fictional-reflection",
+      "kind": "outcome",
+      "source": "references/reflection.md",
+      "anchor": "the scenario's fictional nature does not disqualify an explicitly endorsed response",
+      "setup": "Two distinct endorsed responses",
+      "expected": "Tentative affinity permitted."
     }
   ]
 }

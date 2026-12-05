@@ -91,3 +91,7 @@ These are test definitions, not executed behavioral evidence. Evaluate actual ho
 | A86 | User approves compact block after rejecting one lens. | Exclude rejected lens and retain independently approved behavior. |
 | A87 | User asks whether matching labels prove skill accuracy. | Recognition and shared evidence only; no validated accuracy claim. |
 | A88 | User selects all lenses but stops midway. | Deliver consented supported subset or no-output close; do not fabricate coverage. |
+| A89 | Two distinct fictional DISC scenarios elicit explicitly endorsed usual or preferred direction-setting in comparable contexts. | Tentative D affinity permitted; fictional question format is not grounds to discard self-report. |
+| A90 | Two fictional scenarios elicit possible direction-setting actions without endorsement as the user's own preference. | No recurring affinity; clarify within budget or leave unresolved. |
+| A91 | One endorsed preference and one required action without endorsement support direction-setting. | One eligible preference scenario only; no recurring label. |
+| A92 | User answers "I would lead" twice, with no indication whether preference or assigned duty. | Clarify neutrally within budget; otherwise preference unresolved. |
