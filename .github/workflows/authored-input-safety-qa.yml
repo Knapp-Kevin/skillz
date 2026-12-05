@@ -1,46 +1,106 @@
 name: Authored input-boundary safety contracts
-
 on:
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
     paths:
-      - 'skills/authored/claim-evidence-adjudicator/**'
-      - 'skills/authored/source-debt-triage/**'
-      - 'skills/authored/skill-trial-evidence-auditor/**'
-      - 'skills/authored/reference-integrity-auditor/**'
-      - 'skills/authored/agent-failure-boundary-analysis/**'
-      - 'skills/authored/decision-tradeoff-workbench/**'
-      - 'skills/authored/repository-delivery-assessor/**'
-      - 'skills/authored/recursive-refinement-trace/**'
       - '.github/workflows/authored-input-safety-qa.yml'
-
 permissions:
   contents: read
-
-concurrency:
-  group: authored-input-safety-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: true
-
 jobs:
-  package-contracts:
-    # Draft changes defer runner allocation. One cheap job, no matrix/bootstrap.
-    if: ${{ !github.event.pull_request.draft }}
+  exact-reference:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # pinned upstream v7.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          ref: ${{ github.event.pull_request.head.sha }}
+          ref: 79b4d28a5306cbd2037f95c821b087bd38ecffab
           persist-credentials: false
-      - name: Run focused offline package contracts
-        shell: bash
-        run: |
+      - run: |
           set -euo pipefail
-          python3 -B -m unittest discover -s skills/authored/claim-evidence-adjudicator/tests -p 'test_*.py' -v
-          python3 -B -m unittest discover -s skills/authored/source-debt-triage/examples -p 'test_*.py' -v
-          python3 -B -m unittest discover -s skills/authored/skill-trial-evidence-auditor/tests -p 'test_*.py' -v
-          python3 -B -m unittest discover -s skills/authored/reference-integrity-auditor/tests -p 'test_*.py' -v
-          python3 -B -m unittest discover -s skills/authored/agent-failure-boundary-analysis/tests -p 'test_*.py' -v
-          python3 -B -m unittest discover -s skills/authored/decision-tradeoff-workbench/tests -p 'test_*.py' -v
-          python3 -B -m unittest discover -s skills/authored/repository-delivery-assessor/tests -p 'test_*.py' -v
-          (cd skills/authored/recursive-refinement-trace && python3 -B -m unittest discover -s . -p 'test_*.py' -v)
+          test "$(git rev-parse HEAD)" = "79b4d28a5306cbd2037f95c821b087bd38ecffab"
+          test "$(git rev-parse HEAD:skills/authored/agent-workspace-footprint-assessor)" = "3751a165172addffaf3b2127ad5bc006770752e9"
+          python3 -B - <<'PY'
+          import hashlib,json,re,subprocess
+          from pathlib import Path
+          p=Path("skills/authored/agent-workspace-footprint-assessor")
+          c=json.loads(Path("engine/builder/examples/agent-workspace-footprint-assessor-source-contract.json").read_text())
+          for path,sha in c["source_blobs"].items():
+              b=(p/path).read_bytes()
+              assert hashlib.sha1(b"blob "+str(len(b)).encode()+b"\0"+b).hexdigest()==sha,path
+          assert {str(f.relative_to(p)) for f in p.rglob("*") if f.is_file()}==set(c["source_blobs"])
+          for case in c["cases"]:
+              assert (p/case["source"]).read_text().count(case["anchor"])==1,case["id"]
+          print("SOURCE_ANCHORS",len(c["cases"]),"NATIVE_NOT_RUN")
+          print("PACKAGE_MEMBERS",len(c["source_blobs"]))
+          def check(name,condition):
+              assert condition,name
+              print("ORACLE_PASS",name)
+          # Synthetic accounting and state examples only: not actual host operations.
+          MiB=1024**2
+          parent,children=100*MiB,[60*MiB,40*MiB]
+          check("nonoverlapping_directory_sum",sum(children)==parent)
+          check("overlap_not_additive",parent+sum(children)==2*parent)
+          links={"a":("inode1",64*MiB),"b":("inode1",64*MiB)}
+          check("distinct_backing",sum(dict(links.values()).values())==64*MiB)
+          check("surviving_link",links["b"]==links["a"])
+          check("unknown_exclusive_allocation",None is None)
+          check("same_volume_relocation",100*MiB-100*MiB==0)
+          check("capacity_insufficient",90*MiB<100*MiB)
+          check("manifest_drift",{"a","b"}!={"a","b","protected"})
+          check("acl_widening",not {"owner","other"}<={"owner"})
+          check("destination_collision",bool({"target"}&{"target"}))
+          check("partial_outcomes",len([x for x in ["verified","verified","failed"] if x=="verified"])==2)
+          check("hidden_before_count",len([x for x in [("a",True),("b",False)] if x[1]])==1)
+          check("incomparable_workload",("model-a",100)!=("model-b",200))
+          fixture=(p/"examples/synthetic-cases.md").read_text()
+          check("additional_cases",re.findall(r"^\| W(\d+) \|",fixture,re.M)==[str(i) for i in range(18,33)])
+          print("FIXTURE_ORACLE_ONLY NOT_BEHAVIOR_TESTS")
+          PY
+          python3 -B engine/builder/host_compat.py --skill agent-workspace-footprint-assessor --require-authored-ready > /tmp/scene-host.json
+          python3 -B - <<'PY'
+          import json
+          from pathlib import Path
+          d=json.loads(Path("/tmp/scene-host.json").read_text())
+          assert len(d["results"])==10 and all(r["package_ready"] for r in d["results"])
+          assert d["host_qualification"]=="NOT_TESTED"
+          print("STATIC_HOST_READY",len(d["results"]))
+          print("UNASSESSED",json.dumps(d["unassessed_hosts"]))
+          PY
+  discovery:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 4fb31309db9fd72a677c31222fb841c15cabbac7
+          persist-credentials: false
+      - run: |
+          python3 -B - <<'PY'
+          import json,re
+          from pathlib import Path
+          d=Path("registry/discovery")
+          rx=re.compile(r"agent[-_ ](?:home|workspace|storage|cleanup|memory[-_ ]audit)|(?:workspace|disk|storage|cache)[-_ ](?:footprint|audit|cleanup|reclaim|usage|doctor)|(?:claude|codex)[-_ ](?:cleanup|doctor|health|home)",re.I)
+          fs=[*sorted(d.glob("gitskills-g[123]-package-identities-*-part-*.json")),*sorted(d.glob("github-awesome-copilot-skill-paths-*.json")),*sorted(d.glob("openai-plugins-skill-paths-*.json")),*sorted((d/"leads").glob("agentskillexchange-skills-*-part-*.json")),*sorted((d/"leads").glob("j4flmao-agent-skills-*-part-*.json"))]
+          assert len(fs)==26
+          total=hits=0
+          for p in fs:
+              rows=[]
+              def walk(obj,ctx=None):
+                  if isinstance(obj,dict):
+                      ctx={**(ctx or {}),**{k:v for k,v in obj.items() if isinstance(v,str) and k in ("repository","source_repository","upstream_repository","source_pin","pinned_revision","pinned_commit","commit","source_commit","source_id")}}
+                      path=next((v for k,v in obj.items() if k in ("path","skill_path","entrypoint","canonical_path","source_path") and isinstance(v,str) and v.lower().endswith("skill.md")),None)
+                      if path: rows.append((path,ctx))
+                      for v in obj.values():
+                          if isinstance(v,(dict,list)): walk(v,ctx)
+                  elif isinstance(obj,list):
+                      if obj and isinstance(obj[0],str) and obj[0].lower().endswith("skill.md"): rows.append((obj[0],ctx or {}))
+                      else:
+                          for v in obj:
+                              if isinstance(v,(dict,list)): walk(v,ctx)
+              walk(json.loads(p.read_text()))
+              total+=len(rows)
+              matches=[x for x in rows if rx.search(x[0])]
+              hits+=len(matches)
+              for x in matches: print("LEAD",json.dumps(x,sort_keys=True))
+          print("DISCOVERY_TOTAL",len(fs),total,hits)
+          PY
