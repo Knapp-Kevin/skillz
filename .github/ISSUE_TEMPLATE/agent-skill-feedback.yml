@@ -30,6 +30,7 @@ body:
         - "communication-style-assessment"
         - "connector-capability-risk-review"
         - "context-continuation-contract"
+        - "critical-business-infrastructure-discovery"
         - "decision-record-steward"
         - "decision-tradeoff-workbench"
         - "develop-melodic-motif"

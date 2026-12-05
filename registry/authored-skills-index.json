@@ -1535,6 +1535,36 @@
       "rights_note": "Original informal reflection; no proprietary instrument items or scoring; no official equivalence or psychometric claim.",
       "package_version": "0.9.1",
       "review_note": "Independent exact v0.9.1 ACCEPT_SCOPE for stable portable source reference only: https://github.com/Knapp-Kevin/skillz/issues/1141#issuecomment-7429873717. Seven static regression suites (167 checks) passed; ten assessed host packaging profiles ready, two unassessed; three hosted workflows passed. Four single-run controlled emulation scripts reported successful, not native host tests. 92 behavioral definitions NOT_RUN as suite; 54 source anchors verified. Seven reviewer advisories, unrelated registry validation failures, vendor rights owner confirmation and contextual same-account independence limitations retained. Owner gate, integrated-head checks and actual delivery pending. No numeric rubric, professional, psychometric or production validation. See docs/reviews/2026-12-04-communication-style-assessment-v091-admission.md."
+    },
+    {
+      "id": "critical-business-infrastructure-discovery",
+      "display_name": "Critical Business Infrastructure Discovery",
+      "source_class": "first-party-authored",
+      "origin_issue": "https://github.com/Knapp-Kevin/skillz/issues/1065",
+      "package_path": "skills/authored/critical-business-infrastructure-discovery",
+      "entrypoint": "skills/authored/critical-business-infrastructure-discovery/SKILL.md",
+      "source_repository": "https://github.com/Knapp-Kevin/skillz",
+      "license_spdx": "MIT",
+      "license_file": "skills/authored/critical-business-infrastructure-discovery/LICENSE",
+      "license_inheritance": "Original Skillz content only; independent originality review pending.",
+      "copyright_holder": "Kevin Knapp",
+      "provenance_path": "registry/skills/local-skills/critical-business-infrastructure-discovery.yaml",
+      "verification_path": "registry/verification/local-skills/critical-business-infrastructure-discovery.yaml",
+      "skill_blob_sha": "f9ee8f6b2679fca14bf8a36d33539e00ab9ff5b6",
+      "package_tree_sha": "a5b4669ded044c25c25274154c78547d7c27cbff",
+      "package_file_count": 8,
+      "review_status": "needs-re-review",
+      "review_score": "NOT_ASSESSED_UPDATED_SOURCE",
+      "behavioral_validation": "not-run",
+      "host_authority": "read-only",
+      "publication_status": "reference-only-not-production-qualified",
+      "rights_note": "New original draft; private educational context not redistributed. Independent originality review pending.",
+      "source_pr": "https://github.com/Knapp-Kevin/skillz/pull/1073",
+      "package_version": "0.9.2",
+      "capability_paths": [
+        "business/risk"
+      ],
+      "review_note": "Independent REMEDIATE at 9390230e; v0.9.2 addresses nine residual findings, including deterministic statuses, verified gate review, corroboration, audience release, delegation history, external impacts and preference version. 67 portable / 61 source-bound planned cases. Fresh exact-head QA and independent determination required."
     }
   ]
 }
