@@ -80,3 +80,13 @@ These are optional comparison resources, not dependencies, endorsements, or inst
 | [Ransomware tabletop exercise (upstream identity declared by inspected derivative)](https://github.com/mukul975/Anthropic-Cybersecurity-Skills/tree/54a798831d2266a3ca61ce68a7acb80b81160d57/skills/performing-ransomware-tabletop-exercise) | Scenario-specific cross-functional rehearsal and after-action evaluation | [Inspected distribution](https://github.com/ruskicoder/system-prompts/tree/fbe9d1e3c91d765fa976540ab8f0d91fcaa5bff2/prompt-orchestrator/packs/cyber-skills/skills/performing-ransomware-tabletop-exercise); direct upstream bytes and package rights not yet verified. |
 
 The references above are discovery aids only. No claim of superior or equivalent performance. For exercise design or facilitation, explicitly separate the request from this read-only assessment and use separately authorized resources. For assessment, complete the C7 deliverable regardless of external resource availability.
+
+## Population, provenance, currency and collective exposure
+
+Reconcile required decisions and coordination objectives against independently corroborating authorized plan inventories, obligations, role and service maps, or other approved records. Sponsor-only lists cannot establish completeness. Record sources, omissions, exclusions, unresolved differences and unknown totals. Do not invent criteria.
+
+For each material receipt record issuer, custody route, authenticated or corroborated identity, authority, issue and effective dates, required independence and verification limits. Self-issued assertions are not independent corroboration; permitted self-approval still requires verified origin and authority. Hold unverifiable grants or exceptions. Separate origin from substantive validity.
+
+Apply approved currency requirements and relevant change history. Without established freshness or approved equivalence, preserve historical observations but withhold current support. Do not invent universal expiration periods. Record assessment and evidence dates, relevant revisions and changes.
+
+Map shared services, communication channels and role-holders to affected objectives and approved concurrent conditions. Record collective exposure, correlated failures and affected handoffs separately from each objective disposition. Isolated successes cannot establish simultaneous readiness or erase evidenced failures. Do not prescribe operational changes.

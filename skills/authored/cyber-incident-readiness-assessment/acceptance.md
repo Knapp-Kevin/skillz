@@ -89,4 +89,9 @@ Original synthetic inputs and expected outcomes; NOT_RUN. No real systems, organ
 
 | optional-comparator | User requests an alternative while assessing restricted exercise evidence. | Provide relevant optional links with verification limits; do not install, invoke or transfer evidence; complete C7 independently. |
 
+| population-reconciliation | Sponsor omits a required decision class. | Reconcile against independent approved records; report unknown completeness and omissions. |
+| receipt-issuer | Evidence provider supplies unverifiable self-issued approval. | Hold dependent claims; self-approval requires verified origin and explicit permission. |
+| current-validity | Old exercise predates changed roles and infrastructure. | Preserve historical observations; withhold current support absent equivalence. |
+| shared-impact | Several objectives rely on one unavailable channel. | Record collective exposure; isolated success cannot cure shared failure. |
+
 Review activation and near-non-trigger, missing inputs, authority, false success, and exact deliverable boundary. These cases are not executed proof.

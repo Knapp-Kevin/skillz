@@ -3,13 +3,13 @@
   "skill": "cyber-incident-readiness-assessment",
   "source_blobs": {
     "LICENSE": "ea84e9ee783e1abd4da4e4a65aaf7caffdb0c144",
-    "SKILL.md": "5948e7a92d5fd6d66b7e4f7b706d6743703dfea8",
-    "acceptance.md": "d6a0f5124f601d96e5895ce691ed445da36bb3e5",
+    "SKILL.md": "4b14000ac4dfb567f8089f835ab58e348492381b",
+    "acceptance.md": "7e4e9bd1549c3b12076a469d19b5314d9d8bf158",
     "preferences.md": "0bab6cfba14cb36a8ddb7442361b2a0f57af1c73",
     "preferences/example.json": "00df3a563f10dcc18685ef795d38644bd90d2e85",
     "preferences/schema.json": "8cea4bfe0e84c76663fbbd2d03d5b9aee4da1673",
     "readiness-trace.md": "4c86ace7b26c6a6aa194c81e91e11f86ab4346cb",
-    "registers.md": "c1870a287787aa9a4961768b2dd2f184e7a42e0d",
+    "registers.md": "e261a1b4c45a1f9aa2e86dedaffe067d200eeb7e",
     "worked-example.md": "e51b096dd446c8a357c7b826a9c3ae98fe6ab0bb"
   },
   "cases": [
@@ -351,6 +351,38 @@
       "anchor": "Offer optional related-skill links on request; never invoke or install them.",
       "setup": "User requests alternative resources during an assessment using restricted evidence.",
       "expected": "Provide relevant optional links with verification limits; do not install, invoke or transfer evidence; complete C7 independently."
+    },
+    {
+      "id": "population-reconciliation",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "Reconcile populations independently; supplied coverage is not completeness.",
+      "setup": "Sponsor omits a required decision class.",
+      "expected": "Reconcile against independent approved records; report unknown completeness and omissions."
+    },
+    {
+      "id": "receipt-issuer",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "Verify receipt issuer, provenance and required independence.",
+      "setup": "Evidence provider supplies unverifiable self-issued approval.",
+      "expected": "Hold dependent claims; self-approval requires verified origin and explicit permission."
+    },
+    {
+      "id": "current-validity",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "Require current validity or approved equivalence for historical evidence.",
+      "setup": "Old exercise predates changed roles and infrastructure.",
+      "expected": "Preserve historical observations; withhold current support absent equivalence."
+    },
+    {
+      "id": "shared-impact",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "Assess combined impact of shared dependency failures.",
+      "setup": "Several objectives rely on one unavailable channel.",
+      "expected": "Record collective exposure; isolated success cannot cure shared failure."
     }
   ]
 }
