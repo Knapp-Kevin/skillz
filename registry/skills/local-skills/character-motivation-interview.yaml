@@ -1,7 +1,7 @@
 schema_version: 1
 skill_name: character-motivation-interview
 display_name: "Character Motivation Interview"
-skill_version: 1.0.1
+skill_version: 1.0.2
 source_id: local-skills
 source_repository: https://github.com/Knapp-Kevin/skillz
 source_path: skills/authored/character-motivation-interview/SKILL.md
@@ -28,8 +28,10 @@ rights_evidence_path: docs/discovery/2026-11-08-writer-story-tools-reference.md
 # 2026-11-22 exact current package: MIT LICENSE bundled in standalone skill directory.
 # Offline redistribution no longer depends on a parent repository license file.
 # Negative-case scenarios included; model-host behavior remains NOT_RUN.
-content_blob_sha: 89d853a96907255ed3aa266905abd378d6e87e35
-complete_package_tree_sha: 898305a8e473a152cf7a32773a093e50580d07fa
+content_blob_sha: 4bb571221dc3db9fd09e03a4b65d2c85afbf4e55
+complete_package_tree_sha: 41c5b74eed34d9c8b738778ba6ccdd31831c6dfb
 
 # 2026-12-01 #1033: optional consumer adaptation and outcome-feedback delta;
 # exact current source review pending; native behavior NOT_RUN. Historical receipts retained.
+
+# v1.0.2 candidate #1164: bounded interview consent/evidence refinement; exact qualification pending.

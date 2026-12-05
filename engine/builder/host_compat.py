@@ -159,7 +159,7 @@ CLAUDE_DISCOVERY = {
         "Diagnose failed, costly or drifting agent sessions from evidence and authority boundaries; identify plausible causes and testable lessons. Read-only, not incident repair or memory writes.",
     ),
     "character-motivation-interview": (
-        "89d853a96907255ed3aa266905abd378d6e87e35",
+        "4bb571221dc3db9fd09e03a4b65d2c85afbf4e55",
         "Interview writers to deepen fictional characters, motives, choices and relationships; create a cited character card separating canon from proposals. Never overwrite canon.",
     ),
     "ci-guard": (

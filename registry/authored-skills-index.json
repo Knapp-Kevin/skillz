@@ -98,8 +98,8 @@
       "license_verified_at": "2026-11-22",
       "provenance_path": "registry/skills/local-skills/character-motivation-interview.yaml",
       "verification_path": "registry/verification/local-skills/character-motivation-interview.yaml",
-      "skill_blob_sha": "89d853a96907255ed3aa266905abd378d6e87e35",
-      "package_tree_sha": "898305a8e473a152cf7a32773a093e50580d07fa",
+      "skill_blob_sha": "4bb571221dc3db9fd09e03a4b65d2c85afbf4e55",
+      "package_tree_sha": "41c5b74eed34d9c8b738778ba6ccdd31831c6dfb",
       "package_file_count": 7,
       "review_status": "needs-re-review",
       "review_score": "NOT_ASSESSED_UPDATED_SOURCE",
@@ -108,14 +108,14 @@
       "publication_status": "reference-only-not-production-qualified",
       "rights_note": "Independently authored Skillz MIT text, inspired only by general ideas disclosed on a public all-rights-reserved reference site; see docs/discovery/2026-11-08-writer-story-tools-reference.md.",
       "source_pr": "https://github.com/Knapp-Kevin/skillz/pull/718",
-      "package_version": "1.0.1",
+      "package_version": "1.0.2",
       "capability_paths": [
         "fiction-narrative-worldbuilding/character",
         "video-film/screenwriting",
         "game-design/narrative-design"
       ],
       "capability_mapping_ref": "registry/discovery/authored-capability-routing-20261108.json",
-      "review_note": "Consumer adaptation and optional outcome feedback source update (#1033); exact new package requires review; behavioral validation NOT_RUN. Prior static and executable evidence retains its historical source identity. No production, host persistence or professional validation claim.",
+      "review_note": "v1.0.2 candidate #1164: field-level canon consent, revision/path/temporal evidence, distinct character testimony and motive, rejection continuity, total question cap, stop/skip, narrow request, artifact readback, blind trial isolation and bounded method improvement. Eight added synthetic fixtures and ten designed source cases. Private lifecycle unchanged; version-bound schema/example aligned. Native behavior NOT_RUN; independent review pending.",
       "previous_reviewed_skill_blob_sha": "5d6238b52cabf4aa4395a55aa22996fe2b7fecfe",
       "previous_reviewed_package_tree_sha": "272e8ae648aaec8de7273018ca110687dd5112e8"
     },

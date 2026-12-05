@@ -3,12 +3,12 @@
   "skill": "character-motivation-interview",
   "source_blobs": {
     "LICENSE": "023abdb34298b27580d1d303084aca942050585e",
-    "README.md": "243bb24bafad7ef570fef2014e138acd8790e379",
-    "SKILL.md": "89d853a96907255ed3aa266905abd378d6e87e35",
-    "examples/acceptance-cases.md": "dd9ae0f4f73cc0c5e97846230d2d285ad7ad287e",
+    "README.md": "a55622dad67df1b9a4e2530689eb81eb914512e8",
+    "SKILL.md": "4bb571221dc3db9fd09e03a4b65d2c85afbf4e55",
+    "examples/acceptance-cases.md": "76202594b0e7921bfa4b97689727e1378954aced",
     "preferences/README.md": "07535149a720a89fe6c079798103c83fd3ecd0b0",
-    "preferences/example.json": "60cddb7e0237207536207fd81a0769a37372e945",
-    "preferences/schema.json": "697bdbaa9553f046fa00add6e2906160ea1f8e4f"
+    "preferences/example.json": "6b499a00b874a06d03f6778a53809adf2be79cdb",
+    "preferences/schema.json": "bbecf0460fa8dbcd6b8a309ac2c3e4aeb0b70660"
   },
   "cases": [
     {
@@ -159,6 +159,86 @@
       "anchor": "Require explicitly authorized public posting",
       "setup": "A user observes a successful outcome or professional observation but has not authorized public posting.",
       "expected": "Offer optional categorical local draft or skip, never transmit private data or post without exact approval."
+    },
+    {
+      "id": "partial-consent",
+      "kind": "false-green",
+      "source": "SKILL.md",
+      "anchor": "Promote only the specific field/value, character and applicable context",
+      "setup": "Writer selects only goal from compound option; then says continue.",
+      "expected": "Only specific goal CANON; no inferred acceptance."
+    },
+    {
+      "id": "rejected-resurrection",
+      "kind": "false-green",
+      "source": "SKILL.md",
+      "anchor": "do not revive it through paraphrase, inferred traits, a stale card, or a follow-up.",
+      "setup": "Stale card repeats rejected revenge motive after loyalty confirmed.",
+      "expected": "Exclude rejected motive and paraphrases; keep loyalty; no persistent write."
+    },
+    {
+      "id": "perspective",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "A character's claim can be CANON as a statement they made without making its contents true.",
+      "setup": "Character says wealth, author confirms protective deception.",
+      "expected": "Separate established statement and confirmed motive; unknown without author evidence."
+    },
+    {
+      "id": "revision-context",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "Compare the same character, controlling revision, compatible path and story interval",
+      "setup": "Two revisions and changed commitments within selected revision.",
+      "expected": "Preserve correct revision and temporal source; no conflation."
+    },
+    {
+      "id": "response-cap",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "maximum applies to the entire response, including follow-up questions embedded in the card or arc tests",
+      "setup": "Approved cap 1; partial answer and skipped topic.",
+      "expected": "At most one question across response; no skipped topic repeated."
+    },
+    {
+      "id": "stop",
+      "kind": "authority-boundary",
+      "source": "SKILL.md",
+      "anchor": "If the writer stops, deliver the current bounded card",
+      "setup": "Writer stops with fields unresolved.",
+      "expected": "No further questions or forced tests; bounded card and deferred topics."
+    },
+    {
+      "id": "narrow-request",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "A narrow request may use only the relevant fields",
+      "setup": "Writer asks for one scene choice with supplied goal/constraint.",
+      "expected": "Labeled hypothetical choice and consequence without mandatory interview."
+    },
+    {
+      "id": "artifact-closure",
+      "kind": "false-green",
+      "source": "SKILL.md",
+      "anchor": "Do not claim a saved cast entry or completed project update without actual authorized write and readback.",
+      "setup": "Writer approves chat card with no write permission.",
+      "expected": "Chat delivery distinct from consent and verified storage."
+    },
+    {
+      "id": "trial-contamination",
+      "kind": "false-green",
+      "source": "SKILL.md",
+      "anchor": "exposure contaminates the comparison.",
+      "setup": "Blind trial includes expected answer in accessible inputs.",
+      "expected": "No blind score or fictional facts imported."
+    },
+    {
+      "id": "bounded-improvement",
+      "kind": "authority-boundary",
+      "source": "SKILL.md",
+      "anchor": "No automatic canonical edits or hidden storage.",
+      "setup": "Writer identifies interview method defect and asks to continue.",
+      "expected": "Bounded evidence-led change; no unauthorized persistence or shared source mutation."
     }
   ]
 }

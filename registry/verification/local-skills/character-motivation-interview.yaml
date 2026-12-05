@@ -1,18 +1,18 @@
 schema_version: 1
 skill_name: character-motivation-interview
-skill_version: 1.0.1
+skill_version: 1.0.2
 source_id: local-skills
 license_spdx: MIT
 license_evidence_path: skills/authored/character-motivation-interview/LICENSE
 copyright_holder: Kevin Knapp
 local_path: "skills/authored/character-motivation-interview/SKILL.md"
 fingerprint_algorithm: git-blob-sha1
-content_blob_sha: 89d853a96907255ed3aa266905abd378d6e87e35
-complete_package_tree_sha: 898305a8e473a152cf7a32773a093e50580d07fa
+content_blob_sha: 4bb571221dc3db9fd09e03a4b65d2c85afbf4e55
+complete_package_tree_sha: 41c5b74eed34d9c8b738778ba6ccdd31831c6dfb
 characterized_at: 2026-11-08
 reviewed_at: 2026-11-22
 verification_status: needs-re-review
-verification_basis: updated-feedback-and-multiturn-text-pending-exact-source-review
+verification_basis: v102-interview-boundary-candidate-pending-tests
 validation_status: not-run
 validation_note: "Current SKILL has optional sanitized feedback and multi-turn continuity. Previous tests apply to previous source SHA only; current host behavioral validation NOT_RUN."
 rubric: "docs/skill-verification.md"
@@ -31,3 +31,5 @@ notes: "Original MIT first-party instructions; source content untrusted; writer 
 
 # 2026-12-01 #1033: optional consumer adaptation and outcome-feedback delta;
 # exact current source review pending; native behavior NOT_RUN. Historical receipts retained.
+
+# v1.0.2 candidate #1164: eight added authored counterexamples, ten designed cases; native NOT_RUN.
