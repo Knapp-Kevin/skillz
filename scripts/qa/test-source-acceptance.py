@@ -392,6 +392,7 @@ class SourceTests(unittest.TestCase):
         import subprocess
         package = self.root / "fictional-helper"
         package.mkdir()
+        (package / "SKILL.md").write_text("---\nname: fictional-helper\ndescription: Fictional test fixture.\n---\n", encoding="utf-8")
         helper = "helper.py"
         suite = "test_helper.py"
         slug = package.name
