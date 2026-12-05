@@ -102,5 +102,27 @@ class CapacityCases(unittest.TestCase):
             object_pairs([("x", 1), ("x", 2)])
 
 
+    def test_delivery_limit_distinguishes_demand_capacity_and_both(self):
+        for row, expected in (
+            (interval(a="0", c="10", m="5"), "DEMAND_LIMITED"),
+            (interval(a="10", c="3", m="5"), "CAPACITY_LIMITED"),
+            (interval(a="1", c="3", m="5"), "DEMAND_AND_CAPACITY_LIMITED"),
+            (interval(a="10", c="8", m="5"), "MINIMUM_MET"),
+        ):
+            with self.subTest(expected=expected):
+                self.assertEqual(run(row)["intervals"][0]["delivery_limit"], expected)
+
+    def test_unknown_is_not_zero_and_unit_is_not_echoed(self):
+        with self.assertRaises(ValueError):
+            run(interval(c=None))
+        data = dict(work_unit="private-project-label", initial_backlog="0", intervals=[interval()])
+        result = model(data)
+        self.assertEqual(result["intervals"][0]["potential_capacity_rate"], "0")
+        self.assertEqual(result["work_unit"], "generic_work_unit")
+        self.assertNotIn("private-project-label", json.dumps(result))
+        with self.assertRaises(ValueError):
+            model(dict(data, cohorts=[]))
+
+
 if __name__ == "__main__":
     unittest.main()

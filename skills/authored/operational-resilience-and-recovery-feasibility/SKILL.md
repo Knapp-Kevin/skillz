@@ -21,6 +21,8 @@ metadata:
 
 At activation and meaningful closeout follow the [private preference lifecycle](preferences.md). Apply only compatible authorized choices; no verified private storage means NOT_SAVED. Do not confuse organizational requirements with preferences.
 
+A verified necessary constraint that makes the approved target impossible supports a conditional shortfall, not an observed miss. A verified simultaneous mandatory resource demand above available capacity supports a conditional shortfall. Historical evidence requires current revision applicability or approved evidenced equivalence. Reconcile known service and scenario populations independently; disclose reviewed, excluded, unresolved and unknown coverage. Report observed repetition count, variability and selection limits; a single favorable run establishes only its observed conditions. The arithmetic helper models one caller-isolated work cohort, not shared capacity allocation. Distinguish demand-limited modeled delivery from a capacity shortfall. Unknown inputs are rejected; explicit zero is a known modeled quantity, not an unknown. Use generic unit identifiers and never echo caller-supplied unit text in helper output.
+
 ## Procedure
 
 Use [assessment registers](registers.md) for evidence and output contracts and [fictional boundary cases](acceptance.md) for review. Equivalent authorized formats are acceptable if all required distinctions remain.

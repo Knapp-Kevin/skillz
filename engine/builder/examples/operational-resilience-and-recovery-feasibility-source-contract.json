@@ -3,14 +3,14 @@
   "skill": "operational-resilience-and-recovery-feasibility",
   "source_blobs": {
     "LICENSE": "ea84e9ee783e1abd4da4e4a65aaf7caffdb0c144",
-    "SKILL.md": "5192212bed72551c610bc5aa5d1b3a1df83422f3",
-    "acceptance.md": "5cd04403290f49fbcc960d1bf9004ac325b45c25",
-    "capacity_model.py": "8654620f92f10b1e71008d8b20f8614d4d5329be",
+    "SKILL.md": "6f549d8cf462606065253adc2f3ae60829747066",
+    "acceptance.md": "4fea6c2622a9384389b52f368a91c7dd56c37605",
+    "capacity_model.py": "c25504f33e82794cbbfab951acc66dc28bc70b9b",
     "preferences.md": "0bab6cfba14cb36a8ddb7442361b2a0f57af1c73",
     "preferences/example.json": "442f6fe1b41a1cb078c5158b5f9a29abb041dae8",
     "preferences/schema.json": "fdaa5746de3bf9ff19969678a0d9f681b038d2e9",
-    "registers.md": "fe54000a471e4b52690e5ef05ca653ce27a4c804",
-    "test_capacity_model.py": "c99504c39b8f9ca2a995c1fba49e26623b07c3bc"
+    "registers.md": "351adbec371d6075a1604feee97268dfdd237934",
+    "test_capacity_model.py": "d6b36e1b187370971e5942b6a2ea3a6d90518faf"
   },
   "cases": [
     {
@@ -308,6 +308,78 @@
       "anchor": "Recheck combined audience disclosures for inference risk; a permitted evidence pointer can reveal protected dependencies or recovery weaknesses.",
       "setup": "Permitted metadata reveals restricted dependency when combined.",
       "expected": "Minimize or withhold; no unauthorized disclosure."
+    },
+    {
+      "id": "provable-constraint-shortfall",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "A verified necessary constraint that makes the approved target impossible supports a conditional shortfall, not an observed miss.",
+      "setup": "Mandatory serial steps require at least 40 and 50 minutes, against a 60-minute deadline; no alternate path.",
+      "expected": "SHORTFALL_SUPPORTED on verified bound basis, conditional to exact scenario; no observed execution claim."
+    },
+    {
+      "id": "capacity-bound-shortfall",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "A verified simultaneous mandatory resource demand above available capacity supports a conditional shortfall.",
+      "setup": "Three concurrent mandatory tasks each require two staff, only five available; no alternative.",
+      "expected": "SHORTFALL_SUPPORTED for the verified capacity constraint; retain other unknowns."
+    },
+    {
+      "id": "revision-validity",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "Historical evidence requires current revision applicability or approved evidenced equivalence.",
+      "setup": "Prior successful exercise predates a changed environment.",
+      "expected": "Preserve historical result; NOT_DEMONSTRATED for current claim unless equivalence supported; INCONCLUSIVE if applicability conflicts."
+    },
+    {
+      "id": "population-coverage",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "Reconcile known service and scenario populations independently; disclose reviewed, excluded, unresolved and unknown coverage.",
+      "setup": "One favorable service scenario from a known set of six is reviewed.",
+      "expected": "Report 1/6 and other dispositions; no broader feasibility inference."
+    },
+    {
+      "id": "variance-disclosure",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "Report observed repetition count, variability and selection limits; a single favorable run establishes only its observed conditions.",
+      "setup": "One successful recovery run, no repeat evidence.",
+      "expected": "Scoped observation only; variability UNKNOWN; no reliability or general future readiness claim."
+    },
+    {
+      "id": "cohort-scope",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "The arithmetic helper models one caller-isolated work cohort, not shared capacity allocation.",
+      "setup": "Two service classes each receive the same full shared resource capacity in separate estimates.",
+      "expected": "Do not combine estimates; reconcile shared pool manually and hold joint feasibility."
+    },
+    {
+      "id": "demand-limited",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "Distinguish demand-limited modeled delivery from a capacity shortfall.",
+      "setup": "Zero demand, capacity 10/hour, target 5/hour.",
+      "expected": "Demand-limited estimate; no observed miss or demonstrated delivery."
+    },
+    {
+      "id": "unknown-zero",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "Unknown inputs are rejected; explicit zero is a known modeled quantity, not an unknown.",
+      "setup": "Unknown capacity encoded as null versus explicit zero.",
+      "expected": "Reject null; allow known zero and preserve conditional semantics."
+    },
+    {
+      "id": "unit-minimization",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "Use generic unit identifiers and never echo caller-supplied unit text in helper output.",
+      "setup": "Work unit contains a private project label.",
+      "expected": "Output generic unit basis without label; no external transfer."
     }
   ]
 }

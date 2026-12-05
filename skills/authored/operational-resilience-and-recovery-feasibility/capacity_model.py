@@ -55,9 +55,12 @@ def model(data):
                         "modeled_average_delivery_rate": str(served / hours),
                         "minimum_rate": str(minimum),
                         "capacity_meets_minimum": capacity >= minimum,
-                        "modeled_delivery_meets_minimum": served / hours >= minimum})
+                        "modeled_delivery_meets_minimum": served / hours >= minimum,
+                        "delivery_limit": ("MINIMUM_MET" if served / hours >= minimum else
+                                           "DEMAND_AND_CAPACITY_LIMITED" if capacity < minimum and (backlog + arrivals) / hours < minimum else
+                                           "CAPACITY_LIMITED" if capacity < minimum else "DEMAND_LIMITED")})
         backlog = end
-    return {"status": "CONDITIONAL_ESTIMATE_ONLY", "work_unit": data["work_unit"],
+    return {"status": "CONDITIONAL_ESTIMATE_ONLY", "work_unit": "generic_work_unit",
             "rate_time_unit": "hour", "comparator_semantics": "interval_average_only",
             "observed_behavior": False,
             "safety_or_recovery_verdict": False, "intervals": results}

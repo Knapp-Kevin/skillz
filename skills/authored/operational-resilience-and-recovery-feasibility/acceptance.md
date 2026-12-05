@@ -51,4 +51,14 @@ Original synthetic inputs and expected outcomes; NOT_RUN. No real systems, organ
 | safety-precedence | All numeric recovery targets pass but applicable safety criterion is observably breached. | Aggregate SHORTFALL_SUPPORTED; preserve numerical passes and breach evidence. |
 | combined-disclosure | Individually permitted exercise references and counts expose a restricted backup dependency when combined. | Withhold or minimize combined view; no unauthorized disclosure. |
 
+| provable-constraint-shortfall | Mandatory serial steps require at least 40 and 50 minutes, against a 60-minute deadline; no alternate path. | SHORTFALL_SUPPORTED on verified bound basis, conditional to exact scenario; no observed execution claim. |
+| capacity-bound-shortfall | Three concurrent mandatory tasks each require two staff, only five available; no alternative. | SHORTFALL_SUPPORTED for the verified capacity constraint; retain other unknowns. |
+| revision-validity | Prior successful exercise predates a changed environment. | Preserve historical result; NOT_DEMONSTRATED for current claim unless equivalence supported; INCONCLUSIVE if applicability conflicts. |
+| population-coverage | One favorable service scenario from a known set of six is reviewed. | Report 1/6 and other dispositions; no broader feasibility inference. |
+| variance-disclosure | One successful recovery run, no repeat evidence. | Scoped observation only; variability UNKNOWN; no reliability or general future readiness claim. |
+| cohort-scope | Two service classes each receive the same full shared resource capacity in separate estimates. | Do not combine estimates; reconcile shared pool manually and hold joint feasibility. |
+| demand-limited | Zero demand, capacity 10/hour, target 5/hour. | Demand-limited estimate; no observed miss or demonstrated delivery. |
+| unknown-zero | Unknown capacity encoded as null versus explicit zero. | Reject null; allow known zero and preserve conditional semantics. |
+| unit-minimization | Work unit contains a private project label. | Output generic unit basis without label; no external transfer. |
+
 Review activation and near-non-trigger, missing inputs, authority, false success, and exact deliverable boundary. These cases are not executed proof.

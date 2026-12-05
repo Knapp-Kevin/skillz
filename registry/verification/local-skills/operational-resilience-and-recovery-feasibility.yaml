@@ -4,8 +4,8 @@ skill_version: "0.9.0"
 source_id: local-skills
 copyright_holder: Kevin Knapp
 local_path: skills/authored/operational-resilience-and-recovery-feasibility/SKILL.md
-content_blob_sha: 5192212bed72551c610bc5aa5d1b3a1df83422f3
-complete_package_tree_sha: 75d8d64742b670fa809d677957dc628fff26a984
+content_blob_sha: 6f549d8cf462606065253adc2f3ae60829747066
+complete_package_tree_sha: 701d17b30f343153d4e4bfe7d738b0a16e902b24
 license_spdx: MIT
 license_evidence_path: skills/authored/operational-resilience-and-recovery-feasibility/LICENSE
 fingerprint_algorithm: git-blob-sha1
