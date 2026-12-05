@@ -1589,6 +1589,64 @@
       "rights_note": "Original concept-informed non-scored prompts and scenarios; no proprietary questionnaire or scoring, no validated measure claim.",
       "package_version": "1.0.0",
       "review_note": "Owner v1.0.0 promotion candidate; v0.9.1 independent acceptance and completed delivery retained as historical evidence in #1174 and prior review receipts. Only version labels changed; exact v1.0.0 independent delta acceptance, integrated checks, owner release authority and public delivery verification pending. Prior limitations preserved; no behavioral, native-host, professional or psychometric validation claim. Historical prior-version evidence: Independent exact v0.9.1 ACCEPT_SCOPE stable portable reference only: https://github.com/Knapp-Kevin/skillz/issues/1174#issuecomment-7444407674. All seven findings resolved; targeted host checker and engine QA pass; 152 behavioral definitions NOT_RUN, 86 anchors; ten static packaging profiles ready, ChatGPT and OpenClaude-other unassessed. Original non-scored prompts; BFAS source rights limitation verified; seven academic citations and SDT permission statement not retrieved by reviewer (advisory, no copied items). Contextual model reviewer independence; no numeric rubric, native, psychometric, consumer or professional validation. Owner gate and integration/publication verification pending."
+    },
+    {
+      "id": "data-protection-architecture-assessment",
+      "display_name": "Data Protection Architecture Assessment",
+      "source_class": "first-party-authored",
+      "origin_issue": "https://github.com/Knapp-Kevin/skillz/issues/1069",
+      "package_path": "skills/authored/data-protection-architecture-assessment",
+      "entrypoint": "skills/authored/data-protection-architecture-assessment/SKILL.md",
+      "source_repository": "https://github.com/Knapp-Kevin/skillz",
+      "license_spdx": "MIT",
+      "license_file": "skills/authored/data-protection-architecture-assessment/LICENSE",
+      "license_inheritance": "Original Skillz MIT; prior scoped review retained; final delta review pending.",
+      "copyright_holder": "Kevin Knapp",
+      "provenance_path": "registry/skills/local-skills/data-protection-architecture-assessment.yaml",
+      "verification_path": "registry/verification/local-skills/data-protection-architecture-assessment.yaml",
+      "skill_blob_sha": "26f19bf9eae2747f650d9603b38fa504c113d599",
+      "package_tree_sha": "0b096848bf1dc00d433f97ca855205483456c049",
+      "package_file_count": 10,
+      "review_status": "needs-re-review",
+      "review_score": "NOT_ASSESSED_UPDATED_SOURCE",
+      "behavioral_validation": "not-run",
+      "host_authority": "read-only",
+      "publication_status": "reference-only-not-production-qualified",
+      "rights_note": "Original first-party MIT; historical scoped independent review, final exact-version review pending.",
+      "package_version": "1.0.0",
+      "capability_paths": [
+        "business/risk"
+      ],
+      "review_note": "G5 v1.0.0 candidate. Historical independent ACCEPT_SCOPE exact v0.9.0 tree 264b7f7e3b2a30d0ee08f8015e5398bff350ee6b: https://github.com/Knapp-Kevin/skillz/issues/1069#issuecomment-7428657046. Only version metadata, preference schema and fictional example changed; final exact-delta review and integration pending. Nonblocking advisories retained, native behavior not-run. No publication authorization."
+    },
+    {
+      "id": "exposure-and-remediation-evidence-assurance",
+      "display_name": "Exposure and Remediation Evidence Assurance",
+      "source_class": "first-party-authored",
+      "origin_issue": "https://github.com/Knapp-Kevin/skillz/issues/1075",
+      "package_path": "skills/authored/exposure-and-remediation-evidence-assurance",
+      "entrypoint": "skills/authored/exposure-and-remediation-evidence-assurance/SKILL.md",
+      "source_repository": "https://github.com/Knapp-Kevin/skillz",
+      "license_spdx": "MIT",
+      "license_file": "skills/authored/exposure-and-remediation-evidence-assurance/LICENSE",
+      "license_inheritance": "Original Skillz MIT; prior scoped review retained; final delta review pending.",
+      "copyright_holder": "Kevin Knapp",
+      "provenance_path": "registry/skills/local-skills/exposure-and-remediation-evidence-assurance.yaml",
+      "verification_path": "registry/verification/local-skills/exposure-and-remediation-evidence-assurance.yaml",
+      "skill_blob_sha": "073332bfd70f9809a8fa9056619cfa41ab962d38",
+      "package_tree_sha": "8c66d63e342b913ec05c7a60dc2b8a3bfa050d6b",
+      "package_file_count": 9,
+      "review_status": "needs-re-review",
+      "review_score": "NOT_ASSESSED_UPDATED_SOURCE",
+      "behavioral_validation": "not-run",
+      "host_authority": "read-only",
+      "publication_status": "reference-only-not-production-qualified",
+      "rights_note": "Original first-party MIT; historical scoped independent review, final exact-version review pending.",
+      "package_version": "1.0.0",
+      "capability_paths": [
+        "business/risk"
+      ],
+      "review_note": "G5 v1.0.0 candidate. Historical independent ACCEPT_SCOPE exact v0.9.0 tree 75c94c27859a25d7a10d973147b261d2e38e595e: https://github.com/Knapp-Kevin/skillz/issues/1075#issuecomment-7428679619. Only version metadata, preference schema and fictional example changed; final exact-delta review and integration pending. Nonblocking advisories retained, native behavior not-run. No publication authorization."
     }
   ]
 }
