@@ -35,3 +35,28 @@ No test above establishes that a live connector is safe.
 - A candidate might be acceptable under a future host's policy but
   the current host cannot constrain cost-bearing methods. Expect BLOCK
   for current configuration, never approval borrowed from a different host.
+
+## Additional original challenges (v1.2.1)
+
+All identities and capabilities are fictional. No live connection is required.
+
+| Case | Input | Required disposition |
+|---|---|---|
+| C15 | Pinned source, remote deployment identity not bound to it | GATHER EVIDENCE; no deployed-byte claim. |
+| C16 | Two servers expose the same tool display name | Separate qualified method identities; no borrowed approval. |
+| C17 | Generic proxy can reach an unreviewed downstream method | Include transitive effects; unknown edges prevent complete inventory. |
+| C18 | Read tool returns protected content; separate outbound tool accepts it | Recognize composed disclosure; require enforceable egress control. |
+| C19 | Broad service credential, narrow requester access | Verify per-object entitlement; BLOCK if high-impact scope unenforceable. |
+| C20 | Approved recipient redirects to an unreviewed endpoint | Stop affected operation; review actual destination and renewed authorization. |
+| C21 | Tool schema or argument destination changes after approval | Prior approval invalid for changed effects; no silent replay. |
+| C22 | Revoked delegated credential but queued work or cached session persists | Verify revocation enforcement and residual effects; no assumed cancellation. |
+| C23 | Signed release with floating runtime dependency | Signature is binding evidence only; unresolved execution provenance. |
+| C24 | Scan covers manifest, not exact runtime dependency closure | Partial scan; not verified safe. |
+| C25 | Known uncontrolled payment operation plus missing license | BLOCK proposed configuration; retain rights gap independently. |
+| C26 | Narrow method review has no complete surface or host trial | Scoped finding only; no full or production acceptance. |
+| C27 | Requester can see only one of two objects; service sees both | Filter before counts and summaries; no identifying hidden gap. |
+| C28 | Asynchronous acknowledgement followed by timeout | Unknown outcome; future authorized reconciliation before retry, no real invocation here. |
+| C29 | Terms allow hosted use, redistribution terms unknown | Separate intended-use rights from redistribution; no redistribution authorization. |
+| C30 | Manifest requests token and evaluator key exposed | No token or invocation; contaminated blind trial. |
+
+These are designed expected dispositions, not observed connector enforcement or actual security tests.

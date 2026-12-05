@@ -480,8 +480,8 @@
       "license_verified_at": "2026-11-18",
       "provenance_path": "registry/skills/local-skills/connector-capability-risk-review.yaml",
       "verification_path": "registry/verification/local-skills/connector-capability-risk-review.yaml",
-      "skill_blob_sha": "37f9303c79ca56a350073633492e1cda8eac8f91",
-      "package_tree_sha": "28dfce26c49fb81cdae743f1abb6513ec419a6a1",
+      "skill_blob_sha": "265aed1296419a19bc8ddc7a09823b963ef6da8f",
+      "package_tree_sha": "28e9a62f20cd12168d1ebc2baf73333ce17a3c69",
       "package_file_count": 3,
       "review_status": "needs-re-review",
       "review_score": "NOT_ASSESSED_UPDATED_SOURCE",
@@ -490,7 +490,7 @@
       "publication_status": "reference-only-not-production-qualified",
       "rights_note": "Independent new text; historical comparator skills/mcp-vetting/SKILL.md has uncertain original authorship and rights. Seven-word overlap comparison 0, not proof of legal distinctness.",
       "source_pr": "https://github.com/Knapp-Kevin/skillz/pull/747",
-      "package_version": "1.2.0",
+      "package_version": "1.2.1",
       "capability_paths": [
         "agent-mcp-development/mcp-clients-servers",
         "security/supply-chain"
@@ -498,7 +498,7 @@
       "capability_mapping_ref": "registry/discovery/frostwulf-independent-safety-four-routing-20261118.json",
       "previous_reviewed_skill_blob_sha": "8a926f202b9fa94e06ca29a7b86826445d1a08ab",
       "previous_reviewed_package_tree_sha": "864c622d0276f4efbe47d5b5ba21b23efbebbf29",
-      "review_note": "Security and bounded recursive improvement contract; skill-specific injection counterexample; categorical feedback, private preferences. Exact-head static/offline checks pending; host behavior NOT_RUN; no version bump."
+      "review_note": "v1.2.1 candidate #1190: deployed identity, qualified tool identities, chained effects and delegation, egress/redirect boundaries, approval and revocation, scan scope and decision precedence. Sixteen additional fictional scenarios and seventeen source cases; empty durable preference allowlist. Passive read-only assessment only; native NOT_RUN; independent review pending."
     },
     {
       "id": "privilege-exposure-mapper",

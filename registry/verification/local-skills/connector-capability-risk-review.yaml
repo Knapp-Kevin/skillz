@@ -1,18 +1,18 @@
 schema_version: 1
 skill_name: connector-capability-risk-review
-skill_version: "1.2.0"
+skill_version: "1.2.1"
 source_id: local-skills
 license_spdx: MIT
 license_evidence_path: skills/authored/connector-capability-risk-review/LICENSE
 copyright_holder: Kevin Knapp
 local_path: skills/authored/connector-capability-risk-review/SKILL.md
 fingerprint_algorithm: git-blob-sha1
-content_blob_sha: 37f9303c79ca56a350073633492e1cda8eac8f91
-complete_package_tree_sha: 28dfce26c49fb81cdae743f1abb6513ec419a6a1
+content_blob_sha: 265aed1296419a19bc8ddc7a09823b963ef6da8f
+complete_package_tree_sha: 28e9a62f20cd12168d1ebc2baf73333ce17a3c69
 characterized_at: "2026-11-19"
 reviewed_at: "2026-11-19"
 verification_status: needs-re-review
-verification_basis: security-refinement-source-revision-pending-tests
+verification_basis: v121-connector-boundary-candidate-pending-tests
 validation_status: not-run
 validation_note: "Current package adds a skill-specific injection challenge and bounded improvement; exact-head QA pending, actual host behavior NOT_RUN."
 rubric: docs/skill-verification.md
@@ -24,7 +24,7 @@ tags:
   authority: [read-only]
   portability: [high]
 notes: >-
-  V1.2 exact complete source package source-reviewed following independent
-  function-level remediation under docs/reviews/2026-11-19-decision-connector-parity-v1-1.md.
+  Historical v1.2 source review following independent
+  function-level remediation under docs/reviews/2026-11-18-decision-connector-parity-v1-1.md.
   Strictly read-only vetting; no connector invocation.
   No actual host behavior or >=1.5x effectiveness evidence.
