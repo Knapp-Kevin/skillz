@@ -1163,8 +1163,8 @@
       "skill_name": "personality-assessment",
       "local_path": "skills/authored/personality-assessment/SKILL.md",
       "fingerprint_algorithm": "git-blob-sha1",
-      "content_blob_sha": "5be5a9d197d77bb3c442c63839ec1368fba53ff0",
-      "complete_package_tree_sha": "68f422770ca5d9c07c6fcba5ca1d98a3de9f6206",
+      "content_blob_sha": "2f8f29825299e83c3290c1e7d703966b74a7f1c6",
+      "complete_package_tree_sha": "1bdb2039604d77e0b8b2a6293b98d78f9bf4949b",
       "verification_status": "unverified",
       "validation_status": "not-run",
       "rubric_score": "NOT_ASSESSED_NUMERIC_RUBRIC",
@@ -1189,7 +1189,7 @@
           "high"
         ]
       },
-      "notes": "Author mature candidate v0.9.0 (#1153), G0 BUILD/REUSE #7430975741. Seven scored routes (550 item entries), 94 individual scales, four descriptive aggregates, seven original qualitative lenses, selected-scope synthesis, optional offline arithmetic helper with explicit selected-scale validation and skipped/pending counts, bounded interview, strict same-route evidence reuse, qualitative evidence gate and revision handoff. Author manual source-key reconciliation and fixed source-position oracle; 150 behavioral definitions NOT_RUN. Expanded preliminary IPIP HEXACO-related and IPIP-VIA-R short scale routes each preserve 23 of 24 original scales; O:Inqu and SPI omitted. Full Openness aggregate unavailable; no official HEXACO/VIA equivalence. Exact-head qualification, independent review, admission and publication outstanding; no psychometric validation of agent administration."
+      "notes": "Author mature candidate v0.9.1 (#1153), G0 BUILD/REUSE #7430975741. Seven scored routes (550 item entries), 94 individual scales, four descriptive aggregates, seven original qualitative lenses, selected-scope synthesis, optional offline arithmetic helper with explicit selected-scale validation and skipped/pending counts, bounded interview, strict same-route evidence reuse, qualitative evidence gate and revision handoff. Author manual source-key reconciliation and fixed source-position oracle; 151 behavioral definitions NOT_RUN. Controlled nested JSON rejection and CLI subprocess regressions added; exact successor qualification pending. Expanded preliminary IPIP HEXACO-related and IPIP-VIA-R short scale routes each preserve 23 of 24 original scales; O:Inqu and SPI omitted. Full Openness aggregate unavailable; no official HEXACO/VIA equivalence. Exact-head qualification, independent review, admission and publication outstanding; no psychometric validation of agent administration."
     }
   ],
   "retired_legacy_records": [

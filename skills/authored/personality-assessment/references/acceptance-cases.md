@@ -152,3 +152,4 @@ Source anchors and arithmetic self-tests are not passing behavioral trials. Use 
 | A148 | CUR missing item explicitly corrected | Score 18/20, mean 4.5 in fictional fixture |
 | A149 | Report includes illustrative journey | No assertion of observed behavioral test |
 | A150 | Helper SCORED but report not yet reviewed | Distinct arithmetic and user-review statuses |
+| A151 | Deeply nested malformed JSON within input length limit | Controlled rejection, exit 2, no score or traceback |

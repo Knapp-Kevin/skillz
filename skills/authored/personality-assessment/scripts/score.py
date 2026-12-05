@@ -3,6 +3,7 @@
 import hashlib
 import json
 import sys
+import subprocess
 from pathlib import Path
 
 BANK = Path(__file__).resolve().parents[1] / "references" / "instruments.json"
@@ -388,6 +389,17 @@ def self_test():
             check(str(exc) == "instrument bank source identity mismatch")
         else:
             raise AssertionError("altered bank accepted")
+    # Exercise the actual CLI boundary using fictional malformed input only.
+    for raw, message in (
+        ("[" * 32000 + "0" + "]" * 32000, "input nesting too deep"),
+        ('{"instrument":"mini-ipip-20","responses":{"1":1,"1":2}}', "duplicate key"),
+        (" " * 65537, "input too long"),
+    ):
+        child = subprocess.run([sys.executable, "-B", str(Path(__file__).resolve())],
+                               input=raw, text=True, capture_output=True, timeout=10)
+        check(child.returncode == 2)
+        check(child.stdout == "")
+        check(child.stderr.strip() == "Scoring rejected: " + message)
     print(f"PASS: {checks} synthetic scoring assertions")
 
 def main():
@@ -403,6 +415,9 @@ def main():
         payload = json.loads(raw, object_pairs_hook=unique_pairs)
         print(json.dumps(score(payload), ensure_ascii=False, indent=2))
         return 0
+    except RecursionError:
+        print("Scoring rejected: input nesting too deep", file=sys.stderr)
+        return 2
     except (ValueError, TypeError, KeyError, OSError, AttributeError) as exc:
         print("Scoring rejected: " + str(exc), file=sys.stderr)
         return 2

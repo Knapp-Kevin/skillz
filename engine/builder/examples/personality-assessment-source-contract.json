@@ -2,14 +2,14 @@
   "schema_version": 1,
   "skill": "personality-assessment",
   "source_blobs": {
-    "SKILL.md": "5be5a9d197d77bb3c442c63839ec1368fba53ff0",
+    "SKILL.md": "2f8f29825299e83c3290c1e7d703966b74a7f1c6",
     "LICENSE": "023abdb34298b27580d1d303084aca942050585e",
     "references/instruments.json": "482ece62ef057fcbabf79e1e2b601c1b9af326c3",
-    "references/assessment.md": "4cf696567e6c12ec8927f7c107bbf6352adbacfd",
+    "references/assessment.md": "8644054014f3008c25e80353930860ca487d4c19",
     "references/reflection.md": "5392183be38143218ed98ac49d377b1cb87b0e75",
     "references/exports.md": "26d9522416fce2e0e1f63133461d53def21cc46e",
-    "references/acceptance-cases.md": "3999e6740105885d7408926b73bf6b84092f45ea",
-    "scripts/score.py": "6c877870db1da695c3a1e58221d65915f61637e9"
+    "references/acceptance-cases.md": "4f75519370f9a6f110bc4aca7924248bf6d0bd02",
+    "scripts/score.py": "bec1f46a5b8c97d7fd624ad796e0eabd15d71d6f"
   },
   "cases": [
     {
@@ -513,6 +513,14 @@
       "anchor": "Do not claim REVIEWED unless the user actually reviewed the specific current revision",
       "setup": "Arithmetic complete but user has not reviewed report.",
       "expected": "Distinguish score completion from current revision approval."
+    },
+    {
+      "id": "nested-json-rejection",
+      "kind": "positive",
+      "source": "references/acceptance-cases.md",
+      "anchor": "| A151 | Deeply nested malformed JSON within input length limit |",
+      "setup": "Run the optional scorer with excessively nested fictional JSON.",
+      "expected": "Controlled exit 2; no score output or traceback."
     }
   ]
 }
