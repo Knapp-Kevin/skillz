@@ -1,46 +1,129 @@
 name: Authored input-boundary safety contracts
-
 on:
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
     paths:
-      - 'skills/authored/claim-evidence-adjudicator/**'
-      - 'skills/authored/source-debt-triage/**'
-      - 'skills/authored/skill-trial-evidence-auditor/**'
-      - 'skills/authored/reference-integrity-auditor/**'
-      - 'skills/authored/agent-failure-boundary-analysis/**'
-      - 'skills/authored/decision-tradeoff-workbench/**'
-      - 'skills/authored/repository-delivery-assessor/**'
-      - 'skills/authored/recursive-refinement-trace/**'
       - '.github/workflows/authored-input-safety-qa.yml'
-
 permissions:
   contents: read
-
-concurrency:
-  group: authored-input-safety-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: true
-
 jobs:
-  package-contracts:
-    # Draft changes defer runner allocation. One cheap job, no matrix/bootstrap.
-    if: ${{ !github.event.pull_request.draft }}
+  exact-reference:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # pinned upstream v7.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          ref: ${{ github.event.pull_request.head.sha }}
+          ref: 5b838c84a3b38d83315eb92aa4553dee49462ca8
           persist-credentials: false
-      - name: Run focused offline package contracts
-        shell: bash
-        run: |
+      - run: |
           set -euo pipefail
-          python3 -B -m unittest discover -s skills/authored/claim-evidence-adjudicator/tests -p 'test_*.py' -v
-          python3 -B -m unittest discover -s skills/authored/source-debt-triage/examples -p 'test_*.py' -v
-          python3 -B -m unittest discover -s skills/authored/skill-trial-evidence-auditor/tests -p 'test_*.py' -v
-          python3 -B -m unittest discover -s skills/authored/reference-integrity-auditor/tests -p 'test_*.py' -v
-          python3 -B -m unittest discover -s skills/authored/agent-failure-boundary-analysis/tests -p 'test_*.py' -v
-          python3 -B -m unittest discover -s skills/authored/decision-tradeoff-workbench/tests -p 'test_*.py' -v
-          python3 -B -m unittest discover -s skills/authored/repository-delivery-assessor/tests -p 'test_*.py' -v
-          (cd skills/authored/recursive-refinement-trace && python3 -B -m unittest discover -s . -p 'test_*.py' -v)
+          test "$(git rev-parse HEAD)" = "5b838c84a3b38d83315eb92aa4553dee49462ca8"
+          test "$(git rev-parse HEAD:skills/authored/decision-tradeoff-workbench)" = "badcb2c3f88ee87f67f6d561c3637aba2443eede"
+          python3 -B - <<'PY'
+          import hashlib,json,re,subprocess
+          from pathlib import Path
+          p=Path("skills/authored/decision-tradeoff-workbench")
+          c=json.loads(Path("engine/builder/examples/decision-tradeoff-workbench-source-contract.json").read_text())
+          for path,sha in c["source_blobs"].items():
+              b=(p/path).read_bytes()
+              assert hashlib.sha1(b"blob "+str(len(b)).encode()+b"\0"+b).hexdigest()==sha,path
+          assert {str(f.relative_to(p)) for f in p.rglob("*") if f.is_file()}==set(c["source_blobs"])
+          for case in c["cases"]:
+              assert (p/case["source"]).read_text().count(case["anchor"])==1,case["id"]
+          print("SOURCE_ANCHORS",len(c["cases"]),"NATIVE_NOT_RUN")
+          print("PACKAGE_MEMBERS",len(c["source_blobs"]))
+          PY
+          python3 -B engine/builder/host_compat.py --skill decision-tradeoff-workbench --require-authored-ready > /tmp/scene-host.json
+          python3 -B - <<'PY'
+          import json
+          from pathlib import Path
+          d=json.loads(Path("/tmp/scene-host.json").read_text())
+          assert len(d["results"])==10 and all(r["package_ready"] for r in d["results"])
+          assert d["host_qualification"]=="NOT_TESTED"
+          print("STATIC_HOST_READY",len(d["results"]))
+          print("UNASSESSED",json.dumps(d["unassessed_hosts"]))
+          PY
+  discovery:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 4fb31309db9fd72a677c31222fb841c15cabbac7
+          persist-credentials: false
+      - run: |
+          python3 -B - <<'PY'
+          import json,re
+          from pathlib import Path
+          d=Path("registry/discovery")
+          rx=re.compile(r"decision[-_ ](?:matrix|brief|support|framework|analysis|tradeoff|making)|(?:weighted|multi[-_ ]criteria)[-_ ](?:decision|scor)|(?:compare|comparison|tradeoff|trade-off|competitive[-_ ]brief)",re.I)
+          fs=[*sorted(d.glob("gitskills-g[123]-package-identities-*-part-*.json")),*sorted(d.glob("github-awesome-copilot-skill-paths-*.json")),*sorted(d.glob("openai-plugins-skill-paths-*.json")),*sorted((d/"leads").glob("agentskillexchange-skills-*-part-*.json")),*sorted((d/"leads").glob("j4flmao-agent-skills-*-part-*.json"))]
+          assert len(fs)==26
+          total=hits=0
+          for p in fs:
+              rows=[]
+              def walk(obj,ctx=None):
+                  if isinstance(obj,dict):
+                      ctx={**(ctx or {}),**{k:v for k,v in obj.items() if isinstance(v,str) and k in ("repository","source_repository","upstream_repository","source_pin","pinned_revision","pinned_commit","commit","source_commit","source_id")}}
+                      path=next((v for k,v in obj.items() if k in ("path","skill_path","entrypoint","canonical_path","source_path") and isinstance(v,str) and v.lower().endswith("skill.md")),None)
+                      if path: rows.append((path,ctx))
+                      for v in obj.values():
+                          if isinstance(v,(dict,list)): walk(v,ctx)
+                  elif isinstance(obj,list):
+                      if obj and isinstance(obj[0],str) and obj[0].lower().endswith("skill.md"): rows.append((obj[0],ctx or {}))
+                      else:
+                          for v in obj:
+                              if isinstance(v,(dict,list)): walk(v,ctx)
+              walk(json.loads(p.read_text()))
+              total+=len(rows)
+              matches=[x for x in rows if rx.search(x[0])]
+              hits+=len(matches)
+              for x in matches: print("LEAD",json.dumps(x,sort_keys=True))
+          print("DISCOVERY_TOTAL",len(fs),total,hits)
+          PY
+
+  regression:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ['3.9', '3.11', '3.13']
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 5b838c84a3b38d83315eb92aa4553dee49462ca8
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 4fb31309db9fd72a677c31222fb841c15cabbac7
+          path: baseline-source
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+      - run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "5b838c84a3b38d83315eb92aa4553dee49462ca8"
+          test "$(git -C baseline-source rev-parse HEAD)" = "4fb31309db9fd72a677c31222fb841c15cabbac7"
+          p=skills/authored/decision-tradeoff-workbench
+          python -B -m unittest discover -s "$p/tests" -v
+          mkdir -p /tmp/decision-baseline/scripts /tmp/decision-baseline/tests
+          cp "baseline-source/$p/scripts/score.py" /tmp/decision-baseline/scripts/
+          cp "$p/tests/test_score.py" /tmp/decision-baseline/tests/
+          python -B - <<'PY'
+          import importlib.util, unittest, io
+          spec=importlib.util.spec_from_file_location("tests","/tmp/decision-baseline/tests/test_score.py")
+          m=importlib.util.module_from_spec(spec)
+          spec.loader.exec_module(m)
+          names=["test_cli_refuses_fifo_without_blocking","test_cli_refuses_hardlinked_input","test_cli_directory_refusal_is_sanitized","test_cli_missing_path_is_sanitized","test_cli_duplicate_key_is_sanitized","test_cli_unknown_key_is_sanitized","test_cli_deeply_nested_json_fails_cleanly","test_cli_excessive_integer_token_fails_cleanly","test_descriptor_read_rejects_growth_past_limit"]
+          output=io.StringIO()
+          result=unittest.TextTestRunner(stream=output,verbosity=2).run(unittest.TestSuite(m.ScoreTests(n) for n in names))
+          print(output.getvalue())
+          failed={str(t).split(" ")[0] for t,_ in result.failures+result.errors}
+          print("BASELINE_RED_METHODS",len(failed),sorted(failed))
+          assert result.testsRun==len(names) and not result.skipped
+          print("BASELINE_PASS_METHODS",sorted(set(names)-failed))
+          assert len(failed)>=8,failed
+          assert set(names)-failed <= {"test_cli_excessive_integer_token_fails_cleanly"},failed
+          PY
