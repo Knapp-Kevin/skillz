@@ -60,8 +60,8 @@
       "license_verified_at": "2026-11-22",
       "provenance_path": "registry/skills/local-skills/narrative-scene-gap-audit.yaml",
       "verification_path": "registry/verification/local-skills/narrative-scene-gap-audit.yaml",
-      "skill_blob_sha": "78424615b30edbf994c88634dba5febe0243dd91",
-      "package_tree_sha": "96e140b8cd0adfca066daf041ef32a5f462bcc1b",
+      "skill_blob_sha": "8eef20a5f4f926bebd0dcd56e4af6654739fdbae",
+      "package_tree_sha": "1e341cd0ddc036eaedd7d57af90f1d5b824a1205",
       "package_file_count": 7,
       "review_status": "needs-re-review",
       "review_score": "NOT_ASSESSED_UPDATED_SOURCE",
@@ -70,7 +70,7 @@
       "publication_status": "reference-only-not-production-qualified",
       "rights_note": "Independently authored Skillz MIT text, inspired only by general ideas disclosed on a public all-rights-reserved reference site; see docs/discovery/2026-11-08-writer-story-tools-reference.md.",
       "source_pr": "https://github.com/Knapp-Kevin/skillz/pull/718",
-      "package_version": "1.0.1",
+      "package_version": "1.0.2",
       "capability_paths": [
         "fiction-narrative-worldbuilding/plotting",
         "fiction-narrative-worldbuilding/continuity",
@@ -79,7 +79,7 @@
         "game-design/narrative-design"
       ],
       "capability_mapping_ref": "registry/discovery/authored-capability-routing-20261108.json",
-      "review_note": "Consumer adaptation and optional outcome feedback source update (#1033); exact new package requires review; behavioral validation NOT_RUN. Prior static and executable evidence retains its historical source identity. No production, host persistence or professional validation claim.",
+      "review_note": "v1.0.2 candidate #1161: exact canon/draft/path and scene identity, separate character/reader knowledge, bounded continuity judgments, repair-ripple and actual-text closure, partial scope and narrow transitions, trial isolation and bounded improvement. Eight additional authored fixtures and ten additional designed source cases. Existing private preference lifecycle preserved; version-bound schema/example updated. Native behavior NOT_RUN; independent review pending.",
       "previous_reviewed_skill_blob_sha": "caddfaeb6d45683386b40d8e9d450e928bb95f2d",
       "previous_reviewed_package_tree_sha": "2647338eae30a27373d49edc53790da3656553ba"
     },

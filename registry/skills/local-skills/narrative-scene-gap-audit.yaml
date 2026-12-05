@@ -1,7 +1,7 @@
 schema_version: 1
 skill_name: narrative-scene-gap-audit
 display_name: "Narrative Scene Gap Audit"
-skill_version: 1.0.1
+skill_version: 1.0.2
 source_id: local-skills
 source_repository: https://github.com/Knapp-Kevin/skillz
 source_path: skills/authored/narrative-scene-gap-audit/SKILL.md
@@ -28,8 +28,10 @@ rights_evidence_path: docs/discovery/2026-11-08-writer-story-tools-reference.md
 # 2026-11-22 exact current package: MIT LICENSE bundled in standalone skill directory.
 # Offline redistribution no longer depends on a parent repository license file.
 # Negative-case scenarios included; model-host behavior remains NOT_RUN.
-content_blob_sha: 78424615b30edbf994c88634dba5febe0243dd91
-complete_package_tree_sha: 96e140b8cd0adfca066daf041ef32a5f462bcc1b
+content_blob_sha: 8eef20a5f4f926bebd0dcd56e4af6654739fdbae
+complete_package_tree_sha: 1e341cd0ddc036eaedd7d57af90f1d5b824a1205
 
 # 2026-12-01 #1033: optional consumer adaptation and outcome-feedback delta;
 # exact current source review pending; native behavior NOT_RUN. Historical receipts retained.
+
+# v1.0.2 candidate #1161: bounded editorial correctness refinement; exact qualification pending.

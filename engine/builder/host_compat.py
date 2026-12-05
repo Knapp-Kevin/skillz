@@ -219,7 +219,7 @@ CLAUDE_DISCOVERY = {
         "Design, audit and evolve authorized cross-collection metadata vocabularies, tags and aliases; preserve source labels and test migrations. Read-only proposals, not single-file classification.",
     ),
     "narrative-scene-gap-audit": (
-        "78424615b30edbf994c88634dba5febe0243dd91",
+        "8eef20a5f4f926bebd0dcd56e4af6654739fdbae",
         "Audit supplied story outlines or scenes for causal gaps, missing setup/payoff, continuity, character decisions and unresolved threads. Do not rewrite or modify the manuscript.",
     ),
     "pr-integration-surgeon": (

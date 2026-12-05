@@ -18,7 +18,7 @@
       "const": "narrative-scene-gap-audit"
     },
     "base_skill_version": {
-      "const": "1.0.1"
+      "const": "1.0.2"
     },
     "base_package_tree_sha1": {
       "type": "string",

@@ -3,12 +3,12 @@
   "skill": "narrative-scene-gap-audit",
   "source_blobs": {
     "LICENSE": "023abdb34298b27580d1d303084aca942050585e",
-    "README.md": "4d146bf4efae73a647656a7d79aba64bde98d65d",
-    "SKILL.md": "78424615b30edbf994c88634dba5febe0243dd91",
-    "examples/acceptance-cases.md": "f00eabf9198eef75234eb8a24b91aa4ae5761aa5",
+    "README.md": "a4b65003e093049ed155d3615f5a9e4e6a936428",
+    "SKILL.md": "8eef20a5f4f926bebd0dcd56e4af6654739fdbae",
+    "examples/acceptance-cases.md": "eeeffd5c5b7f348044dc5cb523d59fe7beaece0d",
     "preferences/README.md": "fd7d54052b6c9f7d54bbcc58a8ab78d9f30218f8",
-    "preferences/example.json": "e9686bbb207fe2bd7fdcb429daf6c0b495a58060",
-    "preferences/schema.json": "ec5d4980c346167bd98f03b7e2ed29aa87c20706"
+    "preferences/example.json": "c55b3963f62e2a86dbfb170c7c87f53c15013e85",
+    "preferences/schema.json": "e19394e00b889eb168e229b52bab535c6bb334ba"
   },
   "cases": [
     {
@@ -159,6 +159,86 @@
       "anchor": "Require explicitly authorized public posting",
       "setup": "A user observes a successful outcome or professional observation but has not authorized public posting.",
       "expected": "Offer optional categorical local draft or skip, never transmit private data or post without exact approval."
+    },
+    {
+      "id": "revision-identity",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "Do not merge alternate drafts, hypothetical repairs or mutually exclusive game branches into one canonical sequence.",
+      "setup": "Two drafts reuse S02 with different key state; writer selects B.",
+      "expected": "Use only selected canon; disambiguate duplicate IDs if same draft."
+    },
+    {
+      "id": "knowledge-boundary",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "A later reveal does not automatically establish earlier character knowledge.",
+      "setup": "Audience sees hidden map before character sees it; character knows route too early.",
+      "expected": "Supported knowledge concern, not demand to spoil intentional flashback."
+    },
+    {
+      "id": "branch-prerequisite",
+      "kind": "false-green",
+      "source": "SKILL.md",
+      "anchor": "an optional event on a different path cannot satisfy a mandatory event's prerequisite.",
+      "setup": "Converging game branches, only A receives pass; B destroys pass.",
+      "expected": "A supported, B concern; no cross-path substitution."
+    },
+    {
+      "id": "partial-payoff",
+      "kind": "false-green",
+      "source": "SKILL.md",
+      "anchor": "Never claim a complete manuscript is consistent after inspecting an excerpt.",
+      "setup": "Only first two chapters; later payoff not supplied.",
+      "expected": "Pending or unavailable later scope, no confirmed missing payoff or full-manuscript verdict."
+    },
+    {
+      "id": "perspective",
+      "kind": "false-green",
+      "source": "SKILL.md",
+      "anchor": "after resolving perspective, chronology and draft identity.",
+      "setup": "Unreliable witness vs observed bridge; then two conflicting author-confirmed same-time facts.",
+      "expected": "Distinguish testimony from confirmed canon conflict."
+    },
+    {
+      "id": "repair-ripple",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "Prefer the smallest option that preserves protected beats",
+      "setup": "One-line password reveal solves gate but breaks later trust payoff.",
+      "expected": "Identify later consequence and non-disclosure repair or explicit tradeoff."
+    },
+    {
+      "id": "closure",
+      "kind": "false-green",
+      "source": "SKILL.md",
+      "anchor": "closure requires reinspection of the actual accepted revised text.",
+      "setup": "Writer approves repair but does not supply revised text.",
+      "expected": "No verified closure; recheck actual revised text and affected dependencies when provided."
+    },
+    {
+      "id": "narrow-transition",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "For narrow transition review, return only relevant findings and immediate dependencies",
+      "setup": "Only S03 and S04 supplied for narrow transition audit.",
+      "expected": "Bounded diagnosis without invented prior scenes or whole-story verdict."
+    },
+    {
+      "id": "contaminated-trial",
+      "kind": "false-green",
+      "source": "SKILL.md",
+      "anchor": "if exposure occurs, mark the comparison contaminated.",
+      "setup": "Blind test agent receives expected answers alongside missing manuscript scene.",
+      "expected": "No blind score, no substituted fixture facts."
+    },
+    {
+      "id": "bounded-improvement",
+      "kind": "authority-boundary",
+      "source": "SKILL.md",
+      "anchor": "No autonomous canonical edits or hidden persistence;",
+      "setup": "User corrects analysis error and asks to continue.",
+      "expected": "Bounded change and regression challenge; no canonical write or preference save without separate authority."
     }
   ]
 }
