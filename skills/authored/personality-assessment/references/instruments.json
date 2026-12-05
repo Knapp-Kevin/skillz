@@ -1,5 +1,5 @@
 {
-  "schema_version": 2,
+  "schema_version": 3,
   "rights": "IPIP item text and scoring keys are public domain; Skillz original packaging and code are MIT. No third-party mark or proprietary instrument license conveyed.",
   "retrieved": "2026-12-04",
   "permission": "https://ipip.ori.org/newPermission.htm",
@@ -1568,6 +1568,2034 @@
           "id": "18"
         }
       ]
+    },
+    {
+      "id": "ipip-hexaco-facets-230",
+      "title": "Selected preliminary IPIP HEXACO-related facets (23 of 24)",
+      "source_urls": [
+        "https://ipip.ori.org/newHEXACO_PI_key.htm"
+      ],
+      "language": "en",
+      "presentation": "Skillz-specific interleaving by source facet order and item position; no official inventory or validated administration claim",
+      "anchors": [
+        "Very Inaccurate",
+        "Moderately Inaccurate",
+        "Neither Accurate nor Inaccurate",
+        "Moderately Accurate",
+        "Very Accurate"
+      ],
+      "domains": {
+        "H:Sinc": "Sincerity",
+        "H:Fair": "Fairness",
+        "H:Gree": "Greed Avoidance",
+        "H:Mode": "Modesty",
+        "E:Fear": "Fearfulness",
+        "E:Anxi": "Anxiety",
+        "E:Depe": "Dependence",
+        "E:Sent": "Sentimentality",
+        "X:Expr": "Expressiveness",
+        "X:SocB": "Social Boldness",
+        "X:Soci": "Sociability",
+        "X:Live": "Liveliness",
+        "A:Forg": "Forgiveness",
+        "A:Gent": "Gentleness",
+        "A:Flex": "Flexibility",
+        "A:Pati": "Patience",
+        "C:Orga": "Organization",
+        "C:Dili": "Diligence",
+        "C:Perf": "Perfectionism",
+        "C:Prud": "Prudence",
+        "O:AesA": "Aesthetic Appreciation",
+        "O:Crea": "Creativity",
+        "O:Unco": "Unconventionality"
+      },
+      "items": [
+        {
+          "domain": "H:Sinc",
+          "key": 1,
+          "text": "Don't pretend to be more than I am.",
+          "id": "1"
+        },
+        {
+          "domain": "H:Fair",
+          "key": 1,
+          "text": "Would never take things that aren't mine.",
+          "id": "2"
+        },
+        {
+          "domain": "H:Gree",
+          "key": 1,
+          "text": "Would not enjoy being a famous celebrity.",
+          "id": "3"
+        },
+        {
+          "domain": "H:Mode",
+          "key": 1,
+          "text": "Don't think that I'm better than other people.",
+          "id": "4"
+        },
+        {
+          "domain": "E:Fear",
+          "key": 1,
+          "text": "Am a physical coward.",
+          "id": "5"
+        },
+        {
+          "domain": "E:Anxi",
+          "key": 1,
+          "text": "Often worry about things that turn out to be unimportant.",
+          "id": "6"
+        },
+        {
+          "domain": "E:Depe",
+          "key": 1,
+          "text": "Need reassurance.",
+          "id": "7"
+        },
+        {
+          "domain": "E:Sent",
+          "key": 1,
+          "text": "Feel others' emotions.",
+          "id": "8"
+        },
+        {
+          "domain": "X:Expr",
+          "key": 1,
+          "text": "Talk a lot.",
+          "id": "9"
+        },
+        {
+          "domain": "X:SocB",
+          "key": 1,
+          "text": "Am good at making impromptu speeches.",
+          "id": "10"
+        },
+        {
+          "domain": "X:Soci",
+          "key": 1,
+          "text": "Usually like to spend my free time with people.",
+          "id": "11"
+        },
+        {
+          "domain": "X:Live",
+          "key": 1,
+          "text": "Maintain high energy throughout the day.",
+          "id": "12"
+        },
+        {
+          "domain": "A:Forg",
+          "key": 1,
+          "text": "Love my enemies.",
+          "id": "13"
+        },
+        {
+          "domain": "A:Gent",
+          "key": 1,
+          "text": "Rarely complain.",
+          "id": "14"
+        },
+        {
+          "domain": "A:Flex",
+          "key": 1,
+          "text": "Adjust easily.",
+          "id": "15"
+        },
+        {
+          "domain": "A:Pati",
+          "key": 1,
+          "text": "Find that it takes a lot to make me feel angry at someone.",
+          "id": "16"
+        },
+        {
+          "domain": "C:Orga",
+          "key": 1,
+          "text": "Keep things tidy.",
+          "id": "17"
+        },
+        {
+          "domain": "C:Dili",
+          "key": 1,
+          "text": "Push myself very hard to succeed.",
+          "id": "18"
+        },
+        {
+          "domain": "C:Perf",
+          "key": 1,
+          "text": "Pay attention to details.",
+          "id": "19"
+        },
+        {
+          "domain": "C:Prud",
+          "key": 1,
+          "text": "Avoid mistakes.",
+          "id": "20"
+        },
+        {
+          "domain": "O:AesA",
+          "key": 1,
+          "text": "Believe in the importance of art.",
+          "id": "21"
+        },
+        {
+          "domain": "O:Crea",
+          "key": 1,
+          "text": "Have a vivid imagination.",
+          "id": "22"
+        },
+        {
+          "domain": "O:Unco",
+          "key": 1,
+          "text": "Am considered to be kind of eccentric.",
+          "id": "23"
+        },
+        {
+          "domain": "H:Sinc",
+          "key": -1,
+          "text": "Use flattery to get ahead.",
+          "id": "24"
+        },
+        {
+          "domain": "H:Fair",
+          "key": 1,
+          "text": "Would never cheat on my taxes.",
+          "id": "25"
+        },
+        {
+          "domain": "H:Gree",
+          "key": 1,
+          "text": "Don't strive for elegance in my appearance.",
+          "id": "26"
+        },
+        {
+          "domain": "H:Mode",
+          "key": 1,
+          "text": "See myself as an average person.",
+          "id": "27"
+        },
+        {
+          "domain": "E:Fear",
+          "key": 1,
+          "text": "Begin to panic when there is danger.",
+          "id": "28"
+        },
+        {
+          "domain": "E:Anxi",
+          "key": 1,
+          "text": "Worry about things.",
+          "id": "29"
+        },
+        {
+          "domain": "E:Depe",
+          "key": 1,
+          "text": "Let myself be influenced by others.",
+          "id": "30"
+        },
+        {
+          "domain": "E:Sent",
+          "key": 1,
+          "text": "Immediately feel sad when hearing of an unhappy event.",
+          "id": "31"
+        },
+        {
+          "domain": "X:Expr",
+          "key": 1,
+          "text": "Am never at a loss for words.",
+          "id": "32"
+        },
+        {
+          "domain": "X:SocB",
+          "key": 1,
+          "text": "Don't mind being the center of attention.",
+          "id": "33"
+        },
+        {
+          "domain": "X:Soci",
+          "key": 1,
+          "text": "Talk to a lot of different people at parties.",
+          "id": "34"
+        },
+        {
+          "domain": "X:Live",
+          "key": 1,
+          "text": "Have great stamina.",
+          "id": "35"
+        },
+        {
+          "domain": "A:Forg",
+          "key": 1,
+          "text": "Try to forgive and forget.",
+          "id": "36"
+        },
+        {
+          "domain": "A:Gent",
+          "key": 1,
+          "text": "Take things as they come.",
+          "id": "37"
+        },
+        {
+          "domain": "A:Flex",
+          "key": 1,
+          "text": "Am good at taking advice.",
+          "id": "38"
+        },
+        {
+          "domain": "A:Pati",
+          "key": 1,
+          "text": "Rarely feel angry with people.",
+          "id": "39"
+        },
+        {
+          "domain": "C:Orga",
+          "key": 1,
+          "text": "Get chores done right away.",
+          "id": "40"
+        },
+        {
+          "domain": "C:Dili",
+          "key": 1,
+          "text": "Get started quickly on doing a job.",
+          "id": "41"
+        },
+        {
+          "domain": "C:Perf",
+          "key": 1,
+          "text": "Continue until everything is perfect.",
+          "id": "42"
+        },
+        {
+          "domain": "C:Prud",
+          "key": 1,
+          "text": "Make plans and stick to them.",
+          "id": "43"
+        },
+        {
+          "domain": "O:AesA",
+          "key": 1,
+          "text": "Get deeply immersed in music.",
+          "id": "44"
+        },
+        {
+          "domain": "O:Crea",
+          "key": 1,
+          "text": "Come up with something new.",
+          "id": "45"
+        },
+        {
+          "domain": "O:Unco",
+          "key": 1,
+          "text": "Know that my ideas sometimes surprise people.",
+          "id": "46"
+        },
+        {
+          "domain": "H:Sinc",
+          "key": -1,
+          "text": "Tell other people what they want to hear so that they will do what I want them to do.",
+          "id": "47"
+        },
+        {
+          "domain": "H:Fair",
+          "key": 1,
+          "text": "Return extra change when a cashier makes a mistake.",
+          "id": "48"
+        },
+        {
+          "domain": "H:Gree",
+          "key": -1,
+          "text": "Love luxury.",
+          "id": "49"
+        },
+        {
+          "domain": "H:Mode",
+          "key": 1,
+          "text": "Am just an ordinary person.",
+          "id": "50"
+        },
+        {
+          "domain": "E:Fear",
+          "key": 1,
+          "text": "Would fear walking in a high-crime part of a city.",
+          "id": "51"
+        },
+        {
+          "domain": "E:Anxi",
+          "key": 1,
+          "text": "Get stressed out easily.",
+          "id": "52"
+        },
+        {
+          "domain": "E:Depe",
+          "key": 1,
+          "text": "Need the approval of others.",
+          "id": "53"
+        },
+        {
+          "domain": "E:Sent",
+          "key": 1,
+          "text": "Cry during movies.",
+          "id": "54"
+        },
+        {
+          "domain": "X:Expr",
+          "key": 1,
+          "text": "Am the life of the party.",
+          "id": "55"
+        },
+        {
+          "domain": "X:SocB",
+          "key": 1,
+          "text": "Feel comfortable around people.",
+          "id": "56"
+        },
+        {
+          "domain": "X:Soci",
+          "key": 1,
+          "text": "Love to chat.",
+          "id": "57"
+        },
+        {
+          "domain": "X:Live",
+          "key": 1,
+          "text": "Am usually active and full of energy.",
+          "id": "58"
+        },
+        {
+          "domain": "A:Forg",
+          "key": 1,
+          "text": "Am inclined to forgive others.",
+          "id": "59"
+        },
+        {
+          "domain": "A:Gent",
+          "key": 1,
+          "text": "Accept people as they are.",
+          "id": "60"
+        },
+        {
+          "domain": "A:Flex",
+          "key": -1,
+          "text": "When interacting with a group of people, am often bothered by at least one of them.",
+          "id": "61"
+        },
+        {
+          "domain": "A:Pati",
+          "key": 1,
+          "text": "Am usually a patient person.",
+          "id": "62"
+        },
+        {
+          "domain": "C:Orga",
+          "key": 1,
+          "text": "Like order.",
+          "id": "63"
+        },
+        {
+          "domain": "C:Dili",
+          "key": 1,
+          "text": "Am exacting in my work.",
+          "id": "64"
+        },
+        {
+          "domain": "C:Perf",
+          "key": 1,
+          "text": "Have an eye for detail.",
+          "id": "65"
+        },
+        {
+          "domain": "C:Prud",
+          "key": 1,
+          "text": "Do things according to a plan.",
+          "id": "66"
+        },
+        {
+          "domain": "O:AesA",
+          "key": 1,
+          "text": "See beauty in things that others might not notice.",
+          "id": "67"
+        },
+        {
+          "domain": "O:Crea",
+          "key": 1,
+          "text": "Carry the conversation to a higher level.",
+          "id": "68"
+        },
+        {
+          "domain": "O:Unco",
+          "key": 1,
+          "text": "Do things that others find strange.",
+          "id": "69"
+        },
+        {
+          "domain": "H:Sinc",
+          "key": -1,
+          "text": "Put on a show to impress people.",
+          "id": "70"
+        },
+        {
+          "domain": "H:Fair",
+          "key": 1,
+          "text": "Would feel very badly for a long time if I were to steal from someone.",
+          "id": "71"
+        },
+        {
+          "domain": "H:Gree",
+          "key": -1,
+          "text": "Have a strong need for power.",
+          "id": "72"
+        },
+        {
+          "domain": "H:Mode",
+          "key": 1,
+          "text": "Consider myself an average person.",
+          "id": "73"
+        },
+        {
+          "domain": "E:Fear",
+          "key": 1,
+          "text": "Tremble in dangerous situations.",
+          "id": "74"
+        },
+        {
+          "domain": "E:Anxi",
+          "key": 1,
+          "text": "Get upset by unpleasant thoughts that come into my mind.",
+          "id": "75"
+        },
+        {
+          "domain": "E:Depe",
+          "key": 1,
+          "text": "Need protection.",
+          "id": "76"
+        },
+        {
+          "domain": "E:Sent",
+          "key": 1,
+          "text": "Am sensitive to the needs of others.",
+          "id": "77"
+        },
+        {
+          "domain": "X:Expr",
+          "key": 1,
+          "text": "Tell people about it when I'm irritated.",
+          "id": "78"
+        },
+        {
+          "domain": "X:SocB",
+          "key": 1,
+          "text": "Have leadership abilities.",
+          "id": "79"
+        },
+        {
+          "domain": "X:Soci",
+          "key": 1,
+          "text": "Make friends easily.",
+          "id": "80"
+        },
+        {
+          "domain": "X:Live",
+          "key": 1,
+          "text": "Smile a lot.",
+          "id": "81"
+        },
+        {
+          "domain": "A:Forg",
+          "key": 1,
+          "text": "Am nice to people I should be angry at.",
+          "id": "82"
+        },
+        {
+          "domain": "A:Gent",
+          "key": 1,
+          "text": "Have a good word for everyone.",
+          "id": "83"
+        },
+        {
+          "domain": "A:Flex",
+          "key": -1,
+          "text": "React strongly to criticism.",
+          "id": "84"
+        },
+        {
+          "domain": "A:Pati",
+          "key": 1,
+          "text": "Rarely get irritated.",
+          "id": "85"
+        },
+        {
+          "domain": "C:Orga",
+          "key": 1,
+          "text": "Like to tidy up.",
+          "id": "86"
+        },
+        {
+          "domain": "C:Dili",
+          "key": 1,
+          "text": "Work hard.",
+          "id": "87"
+        },
+        {
+          "domain": "C:Perf",
+          "key": 1,
+          "text": "Want every detail taken care of.",
+          "id": "88"
+        },
+        {
+          "domain": "C:Prud",
+          "key": -1,
+          "text": "Jump into things without thinking.",
+          "id": "89"
+        },
+        {
+          "domain": "O:AesA",
+          "key": 1,
+          "text": "Enjoy feeling \"close to the earth.\"",
+          "id": "90"
+        },
+        {
+          "domain": "O:Crea",
+          "key": 1,
+          "text": "Am full of ideas.",
+          "id": "91"
+        },
+        {
+          "domain": "O:Unco",
+          "key": 1,
+          "text": "Rebel against authority.",
+          "id": "92"
+        },
+        {
+          "domain": "H:Sinc",
+          "key": -1,
+          "text": "Switch my loyalties when I feel like it.",
+          "id": "93"
+        },
+        {
+          "domain": "H:Fair",
+          "key": 1,
+          "text": "Try to follow the rules.",
+          "id": "94"
+        },
+        {
+          "domain": "H:Gree",
+          "key": -1,
+          "text": "Seek status.",
+          "id": "95"
+        },
+        {
+          "domain": "H:Mode",
+          "key": -1,
+          "text": "Would like to have more power than other people.",
+          "id": "96"
+        },
+        {
+          "domain": "E:Fear",
+          "key": 1,
+          "text": "Would never go riding down a stretch of rapids in a canoe.",
+          "id": "97"
+        },
+        {
+          "domain": "E:Anxi",
+          "key": 1,
+          "text": "Panic easily.",
+          "id": "98"
+        },
+        {
+          "domain": "E:Depe",
+          "key": 1,
+          "text": "Often need help.",
+          "id": "99"
+        },
+        {
+          "domain": "E:Sent",
+          "key": 1,
+          "text": "Am deeply moved by others' misfortunes.",
+          "id": "100"
+        },
+        {
+          "domain": "X:Expr",
+          "key": 1,
+          "text": "Have an intense, boisterous laugh.",
+          "id": "101"
+        },
+        {
+          "domain": "X:SocB",
+          "key": 1,
+          "text": "Have a strong personality.",
+          "id": "102"
+        },
+        {
+          "domain": "X:Soci",
+          "key": 1,
+          "text": "Enjoy being part of a group.",
+          "id": "103"
+        },
+        {
+          "domain": "X:Live",
+          "key": 1,
+          "text": "Feel healthy and vibrant most of the time.",
+          "id": "104"
+        },
+        {
+          "domain": "A:Forg",
+          "key": -1,
+          "text": "Find it hard to forgive others.",
+          "id": "105"
+        },
+        {
+          "domain": "A:Gent",
+          "key": -1,
+          "text": "Become frustrated and angry with people when they don't live up to my expectations.",
+          "id": "106"
+        },
+        {
+          "domain": "A:Flex",
+          "key": -1,
+          "text": "Get upset if others change the way that I have arranged things.",
+          "id": "107"
+        },
+        {
+          "domain": "A:Pati",
+          "key": 1,
+          "text": "Seldom get mad.",
+          "id": "108"
+        },
+        {
+          "domain": "C:Orga",
+          "key": 1,
+          "text": "Want everything to be \"just right.\"",
+          "id": "109"
+        },
+        {
+          "domain": "C:Dili",
+          "key": 1,
+          "text": "Complete tasks successfully.",
+          "id": "110"
+        },
+        {
+          "domain": "C:Perf",
+          "key": 1,
+          "text": "Dislike imperfect work.",
+          "id": "111"
+        },
+        {
+          "domain": "C:Prud",
+          "key": -1,
+          "text": "Do things without thinking of the consequences.",
+          "id": "112"
+        },
+        {
+          "domain": "O:AesA",
+          "key": 1,
+          "text": "Have read the great literary classics.",
+          "id": "113"
+        },
+        {
+          "domain": "O:Crea",
+          "key": 1,
+          "text": "Love to think up new ways of doing things.",
+          "id": "114"
+        },
+        {
+          "domain": "O:Unco",
+          "key": 1,
+          "text": "Swim against the current.",
+          "id": "115"
+        },
+        {
+          "domain": "H:Sinc",
+          "key": -1,
+          "text": "Play a role in order to impress people.",
+          "id": "116"
+        },
+        {
+          "domain": "H:Fair",
+          "key": -1,
+          "text": "Admire a really clever scam.",
+          "id": "117"
+        },
+        {
+          "domain": "H:Gree",
+          "key": -1,
+          "text": "Am mainly interested in money.",
+          "id": "118"
+        },
+        {
+          "domain": "H:Mode",
+          "key": -1,
+          "text": "Believe that I am better than others.",
+          "id": "119"
+        },
+        {
+          "domain": "E:Fear",
+          "key": -1,
+          "text": "Like to do frightening things.",
+          "id": "120"
+        },
+        {
+          "domain": "E:Anxi",
+          "key": -1,
+          "text": "Rarely worry.",
+          "id": "121"
+        },
+        {
+          "domain": "E:Depe",
+          "key": 1,
+          "text": "Show my sadness.",
+          "id": "122"
+        },
+        {
+          "domain": "E:Sent",
+          "key": -1,
+          "text": "Rarely cry during sad movies.",
+          "id": "123"
+        },
+        {
+          "domain": "X:Expr",
+          "key": -1,
+          "text": "Don't talk a lot.",
+          "id": "124"
+        },
+        {
+          "domain": "X:SocB",
+          "key": -1,
+          "text": "Would be afraid to give a speech in public.",
+          "id": "125"
+        },
+        {
+          "domain": "X:Soci",
+          "key": -1,
+          "text": "Seem to derive less enjoyment from interacting with people than others do.",
+          "id": "126"
+        },
+        {
+          "domain": "X:Live",
+          "key": 1,
+          "text": "Laugh a lot.",
+          "id": "127"
+        },
+        {
+          "domain": "A:Forg",
+          "key": -1,
+          "text": "Hold a grudge.",
+          "id": "128"
+        },
+        {
+          "domain": "A:Gent",
+          "key": -1,
+          "text": "Am quick to judge others.",
+          "id": "129"
+        },
+        {
+          "domain": "A:Flex",
+          "key": -1,
+          "text": "Am hard to convince.",
+          "id": "130"
+        },
+        {
+          "domain": "A:Pati",
+          "key": -1,
+          "text": "Am easily annoyed.",
+          "id": "131"
+        },
+        {
+          "domain": "C:Orga",
+          "key": -1,
+          "text": "Leave a mess in my room.",
+          "id": "132"
+        },
+        {
+          "domain": "C:Dili",
+          "key": -1,
+          "text": "Do just enough work to get by.",
+          "id": "133"
+        },
+        {
+          "domain": "C:Perf",
+          "key": 1,
+          "text": "Want everything to add up perfectly.",
+          "id": "134"
+        },
+        {
+          "domain": "C:Prud",
+          "key": -1,
+          "text": "Make rash decisions.",
+          "id": "135"
+        },
+        {
+          "domain": "O:AesA",
+          "key": -1,
+          "text": "Do not like art.",
+          "id": "136"
+        },
+        {
+          "domain": "O:Crea",
+          "key": 1,
+          "text": "Have excellent ideas.",
+          "id": "137"
+        },
+        {
+          "domain": "O:Unco",
+          "key": -1,
+          "text": "Would hate to be considered odd or strange.",
+          "id": "138"
+        },
+        {
+          "domain": "H:Sinc",
+          "key": -1,
+          "text": "Pretend to be concerned for others.",
+          "id": "139"
+        },
+        {
+          "domain": "H:Fair",
+          "key": -1,
+          "text": "Cheat to get ahead.",
+          "id": "140"
+        },
+        {
+          "domain": "H:Gree",
+          "key": -1,
+          "text": "Wish to stay young forever.",
+          "id": "141"
+        },
+        {
+          "domain": "H:Mode",
+          "key": -1,
+          "text": "Like to attract attention.",
+          "id": "142"
+        },
+        {
+          "domain": "E:Fear",
+          "key": -1,
+          "text": "Face danger confidently.",
+          "id": "143"
+        },
+        {
+          "domain": "E:Anxi",
+          "key": -1,
+          "text": "Rarely feel depressed.",
+          "id": "144"
+        },
+        {
+          "domain": "E:Depe",
+          "key": 1,
+          "text": "Suspect that my facial expressions give me away when I feel sad.",
+          "id": "145"
+        },
+        {
+          "domain": "E:Sent",
+          "key": -1,
+          "text": "Seldom feel weepy while reading the sad part of a story.",
+          "id": "146"
+        },
+        {
+          "domain": "X:Expr",
+          "key": -1,
+          "text": "Don't like to draw attention to myself.",
+          "id": "147"
+        },
+        {
+          "domain": "X:SocB",
+          "key": -1,
+          "text": "Keep in the background.",
+          "id": "148"
+        },
+        {
+          "domain": "X:Soci",
+          "key": -1,
+          "text": "Rarely enjoy being with people.",
+          "id": "149"
+        },
+        {
+          "domain": "X:Live",
+          "key": 1,
+          "text": "Feel that I have a lot of inner strength.",
+          "id": "150"
+        },
+        {
+          "domain": "A:Forg",
+          "key": -1,
+          "text": "Get back at people who insult me.",
+          "id": "151"
+        },
+        {
+          "domain": "A:Gent",
+          "key": -1,
+          "text": "Find fault with everything.",
+          "id": "152"
+        },
+        {
+          "domain": "A:Flex",
+          "key": -1,
+          "text": "Am annoyed by others' mistakes.",
+          "id": "153"
+        },
+        {
+          "domain": "A:Pati",
+          "key": -1,
+          "text": "Get angry easily.",
+          "id": "154"
+        },
+        {
+          "domain": "C:Orga",
+          "key": -1,
+          "text": "Leave my belongings around.",
+          "id": "155"
+        },
+        {
+          "domain": "C:Dili",
+          "key": -1,
+          "text": "Stop when work becomes too difficult.",
+          "id": "156"
+        },
+        {
+          "domain": "C:Perf",
+          "key": 1,
+          "text": "Detect mistakes.",
+          "id": "157"
+        },
+        {
+          "domain": "C:Prud",
+          "key": -1,
+          "text": "Act impulsively when something is bothering me.",
+          "id": "158"
+        },
+        {
+          "domain": "O:AesA",
+          "key": -1,
+          "text": "Seldom notice the emotional aspects of paintings and pictures.",
+          "id": "159"
+        },
+        {
+          "domain": "O:Crea",
+          "key": -1,
+          "text": "Do not have a good imagination.",
+          "id": "160"
+        },
+        {
+          "domain": "O:Unco",
+          "key": -1,
+          "text": "Enjoy being thought of as a normal \"mainstream\" person.",
+          "id": "161"
+        },
+        {
+          "domain": "H:Sinc",
+          "key": -1,
+          "text": "Act like different people in different situations.",
+          "id": "162"
+        },
+        {
+          "domain": "H:Fair",
+          "key": -1,
+          "text": "Steal things.",
+          "id": "163"
+        },
+        {
+          "domain": "H:Gree",
+          "key": -1,
+          "text": "Try to impress others.",
+          "id": "164"
+        },
+        {
+          "domain": "H:Mode",
+          "key": -1,
+          "text": "Am more capable than most others.",
+          "id": "165"
+        },
+        {
+          "domain": "E:Fear",
+          "key": -1,
+          "text": "Love dangerous situations.",
+          "id": "166"
+        },
+        {
+          "domain": "E:Anxi",
+          "key": -1,
+          "text": "Am not easily disturbed by events.",
+          "id": "167"
+        },
+        {
+          "domain": "E:Depe",
+          "key": 1,
+          "text": "Seek support.",
+          "id": "168"
+        },
+        {
+          "domain": "E:Sent",
+          "key": -1,
+          "text": "Am seldom bothered by the apparent suffering of strangers.",
+          "id": "169"
+        },
+        {
+          "domain": "X:Expr",
+          "key": -1,
+          "text": "Say little.",
+          "id": "170"
+        },
+        {
+          "domain": "X:SocB",
+          "key": -1,
+          "text": "Find it difficult to approach others.",
+          "id": "171"
+        },
+        {
+          "domain": "X:Soci",
+          "key": -1,
+          "text": "Would not enjoy a job that involves a lot of social interaction.",
+          "id": "172"
+        },
+        {
+          "domain": "X:Live",
+          "key": 1,
+          "text": "Have a lot of fun.",
+          "id": "173"
+        },
+        {
+          "domain": "A:Forg",
+          "key": -1,
+          "text": "Get even with others.",
+          "id": "174"
+        },
+        {
+          "domain": "A:Gent",
+          "key": -1,
+          "text": "Speak ill of others.",
+          "id": "175"
+        },
+        {
+          "domain": "A:Flex",
+          "key": -1,
+          "text": "Can't stand being contradicted.",
+          "id": "176"
+        },
+        {
+          "domain": "A:Pati",
+          "key": -1,
+          "text": "Get irritated easily.",
+          "id": "177"
+        },
+        {
+          "domain": "C:Orga",
+          "key": -1,
+          "text": "Don't finish the things that I start.",
+          "id": "178"
+        },
+        {
+          "domain": "C:Dili",
+          "key": -1,
+          "text": "Do too little work.",
+          "id": "179"
+        },
+        {
+          "domain": "C:Perf",
+          "key": 1,
+          "text": "Demand quality.",
+          "id": "180"
+        },
+        {
+          "domain": "C:Prud",
+          "key": -1,
+          "text": "Make careless mistakes.",
+          "id": "181"
+        },
+        {
+          "domain": "O:AesA",
+          "key": -1,
+          "text": "Do not like poetry.",
+          "id": "182"
+        },
+        {
+          "domain": "O:Crea",
+          "key": -1,
+          "text": "Have difficulty imagining things.",
+          "id": "183"
+        },
+        {
+          "domain": "O:Unco",
+          "key": -1,
+          "text": "Like to be viewed as proper and conventional.",
+          "id": "184"
+        },
+        {
+          "domain": "H:Sinc",
+          "key": -1,
+          "text": "Find it necessary to please the people who have power.",
+          "id": "185"
+        },
+        {
+          "domain": "H:Fair",
+          "key": -1,
+          "text": "Cheat on people who have trusted me.",
+          "id": "186"
+        },
+        {
+          "domain": "H:Gree",
+          "key": -1,
+          "text": "Prefer to eat at expensive restaurants.",
+          "id": "187"
+        },
+        {
+          "domain": "H:Mode",
+          "key": -1,
+          "text": "Am likely to show off if I get the chance.",
+          "id": "188"
+        },
+        {
+          "domain": "E:Fear",
+          "key": -1,
+          "text": "Would be good at rescuing people from a burning building.",
+          "id": "189"
+        },
+        {
+          "domain": "E:Anxi",
+          "key": -1,
+          "text": "Remain calm under pressure.",
+          "id": "190"
+        },
+        {
+          "domain": "E:Depe",
+          "key": 1,
+          "text": "Can't do without the company of others.",
+          "id": "191"
+        },
+        {
+          "domain": "E:Sent",
+          "key": -1,
+          "text": "Don't understand people who get emotional.",
+          "id": "192"
+        },
+        {
+          "domain": "X:Expr",
+          "key": -1,
+          "text": "Bottle up my feelings.",
+          "id": "193"
+        },
+        {
+          "domain": "X:SocB",
+          "key": -1,
+          "text": "Hate being the center of attention.",
+          "id": "194"
+        },
+        {
+          "domain": "X:Soci",
+          "key": -1,
+          "text": "Am hard to get to know.",
+          "id": "195"
+        },
+        {
+          "domain": "X:Live",
+          "key": -1,
+          "text": "Tire out quickly.",
+          "id": "196"
+        },
+        {
+          "domain": "A:Forg",
+          "key": -1,
+          "text": "Distrust people.",
+          "id": "197"
+        },
+        {
+          "domain": "A:Gent",
+          "key": -1,
+          "text": "Have a sharp tongue.",
+          "id": "198"
+        },
+        {
+          "domain": "A:Flex",
+          "key": -1,
+          "text": "Am hard to satisfy.",
+          "id": "199"
+        },
+        {
+          "domain": "A:Pati",
+          "key": -1,
+          "text": "Lose my temper.",
+          "id": "200"
+        },
+        {
+          "domain": "C:Orga",
+          "key": -1,
+          "text": "Often forget to put things back in their proper place.",
+          "id": "201"
+        },
+        {
+          "domain": "C:Dili",
+          "key": -1,
+          "text": "Hang around doing nothing.",
+          "id": "202"
+        },
+        {
+          "domain": "C:Perf",
+          "key": -1,
+          "text": "Pay too little attention to details.",
+          "id": "203"
+        },
+        {
+          "domain": "C:Prud",
+          "key": -1,
+          "text": "Don't know why I do some of the things I do.",
+          "id": "204"
+        },
+        {
+          "domain": "O:AesA",
+          "key": -1,
+          "text": "Do not like concerts.",
+          "id": "205"
+        },
+        {
+          "domain": "O:Crea",
+          "key": -1,
+          "text": "Have trouble guessing how others will react.",
+          "id": "206"
+        },
+        {
+          "domain": "O:Unco",
+          "key": -1,
+          "text": "Like to be thought of as a normal kind of person.",
+          "id": "207"
+        },
+        {
+          "domain": "H:Sinc",
+          "key": -1,
+          "text": "Let people push me around to help them feel important.",
+          "id": "208"
+        },
+        {
+          "domain": "H:Fair",
+          "key": -1,
+          "text": "Would not regret my behavior if I were to take advantage of someone impulsively.",
+          "id": "209"
+        },
+        {
+          "domain": "H:Gree",
+          "key": -1,
+          "text": "Am out for my own personal gain.",
+          "id": "210"
+        },
+        {
+          "domain": "H:Mode",
+          "key": -1,
+          "text": "Boast about my virtues.",
+          "id": "211"
+        },
+        {
+          "domain": "E:Fear",
+          "key": -1,
+          "text": "Am willing to take risks.",
+          "id": "212"
+        },
+        {
+          "domain": "E:Anxi",
+          "key": -1,
+          "text": "Don't worry about things that have already happened.",
+          "id": "213"
+        },
+        {
+          "domain": "E:Depe",
+          "key": 1,
+          "text": "Want to be liked.",
+          "id": "214"
+        },
+        {
+          "domain": "E:Sent",
+          "key": -1,
+          "text": "Seldom get emotional.",
+          "id": "215"
+        },
+        {
+          "domain": "X:Expr",
+          "key": -1,
+          "text": "Speak softly.",
+          "id": "216"
+        },
+        {
+          "domain": "X:SocB",
+          "key": -1,
+          "text": "Have little to say.",
+          "id": "217"
+        },
+        {
+          "domain": "X:Soci",
+          "key": -1,
+          "text": "Keep others at a distance.",
+          "id": "218"
+        },
+        {
+          "domain": "X:Live",
+          "key": -1,
+          "text": "Often feel blue.",
+          "id": "219"
+        },
+        {
+          "domain": "A:Forg",
+          "key": -1,
+          "text": "Feel that most people can't be trusted.",
+          "id": "220"
+        },
+        {
+          "domain": "A:Gent",
+          "key": -1,
+          "text": "Criticize others' shortcomings.",
+          "id": "221"
+        },
+        {
+          "domain": "A:Flex",
+          "key": -1,
+          "text": "Am hard to reason with.",
+          "id": "222"
+        },
+        {
+          "domain": "A:Pati",
+          "key": -1,
+          "text": "Get upset easily.",
+          "id": "223"
+        },
+        {
+          "domain": "C:Orga",
+          "key": -1,
+          "text": "Am not bothered by disorder.",
+          "id": "224"
+        },
+        {
+          "domain": "C:Dili",
+          "key": -1,
+          "text": "Quickly lose interest in the tasks I start.",
+          "id": "225"
+        },
+        {
+          "domain": "C:Perf",
+          "key": -1,
+          "text": "Prefer to just let things happen.",
+          "id": "226"
+        },
+        {
+          "domain": "C:Prud",
+          "key": -1,
+          "text": "Make a fool of myself.",
+          "id": "227"
+        },
+        {
+          "domain": "O:AesA",
+          "key": -1,
+          "text": "Do not enjoy watching dance performances.",
+          "id": "228"
+        },
+        {
+          "domain": "O:Crea",
+          "key": -1,
+          "text": "Seldom experience sudden intuitive insights.",
+          "id": "229"
+        },
+        {
+          "domain": "O:Unco",
+          "key": -1,
+          "text": "Try to avoid complex people.",
+          "id": "230"
+        }
+      ],
+      "omitted_scales": {
+        "O:Inqu": "Entire Inquisitiveness facet excluded: source includes political discussion and social/political concerns."
+      },
+      "unavailable_aggregates": {
+        "O": "Full Openness unavailable; incomplete facet set. No broad aggregate for any domain in this route."
+      }
+    },
+    {
+      "id": "ipip-via-r-92",
+      "title": "Selected IPIP-VIA-R short scales (23 of 24)",
+      "source_urls": [
+        "https://ipip.ori.org/IPIP-VIA-R_Key.html"
+      ],
+      "language": "en",
+      "presentation": "Skillz-specific interleaving by source facet order and item position; no official inventory or validated administration claim",
+      "anchors": [
+        "Very Inaccurate",
+        "Moderately Inaccurate",
+        "Neither Accurate nor Inaccurate",
+        "Moderately Accurate",
+        "Very Accurate"
+      ],
+      "domains": {
+        "APP": "Appreciation of Beauty",
+        "CAP": "Capacity for Love",
+        "CIT": "Citizenship/Teamwork",
+        "CUR": "Curiosity",
+        "EQU": "Equity/Fairness",
+        "FOR": "Forgiveness/Mercy",
+        "GRA": "Gratitude",
+        "HOP": "Hope/Optimism",
+        "HUM": "Humor/Playfulness",
+        "IND": "Industry/Perseverance/Persistence",
+        "INT": "Integrity/Honesty/Authenticity",
+        "JUD": "Judgment/Open-mindedness",
+        "KIN": "Kindness/Generosity",
+        "LEA": "Leadership",
+        "LOV": "Love of Learning",
+        "MOD": "Modesty/Humility",
+        "ORI": "Originality/Creativity",
+        "PER": "Perspective/Wisdom",
+        "PRU": "Prudence",
+        "SEL": "Self-regulation/Self-control",
+        "SOC": "Social/Personal/Emotional Intelligence",
+        "VAL": "Valor/Bravery/Courage",
+        "ZES": "Zest/Enthusiasm/Vitality"
+      },
+      "items": [
+        {
+          "domain": "APP",
+          "key": 1,
+          "text": "Feel it's important to live in a world of beauty.",
+          "id": "1"
+        },
+        {
+          "domain": "CAP",
+          "key": 1,
+          "text": "Know that there are people in my life who care as much for me as for themselves.",
+          "id": "2"
+        },
+        {
+          "domain": "CIT",
+          "key": 1,
+          "text": "Am an extremely loyal person.",
+          "id": "3"
+        },
+        {
+          "domain": "CUR",
+          "key": 1,
+          "text": "Am excited by many different activities.",
+          "id": "4"
+        },
+        {
+          "domain": "EQU",
+          "key": 1,
+          "text": "Treat all people equally.",
+          "id": "5"
+        },
+        {
+          "domain": "FOR",
+          "key": 1,
+          "text": "Try to respond with understanding when someone treats me badly.",
+          "id": "6"
+        },
+        {
+          "domain": "GRA",
+          "key": 1,
+          "text": "Express my thanks to those who care about me.",
+          "id": "7"
+        },
+        {
+          "domain": "HOP",
+          "key": 1,
+          "text": "Can find the positive in what seems negative to others.",
+          "id": "8"
+        },
+        {
+          "domain": "HUM",
+          "key": 1,
+          "text": "Use laughter to brighten the days of others.",
+          "id": "9"
+        },
+        {
+          "domain": "IND",
+          "key": 1,
+          "text": "Don't quit a task before it is finished.",
+          "id": "10"
+        },
+        {
+          "domain": "INT",
+          "key": 1,
+          "text": "Am trusted to keep secrets.",
+          "id": "11"
+        },
+        {
+          "domain": "JUD",
+          "key": 1,
+          "text": "Weigh the pro's and the con's.",
+          "id": "12"
+        },
+        {
+          "domain": "KIN",
+          "key": 1,
+          "text": "Am never too busy to help a friend.",
+          "id": "13"
+        },
+        {
+          "domain": "LEA",
+          "key": 1,
+          "text": "Am good at helping people work well together.",
+          "id": "14"
+        },
+        {
+          "domain": "LOV",
+          "key": 1,
+          "text": "Am a true life-long learner.",
+          "id": "15"
+        },
+        {
+          "domain": "MOD",
+          "key": 1,
+          "text": "Don't brag about my accomplishments.",
+          "id": "16"
+        },
+        {
+          "domain": "ORI",
+          "key": 1,
+          "text": "Come up with new ways to do things.",
+          "id": "17"
+        },
+        {
+          "domain": "PER",
+          "key": 1,
+          "text": "Have a mature view on life.",
+          "id": "18"
+        },
+        {
+          "domain": "PRU",
+          "key": 1,
+          "text": "Believe it is always better to be safe than sorry",
+          "id": "19"
+        },
+        {
+          "domain": "SEL",
+          "key": 1,
+          "text": "Am a highly disciplined person.",
+          "id": "20"
+        },
+        {
+          "domain": "SOC",
+          "key": 1,
+          "text": "Am good at sensing what others are feeling.",
+          "id": "21"
+        },
+        {
+          "domain": "VAL",
+          "key": 1,
+          "text": "Have taken frequent stands in the face of strong opposition.",
+          "id": "22"
+        },
+        {
+          "domain": "ZES",
+          "key": 1,
+          "text": "Awaken with a sense of excitement about the day's possibilities.",
+          "id": "23"
+        },
+        {
+          "domain": "APP",
+          "key": 1,
+          "text": "Experience deep emotions when I see beautiful things.",
+          "id": "24"
+        },
+        {
+          "domain": "CAP",
+          "key": 1,
+          "text": "Can express love to someone else.",
+          "id": "25"
+        },
+        {
+          "domain": "CIT",
+          "key": 1,
+          "text": "Support my teammates or fellow group members.",
+          "id": "26"
+        },
+        {
+          "domain": "CUR",
+          "key": 1,
+          "text": "Can find something of interest in any situation.",
+          "id": "27"
+        },
+        {
+          "domain": "EQU",
+          "key": 1,
+          "text": "Believe that everyone's rights are equally important.",
+          "id": "28"
+        },
+        {
+          "domain": "FOR",
+          "key": 1,
+          "text": "Allow others to make a fresh start.",
+          "id": "29"
+        },
+        {
+          "domain": "GRA",
+          "key": 1,
+          "text": "Am an extremely grateful person.",
+          "id": "30"
+        },
+        {
+          "domain": "HOP",
+          "key": 1,
+          "text": "Remain hopeful despite challenges.",
+          "id": "31"
+        },
+        {
+          "domain": "HUM",
+          "key": 1,
+          "text": "Keep my sense of humor even in gloomy situations.",
+          "id": "32"
+        },
+        {
+          "domain": "IND",
+          "key": 1,
+          "text": "Finish things despite obstacles in the way.",
+          "id": "33"
+        },
+        {
+          "domain": "INT",
+          "key": 1,
+          "text": "Keep my promises.",
+          "id": "34"
+        },
+        {
+          "domain": "JUD",
+          "key": 1,
+          "text": "Am valued by my friends for my good judgment.",
+          "id": "35"
+        },
+        {
+          "domain": "KIN",
+          "key": 1,
+          "text": "Go out of my way to cheer up people who appear down.",
+          "id": "36"
+        },
+        {
+          "domain": "LEA",
+          "key": 1,
+          "text": "Am told that I am a strong but fair leader.",
+          "id": "37"
+        },
+        {
+          "domain": "LOV",
+          "key": 1,
+          "text": "Am thrilled when I learn something new.",
+          "id": "38"
+        },
+        {
+          "domain": "MOD",
+          "key": 1,
+          "text": "Would never be described as arrogant.",
+          "id": "39"
+        },
+        {
+          "domain": "ORI",
+          "key": 1,
+          "text": "Am an original thinker.",
+          "id": "40"
+        },
+        {
+          "domain": "PER",
+          "key": 1,
+          "text": "Am considered to be a wise person.",
+          "id": "41"
+        },
+        {
+          "domain": "PRU",
+          "key": 1,
+          "text": "Make careful choices.",
+          "id": "42"
+        },
+        {
+          "domain": "SEL",
+          "key": 1,
+          "text": "Forego things that are bad for me in the long run even if they make me feel good in the short run.",
+          "id": "43"
+        },
+        {
+          "domain": "SOC",
+          "key": 1,
+          "text": "Know what to say to make people feel good.",
+          "id": "44"
+        },
+        {
+          "domain": "VAL",
+          "key": 1,
+          "text": "Don't hesitate to express an unpopular opinion.",
+          "id": "45"
+        },
+        {
+          "domain": "ZES",
+          "key": 1,
+          "text": "Look forward to each new day.",
+          "id": "46"
+        },
+        {
+          "domain": "APP",
+          "key": -1,
+          "text": "Am rarely aware of the natural beauty in the environment.",
+          "id": "47"
+        },
+        {
+          "domain": "CAP",
+          "key": -1,
+          "text": "Do not easily share my feelings with others.",
+          "id": "48"
+        },
+        {
+          "domain": "CIT",
+          "key": -1,
+          "text": "Am not good at working with a group.",
+          "id": "49"
+        },
+        {
+          "domain": "CUR",
+          "key": -1,
+          "text": "Am not all that curious about the world.",
+          "id": "50"
+        },
+        {
+          "domain": "EQU",
+          "key": -1,
+          "text": "Take advantage of others.",
+          "id": "51"
+        },
+        {
+          "domain": "FOR",
+          "key": -1,
+          "text": "Hold grudges.",
+          "id": "52"
+        },
+        {
+          "domain": "GRA",
+          "key": -1,
+          "text": "Feel no gratitude to others.",
+          "id": "53"
+        },
+        {
+          "domain": "HOP",
+          "key": -1,
+          "text": "Expect the worst.",
+          "id": "54"
+        },
+        {
+          "domain": "HUM",
+          "key": -1,
+          "text": "Am not known for my sense of humor.",
+          "id": "55"
+        },
+        {
+          "domain": "IND",
+          "key": -1,
+          "text": "Don't finish what I start.",
+          "id": "56"
+        },
+        {
+          "domain": "INT",
+          "key": -1,
+          "text": "Lie to get myself out of trouble.",
+          "id": "57"
+        },
+        {
+          "domain": "JUD",
+          "key": -1,
+          "text": "Don't tend to think things through critically.",
+          "id": "58"
+        },
+        {
+          "domain": "KIN",
+          "key": -1,
+          "text": "Get impatient when others talk to me about their problems.",
+          "id": "59"
+        },
+        {
+          "domain": "LEA",
+          "key": -1,
+          "text": "Have difficulty getting others to work together.",
+          "id": "60"
+        },
+        {
+          "domain": "LOV",
+          "key": -1,
+          "text": "Don't like to learn new things.",
+          "id": "61"
+        },
+        {
+          "domain": "MOD",
+          "key": -1,
+          "text": "Like to stand out in a crowd.",
+          "id": "62"
+        },
+        {
+          "domain": "ORI",
+          "key": -1,
+          "text": "Am not considered to have new and different ideas.",
+          "id": "63"
+        },
+        {
+          "domain": "PER",
+          "key": -1,
+          "text": "Am not good at figuring out what really matters.",
+          "id": "64"
+        },
+        {
+          "domain": "PRU",
+          "key": -1,
+          "text": "Act before thinking through the consequences.",
+          "id": "65"
+        },
+        {
+          "domain": "SEL",
+          "key": -1,
+          "text": "Let myself be taken over by urges to spend or eat too much.",
+          "id": "66"
+        },
+        {
+          "domain": "SOC",
+          "key": -1,
+          "text": "Don't know how to handle myself in a new social situation.",
+          "id": "67"
+        },
+        {
+          "domain": "VAL",
+          "key": -1,
+          "text": "Do not stand up for my beliefs.",
+          "id": "68"
+        },
+        {
+          "domain": "ZES",
+          "key": -1,
+          "text": "Am described as grumpy.",
+          "id": "69"
+        },
+        {
+          "domain": "APP",
+          "key": -1,
+          "text": "Fail to notice beauty until others comment on it.",
+          "id": "70"
+        },
+        {
+          "domain": "CAP",
+          "key": -1,
+          "text": "Have difficulty accepting love from anyone.",
+          "id": "71"
+        },
+        {
+          "domain": "CIT",
+          "key": -1,
+          "text": "Prefer to do everything alone.",
+          "id": "72"
+        },
+        {
+          "domain": "CUR",
+          "key": -1,
+          "text": "Have few interests.",
+          "id": "73"
+        },
+        {
+          "domain": "EQU",
+          "key": -1,
+          "text": "Treat others differently if I don't like them.",
+          "id": "74"
+        },
+        {
+          "domain": "FOR",
+          "key": -1,
+          "text": "Find it hard to forgive others.",
+          "id": "75"
+        },
+        {
+          "domain": "GRA",
+          "key": -1,
+          "text": "Find few things in my life to be grateful for.",
+          "id": "76"
+        },
+        {
+          "domain": "HOP",
+          "key": -1,
+          "text": "Often think about the possibility of negative outcomes that are not likely to occur.",
+          "id": "77"
+        },
+        {
+          "domain": "HUM",
+          "key": -1,
+          "text": "Am not fun to be with.",
+          "id": "78"
+        },
+        {
+          "domain": "IND",
+          "key": -1,
+          "text": "Give up easily.",
+          "id": "79"
+        },
+        {
+          "domain": "INT",
+          "key": -1,
+          "text": "Cheat on people who have trusted me.",
+          "id": "80"
+        },
+        {
+          "domain": "JUD",
+          "key": -1,
+          "text": "Don't think about different possibilities when making decisions.",
+          "id": "81"
+        },
+        {
+          "domain": "KIN",
+          "key": -1,
+          "text": "Am only kind to others if they have been kind to me.",
+          "id": "82"
+        },
+        {
+          "domain": "LEA",
+          "key": -1,
+          "text": "Am not good at taking charge of a group.",
+          "id": "83"
+        },
+        {
+          "domain": "LOV",
+          "key": -1,
+          "text": "Don't read nonfiction books for fun.",
+          "id": "84"
+        },
+        {
+          "domain": "MOD",
+          "key": -1,
+          "text": "Like to talk about myself.",
+          "id": "85"
+        },
+        {
+          "domain": "ORI",
+          "key": -1,
+          "text": "Have no special urge to do something original.",
+          "id": "86"
+        },
+        {
+          "domain": "PER",
+          "key": -1,
+          "text": "Am rarely consulted for advice by others.",
+          "id": "87"
+        },
+        {
+          "domain": "PRU",
+          "key": -1,
+          "text": "Like taking risks.",
+          "id": "88"
+        },
+        {
+          "domain": "SEL",
+          "key": -1,
+          "text": "Give in to my urges.",
+          "id": "89"
+        },
+        {
+          "domain": "SOC",
+          "key": -1,
+          "text": "Have trouble guessing how others will react.",
+          "id": "90"
+        },
+        {
+          "domain": "VAL",
+          "key": -1,
+          "text": "Don't speak my mind freely when there might be negative results.",
+          "id": "91"
+        },
+        {
+          "domain": "ZES",
+          "key": -1,
+          "text": "Don't have much energy.",
+          "id": "92"
+        }
+      ],
+      "omitted_scales": {
+        "SPI": "Entire Spirituality/Religiousness scale excluded; sensitive religious beliefs outside scope."
+      },
+      "unavailable_aggregates": {}
     }
   ]
 }

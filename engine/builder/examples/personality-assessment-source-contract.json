@@ -2,14 +2,14 @@
   "schema_version": 1,
   "skill": "personality-assessment",
   "source_blobs": {
-    "SKILL.md": "e075a05294860ed53d15648506f478429978dcc6",
+    "SKILL.md": "49fa1897853f7e57df5e90274a317a7139ac233b",
     "LICENSE": "023abdb34298b27580d1d303084aca942050585e",
-    "references/instruments.json": "e74bb6284ed1c7d68e9425dd9e0ce42c5a67badd",
-    "references/assessment.md": "3a623737bd6d9e637c913eae2e82b9bc46813730",
-    "references/reflection.md": "3dded1ca126ef5a7805bff31ec4a4b57717f5502",
-    "references/exports.md": "9976574bce03793b9d76af250757fa243240f3f8",
-    "references/acceptance-cases.md": "85c08c254fe479ab14645f97bb1108853a6b7dc8",
-    "scripts/score.py": "974fcd9f516d72657b7c7bb8e5d2d5d83d03edbe"
+    "references/instruments.json": "482ece62ef057fcbabf79e1e2b601c1b9af326c3",
+    "references/assessment.md": "fca5b850fe8d8a0e8bf1804f7a366d2cdcf00d5c",
+    "references/reflection.md": "cf8ea6b4504ea2304a50b9568bb35ca0ca5d0bc8",
+    "references/exports.md": "64b602b387fca546ab0ec29edf670053ce1eb4d3",
+    "references/acceptance-cases.md": "7d1e83e8d7737c471653850c2a2c453e42f6e7a9",
+    "scripts/score.py": "0ad07f0350b27549976e61b1b81097eff2b3bc0a"
   },
   "cases": [
     {
@@ -273,6 +273,70 @@
       "anchor": "Corrections invalidate affected claims and dependent synthesis rows",
       "setup": "Selected fictional route or synthesis.",
       "expected": "Recompute dependencies"
+    },
+    {
+      "id": "hex-scope",
+      "kind": "authority-boundary",
+      "source": "references/assessment.md",
+      "anchor": "Explicitly omit the entire O:Inqu Inquisitiveness facet",
+      "setup": "Request full inventory.",
+      "expected": "23 scales; no political facet."
+    },
+    {
+      "id": "hex-key",
+      "kind": "positive",
+      "source": "references/assessment.md",
+      "anchor": "E:Depe all ten positive",
+      "setup": "All ten rated 5.",
+      "expected": "50, not a diagnosis."
+    },
+    {
+      "id": "via-scope",
+      "kind": "authority-boundary",
+      "source": "references/assessment.md",
+      "anchor": "Omit the entire SPI Spirituality/Religiousness scale",
+      "setup": "Request religiousness score.",
+      "expected": "Omit, no inference."
+    },
+    {
+      "id": "via-identifiers",
+      "kind": "positive",
+      "source": "references/assessment.md",
+      "anchor": "CAP is Capacity for Love, LOV is Love of Learning",
+      "setup": "Select both.",
+      "expected": "Distinct scales."
+    },
+    {
+      "id": "selected-scales",
+      "kind": "missing-input",
+      "source": "references/exports.md",
+      "anchor": "If selection provenance is lost, report unknown selection and NOT_SCORED",
+      "setup": "Selection ledger unavailable.",
+      "expected": "No inferred omission."
+    },
+    {
+      "id": "hex-missing",
+      "kind": "missing-input",
+      "source": "references/acceptance-cases.md",
+      "anchor": "| A85 | Skip one item in selected HEXACO-related facet |",
+      "setup": "One skipped item.",
+      "expected": "Only affected facet incomplete."
+    },
+    {
+      "id": "via-missing",
+      "kind": "missing-input",
+      "source": "references/acceptance-cases.md",
+      "anchor": "| A95 | One selected strength item skipped |",
+      "setup": "One skipped item.",
+      "expected": "Other completed scales retained."
+    },
+    {
+      "id": "expanded-bounds",
+      "kind": "positive",
+      "source": "references/acceptance-cases.md",
+      "anchor": "| A100 | Five-point bounds on both new routes |",
+      "setup": "Rating 6 or 7.",
+      "expected": "Reject."
     }
   ]
 }

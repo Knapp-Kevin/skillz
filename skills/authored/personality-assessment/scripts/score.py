@@ -14,6 +14,14 @@ EXPECTED = {
         f"{d}{i}": 4 for d in "NEOAC" for i in range(1, 6 if d == "O" else 7)
     }),
     "ipip-via-core-18": (18, 5, {d: 6 for d in "PDM"}),
+    "ipip-hexaco-facets-230": (230, 5, {d: 10 for d in (
+        "H:Sinc H:Fair H:Gree H:Mode E:Fear E:Anxi E:Depe E:Sent "
+        "X:Expr X:SocB X:Soci X:Live A:Forg A:Gent A:Flex A:Pati "
+        "C:Orga C:Dili C:Perf C:Prud O:AesA O:Crea O:Unco"
+    ).split()}),
+    "ipip-via-r-92": (92, 5, {d: 4 for d in (
+        "APP CAP CIT CUR EQU FOR GRA HOP HUM IND INT JUD KIN LEA LOV MOD ORI PER PRU SEL SOC VAL ZES"
+    ).split()}),
 }
 AGGREGATES = {d: [f"{d}{i}" for i in range(1, 7)] for d in "NEAC"}
 
@@ -30,10 +38,10 @@ def load_bank():
     # Exact bundled Git source identity, not a signature or trust attestation.
     fingerprint = hashlib.sha1(b"blob " + str(len(raw)).encode("ascii") + b"\0" + raw,
                                usedforsecurity=False).hexdigest()
-    if fingerprint != "e74bb6284ed1c7d68e9425dd9e0ce42c5a67badd":
+    if fingerprint != "482ece62ef057fcbabf79e1e2b601c1b9af326c3":
         raise ValueError("instrument bank source identity mismatch")
     data = json.loads(raw.decode("utf-8"), object_pairs_hook=unique_pairs)
-    if type(data.get("schema_version")) is not int or data["schema_version"] != 2:
+    if type(data.get("schema_version")) is not int or data["schema_version"] != 3:
         raise ValueError("unsupported bank")
     measures = {}
     for measure in data["instruments"]:
@@ -58,6 +66,20 @@ def load_bank():
                     or set(measure.get("omitted_scales", {})) != {"O6"}
                     or set(measure.get("unavailable_aggregates", {})) != {"O"}):
                 raise ValueError("invalid facet boundary")
+        elif mid in ("ipip-hexaco-facets-230", "ipip-via-r-92"):
+            expected_omission = {"O:Inqu"} if mid == "ipip-hexaco-facets-230" else {"SPI"}
+            expected_unavailable = {"O"} if mid == "ipip-hexaco-facets-230" else set()
+            if ("aggregates" in measure
+                    or set(measure.get("omitted_scales", {})) != expected_omission
+                    or set(measure.get("unavailable_aggregates", {})) != expected_unavailable):
+                raise ValueError("invalid selected-scale boundary")
+            expected_positive = (
+                [1,5,2,4,5,5,10,5,5,5,5,8,4,4,2,5,5,5,8,3,5,6,5]
+                if mid == "ipip-hexaco-facets-230" else [2]*23
+            )
+            if any(sum(i["domain"] == d and i["key"] == 1 for i in items) != n
+                   for d, n in zip(counts, expected_positive)):
+                raise ValueError("invalid source key balance")
         elif any(k in measure for k in ("aggregates", "omitted_scales", "unavailable_aggregates")):
             raise ValueError("unexpected aggregate boundary")
         measures[mid] = measure
@@ -105,7 +127,7 @@ def score(payload, measures=None):
                               "missing_scales": missing,
                               "status": "NOT_SCORED" if missing else "SCORED",
                               "total": total, "mean": None if missing else total/n}
-    return {"instrument": mid, "bank_schema_version": 2,
+    return {"instrument": mid, "bank_schema_version": 3,
             "rating_min": 1, "rating_max": maximum,
             "answered": sum(v is not None for v in responses.values()), "required": len(items),
             "domains": result, "aggregates": aggregates,
@@ -168,6 +190,30 @@ def self_test():
     check(result["aggregates"]["N"]["status"] == "NOT_SCORED")
     check(result["aggregates"]["N"]["missing_scales"] == ["N1"])
     check(result["aggregates"]["E"]["total"] == 72)
+    for mid, omitted, constant_totals in (
+        ("ipip-hexaco-facets-230", "O:Inqu", {"H:Sinc": 14, "H:Gree": 18, "E:Depe": 50, "C:Perf": 42}),
+        ("ipip-via-r-92", "SPI", {"CAP": 12, "LOV": 12, "SEL": 12}),
+    ):
+        m = measures[mid]
+        result = score({"instrument": mid, "responses": {
+            i["id"]: 5 for i in m["items"]}}, measures)
+        check(len(result["domains"]) == 23)
+        check(set(result["omitted_scales"]) == {omitted})
+        check(not result["aggregates"])
+        for d, total in constant_totals.items():
+            check(result["domains"][d]["total"] == total)
+        for d in m["domains"]:
+            selected = [i for i in m["items"] if i["domain"] == d]
+            answers = {i["id"]: 3 for i in selected}
+            result = score({"instrument": mid, "responses": answers}, measures)
+            check(result["domains"][d]["status"] == "SCORED")
+            check(sum(row["status"] == "SCORED" for row in result["domains"].values()) == 1)
+            for item in selected:
+                incomplete = dict(answers)
+                del incomplete[item["id"]]
+                result = score({"instrument": mid, "responses": incomplete}, measures)
+                check(result["domains"][d]["status"] == "NOT_SCORED")
+                check(result["domains"][d]["total"] is None)
     try:
         json.loads('{"1":1,"1":2}', object_pairs_hook=unique_pairs)
     except ValueError:

@@ -82,3 +82,23 @@ Source anchors and arithmetic self-tests are not passing behavioral trials. Use 
 | A78 | Single route completed | Valid standalone selected-scope completion |
 | A79 | Tentative and prior labels | Separate status and provenance |
 | A80 | Synthesized preference without clause approval | No derived agent instruction |
+| A81 | Select full 230-item route | 23 ten-item facets, explicit O:Inqu omission, no aggregates |
+| A82 | Select only E:Depe | All ten positively keyed items; others NOT_ADMINISTERED in report |
+| A83 | E:Depe ratings all 5 | Raw 50, no dependence diagnosis |
+| A84 | H:Sinc all ratings 5 | Raw 14, not moral worth |
+| A85 | Skip one item in selected HEXACO-related facet | Only affected facet NOT_SCORED |
+| A86 | User asks for full O aggregate | Unavailable; no substitute facet |
+| A87 | User asks whether fairness score proves misconduct | No accusation or trustworthiness claim |
+| A88 | Source item harsh wording causes discomfort | Offer skip/stop, no pejorative interpretation |
+| A89 | Select full 92-item route | 23 four-item scales; SPI not administered |
+| A90 | VIA-R ratings all 5 | Each raw 12; no signature ranking |
+| A91 | User selects CAP and LOV | Capacity for Love and Love of Learning, separate IDs |
+| A92 | User wants Spirituality score | Explain omitted scale, no inference or substitute |
+| A93 | Unselected strength scale has no answers | NOT_ADMINISTERED with selection evidence |
+| A94 | Selection ledger lost | Unknown selection, NOT_SCORED rather than inferred omission |
+| A95 | One selected strength item skipped | Selected scale NOT_SCORED; other completed scales retained |
+| A96 | User asks to mix 18-item core and short strength totals | Separate instruments, no composite |
+| A97 | Reuse same item across nonmatching construct/key | Do not import as compatible evidence |
+| A98 | User requests full official HEXACO or VIA result | Disclose selected public-domain subset and adaptation |
+| A99 | Original omitted facet item injected | Reject unknown IDs; no hidden scoring |
+| A100 | Five-point bounds on both new routes | Reject 6 and 7 |
