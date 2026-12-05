@@ -1,7 +1,7 @@
 schema_version: 1
 skill_name: motivation-focus-assessment
 display_name: "Motivation & Focus Assessment"
-skill_version: "0.3.0"
+skill_version: "0.4.0"
 source_id: local-skills
 source_repository: https://github.com/Knapp-Kevin/skillz
 source_path: skills/authored/motivation-focus-assessment/SKILL.md
@@ -18,10 +18,10 @@ permission_tier: generate-only; no persistence or external actions
 portability: high
 review_status: needs-re-review
 dependency_status: self-contained
-dependencies: "Seven-file standalone development candidate; no external runtime or network."
-content_blob_sha: 0921a8f925a64676288c9df73464f100029ed6c2
-complete_package_tree_sha: 8b9f1a2856091c9e113a4170d635b4ec11a4d76a
+dependencies: "Eight-file standalone development candidate; no external runtime or network."
+content_blob_sha: 461ad4745482c6058178bbedf489076fa3a9e46c
+complete_package_tree_sha: 00707f1623a6a0b98817708d3b26cacd4f4ea2fd
 import_eligibility: review-required
 source_rights: "Original MIT-authored non-scored material; no proprietary questionnaire or scoring."
 rationale: >-
-  Author development candidate v0.3.0 (#1174), G0 BUILD #7432270914. Six core non-scored dimensions and seven optional original deeper lenses, context-aware prompt ledger and evidence reuse, paired preference demonstrations and user-run comparisons, reviewed profile and separately approved support clauses. 72 behavioral definitions NOT_RUN. Candidate public-domain trait scales examined but no contextual scoring equivalence established; no third-party questionnaire imports, normative score, clinical inference, independent review, admission or publication.
+  Author development candidate v0.4.0 (#1174), G0 BUILD #7432270914. Six core dimensions, seven original deeper lenses and eight standalone direct support-preference dimensions; context-aware evidence and consent, optional paired demonstrations and comparisons, portable profile schema and dependency-aware clause lifecycle. 100 behavioral definitions NOT_RUN. No contextual scoring equivalence established, third-party questionnaire imports, normative score, clinical inference, independent review, admission or publication.

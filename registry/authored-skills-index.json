@@ -1551,17 +1551,17 @@
       "license_verified_at": "2026-12-05",
       "provenance_path": "registry/skills/local-skills/motivation-focus-assessment.yaml",
       "verification_path": "registry/verification/local-skills/motivation-focus-assessment.yaml",
-      "skill_blob_sha": "0921a8f925a64676288c9df73464f100029ed6c2",
-      "package_tree_sha": "8b9f1a2856091c9e113a4170d635b4ec11a4d76a",
-      "package_file_count": 7,
+      "skill_blob_sha": "461ad4745482c6058178bbedf489076fa3a9e46c",
+      "package_tree_sha": "00707f1623a6a0b98817708d3b26cacd4f4ea2fd",
+      "package_file_count": 8,
       "review_status": "needs-re-review",
       "review_score": "NOT_ASSESSED_NUMERIC_RUBRIC",
       "behavioral_validation": "not-run",
       "host_authority": "generate-only; no persistence or external actions",
       "publication_status": "reference-only-not-production-qualified",
       "rights_note": "Original concept-informed non-scored prompts and scenarios; no proprietary questionnaire or scoring, no validated measure claim.",
-      "package_version": "0.3.0",
-      "review_note": "Author development candidate v0.3.0 (#1174), G0 BUILD #7432270914. Six core non-scored dimensions and seven optional original deeper lenses, context-aware prompt ledger and evidence reuse, paired preference demonstrations and user-run comparisons, reviewed profile and separately approved support clauses. 72 behavioral definitions NOT_RUN. Candidate public-domain trait scales examined but no contextual scoring equivalence established; no third-party questionnaire imports, normative score, clinical inference, independent review, admission or publication."
+      "package_version": "0.4.0",
+      "review_note": "Author development candidate v0.4.0 (#1174), G0 BUILD #7432270914. Six core dimensions, seven original deeper lenses and eight standalone direct support-preference dimensions; context-aware evidence and consent, optional paired demonstrations and comparisons, portable profile schema and dependency-aware clause lifecycle. 100 behavioral definitions NOT_RUN. No contextual scoring equivalence established, third-party questionnaire imports, normative score, clinical inference, independent review, admission or publication."
     }
   ]
 }

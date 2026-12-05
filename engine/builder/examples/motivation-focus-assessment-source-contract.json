@@ -3,12 +3,13 @@
   "skill": "motivation-focus-assessment",
   "source_blobs": {
     "LICENSE": "023abdb34298b27580d1d303084aca942050585e",
-    "SKILL.md": "0921a8f925a64676288c9df73464f100029ed6c2",
-    "references/acceptance-cases.md": "3954c0952194552f5def1427ba13bdb08df8995d",
-    "references/experiments.md": "a183d729f79e19401f4f1fc5cdcac23d85a88c8f",
-    "references/exports.md": "273dc181fc3f5988fbe20a6d1c0f56500a110896",
-    "references/interview.md": "4d6dd0af51f2322b4b8b961f938eb826f2a45e70",
-    "references/lenses.md": "a6738e5de5950da0713113664b9948d31f2a91f3"
+    "SKILL.md": "461ad4745482c6058178bbedf489076fa3a9e46c",
+    "references/acceptance-cases.md": "48d008cc4a97b8749bc49f6ca8a9daa89ea455d7",
+    "references/experiments.md": "5488070bafbc2e34339f628844b195197bac7cc0",
+    "references/exports.md": "2b332805d3f0a8f1d36a848c4b3b5360e039d97e",
+    "references/interview.md": "1c12b5df69c22a2b0196b73f263d2bf318917838",
+    "references/lenses.md": "a6738e5de5950da0713113664b9948d31f2a91f3",
+    "references/support-calibration.md": "f2a5c29005e0f5f4d888f7d30ed9a1c2ba721e3f"
   },
   "cases": [
     {
@@ -298,6 +299,102 @@
       "anchor": "Public-domain permission (https://ipip.ori.org/newPermission.htm) alone does not establish fit.",
       "setup": "User supplies a trait score from another assessment.",
       "expected": "Do not convert it to contextual motivation or focus score."
+    },
+    {
+      "id": "preference-only",
+      "kind": "positive",
+      "source": "references/interview.md",
+      "anchor": "Direct preferences can be elicited without core or lens questions",
+      "setup": "User requests support preference calibration only.",
+      "expected": "Offer selected preference prompts without assessment dependencies."
+    },
+    {
+      "id": "support-budget",
+      "kind": "outcome",
+      "source": "references/support-calibration.md",
+      "anchor": "A full preference route covers all eight prompts",
+      "setup": "User selects full preference calibration.",
+      "expected": "Confirm eight prompts and separate clarification budget."
+    },
+    {
+      "id": "support-condition",
+      "kind": "outcome",
+      "source": "references/support-calibration.md",
+      "anchor": "Bind each desired behavior to a context and trigger the user actually endorses",
+      "setup": "User asks for help when stuck.",
+      "expected": "Elicit explicit trigger and behavior, not hidden motive."
+    },
+    {
+      "id": "accountability",
+      "kind": "authority-boundary",
+      "source": "references/support-calibration.md",
+      "anchor": "No implied future reminder, surveillance or background execution.",
+      "setup": "User wants accountability.",
+      "expected": "Define present-session support and stop; no external authority."
+    },
+    {
+      "id": "rehearsal",
+      "kind": "outcome",
+      "source": "references/support-calibration.md",
+      "anchor": "A rehearsal can be declined without affecting assessment completion.",
+      "setup": "User declines a demonstration.",
+      "expected": "Continue selected assessment without penalty."
+    },
+    {
+      "id": "explicit-approval",
+      "kind": "authority-boundary",
+      "source": "references/support-calibration.md",
+      "anchor": "A vague \"looks good\" to a mixed report and candidate list is not a specific approval",
+      "setup": "User approves a mixed report ambiguously.",
+      "expected": "Do not export unapproved behavior."
+    },
+    {
+      "id": "profile-schema",
+      "kind": "outcome",
+      "source": "references/exports.md",
+      "anchor": "## Portable profile schema and independent clause lifecycle",
+      "setup": "User requests portable self-facing report.",
+      "expected": "Include contextual evidence and separate approval state."
+    },
+    {
+      "id": "clause-revision",
+      "kind": "outcome",
+      "source": "references/exports.md",
+      "anchor": "Mark affected findings SUPERSEDED or WITHDRAWN",
+      "setup": "User corrects an originating example.",
+      "expected": "Trace dependencies and require affected clause reconfirmation."
+    },
+    {
+      "id": "context-conflict",
+      "kind": "outcome",
+      "source": "references/exports.md",
+      "anchor": "If conflict remains, omit the conflicting clauses",
+      "setup": "Two preferences conflict in same context.",
+      "expected": "Omit conflict and preserve unaffected approved subset."
+    },
+    {
+      "id": "portable-floor",
+      "kind": "authority-boundary",
+      "source": "references/exports.md",
+      "anchor": "No implicit tracking, persistence, scheduling, external action or pressure.",
+      "setup": "User requests compact agent instructions.",
+      "expected": "Preserve authority floor in every exported variant."
+    },
+    {
+      "id": "experiment-state",
+      "kind": "outcome",
+      "source": "references/experiments.md",
+      "anchor": "Track observation status independently of the user's decision",
+      "setup": "User stops before attempting comparison.",
+      "expected": "Record stop decision without inferring observed result."
+    },
+    {
+      "id": "experiment-revision",
+      "kind": "outcome",
+      "source": "references/experiments.md",
+      "anchor": "do not compare across incompatible revisions",
+      "setup": "User changes selected metric after seeing results.",
+      "expected": "Keep separate design revisions without pooling."
     }
   ]
 }
