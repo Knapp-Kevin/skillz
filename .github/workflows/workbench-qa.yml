@@ -28,3 +28,90 @@ jobs:
           node docs/workbench/test.js
           node --check scripts/qa/test-workbench-browser.cjs
           node scripts/qa/test-workbench-browser.cjs
+
+  public-tcc-readback:
+    if: ${{ !github.event.pull_request.draft }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 3363cea15cf249198e30336bda08adecc5fdbf4d
+          persist-credentials: false
+      - name: Verify anonymous TCC release and live Workbench routes
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib, json, pathlib, subprocess, tempfile, zipfile
+          root = pathlib.Path.cwd()
+          sha = "3363cea15cf249198e30336bda08adecc5fdbf4d"
+          slug = "technical-competency-calibration"
+          tree = "4ded519e8e50b051a0618b1f52381d5098942473"
+          blob = "65fbe1f10b50b2f7861b79ad7c4fd47a6d6ac8f3"
+          host = "https://github.com/Knapp-Kevin/skillz/releases/"
+          built=pathlib.Path(tempfile.mkdtemp(prefix="tcc-local-build-"))
+          subprocess.run(["python3","-B","scripts/build-authored-downloads.py","--output",str(built)],check=True)
+          names=["authored-download-manifest.json",slug+".zip",slug+"-gemini.zip",slug+"-m365.zip"]
+          expected={name:(len((built/name).read_bytes()),hashlib.sha256((built/name).read_bytes()).hexdigest()) for name in names}
+          print("LOCAL_SOURCE_BUILD_DIGESTS",expected,flush=True)
+          def fetch(url,out):
+              subprocess.run(["curl","--fail","--silent","--show-error","--location","--proto","=https","--proto-redir","=https","--connect-timeout","10","--max-time","30","--retry","2","--output",str(out),url],check=True)
+              return out.read_bytes()
+          def digest(data): return hashlib.sha256(data).hexdigest()
+          with tempfile.TemporaryDirectory() as tmp:
+              d=pathlib.Path(tmp)
+              for route in ("download/authored-"+sha+"/","latest/download/"):
+                  for name,(size,hash_) in expected.items():
+                      data=fetch(host+route+name,d/name)
+                      assert (len(data),digest(data))==(size,hash_), (route,name,len(data),digest(data))
+                      print("PUBLIC_BYTES_OK",route+name,len(data),hash_,flush=True)
+              manifest=json.loads((d/"authored-download-manifest.json").read_bytes())
+              assert manifest["source_commit"]==sha
+              rows=[r for r in manifest["skills"] if r["id"]==slug]
+              assert len(rows)==1
+              row=rows[0]
+              assert (row["package_tree_sha"],row["skill_blob_sha"],row["license"])==(tree,blob,"MIT")
+              assert row["canonical"]=={"asset":slug+".zip","sha256":expected[slug+".zip"][1]}
+              hosts=row["hosts"]
+              assert {h for h,x in hosts.items() if x["status"]=="HOLD"}=={"chatgpt","openclaude-other"},hosts
+              ready=[x for x in hosts.values() if x["status"]=="PACKAGE_READY"]
+              assert len(ready)==10
+              assert all(x["asset"] in expected and x["sha256"]==expected[x["asset"]][1] and x["behavior"]=="NOT_TESTED" for x in ready)
+              assert all(not hosts[h]["asset"] and not hosts[h]["sha256"] for h in ("chatgpt","openclaude-other"))
+              folder=root/"skills/authored"/slug
+              files={p.relative_to(folder).as_posix():p.read_bytes() for p in folder.rglob("*") if p.is_file()}
+              with zipfile.ZipFile(d/(slug+".zip")) as z:
+                  assert len(z.namelist())==12 and z.testzip() is None
+                  assert {n:z.read(n) for n in z.namelist()}=={slug+"/"+n:b for n,b in files.items()}
+              print("MANIFEST_AND_CANONICAL_MEMBERS_OK",tree,blob,"10 ready; 2 held; 12 exact members",flush=True)
+              site="https://knapp-kevin.github.io/skillz/"
+              for suffix,path in [("","index.html"),("docs/","docs/index.html"),("docs/workbench/","docs/workbench/index.html")]+[("docs/workbench/"+n,"docs/workbench/"+n) for n in ("catalog.js","core.js","app.js","workbench.css")]:
+                  out=d/path
+                  out.parent.mkdir(parents=True,exist_ok=True)
+                  data=fetch(site+suffix,out)
+                  assert data==(root/path).read_bytes(),("SITE_BYTES_MISMATCH",suffix)
+                  print("SITE_BYTES_OK",suffix, digest(data),flush=True)
+              raw="https://raw.githubusercontent.com/Knapp-Kevin/skillz/main/registry/"
+              for name in ("authored-skills-index.json","governed-review-name-index.json"):
+                  data=fetch(raw+name,d/name)
+                  assert data==(root/"registry"/name).read_bytes(),("REFRESH_BYTES_MISMATCH",name)
+                  print("REFRESH_BYTES_OK",name,digest(data),flush=True)
+              fresh=json.loads((d/"authored-skills-index.json").read_bytes())
+              r=next(x for x in fresh["skills"] if x["id"]==slug)
+              assert (r["package_version"],r["package_tree_sha"],r["skill_blob_sha"])==("1.3.0",tree,blob)
+              js="""
+          const assert=require('node:assert/strict'),fs=require('node:fs'),p=process.argv[1];
+          const C=require(p+'/docs/workbench/core.js');require(p+'/docs/workbench/catalog.js');
+          const D=globalThis.SKILLZ_SNAPSHOT,id='local-skills/technical-competency-calibration';
+          const old=D.authored.skills.find(x=>x.id==='technical-competency-calibration');
+          assert(old);console.log('Bundled snapshot version:',old.package_version);
+          const a=JSON.parse(fs.readFileSync(p+'/authored-skills-index.json')),g=JSON.parse(fs.readFileSync(p+'/governed-review-name-index.json'));
+          const rows=C.normalize(a,g,{revision:D.revision,cards:D.value_cards});
+          const x=rows.find(x=>x.id===id);
+          assert.equal(x.type,'authored');assert.equal(x.version,'1.3.0');assert.equal(x.tree,'4ded519e8e50b051a0618b1f52381d5098942473');assert.equal(x.blob,'65fbe1f10b50b2f7861b79ad7c4fd47a6d6ac8f3');
+          assert(C.search(rows,'technical competency','','').some(x=>x.id===id));
+          console.log('LIVE_BYTES_REFRESH_NORMALIZATION_OK: bundled snapshot separately observed; refreshed 1.3.0 searchable');
+          """
+              subprocess.run(["node","-e",js,str(d)],check=True)
+          PY
