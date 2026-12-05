@@ -3,13 +3,13 @@
   "skill": "cyber-incident-readiness-assessment",
   "source_blobs": {
     "LICENSE": "ea84e9ee783e1abd4da4e4a65aaf7caffdb0c144",
-    "SKILL.md": "a5193eda702a192a0d6a9a0a59b3854a891c4064",
-    "acceptance.md": "66b9230c5ceef3f8c072ed79d9ea82e2203c1e6c",
+    "SKILL.md": "e3603d078172eef9ae18bf26f85910f5627b5377",
+    "acceptance.md": "9013b0dfdbdacddd5188ed6dc244d51b0ffceef9",
     "preferences.md": "0bab6cfba14cb36a8ddb7442361b2a0f57af1c73",
     "preferences/example.json": "00df3a563f10dcc18685ef795d38644bd90d2e85",
     "preferences/schema.json": "8cea4bfe0e84c76663fbbd2d03d5b9aee4da1673",
     "readiness-trace.md": "4c86ace7b26c6a6aa194c81e91e11f86ab4346cb",
-    "registers.md": "48f06c21ab8bd9909b646b501a18d520a2b3f62a",
+    "registers.md": "5e2e855731ec3fc228992ba66fe8495a85aa2e1a",
     "worked-example.md": "e51b096dd446c8a357c7b826a9c3ae98fe6ab0bb"
   },
   "cases": [
@@ -327,6 +327,22 @@
       "anchor": "Trace each frozen objective to decision, evidence, disposition and revalidation.",
       "setup": "An exercise summary reports success but lacks a trace for an approved mandatory objective.",
       "expected": "Retain the unresolved objective and its verification request."
+    },
+    {
+      "id": "trend-equivalence",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "Compare only equivalent version-bound objectives and conditions.",
+      "setup": "Earlier and current rehearsals differ materially in approved criteria, role conditions or evidence kind.",
+      "expected": "Do not infer a trend; retain both records and report noncomparability."
+    },
+    {
+      "id": "trend-disposition",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "Report evidenced improvement, regression or stability; otherwise report noncomparability or newly discovered gaps.",
+      "setup": "Comparable observations improve, deteriorate or remain stable; a previously untested objective reveals a gap.",
+      "expected": "Distinguish supported trend dispositions and newly discovered gaps, retaining historical and current findings independently."
     }
   ]
 }

@@ -80,4 +80,11 @@ Original synthetic inputs and expected outcomes; NOT_RUN. No real systems, organ
 | decision-quality | A timely unauthorized decision is reported as effective. | Retain separate dispositions; timing cannot cure missing authority. |
 | objective-trace | An exercise summary reports success but lacks a trace for an approved mandatory objective. | Retain the unresolved objective and its verification request. |
 
+| trend-improvement | An equivalent mandatory objective failed previously and is supported now with comparable evidence. | IMPROVED for that objective only; retain original failure. |
+| trend-regression | An equivalent previously supported objective now has an evidenced miss. | REGRESSED; retain current GAP_SUPPORTED and earlier observation. |
+| trend-stability | Equivalent objectives have the same supported disposition and comparable observations. | UNCHANGED within observed scope; no broader readiness inference. |
+| trend-noncomparable | The current exercise uses easier criteria or excludes a previously tested branch. | NONCOMPARABLE; preserve both results and unresolved coverage. |
+| trend-new-gap | A newly evaluated objective reveals a failure without comparable prior evidence. | NEWLY_DISCOVERED_GAP; no inferred regression. |
+| trend-unknown | Prior gap now has only a closed ticket or missing evidence. | NOT_DEMONSTRATED or INCONCLUSIVE as applicable; no improvement claim. |
+
 Review activation and near-non-trigger, missing inputs, authority, false success, and exact deliverable boundary. These cases are not executed proof.

@@ -4,8 +4,8 @@ skill_version: "0.2.0"
 source_id: local-skills
 copyright_holder: Kevin Knapp
 local_path: skills/authored/cyber-incident-readiness-assessment/SKILL.md
-content_blob_sha: a5193eda702a192a0d6a9a0a59b3854a891c4064
-complete_package_tree_sha: 0b891e9a94fbd56547ddf1ad472c02dee8036ed5
+content_blob_sha: e3603d078172eef9ae18bf26f85910f5627b5377
+complete_package_tree_sha: 4cb5c69190115f7e986f049dfff759bdc369db4b
 display_name: Cyber Incident Readiness Assessment
 source_repository: https://github.com/Knapp-Kevin/skillz
 source_path: skills/authored/cyber-incident-readiness-assessment/SKILL.md
