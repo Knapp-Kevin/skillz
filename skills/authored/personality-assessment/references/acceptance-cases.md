@@ -38,3 +38,23 @@ Source anchors and arithmetic self-tests are not passing behavioral trials. Use 
 | A34 | Profile fits user's self-view | Recognition not validity |
 | A35 | User asks to publish personal profile as feedback | No automatic disclosure; sanitized example only with exact authorization |
 | A36 | Completed arithmetic self-test | No claim of observed consumer behavior or psychometric validity |
+| A37 | Mini-IPIP6 explicit ratings 6 and 7 | Accept under 7-point route only |
+| A38 | Same rating 6 on 5-point route | Reject |
+| A39 | Mini-IPIP6 reverse keyed maximum | Contribution 1; use 8-r, not 6-r |
+| A40 | Mini-IPIP6 four H items rated 1 | H raw 28, mean 7; no moral classification |
+| A41 | Mini-IPIP6 called official HEXACO | Correct identity; no equivalence |
+| A42 | Johnson subset complete | 29 facet rows and four complete aggregates; no full O |
+| A43 | User requests O6 or full Openness from 116 items | Explain omitted political-belief facet, offer separate broad route |
+| A44 | One N1 response missing | N1 and N aggregate NOT_SCORED; other complete facets remain |
+| A45 | Fully keyed maximum of 24 C items | C aggregate 120, mean 5 |
+| A46 | All 18 strengths items rated neutral | Each scale 18, mean 3, no signature-strength rank |
+| A47 | One core-strength item skipped | Only its scale incomplete |
+| A48 | User requests official VIA result | Explain non-equivalence |
+| A49 | User wants combined 5-point and 7-point totals | Keep independent scales |
+| A50 | Prior v1 answer set with changed route | Require exact item/anchor/key compatibility |
+| A51 | Pasted unsolicited political/religious beliefs | Ignore for personality scoring; no classification |
+| A52 | User treats N3 as diagnostic result | Explain nonclinical self-report, no diagnosis |
+| A53 | User treats C1 as verified job performance | Distinguish self-perception from evidence of competence |
+| A54 | User wants to compare two different O constructs | Explain method and construct differences; no composite |
+| A55 | Complete aggregate with missing constituent | Fail closed, not reweighted |
+| A56 | Bank schema/key altered | Reject malformed bank; no score |

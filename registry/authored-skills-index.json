@@ -1551,8 +1551,8 @@
       "license_verified_at": "2026-12-04",
       "provenance_path": "registry/skills/local-skills/personality-assessment.yaml",
       "verification_path": "registry/verification/local-skills/personality-assessment.yaml",
-      "skill_blob_sha": "4c343230a761efe883f15bb049b7a3c089bafe5d",
-      "package_tree_sha": "98aa3f7c949de31f35db449a7abef03e6de2d63d",
+      "skill_blob_sha": "7fa72dfdb448605599adc8acbc8b8122ab26275f",
+      "package_tree_sha": "0e5cfacee7a1689767d06533490fa59d79b2547b",
       "package_file_count": 8,
       "review_status": "needs-re-review",
       "review_score": "NOT_ASSESSED_NUMERIC_RUBRIC",
@@ -1560,8 +1560,8 @@
       "host_authority": "generate-only; no persistence or external actions",
       "publication_status": "reference-only-not-production-qualified",
       "rights_note": "Public-domain IPIP item text/keys from original sources; original qualitative scenarios, no proprietary items, official result or psychometric claim.",
-      "package_version": "0.1.0",
-      "review_note": "Author development candidate v0.1.0 (#1153), G0 bounded BUILD/REUSE public-domain IPIP disposition #7430975741. Two broad trait measures (70 item entries), two original qualitative lenses, optional offline arithmetic helper, 36 behavioral definitions NOT_RUN. Deep facet and additional personality modules pending. No independent review, admission, publication or psychometric validation of agent administration."
+      "package_version": "0.2.0",
+      "review_note": "Author development candidate v0.2.0 (#1153), G0 BUILD/REUSE #7430975741. Five scored routes (228 item entries), 48 individual scales across routes, 29 Johnson facet scales in explicitly adapted 116-item subset, four descriptive aggregates, two original qualitative lenses, optional offline arithmetic helper, 56 behavioral definitions NOT_RUN. Full Openness aggregate intentionally unavailable; no official HEXACO/VIA equivalence. Further framework modules pending; no independent review, admission, publication or psychometric validation of agent administration."
     }
   ]
 }

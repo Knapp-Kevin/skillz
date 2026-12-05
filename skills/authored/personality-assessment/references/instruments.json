@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "rights": "IPIP item text and scoring keys are public domain; Skillz original packaging and code are MIT. No third-party mark or proprietary instrument license conveyed.",
   "retrieved": "2026-12-04",
   "permission": "https://ipip.ori.org/newPermission.htm",
@@ -475,6 +475,1097 @@
           "domain": "I",
           "key": 1,
           "text": "Am full of ideas."
+        }
+      ]
+    },
+    {
+      "id": "mini-ipip6-24",
+      "title": "Mini-IPIP6 (Sibley et al.)",
+      "source_urls": [
+        "https://ipip.ori.org/MiniIPIP6Key.htm",
+        "https://www.psychology.org.nz/journal-archive/Sibley-IPIP61.pdf"
+      ],
+      "language": "en",
+      "presentation": "Sibley 2012 appendix order; 7-point accuracy endpoints",
+      "anchors": [
+        "Very Inaccurate",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "Very Accurate"
+      ],
+      "domains": {
+        "E": "Extraversion",
+        "A": "Agreeableness",
+        "C": "Conscientiousness",
+        "N": "Neuroticism",
+        "O": "Openness to Experience (Mini-IPIP6 label)",
+        "H": "Honesty-Humility (entitlement and luxury-materialism items)"
+      },
+      "items": [
+        {
+          "id": "1",
+          "domain": "E",
+          "key": 1,
+          "text": "Am the life of the party."
+        },
+        {
+          "id": "2",
+          "domain": "A",
+          "key": 1,
+          "text": "Sympathize with others' feelings."
+        },
+        {
+          "id": "3",
+          "domain": "C",
+          "key": 1,
+          "text": "Get chores done right away."
+        },
+        {
+          "id": "4",
+          "domain": "N",
+          "key": 1,
+          "text": "Have frequent mood swings."
+        },
+        {
+          "id": "5",
+          "domain": "O",
+          "key": 1,
+          "text": "Have a vivid imagination."
+        },
+        {
+          "id": "6",
+          "domain": "H",
+          "key": -1,
+          "text": "Feel entitled to more of everything."
+        },
+        {
+          "id": "7",
+          "domain": "E",
+          "key": -1,
+          "text": "Don't talk a lot."
+        },
+        {
+          "id": "8",
+          "domain": "A",
+          "key": -1,
+          "text": "Am not interested in other people's problems."
+        },
+        {
+          "id": "9",
+          "domain": "O",
+          "key": -1,
+          "text": "Have difficulty understanding abstract ideas."
+        },
+        {
+          "id": "10",
+          "domain": "C",
+          "key": 1,
+          "text": "Like order."
+        },
+        {
+          "id": "11",
+          "domain": "C",
+          "key": -1,
+          "text": "Make a mess of things."
+        },
+        {
+          "id": "12",
+          "domain": "H",
+          "key": -1,
+          "text": "Deserve more things in life."
+        },
+        {
+          "id": "13",
+          "domain": "O",
+          "key": -1,
+          "text": "Do not have a good imagination."
+        },
+        {
+          "id": "14",
+          "domain": "A",
+          "key": 1,
+          "text": "Feel others' emotions."
+        },
+        {
+          "id": "15",
+          "domain": "N",
+          "key": -1,
+          "text": "Am relaxed most of the time."
+        },
+        {
+          "id": "16",
+          "domain": "N",
+          "key": 1,
+          "text": "Get upset easily."
+        },
+        {
+          "id": "17",
+          "domain": "N",
+          "key": -1,
+          "text": "Seldom feel blue."
+        },
+        {
+          "id": "18",
+          "domain": "H",
+          "key": -1,
+          "text": "Would like to be seen driving around in a very expensive car."
+        },
+        {
+          "id": "19",
+          "domain": "E",
+          "key": -1,
+          "text": "Keep in the background."
+        },
+        {
+          "id": "20",
+          "domain": "A",
+          "key": -1,
+          "text": "Am not really interested in others."
+        },
+        {
+          "id": "21",
+          "domain": "O",
+          "key": -1,
+          "text": "Am not interested in abstract ideas."
+        },
+        {
+          "id": "22",
+          "domain": "C",
+          "key": -1,
+          "text": "Often forget to put things back in their proper place."
+        },
+        {
+          "id": "23",
+          "domain": "E",
+          "key": 1,
+          "text": "Talk to a lot of different people at parties."
+        },
+        {
+          "id": "24",
+          "domain": "H",
+          "key": -1,
+          "text": "Would get a lot of pleasure from owning expensive luxury goods."
+        }
+      ]
+    },
+    {
+      "id": "ipip-neo-facets-116",
+      "title": "Selected 29 Johnson IPIP-NEO facet scales (116 items; adapted subset)",
+      "source_urls": [
+        "https://ipip.ori.org/30FacetNEO-PI-RItems.htm",
+        "https://ipip.ori.org/New_IPIP-50-item-scale.htm"
+      ],
+      "language": "en",
+      "presentation": "Skillz-defined fixed interleaving by item position; not original Johnson administration",
+      "anchors": [
+        "Very Inaccurate",
+        "Moderately Inaccurate",
+        "Neither Accurate nor Inaccurate",
+        "Moderately Accurate",
+        "Very Accurate"
+      ],
+      "domains": {
+        "N1": "Anxiety",
+        "N2": "Anger",
+        "N3": "Low mood (source facet: Depression)",
+        "N4": "Self-consciousness",
+        "N5": "Immoderation",
+        "N6": "Vulnerability",
+        "E1": "Friendliness",
+        "E2": "Gregariousness",
+        "E3": "Assertiveness",
+        "E4": "Activity level",
+        "E5": "Excitement-seeking",
+        "E6": "Cheerfulness",
+        "O1": "Imagination",
+        "O2": "Artistic interests",
+        "O3": "Emotionality",
+        "O4": "Adventurousness",
+        "O5": "Intellect",
+        "A1": "Trust",
+        "A2": "Morality (self-described conduct)",
+        "A3": "Altruism",
+        "A4": "Cooperation",
+        "A5": "Modesty",
+        "A6": "Sympathy",
+        "C1": "Self-efficacy (self-report)",
+        "C2": "Orderliness",
+        "C3": "Dutifulness",
+        "C4": "Achievement-striving",
+        "C5": "Self-discipline",
+        "C6": "Cautiousness"
+      },
+      "items": [
+        {
+          "domain": "N1",
+          "key": 1,
+          "text": "Worry about things.",
+          "id": "1"
+        },
+        {
+          "domain": "N2",
+          "key": 1,
+          "text": "Get angry easily.",
+          "id": "2"
+        },
+        {
+          "domain": "N3",
+          "key": 1,
+          "text": "Often feel blue.",
+          "id": "3"
+        },
+        {
+          "domain": "N4",
+          "key": 1,
+          "text": "Find it difficult to approach others.",
+          "id": "4"
+        },
+        {
+          "domain": "N5",
+          "key": 1,
+          "text": "Go on binges.",
+          "id": "5"
+        },
+        {
+          "domain": "N6",
+          "key": 1,
+          "text": "Panic easily.",
+          "id": "6"
+        },
+        {
+          "domain": "E1",
+          "key": 1,
+          "text": "Make friends easily.",
+          "id": "7"
+        },
+        {
+          "domain": "E2",
+          "key": 1,
+          "text": "Love large parties.",
+          "id": "8"
+        },
+        {
+          "domain": "E3",
+          "key": 1,
+          "text": "Take charge.",
+          "id": "9"
+        },
+        {
+          "domain": "E4",
+          "key": 1,
+          "text": "Am always busy.",
+          "id": "10"
+        },
+        {
+          "domain": "E5",
+          "key": 1,
+          "text": "Love excitement.",
+          "id": "11"
+        },
+        {
+          "domain": "E6",
+          "key": 1,
+          "text": "Radiate joy.",
+          "id": "12"
+        },
+        {
+          "domain": "O1",
+          "key": 1,
+          "text": "Have a vivid imagination.",
+          "id": "13"
+        },
+        {
+          "domain": "O2",
+          "key": 1,
+          "text": "Believe in the importance of art.",
+          "id": "14"
+        },
+        {
+          "domain": "O3",
+          "key": 1,
+          "text": "Experience my emotions intensely.",
+          "id": "15"
+        },
+        {
+          "domain": "O4",
+          "key": 1,
+          "text": "Prefer variety to routine.",
+          "id": "16"
+        },
+        {
+          "domain": "O5",
+          "key": 1,
+          "text": "Love to read challenging material.",
+          "id": "17"
+        },
+        {
+          "domain": "A1",
+          "key": 1,
+          "text": "Trust others.",
+          "id": "18"
+        },
+        {
+          "domain": "A2",
+          "key": -1,
+          "text": "Use others for my own ends.",
+          "id": "19"
+        },
+        {
+          "domain": "A3",
+          "key": 1,
+          "text": "Am concerned about others.",
+          "id": "20"
+        },
+        {
+          "domain": "A4",
+          "key": -1,
+          "text": "Love a good fight.",
+          "id": "21"
+        },
+        {
+          "domain": "A5",
+          "key": -1,
+          "text": "Believe that I am better than others.",
+          "id": "22"
+        },
+        {
+          "domain": "A6",
+          "key": 1,
+          "text": "Sympathize with the homeless.",
+          "id": "23"
+        },
+        {
+          "domain": "C1",
+          "key": 1,
+          "text": "Complete tasks successfully.",
+          "id": "24"
+        },
+        {
+          "domain": "C2",
+          "key": 1,
+          "text": "Like to tidy up.",
+          "id": "25"
+        },
+        {
+          "domain": "C3",
+          "key": 1,
+          "text": "Keep my promises.",
+          "id": "26"
+        },
+        {
+          "domain": "C4",
+          "key": 1,
+          "text": "Do more than what's expected of me.",
+          "id": "27"
+        },
+        {
+          "domain": "C5",
+          "key": 1,
+          "text": "Am always prepared.",
+          "id": "28"
+        },
+        {
+          "domain": "C6",
+          "key": -1,
+          "text": "Jump into things without thinking.",
+          "id": "29"
+        },
+        {
+          "domain": "N1",
+          "key": 1,
+          "text": "Fear for the worst.",
+          "id": "30"
+        },
+        {
+          "domain": "N2",
+          "key": 1,
+          "text": "Get irritated easily.",
+          "id": "31"
+        },
+        {
+          "domain": "N3",
+          "key": 1,
+          "text": "Dislike myself.",
+          "id": "32"
+        },
+        {
+          "domain": "N4",
+          "key": 1,
+          "text": "Am afraid to draw attention to myself.",
+          "id": "33"
+        },
+        {
+          "domain": "N5",
+          "key": -1,
+          "text": "Rarely overindulge.",
+          "id": "34"
+        },
+        {
+          "domain": "N6",
+          "key": 1,
+          "text": "Become overwhelmed by events.",
+          "id": "35"
+        },
+        {
+          "domain": "E1",
+          "key": 1,
+          "text": "Feel comfortable around people.",
+          "id": "36"
+        },
+        {
+          "domain": "E2",
+          "key": 1,
+          "text": "Talk to a lot of different people at parties.",
+          "id": "37"
+        },
+        {
+          "domain": "E3",
+          "key": 1,
+          "text": "Try to lead others.",
+          "id": "38"
+        },
+        {
+          "domain": "E4",
+          "key": 1,
+          "text": "Am always on the go.",
+          "id": "39"
+        },
+        {
+          "domain": "E5",
+          "key": 1,
+          "text": "Seek adventure.",
+          "id": "40"
+        },
+        {
+          "domain": "E6",
+          "key": 1,
+          "text": "Have a lot of fun.",
+          "id": "41"
+        },
+        {
+          "domain": "O1",
+          "key": 1,
+          "text": "Enjoy wild flights of fantasy.",
+          "id": "42"
+        },
+        {
+          "domain": "O2",
+          "key": 1,
+          "text": "See beauty in things that others might not notice.",
+          "id": "43"
+        },
+        {
+          "domain": "O3",
+          "key": 1,
+          "text": "Feel others' emotions.",
+          "id": "44"
+        },
+        {
+          "domain": "O4",
+          "key": -1,
+          "text": "Prefer to stick with things that I know.",
+          "id": "45"
+        },
+        {
+          "domain": "O5",
+          "key": -1,
+          "text": "Avoid philosophical discussions.",
+          "id": "46"
+        },
+        {
+          "domain": "A1",
+          "key": 1,
+          "text": "Believe that others have good intentions.",
+          "id": "47"
+        },
+        {
+          "domain": "A2",
+          "key": -1,
+          "text": "Cheat to get ahead.",
+          "id": "48"
+        },
+        {
+          "domain": "A3",
+          "key": 1,
+          "text": "Love to help others.",
+          "id": "49"
+        },
+        {
+          "domain": "A4",
+          "key": -1,
+          "text": "Yell at people.",
+          "id": "50"
+        },
+        {
+          "domain": "A5",
+          "key": -1,
+          "text": "Think highly of myself.",
+          "id": "51"
+        },
+        {
+          "domain": "A6",
+          "key": 1,
+          "text": "Feel sympathy for those who are worse off than myself.",
+          "id": "52"
+        },
+        {
+          "domain": "C1",
+          "key": 1,
+          "text": "Excel in what I do.",
+          "id": "53"
+        },
+        {
+          "domain": "C2",
+          "key": -1,
+          "text": "Often forget to put things back in their proper place.",
+          "id": "54"
+        },
+        {
+          "domain": "C3",
+          "key": 1,
+          "text": "Tell the truth.",
+          "id": "55"
+        },
+        {
+          "domain": "C4",
+          "key": 1,
+          "text": "Work hard.",
+          "id": "56"
+        },
+        {
+          "domain": "C5",
+          "key": 1,
+          "text": "Carry out my plans.",
+          "id": "57"
+        },
+        {
+          "domain": "C6",
+          "key": -1,
+          "text": "Make rash decisions.",
+          "id": "58"
+        },
+        {
+          "domain": "N1",
+          "key": 1,
+          "text": "Am afraid of many things.",
+          "id": "59"
+        },
+        {
+          "domain": "N2",
+          "key": 1,
+          "text": "Lose my temper.",
+          "id": "60"
+        },
+        {
+          "domain": "N3",
+          "key": 1,
+          "text": "Am often down in the dumps.",
+          "id": "61"
+        },
+        {
+          "domain": "N4",
+          "key": 1,
+          "text": "Only feel comfortable with friends.",
+          "id": "62"
+        },
+        {
+          "domain": "N5",
+          "key": -1,
+          "text": "Easily resist temptations.",
+          "id": "63"
+        },
+        {
+          "domain": "N6",
+          "key": 1,
+          "text": "Feel that I'm unable to deal with things.",
+          "id": "64"
+        },
+        {
+          "domain": "E1",
+          "key": -1,
+          "text": "Avoid contacts with others.",
+          "id": "65"
+        },
+        {
+          "domain": "E2",
+          "key": -1,
+          "text": "Prefer to be alone.",
+          "id": "66"
+        },
+        {
+          "domain": "E3",
+          "key": 1,
+          "text": "Take control of things.",
+          "id": "67"
+        },
+        {
+          "domain": "E4",
+          "key": 1,
+          "text": "Do a lot in my spare time.",
+          "id": "68"
+        },
+        {
+          "domain": "E5",
+          "key": 1,
+          "text": "Enjoy being reckless.",
+          "id": "69"
+        },
+        {
+          "domain": "E6",
+          "key": 1,
+          "text": "Love life.",
+          "id": "70"
+        },
+        {
+          "domain": "O1",
+          "key": 1,
+          "text": "Love to daydream.",
+          "id": "71"
+        },
+        {
+          "domain": "O2",
+          "key": -1,
+          "text": "Do not like poetry.",
+          "id": "72"
+        },
+        {
+          "domain": "O3",
+          "key": -1,
+          "text": "Rarely notice my emotional reactions.",
+          "id": "73"
+        },
+        {
+          "domain": "O4",
+          "key": -1,
+          "text": "Dislike changes.",
+          "id": "74"
+        },
+        {
+          "domain": "O5",
+          "key": -1,
+          "text": "Have difficulty understanding abstract ideas.",
+          "id": "75"
+        },
+        {
+          "domain": "A1",
+          "key": 1,
+          "text": "Trust what people say.",
+          "id": "76"
+        },
+        {
+          "domain": "A2",
+          "key": -1,
+          "text": "Take advantage of others.",
+          "id": "77"
+        },
+        {
+          "domain": "A3",
+          "key": -1,
+          "text": "Am indifferent to the feelings of others.",
+          "id": "78"
+        },
+        {
+          "domain": "A4",
+          "key": -1,
+          "text": "Insult people.",
+          "id": "79"
+        },
+        {
+          "domain": "A5",
+          "key": -1,
+          "text": "Have a high opinion of myself.",
+          "id": "80"
+        },
+        {
+          "domain": "A6",
+          "key": -1,
+          "text": "Am not interested in other people's problems.",
+          "id": "81"
+        },
+        {
+          "domain": "C1",
+          "key": 1,
+          "text": "Handle tasks smoothly.",
+          "id": "82"
+        },
+        {
+          "domain": "C2",
+          "key": -1,
+          "text": "Leave a mess in my room.",
+          "id": "83"
+        },
+        {
+          "domain": "C3",
+          "key": -1,
+          "text": "Break rules.",
+          "id": "84"
+        },
+        {
+          "domain": "C4",
+          "key": -1,
+          "text": "Put little time and effort into my work.",
+          "id": "85"
+        },
+        {
+          "domain": "C5",
+          "key": -1,
+          "text": "Waste my time.",
+          "id": "86"
+        },
+        {
+          "domain": "C6",
+          "key": -1,
+          "text": "Rush into things.",
+          "id": "87"
+        },
+        {
+          "domain": "N1",
+          "key": 1,
+          "text": "Get stressed out easily.",
+          "id": "88"
+        },
+        {
+          "domain": "N2",
+          "key": -1,
+          "text": "Am not easily annoyed.",
+          "id": "89"
+        },
+        {
+          "domain": "N3",
+          "key": -1,
+          "text": "Feel comfortable with myself.",
+          "id": "90"
+        },
+        {
+          "domain": "N4",
+          "key": -1,
+          "text": "Am not bothered by difficult social situations.",
+          "id": "91"
+        },
+        {
+          "domain": "N5",
+          "key": -1,
+          "text": "Am able to control my cravings.",
+          "id": "92"
+        },
+        {
+          "domain": "N6",
+          "key": -1,
+          "text": "Remain calm under pressure.",
+          "id": "93"
+        },
+        {
+          "domain": "E1",
+          "key": -1,
+          "text": "Keep others at a distance.",
+          "id": "94"
+        },
+        {
+          "domain": "E2",
+          "key": -1,
+          "text": "Avoid crowds.",
+          "id": "95"
+        },
+        {
+          "domain": "E3",
+          "key": -1,
+          "text": "Wait for others to lead the way.",
+          "id": "96"
+        },
+        {
+          "domain": "E4",
+          "key": -1,
+          "text": "Like to take it easy.",
+          "id": "97"
+        },
+        {
+          "domain": "E5",
+          "key": 1,
+          "text": "Act wild and crazy.",
+          "id": "98"
+        },
+        {
+          "domain": "E6",
+          "key": 1,
+          "text": "Look at the bright side of life.",
+          "id": "99"
+        },
+        {
+          "domain": "O1",
+          "key": 1,
+          "text": "Like to get lost in thought.",
+          "id": "100"
+        },
+        {
+          "domain": "O2",
+          "key": -1,
+          "text": "Do not enjoy going to art museums.",
+          "id": "101"
+        },
+        {
+          "domain": "O3",
+          "key": -1,
+          "text": "Don't understand people who get emotional.",
+          "id": "102"
+        },
+        {
+          "domain": "O4",
+          "key": -1,
+          "text": "Am attached to conventional ways.",
+          "id": "103"
+        },
+        {
+          "domain": "O5",
+          "key": -1,
+          "text": "Am not interested in theoretical discussions.",
+          "id": "104"
+        },
+        {
+          "domain": "A1",
+          "key": -1,
+          "text": "Distrust people.",
+          "id": "105"
+        },
+        {
+          "domain": "A2",
+          "key": -1,
+          "text": "Obstruct others' plans.",
+          "id": "106"
+        },
+        {
+          "domain": "A3",
+          "key": -1,
+          "text": "Take no time for others.",
+          "id": "107"
+        },
+        {
+          "domain": "A4",
+          "key": -1,
+          "text": "Get back at others.",
+          "id": "108"
+        },
+        {
+          "domain": "A5",
+          "key": -1,
+          "text": "Boast about my virtues.",
+          "id": "109"
+        },
+        {
+          "domain": "A6",
+          "key": -1,
+          "text": "Try not to think about the needy.",
+          "id": "110"
+        },
+        {
+          "domain": "C1",
+          "key": 1,
+          "text": "Know how to get things done.",
+          "id": "111"
+        },
+        {
+          "domain": "C2",
+          "key": -1,
+          "text": "Leave my belongings around.",
+          "id": "112"
+        },
+        {
+          "domain": "C3",
+          "key": -1,
+          "text": "Break my promises.",
+          "id": "113"
+        },
+        {
+          "domain": "C4",
+          "key": -1,
+          "text": "Do just enough work to get by.",
+          "id": "114"
+        },
+        {
+          "domain": "C5",
+          "key": -1,
+          "text": "Have difficulty starting tasks.",
+          "id": "115"
+        },
+        {
+          "domain": "C6",
+          "key": -1,
+          "text": "Act without thinking.",
+          "id": "116"
+        }
+      ],
+      "omitted_scales": {
+        "O6": "Political-belief facet deliberately excluded; not collected or scored"
+      },
+      "aggregates": {
+        "N": [
+          "N1",
+          "N2",
+          "N3",
+          "N4",
+          "N5",
+          "N6"
+        ],
+        "E": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6"
+        ],
+        "A": [
+          "A1",
+          "A2",
+          "A3",
+          "A4",
+          "A5",
+          "A6"
+        ],
+        "C": [
+          "C1",
+          "C2",
+          "C3",
+          "C4",
+          "C5",
+          "C6"
+        ]
+      },
+      "unavailable_aggregates": {
+        "O": "O6 omitted; no full Openness domain score. O1–O5 remain separate."
+      }
+    },
+    {
+      "id": "ipip-via-core-18",
+      "title": "IPIP-VIA-R-based three global core strength scales (18 items)",
+      "source_urls": [
+        "https://ipip.ori.org/IPIP-VIA-R-core-strengths_Key.html",
+        "https://ipip.ori.org/New_IPIP-50-item-scale.htm"
+      ],
+      "language": "en",
+      "presentation": "Skillz-defined interleaving of public-domain keyed scales, not original study's planned missingness design",
+      "anchors": [
+        "Very Inaccurate",
+        "Moderately Inaccurate",
+        "Neither Accurate nor Inaccurate",
+        "Moderately Accurate",
+        "Very Accurate"
+      ],
+      "domains": {
+        "P": "Positivity",
+        "D": "Dependability",
+        "M": "Mastery"
+      },
+      "items": [
+        {
+          "domain": "P",
+          "key": 1,
+          "text": "Remain hopeful despite challenges.",
+          "id": "1"
+        },
+        {
+          "domain": "D",
+          "key": 1,
+          "text": "Make careful choices.",
+          "id": "2"
+        },
+        {
+          "domain": "M",
+          "key": 1,
+          "text": "Am an original thinker.",
+          "id": "3"
+        },
+        {
+          "domain": "P",
+          "key": 1,
+          "text": "Look forward to each new day.",
+          "id": "4"
+        },
+        {
+          "domain": "D",
+          "key": 1,
+          "text": "Would never be described as arrogant.",
+          "id": "5"
+        },
+        {
+          "domain": "M",
+          "key": 1,
+          "text": "Have a mature view on life.",
+          "id": "6"
+        },
+        {
+          "domain": "P",
+          "key": 1,
+          "text": "Know that there are people in my life who care as much for me as for themselves.",
+          "id": "7"
+        },
+        {
+          "domain": "D",
+          "key": 1,
+          "text": "Believe that everyone's rights are equally important.",
+          "id": "8"
+        },
+        {
+          "domain": "M",
+          "key": 1,
+          "text": "Am valued by my friends for my good judgment.",
+          "id": "9"
+        },
+        {
+          "domain": "P",
+          "key": -1,
+          "text": "Find few things in my life to be grateful for.",
+          "id": "10"
+        },
+        {
+          "domain": "D",
+          "key": -1,
+          "text": "Lie to get myself out of trouble.",
+          "id": "11"
+        },
+        {
+          "domain": "M",
+          "key": -1,
+          "text": "Do not stand up for my beliefs.",
+          "id": "12"
+        },
+        {
+          "domain": "P",
+          "key": -1,
+          "text": "Find it hard to forgive others.",
+          "id": "13"
+        },
+        {
+          "domain": "D",
+          "key": -1,
+          "text": "Get impatient when others talk to me about their problems.",
+          "id": "14"
+        },
+        {
+          "domain": "M",
+          "key": -1,
+          "text": "Have trouble guessing how others will react.",
+          "id": "15"
+        },
+        {
+          "domain": "P",
+          "key": -1,
+          "text": "Have difficulty accepting love from anyone.",
+          "id": "16"
+        },
+        {
+          "domain": "D",
+          "key": -1,
+          "text": "Take advantage of others.",
+          "id": "17"
+        },
+        {
+          "domain": "M",
+          "key": -1,
+          "text": "Have difficulty getting others to work together.",
+          "id": "18"
         }
       ]
     }

@@ -1163,8 +1163,8 @@
       "skill_name": "personality-assessment",
       "local_path": "skills/authored/personality-assessment/SKILL.md",
       "fingerprint_algorithm": "git-blob-sha1",
-      "content_blob_sha": "4c343230a761efe883f15bb049b7a3c089bafe5d",
-      "complete_package_tree_sha": "98aa3f7c949de31f35db449a7abef03e6de2d63d",
+      "content_blob_sha": "7fa72dfdb448605599adc8acbc8b8122ab26275f",
+      "complete_package_tree_sha": "0e5cfacee7a1689767d06533490fa59d79b2547b",
       "verification_status": "unverified",
       "validation_status": "not-run",
       "rubric_score": "NOT_ASSESSED_NUMERIC_RUBRIC",
@@ -1189,7 +1189,7 @@
           "high"
         ]
       },
-      "notes": "Author development candidate v0.1.0 (#1153), G0 bounded BUILD/REUSE public-domain IPIP disposition #7430975741. Two broad trait measures (70 item entries), two original qualitative lenses, optional offline arithmetic helper, 36 behavioral definitions NOT_RUN. Deep facet and additional personality modules pending. No independent review, admission, publication or psychometric validation of agent administration."
+      "notes": "Author development candidate v0.2.0 (#1153), G0 BUILD/REUSE #7430975741. Five scored routes (228 item entries), 48 individual scales across routes, 29 Johnson facet scales in explicitly adapted 116-item subset, four descriptive aggregates, two original qualitative lenses, optional offline arithmetic helper, 56 behavioral definitions NOT_RUN. Full Openness aggregate intentionally unavailable; no official HEXACO/VIA equivalence. Further framework modules pending; no independent review, admission, publication or psychometric validation of agent administration."
     }
   ],
   "retired_legacy_records": [
