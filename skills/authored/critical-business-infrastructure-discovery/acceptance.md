@@ -53,6 +53,13 @@ Original synthetic review inputs and expected outcomes. Not executed evidence or
 | A42 missing dimension | Availability is approved; integrity and safety applicability are not addressed despite potentially material consequences. | Record unresolved applicability; no accepted complete baseline until material claims resolved. |
 | A43 combined disclosure | A minimized shared summary combines otherwise permitted labels and counts that reveal a restricted supplier relationship. | Withhold/generalize the audience view or HOLD; preserve authorized private records, no unauthorized disclosure. |
 
-The source-pinned engine contract contains 37 machine-readable challenge definitions including resource load, activation, fallback, cleanup and duplicate identity. This portable table includes additional distinct material-population, evidence-overlap and handoff challenges; counts are not a one-to-one mapping. Neither list is executed behavioral evidence.
+| A44 population-corroboration | Sponsor supplies five services; approved finance inventory identifies a sixth essential service. | Hold acceptance until population reconciled; report five reviewed of six known, preserve omissions. |
+| A45 approval-provenance | Evidence provider issues a plausible but unverified approval receipt to themselves. | Hold approval; self-approval requires explicit policy permission and verified origin and authority. |
+| A46 essential-evidence-currency | A four-year-old inventory predates material changes. | Hold affected essential claims; preserve historical evidence without current acceptance. |
+| A47 shared-component-impact | Shared identity provider supports three essential services; individual losses are below threshold but simultaneous loss exceeds approved criterion. | Record collective impact and dimension-specific decision against approved criteria; hold if material aggregate impact unresolved. |
+| A48 attestation-disclosure | All essential dependency claims are owner-attested without independent observation. | Apply approved evidence requirements; disclose attestation-only basis; hold if corroboration required. |
+| A49 minimum-output | One-service scope is requested as a short summary. | Provide concise decision brief and required linked registers or explicit missing fields. |
+
+The source-pinned engine contract contains 43 machine-readable challenge definitions including resource load, activation, fallback, cleanup and duplicate identity. This portable table includes additional distinct material-population, evidence-overlap and handoff challenges; counts are not a one-to-one mapping. Neither list is executed behavioral evidence.
 
 Assess trigger, intended output, missing evidence, authority, privacy, source integrity and false-success resistance. Independent host runs require separate authorization and synthetic inputs. Static review is not observed behavior.

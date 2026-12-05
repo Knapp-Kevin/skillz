@@ -7,7 +7,7 @@ metadata:
 
 # Critical Business Infrastructure Discovery
 
-**Outcome:** Deliver a scoped, owner-validated criticality and dependency baseline identifying what must be protected and why, with evidence, unresolved gaps and downstream handoff.
+**Outcome:** Owner-validated scoped criticality/dependency baseline: what to protect and why, evidence, gaps and handoff.
 
 **Trigger:** Use for explicit business-led critical infrastructure discovery, critical asset identification, criticality mapping, or preparation of a scoped cybersecurity protection baseline.
 
@@ -21,6 +21,8 @@ metadata:
 
 At activation and meaningful closeout follow the [private preference lifecycle](preferences.md). Apply only compatible authorized choices; no verified private storage means NOT_SAVED. Do not confuse organizational requirements with preferences.
 
+Independently reconcile populations; sponsor-only lists cannot establish completeness. Verify receipt issuer, provenance, authority and required independence. Require current validity or approved equivalence for essential evidence before acceptance. Assess combined impact of shared component loss across compatible service conditions. Disclose attestation-only essential claims and corroboration limits in every acceptance view. Every scope requires minimum decision and evidence registers.
+
 ## Procedure
 
 Use [discovery registers](registers.md) for the output contracts and [fictional challenge cases](acceptance.md) for bounded review. Equivalent approved formats must preserve the required fields and evidence distinctions. Use the [decision reconciliation worksheet](decision-reconciliation.md) for conditional dependencies, decision binding and coverage; its worked example is fictional, not an observed result.
@@ -33,7 +35,7 @@ Record sponsor, legal entity/business unit, locations, service boundary, exclusi
 
 ### 2. Discover essential operations with the people who deliver them
 
-Identify accountable business owners, process operators including less-visible frontline roles, technical custodians, data owners, finance, risk/privacy/legal, facilities/OT, supplier owners and AI workflow owners as applicable. Prepare concise role-specific questions: what outcome do you deliver and to whom; what triggers it; what steps, approvals, inputs, outputs and exception paths exist; which dependencies are indispensable; what harm follows loss, disclosure, corruption or delay; what changes with peak periods; who can validate this? Ask operators how work actually happens, including manual workarounds, spreadsheets, shared mailboxes, undocumented knowledge and informal handoffs. Record direct observations separately from reported or inferred claims. Do not contact anyone or access a new source without authorization. Missing roles and disagreements become discovery gaps, not silently filled answers. Record actual decision delegation, scope and validity; operational knowledge is not approval authority.
+Identify accountable business owners, process operators including less-visible frontline roles, technical custodians, data owners, finance, risk/privacy/legal, facilities/OT, supplier owners and AI workflow owners as applicable. Ask roles about outcomes, recipients, triggers, steps, approvals, inputs/outputs, exceptions, indispensable dependencies, harm from loss/disclosure/corruption/delay, peak periods and validators. Ask operators how work actually happens, including manual workarounds, spreadsheets, shared mailboxes, undocumented knowledge and informal handoffs. Record direct observations separately from reported or inferred claims. Do not contact anyone or access a new source without authorization. Missing roles and disagreements become discovery gaps, not silently filled answers. Record actual decision delegation, scope and validity; operational knowledge is not approval authority.
 
 **Handoff:** Stakeholder coverage matrix and outcome/process register with accountable owners, evidence references and unresolved claims.
 
@@ -59,7 +61,7 @@ Elicit impact for loss of confidentiality, integrity, availability and safety se
 
 Review each scoped service with its business owner and relevant custodians. Ask who or what was missed, what contrary evidence exists, and whether actual operation differs from policy. Challenge apparent redundancy, omitted low-power operators, supplier/fourth-party opacity, seasonal conditions, shared identities and shadow workflows. Test whether each claimed critical component has an outcome link or direct protection obligation; each essential service must have mapped supporting components or explicitly recorded unknowns. Separate scope coverage from evidence freshness and approval. Freeze the known population with member identities, then reconcile included, excluded, reviewed and unresolved members without double counting. A narrower accepted baseline needs its own approved scope and criteria, not a denominator reduced after discovering a gap. Newly discovered in-scope members require a versioned population correction and revalidation, not exclusion from the frozen list. Preserve both denominators and decisions. Record each unresolved gap with affected IDs, significance, next verification, accountable owner and due/review condition if supplied. Preserve conflicting claims and refer decision to authorized owner rather than averaging or asserting signoff. A completed checklist, plausible industry map or tool success does not establish discovery completion.
 
-**Handoff:** Reconciled register, scoped coverage counts with denominators, adjudication and approval ledger, prioritized discovery gaps.
+**Handoff:** Reconciled register, denominator-bound counts, approval ledger and prioritized gaps.
 
 ### 7. Deliver the criticality baseline and handoff
 

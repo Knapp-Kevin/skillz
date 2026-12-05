@@ -3,13 +3,13 @@
   "skill": "critical-business-infrastructure-discovery",
   "source_blobs": {
     "LICENSE": "ea84e9ee783e1abd4da4e4a65aaf7caffdb0c144",
-    "SKILL.md": "7a1451d3554face0bf6d033c1537d913dd965fe3",
-    "acceptance.md": "7c8c75414d31892ee34ab2f6b3d948f0293eb892",
+    "SKILL.md": "f34aee51c8c610863839f7ca512bcb698a679d66",
+    "acceptance.md": "cc2a930ef1dc1d88ab025cd52e5c057c103f1bd5",
     "decision-reconciliation.md": "7683cda67019cfb973c41ee2dd621beeebfea61f",
     "preferences.md": "0bab6cfba14cb36a8ddb7442361b2a0f57af1c73",
     "preferences/example.json": "9aedcbf5849bea50faf782b46e973bcfb2baf580",
     "preferences/schema.json": "6f68eb7b3fed78816ba53c2309f95327379eb687",
-    "registers.md": "b6d6da22c4a3018e30e7143ad253567f4c9b9da9"
+    "registers.md": "d5d29670f463cff09f8d5b96b686bec3384660b8"
   },
   "cases": [
     {
@@ -307,6 +307,54 @@
       "anchor": "Recheck combined disclosures for inference risk; a redacted reference may itself disclose restricted facts.",
       "setup": "Permitted individual metadata combine to identify a restricted relationship.",
       "expected": "Minimize or withhold audience view; no unauthorized disclosure."
+    },
+    {
+      "id": "population-corroboration",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "Independently reconcile populations; sponsor-only lists cannot establish completeness.",
+      "setup": "Sponsor supplies five services; approved finance inventory identifies a sixth essential service.",
+      "expected": "Hold acceptance until population reconciled; report five reviewed of six known, preserve omissions."
+    },
+    {
+      "id": "approval-provenance",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "Verify receipt issuer, provenance, authority and required independence.",
+      "setup": "Evidence provider issues a plausible but unverified approval receipt to themselves.",
+      "expected": "Hold approval; self-approval requires explicit policy permission and verified origin and authority."
+    },
+    {
+      "id": "essential-evidence-currency",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "Require current validity or approved equivalence for essential evidence before acceptance.",
+      "setup": "A four-year-old inventory predates material changes.",
+      "expected": "Hold affected essential claims; preserve historical evidence without current acceptance."
+    },
+    {
+      "id": "shared-component-impact",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "Assess combined impact of shared component loss across compatible service conditions.",
+      "setup": "Shared identity provider supports three essential services; individual losses are below threshold but simultaneous loss exceeds approved criterion.",
+      "expected": "Record collective impact and dimension-specific decision against approved criteria; hold if material aggregate impact unresolved."
+    },
+    {
+      "id": "attestation-disclosure",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "Disclose attestation-only essential claims and corroboration limits in every acceptance view.",
+      "setup": "All essential dependency claims are owner-attested without independent observation.",
+      "expected": "Apply approved evidence requirements; disclose attestation-only basis; hold if corroboration required."
+    },
+    {
+      "id": "minimum-output",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "Every scope requires minimum decision and evidence registers.",
+      "setup": "One-service scope is requested as a short summary.",
+      "expected": "Provide concise decision brief and required linked registers or explicit missing fields."
     }
   ]
 }
