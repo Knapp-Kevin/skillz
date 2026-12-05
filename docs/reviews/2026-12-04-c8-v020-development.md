@@ -1,0 +1,3 @@
+# C8 bounded development successor
+
+Staged baseline 2a0796762bf03dfce35cab7b820d9a86193893c7, original package tree f52bbd27ec02870b7521ea4d421e8f670c4707e1. Successor v0.2.0 tree 97a69d3c80099222fa4e21bd094dc6da89e86085. Four new fictional challenges: unjoined effect attribution, omitted consequential boundary population, acknowledged uncertainty versus resolved effect, actual negative-case reachability. Existing 126 cases retained (130 planned total); no runtime tests executed. Comparative admission HOLD remains, particularly complete comparator materiality/redundancy and independent differentiation. Candidate remains staged outside authored registry, no publication eligibility. No operational action, active testing or authority expansion.
