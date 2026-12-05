@@ -349,5 +349,86 @@ class SourceTests(unittest.TestCase):
                              receipt_sha, rows, source_contract=True)
 
 
+    def run_registered_helper_suite(self, package, contract, slug, helper, suite, minimum, timeout=30):
+        """Verify the exact package and execute only the reviewed offline module."""
+        import re
+        import subprocess
+        self.assertEqual(contract["skill"], slug)
+        self.assertEqual(m.inventory(package)["source_blobs"], contract["source_blobs"])
+        for name in (helper, suite):
+            self.assertIn(name, contract["source_blobs"])
+            self.assertTrue((package / name).is_file())
+        run = subprocess.run(
+            [sys.executable, "-B", "-m", "unittest", "-v", Path(suite).stem],
+            cwd=package, capture_output=True, text=True, timeout=timeout, check=False)
+        self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
+        match = re.search(r"(?m)^Ran (\d+) tests? in ", run.stderr)
+        self.assertIsNotNone(match, run.stderr)
+        self.assertGreaterEqual(int(match.group(1)), minimum, run.stderr)
+        self.assertRegex(run.stderr, r"(?m)^OK$")
+        return int(match.group(1))
+
+    def test_registered_cybersecurity_helper_regressions(self):
+        """Run reviewed offline suites, never arbitrary discovered scripts."""
+        registry = json.loads((ROOT / "registry/authored-skills-index.json").read_text(encoding="utf-8"))
+        authored = {row["id"] for row in registry["skills"]}
+        approved = {
+            "operational-resilience-and-recovery-feasibility": ("capacity_model.py", "test_capacity_model.py", 8),
+            "cybersecurity-visibility-baseline-assurance": ("coverage_check.py", "test_coverage_check.py", 6),
+            "data-protection-architecture-assessment": ("matrix_check.py", "test_matrix_check.py", 13),
+            "third-party-cybersecurity-dependency-assurance": ("period_coverage.py", "test_period_coverage.py", 6),
+        }
+        for slug, (helper, suite, minimum) in approved.items():
+            if slug not in authored:
+                continue
+            with self.subTest(skill=slug):
+                package = ROOT / "skills/authored" / slug
+                contract_path = ROOT / "engine/builder/examples" / (slug + "-source-contract.json")
+                contract = json.loads(contract_path.read_text(encoding="utf-8"))
+                count = self.run_registered_helper_suite(package, contract, slug, helper, suite, minimum)
+                print(f"HELPER_LOCAL_TEST {slug}: {count} tests passed")
+
+    def test_helper_gate_rejects_invalid_execution_evidence(self):
+        """Exercise the actual runner with harmless fictional packages even before admission."""
+        import subprocess
+        package = self.root / "fictional-helper"
+        package.mkdir()
+        (package / "SKILL.md").write_text("---\nname: fictional-helper\ndescription: Fictional test fixture.\n---\n", encoding="utf-8")
+        helper = "helper.py"
+        suite = "test_helper.py"
+        slug = package.name
+        (package / helper).write_text("def answer():\n    return 42\n", encoding="utf-8")
+        prefix = "import unittest\nfrom helper import answer\nclass HelperTest(unittest.TestCase):\n"
+        valid = prefix + "    def test_answer(self):\n        self.assertEqual(answer(), 42)\n"
+        def pin():
+            return {"skill": slug, "source_blobs": m.inventory(package)["source_blobs"]}
+        (package / suite).write_text(valid, encoding="utf-8")
+        self.assertEqual(self.run_registered_helper_suite(package, pin(), slug, helper, suite, 1), 1)
+        with self.assertRaises(AssertionError):
+            self.run_registered_helper_suite(package, pin(), slug, helper, suite, 2)
+        old = pin()
+        (package / helper).write_text("def answer():\n    return 43\n", encoding="utf-8")
+        with self.assertRaises(AssertionError):
+            self.run_registered_helper_suite(package, old, slug, helper, suite, 1)
+        with self.assertRaises(AssertionError):
+            self.run_registered_helper_suite(package, pin(), slug, helper, suite, 1)
+        for name, body in (
+            ("zero", "import unittest\n"),
+            ("skip", prefix + "    @unittest.skip('fictional')\n    def test_answer(self):\n        pass\n"),
+            ("expected failure", prefix + "    @unittest.expectedFailure\n    def test_answer(self):\n        self.fail()\n"),
+            ("import error", "raise ImportError('fictional')\n"),
+        ):
+            with self.subTest(case=name):
+                (package / suite).write_text(body, encoding="utf-8")
+                with self.assertRaises(AssertionError):
+                    self.run_registered_helper_suite(package, pin(), slug, helper, suite, 1)
+        (package / suite).unlink()
+        with self.assertRaises(AssertionError):
+            self.run_registered_helper_suite(package, pin(), slug, helper, suite, 1)
+        (package / suite).write_text(prefix + "    def test_wait(self):\n        import time\n        time.sleep(5)\n", encoding="utf-8")
+        with self.assertRaises(subprocess.TimeoutExpired):
+            self.run_registered_helper_suite(package, pin(), slug, helper, suite, 1, timeout=0.1)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
