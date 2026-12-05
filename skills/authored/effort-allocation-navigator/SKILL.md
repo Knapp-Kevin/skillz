@@ -10,7 +10,7 @@ metadata:
   author: Skillz Maintainers
   category: Productivity
   display-name: Effort Allocation Navigator
-  version: 0.4.1
+  version: 0.9.0
   license: MIT
 ---
 
@@ -215,7 +215,8 @@ When the user returns with an updated task snapshot, **read and apply**
 [repeat-use reconciliation](references/engagement-and-repeat-use.md#repeat-use-continuity-without-inventing-a-task-database)
 before describing change, completion, readiness, or resumed work.
 Hold downstream claims and current recommendations that depend on unresolved
-prerequisite identity. Resume only currently ready executable actions. Verify
+prerequisite identity. A held completion cannot hide an off-goal safety
+obligation or confirmed imminent deadline; keep it visible as blocked. Resume only currently ready executable actions. Verify
 current read permission, same task-ID namespace and `scope_id` across both
 snapshots before access or comparison. A missing/revoked scope means STOP,
 not reuse of cached private work. Task removals are not completion evidence;

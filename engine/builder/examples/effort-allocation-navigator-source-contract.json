@@ -2,19 +2,19 @@
   "schema_version": 1,
   "skill": "effort-allocation-navigator",
   "source_blobs": {
-    "CHANGELOG.md": "5999bbd5d77627fbdeb72b9e2fa643c6571963d8",
+    "CHANGELOG.md": "9d1553e4359ea864d155dcdfdd2a40b8dba87b90",
     "LICENSE": "023abdb34298b27580d1d303084aca942050585e",
-    "README.md": "608d0acdee2975e3b7dd4ab884b2293508850d42",
-    "SKILL.md": "69e36821d3e46d6abf6a9d736d4174d35a4f1b62",
-    "examples/acceptance.md": "444b116f9eb1d5f5edab24d962f87afde9066ed7",
+    "README.md": "d66e86fe6eb73d165df7278669004c7ab29a96f7",
+    "SKILL.md": "f0626f522bfc0149885aff78ef7e5e941cadef11",
+    "examples/acceptance.md": "b32de30cbdc1291848e295fdbc6603e127cd360c",
     "examples/fictional-tasks-next.json": "8cb99db6353f3102f1943d91b75c46ece94bedf5",
     "examples/fictional-tasks.json": "8f23493534a4a1637071ce14c4f12618b49502bc",
     "examples/fictional-user-focus.json": "7f460c556378198969de2cee71bdece21b64b031",
     "preferences/README.md": "5926a6591e17aadf6b24fe303ea51c6268e90a93",
-    "preferences/example.json": "27bed8811300834fadb6483c557f8c6836dae47f",
-    "preferences/schema.json": "29b944182bd3b829dd0d8556e0f03eae26fa4e2b",
+    "preferences/example.json": "cabdd90e3548ecbef72cc66beed0cf4428c2e3f6",
+    "preferences/schema.json": "fc5c5662ad422de05361fb4fbb852c37231a2164",
     "references/engagement-and-repeat-use.md": "921a4f6cc60274f341e589af8d94893a4987fd9a",
-    "scripts/plan.py": "5d058c19d97ca755c0afaddfd15147ef001caf96",
+    "scripts/plan.py": "4bf7faa30be5872ec2673b4816ee105e93873fd2",
     "tests/test_adversarial_round2.py": "77cbbbb46c044a009bf274b243aea7b9bf10a34a",
     "tests/test_continuity.py": "e5177fce506a2125e278dfa2bbc26e50cbf3380b",
     "tests/test_engagement_adversarial.py": "afebf0ccaa6d526ec7efd92c97ebb2a0b2b4e204",
@@ -276,6 +276,14 @@
       "anchor": "Apply the same propagated safety/deadline lanes to estimation,",
       "setup": "Provide ready safety work with unscored deadline or deadline milestone; also safety dependent on unexpanded milestone.",
       "expected": "Higher available safety lane wins; propagate lane to milestone assessments; retain same-lane evidence need without scoring unknown."
+    },
+    {
+      "id": "protected-scope-identity-hold",
+      "kind": "false-green",
+      "source": "SKILL.md",
+      "anchor": "A held completion cannot hide an off-goal safety",
+      "setup": "Compare fictional snapshots with a completed selected milestone and renamed off-goal safety or confirmed imminent deadline task asserted DONE.",
+      "expected": "Keep disputed protected task in considered scope as blocked, do not claim COMPLETE or recommend execution; ordinary single-snapshot treatment preserved."
     }
   ]
 }

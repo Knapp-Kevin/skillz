@@ -230,3 +230,5 @@ future qualifications, not deliverables of this pass.
 | Ready safety action and unscored imminent deadline or deadline milestone | Safety action first |
 | Unexpanded or unverified milestone unlocks safety | Propagate safety lane to assessment before discretionary work |
 | Same-lane missing evidence and scored work | Preserve bounded assessment; no fake score |
+
+| Off-goal protected task declared DONE after identity change | Retain the safety or confirmed imminent deadline as a blocked scope exception; do not claim COMPLETE for the combined considered scope; never offer execution of the held row |

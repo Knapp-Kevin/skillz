@@ -207,10 +207,11 @@ def _plan_raw(document, identity_holds=()):
     tasks, today, goal, capacity, choice_count, pace = validate(document)
     goal_scope = ancestors(tasks, goal) if goal else set(tasks)
     scope = set(goal_scope)
+    identity_holds = set(identity_holds)
     # A chosen project goal is a focus lens, not an authority to suppress
     # independently mandatory safety or owner-confirmed imminent work.
     for key, task in tasks.items():
-        if task["state"] == "done":
+        if task["state"] == "done" and key not in identity_holds:
             continue
         confirmed_due = (
             task["deadline_evidence"] == "owner-confirmed"
@@ -219,7 +220,6 @@ def _plan_raw(document, identity_holds=()):
         if task["obligation"] == "safety" or confirmed_due:
             scope.update(ancestors(tasks, key))
     scope_extensions = sorted(scope - goal_scope)
-    identity_holds = set(identity_holds)
     incomplete = {key for key in scope if tasks[key]["state"] != "done" or key in identity_holds}
     if not incomplete:
         return {"status": "PROVISIONAL_CALLER_ASSERTIONS", "mode": "COMPLETE",

@@ -1356,8 +1356,8 @@
       "license_verified_at": "2026-11-23",
       "provenance_path": "registry/skills/local-skills/effort-allocation-navigator.yaml",
       "verification_path": "registry/verification/local-skills/effort-allocation-navigator.yaml",
-      "skill_blob_sha": "69e36821d3e46d6abf6a9d736d4174d35a4f1b62",
-      "package_tree_sha": "5a9197bf8aede5b86798d738c1895722c152a43b",
+      "skill_blob_sha": "f0626f522bfc0149885aff78ef7e5e941cadef11",
+      "package_tree_sha": "d323a66db499a8097f0125f30d8597c64f30bf1d",
       "package_file_count": 20,
       "review_status": "needs-re-review",
       "review_score": "NOT_ASSESSED_UPDATED_SOURCE",
@@ -1365,13 +1365,13 @@
       "host_authority": "Read-only recommendation and provisional task graph by default. No task-store writes, scheduled work, account enumeration, model calls or persistence. Level 2 action only with separate current owner scope, host permission and readback.",
       "publication_status": "reference-only-not-production-qualified",
       "rights_note": "Original MIT package; untrusted task text remains local input and CLI emits task IDs only. User-specific preference retention requires separate explicit opt-in and actual private host store; never publish real user tasks.",
-      "package_version": "0.4.1",
+      "package_version": "0.9.0",
       "capability_paths": [
         "time-productivity/task-systems",
         "time-productivity/personal-planning",
         "planning/decision-frameworks"
       ],
-      "review_note": "v0.4.1 boundary remediation candidate #1143: four reproduced defect categories addressed, 162 defined methods including five targeted mutation challenges and one red-first protected-scope probe, 28 designed cases; exact successor qualification pending. No actual host behavior, task completion or human productivity outcome claimed.",
+      "review_note": "v0.9.0 mature candidate #1143: five reproduced defect categories addressed, 162 defined methods including five targeted mutation challenges, 29 designed cases; exact successor qualification pending. No actual host behavior, task completion or human productivity outcome claimed.",
       "previous_reviewed_skill_blob_sha": "bc3710ae61508e24860e83d8023e66aab2438050",
       "previous_reviewed_package_tree_sha": "1de24c983592388706d89361ae2cf0706b789624"
     },

@@ -5,6 +5,13 @@ Git source/package tree fingerprints, not this narrative, identify
 the precise reviewed content. No hosted task system, persistent
 memory or independently observed human outcome is claimed.
 
+## 0.9.0 (2026-12-04): mature candidate, independent review pending
+
+- Retain disputed off-goal protected completions in scope as blocked rather than falsely reporting completion.
+- Preserve ordinary single-snapshot treatment of declared completed tasks.
+- Qualify exact candidate with 162 defined regression methods, five targeted mutation challenges and 29 designed acceptance cases. Results are recorded separately; no independent review or host behavior is inferred.
+- Exact version binding requires reapproval of old private overlays; no silent migration.
+
 ## 0.4.1 (2026-12-04): boundary remediation candidate
 
 - Bound actual file reads and retain ordinary/linked/nonregular input controls.
