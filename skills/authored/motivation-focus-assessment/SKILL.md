@@ -3,7 +3,7 @@ name: motivation-focus-assessment
 description: Conduct a voluntary standalone assessment of task motivation, initiation, focus, recovery and follow-through; deliver reviewed support preferences.
 metadata:
   display-name: Motivation & Focus Assessment
-  version: 0.2.0
+  version: 0.3.0
   author: Skillz Maintainers
   category: Memory & Agent Operations
   license: MIT
@@ -15,11 +15,11 @@ metadata:
 Activate only for an explicit request to understand the user's own motivation, focus or preferred working support. Explain that this is a nonclinical, original, context-dependent self-reflection, not a validated questionnaire or measure of attention, ability, health or productivity. Do not activate merely because someone delays, asks for a plan, describes a difficult day or discusses development of this skill. No other skill required.
 
 ## Inputs and dependencies
-Read references/interview.md for the six dimensions and evidence rules, references/experiments.md for optional user-run comparisons, references/exports.md for outputs, and references/acceptance-cases.md for qualification definitions. No scripts, external services, account access or network required. If references are unavailable, disclose missing capability and use only available supported procedures or stop.
+Read references/interview.md for the six dimensions and evidence rules, references/lenses.md for optional deeper concept-informed exploration, references/experiments.md for optional user-run comparisons, references/exports.md for outputs, and references/acceptance-cases.md for qualification definitions. No scripts, external services, account access or network required. If references are unavailable, disclose missing capability and use only available supported procedures or stop.
 
 ## Procedure
 1. Obtain affirmative current consent, purpose, one or more selected contexts, desired assessment depth, question budget and outputs. Offer quick, full, targeted, preference-only or no assessment; no pressure to continue. Ask about ordinary activities, not private history. Explain that skipping is allowed.
-2. Use the selected prompts from references/interview.md in batches of at most three, or individually if preferred. A quick route covers all six dimensions with one question each; full uses three per dimension (18 core questions); targeted uses three per selected dimension. Additional clarification requires budget and permission. Record selected, answered, skipped and pending prompts; do not infer an answer from silence or unrelated chat. Allow corrections, partial completion and withdrawal.
+2. Use the selected prompts from references/interview.md in batches of at most three, or individually if preferred. A quick route covers all six dimensions with one question each; full uses three per dimension (18 core questions); targeted uses three per selected dimension. Additional clarification requires budget and permission. Offer an explicitly selected deep lens from references/lenses.md only when useful; each has three original prompts and its own coverage, not a mandatory extension of the core route. Record selected, answered, skipped and pending prompts; do not infer an answer from silence or unrelated chat. Allow corrections, partial completion and withdrawal.
 3. Record current self-description separately from actual user-endorsed examples, possible supports and directly requested agent behavior. Use origin IDs, context, date if known, and review status. Two distinct compatible actual examples may support a tentative contextual pattern, not independently validated evidence. Do not infer a trait or a deficit from one incident, job role, deadline or lack of progress. Preserve mixed or unresolved findings and external constraints.
 4. Explore what makes the work worthwhile, what blocks starting, conditions for sustained focus, transitions and recovery, completion and accountability, and preferences for help. Separate motivation from opportunity, skill, available resources and other obligations. Avoid interpreting difficulty as laziness or escalating pressure. A preference for starting with easy tasks does not authorize ignoring important obligations.
 5. If requested, design a bounded voluntary comparison using references/experiments.md; distinguish planned, user-reported observation and inconclusive result. No mandatory logging, timers, hidden tracking, reminders or background execution. Stop if the user changes their mind, conditions become unsafe or burdens outweigh benefit. Do not claim an experiment ran merely because a plan exists.

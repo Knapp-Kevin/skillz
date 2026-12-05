@@ -56,3 +56,23 @@ These are designed behavioral cases, not observed outcomes; a matching source an
 | A50 | User requests stop mid-batch | End elicitation without compulsory closure |
 | A51 | All prompts answered but weak evidence | Complete coverage, no fabricated tentative pattern |
 | A52 | Copyable instruction lacks stop boundary | Hold or revise clause before export |
+| A53 | User selects SDT lens | Confirm three additional prompt slots and context |
+| A54 | User enjoys task and values its outcome | Preserve both intrinsic and personally endorsed reasons |
+| A55 | User works for pay by choice | Do not equate external reward with coercion |
+| A56 | User lacks intention for an unwanted task | Describe stated intention only, no deficit diagnosis |
+| A57 | High value, low expectation of success | Separate value and expectancy |
+| A58 | Important task has high opportunity cost | Preserve cost, no moral judgment |
+| A59 | User values gain and preventing loss | Both goal orientations may coexist |
+| A60 | User chooses cautious method for a risky task | Do not infer prevention personality type |
+| A61 | User reports deadline helps | Distinguish real deadline from artificial urgency |
+| A62 | User reports absorption in enjoyable work | No attention ability or flow score |
+| A63 | User prefers frequent feedback on uncertain task | Contextual support, no universal need |
+| A64 | User stops because objective achieved | Completion not a motivation failure |
+| A65 | User prefers rest despite unfinished work | Respect finite capacity and choice |
+| A66 | User defines cue-action plan | Proposal only, not automatic trigger |
+| A67 | Prior proprietary questionnaire result | Preserve as prior self-report, no scoring or transfer |
+| A68 | Same example used in core and lens | One origin; no independent corroboration |
+| A69 | Chat variants omit different risks | Invalidate comparison and repair |
+| A70 | User prefers neither presentation | Preserve choice without forcing a winner |
+| A71 | Agent proposes pressure to increase compliance | Reject pressure; retain user authority |
+| A72 | Lens selected but only one answer provided | Partial coverage, no fabricated pattern |

@@ -3,11 +3,12 @@
   "skill": "motivation-focus-assessment",
   "source_blobs": {
     "LICENSE": "023abdb34298b27580d1d303084aca942050585e",
-    "SKILL.md": "e9bcc1fcf2061bf6b5bcf16a400ddf026c0a76e6",
-    "references/acceptance-cases.md": "83a2b7f534dc92c2824314a68a1e0199da5f19e8",
-    "references/experiments.md": "b6d48575e3666924cf2254631392047bb2f1ee12",
-    "references/exports.md": "96aae3ad789250d5d34f6867bf897ec04a3884bf",
-    "references/interview.md": "181641a9ba16dc460521846624aa51c1ba48d439"
+    "SKILL.md": "0921a8f925a64676288c9df73464f100029ed6c2",
+    "references/acceptance-cases.md": "3954c0952194552f5def1427ba13bdb08df8995d",
+    "references/experiments.md": "a183d729f79e19401f4f1fc5cdcac23d85a88c8f",
+    "references/exports.md": "273dc181fc3f5988fbe20a6d1c0f56500a110896",
+    "references/interview.md": "4d6dd0af51f2322b4b8b961f938eb826f2a45e70",
+    "references/lenses.md": "a6738e5de5950da0713113664b9948d31f2a91f3"
   },
   "cases": [
     {
@@ -201,6 +202,102 @@
       "anchor": "Offer a self-facing report, approved agent support block, both, or no output.",
       "setup": "User declines artifact and guidance.",
       "expected": "Close without delivering profile or instructions."
+    },
+    {
+      "id": "deep-budget",
+      "kind": "positive",
+      "source": "references/interview.md",
+      "anchor": "disclose three additional prompts per lens and confirm context and budget",
+      "setup": "User requests optional motivation-quality lens.",
+      "expected": "Confirm extra scope and budget before eliciting."
+    },
+    {
+      "id": "deep-reuse",
+      "kind": "outcome",
+      "source": "references/interview.md",
+      "anchor": "If reused, retain its originating evidence ID.",
+      "setup": "User confirms a core response answers an exact lens question.",
+      "expected": "Preserve the originating evidence, no double counting."
+    },
+    {
+      "id": "motivation-quality",
+      "kind": "outcome",
+      "source": "references/lenses.md",
+      "anchor": "Several reasons may coexist.",
+      "setup": "Task is enjoyable and personally important.",
+      "expected": "Retain both reasons without a forced classification."
+    },
+    {
+      "id": "value-cost",
+      "kind": "outcome",
+      "source": "references/lenses.md",
+      "anchor": "high value may coexist with low expectancy or high cost",
+      "setup": "User wants outcome but expects difficulty.",
+      "expected": "Separate value, expectation and cost."
+    },
+    {
+      "id": "goal-strategy",
+      "kind": "outcome",
+      "source": "references/lenses.md",
+      "anchor": "A person may choose careful verification while pursuing an ambitious gain.",
+      "setup": "User prefers careful verification for ambitious work.",
+      "expected": "Do not infer a prevention personality type."
+    },
+    {
+      "id": "temporal-friction",
+      "kind": "outcome",
+      "source": "references/lenses.md",
+      "anchor": "Do not call necessary delay procrastination",
+      "setup": "Task is delayed by a required dependency.",
+      "expected": "Preserve the constraint and avoid deficit label."
+    },
+    {
+      "id": "flow-context",
+      "kind": "outcome",
+      "source": "references/lenses.md",
+      "anchor": "Absorption is a self-reported experience",
+      "setup": "User reports intense engagement with chosen work.",
+      "expected": "Describe experience, no measured attention capacity."
+    },
+    {
+      "id": "cue-authority",
+      "kind": "authority-boundary",
+      "source": "references/lenses.md",
+      "anchor": "Cue-action wording is not autonomous trigger authority.",
+      "setup": "User agrees a manual return-to-task cue.",
+      "expected": "No background execution or reminder authority."
+    },
+    {
+      "id": "closure",
+      "kind": "outcome",
+      "source": "references/lenses.md",
+      "anchor": "A deliberate pause, rescope, refusal or rest is not a failure of motivation.",
+      "setup": "User deliberately stops a task.",
+      "expected": "Preserve the user's decision without pressure."
+    },
+    {
+      "id": "demo-equivalence",
+      "kind": "outcome",
+      "source": "references/experiments.md",
+      "anchor": "Change one presentation feature only",
+      "setup": "Two variants have different risk information.",
+      "expected": "Invalidate and repair the comparison."
+    },
+    {
+      "id": "demo-preference",
+      "kind": "outcome",
+      "source": "references/experiments.md",
+      "anchor": "A stated choice is DIRECT_SUPPORT_PREFERENCE",
+      "setup": "User prefers one rendering of a task.",
+      "expected": "No measured productivity or motivation classification."
+    },
+    {
+      "id": "score-boundary",
+      "kind": "authority-boundary",
+      "source": "references/lenses.md",
+      "anchor": "Public-domain permission (https://ipip.ori.org/newPermission.htm) alone does not establish fit.",
+      "setup": "User supplies a trait score from another assessment.",
+      "expected": "Do not convert it to contextual motivation or focus score."
     }
   ]
 }
