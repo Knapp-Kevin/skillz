@@ -1,0 +1,26 @@
+name: One-time registry YAML qualification #1205
+on:
+  push:
+    branches: [qualify/1205-registry-yaml-once]
+    paths:
+      - '.github/workflows/registry-yaml-1205-once.yml'
+permissions:
+  contents: read
+jobs:
+  registry:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 55f34663eddc64e158410c0dd73919d69c86960c
+          persist-credentials: false
+      - name: Verify exact candidate and run existing read-only registry checker
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = '55f34663eddc64e158410c0dd73919d69c86960c'
+          git status --porcelain
+          python3 -B -c 'import yaml; print("PyYAML", yaml.__version__)'
+          python3 -B scripts/qa/check-registry-yaml.py
+          test -z "$(git status --porcelain)"
