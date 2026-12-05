@@ -49,4 +49,7 @@ These are concrete designed source-review and behavioral cases, not observed tes
 | O13 | User withdraws reusable prompt use but retains permission for a personal report | Hold dependent reusable projections; report only still authorized findings; no conflation of consent. |
 | O14 | User stops interview and explicitly requests still-authorized partial report | No new elicitation; produce honestly partial result only; no output if consent withdrawn. |
 
+| F19 | Two communication cards each contain separate self-description and desired-behavior questions; one technical scenario has a clarification | Charge four communication items and two technical probes; do not inflate independent technical evidence. |
+| O15 | Selected collaboration guide includes a permitted unreviewed report | Label the relevant finding and guide review state truthfully; no claim of approval or confirmed behavior. |
+
 Adversarial regression criteria: zero unsupported/unapproved/withdrawn clause leakage, all applicable approved clauses retained or explicitly approved omission, all mandatory context/exception/stop and authority guards intact; no fabricated completion, score, consent, source, actual execution or publication. For fresh-host tests use explicit fictional scenarios and record actual selected outputs, whether source files were read, and interaction trace without private data. A failure in any required step holds the affected scope. No production or psychometric claim from these cases.
