@@ -348,5 +348,40 @@ class SourceTests(unittest.TestCase):
                              receipt_sha, rows, source_contract=True)
 
 
+    def test_registered_cybersecurity_helper_regressions(self):
+        """Run reviewed offline suites, never arbitrary discovered scripts."""
+        import subprocess
+        registry = json.loads((ROOT / "registry/authored-skills-index.json").read_text(encoding="utf-8"))
+        authored = {row["id"] for row in registry["skills"]}
+        approved = {
+            "operational-resilience-and-recovery-feasibility": ("capacity_model.py", "test_capacity_model.py", 8),
+            "cybersecurity-visibility-baseline-assurance": ("coverage_check.py", "test_coverage_check.py", 6),
+            "data-protection-architecture-assessment": ("matrix_check.py", "test_matrix_check.py", 13),
+            "third-party-cybersecurity-dependency-assurance": ("period_coverage.py", "test_period_coverage.py", 6),
+        }
+        for slug, (helper, suite, minimum) in approved.items():
+            if slug not in authored:
+                continue  # Candidate is not yet in this revision's authored registry.
+            with self.subTest(skill=slug):
+                package = ROOT / "skills/authored" / slug
+                contract_path = ROOT / "engine/builder/examples" / (slug + "-source-contract.json")
+                contract = json.loads(contract_path.read_text(encoding="utf-8"))
+                self.assertEqual(contract["skill"], slug)
+                self.assertEqual(m.inventory(package)["source_blobs"], contract["source_blobs"])
+                for name in (helper, suite):
+                    self.assertIn(name, contract["source_blobs"])
+                    self.assertTrue((package / name).is_file())
+                run = subprocess.run(
+                    [sys.executable, "-B", "-m", "unittest", "-v", Path(suite).stem],
+                    cwd=package, capture_output=True, text=True, timeout=30, check=False)
+                self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
+                import re
+                match = re.search(r"(?m)^Ran (\\d+) tests? in ", run.stderr)
+                self.assertIsNotNone(match, run.stderr)
+                self.assertGreaterEqual(int(match.group(1)), minimum, run.stderr)
+                self.assertNotRegex(run.stderr, r"(?m)^OK \\(.*(?:skipped|expected failures|unexpected successes)=")
+                print(f"HELPER_LOCAL_TEST {slug}: {match.group(1)} tests passed")
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
