@@ -13,11 +13,11 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          ref: 00bb836807fc6d9931081d5f34c57e606f7dbc92
+          ref: c92963878650437fac033f691588098a7b6d1257
           persist-credentials: false
       - run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = "00bb836807fc6d9931081d5f34c57e606f7dbc92"
+          test "$(git rev-parse HEAD)" = "c92963878650437fac033f691588098a7b6d1257"
           test "$(git rev-parse HEAD:skills/authored/technology-change-intelligence)" = "b24fb72bc816012a86235d1579f236c480e7c799"
           python3 -B - <<'PY'
           import hashlib,json,re,subprocess
