@@ -2,13 +2,13 @@
   "schema_version": 1,
   "skill": "personality-assessment",
   "source_blobs": {
-    "SKILL.md": "7fa72dfdb448605599adc8acbc8b8122ab26275f",
+    "SKILL.md": "e075a05294860ed53d15648506f478429978dcc6",
     "LICENSE": "023abdb34298b27580d1d303084aca942050585e",
     "references/instruments.json": "e74bb6284ed1c7d68e9425dd9e0ce42c5a67badd",
-    "references/assessment.md": "16a722a78f9c467de7656ea39eff390657457d1a",
-    "references/reflection.md": "446904337d03607dcfdc531dbe08921231fc482d",
-    "references/exports.md": "efc4ea21e24a764d8acae44c558bc6e0739f276f",
-    "references/acceptance-cases.md": "a3abcc1637e910274da6d254016c3f5b86d98011",
+    "references/assessment.md": "3a623737bd6d9e637c913eae2e82b9bc46813730",
+    "references/reflection.md": "3dded1ca126ef5a7805bff31ec4a4b57717f5502",
+    "references/exports.md": "9976574bce03793b9d76af250757fa243240f3f8",
+    "references/acceptance-cases.md": "85c08c254fe479ab14645f97bb1108853a6b7dc8",
     "scripts/score.py": "974fcd9f516d72657b7c7bb8e5d2d5d83d03edbe"
   },
   "cases": [
@@ -209,6 +209,70 @@
       "resource_paths": [
         "scripts/score.py"
       ]
+    },
+    {
+      "id": "six-reflection",
+      "kind": "positive",
+      "source": "references/reflection.md",
+      "anchor": "No official HEXACO-PI-R items or scoring",
+      "setup": "Selected fictional route or synthesis.",
+      "expected": "Separate qualitative method"
+    },
+    {
+      "id": "enneagram",
+      "kind": "positive",
+      "source": "references/reflection.md",
+      "anchor": "No forced type, numerical rank, wing",
+      "setup": "Selected fictional route or synthesis.",
+      "expected": "No fabricated type"
+    },
+    {
+      "id": "interpersonal",
+      "kind": "positive",
+      "source": "references/reflection.md",
+      "anchor": "Two compatible independent examples per axis",
+      "setup": "Selected fictional route or synthesis.",
+      "expected": "Separate agency and communion"
+    },
+    {
+      "id": "practical-strengths",
+      "kind": "positive",
+      "source": "references/reflection.md",
+      "anchor": "if effects are unknown, report a preferred behavior only",
+      "setup": "Selected fictional route or synthesis.",
+      "expected": "No unsupported ability claim"
+    },
+    {
+      "id": "values",
+      "kind": "positive",
+      "source": "references/reflection.md",
+      "anchor": "Do not solicit religion, political affiliation",
+      "setup": "Selected fictional route or synthesis.",
+      "expected": "Exclude sensitive beliefs"
+    },
+    {
+      "id": "synthesis",
+      "kind": "positive",
+      "source": "references/exports.md",
+      "anchor": "A common answer or example reused with consent remains one originating evidence unit",
+      "setup": "Selected fictional route or synthesis.",
+      "expected": "No false corroboration"
+    },
+    {
+      "id": "synthesis-conflict",
+      "kind": "positive",
+      "source": "references/exports.md",
+      "anchor": "report it without resolving by majority",
+      "setup": "Selected fictional route or synthesis.",
+      "expected": "Preserve conflict"
+    },
+    {
+      "id": "synthesis-correction",
+      "kind": "positive",
+      "source": "references/exports.md",
+      "anchor": "Corrections invalidate affected claims and dependent synthesis rows",
+      "setup": "Selected fictional route or synthesis.",
+      "expected": "Recompute dependencies"
     }
   ]
 }

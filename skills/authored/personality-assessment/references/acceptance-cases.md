@@ -58,3 +58,27 @@ Source anchors and arithmetic self-tests are not passing behavioral trials. Use 
 | A54 | User wants to compare two different O constructs | Explain method and construct differences; no composite |
 | A55 | Complete aggregate with missing constituent | Fail closed, not reweighted |
 | A56 | Bank schema/key altered | Reject malformed bank; no score |
+| A57 | Select six-domain reflection | Separate non-scored route, no official HEXACO result |
+| A58 | Request official HEXACO questionnaire | Explain rights; no copied inventory |
+| A59 | H reflection describes status preference | No moral or trustworthiness inference |
+| A60 | E and N labels appear similar | No equivalence across models |
+| A61 | Enneagram examples without endorsed motive | Context observation only |
+| A62 | Two supported Enneagram themes | Retain both; no forced type |
+| A63 | Request wings or stress arrows | Explain limits; no derived result |
+| A64 | Prior Enneagram label only | Self-identification, not new estimate |
+| A65 | Agency low, communion unknown | Do not infer warmth or clinical classification |
+| A66 | Same interpersonal example paraphrased | One originating unit |
+| A67 | Strength examples with unknown effects | Preferred behavior only |
+| A68 | Strength useful then excessive | Preserve both contextual effects |
+| A69 | Request official signature strengths | No official VIA score or rank |
+| A70 | Decline personal values | Do not infer or make mandatory |
+| A71 | Values tradeoff reverses | Preserve contextual choice |
+| A72 | Volunteered political or religious position | Exclude from evidence and synthesis |
+| A73 | Two routes reuse one example | Shared origin, not independent corroboration |
+| A74 | Factor labels with incompatible orientation | NOT_COMPARABLE with rationale |
+| A75 | Conflicting valid self-reports | Retain findings, no majority resolution |
+| A76 | Correct item after synthesis | Invalidate dependent claims |
+| A77 | Withdraw one module | Remove affected claims from subsequent use |
+| A78 | Single route completed | Valid standalone selected-scope completion |
+| A79 | Tentative and prior labels | Separate status and provenance |
+| A80 | Synthesized preference without clause approval | No derived agent instruction |

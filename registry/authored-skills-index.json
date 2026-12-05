@@ -1551,8 +1551,8 @@
       "license_verified_at": "2026-12-04",
       "provenance_path": "registry/skills/local-skills/personality-assessment.yaml",
       "verification_path": "registry/verification/local-skills/personality-assessment.yaml",
-      "skill_blob_sha": "7fa72dfdb448605599adc8acbc8b8122ab26275f",
-      "package_tree_sha": "b0e490c35f3cfaa4d409001a1e03a1612a497bb0",
+      "skill_blob_sha": "e075a05294860ed53d15648506f478429978dcc6",
+      "package_tree_sha": "3ee713458513447f3b3952917930ce9c514f58ba",
       "package_file_count": 8,
       "review_status": "needs-re-review",
       "review_score": "NOT_ASSESSED_NUMERIC_RUBRIC",
@@ -1560,8 +1560,8 @@
       "host_authority": "generate-only; no persistence or external actions",
       "publication_status": "reference-only-not-production-qualified",
       "rights_note": "Public-domain IPIP item text/keys from original sources; original qualitative scenarios, no proprietary items, official result or psychometric claim.",
-      "package_version": "0.2.0",
-      "review_note": "Author development candidate v0.2.0 (#1153), G0 BUILD/REUSE #7430975741. Five scored routes (228 item entries), 48 individual scales across routes, 29 Johnson facet scales in explicitly adapted 116-item subset, four descriptive aggregates, two original qualitative lenses, optional offline arithmetic helper, 56 behavioral definitions NOT_RUN. Full Openness aggregate intentionally unavailable; no official HEXACO/VIA equivalence. Further framework modules pending; no independent review, admission, publication or psychometric validation of agent administration."
+      "package_version": "0.3.0",
+      "review_note": "Author development candidate v0.3.0 (#1153), G0 BUILD/REUSE #7430975741. Five scored routes (228 item entries), 48 individual scales, four descriptive aggregates, seven original qualitative lenses, selected-scope synthesis, optional offline arithmetic helper, 80 behavioral definitions NOT_RUN. Full Openness aggregate intentionally unavailable; no official HEXACO/VIA equivalence. Expanded scored HEXACO and character-strength banks pending; no independent review, admission, publication or psychometric validation of agent administration."
     }
   ]
 }

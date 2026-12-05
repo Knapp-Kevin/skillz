@@ -1163,8 +1163,8 @@
       "skill_name": "personality-assessment",
       "local_path": "skills/authored/personality-assessment/SKILL.md",
       "fingerprint_algorithm": "git-blob-sha1",
-      "content_blob_sha": "7fa72dfdb448605599adc8acbc8b8122ab26275f",
-      "complete_package_tree_sha": "b0e490c35f3cfaa4d409001a1e03a1612a497bb0",
+      "content_blob_sha": "e075a05294860ed53d15648506f478429978dcc6",
+      "complete_package_tree_sha": "3ee713458513447f3b3952917930ce9c514f58ba",
       "verification_status": "unverified",
       "validation_status": "not-run",
       "rubric_score": "NOT_ASSESSED_NUMERIC_RUBRIC",
@@ -1189,7 +1189,7 @@
           "high"
         ]
       },
-      "notes": "Author development candidate v0.2.0 (#1153), G0 BUILD/REUSE #7430975741. Five scored routes (228 item entries), 48 individual scales across routes, 29 Johnson facet scales in explicitly adapted 116-item subset, four descriptive aggregates, two original qualitative lenses, optional offline arithmetic helper, 56 behavioral definitions NOT_RUN. Full Openness aggregate intentionally unavailable; no official HEXACO/VIA equivalence. Further framework modules pending; no independent review, admission, publication or psychometric validation of agent administration."
+      "notes": "Author development candidate v0.3.0 (#1153), G0 BUILD/REUSE #7430975741. Five scored routes (228 item entries), 48 individual scales, four descriptive aggregates, seven original qualitative lenses, selected-scope synthesis, optional offline arithmetic helper, 80 behavioral definitions NOT_RUN. Full Openness aggregate intentionally unavailable; no official HEXACO/VIA equivalence. Expanded scored HEXACO and character-strength banks pending; no independent review, admission, publication or psychometric validation of agent administration."
     }
   ],
   "retired_legacy_records": [
