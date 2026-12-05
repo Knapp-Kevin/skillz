@@ -203,7 +203,7 @@ CLAUDE_DISCOVERY = {
         "Validate fresh-user onboarding against published instructions and a meaningful first outcome. Distinguish desk review, author tests, clean-host and novice evidence from green CI.",
     ),
     "healthcare-contract-forensics": (
-        "6d8303ac175a5ca5bc76b895a22870f17a2a5872",
+        "fe31f881a376be3282933c168411293f6d5e9f34",
         "Audit authorized employer healthcare, PBM and benefits contracts for fees, rebates, opaque compensation, billing and audit restrictions. Not clinical advice or personal plan selection.",
     ),
     "mcp-tool-surface-auditor": (

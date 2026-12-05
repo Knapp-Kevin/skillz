@@ -32,7 +32,7 @@ Use `HCF-001`, `HCF-002` etc. Priority is a triage judgment (**high/medium/low**
 | Workpaper | Governing clause | Data rows | Included/excluded count | Formula | Expected | Observed | Variance | Limitations |
 |---|---|---|---|---|---:|---:|---:|---|
 
-Do not include this section as if measured when no authorized data exists; state `NOT PERFORMED` with exact missing items.
+Separate workpapers by period, eligible population, currency, controlling interval and payment category. Include complete/partial coverage, contractual trigger date and rounding basis; unknown values are not zero. No aggregate of overlapping or noncomparable observations; no implied settlement or recovery. Do not include this section as if measured when no authorized data exists; state `NOT PERFORMED` with exact missing items.
 
 ## Decision and requests
 1. **Highest-value document/data requests:** Ask for precise schedules, settlement reports, adjustment memos, audit access, definitions, and version/effective-date confirmations.

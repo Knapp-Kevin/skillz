@@ -41,7 +41,7 @@ This example is **entirely fictional**. The supplied [worked report](examples/fi
 
 ## Trust, privacy and status
 
-- **Version:** 1.1.1. **License:** [MIT](LICENSE), for original first-party content.
+- **Version:** 1.1.2. **License:** [MIT](LICENSE), for original first-party content.
 - **Status:** statically reviewed; **external agent-host behavior and improvement over a one-line prompt have not been validated**. This is reference-only and **not production-qualified** for confidential healthcare documents.
 - **Data:** Do not put identifiable member claims, confidential contract material or PHI into an unapproved host. The skill is read-only by default and does not send files or contact vendors.
 - **Decision boundary:** A suspicious-looking financial arrangement may be expressly permitted by its signed contract. Observed differences are not necessarily breaches, recoverable overpayments or savings. Significant decisions require qualified legal/plan review.

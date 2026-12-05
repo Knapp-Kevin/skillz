@@ -24,8 +24,8 @@
       "license_verified_at": "2026-11-22",
       "provenance_path": "registry/skills/local-skills/healthcare-contract-forensics.yaml",
       "verification_path": "registry/verification/local-skills/healthcare-contract-forensics.yaml",
-      "skill_blob_sha": "6d8303ac175a5ca5bc76b895a22870f17a2a5872",
-      "package_tree_sha": "1b21d3497b0048dd964bbb13b98402618eb534eb",
+      "skill_blob_sha": "fe31f881a376be3282933c168411293f6d5e9f34",
+      "package_tree_sha": "eb6797a110c29e9ad8d616e03d96e45faf2ffde8",
       "package_file_count": 11,
       "review_status": "needs-re-review",
       "review_score": "NOT_ASSESSED_UPDATED_SOURCE",
@@ -34,14 +34,14 @@
       "publication_status": "reference-only-not-production-qualified",
       "rights_note": "Independent MIT-authored package with public README, exact-quote clause scrutiny cards and fictional fixtures; no third-party skill text or real PHI copied. Source comparisons at docs/reviews/2026-11-06-issue714-package-candidate-comparison.md.",
       "source_pr": "https://github.com/Knapp-Kevin/skillz/pull/715",
-      "package_version": "1.1.1",
+      "package_version": "1.1.2",
       "capability_paths": [
         "law/contracts",
         "business/risk",
         "finance/reporting"
       ],
       "capability_mapping_ref": "registry/discovery/authored-capability-routing-20261108.json",
-      "review_note": "Current package includes OPTIONAL sanitized agent-observed GitHub issue route and multi-turn task continuation with explicit authority; source fingerprint updated without publishing an arbitrary version bump. Source-only contract QA pending. Previous exact-source reviews/host tests refer to the former blob a3c525960ab83e02076c68a079b0f5c63fb83317 and remain historical, not current-content validation. GitHub posting account is not anonymous. Current source update: domain-specific security and correctness boundaries, categorical feedback, private preference routing, bounded recursive improvement and new synthetic adversarial scenarios. Prior receipts historical; actual host behavior NOT_RUN. Version unchanged.",
+      "review_note": "v1.1.2 candidate #1158: clause-specific temporal applicability, partial population and rounding gates, nonadditive financial observations, documentary vs settlement evidence, answer-key isolation, narrow routing, preference allowlist and feedback. Nine additional designed counterexamples; actual host behavior NOT_RUN. No runtime, no professional determination. Exact independent review pending.",
       "previous_reviewed_skill_blob_sha": "a3c525960ab83e02076c68a079b0f5c63fb83317",
       "previous_reviewed_package_tree_sha": "fef0fde52dab900f00a49620c42f9120b59da918"
     },

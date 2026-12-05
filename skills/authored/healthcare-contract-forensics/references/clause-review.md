@@ -5,7 +5,7 @@ Use as a **question library**, not an assertion that any provision is unlawful o
 ## Source precedence and definitions
 - Identify parties and affiliates; business model; sponsor/plan versus administrator obligations; relevant policy/renewal/termination windows.
 - Capture master agreement, statements of work, pharmacy schedules, guarantee/settlement exhibits, data use and confidentiality terms, amendments, supersession, and incorporation by reference.
-- Build a **precedence graph** using only stated order-of-precedence clauses and effective dates; where unclear record ambiguity.
+- Build a **precedence graph** using only stated order-of-precedence clauses and effective dates; where unclear record ambiguity. Resolve conflicts per clause, entity, plan, product, event date and effective interval, not by newest document globally. A later draft, unsigned exhibit or prospective amendment is not controlling merely because it is newer. If authority, incorporation or execution is uncertain, distinguish candidate readings and HOLD affected calculations.
 - Extract exactly defined `rebate`, `discount`, `fee`, `administrative payment`, `aggregate guarantee`, `brand`, `generic`, `specialty`, `biosimilar`, `ingredient cost`, `dispensing fee`, `net cost`, `spread`, and `affiliate` where present. No definition is inferred from everyday English.
 
 ## Compensation and incentives
@@ -33,7 +33,7 @@ Use as a **question library**, not an assertion that any provision is unlawful o
 Before making a legal claim, retrieve the current primary source and confirm: (a) effective and applicability date, (b) named entity and plan type, (c) geographic and contractual scope, and (d) amended/stayed status. The following are **navigation starting points**, not permanent factual authorities:
 
 - U.S. Department of Labor, PBM fee-disclosure final rule and fact sheet: https://www.dol.gov/agencies/ebsa/about-ebsa/our-activities/resource-center/fact-sheets/pharmacy-benefit-manager-fee-disclosure-final-rule
-- Official Federal Register 91 FR 69092 (Nov. 2, 2026): https://www.govinfo.gov/app/details/FR-2026-11-02/2026-22306 . As checked 2026-11-06, rule effective 2027-01-04 and applies to plan years beginning on/after 2027-07-01 for relevant covered arrangements; **do not apply retroactively or to all plans**.
+- Official Federal Register 91 FR 69092 (Nov. 2, 2026): https://www.govinfo.gov/app/details/FR-2026-11-02/2026-22306 . . Treat this as a historical navigation lead, not proof of present rule status, dates or scope; retrieve current authoritative text and check applicability and intervening changes. **Do not apply retroactively or to all plans**.
 - HHS HIPAA de-identification guidance: https://www.hhs.gov/hipaa/for-professionals/special-topics/de-identification/index.html . Verify role and method, do not label a file de-identified simply because names were removed.
 - CMS Transparency in Coverage rules: https://www.cms.gov/newsroom/fact-sheets/transparency-coverage-final-rules-cms-9882-f . Verify applicable plan, file availability, effective date and methodology before using rates as benchmarks.
 

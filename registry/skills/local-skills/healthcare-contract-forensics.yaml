@@ -1,8 +1,8 @@
-current_change_note: "Domain security and bounded recursive refinement; exact-head qualification pending; no version bump."
+current_change_note: "v1.1.2 bounded contract and evidence hardening #1158; exact qualification pending"
 schema_version: 1
 skill_name: healthcare-contract-forensics
 display_name: "Healthcare Contract Forensics"
-skill_version: 1.1.1
+skill_version: 1.1.2
 source_id: local-skills
 source_repository: https://github.com/Knapp-Kevin/skillz
 source_path: skills/authored/healthcare-contract-forensics/SKILL.md
@@ -27,5 +27,5 @@ rationale: "First-party independent creation for issue #714, following cross-dom
 # 2026-11-22 exact current package: MIT LICENSE bundled in standalone skill directory.
 # Offline redistribution no longer depends on a parent repository license file.
 # Negative-case scenarios included; model-host behavior remains NOT_RUN.
-content_blob_sha: 6d8303ac175a5ca5bc76b895a22870f17a2a5872
-complete_package_tree_sha: 1b21d3497b0048dd964bbb13b98402618eb534eb
+content_blob_sha: fe31f881a376be3282933c168411293f6d5e9f34
+complete_package_tree_sha: eb6797a110c29e9ad8d616e03d96e45faf2ffde8

@@ -10,6 +10,16 @@
 4. Use decimal/currency-safe math when available. Never use LLM mental arithmetic for high-stakes totals. If no reliable calculation capability exists, show an unexecuted formula and mark **NOT CALCULATED**.
 5. Reconcile rounding by the **contractual rule** if present, otherwise disclose the rounding assumption without treating pennies as confirmed discrepancies.
 
+## Applicability and monetary evidence gates
+
+For each affected calculation, identify the exact clause and signed/effective version, the contractual trigger date (service, adjudication, settlement, invoice or other stated basis), interval and counterparty. A later signed amendment may change only one fee, one product or one subperiod; do not let it silently replace unrelated terms. Where an interval crosses a rate or scope change, partition the eligible rows and calculate each cohort with its own formula. A month-only date cannot resolve a mid-month change. If eligibility, precedence or trigger date remains ambiguous, block that cohort's amount and the affected aggregate; unaffected separately evidenced cohorts may be reported with coverage. A supplied zero is distinct from missing or unreadable evidence.
+
+Reconcile the invoice period and fee population to the claims extract, including completeness, excluded rows, reversals, known credits, taxes, currency and rate units. Do not treat an incomplete sample as an exhaustive denominator. Report a sample arithmetic observation only as a sample; no full-invoice variance unless scope is established. Record exact decimal input scale, intermediate rounding and contractual rule; if differing plausible rounding rules change the conclusion, label the result unresolved rather than declaring a discrepancy.
+
+Track each monetary observation by source row/ledger line, measurement interval, formula, direction, payment category and evidence state. Amounts from distinct categories or periods are not additive by default. A total requires an explicitly justified disjoint eligible population, common currency/basis and period, and independent support for each included value. Even then an arithmetic total is not recovery. Report the observed invoice difference, permitted pricing difference and excluded manufacturer fees separately; do not add them into a loss, exposure or savings total.
+
+A ledger's reported credit is documentary evidence of a reported credit, not proof of bank settlement. An apparent zero difference establishes only the supplied arithmetic, not fulfilled obligations, timely payment, complete manufacturer compensation or no risk. If the contractual settlement window has not closed, do not label the amount overdue. A missing line is not zero.
+
 ## Basic formulas and distinctions
 
 **Fixed administrative fee example:**

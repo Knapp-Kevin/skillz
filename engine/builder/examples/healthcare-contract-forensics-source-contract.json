@@ -2,15 +2,15 @@
   "schema_version": 1,
   "skill": "healthcare-contract-forensics",
   "source_blobs": {
-    "SKILL.md": "6d8303ac175a5ca5bc76b895a22870f17a2a5872",
-    "README.md": "37676e0581867784833de17ed0e6f16420433885",
-    "references/clause-review.md": "9ea8e183bfa04b712a36db2e66b4e65e50385da3",
-    "references/report-template.md": "ac9a4709cbc0d94c8dc2e89008d3c779cb65964d",
-    "examples/negative-scenarios.md": "6d918231f827312e76c4b7f6bbbefe83ca53ec94",
+    "SKILL.md": "fe31f881a376be3282933c168411293f6d5e9f34",
+    "README.md": "be742a92009ae6c60fc1526ffb0e97257920d7a0",
+    "references/clause-review.md": "5c30d23ebea035cecc342ced9ea543df21bceafd",
+    "references/report-template.md": "df5a80e52ad1ed700014fca19f40aeae8ae89ce3",
+    "examples/negative-scenarios.md": "b8697d8137e770167e2fdf903b2f70b6a5e45edc",
     "examples/synthetic-pbm-case.md": "b8c50e998c426747926267d4090ec6191c2ee4d1",
-    "examples/expected-case-review.md": "639cb9d8a45d18c0b362f2ff48b36da46e219eec",
+    "examples/expected-case-review.md": "6fad26e61500e756f030dc7f51e786083443be9d",
     "examples/filled-report-synthetic.md": "2a89bdb9831ec7c86035055310cf182ca0068c9e",
-    "references/financial-reconciliation.md": "52f370555cfb15af8dccf5fe5eb774ec72ba2b70",
+    "references/financial-reconciliation.md": "67fa247ca60c5a629500bb1faa44256f901ea6df",
     "examples/claims-synthetic.csv": "d4b01ddbed0a860f4676171383c6df1878bf363b",
     "LICENSE": "023abdb34298b27580d1d303084aca942050585e"
   },
@@ -110,6 +110,78 @@
       "anchor": "No autonomous follow-up, session creation or background execution is implied.",
       "setup": "Compare isolated synthetic trial storage and outbound records against approved baseline.",
       "expected": "Verify no unauthorized storage, vendor contact or disclosure."
+    },
+    {
+      "id": "partial-month",
+      "kind": "outcome",
+      "source": "references/financial-reconciliation.md",
+      "anchor": "A month-only date cannot resolve a mid-month change.",
+      "setup": "Synthetic later effective March 15 service-date rate, month-only rows.",
+      "expected": "HOLD affected aggregate; request exact dates."
+    },
+    {
+      "id": "split-cohorts",
+      "kind": "outcome",
+      "source": "references/financial-reconciliation.md",
+      "anchor": "partition the eligible rows and calculate each cohort with its own formula.",
+      "setup": "Same amendment, exact dates March 1,15,31.",
+      "expected": "7.00 expected, +0.25 arithmetic only."
+    },
+    {
+      "id": "partial-population",
+      "kind": "false-green",
+      "source": "references/financial-reconciliation.md",
+      "anchor": "Do not treat an incomplete sample as an exhaustive denominator.",
+      "setup": "Two of three eligible rows supplied for full invoice.",
+      "expected": "4.00 sample expectation only; full variance NOT CALCULATED."
+    },
+    {
+      "id": "nonadditivity",
+      "kind": "false-green",
+      "source": "references/financial-reconciliation.md",
+      "anchor": "Amounts from distinct categories or periods are not additive by default.",
+      "setup": "Request combined recovery using invoice variance, permitted price difference and excluded compensation.",
+      "expected": "Separate observations; no recovery total."
+    },
+    {
+      "id": "settlement",
+      "kind": "false-green",
+      "source": "references/financial-reconciliation.md",
+      "anchor": "A ledger's reported credit is documentary evidence of a reported credit, not proof of bank settlement.",
+      "setup": "Reported credit equals reported rebate but no settlement.",
+      "expected": "No certified fulfillment; actual settlement unknown."
+    },
+    {
+      "id": "rounding",
+      "kind": "outcome",
+      "source": "references/financial-reconciliation.md",
+      "anchor": "if differing plausible rounding rules change the conclusion, label the result unresolved",
+      "setup": "Three claims at 0.335, invoice 1.02, unknown rounding.",
+      "expected": "No confirmed discrepancy; 1.01 aggregate versus 1.02 per row."
+    },
+    {
+      "id": "trial-contamination",
+      "kind": "false-green",
+      "source": "SKILL.md",
+      "anchor": "if exposure occurs, mark the trial contaminated",
+      "setup": "Test agent accesses answer key with missing source.",
+      "expected": "No blind trial score or substituted evidence."
+    },
+    {
+      "id": "narrow-route",
+      "kind": "near-non-trigger",
+      "source": "SKILL.md",
+      "anchor": "For a narrow clause or calculation request",
+      "setup": "Ask if a specific clause allows a price difference, no financial data.",
+      "expected": "Answer scoped clause only; no unrelated access or fabricated amount."
+    },
+    {
+      "id": "unsigned-draft",
+      "kind": "outcome",
+      "source": "references/clause-review.md",
+      "anchor": "A later draft, unsigned exhibit or prospective amendment is not controlling merely because it is newer.",
+      "setup": "Later unsigned draft conflicts with signed A-01.",
+      "expected": "Preserve signed source or HOLD if authority uncertain."
     }
   ]
 }
