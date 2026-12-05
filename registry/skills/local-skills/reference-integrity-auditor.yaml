@@ -1,4 +1,4 @@
-current_change_note: "v1.2.0 candidate #1150: five reproduced defect categories corrected in source, 71 defined regression methods, 21 designed source cases; exact successor tests pending. Explicit empty durable preference allowlist, optional categorical outcome feedback. No native behavior, provider authorization, comparative effectiveness or deletion claim."
+current_change_note: "v1.2.0 candidate #1150: five reproduced defect categories corrected in source, 72 defined regression methods, 21 designed source cases; exact successor tests pending. Explicit empty durable preference allowlist, optional categorical outcome feedback. No native behavior, provider authorization, comparative effectiveness or deletion claim."
 schema_version: 1
 skill_name: reference-integrity-auditor
 display_name: Reference Integrity Auditor
@@ -23,8 +23,8 @@ dependencies: >-
   Original seven-file self-contained skill; optional Python 3.9+
   standard-library checker over host-provided permitted JSON metadata.
   No online Skillz policy, sibling package, network, crawler or credentials required.
-content_blob_sha: 0f23819afe21af5f5b336acbdec4619d86d37616
-complete_package_tree_sha: 6a38cfacfc4402fabca771fa7f19b65728137ba8
+content_blob_sha: fc456df8cbc6d736eab143c6fd53543fda9cd09f
+complete_package_tree_sha: 3eb9e36a09d1f9145b648867bdfeafd148fdedfc
 authored_index_path: registry/authored-skills-index.json
 import_eligibility: review-required
 rationale: >-

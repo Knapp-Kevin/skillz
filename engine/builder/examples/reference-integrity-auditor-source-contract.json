@@ -2,13 +2,13 @@
   "schema_version": 1,
   "skill": "reference-integrity-auditor",
   "source_blobs": {
-    "SKILL.md": "0f23819afe21af5f5b336acbdec4619d86d37616",
+    "SKILL.md": "fc456df8cbc6d736eab143c6fd53543fda9cd09f",
     "examples/reference-cases.md": "0b04802818549db8b5928bab377758e7f0d50ced",
     "scripts/audit_graph.py": "120ace2beafcab6789529ba32e1c84229a941626",
-    "references/reference-edge-contract.md": "dd673fbd2bf62a92970fbc6decd1d475f9468fb3",
+    "references/reference-edge-contract.md": "620b150e5750d2dc458ef62073d7f4734ac0c580",
     "examples/skillz-public-links-pinned.json": "a689852d1dde1d26b1e75cb159c2fe675653df57",
     "LICENSE": "3ef83cc9480c9ac96b0e17d79ba6cf5f5beda1f0",
-    "tests/test_audit_graph.py": "fbfdad88db38d485dae8c4b21cc3322cf068eb5f"
+    "tests/test_audit_graph.py": "7c901c52d3794f9859cb63c013a7739cfa97a875"
   },
   "cases": [
     {

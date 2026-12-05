@@ -113,13 +113,13 @@ and \`lookup\`:
   explicit booleans, representing host-collected attestations.
   \`absence_proven\` is meaningful only with ABSENT; likewise
   \`redirect_verified\` only with REDIRECT.
-- \`source_current\` and \`target_current\`: true, false or null
-  (not assessed). An ABSENT target uses
+- \`source_current\` and \`target_current\`: explicit true, false or null
+  (not assessed); omission is invalid. An ABSENT target uses
   \`target_current: null\`; absence requires valid source-revision
   binding, authorized complete lookup and an affirmative provider
   absence receipt at that revision.
 - \`anchor\`: VALID, MISSING, NOT_CHECKED or NOT_APPLICABLE.
-  A heading's purportedly valid/missing anchor must be
+  Any purportedly valid/missing anchor must be
   checked against the actual renderer or it remains UNRESOLVED.
 
 Each \`changes[]\`: \`id\`, \`node\` (known approved node ID),

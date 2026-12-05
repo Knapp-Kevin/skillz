@@ -334,5 +334,23 @@ class ReferenceGraphTests(unittest.TestCase):
                 d=row(**{field:None})
                 self.assertEqual(self.finding(d)["status"],"UNRESOLVED")
 
+    def test_five_targeted_mutations_detected(self):
+        import types
+        source=Path(mod.__file__).read_text(encoding="utf-8")
+        mutations=[["descriptor","require(stat.S_ISREG(info.st_mode), \"regular input descriptor required\")","pass","test_substituted_nonregular_descriptor_rejected"],["transitive","possible_transitive = sorted(k for k, v in potential_distance.items() if v > 1 and k not in seen)","possible_transitive = []","test_mixed_uncertain_transitive_impact"],["stale","if status == \"VERIFIED_CURRENT\":","if status in {\"VERIFIED_CURRENT\", \"STALE_VERSION\", \"MOVED_OR_REDIRECT\"}:","test_stale_unproven_edge_not_established_impact"],["anchor","if lk[\"anchor\"] == \"VALID\" and not lk[\"anchor_renderer_verified\"]:","if lk[\"anchor\"] == \"VALID\" and edge[\"kind\"] == \"HEADING_ANCHOR\" and not lk[\"anchor_renderer_verified\"]:","test_explicit_valid_anchor_requires_renderer_for_every_kind"],["nullable","require(field in lookup and (lookup[field] is None or type(lookup[field]) is bool), f\"edges[{i}].{field}: explicit bool or null required\")","require(lookup.get(field) is None or type(lookup[field]) is bool, f\"edges[{i}].{field}: bool or null\")\n            if field not in lookup: lookup[field] = None","test_nullable_revision_fields_must_be_explicit"]]
+        for name,anchor,replacement,method in mutations:
+            with self.subTest(mutation=name):
+                self.assertEqual(source.count(anchor),1)
+                mutant=types.ModuleType("reference_mutant")
+                mutant.__file__=mod.__file__
+                exec(compile(source.replace(anchor,replacement,1),mutant.__file__,"exec"),mutant.__dict__)
+                result=unittest.TestResult()
+                with patch.dict(globals(),{"mod":mutant}):
+                    ReferenceGraphTests(method).run(result)
+                self.assertEqual(result.testsRun,1)
+                self.assertFalse(result.errors,result.errors)
+                self.assertGreaterEqual(len(result.failures),1)
+                print("TARGETED_MUTATION_DETECTED",name,flush=True)
+
 
 if __name__=='__main__':unittest.main()
