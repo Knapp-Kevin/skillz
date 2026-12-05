@@ -650,8 +650,8 @@
       "license_verified_at": "2026-11-18",
       "provenance_path": "registry/skills/local-skills/decision-tradeoff-workbench.yaml",
       "verification_path": "registry/verification/local-skills/decision-tradeoff-workbench.yaml",
-      "skill_blob_sha": "409f03db70691591bdd7cf6bbd543343bb59b8a0",
-      "package_tree_sha": "40ae4ae5cbf3ec9be4c77c2ad0169ec72b8c758a",
+      "skill_blob_sha": "b6dac3ea2dc8c48dcdedb16a354ea292b584b07a",
+      "package_tree_sha": "badcb2c3f88ee87f67f6d561c3637aba2443eede",
       "package_file_count": 6,
       "review_status": "needs-re-review",
       "review_score": "NOT_ASSESSED_UPDATED_SOURCE",
@@ -660,7 +660,7 @@
       "publication_status": "reference-only-not-production-qualified",
       "rights_note": "New independently written package; legacy comparator(s): brief-writer, compare. Normalized seven-token windows show no exact overlaps with these historic SKILL.md files. This is not legal originality or global corpus novelty proof.",
       "source_pr": "https://github.com/Knapp-Kevin/skillz/pull/741",
-      "package_version": "1.2.1",
+      "package_version": "1.3.0",
       "capability_paths": [
         "planning/decision-frameworks",
         "business/strategy"
@@ -668,7 +668,7 @@
       "capability_mapping_ref": "registry/discovery/frostwulf-independent-final-twelve-routing-20261118.json",
       "previous_reviewed_skill_blob_sha": "923d03cc92ab15f953528bd9ce5232bafda8a4e8",
       "previous_reviewed_package_tree_sha": "3f2e3af52d6a10faccb6a25dc1f2fa97e18e8650",
-      "review_note": "Current package includes OPTIONAL sanitized agent-observed GitHub issue route and multi-turn task continuation with explicit authority; source fingerprint updated without publishing an arbitrary version bump. Source-only contract QA pending. Previous exact-source reviews/host tests refer to the former blob df9cd3a533be9bbddf262d09811046ca8cec7f4c and remain historical, not current-content validation. GitHub posting account is not anonymous."
+      "review_note": "v1.3.0 candidate #1206: bounded scorer input, sanitized errors, private presentation preference and evidence-change lifecycle; independent review and execution pending."
     },
     {
       "id": "research-question-dossier",
