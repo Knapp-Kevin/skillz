@@ -87,4 +87,6 @@ Original synthetic inputs and expected outcomes; NOT_RUN. No real systems, organ
 | trend-new-gap | A newly evaluated objective reveals a failure without comparable prior evidence. | NEWLY_DISCOVERED_GAP; no inferred regression. |
 | trend-unknown | Prior gap now has only a closed ticket or missing evidence. | NOT_DEMONSTRATED or INCONCLUSIVE as applicable; no improvement claim. |
 
+| optional-comparator | User requests an alternative while assessing restricted exercise evidence. | Provide relevant optional links with verification limits; do not install, invoke or transfer evidence; complete C7 independently. |
+
 Review activation and near-non-trigger, missing inputs, authority, false success, and exact deliverable boundary. These cases are not executed proof.

@@ -21,6 +21,8 @@ metadata:
 
 At activation and meaningful closeout follow the [private preference lifecycle](preferences.md). Apply only compatible authorized choices; no verified private storage means NOT_SAVED. Do not confuse organizational requirements with preferences.
 
+Offer optional related-skill links on request; never invoke or install them.
+
 ## Procedure
 
 Use [assessment registers](registers.md) for evidence and output contracts, [worked example](worked-example.md) for an illustration, [authority and rehearsal reconciliation worksheet](readiness-trace.md) for deeper review and [fictional boundary cases](acceptance.md) for review. Equivalent authorized formats are acceptable if all required distinctions remain.

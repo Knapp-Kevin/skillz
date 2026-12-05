@@ -7,3 +7,19 @@ Closest prior comparator akaitigo/pdf-to-agent-skill@197f740e7bd2ce0947a160df814
 USE_EXISTING appropriate for program design, active coordination or operational playbooks; COMPOSE can consume separately authorized inputs but no dependency necessary; provisional CREATE_ORIGINAL for narrowly defined approved scenario/criterion and existing authority/coordination evidence adjudication. HOLD if independent challenge establishes redundancy. Retain residual discovery limits.
 
 Six additional source-rule repairs: delegation issuer authority, concurrent mandatory duties, effective handoff continuity, clock uncertainty, proposition-specific conflict and frozen scope exclusion. All 56 prior portable cases preserved; 62 planned cases, native behavior NOT_RUN. No executable oracle, manual worksheet only.
+
+## Comparative capability reconciliation — 2026-12-04
+
+Pinned publisher entrypoints inspected: ruskicoder/system-prompts@fbe9d1e3c91d765fa976540ab8f0d91fcaa5bff2 (SOC and ransomware tabletop skills); Arcanum-Sec/TableTop_Skill@80562a43df7eb5c5e956ebe3b853c06570bee018 (TabletopExercise/SKILL.md); mrwadams/attackgen@f97f580c26a38fdcf31eb433ce4cf8da117c845f (skills/attackgen-tabletop/SKILL.md). First two distribution entries declare upstream mukul975/Anthropic-Cybersecurity-Skills@54a798831d2266a3ca61ce68a7acb80b81160d57; count as two capabilities from one declared upstream family, not independent corroboration. Direct upstream readback, complete supporting-package inspection, rights verification, publisher-manifest residual search and inaccessible leads remain open.
+
+| Relevant comparator strength | C7 original implementation and challenge | Disposition |
+| --- | --- | --- |
+| Participant decision evaluation (SOC/ransomware) | Separate authority, criterion fit, timing and communication; preserve assistance and role-specific observations; decision-quality case | Covered in source, behavior untested |
+| Executive and technical deliverables (Arcanum/SOC) | Shared canonical findings and audience-consistency case; minimized authorized detail | Covered in source; PDF/HTML generation not required for portable evidence report |
+| Scenario-linked objectives and provenance (AttackGen) | Frozen objective/evidence trace, condition-bound receipt reuse and supplied provenance metadata; objective-trace and receipt-reuse cases | Covered in source; scenario generation outside assessment authority |
+| Strengths, findings and follow-up (SOC/ransomware) | Current readiness disposition, observed strengths, owner-directed revalidation; closed ticket insufficient | Covered in source, behavior untested |
+| Comparison across exercises (ransomware) | Comparable longitudinal evidence, improvement/regression/stability/noncomparability/new gaps; six portable trend cases and two normative anchors | Original enhancement; comparative superiority not demonstrated |
+| Exercise design, facilitation, inject delivery, technical execution | Separate authorized task; optional references as discovery aids, not dependencies | Outside C7 assessment authority; retain as potential separate portfolio opportunities |
+| User choice and alternative resources (owner direction) | Four pinned entries in registers.md, explicit verification limits, optional-comparator case | Implemented as discovery references, not install recommendations |
+
+Current package candidate tree 82888130a50eb88ed9c443aba9e28716175c1e8c; 78 portable / 42 source-bound planned cases (overlap not additive). No native behavior, comparative performance, independent rights clearance, merge or publication claimed. C7 original-development disposition remains provisional. Do not claim parity or superiority solely from source coverage.
