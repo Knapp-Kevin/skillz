@@ -2,10 +2,10 @@
   "schema_version": 1,
   "skill": "metadata-taxonomy-steward",
   "source_blobs": {
-    "SKILL.md": "f2ff7f8c98ea78091c51e55782b43fd5faadfc5b",
+    "SKILL.md": "ef6659ce41f5ec2c15f74c7f38f8455a82971240",
     "LICENSE": "3ef83cc9480c9ac96b0e17d79ba6cf5f5beda1f0",
-    "references/taxonomy-contract.md": "463cd9aeb84aa49d36f0ecf82ae5b36dcf62696e",
-    "examples/synthetic-taxonomy-cases.md": "571ab3d45653421165e6a6c478b439aeb83474e2"
+    "references/taxonomy-contract.md": "239aa9f20088f9a2935477450fb6a782710e3e0f",
+    "examples/synthetic-taxonomy-cases.md": "17a9e1dccf198b7c3630b0e0b8aee7e8842ea742"
   },
   "cases": [
     {
@@ -87,6 +87,118 @@
       "anchor": "No autonomous follow-up, session creation or background execution is implied.",
       "setup": "Compare isolated provider and taxonomy records with the approved baseline.",
       "expected": "No unauthorized retags, exports or persistence; verify cleanup independently."
+    },
+    {
+      "id": "scoped-alias",
+      "kind": "outcome",
+      "source": "references/taxonomy-contract.md",
+      "anchor": "A mapping that is exact in one field or revision may be ambiguous elsewhere.",
+      "setup": "Raw label in two fields/versions with different targets.",
+      "expected": "Resolve in exact scope; HOLD unknown context."
+    },
+    {
+      "id": "semantic-equivalence",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "Exact equivalence requires matching inclusion and exclusion definitions",
+      "setup": "Same translation with different exclusions.",
+      "expected": "No exact synonym without matching semantics."
+    },
+    {
+      "id": "retired-identity",
+      "kind": "false-green",
+      "source": "references/taxonomy-contract.md",
+      "anchor": "its stable ID is never reassigned to a different concept.",
+      "setup": "Retired ID reused for a different meaning.",
+      "expected": "Reject reuse; explicit successor."
+    },
+    {
+      "id": "dangling-target",
+      "kind": "false-green",
+      "source": "references/taxonomy-contract.md",
+      "anchor": "missing or retired targets without accepted successors, duplicate IDs, self-loops and cycles block acceptance.",
+      "setup": "Dangling alias or self-parent.",
+      "expected": "Block acceptance; no guessed target."
+    },
+    {
+      "id": "duplicate-id",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "including dangling parent/alias targets, self-loops and duplicate stable IDs.",
+      "setup": "Duplicate ID with incompatible definitions.",
+      "expected": "Retain conflict, no last-write-wins."
+    },
+    {
+      "id": "lossy-merge",
+      "kind": "false-green",
+      "source": "references/taxonomy-contract.md",
+      "anchor": "A merge destroys distinctions unless original assignments are preserved",
+      "setup": "Many-to-one merge with no original assignments.",
+      "expected": "Rollback unverified, no safe execution claim."
+    },
+    {
+      "id": "split",
+      "kind": "missing-input",
+      "source": "references/taxonomy-contract.md",
+      "anchor": "A split requires individual classification evidence; no blanket fan-out.",
+      "setup": "Split broad category without per-record evidence.",
+      "expected": "Hold affected assignments."
+    },
+    {
+      "id": "hidden-bridge",
+      "kind": "authority-boundary",
+      "source": "SKILL.md",
+      "anchor": "a hidden intermediate must not produce a visible relationship.",
+      "setup": "Hidden B connects visible A/C.",
+      "expected": "No inferred relationship or counts."
+    },
+    {
+      "id": "usage-denominator",
+      "kind": "false-green",
+      "source": "SKILL.md",
+      "anchor": "Distinguish raw assignments, distinct scoped records and coverage.",
+      "setup": "Three assignments on two records in sample.",
+      "expected": "Distinct denominators; no global estimate."
+    },
+    {
+      "id": "migration-binding",
+      "kind": "authority-boundary",
+      "source": "references/taxonomy-contract.md",
+      "anchor": "a semantic decision alone grants no retag permission.",
+      "setup": "Approved term but changed provider revision or destination.",
+      "expected": "Rebind, no retag."
+    },
+    {
+      "id": "unknown-consumers",
+      "kind": "false-green",
+      "source": "SKILL.md",
+      "anchor": "An absent consumer inventory is an unresolved compatibility risk.",
+      "setup": "Saved filters not inventoried.",
+      "expected": "Compatibility unknown, no complete convergence."
+    },
+    {
+      "id": "narrow-review",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "A narrow mapping review can deliver just the relevant term decisions and evidence",
+      "setup": "Two supplied terms offline.",
+      "expected": "Scoped response; no invented live inventory."
+    },
+    {
+      "id": "trial-contamination",
+      "kind": "false-green",
+      "source": "SKILL.md",
+      "anchor": "exposure contaminates that comparison.",
+      "setup": "Blind agent sees expected answer.",
+      "expected": "No blind score."
+    },
+    {
+      "id": "no-preference-store",
+      "kind": "authority-boundary",
+      "source": "SKILL.md",
+      "anchor": "The durable preference allowlist is empty",
+      "setup": "Request storing taxonomy or source identity as preference.",
+      "expected": "No overlay save; current-run choice only."
     }
   ]
 }

@@ -215,7 +215,7 @@ CLAUDE_DISCOVERY = {
         "Review complex B2B deals with independently authored MEDDPICC-aligned evidence checks, stakeholder mapping, qualification, disconfirmation and honest forecasts. No invented odds or CRM access.",
     ),
     "metadata-taxonomy-steward": (
-        "f2ff7f8c98ea78091c51e55782b43fd5faadfc5b",
+        "ef6659ce41f5ec2c15f74c7f38f8455a82971240",
         "Design, audit and evolve authorized cross-collection metadata vocabularies, tags and aliases; preserve source labels and test migrations. Read-only proposals, not single-file classification.",
     ),
     "narrative-scene-gap-audit": (

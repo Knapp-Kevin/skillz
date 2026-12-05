@@ -66,3 +66,15 @@ Synthetic example; no provider record has actually been read:
 `MIGRATION_NOT_AUTHORIZED`, `REVISION_CHANGED`.
 
 Explicitly keep unresolved terms and blocked sources in the output.
+
+## Scope, identity and resolution gates
+
+A canonical term belongs to a taxonomy namespace and version; its stable ID is never reassigned to a different concept. Keep accepted versions and retired IDs distinct from proposed successors. A display-only rename may retain its ID when definitions and applicability are unchanged. Material semantic change, merge or split needs explicit owner-approved successor mapping, effective version and affected consumers. Record inclusion/exclusion definitions and policy owner; exact synonymy requires semantic evidence in applicable context. Normalization is a collision screen, not semantic proof.
+
+A source alias is scoped by provider/tenant or bound source namespace, vocabulary revision, field/category, language and contextual applicability, with the raw original and native identity retained. A mapping that is exact in one field or revision may be ambiguous elsewhere. If multiple eligible targets remain, mark HOLD. Resolve aliases to one accepted, eligible terminal term in the applicable graph; missing or retired targets without accepted successors, duplicate IDs, self-loops and cycles block acceptance. Validate alias and parent graphs separately and report partial coverage. Unknown definitions, hidden nodes and missing segments cannot support global validity.
+
+## Impact and authority receipts
+
+Keep the viewer-visible graph and all derived counts independent of hidden nodes, mappings and evidence. Filter before resolution, grouping, search/facets and counts; never expose hidden intermediates or identifying coverage errors. Distinguish observed terms, assignments and unique scoped objects. A sample or bounded query is not a full inventory. Record unknown usage and dependent consumers as unknown, not zero.
+
+For each proposed migration retain before/after vocabulary identities, exact mapping, source principal/root and intended audience, affected scoped object IDs and revisions, operation and destination, expected effects, preconditions, protected assignments, rollback evidence and coverage. Approval binds these values; a semantic decision alone grants no retag permission. A merge destroys distinctions unless original assignments are preserved in an authorized recoverable mapping. A split requires individual classification evidence; no blanket fan-out. Test reversibility against the exact mapping and preserved originals, and report unresolved consumer dependencies. Do not promise rollback or successful writes from a plan. Actual migration, persistent crosswalk storage and rollback are outside this read-only procedure.
