@@ -408,8 +408,8 @@
       "license_verified_at": "2026-11-18",
       "provenance_path": "registry/skills/local-skills/decision-record-steward.yaml",
       "verification_path": "registry/verification/local-skills/decision-record-steward.yaml",
-      "skill_blob_sha": "86ff46e0c01c52069f6e9dccedab7b653e9ab443",
-      "package_tree_sha": "9fd62e515fb11a9645f71a94f798586a0c669f52",
+      "skill_blob_sha": "31ae073c8abbb49d65935c21f8c7892586f301df",
+      "package_tree_sha": "2aaf60e4eb04280b1c90932469367b1b301ceb7f",
       "package_file_count": 6,
       "review_status": "needs-re-review",
       "review_score": "NOT_ASSESSED_UPDATED_SOURCE",
@@ -418,7 +418,7 @@
       "publication_status": "reference-only-not-production-qualified",
       "rights_note": "Independently drafted text and original synthetic examples. Legacy comparator: skills/decision-log/SKILL.md; its underlying authorship and rights are not proven. Seven-word overlap absent in compared source pairs, not a copyright determination.",
       "source_pr": "https://github.com/Knapp-Kevin/skillz/pull/747",
-      "package_version": "1.1.0",
+      "package_version": "1.1.1",
       "capability_paths": [
         "planning/decision-frameworks",
         "business/governance"
@@ -426,7 +426,7 @@
       "capability_mapping_ref": "registry/discovery/frostwulf-independent-four-capability-routing-20261118.json",
       "previous_reviewed_skill_blob_sha": "ef0ae9791df3cbf69b0f9445807240188a17f130",
       "previous_reviewed_package_tree_sha": "992a7db63ea585fc939802dfac1f3cd76abe98a3",
-      "review_note": "Current package includes OPTIONAL sanitized agent-observed GitHub issue route and multi-turn task continuation with explicit authority; source fingerprint updated without publishing an arbitrary version bump. Source-only contract QA pending. Previous exact-source reviews/host tests refer to the former blob d9005c5c1b3fbed122a52d106104dbee02b5a165 and remain historical, not current-content validation. GitHub posting account is not anonymous. 2026-12-01 #1033 bounded adaptation reconciliation: existing choices and executable behavior retained; common lifecycle plus outcome feedback; exact prior review evidence remains historical. Native behavior NOT_RUN.",
+      "review_note": "v1.1.1 candidate #1184: scoped decision authority, immutable identity, effective supersession, graph closure, exact conditional append approval, retry reconciliation, prior history preservation, date and event bounds, viewer filtering. Fourteen additional fictional scenarios, fifteen source cases. Existing presentation-only preference lifecycle unchanged, version-bound schema/example updated. Optional mutating authority remains limited to approved append/create; native NOT_RUN; independent review pending.",
       "default_authority": "read-only",
       "authority_note": "Optional approved append/create of decision record; never automatic, verified readback required."
     },

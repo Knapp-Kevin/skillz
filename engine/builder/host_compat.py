@@ -171,7 +171,7 @@ CLAUDE_DISCOVERY = {
         "Adjudicate contested factual claims with falsifiable subclaims, independently identified sources, contradictions and explicit confidence. Not for publishing corrections.",
     ),
     "decision-record-steward": (
-        "86ff46e0c01c52069f6e9dccedab7b653e9ab443",
+        "31ae073c8abbb49d65935c21f8c7892586f301df",
         "Capture or reconcile decision records with owner authority, sourced rationale, supersession and revisit rules. Never silently create policy.",
     ),
     "decision-tradeoff-workbench": (

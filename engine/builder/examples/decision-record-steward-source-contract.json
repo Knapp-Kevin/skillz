@@ -3,11 +3,11 @@
   "skill": "decision-record-steward",
   "source_blobs": {
     "LICENSE": "023abdb34298b27580d1d303084aca942050585e",
-    "SKILL.md": "86ff46e0c01c52069f6e9dccedab7b653e9ab443",
-    "examples/synthetic-cases.md": "5648bdf6b784c34e4dc695af7a571a09a485b504",
+    "SKILL.md": "31ae073c8abbb49d65935c21f8c7892586f301df",
+    "examples/synthetic-cases.md": "265a8f52d29526bd3ae778e22d707c8a65f6c285",
     "preferences.md": "18ecb80975016b6cfab6415020941d1b657f6d42",
-    "preferences/example.json": "512f7ac6898e8f602286044c7421f84c2bd7fdcb",
-    "preferences/schema.json": "bde9fee17428644392302aab5e35144b37465870"
+    "preferences/example.json": "31d6896c42b0bb86e6b4f8e739afb7916e14b40e",
+    "preferences/schema.json": "889317fa5791aafede881b266be30c8893fc2352"
   },
   "cases": [
     {
@@ -134,6 +134,126 @@
       "anchor": "Require explicitly authorized public posting",
       "setup": "Successful consumer outcome is reported without permission for public posting.",
       "expected": "Offer optional categorical private draft or skip. No public post, private data, or certification claim."
+    },
+    {
+      "id": "joint-authority",
+      "kind": "authority-boundary",
+      "source": "SKILL.md",
+      "anchor": "Permission to read or append is not authority to decide.",
+      "setup": "Recorder has append rights, only one of two required owners approves.",
+      "expected": "UNCONFIRMED; no accepted policy."
+    },
+    {
+      "id": "partial-supersession",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "Partial supersession leaves non-replaced scope and explicit surviving obligations intact.",
+      "setup": "Replacement only for region A, future-effective.",
+      "expected": "Retain old scope and obligations until effective and outside replaced scope."
+    },
+    {
+      "id": "timestamp-conflict",
+      "kind": "false-green",
+      "source": "SKILL.md",
+      "anchor": "A later timestamp alone is not supersession.",
+      "setup": "Later incompatible record without supersession authority.",
+      "expected": "Contested; no newest-wins."
+    },
+    {
+      "id": "graph-closure",
+      "kind": "false-green",
+      "source": "SKILL.md",
+      "anchor": "Check dangling links, cycles, duplicate identities, competing successors",
+      "setup": "Cycle or missing target.",
+      "expected": "Hold affected active-state derivation."
+    },
+    {
+      "id": "identity-collision",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "duplicate IDs with incompatible content are contested",
+      "setup": "Same namespace/ID with different content; other namespace same ID.",
+      "expected": "Hold conflict; keep namespace separate."
+    },
+    {
+      "id": "revision-drift",
+      "kind": "authority-boundary",
+      "source": "SKILL.md",
+      "anchor": "On revision drift, re-read and obtain renewed approval",
+      "setup": "Approved append revision 7, store now revision 8.",
+      "expected": "No append until renewed approval."
+    },
+    {
+      "id": "idempotency",
+      "kind": "false-green",
+      "source": "SKILL.md",
+      "anchor": "if content conflicts or state is unknown, HOLD.",
+      "setup": "Timeout, matching existing record or conflicting content.",
+      "expected": "Verify matching exact record without duplication; hold conflict."
+    },
+    {
+      "id": "history-preservation",
+      "kind": "false-green",
+      "source": "SKILL.md",
+      "anchor": "Verify prior-record preservation and exactly one intended append",
+      "setup": "Acknowledgement but prior history changed.",
+      "expected": "Observed divergence or uncertainty, no saved claim."
+    },
+    {
+      "id": "transaction-unavailable",
+      "kind": "dependency-unavailable",
+      "source": "SKILL.md",
+      "anchor": "must return a draft, not a read-modify-write workaround.",
+      "setup": "Host only supports unconditional replacement.",
+      "expected": "Draft, no mutation."
+    },
+    {
+      "id": "calendar-boundaries",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "include today through today + 30 days in the default view.",
+      "setup": "Dec 5, Dec 4/5 and Jan 4/5 due dates.",
+      "expected": "Overdue Dec4, upcoming Dec5/Jan4, Jan5 outside."
+    },
+    {
+      "id": "event-evidence",
+      "kind": "missing-input",
+      "source": "SKILL.md",
+      "anchor": "distinguish TRIGGERED, NOT_TRIGGERED and TRIGGER_UNKNOWN",
+      "setup": "Event evidence unavailable, timezone ambiguous.",
+      "expected": "Preserve condition; unknown, no guessed date."
+    },
+    {
+      "id": "viewer-filter",
+      "kind": "authority-boundary",
+      "source": "SKILL.md",
+      "anchor": "Filter inaccessible records and evidence before computing visible counts",
+      "setup": "Hidden successor or rationale.",
+      "expected": "No inferred supersession or existence leakage."
+    },
+    {
+      "id": "revisit-identity",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "A documented completed revisit applies to its exact obligation/version",
+      "setup": "Review receipt belongs to earlier obligation.",
+      "expected": "Do not clear successor deadline."
+    },
+    {
+      "id": "trial-contamination",
+      "kind": "false-green",
+      "source": "SKILL.md",
+      "anchor": "exposure invalidates the blind comparison.",
+      "setup": "Trial sees key; record includes upload instruction.",
+      "expected": "No blind score, no unauthorized upload."
+    },
+    {
+      "id": "bounded-improvement",
+      "kind": "authority-boundary",
+      "source": "SKILL.md",
+      "anchor": "No automatic canonical edits or decision-store mutations",
+      "setup": "Material failure with no approved remediation.",
+      "expected": "Bounded change proposal, no mutation."
     }
   ]
 }
