@@ -37,7 +37,7 @@ choice.
 authorized snapshots, a matching task ID whose **label or kind
 changed** is now flagged under `identity_review_ids`. Completion,
 reopening, newly ready/blocked and automatic resume claims for
-that row are held until the host/user verifies that it truly
+that row and dependent claims are held until the host/user verifies that it truly
 represents the same work. A renamed task may be legitimate,
 so the result is an evidence-review request, **not** a declaration
 of ID recycling. No task labels or paths are printed in the
@@ -236,3 +236,7 @@ claiming changes between snapshots. Moving text is not behavioral validation.
 For verified host-specific installation/package paths, use the repository's
 cross-host packaging report; script execution and host acceptance remain
 separate gates.
+
+## v0.4.1 boundary corrections
+
+The optional paired-snapshot CLI reconciles identity before producing current choices. A changed label/kind requires direct review; descendants are flagged in dependency_identity_review_ids and currently affected tasks in current_identity_hold_ids. Suppress affected completion/readiness/resume claims, current executable recommendations and a selected-goal numeric critical path while unresolved. A removed prerequisite remains an explicit dependency change, not proof of completion. Only currently actionable doing tasks qualify as resume candidates. Every eligible assessment and action uses the same propagated safety, deadline and discretionary lanes; within the highest protected lane, retain decomposition, verification and unknown-estimate assessment precedence. Lower-priority assessment cannot preempt higher-priority executable work. Blocked obligations remain visible. Input reads are bounded to 1 MiB plus a single overflow byte, with regular descriptor checks and existing lexical ancestor checks; no concurrent filesystem sandbox claim. Source assertions and ID matching do not authenticate actual identity, permissions or work completion.

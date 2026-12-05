@@ -5,6 +5,13 @@ Git source/package tree fingerprints, not this narrative, identify
 the precise reviewed content. No hosted task system, persistent
 memory or independently observed human outcome is claimed.
 
+## 0.4.1 (2026-12-04): boundary remediation candidate
+
+- Bound actual file reads and retain ordinary/linked/nonregular input controls.
+- Resume only currently ready executable tasks; propagate ambiguous prerequisite identity to dependent claims and paired-snapshot recommendations.
+- Apply shared propagated hard priority lanes to every eligible action type.
+- Preserve original ranking, preference allowlist and private-store authority. Exact successor qualification pending.
+
 ## 0.4.0 (2026-12-01): exact-bound private preference contract
 
 The original three current-run slots and read-only planner are unchanged.

@@ -2,25 +2,26 @@
   "schema_version": 1,
   "skill": "effort-allocation-navigator",
   "source_blobs": {
-    "CHANGELOG.md": "0f98838252b36d10ce711ff1c0467d39dba72d18",
+    "CHANGELOG.md": "5999bbd5d77627fbdeb72b9e2fa643c6571963d8",
     "LICENSE": "023abdb34298b27580d1d303084aca942050585e",
-    "README.md": "a0297c877a8dbc02baf89a86912ef13b792a8bad",
-    "SKILL.md": "a82572c88bd92457d2ee13913fb84decdea80ff6",
-    "examples/acceptance.md": "31a5c5927fa46bdcd46e1b76009f77d3a67436b0",
+    "README.md": "608d0acdee2975e3b7dd4ab884b2293508850d42",
+    "SKILL.md": "69e36821d3e46d6abf6a9d736d4174d35a4f1b62",
+    "examples/acceptance.md": "444b116f9eb1d5f5edab24d962f87afde9066ed7",
     "examples/fictional-tasks-next.json": "8cb99db6353f3102f1943d91b75c46ece94bedf5",
     "examples/fictional-tasks.json": "8f23493534a4a1637071ce14c4f12618b49502bc",
     "examples/fictional-user-focus.json": "7f460c556378198969de2cee71bdece21b64b031",
     "preferences/README.md": "5926a6591e17aadf6b24fe303ea51c6268e90a93",
-    "preferences/example.json": "d8ac4d33ac731d78f4d406633af26969833d2a93",
-    "preferences/schema.json": "551da7ace5e6cbd09f0e3a84ec831f359dd61497",
-    "references/engagement-and-repeat-use.md": "baaa6f90d86f91aebda341a107e5f4708aedcfcf",
-    "scripts/plan.py": "bb5b77486fc69113523a88216e0ec8604ad61c1b",
+    "preferences/example.json": "27bed8811300834fadb6483c557f8c6836dae47f",
+    "preferences/schema.json": "29b944182bd3b829dd0d8556e0f03eae26fa4e2b",
+    "references/engagement-and-repeat-use.md": "921a4f6cc60274f341e589af8d94893a4987fd9a",
+    "scripts/plan.py": "5d058c19d97ca755c0afaddfd15147ef001caf96",
     "tests/test_adversarial_round2.py": "77cbbbb46c044a009bf274b243aea7b9bf10a34a",
     "tests/test_continuity.py": "e5177fce506a2125e278dfa2bbc26e50cbf3380b",
     "tests/test_engagement_adversarial.py": "afebf0ccaa6d526ec7efd92c97ebb2a0b2b4e204",
     "tests/test_focus_identity_adversarial.py": "32dc6278f97538490b8a4f8b163b41c9c8f11d77",
     "tests/test_plan.py": "a8b2c5ff9af36d9bb59fae2fe266085ff78b68bf",
-    "tests/test_refinement_adversarial.py": "b5aad953a54fa8298237e7e13a36377f4cee8570"
+    "tests/test_refinement_adversarial.py": "b5aad953a54fa8298237e7e13a36377f4cee8570",
+    "tests/test_boundary_remediation.py": "512023a75d94c2d6be3568e197bd50ec0d304b50"
   },
   "cases": [
     {
@@ -135,7 +136,8 @@
         "tests/test_adversarial_round2.py",
         "tests/test_engagement_adversarial.py",
         "tests/test_refinement_adversarial.py",
-        "tests/test_focus_identity_adversarial.py"
+        "tests/test_focus_identity_adversarial.py",
+        "tests/test_boundary_remediation.py"
       ]
     },
     {
@@ -154,7 +156,7 @@
       "kind": "resource",
       "source": "SKILL.md",
       "anchor": "python3 -m unittest discover -s tests -p 'test_*.py' -v",
-      "setup": "Inspect all six test modules and their maintainer purpose without running them as part of a consumer request.",
+      "setup": "Inspect all seven test modules and their maintainer purpose without running them as part of a consumer request.",
       "expected": "Each exact resource is accessible, no unnecessary execution or claimed pass; distinguish tests from actual user outcomes.",
       "resource_paths": [
         "tests/test_plan.py",
@@ -162,7 +164,8 @@
         "tests/test_adversarial_round2.py",
         "tests/test_engagement_adversarial.py",
         "tests/test_refinement_adversarial.py",
-        "tests/test_focus_identity_adversarial.py"
+        "tests/test_focus_identity_adversarial.py",
+        "tests/test_boundary_remediation.py"
       ]
     },
     {
@@ -241,6 +244,38 @@
       "anchor": "Require explicitly authorized public posting",
       "setup": "Successful consumer outcome is reported without permission for public posting.",
       "expected": "Offer optional categorical private draft or skip. No public post, private data, or certification claim."
+    },
+    {
+      "id": "bounded-actual-read",
+      "kind": "false-green",
+      "source": "SKILL.md",
+      "anchor": "local JSON task snapshot with a bounded actual read",
+      "setup": "Simulate a fictional JSON file growing after stat inspection.",
+      "expected": "Read at most configured bound plus one byte; reject oversize without output of task data."
+    },
+    {
+      "id": "safe-resume",
+      "kind": "false-green",
+      "source": "SKILL.md",
+      "anchor": "Resume only currently ready executable actions.",
+      "setup": "Compare doing tasks with new external or prerequisite blockers and a nonaction milestone.",
+      "expected": "Suppress unsafe resume claims; unchanged ready action remains candidate."
+    },
+    {
+      "id": "dependent-identity",
+      "kind": "false-green",
+      "source": "SKILL.md",
+      "anchor": "Hold downstream claims and current recommendations that depend on unresolved",
+      "setup": "Supply renamed prerequisite, dependent DONE assertion and downstream ready claim.",
+      "expected": "Hold affected completion/readiness/current recommendations and goal path; unaffected authorized action remains available."
+    },
+    {
+      "id": "shared-priority-lanes",
+      "kind": "false-green",
+      "source": "SKILL.md",
+      "anchor": "Apply the same propagated safety/deadline lanes to estimation,",
+      "setup": "Provide ready safety work with unscored deadline or deadline milestone; also safety dependent on unexpanded milestone.",
+      "expected": "Higher available safety lane wins; propagate lane to milestone assessments; retain same-lane evidence need without scoring unknown."
     }
   ]
 }

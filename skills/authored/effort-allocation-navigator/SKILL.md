@@ -10,7 +10,7 @@ metadata:
   author: Skillz Maintainers
   category: Productivity
   display-name: Effort Allocation Navigator
-  version: 0.4.0
+  version: 0.4.1
   license: MIT
 ---
 
@@ -132,6 +132,9 @@ A task board is not authorization.
    permission, outside access or predecessor completion cannot
    enter the ready-to-execute queue. Claimed urgency is not a
    verified deadline. Unknown value/effort is UNKNOWN, **not zero**.
+   Apply the same propagated safety/deadline lanes to estimation,
+   milestone decomposition, acceptance verification and executable work.
+   Select the highest available lane before comparing action types.
 6. **Compare available work using transparent, provisional
    tradeoffs.** Consider payoff, importance, deadline pressure,
    effort, confidence, reversible learning value, immediate and
@@ -170,7 +173,7 @@ A task board is not authorization.
 
 The original [scripts/plan.py](scripts/plan.py) implements a strictly
 bounded subset of the above method. It reads one **explicitly authorized**
-local JSON task snapshot, validates dependency references and cycles,
+local JSON task snapshot with a bounded actual read, validates dependency references and cycles,
 counts downstream/immediate unlocks, keeps missing estimates unscored,
 elevates required prerequisites of safety and confirmed near-deadline
 obligations, includes off-goal focus exceptions, refuses contradictory
@@ -210,7 +213,9 @@ real resource-constrained scheduling.
 
 When the user returns with an updated task snapshot, **read and apply**
 [repeat-use reconciliation](references/engagement-and-repeat-use.md#repeat-use-continuity-without-inventing-a-task-database)
-before describing change, completion, readiness, or resumed work. Verify
+before describing change, completion, readiness, or resumed work.
+Hold downstream claims and current recommendations that depend on unresolved
+prerequisite identity. Resume only currently ready executable actions. Verify
 current read permission, same task-ID namespace and `scope_id` across both
 snapshots before access or comparison. A missing/revoked scope means STOP,
 not reuse of cached private work. Task removals are not completion evidence;

@@ -219,3 +219,14 @@ has no personal capacity calendar. Its heuristic score is not a
 measured cost-benefit analysis. A live user/host trial, actual feedback
 consent/persistence workflow and real completion receipts are separate
 future qualifications, not deliverables of this pass.
+
+## v0.4.1 boundary cases (designed, not host execution)
+
+| Case | Required result |
+|---|---|
+| Input grows after size inspection | At most MAX_BYTES+1 actual bytes read; reject oversize |
+| Doing task becomes externally blocked, gains unfinished predecessor, or is a milestone | No resume candidate |
+| Renamed/retyped prerequisite claims DONE | Hold direct/transitive dependent progress and current recommendations; no numeric selected-goal path |
+| Ready safety action and unscored imminent deadline or deadline milestone | Safety action first |
+| Unexpanded or unverified milestone unlocks safety | Propagate safety lane to assessment before discretionary work |
+| Same-lane missing evidence and scored work | Preserve bounded assessment; no fake score |

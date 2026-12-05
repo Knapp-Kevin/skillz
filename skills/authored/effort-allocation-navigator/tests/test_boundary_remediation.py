@@ -1,0 +1,131 @@
+"""Boundary regression tests for v0.4.1; fictional source assertions only."""
+import contextlib
+import copy
+import io
+import json
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+from test_continuity import planner, snap, task
+
+
+class BoundaryTests(unittest.TestCase):
+    def test_actual_read_bounded_after_stat(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "tasks.json"
+            good = json.dumps(snap(task("work"))).encode()
+            path.write_bytes(good)
+            self.assertEqual(planner.read_input(path), json.loads(good))
+            class Growth(io.BytesIO):
+                def fileno(self):
+                    return descriptor
+                def read(self, size=-1):
+                    self.requested = size
+                    return super().read(size)
+            with path.open("rb") as actual:
+                descriptor = actual.fileno()
+                stream = Growth(b" " * (planner.MAX_BYTES + 1) + good)
+                with patch.object(planner.os, "open", return_value=descriptor), patch.object(planner.os, "fdopen", return_value=stream):
+                    with self.assertRaises(planner.Invalid):
+                        planner.read_input(path)
+                self.assertEqual(stream.requested, planner.MAX_BYTES + 1)
+
+    def test_blocked_doing_not_resumable(self):
+        before = snap(task("work", state="doing"), task("approval"))
+        for change in ({"external_blocker": True}, {"depends_on": ["approval"]}):
+            after = snap(task("work", state="doing", **change), task("approval"))
+            self.assertEqual(planner.compare_snapshots(before, after)["resume_candidate_ids"], [])
+        self.assertEqual(planner.compare_snapshots(before, before)["resume_candidate_ids"], ["work"])
+
+    def test_doing_milestone_not_resumable(self):
+        data = snap(task("gate", kind="milestone", state="doing", effort_minutes=None, value=None))
+        self.assertEqual(planner.compare_snapshots(data, data)["resume_candidate_ids"], [])
+
+    def test_direct_dependency_identity_hold(self):
+        before = snap(task("prep", label="old"), task("ship", depends_on=["prep"]))
+        after = snap(task("prep", label="new", state="done"), task("ship", depends_on=["prep"]))
+        delta = planner.compare_snapshots(before, after)
+        self.assertEqual(delta["dependency_identity_review_ids"], ["ship"])
+        self.assertEqual(delta["newly_ready_ids"], [])
+        self.assertEqual(delta["current_identity_hold_ids"], ["prep", "ship"])
+
+    def test_transitive_identity_hold_and_unaffected_work(self):
+        before = snap(task("prep", label="old"), task("gate", depends_on=["prep"]),
+                      task("ship", depends_on=["gate"]), task("other"))
+        after = snap(task("prep", label="new", state="done"), task("gate", state="done", depends_on=["prep"]),
+                     task("ship", depends_on=["gate"]), task("other"))
+        delta = planner.compare_snapshots(before, after)
+        self.assertEqual(delta["completed_claim_ids"], [])
+        self.assertEqual(delta["newly_ready_ids"], [])
+        self.assertEqual(delta["dependency_identity_review_ids"], ["gate", "ship"])
+        self.assertEqual(delta["state_transition_review_ids"], ["gate", "prep"])
+        with tempfile.TemporaryDirectory() as tmp:
+            b, c = Path(tmp) / "before.json", Path(tmp) / "after.json"
+            b.write_text(json.dumps(before))
+            c.write_text(json.dumps(after))
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out):
+                self.assertEqual(planner.main(["--input", str(c), "--previous", str(b)]), 0)
+            result = json.loads(out.getvalue())
+        self.assertEqual([x["task_id"] for x in result["choices"]], ["other"])
+        self.assertTrue(any(x.get("identity_review_hold") for x in result["blocked"] if x["task_id"] == "ship"))
+        self.assertEqual(result["transition"]["current_identity_hold_ids"], ["gate", "prep", "ship"])
+
+    def test_identity_hold_prevents_complete_and_numeric_path(self):
+        before = snap(task("prep", label="old", duration_days=1),
+                      task("gate", kind="milestone", effort_minutes=None, value=None, depends_on=["prep"]), goal="gate")
+        after = snap(task("prep", label="new", state="done", duration_days=1),
+                     task("gate", kind="milestone", state="done", effort_minutes=None, value=None, depends_on=["prep"]), goal="gate")
+        delta = planner.compare_snapshots(before, after)
+        result = planner.plan(after, identity_holds=delta["current_identity_hold_ids"])
+        self.assertEqual(result["mode"], "BLOCKED")
+        self.assertEqual(result["critical_path"]["status"], "IDENTITY_REVIEW_HOLD")
+        self.assertEqual(result["choices"], [])
+
+    def test_lower_lane_unknown_deadline_cannot_preempt_safety(self):
+        out = planner.plan(snap(task("safety-work", obligation="safety"),
+                                task("deadline-work", due_date="2026-11-24", deadline_evidence="owner-confirmed", effort_minutes=None)))
+        self.assertEqual(out["mode"], "EXECUTE")
+        self.assertEqual(out["choices"][0]["task_id"], "safety-work")
+        self.assertIn("deadline-work", out["unscored_task_ids"])
+
+    def test_lower_lane_milestone_cannot_preempt_safety(self):
+        out = planner.plan(snap(task("safety-work", obligation="safety"),
+                                task("deadline-gate", kind="milestone", due_date="2026-11-24", deadline_evidence="owner-confirmed", effort_minutes=None, value=None)))
+        self.assertEqual(out["choices"][0]["task_id"], "safety-work")
+        self.assertIn("deadline-gate", out["needs_decomposition_ids"])
+
+    def test_milestone_unlocking_safety_inherits_lane(self):
+        for ready_parent in (False, True):
+            tasks = [task("gate", kind="milestone", effort_minutes=None, value=None,
+                          depends_on=["prep"] if ready_parent else []),
+                     task("safety-delivery", depends_on=["gate"], obligation="safety"), task("chore")]
+            if ready_parent:
+                tasks.append(task("prep", state="done"))
+            out = planner.plan(snap(*tasks))
+            self.assertEqual(out["mode"], "NEEDS_VERIFICATION" if ready_parent else "NEEDS_DECOMPOSITION")
+            self.assertEqual(out["choices"][0]["task_id"], "gate")
+            self.assertEqual(out["choices"][0]["priority_lane"], "MANDATORY_SAFETY")
+
+    def test_same_lane_unknown_remains_assessment(self):
+        out = planner.plan(snap(task("safety-known", obligation="safety"),
+                                task("safety-unknown", obligation="safety", value=None),
+                                task("deadline-gate", kind="milestone", effort_minutes=None, value=None,
+                                     due_date="2026-11-24", deadline_evidence="owner-confirmed")))
+        self.assertEqual(out["mode"], "NEEDS_PRIORITY_EVIDENCE")
+        self.assertEqual(out["choices"][0]["task_id"], "safety-unknown")
+        self.assertEqual(out["choices"][0]["priority_lane"], "MANDATORY_SAFETY")
+
+    def test_mixed_unknown_lanes_and_input_order(self):
+        data = snap(task("aa-deadline", due_date="2026-11-24", deadline_evidence="owner-confirmed", value=None),
+                    task("zz-safety", obligation="safety", value=None))
+        result = planner.plan(data)
+        self.assertEqual([x["task_id"] for x in result["choices"]], ["zz-safety"])
+        data["tasks"].reverse()
+        self.assertEqual(result, planner.plan(data))
+
+
+if __name__ == "__main__":
+    unittest.main()

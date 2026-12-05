@@ -135,6 +135,8 @@ it must not discover private histories merely because the skill ran.
    resume candidate. A legitimate rename is possible and should
    be confirmed with **one** minimal user/host clarification,
    not automatically treated as a deleted or completed task.
+   Propagate unresolved prerequisite identity through direct and transitive
+   dependents before accepting progress, readiness, resume or current choices.
    Suppress private labels, old notes and source paths from the
    optional helper's ID-only output; a caller-declared scope ID
    does not authenticate actual source continuity.
@@ -175,7 +177,9 @@ and reports `identity_review_ids` and
 `state_transition_review_ids` for same-ID records whose
 label or type changed. Those rows cannot produce confident
 completion, reopening, newly ready/blocked or resume claims until
-their identity is confirmed. Task label edits are not proof that
+their identity is confirmed. The paired CLI also blocks current affected
+choices and selected-goal duration claims. Resume candidates must be
+currently ready executable actions. Task label edits are not proof that
 an ID was reused. The helper shows only the ID for review; the
 authorized host/user must compare the actual source privately.
 It does not emit task labels, private source paths or account

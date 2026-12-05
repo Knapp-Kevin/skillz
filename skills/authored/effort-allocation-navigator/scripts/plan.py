@@ -9,6 +9,7 @@ import argparse
 import datetime as dt
 import json
 import math
+import os
 import pathlib
 import re
 import stat
@@ -202,7 +203,7 @@ def critical_path(tasks, goal, scope):
     }
 
 
-def _plan_raw(document):
+def _plan_raw(document, identity_holds=()):
     tasks, today, goal, capacity, choice_count, pace = validate(document)
     goal_scope = ancestors(tasks, goal) if goal else set(tasks)
     scope = set(goal_scope)
@@ -218,23 +219,28 @@ def _plan_raw(document):
         if task["obligation"] == "safety" or confirmed_due:
             scope.update(ancestors(tasks, key))
     scope_extensions = sorted(scope - goal_scope)
-    incomplete = {key for key in scope if tasks[key]["state"] != "done"}
+    identity_holds = set(identity_holds)
+    incomplete = {key for key in scope if tasks[key]["state"] != "done" or key in identity_holds}
     if not incomplete:
         return {"status": "PROVISIONAL_CALLER_ASSERTIONS", "mode": "COMPLETE",
                 "choices": [], "critical_path": critical_path(tasks, goal, goal_scope),
                 "scope_extension_ids": scope_extensions,
                 "completion_status": "CALLER_ASSERTED_NOT_INDEPENDENTLY_VERIFIED",
                 "coverage": {"considered": len(scope), "ready": 0, "blocked": 0, "unscored": 0}}
-    path = critical_path(tasks, goal, goal_scope)
+    path = ({"status": "IDENTITY_REVIEW_HOLD", "path": []}
+            if identity_holds & goal_scope else critical_path(tasks, goal, goal_scope))
     ready, blocked = [], []
     needs_decomposition, needs_verification = [], []
     for key in sorted(incomplete):
         task = tasks[key]
         missing = sorted(dep for dep in task["depends_on"]
                          if tasks[dep]["state"] != "done")
-        if missing or task["external_blocker"]:
-            blocked.append({"task_id": key, "waiting_for": missing,
-                            "external_blocker": task["external_blocker"]})
+        if missing or task["external_blocker"] or key in identity_holds:
+            row = {"task_id": key, "waiting_for": missing,
+                   "external_blocker": task["external_blocker"]}
+            if key in identity_holds:
+                row["identity_review_hold"] = True
+            blocked.append(row)
         elif task["kind"] == "action":
             ready.append(key)
         elif not task["depends_on"]:
@@ -246,45 +252,6 @@ def _plan_raw(document):
             # still lacks acceptance evidence. Do not mark it DONE.
             needs_verification.append(key)
 
-    def assessment_choice(ids, action, mode):
-        chosen = ids[:choice_count]
-        return {
-            "status": "PROVISIONAL_CALLER_ASSERTIONS", "mode": mode,
-            "choices": [{"task_id": key,
-                         "role": "primary" if i == 0 else "alternative",
-                         "action": action} for i, key in enumerate(chosen)],
-            "critical_path": path,
-            "scope_extension_ids": scope_extensions,
-            "needs_decomposition_ids": needs_decomposition,
-            "needs_verification_ids": needs_verification,
-            "blocked": blocked,
-            "unscored_task_ids": [],
-            "coverage": {"considered": len(scope), "ready": len(ready),
-                         "blocked": len(blocked), "unscored": 0},
-        }
-
-    def protected_milestone(key):
-        task = tasks[key]
-        return (
-            task["obligation"] == "safety"
-            or (task["deadline_evidence"] == "owner-confirmed"
-                and (iso_date(task["due_date"]) - today).days <= 2)
-        )
-
-    # A mandatory but unexpanded obligation must not vanish behind
-    # a lower-priority scored task merely because it has no action row.
-    urgent_decomposition = [key for key in needs_decomposition
-                            if protected_milestone(key)]
-    if urgent_decomposition:
-        return assessment_choice(urgent_decomposition,
-                                 "DEFINE_REQUIRED_NEXT_STEP",
-                                 "NEEDS_DECOMPOSITION")
-    urgent_verification = [key for key in needs_verification
-                           if protected_milestone(key)]
-    if urgent_verification:
-        return assessment_choice(urgent_verification,
-                                 "CONFIRM_MILESTONE_COMPLETION",
-                                 "NEEDS_VERIFICATION")
     scored, unscored = [], []
 
     def exposure(key):
@@ -302,6 +269,32 @@ def _plan_raw(document):
         due, source = min(deadlines) if deadlines else (None, None)
         return desc, safety, due, source
 
+    def priority_lane(key):
+        _, safety, deadline, _ = exposure(key)
+        return 0 if safety else (1 if deadline is not None and deadline <= 2 else 2)
+
+    lane_names = ("MANDATORY_SAFETY", "CONFIRMED_IMMINENT_DEADLINE", "DISCRETIONARY")
+
+    def assessment_choice(ids, action, mode):
+        chosen = ids[:choice_count]
+        return {
+            "status": "PROVISIONAL_CALLER_ASSERTIONS", "mode": mode,
+            "choices": [{"task_id": key,
+                         "role": "primary" if i == 0 else "alternative",
+                         "action": action,
+                         "priority_lane": lane_names[priority_lane(key)],
+                         "requires_deferral_of_primary": i > 0 and priority_lane(chosen[0]) < 2}
+                        for i, key in enumerate(chosen)],
+            "critical_path": path,
+            "scope_extension_ids": scope_extensions,
+            "needs_decomposition_ids": needs_decomposition,
+            "needs_verification_ids": needs_verification,
+            "blocked": blocked,
+            "unscored_task_ids": unscored,
+            "coverage": {"considered": len(scope), "ready": len(ready),
+                         "blocked": len(blocked), "unscored": len(unscored)},
+        }
+
     for key in ready:
         task = tasks[key]
         if task["effort_minutes"] is None or task["value"] is None:
@@ -311,8 +304,7 @@ def _plan_raw(document):
         immediate = sum(1 for later in downstream if all(
             tasks[dep]["state"] == "done" or dep == key
             for dep in tasks[later]["depends_on"]))
-        lane = 0 if safety else (
-            1 if deadline is not None and deadline <= 2 else 2)
+        lane = priority_lane(key)
         base = (4 * task["value"] + 2 * task["urgency"] +
                 3 * min(3, immediate) + min(3, len(downstream)) +
                 (2 if task["state"] == "doing" else 0) +
@@ -349,26 +341,20 @@ def _plan_raw(document):
                        "effort_minutes": task["effort_minutes"], "reasons": reasons,
                        "immediate_unlocks": immediate,
                        "confirmed_deadline_source_id": deadline_source})
-    # Never silently rank a safety/near-deadline candidate below unrelated
-    # optional work merely because its estimate is missing.
-    urgent_unknown = []
-    for key in unscored:
-        _, safety, deadline, _ = exposure(key)
-        if safety or (deadline is not None and deadline <= 2):
-            urgent_unknown.append(key)
-    if urgent_unknown:
-        chosen = urgent_unknown[:choice_count]
-        return {
-            "status": "PROVISIONAL_CALLER_ASSERTIONS", "mode": "NEEDS_PRIORITY_EVIDENCE",
-            "choices": [{"task_id": key, "role": "primary" if i == 0 else "alternative",
-                         "action": "ESTIMATE_OR_CONFIRM"} for i, key in enumerate(chosen)],
-            "critical_path": path, "unscored_task_ids": unscored,
-            "scope_extension_ids": scope_extensions, "blocked": blocked,
-            "needs_decomposition_ids": needs_decomposition,
-            "needs_verification_ids": needs_verification,
-            "coverage": {"considered": len(scope), "ready": len(ready),
-                         "blocked": len(blocked), "unscored": len(unscored)},
-        }
+    # Establish the highest available lane across every kind of eligible
+    # work before choosing an action or a request for more evidence.
+    # Same-lane assessment keeps the existing decomposition/verification/
+    # unknown-estimate precedence; no lower lane may preempt a higher one.
+    eligible = ready + needs_decomposition + needs_verification
+    best_lane = min((priority_lane(key) for key in eligible), default=2)
+    if best_lane < 2:
+        for ids, action, mode in (
+                (needs_decomposition, "DEFINE_REQUIRED_NEXT_STEP", "NEEDS_DECOMPOSITION"),
+                (needs_verification, "CONFIRM_MILESTONE_COMPLETION", "NEEDS_VERIFICATION"),
+                (unscored, "ESTIMATE_OR_CONFIRM", "NEEDS_PRIORITY_EVIDENCE")):
+            chosen = [key for key in ids if priority_lane(key) == best_lane]
+            if chosen:
+                return assessment_choice(chosen, action, mode)
     scored.sort(key=lambda x: (x["lane"], -x["_sort_score"], x["task_id"]))
     # Keep an explicitly selected, still-ready task in focus when its
     # provisional utility is close to the current best in the SAME lane.
@@ -433,9 +419,7 @@ def _plan_raw(document):
                                  "CONFIRM_MILESTONE_COMPLETION",
                                  "NEEDS_VERIFICATION")
     if mode == "ESTIMATE":
-        selected = [{"task_id": key, "role": "primary" if i == 0 else "alternative",
-                     "action": "ESTIMATE_OR_CONFIRM"}
-                    for i, key in enumerate(unscored[:choice_count])]
+        return assessment_choice(unscored, "ESTIMATE_OR_CONFIRM", "ESTIMATE")
     return {
         "status": "PROVISIONAL_CALLER_ASSERTIONS", "mode": mode,
         "choices": selected, "critical_path": path,
@@ -456,7 +440,7 @@ def _plan_raw(document):
 
 
 
-def plan(document):
+def plan(document, *, identity_holds=()):
     """Add activation support to the already-qualified graph planner.
 
     A five-minute micro-start is a proposed timebox, never a new task,
@@ -464,7 +448,7 @@ def plan(document):
     The host still selects a concrete physical first action from the
     authorized task. Missing task estimates remain missing.
     """
-    output = _plan_raw(document)
+    output = _plan_raw(document, identity_holds)
     start = document.get("preferences", {}).get("start_window_minutes", 5)
     capacity = document.get("capacity_minutes")
     for choice in output.get("choices", []):
@@ -486,6 +470,8 @@ def plan(document):
         first = choices[0] if choices else None
         if focus is None:
             status = "MISSING_FROM_SNAPSHOT"
+        elif requested_focus in identity_holds:
+            status = "REQUIRES_ESTIMATE_OR_REVIEW"
         elif focus.get("state", "todo") == "done":
             status = "CLAIMED_DONE_NOT_RESUMABLE"
         elif (focus.get("kind", "action") != "action"
@@ -544,7 +530,13 @@ def compare_snapshots(previous, current):
     identity_review = sorted(key for key in shared
                              if older[key]["kind"] != newer[key]["kind"]
                              or previous_labels[key] != current_labels[key])
-    stable_ids = set(shared) - set(identity_review)
+    # A changed prerequisite can invalidate a dependent completion or
+    # readiness assertion even when that dependent's own label is stable.
+    identity_set = set(identity_review)
+    current_holds = {key for key in newer if ancestors(newer, key) & identity_set}
+    prior_holds = {key for key in older if ancestors(older, key) & identity_set}
+    dependency_review = sorted((current_holds | prior_holds) - identity_set)
+    stable_ids = set(shared) - identity_set - set(dependency_review)
 
     def ready(tasks, key):
         row = tasks[key]
@@ -562,13 +554,14 @@ def compare_snapshots(previous, current):
     reopened = sorted(key for key in stable_ids
                       if older[key]["state"] == "done"
                       and newer[key]["state"] != "done")
-    state_transition_review = sorted(key for key in identity_review
+    state_transition_review = sorted(key for key in set(shared) - stable_ids
                                      if older[key]["state"] != newer[key]["state"])
     state_changed = sorted(key for key in shared
                            if changed(key, ("state",)))
     resume_candidates = sorted(key for key in stable_ids
                                if older[key]["state"] == "doing"
-                               and newer[key]["state"] == "doing")
+                               and newer[key]["state"] == "doing"
+                               and ready(newer, key))
     dep_changed = sorted(key for key in shared
                          if set(older[key]["depends_on"]) !=
                          set(newer[key]["depends_on"]))
@@ -596,11 +589,14 @@ def compare_snapshots(previous, current):
         "completed_claim_ids": completed,
         "reopened_ids": reopened,
         "identity_review_ids": identity_review,
+        "dependency_identity_review_ids": dependency_review,
+        "current_identity_hold_ids": sorted(current_holds),
         "state_transition_review_ids": state_transition_review,
         "identity_notice": (
             "A changed label or task type requires identity review; "
             "it may be a simple rename, not proof of task-ID reuse. "
-            "Hold completion, reopening and readiness claims until verified."
+            "Hold dependent and direct completion, reopening, readiness and "
+            "resume claims until verified."
         ),
         "resume_candidate_ids": resume_candidates,
         "added_ids": added,
@@ -617,6 +613,7 @@ def compare_snapshots(previous, current):
             "removed_unreconciled": len(removed),
             "completed_claims": len(completed), "reopened": len(reopened),
             "identity_review": len(identity_review),
+            "dependency_identity_review": len(dependency_review),
             "state_transition_review": len(state_transition_review),
             "newly_ready": len(newly_ready),
             "newly_blocked": len(newly_blocked),
@@ -644,7 +641,15 @@ def read_input(filename):
         mode = parent.lstat().st_mode
         refuse(not stat.S_ISLNK(mode))
     refuse(path.is_file() and path.stat().st_size <= MAX_BYTES)
-    content = path.read_bytes()
+    # Nonblocking POSIX open avoids a substituted FIFO. On hosts without
+    # these flags, lexical checks and descriptor validation remain, not a
+    # race-safe filesystem sandbox.
+    fd = os.open(path, os.O_RDONLY | getattr(os, "O_BINARY", 0)
+                 | getattr(os, "O_NONBLOCK", 0) | getattr(os, "O_NOFOLLOW", 0))
+    with os.fdopen(fd, "rb") as stream:
+        info = os.fstat(stream.fileno())
+        refuse(stat.S_ISREG(info.st_mode) and info.st_size <= MAX_BYTES)
+        content = stream.read(MAX_BYTES + 1)
     refuse(len(content) <= MAX_BYTES)
     return json.loads(content.decode("utf-8"), object_pairs_hook=unique_pairs,
                       parse_constant=lambda _: (_ for _ in ()).throw(Invalid("INVALID_INPUT")))
@@ -657,10 +662,13 @@ def main(argv=None):
     args = ap.parse_args(argv)
     try:
         current = read_input(args.input)
-        response = plan(current)
         if args.previous is not None:
             previous = read_input(args.previous)
-            response["transition"] = compare_snapshots(previous, current)
+            transition = compare_snapshots(previous, current)
+            response = plan(current, identity_holds=transition["current_identity_hold_ids"])
+            response["transition"] = transition
+        else:
+            response = plan(current)
     except (Invalid, ValueError, OSError, UnicodeError, RecursionError, TypeError):
         print(json.dumps({"status": "INVALID_INPUT"}))
         return 2

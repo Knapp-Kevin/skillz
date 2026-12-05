@@ -1,20 +1,20 @@
 schema_version: 1
 skill_name: effort-allocation-navigator
-skill_version: "0.4.0"
+skill_version: "0.4.1"
 source_id: local-skills
 license_spdx: MIT
 license_evidence_path: skills/authored/effort-allocation-navigator/LICENSE
 copyright_holder: Kevin Knapp
 local_path: skills/authored/effort-allocation-navigator/SKILL.md
 fingerprint_algorithm: git-blob-sha1
-content_blob_sha: a82572c88bd92457d2ee13913fb84decdea80ff6
-complete_package_tree_sha: 351c4898ceb72d0de3abcf0058d9d0b3b1232e0c
+content_blob_sha: 69e36821d3e46d6abf6a9d736d4174d35a4f1b62
+complete_package_tree_sha: 847b3b8ab0ccc7f8616d8ac0b9815a9d006e04f2
 characterized_at: "2026-11-24"
 reviewed_at: "2026-11-24"
 verification_status: needs-re-review
-verification_basis: revised-entrypoint-structural-review-pending
+verification_basis: v041-boundary-remediation-pending-exact-head-tests
 validation_status: not-run
-validation_note: "The previous v0.3.0 source passed 148 synthetic offline tests. New canonical entrypoint is 18,378 characters; full engagement/focus/repeat-use instructions relocated intact into bundled references/engagement-and-repeat-use.md. This revised package needs exact-HEAD tests and review. Host loading, scripts, consumer outcomes NOT TESTED."
+validation_note: "v0.4.1 boundary remediation candidate #1143: four reproduced defect categories addressed, 160 defined methods, 28 designed cases; exact successor qualification pending. No actual host behavior, task completion or human productivity outcome claimed."
 rubric: docs/skill-verification.md
 rubric_score: "NOT_ASSESSED_UPDATED_SOURCE"
 tags:

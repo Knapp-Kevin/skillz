@@ -183,7 +183,7 @@ CLAUDE_DISCOVERY = {
         "Compose or revise original melodic motifs and phrases with explicit notes, rhythmic and range constraints, variations and musical checks. No mastered audio or originality guarantee.",
     ),
     "effort-allocation-navigator": (
-        "a82572c88bd92457d2ee13913fb84decdea80ff6",
+        "69e36821d3e46d6abf6a9d736d4174d35a4f1b62",
         "Turn task dumps into dependencies, blockers, effort/payoff tradeoffs and one recommended next action plus a viable alternative. Preserve user choice and private preferences.",
     ),
     "evidence-driven-refinement-loop": (
