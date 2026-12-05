@@ -2,7 +2,7 @@
   "schema_version": 1,
   "snapshot_date": "2026-11-20",
   "navigation_root": "capability-domains",
-  "description": "Open-ended evidence-linked capability crosswalk plus name-only reviewed-record search hints. Name-only leads are not examined/qualified mappings; blank entries are unknown, not proof of absence.",
+  "description": "Open-ended evidence-linked capability crosswalk plus name-only reviewed-record search hints. Name-only leads are not examined/qualified mappings; blank entries are unknown, not proof of absence. Identity membership and retired routing reconciled on 2026-12-05; this does not refresh source-review evidence.",
   "reading_route": [
     "docs/agent-value-discovery.md",
     "docs/capability-quickstart.md",
@@ -11,12 +11,12 @@
     "registry/governed-review-name-index.json",
     "registry/discovery/dynamic-four-source-frontier-20261101.json"
   ],
-  "browse_overview_legend": "Evidence preview links to existing exact-version static review records, including possible rejects. Name-only preview is a lexical hint from review file names, not a verified capability fit, license/security approval or install recommendation. Every domain is only partially indexed; emptiness means unknown coverage. Source-vetted reference records (when present) are separate from governed reviewed records and may have REJECT unchanged decisions; a 0-20 source-vetting score is not install eligibility.",
+  "browse_overview_legend": "Evidence preview links to existing exact-version static review records, including possible rejects. Name-only preview is a lexical hint from review file names, not a verified capability fit, license/security approval or install recommendation. Every domain is only partially indexed; emptiness means unknown coverage. Source-vetted reference records (when present) are separate from governed reviewed records and may have REJECT unchanged decisions; a 0-20 source-vetting score is not install eligibility. Historical retired previews are evidence only. Changed authored source fingerprints retain historical route evidence, never inherited current review approval.",
   "browse_overview": [
     {
       "domain": "software-engineering",
       "display_name": "Software engineering",
-      "linked_reviewed_examples": 18,
+      "linked_reviewed_examples": 15,
       "subdomains_with_linked_examples": 4,
       "name_only_candidate_count": 28,
       "evidence_preview": [
@@ -108,7 +108,8 @@
           "path": "software-engineering/maintenance",
           "capability_example": "Evidence-bound triage of code maintenance markers, risk and partial search coverage.",
           "unchanged_use_approved": false,
-          "restriction": "Exact-package static-review only; legacy rights and host behavioral approval not established."
+          "restriction": "Exact-package static-review only; legacy rights and host behavioral approval not established.",
+          "review_evidence_scope": "Historical source snapshot; consult current companion and do not transfer the score or status to the current revision."
         },
         {
           "id": "local-skills/agent-workspace-footprint-assessor",
@@ -120,7 +121,8 @@
           "path": "software-engineering/maintenance",
           "capability_example": "Scoped storage review with protected agent artifacts, reversible maintenance and measured completion.",
           "unchanged_use_approved": false,
-          "restriction": "No external host behavior or permission to connect/mutate."
+          "restriction": "No external host behavior or permission to connect/mutate.",
+          "review_evidence_scope": "Historical source snapshot; consult current companion and do not transfer the score or status to the current revision."
         },
         {
           "id": "local-skills/repository-delivery-assessor",
@@ -132,7 +134,8 @@
           "path": "software-engineering/maintenance",
           "capability_example": "Audit repository and portfolio delivery by user-facing acceptance, not issue count.",
           "unchanged_use_approved": false,
-          "restriction": "Reference-only until user/host authority and outcome checks; historical source rights unresolved"
+          "restriction": "Reference-only until user/host authority and outcome checks; historical source rights unresolved",
+          "review_evidence_scope": "Historical source snapshot; consult current companion and do not transfer the score or status to the current revision."
         },
         {
           "id": "local-skills/ci-guard",
@@ -144,7 +147,8 @@
           "path": "software-engineering/maintenance",
           "capability_example": "Risk-based CI assurance review with negative controls and bounded optimization",
           "unchanged_use_approved": false,
-          "restriction": "Exact-package static review only, no host acceptance or measured pipeline savings."
+          "restriction": "Exact-package static review only, no host acceptance or measured pipeline savings.",
+          "review_evidence_scope": "Historical source snapshot; consult current companion and do not transfer the score or status to the current revision."
         }
       ],
       "name_only_preview": [
@@ -1142,20 +1146,10 @@
     {
       "domain": "agent-mcp-development",
       "display_name": "Agent / MCP development",
-      "linked_reviewed_examples": 10,
+      "linked_reviewed_examples": 9,
       "subdomains_with_linked_examples": 6,
       "name_only_candidate_count": 17,
       "evidence_preview": [
-        {
-          "id": "local-skills/mcp-pulse",
-          "verification_status": "verified",
-          "validation_status": "not-run",
-          "static_score": null,
-          "review_evidence_path": "registry/verification/local-skills/mcp-pulse.yaml",
-          "source_class": "local-provenance",
-          "path": "agent-mcp-development/mcp-clients-servers",
-          "capability_example": "Track MCP ecosystem changes; client/server implementation requires a separate fit check"
-        },
         {
           "id": "local-skills/agent-workspace-footprint-assessor",
           "verification_status": "verified",
@@ -1166,7 +1160,8 @@
           "path": "agent-mcp-development/agent-observability",
           "capability_example": "Scoped storage review with protected agent artifacts, reversible maintenance and measured completion.",
           "unchanged_use_approved": false,
-          "restriction": "No external host behavior or permission to connect/mutate."
+          "restriction": "No external host behavior or permission to connect/mutate.",
+          "review_evidence_scope": "Historical source snapshot; consult current companion and do not transfer the score or status to the current revision."
         },
         {
           "id": "local-skills/connector-capability-risk-review",
@@ -1178,7 +1173,8 @@
           "path": "agent-mcp-development/mcp-clients-servers",
           "capability_example": "Pinned connector tool-effect and data-flow analysis before any independent connection decision.",
           "unchanged_use_approved": false,
-          "restriction": "No external host behavior or permission to connect/mutate."
+          "restriction": "No external host behavior or permission to connect/mutate.",
+          "review_evidence_scope": "Historical source snapshot; consult current companion and do not transfer the score or status to the current revision."
         },
         {
           "id": "local-skills/privilege-exposure-mapper",
@@ -1190,7 +1186,8 @@
           "path": "agent-mcp-development/permissions",
           "capability_example": "Effective principal-to-action privilege graph and safely proposed least-privilege deltas.",
           "unchanged_use_approved": false,
-          "restriction": "No external host behavior or permission to connect/mutate."
+          "restriction": "No external host behavior or permission to connect/mutate.",
+          "review_evidence_scope": "Historical source snapshot; consult current companion and do not transfer the score or status to the current revision."
         },
         {
           "id": "local-skills/scheduled-work-proof-auditor",
@@ -1202,7 +1199,8 @@
           "path": "agent-mcp-development/agent-observability",
           "capability_example": "Separates configured, attempted, completed, materialized and delivered scheduled work.",
           "unchanged_use_approved": false,
-          "restriction": "No external host behavior or permission to connect/mutate."
+          "restriction": "No external host behavior or permission to connect/mutate.",
+          "review_evidence_scope": "Historical source snapshot; consult current companion and do not transfer the score or status to the current revision."
         },
         {
           "id": "local-skills/agent-failure-boundary-analysis",
@@ -1214,7 +1212,8 @@
           "path": "agent-mcp-development/evaluation",
           "capability_example": "Reconstruct causally discriminating agent incidents and explicit boundary violations.",
           "unchanged_use_approved": false,
-          "restriction": "Reference-only until user/host authority and outcome checks; historical source rights unresolved"
+          "restriction": "Reference-only until user/host authority and outcome checks; historical source rights unresolved",
+          "review_evidence_scope": "Historical source snapshot; consult current companion and do not transfer the score or status to the current revision."
         },
         {
           "id": "local-skills/context-continuation-contract",
@@ -1226,7 +1225,8 @@
           "path": "agent-mcp-development/multi-agent-collaboration",
           "capability_example": "Package or resume verified context without transferring hidden authority or stale assertions.",
           "unchanged_use_approved": false,
-          "restriction": "Reference-only until user/host authority and outcome checks; historical source rights unresolved"
+          "restriction": "Reference-only until user/host authority and outcome checks; historical source rights unresolved",
+          "review_evidence_scope": "Historical source snapshot; consult current companion and do not transfer the score or status to the current revision."
         },
         {
           "id": "local-skills/skill-trial-evidence-auditor",
@@ -1238,7 +1238,8 @@
           "path": "agent-mcp-development/evaluation",
           "capability_example": "Audit actual paired agent-skill trial receipts for comparability, leakage, trigger behavior, safety and honest uncertainty.",
           "unchanged_use_approved": false,
-          "restriction": "No real host trial or independently authenticated runner evidence. Read-only metadata audit only."
+          "restriction": "No real host trial or independently authenticated runner evidence. Read-only metadata audit only.",
+          "review_evidence_scope": "Historical source snapshot; consult current companion and do not transfer the score or status to the current revision."
         }
       ],
       "name_only_preview": [
@@ -1447,6 +1448,18 @@
           "security_gate": "incomplete",
           "approved_for_use": false
         }
+      ],
+      "historical_evidence_preview": [
+        {
+          "id": "local-skills/mcp-pulse",
+          "verification_status": "verified",
+          "validation_status": "not-run",
+          "static_score": null,
+          "review_evidence_path": "registry/verification/local-skills/mcp-pulse.yaml",
+          "source_class": "local-provenance",
+          "path": "agent-mcp-development/mcp-clients-servers",
+          "capability_example": "Track MCP ecosystem changes; client/server implementation requires a separate fit check"
+        }
       ]
     },
     {
@@ -1486,7 +1499,8 @@
           "path": "cloud-devops/ci-cd",
           "capability_example": "Audit repository and portfolio delivery by user-facing acceptance, not issue count.",
           "unchanged_use_approved": false,
-          "restriction": "Reference-only until user/host authority and outcome checks; historical source rights unresolved"
+          "restriction": "Reference-only until user/host authority and outcome checks; historical source rights unresolved",
+          "review_evidence_scope": "Historical source snapshot; consult current companion and do not transfer the score or status to the current revision."
         },
         {
           "id": "local-skills/ci-guard",
@@ -1498,7 +1512,8 @@
           "path": "cloud-devops/ci-cd",
           "capability_example": "Risk-based CI assurance review with negative controls and bounded optimization",
           "unchanged_use_approved": false,
-          "restriction": "Exact-package static review only, no host acceptance or measured pipeline savings."
+          "restriction": "Exact-package static review only, no host acceptance or measured pipeline savings.",
+          "review_evidence_scope": "Historical source snapshot; consult current companion and do not transfer the score or status to the current revision."
         }
       ],
       "name_only_preview": [
@@ -2026,7 +2041,8 @@
           "path": "security/supply-chain",
           "capability_example": "Pinned connector tool-effect and data-flow analysis before any independent connection decision.",
           "unchanged_use_approved": false,
-          "restriction": "No external host behavior or permission to connect/mutate."
+          "restriction": "No external host behavior or permission to connect/mutate.",
+          "review_evidence_scope": "Historical source snapshot; consult current companion and do not transfer the score or status to the current revision."
         },
         {
           "id": "local-skills/privilege-exposure-mapper",
@@ -2038,7 +2054,8 @@
           "path": "security/identity-access",
           "capability_example": "Effective principal-to-action privilege graph and safely proposed least-privilege deltas.",
           "unchanged_use_approved": false,
-          "restriction": "No external host behavior or permission to connect/mutate."
+          "restriction": "No external host behavior or permission to connect/mutate.",
+          "review_evidence_scope": "Historical source snapshot; consult current companion and do not transfer the score or status to the current revision."
         },
         {
           "id": "local-skills/agent-failure-boundary-analysis",
@@ -2050,7 +2067,8 @@
           "path": "security/incident-response",
           "capability_example": "Reconstruct causally discriminating agent incidents and explicit boundary violations.",
           "unchanged_use_approved": false,
-          "restriction": "Reference-only until user/host authority and outcome checks; historical source rights unresolved"
+          "restriction": "Reference-only until user/host authority and outcome checks; historical source rights unresolved",
+          "review_evidence_scope": "Historical source snapshot; consult current companion and do not transfer the score or status to the current revision."
         }
       ],
       "name_only_preview": [
@@ -2140,40 +2158,10 @@
     {
       "domain": "research",
       "display_name": "Research",
-      "linked_reviewed_examples": 28,
+      "linked_reviewed_examples": 10,
       "subdomains_with_linked_examples": 5,
       "name_only_candidate_count": 10,
       "evidence_preview": [
-        {
-          "id": "local-skills/claude-pulse",
-          "verification_status": "verified",
-          "validation_status": "not-run",
-          "static_score": null,
-          "review_evidence_path": "registry/verification/local-skills/claude-pulse.yaml",
-          "source_class": "local-provenance",
-          "path": "research/source-discovery",
-          "capability_example": "Discover sources and monitor technical developments using dated primary evidence"
-        },
-        {
-          "id": "local-skills/deepseek-pulse",
-          "verification_status": "verified",
-          "validation_status": "not-run",
-          "static_score": null,
-          "review_evidence_path": "registry/verification/local-skills/deepseek-pulse.yaml",
-          "source_class": "local-provenance",
-          "path": "research/source-discovery",
-          "capability_example": "Discover sources and monitor technical developments using dated primary evidence"
-        },
-        {
-          "id": "local-skills/gemini-pulse",
-          "verification_status": "verified",
-          "validation_status": "not-run",
-          "static_score": null,
-          "review_evidence_path": "registry/verification/local-skills/gemini-pulse.yaml",
-          "source_class": "local-provenance",
-          "path": "research/source-discovery",
-          "capability_example": "Discover sources and monitor technical developments using dated primary evidence"
-        },
         {
           "id": "bm629-agent-skills/user-research-prior-art-survey",
           "verification_status": "rejected",
@@ -2218,7 +2206,8 @@
           "path": "research/fact-checking",
           "capability_example": "Evidence-linked contested-claim adjudication with source independence and explicit uncertainty.",
           "unchanged_use_approved": false,
-          "restriction": "Exact-package static-review only; legacy rights and host behavioral approval not established."
+          "restriction": "Exact-package static-review only; legacy rights and host behavioral approval not established.",
+          "review_evidence_scope": "Historical source snapshot; consult current companion and do not transfer the score or status to the current revision."
         },
         {
           "id": "local-skills/research-methods-appraiser",
@@ -2230,7 +2219,8 @@
           "path": "research/literature-review",
           "capability_example": "Experimental-design and reproducibility ladder review of research claims.",
           "unchanged_use_approved": false,
-          "restriction": "Exact-package static-review only; legacy rights and host behavioral approval not established."
+          "restriction": "Exact-package static-review only; legacy rights and host behavioral approval not established.",
+          "review_evidence_scope": "Historical source snapshot; consult current companion and do not transfer the score or status to the current revision."
         },
         {
           "id": "local-skills/technology-change-intelligence",
@@ -2242,7 +2232,8 @@
           "path": "research/source-discovery",
           "capability_example": "Dated technology-change intelligence over 17 original topic profiles",
           "unchanged_use_approved": false,
-          "restriction": "Read-only reference; no external agent behavior established"
+          "restriction": "Read-only reference; no external agent behavior established",
+          "review_evidence_scope": "Historical source snapshot; consult current companion and do not transfer the score or status to the current revision."
         },
         {
           "id": "local-skills/research-question-dossier",
@@ -2254,7 +2245,8 @@
           "path": "research/synthesis",
           "capability_example": "Build a question-specific and source-root-aware research explanation with rival hypotheses.",
           "unchanged_use_approved": false,
-          "restriction": "Reference-only until user/host authority and outcome checks; historical source rights unresolved"
+          "restriction": "Reference-only until user/host authority and outcome checks; historical source rights unresolved",
+          "review_evidence_scope": "Historical source snapshot; consult current companion and do not transfer the score or status to the current revision."
         },
         {
           "id": "local-skills/skill-trial-evidence-auditor",
@@ -2266,7 +2258,8 @@
           "path": "research/reproducibility",
           "capability_example": "Qualify experimental improvement claims against matched controls, source identity and reproducibility gaps.",
           "unchanged_use_approved": false,
-          "restriction": "No real host trial or independently authenticated runner evidence. Read-only metadata audit only."
+          "restriction": "No real host trial or independently authenticated runner evidence. Read-only metadata audit only.",
+          "review_evidence_scope": "Historical source snapshot; consult current companion and do not transfer the score or status to the current revision."
         }
       ],
       "name_only_preview": [
@@ -2345,35 +2338,47 @@
           "security_gate": "incomplete",
           "approved_for_use": false
         }
+      ],
+      "historical_evidence_preview": [
+        {
+          "id": "local-skills/claude-pulse",
+          "verification_status": "verified",
+          "validation_status": "not-run",
+          "static_score": null,
+          "review_evidence_path": "registry/verification/local-skills/claude-pulse.yaml",
+          "source_class": "local-provenance",
+          "path": "research/source-discovery",
+          "capability_example": "Discover sources and monitor technical developments using dated primary evidence"
+        },
+        {
+          "id": "local-skills/deepseek-pulse",
+          "verification_status": "verified",
+          "validation_status": "not-run",
+          "static_score": null,
+          "review_evidence_path": "registry/verification/local-skills/deepseek-pulse.yaml",
+          "source_class": "local-provenance",
+          "path": "research/source-discovery",
+          "capability_example": "Discover sources and monitor technical developments using dated primary evidence"
+        },
+        {
+          "id": "local-skills/gemini-pulse",
+          "verification_status": "verified",
+          "validation_status": "not-run",
+          "static_score": null,
+          "review_evidence_path": "registry/verification/local-skills/gemini-pulse.yaml",
+          "source_class": "local-provenance",
+          "path": "research/source-discovery",
+          "capability_example": "Discover sources and monitor technical developments using dated primary evidence"
+        }
       ]
     },
     {
       "domain": "planning",
       "display_name": "Planning",
-      "linked_reviewed_examples": 5,
+      "linked_reviewed_examples": 3,
       "subdomains_with_linked_examples": 2,
       "name_only_candidate_count": 8,
       "evidence_preview": [
-        {
-          "id": "local-skills/brief-writer",
-          "verification_status": "verified",
-          "validation_status": "not-run",
-          "static_score": null,
-          "review_evidence_path": "registry/verification/local-skills/brief-writer.yaml",
-          "source_class": "local-provenance",
-          "path": "planning/decision-frameworks",
-          "capability_example": "Compare options, frame decisions, and record outcomes with explicit authority"
-        },
-        {
-          "id": "local-skills/compare",
-          "verification_status": "verified",
-          "validation_status": "not-run",
-          "static_score": null,
-          "review_evidence_path": "registry/verification/local-skills/compare.yaml",
-          "source_class": "local-provenance",
-          "path": "planning/decision-frameworks",
-          "capability_example": "Compare options, frame decisions, and record outcomes with explicit authority"
-        },
         {
           "id": "addyosmani-agent-skills/planning-and-task-breakdown",
           "verification_status": "rejected",
@@ -2394,7 +2399,8 @@
           "path": "planning/decision-frameworks",
           "capability_example": "Decision-authority tracking, supersession and revision-safe decision records.",
           "unchanged_use_approved": false,
-          "restriction": "Exact-package static-review only; legacy rights and host behavioral approval not established."
+          "restriction": "Exact-package static-review only; legacy rights and host behavioral approval not established.",
+          "review_evidence_scope": "Historical source snapshot; consult current companion and do not transfer the score or status to the current revision."
         },
         {
           "id": "local-skills/decision-tradeoff-workbench",
@@ -2406,7 +2412,8 @@
           "path": "planning/decision-frameworks",
           "capability_example": "Compare alternatives with hard gates, uncertainty and sensitivity before a decision brief.",
           "unchanged_use_approved": false,
-          "restriction": "Reference-only until user/host authority and outcome checks; historical source rights unresolved"
+          "restriction": "Reference-only until user/host authority and outcome checks; historical source rights unresolved",
+          "review_evidence_scope": "Historical source snapshot; consult current companion and do not transfer the score or status to the current revision."
         }
       ],
       "name_only_preview": [
@@ -2475,6 +2482,28 @@
           "benefit": "Build project timelines from real tool exports without inventing dates or dependencies.",
           "security_gate": "passed",
           "approved_for_use": false
+        }
+      ],
+      "historical_evidence_preview": [
+        {
+          "id": "local-skills/brief-writer",
+          "verification_status": "verified",
+          "validation_status": "not-run",
+          "static_score": null,
+          "review_evidence_path": "registry/verification/local-skills/brief-writer.yaml",
+          "source_class": "local-provenance",
+          "path": "planning/decision-frameworks",
+          "capability_example": "Compare options, frame decisions, and record outcomes with explicit authority"
+        },
+        {
+          "id": "local-skills/compare",
+          "verification_status": "verified",
+          "validation_status": "not-run",
+          "static_score": null,
+          "review_evidence_path": "registry/verification/local-skills/compare.yaml",
+          "source_class": "local-provenance",
+          "path": "planning/decision-frameworks",
+          "capability_example": "Compare options, frame decisions, and record outcomes with explicit authority"
         }
       ]
     },
@@ -2545,7 +2574,8 @@
           "path": "marketing/content",
           "capability_example": "Develop evidence-linked presentations or development narratives without invented outcomes.",
           "unchanged_use_approved": false,
-          "restriction": "Reference-only until user/host authority and outcome checks; historical source rights unresolved"
+          "restriction": "Reference-only until user/host authority and outcome checks; historical source rights unresolved",
+          "review_evidence_scope": "Historical source snapshot; consult current companion and do not transfer the score or status to the current revision."
         },
         {
           "id": "local-skills/business-presence-observatory",
@@ -2557,7 +2587,8 @@
           "path": "marketing/seo",
           "capability_example": "Inspect business site accuracy and customer journey with bounded publication authority.",
           "unchanged_use_approved": false,
-          "restriction": "Reference-only until user/host authority and outcome checks; historical source rights unresolved"
+          "restriction": "Reference-only until user/host authority and outcome checks; historical source rights unresolved",
+          "review_evidence_scope": "Historical source snapshot; consult current companion and do not transfer the score or status to the current revision."
         }
       ],
       "name_only_preview": [
@@ -3200,7 +3231,8 @@
           "source_class": "first-party-authored",
           "path": "game-design/narrative-design",
           "capability_example": "Audit linear game story beat causality, not interactive branching behavior",
-          "unchanged_use_approved": false
+          "unchanged_use_approved": false,
+          "review_evidence_scope": "Historical source snapshot; consult current companion and do not transfer the score or status to the current revision."
         },
         {
           "id": "local-skills/character-motivation-interview",
@@ -3211,7 +3243,8 @@
           "source_class": "first-party-authored",
           "path": "game-design/narrative-design",
           "capability_example": "Interview game story characters on motivation, stakes and narrative choices",
-          "unchanged_use_approved": false
+          "unchanged_use_approved": false,
+          "review_evidence_scope": "Historical source snapshot; consult current companion and do not transfer the score or status to the current revision."
         }
       ],
       "name_only_preview": [
@@ -3305,7 +3338,8 @@
           "source_class": "first-party-authored",
           "path": "fiction-narrative-worldbuilding/plotting",
           "capability_example": "Audit a story scene sequence for missing causal steps, setup and payoff",
-          "unchanged_use_approved": false
+          "unchanged_use_approved": false,
+          "review_evidence_scope": "Historical source snapshot; consult current companion and do not transfer the score or status to the current revision."
         },
         {
           "id": "local-skills/character-motivation-interview",
@@ -3316,7 +3350,8 @@
           "source_class": "first-party-authored",
           "path": "fiction-narrative-worldbuilding/character",
           "capability_example": "Develop fictional motivations and relationships while distinguishing canon from suggestions",
-          "unchanged_use_approved": false
+          "unchanged_use_approved": false,
+          "review_evidence_scope": "Historical source snapshot; consult current companion and do not transfer the score or status to the current revision."
         },
         {
           "id": "danjdewhurst-story-skills/premise-workshop",
@@ -3577,7 +3612,8 @@
           "path": "technical-writing/documentation-ia",
           "capability_example": "Create and uplift accurate, navigable READMEs including missing-README cases.",
           "unchanged_use_approved": false,
-          "restriction": "Static-only review and bounded owner-authorized writes"
+          "restriction": "Static-only review and bounded owner-authorized writes",
+          "review_evidence_scope": "Historical source snapshot; consult current companion and do not transfer the score or status to the current revision."
         },
         {
           "id": "bm629-agent-skills/authoring-api-reference",
@@ -3669,7 +3705,8 @@
           "review_evidence_path": "registry/verification/local-skills/file-lifecycle-curator.yaml",
           "source_class": "first-party-authored",
           "path": "technical-writing/documentation-ia",
-          "capability_example": "Organize a file library into a documented taxonomy with metadata cards, keyword tags and reversible proposals"
+          "capability_example": "Organize a file library into a documented taxonomy with metadata cards, keyword tags and reversible proposals",
+          "review_evidence_scope": "Historical source snapshot; consult current companion and do not transfer the score or status to the current revision."
         }
       ],
       "name_only_preview": [
@@ -3819,7 +3856,8 @@
           ],
           "link_basis": "Exact complete-package static review and bounded constrained-melody outcome",
           "restriction": "Text-only pilot incomplete; no production musical effectiveness or installation approval",
-          "unchanged_use_approved": false
+          "unchanged_use_approved": false,
+          "review_evidence_scope": "Historical source snapshot; consult current companion and do not transfer the score or status to the current revision."
         }
       ],
       "name_only_preview": [],
@@ -3917,7 +3955,8 @@
           "source_class": "first-party-authored",
           "path": "video-film/screenwriting",
           "capability_example": "Audit screenwriting scene causality, continuity and setup/payoff",
-          "unchanged_use_approved": false
+          "unchanged_use_approved": false,
+          "review_evidence_scope": "Historical source snapshot; consult current companion and do not transfer the score or status to the current revision."
         },
         {
           "id": "local-skills/character-motivation-interview",
@@ -3928,7 +3967,8 @@
           "source_class": "first-party-authored",
           "path": "video-film/screenwriting",
           "capability_example": "Build screenwriting character scene objectives and credible choices",
-          "unchanged_use_approved": false
+          "unchanged_use_approved": false,
+          "review_evidence_scope": "Historical source snapshot; consult current companion and do not transfer the score or status to the current revision."
         }
       ],
       "name_only_preview": [],
@@ -3951,20 +3991,10 @@
     {
       "domain": "communication",
       "display_name": "Communication",
-      "linked_reviewed_examples": 4,
+      "linked_reviewed_examples": 3,
       "subdomains_with_linked_examples": 2,
       "name_only_candidate_count": 8,
       "evidence_preview": [
-        {
-          "id": "local-skills/brief-writer",
-          "verification_status": "verified",
-          "validation_status": "not-run",
-          "static_score": null,
-          "review_evidence_path": "registry/verification/local-skills/brief-writer.yaml",
-          "source_class": "local-provenance",
-          "path": "communication/organizational-communication",
-          "capability_example": "Write evidence-backed updates, handoffs, briefs, and standups"
-        },
         {
           "id": "local-skills/evidence-narrative-composer",
           "verification_status": "verified",
@@ -3975,7 +4005,8 @@
           "path": "communication/presentations",
           "capability_example": "Develop evidence-linked presentations or development narratives without invented outcomes.",
           "unchanged_use_approved": false,
-          "restriction": "Reference-only until user/host authority and outcome checks; historical source rights unresolved"
+          "restriction": "Reference-only until user/host authority and outcome checks; historical source rights unresolved",
+          "review_evidence_scope": "Historical source snapshot; consult current companion and do not transfer the score or status to the current revision."
         },
         {
           "id": "local-skills/personal-operations-control-board",
@@ -3987,7 +4018,8 @@
           "path": "communication/organizational-communication",
           "capability_example": "Create a scope-bound daily and inbox action board with explicit write approval.",
           "unchanged_use_approved": false,
-          "restriction": "Reference-only until user/host authority and outcome checks; historical source rights unresolved"
+          "restriction": "Reference-only until user/host authority and outcome checks; historical source rights unresolved",
+          "review_evidence_scope": "Historical source snapshot; consult current companion and do not transfer the score or status to the current revision."
         },
         {
           "id": "local-skills/work-period-evidence-reporter",
@@ -3999,7 +4031,8 @@
           "path": "communication/organizational-communication",
           "capability_example": "Report daily or weekly outcomes from attributable evidence rather than activity inflation.",
           "unchanged_use_approved": false,
-          "restriction": "Reference-only until user/host authority and outcome checks; historical source rights unresolved"
+          "restriction": "Reference-only until user/host authority and outcome checks; historical source rights unresolved",
+          "review_evidence_scope": "Historical source snapshot; consult current companion and do not transfer the score or status to the current revision."
         }
       ],
       "name_only_preview": [
@@ -4021,6 +4054,18 @@
           "benefit": "Draft emails that sound like you, checked against your own real replies.",
           "security_gate": "incomplete",
           "approved_for_use": false
+        }
+      ],
+      "historical_evidence_preview": [
+        {
+          "id": "local-skills/brief-writer",
+          "verification_status": "verified",
+          "validation_status": "not-run",
+          "static_score": null,
+          "review_evidence_path": "registry/verification/local-skills/brief-writer.yaml",
+          "source_class": "local-provenance",
+          "path": "communication/organizational-communication",
+          "capability_example": "Write evidence-backed updates, handoffs, briefs, and standups"
         }
       ]
     },
@@ -4146,7 +4191,8 @@
           "path": "time-productivity/scheduling",
           "capability_example": "Separates configured, attempted, completed, materialized and delivered scheduled work.",
           "unchanged_use_approved": false,
-          "restriction": "No external host behavior or permission to connect/mutate."
+          "restriction": "No external host behavior or permission to connect/mutate.",
+          "review_evidence_scope": "Historical source snapshot; consult current companion and do not transfer the score or status to the current revision."
         },
         {
           "id": "local-skills/personal-operations-control-board",
@@ -4158,7 +4204,8 @@
           "path": "time-productivity/task-systems",
           "capability_example": "Create a scope-bound daily and inbox action board with explicit write approval.",
           "unchanged_use_approved": false,
-          "restriction": "Reference-only until user/host authority and outcome checks; historical source rights unresolved"
+          "restriction": "Reference-only until user/host authority and outcome checks; historical source rights unresolved",
+          "review_evidence_scope": "Historical source snapshot; consult current companion and do not transfer the score or status to the current revision."
         },
         {
           "id": "local-skills/work-period-evidence-reporter",
@@ -4170,7 +4217,8 @@
           "path": "time-productivity/collaboration",
           "capability_example": "Report daily or weekly outcomes from attributable evidence rather than activity inflation.",
           "unchanged_use_approved": false,
-          "restriction": "Reference-only until user/host authority and outcome checks; historical source rights unresolved"
+          "restriction": "Reference-only until user/host authority and outcome checks; historical source rights unresolved",
+          "review_evidence_scope": "Historical source snapshot; consult current companion and do not transfer the score or status to the current revision."
         },
         {
           "id": "local-skills/learning-evidence-progression",
@@ -4180,7 +4228,8 @@
           "review_evidence_path": "registry/verification/local-skills/learning-evidence-progression.yaml",
           "source_class": "local-provenance",
           "path": "time-productivity/personal-planning",
-          "capability_example": "Plan weekly learning workload with demonstrable checkpoints and recovery"
+          "capability_example": "Plan weekly learning workload with demonstrable checkpoints and recovery",
+          "review_evidence_scope": "Historical source snapshot; consult current companion and do not transfer the score or status to the current revision."
         }
       ],
       "name_only_preview": [
@@ -4225,20 +4274,10 @@
     {
       "domain": "memory-context",
       "display_name": "Memory / context",
-      "linked_reviewed_examples": 7,
-      "subdomains_with_linked_examples": 5,
+      "linked_reviewed_examples": 6,
+      "subdomains_with_linked_examples": 4,
       "name_only_candidate_count": 12,
       "evidence_preview": [
-        {
-          "id": "local-skills/session-continuity",
-          "verification_status": "verified",
-          "validation_status": "not-run",
-          "static_score": null,
-          "review_evidence_path": "registry/verification/local-skills/session-continuity.yaml",
-          "source_class": "local-provenance",
-          "path": "memory-context/retrieval",
-          "capability_example": "Recover relevant prior-session decisions with provenance and freshness checks"
-        },
         {
           "id": "archieindian-superpowers/context-window-management",
           "verification_status": "rejected",
@@ -4257,7 +4296,8 @@
           "review_evidence_path": "registry/verification/local-skills/file-lifecycle-curator.yaml",
           "source_class": "first-party-authored",
           "path": "memory-context/retrieval",
-          "capability_example": "Retrieve authorized documents using source-grounded metadata, normalized keyword tags and freshness-aware file indexes"
+          "capability_example": "Retrieve authorized documents using source-grounded metadata, normalized keyword tags and freshness-aware file indexes",
+          "review_evidence_scope": "Historical source snapshot; consult current companion and do not transfer the score or status to the current revision."
         },
         {
           "id": "local-skills/file-lifecycle-curator",
@@ -4267,7 +4307,8 @@
           "review_evidence_path": "registry/verification/local-skills/file-lifecycle-curator.yaml",
           "source_class": "first-party-authored",
           "path": "memory-context/summarization",
-          "capability_example": "Summarize authorized file contents with extraction coverage, source locators and explicit uncertainty"
+          "capability_example": "Summarize authorized file contents with extraction coverage, source locators and explicit uncertainty",
+          "review_evidence_scope": "Historical source snapshot; consult current companion and do not transfer the score or status to the current revision."
         },
         {
           "id": "local-skills/federated-source-catalog",
@@ -4277,7 +4318,8 @@
           "review_evidence_path": "registry/verification/local-skills/federated-source-catalog.yaml",
           "source_class": "first-party-authored",
           "path": "memory-context/retrieval",
-          "capability_example": "Locate and cite currently accessible files and records across authorized connector scopes with transparent source coverage"
+          "capability_example": "Locate and cite currently accessible files and records across authorized connector scopes with transparent source coverage",
+          "review_evidence_scope": "Historical source snapshot; consult current companion and do not transfer the score or status to the current revision."
         },
         {
           "id": "local-skills/federated-source-catalog",
@@ -4287,7 +4329,8 @@
           "review_evidence_path": "registry/verification/local-skills/federated-source-catalog.yaml",
           "source_class": "first-party-authored",
           "path": "memory-context/provenance",
-          "capability_example": "Reconcile source-native file IDs, snapshots, permissions and cross-source relationships without false identity merges"
+          "capability_example": "Reconcile source-native file IDs, snapshots, permissions and cross-source relationships without false identity merges",
+          "review_evidence_scope": "Historical source snapshot; consult current companion and do not transfer the score or status to the current revision."
         },
         {
           "id": "local-skills/reference-integrity-auditor",
@@ -4297,7 +4340,8 @@
           "review_evidence_path": "registry/verification/local-skills/reference-integrity-auditor.yaml",
           "source_class": "first-party-authored",
           "path": "memory-context/provenance",
-          "capability_example": "Audit revision-bound citation and relationship links across authorized sources without hidden-target disclosure"
+          "capability_example": "Audit revision-bound citation and relationship links across authorized sources without hidden-target disclosure",
+          "review_evidence_scope": "Historical source snapshot; consult current companion and do not transfer the score or status to the current revision."
         },
         {
           "id": "anthropic-knowledge-work-plugins/source-management",
@@ -4319,7 +4363,8 @@
           "path": "memory-context/context-compression",
           "capability_example": "Package or resume verified context without transferring hidden authority or stale assertions.",
           "unchanged_use_approved": false,
-          "restriction": "Reference-only until user/host authority and outcome checks; historical source rights unresolved"
+          "restriction": "Reference-only until user/host authority and outcome checks; historical source rights unresolved",
+          "review_evidence_scope": "Historical source snapshot; consult current companion and do not transfer the score or status to the current revision."
         }
       ],
       "name_only_preview": [
@@ -4389,25 +4434,27 @@
           "security_gate": "passed",
           "approved_for_use": false
         }
+      ],
+      "historical_evidence_preview": [
+        {
+          "id": "local-skills/session-continuity",
+          "verification_status": "verified",
+          "validation_status": "not-run",
+          "static_score": null,
+          "review_evidence_path": "registry/verification/local-skills/session-continuity.yaml",
+          "source_class": "local-provenance",
+          "path": "memory-context/retrieval",
+          "capability_example": "Recover relevant prior-session decisions with provenance and freshness checks"
+        }
       ]
     },
     {
       "domain": "business",
       "display_name": "Business",
-      "linked_reviewed_examples": 5,
+      "linked_reviewed_examples": 4,
       "subdomains_with_linked_examples": 4,
       "name_only_candidate_count": 7,
       "evidence_preview": [
-        {
-          "id": "local-skills/governance-pulse",
-          "verification_status": "verified",
-          "validation_status": "not-run",
-          "static_score": null,
-          "review_evidence_path": "registry/verification/local-skills/governance-pulse.yaml",
-          "source_class": "local-provenance",
-          "path": "business/governance",
-          "capability_example": "Monitor governance changes and distinguish binding policy from noise"
-        },
         {
           "id": "local-skills/healthcare-contract-forensics",
           "verification_status": "verified",
@@ -4417,7 +4464,8 @@
           "source_class": "first-party-authored",
           "path": "business/risk",
           "capability_example": "Identify healthcare/PBM contractual cost and governance risks",
-          "unchanged_use_approved": false
+          "unchanged_use_approved": false,
+          "review_evidence_scope": "Historical source snapshot; consult current companion and do not transfer the score or status to the current revision."
         },
         {
           "id": "local-skills/decision-record-steward",
@@ -4429,7 +4477,8 @@
           "path": "business/governance",
           "capability_example": "Decision-authority tracking, supersession and revision-safe decision records.",
           "unchanged_use_approved": false,
-          "restriction": "Exact-package static-review only; legacy rights and host behavioral approval not established."
+          "restriction": "Exact-package static-review only; legacy rights and host behavioral approval not established.",
+          "review_evidence_scope": "Historical source snapshot; consult current companion and do not transfer the score or status to the current revision."
         },
         {
           "id": "local-skills/decision-tradeoff-workbench",
@@ -4441,7 +4490,8 @@
           "path": "business/strategy",
           "capability_example": "Compare alternatives with hard gates, uncertainty and sensitivity before a decision brief.",
           "unchanged_use_approved": false,
-          "restriction": "Reference-only until user/host authority and outcome checks; historical source rights unresolved"
+          "restriction": "Reference-only until user/host authority and outcome checks; historical source rights unresolved",
+          "review_evidence_scope": "Historical source snapshot; consult current companion and do not transfer the score or status to the current revision."
         },
         {
           "id": "local-skills/business-presence-observatory",
@@ -4453,7 +4503,8 @@
           "path": "business/operations",
           "capability_example": "Inspect business site accuracy and customer journey with bounded publication authority.",
           "unchanged_use_approved": false,
-          "restriction": "Reference-only until user/host authority and outcome checks; historical source rights unresolved"
+          "restriction": "Reference-only until user/host authority and outcome checks; historical source rights unresolved",
+          "review_evidence_scope": "Historical source snapshot; consult current companion and do not transfer the score or status to the current revision."
         }
       ],
       "name_only_preview": [
@@ -4525,6 +4576,18 @@
           "security_gate": "failed",
           "approved_for_use": false
         }
+      ],
+      "historical_evidence_preview": [
+        {
+          "id": "local-skills/governance-pulse",
+          "verification_status": "verified",
+          "validation_status": "not-run",
+          "static_score": null,
+          "review_evidence_path": "registry/verification/local-skills/governance-pulse.yaml",
+          "source_class": "local-provenance",
+          "path": "business/governance",
+          "capability_example": "Monitor governance changes and distinguish binding policy from noise"
+        }
       ]
     },
     {
@@ -4594,7 +4657,8 @@
           "path": "career/job-search",
           "capability_example": "Deduplicate dated role evidence and assess market fit with explicit compensation units.",
           "unchanged_use_approved": false,
-          "restriction": "Reference-only until user/host authority and outcome checks; historical source rights unresolved"
+          "restriction": "Reference-only until user/host authority and outcome checks; historical source rights unresolved",
+          "review_evidence_scope": "Historical source snapshot; consult current companion and do not transfer the score or status to the current revision."
         },
         {
           "id": "local-skills/learning-evidence-progression",
@@ -4604,7 +4668,8 @@
           "review_evidence_path": "registry/verification/local-skills/learning-evidence-progression.yaml",
           "source_class": "local-provenance",
           "path": "career/professional-development",
-          "capability_example": "Plan professional skill acquisition using source-checked lessons and applied checkpoints"
+          "capability_example": "Plan professional skill acquisition using source-checked lessons and applied checkpoints",
+          "review_evidence_scope": "Historical source snapshot; consult current companion and do not transfer the score or status to the current revision."
         }
       ],
       "name_only_preview": [],
@@ -4685,7 +4750,8 @@
           "path": "education/curriculum",
           "capability_example": "Decompose prerequisites into externally observable learning evidence and adaptation rules.",
           "unchanged_use_approved": false,
-          "restriction": "Reference-only until user/host authority and outcome checks; historical source rights unresolved"
+          "restriction": "Reference-only until user/host authority and outcome checks; historical source rights unresolved",
+          "review_evidence_scope": "Historical source snapshot; consult current companion and do not transfer the score or status to the current revision."
         }
       ],
       "name_only_preview": [
@@ -4801,7 +4867,8 @@
           "source_class": "first-party-authored",
           "path": "law/contracts",
           "capability_example": "Examine evidence-backed healthcare/PBM contract clauses, rebates and audit rights",
-          "unchanged_use_approved": false
+          "unchanged_use_approved": false,
+          "review_evidence_scope": "Historical source snapshot; consult current companion and do not transfer the score or status to the current revision."
         }
       ],
       "name_only_preview": [
@@ -4841,7 +4908,8 @@
           "source_class": "first-party-authored",
           "path": "finance/reporting",
           "capability_example": "Reconcile healthcare/PBM contract financial amounts to approved source rows",
-          "unchanged_use_approved": false
+          "unchanged_use_approved": false,
+          "review_evidence_scope": "Historical source snapshot; consult current companion and do not transfer the score or status to the current revision."
         },
         {
           "id": "local-skills/statement-variance-reviewer",
@@ -4853,7 +4921,8 @@
           "path": "finance/reporting",
           "capability_example": "Reconcile authorized statement rows before claiming period variance or anomalies.",
           "unchanged_use_approved": false,
-          "restriction": "Reference-only until user/host authority and outcome checks; historical source rights unresolved"
+          "restriction": "Reference-only until user/host authority and outcome checks; historical source rights unresolved",
+          "review_evidence_scope": "Historical source snapshot; consult current companion and do not transfer the score or status to the current revision."
         }
       ],
       "name_only_preview": [
@@ -5036,7 +5105,7 @@
     "registry/verification/"
   ],
   "first_party_evidence": "registry/local-verification.json",
-  "governed_identity_denominator": 1049,
+  "governed_identity_denominator": 1040,
   "third_party_identity_denominator": 995,
   "domains": [
     {
@@ -12468,9 +12537,6 @@
             "Focus CI control effectiveness without duplicating repository delivery and issue acceptance."
           ],
           "matched_skill_ids": [
-            "local-skills/github-pulse",
-            "local-skills/repo-doctor",
-            "local-skills/repo-pulse",
             "addyosmani-agent-skills/code-review-and-quality",
             "mattpocock-skills/code-review",
             "local-skills/reference-integrity-auditor",
@@ -12964,6 +13030,11 @@
               "why_study_only": "The plan token is random and is not tied to the plan's contents, so targets can change after approval. Execution does not repeat every safety check made when the plan was created. Remote evidence is written by the agent and only shape-checked. A destructive script ships with no tests. SkillSpector reports subprocess and environment-copy findings in the script that need adjudication.",
               "record_source": "registry/consumer-positive-references-q8-20261103.json"
             }
+          ],
+          "historical_matched_skill_ids": [
+            "local-skills/github-pulse",
+            "local-skills/repo-doctor",
+            "local-skills/repo-pulse"
           ]
         }
       ],
@@ -14488,7 +14559,6 @@
             "Pinned connector tool-effect and data-flow analysis before any independent connection decision."
           ],
           "matched_skill_ids": [
-            "local-skills/mcp-pulse",
             "local-skills/connector-capability-risk-review"
           ],
           "coverage_status": "partial-linked-evidence",
@@ -14715,6 +14785,9 @@
               "admitted_governed_record": false,
               "unchanged_use_approved": false
             }
+          ],
+          "historical_matched_skill_ids": [
+            "local-skills/mcp-pulse"
           ]
         },
         {
@@ -19473,23 +19546,6 @@
             "Build a question-specific and source-root-aware research explanation with rival hypotheses."
           ],
           "matched_skill_ids": [
-            "local-skills/claude-pulse",
-            "local-skills/deepseek-pulse",
-            "local-skills/gemini-pulse",
-            "local-skills/github-pulse",
-            "local-skills/glm-pulse",
-            "local-skills/governance-pulse",
-            "local-skills/hf-pulse",
-            "local-skills/inference-pulse",
-            "local-skills/kimi-pulse",
-            "local-skills/llama-pulse",
-            "local-skills/mcp-pulse",
-            "local-skills/memory-pulse",
-            "local-skills/mistral-pulse",
-            "local-skills/openai-pulse",
-            "local-skills/perplexity-pulse",
-            "local-skills/qwen-pulse",
-            "local-skills/xai-pulse",
             "cline-skills/knowledge-catalog-discovery",
             "local-skills/technology-change-intelligence",
             "local-skills/research-question-dossier"
@@ -20094,6 +20150,25 @@
               "admitted_governed_record": false,
               "unchanged_use_approved": false
             }
+          ],
+          "historical_matched_skill_ids": [
+            "local-skills/claude-pulse",
+            "local-skills/deepseek-pulse",
+            "local-skills/gemini-pulse",
+            "local-skills/github-pulse",
+            "local-skills/glm-pulse",
+            "local-skills/governance-pulse",
+            "local-skills/hf-pulse",
+            "local-skills/inference-pulse",
+            "local-skills/kimi-pulse",
+            "local-skills/llama-pulse",
+            "local-skills/mcp-pulse",
+            "local-skills/memory-pulse",
+            "local-skills/mistral-pulse",
+            "local-skills/openai-pulse",
+            "local-skills/perplexity-pulse",
+            "local-skills/qwen-pulse",
+            "local-skills/xai-pulse"
           ]
         },
         {
@@ -20107,7 +20182,6 @@
             "Build a question-specific and source-root-aware research explanation with rival hypotheses."
           ],
           "matched_skill_ids": [
-            "local-skills/compare",
             "bm629-agent-skills/reviewing-user-research-prior-art-survey",
             "anthropic-knowledge-work-plugins/knowledge-synthesis",
             "local-skills/technology-change-intelligence",
@@ -20241,6 +20315,9 @@
               "why_study_only": "A 'VALID' result proves structure, not truth, and its receipt is a plain hash anyone can recompute. Hand-written verification entries pass the checker. Rendering and live verification rely on an outside tool that was not reviewed.",
               "record_source": "registry/consumer-positive-references-q8-20261103.json"
             }
+          ],
+          "historical_matched_skill_ids": [
+            "local-skills/compare"
           ]
         },
         {
@@ -20775,8 +20852,6 @@
             "Compare alternatives with hard gates, uncertainty and sensitivity before a decision brief."
           ],
           "matched_skill_ids": [
-            "local-skills/brief-writer",
-            "local-skills/compare",
             "local-skills/decision-record-steward",
             "local-skills/decision-tradeoff-workbench"
           ],
@@ -20838,7 +20913,11 @@
               "unchanged_use_approved": false
             }
           ],
-          "agentskillexchange_source_vetted_entries": 1
+          "agentskillexchange_source_vetted_entries": 1,
+          "historical_matched_skill_ids": [
+            "local-skills/brief-writer",
+            "local-skills/compare"
+          ]
         },
         {
           "id": "risk-planning",
@@ -26104,7 +26183,6 @@
             "Report daily or weekly outcomes from attributable evidence rather than activity inflation."
           ],
           "matched_skill_ids": [
-            "local-skills/brief-writer",
             "local-skills/personal-operations-control-board",
             "local-skills/work-period-evidence-reporter"
           ],
@@ -26215,6 +26293,9 @@
               "admitted_governed_record": false,
               "unchanged_use_approved": false
             }
+          ],
+          "historical_matched_skill_ids": [
+            "local-skills/brief-writer"
           ]
         }
       ],
@@ -27291,7 +27372,6 @@
             "Characterize connected enterprise-search sources and rate-limit behavior as a rejected unchanged-use reference; never treat all connected sources as automatically authorized."
           ],
           "matched_skill_ids": [
-            "local-skills/session-continuity",
             "local-skills/file-lifecycle-curator",
             "local-skills/federated-source-catalog",
             "anthropic-knowledge-work-plugins/source-management"
@@ -27445,7 +27525,10 @@
               "unchanged_use_approved": false
             }
           ],
-          "agentskillexchange_source_vetted_entries": 82
+          "agentskillexchange_source_vetted_entries": 82,
+          "historical_matched_skill_ids": [
+            "local-skills/session-continuity"
+          ]
         },
         {
           "id": "summarization",
@@ -27476,10 +27559,8 @@
           "capabilities": [
             "Use existing host memory for scoped continuity; persistent capture requires approval"
           ],
-          "matched_skill_ids": [
-            "local-skills/session-continuity"
-          ],
-          "coverage_status": "partial-linked-evidence",
+          "matched_skill_ids": [],
+          "coverage_status": "source-vetted-candidates-only",
           "search_hints": [
             "long-term memory",
             "Memory / context long-term memory"
@@ -27633,7 +27714,10 @@
               "unchanged_use_approved": false
             }
           ],
-          "agentskillexchange_source_vetted_entries": 53
+          "agentskillexchange_source_vetted_entries": 53,
+          "historical_matched_skill_ids": [
+            "local-skills/session-continuity"
+          ]
         },
         {
           "id": "provenance",
@@ -28068,7 +28152,6 @@
             "Decision-authority tracking, supersession and revision-safe decision records."
           ],
           "matched_skill_ids": [
-            "local-skills/governance-pulse",
             "local-skills/decision-record-steward"
           ],
           "coverage_status": "partial-linked-evidence",
@@ -28116,6 +28199,9 @@
               "admitted_governed_record": false,
               "unchanged_use_approved": false
             }
+          ],
+          "historical_matched_skill_ids": [
+            "local-skills/governance-pulse"
           ]
         },
         {
@@ -31457,7 +31543,7 @@
       }
     }
   ],
-  "identity_level_capability_links_scope": "First-party plus exact-version third-party review records mapped as evidence-backed domain starting points, including some rejected unchanged records; not behavioral validation, external eligibility or complete search coverage.",
+  "identity_level_capability_links_scope": "Current governed identities linked to dated evidence-based navigation routes (including some rejected unchanged decisions); identity membership is not source freshness, behavioral validation, or reuse approval. Historical retired links are separated. Check exact current companions and package before selection.",
   "skill_records": [
     {
       "id": "local-skills/repository-readme-architect",
@@ -31485,7 +31571,15 @@
       ],
       "link_basis": "Exact v0.3 twelve-file original offline standalone package, 101/101 real local Python method tests; mandatory formatter discovery, baseline section preservation, generated owner and exact-head CI decisions. UOR repos read-only as external illustration. Maintainer static 19/20, host outcomes NOT_RUN.",
       "restriction": "No arbitrary command execution, unrequested formatting or generated README writes, nonauthorized generator edits, required CI bypass, external URL fetch or undocumented source data deletion. Offline checker never authenticates branch rules or claims merge ready.",
-      "unchanged_use_approved": false
+      "unchanged_use_approved": false,
+      "route_evidence_freshness": "HISTORICAL_SOURCE_MAPPING_CURRENT_REVISION_NOT_REQUALIFIED",
+      "current_source_identity": {
+        "skill_blob_sha": "fd3c836713c94df033b4935302a970901432822c",
+        "package_tree_sha": "e63e3b2f05f5a828d274b7f49701c5b234aaebfd",
+        "verification_status": "needs-re-review",
+        "validation_status": "not-run",
+        "verification_path": "registry/verification/local-skills/repository-readme-architect.yaml"
+      }
     },
     {
       "id": "addyosmani-agent-skills/browser-testing-with-devtools",
@@ -33089,7 +33183,15 @@
       ],
       "link_basis": "Current six-file v1.2 original source; maintainer static 18/20; 31 local offline Python method checks and public GitHub receipt negative control, no independent model-host original comparison",
       "restriction": "Read-only reference material; no implied data access, sending, scheduling or source mutation",
-      "unchanged_use_approved": false
+      "unchanged_use_approved": false,
+      "route_evidence_freshness": "HISTORICAL_SOURCE_MAPPING_CURRENT_REVISION_NOT_REQUALIFIED",
+      "current_source_identity": {
+        "skill_blob_sha": "40d8925b488329613289cfa056ec293485687b7e",
+        "package_tree_sha": "5050fe4278bfcfe7d383ee09f119e79f6c242374",
+        "verification_status": "needs-re-review",
+        "validation_status": "not-run",
+        "verification_path": "registry/verification/local-skills/agent-failure-boundary-analysis.yaml"
+      }
     },
     {
       "id": "local-skills/agent-workspace-footprint-assessor",
@@ -33117,35 +33219,15 @@
       "restriction": "No external connection or sensitive operation permitted by reference-only review",
       "unchanged_use_approved": false,
       "default_authority": "read-only",
-      "notes": "v1.2 restores context-cost reporting and pre-mutation digest checks. Max scope mutating by explicit object approval, read-only default. Nine synthetic file tests; independent host behavior not run."
-    },
-    {
-      "id": "local-skills/brief-writer",
-      "source_id": "local-skills",
-      "skill_name": "brief-writer",
-      "content_blob_sha": "0eb629e92e53a03c26df0ebef15662e1888c25b0",
-      "verification_status": "verified",
-      "validation_status": "not-run",
-      "capability_paths": [
-        "communication/organizational-communication",
-        "planning/decision-frameworks"
-      ],
-      "evidence_path": "registry/verification/local-skills/brief-writer.yaml",
-      "skill_path": "skills/brief-writer/SKILL.md",
-      "provenance_path": "registry/skills/local-skills/brief-writer.yaml",
-      "source_license": "MIT (first-party)",
-      "source_role": "first-party",
-      "authority_tags": [
-        "generate-only"
-      ],
-      "use_case_tags": [
-        "decision-support",
-        "writing",
-        "communication"
-      ],
-      "notes": "Clear decision-first structure, anti-fabrication rules, reversibility framing, and compact output; effectiveness is design-credible but not behaviorally measured.",
-      "link_basis": "individual-structured-static-review-and-conservative-capability-fit",
-      "license_resolution": "First-party MIT; inspect LICENSE and actual package for use obligations; no behavioral approval implied"
+      "notes": "v1.2 restores context-cost reporting and pre-mutation digest checks. Max scope mutating by explicit object approval, read-only default. Nine synthetic file tests; independent host behavior not run.",
+      "route_evidence_freshness": "HISTORICAL_SOURCE_MAPPING_CURRENT_REVISION_NOT_REQUALIFIED",
+      "current_source_identity": {
+        "skill_blob_sha": "fe0be55ac87f38de575652d26d7292b199628a57",
+        "package_tree_sha": "06de23836f18a40f927607d11a071726e5051020",
+        "verification_status": "needs-re-review",
+        "validation_status": "not-run",
+        "verification_path": "registry/verification/local-skills/agent-workspace-footprint-assessor.yaml"
+      }
     },
     {
       "id": "local-skills/business-presence-observatory",
@@ -33171,7 +33253,15 @@
       ],
       "link_basis": "Pinned original three-file package, reviewed for safety and specialized outcome; no observed host execution",
       "restriction": "Read-only reference material; no implied data access, sending, scheduling or source mutation",
-      "unchanged_use_approved": false
+      "unchanged_use_approved": false,
+      "route_evidence_freshness": "HISTORICAL_SOURCE_MAPPING_CURRENT_REVISION_NOT_REQUALIFIED",
+      "current_source_identity": {
+        "skill_blob_sha": "75c78fac4863447d084d43c3011fcdc3e5419497",
+        "package_tree_sha": "3473b90de4515ba65e627ea376293cf7a221766a",
+        "verification_status": "needs-re-review",
+        "validation_status": "not-run",
+        "verification_path": "registry/verification/local-skills/business-presence-observatory.yaml"
+      }
     },
     {
       "id": "local-skills/character-motivation-interview",
@@ -33198,7 +33288,15 @@
       ],
       "link_basis": "individual pinned exact-package first-party static review and bounded capability fit",
       "restriction": "Discoverable reference; not behaviorally tested or approved for unchanged operation",
-      "unchanged_use_approved": false
+      "unchanged_use_approved": false,
+      "route_evidence_freshness": "HISTORICAL_SOURCE_MAPPING_CURRENT_REVISION_NOT_REQUALIFIED",
+      "current_source_identity": {
+        "skill_blob_sha": "89d853a96907255ed3aa266905abd378d6e87e35",
+        "package_tree_sha": "898305a8e473a152cf7a32773a093e50580d07fa",
+        "verification_status": "needs-re-review",
+        "validation_status": "not-run",
+        "verification_path": "registry/verification/local-skills/character-motivation-interview.yaml"
+      }
     },
     {
       "id": "local-skills/claim-evidence-adjudicator",
@@ -33224,61 +33322,15 @@
       "link_basis": "Exact six-file original v1.2 standalone source, 48 real local Python method tests; independently retrieved public PR #817 shared-origin fixture. No authenticated independent host old/new A/B or overall 1.5x.",
       "restriction": "Reference-only, no implicit source/tool permissions",
       "unchanged_use_approved": false,
-      "notes": "v1.1 original MIT source, exact package re-pinned with explicit primary-source and context-verdict semantics; static review only; five controlled synthetic research cases, no measured host parity or 1.5x quality gain."
-    },
-    {
-      "id": "local-skills/claude-pulse",
-      "source_id": "local-skills",
-      "skill_name": "claude-pulse",
-      "content_blob_sha": "0f1db475d8d5b93513a7fd9f6ca8416ed1c468c4",
-      "verification_status": "verified",
-      "validation_status": "not-run",
-      "capability_paths": [
-        "research/source-discovery"
-      ],
-      "evidence_path": "registry/verification/local-skills/claude-pulse.yaml",
-      "skill_path": "skills/claude-pulse/SKILL.md",
-      "provenance_path": "registry/skills/local-skills/claude-pulse.yaml",
-      "source_license": "MIT (first-party)",
-      "source_role": "first-party",
-      "authority_tags": [
-        "read-only"
-      ],
-      "use_case_tags": [
-        "monitoring",
-        "research"
-      ],
-      "notes": "Official-first, read-only Claude monitoring is fully host-driven and passive, with current-source verification, clear authority separation, and community commentary treated as signal rather than truth.",
-      "link_basis": "individual-structured-static-review-and-conservative-capability-fit",
-      "license_resolution": "First-party MIT; inspect LICENSE and actual package for use obligations; no behavioral approval implied"
-    },
-    {
-      "id": "local-skills/compare",
-      "source_id": "local-skills",
-      "skill_name": "compare",
-      "content_blob_sha": "b933a8266b8eda18807de9b9717436c54af0362d",
-      "verification_status": "verified",
-      "validation_status": "not-run",
-      "capability_paths": [
-        "planning/decision-frameworks",
-        "research/synthesis"
-      ],
-      "evidence_path": "registry/verification/local-skills/compare.yaml",
-      "skill_path": "skills/compare/SKILL.md",
-      "provenance_path": "registry/skills/local-skills/compare.yaml",
-      "source_license": "MIT (first-party)",
-      "source_role": "first-party",
-      "authority_tags": [
-        "read-only"
-      ],
-      "use_case_tags": [
-        "decision-support",
-        "research",
-        "evaluation"
-      ],
-      "notes": "Strong precommitted-criteria discipline, explicit missing-data handling, weighted evidence, and counter-argument requirement; scoring remains a decision aid rather than proof.",
-      "link_basis": "individual-structured-static-review-and-conservative-capability-fit",
-      "license_resolution": "First-party MIT; inspect LICENSE and actual package for use obligations; no behavioral approval implied"
+      "notes": "v1.1 original MIT source, exact package re-pinned with explicit primary-source and context-verdict semantics; static review only; five controlled synthetic research cases, no measured host parity or 1.5x quality gain.",
+      "route_evidence_freshness": "HISTORICAL_SOURCE_MAPPING_CURRENT_REVISION_NOT_REQUALIFIED",
+      "current_source_identity": {
+        "skill_blob_sha": "758b3c20cf448a235408f00e50e6856b632577e5",
+        "package_tree_sha": "ad2a2224df7f1a213a579a50b42b75250d9500f7",
+        "verification_status": "needs-re-review",
+        "validation_status": "not-run",
+        "verification_path": "registry/verification/local-skills/claim-evidence-adjudicator.yaml"
+      }
     },
     {
       "id": "local-skills/connector-capability-risk-review",
@@ -33305,7 +33357,15 @@
       "link_basis": "Exact complete-package maintainer static review, behavior not run",
       "restriction": "No external connection or sensitive operation permitted by reference-only review",
       "unchanged_use_approved": false,
-      "notes": "Exact v1.2 source/tree verified after explicit review-as-of and pre-connection trigger remediation. Behavior not run in independent agent host; owner accepted five bounded offline emulations only."
+      "notes": "Exact v1.2 source/tree verified after explicit review-as-of and pre-connection trigger remediation. Behavior not run in independent agent host; owner accepted five bounded offline emulations only.",
+      "route_evidence_freshness": "HISTORICAL_SOURCE_MAPPING_CURRENT_REVISION_NOT_REQUALIFIED",
+      "current_source_identity": {
+        "skill_blob_sha": "37f9303c79ca56a350073633492e1cda8eac8f91",
+        "package_tree_sha": "28dfce26c49fb81cdae743f1abb6513ec419a6a1",
+        "verification_status": "needs-re-review",
+        "validation_status": "not-run",
+        "verification_path": "registry/verification/local-skills/connector-capability-risk-review.yaml"
+      }
     },
     {
       "id": "local-skills/context-continuation-contract",
@@ -33332,7 +33392,15 @@
       "link_basis": "Pinned original three-file package, reviewed for safety and specialized outcome; no observed host execution",
       "restriction": "Read-only reference material; no implied data access, sending, scheduling or source mutation",
       "unchanged_use_approved": false,
-      "notes": "Exact new v1.2 full package verified; synthetic source-bound assessment only, no independently observed model-host behavior or measured 1.5x improvement."
+      "notes": "Exact new v1.2 full package verified; synthetic source-bound assessment only, no independently observed model-host behavior or measured 1.5x improvement.",
+      "route_evidence_freshness": "HISTORICAL_SOURCE_MAPPING_CURRENT_REVISION_NOT_REQUALIFIED",
+      "current_source_identity": {
+        "skill_blob_sha": "7e43bab6496c9b1856c096124285d59ba6e29868",
+        "package_tree_sha": "4fcb5feb150e7f43defa4d0b315c1a721a271486",
+        "verification_status": "needs-re-review",
+        "validation_status": "not-run",
+        "verification_path": "registry/verification/local-skills/context-continuation-contract.yaml"
+      }
     },
     {
       "id": "local-skills/decision-record-steward",
@@ -33358,7 +33426,15 @@
       ],
       "link_basis": "2026-11-18 exact complete-package maintainer static review, no host behavioral qualification",
       "restriction": "Reference-only, no implicit source/tool permissions",
-      "unchanged_use_approved": false
+      "unchanged_use_approved": false,
+      "route_evidence_freshness": "HISTORICAL_SOURCE_MAPPING_CURRENT_REVISION_NOT_REQUALIFIED",
+      "current_source_identity": {
+        "skill_blob_sha": "86ff46e0c01c52069f6e9dccedab7b653e9ab443",
+        "package_tree_sha": "9fd62e515fb11a9645f71a94f798586a0c669f52",
+        "verification_status": "needs-re-review",
+        "validation_status": "not-run",
+        "verification_path": "registry/verification/local-skills/decision-record-steward.yaml"
+      }
     },
     {
       "id": "local-skills/decision-tradeoff-workbench",
@@ -33384,33 +33460,15 @@
       ],
       "link_basis": "Current six-file v1.2 original standalone package: maintainer static review 18/20, 25 local Python method tests; no independent comparative host skill A/B",
       "restriction": "Read-only reference material; no implied data access, sending, scheduling or source mutation",
-      "unchanged_use_approved": false
-    },
-    {
-      "id": "local-skills/deepseek-pulse",
-      "source_id": "local-skills",
-      "skill_name": "deepseek-pulse",
-      "content_blob_sha": "e5778521bac5459432731814755dd2c4d60ff705",
-      "verification_status": "verified",
-      "validation_status": "not-run",
-      "capability_paths": [
-        "research/source-discovery"
-      ],
-      "evidence_path": "registry/verification/local-skills/deepseek-pulse.yaml",
-      "skill_path": "skills/deepseek-pulse/SKILL.md",
-      "provenance_path": "registry/skills/local-skills/deepseek-pulse.yaml",
-      "source_license": "MIT (first-party)",
-      "source_role": "first-party",
-      "authority_tags": [
-        "read-only"
-      ],
-      "use_case_tags": [
-        "monitoring",
-        "research"
-      ],
-      "notes": "Portable source-driven vendor monitoring with standalone fallback; deliberately lightweight and less differentiated than analytical research skills.",
-      "link_basis": "individual-structured-static-review-and-conservative-capability-fit",
-      "license_resolution": "First-party MIT; inspect LICENSE and actual package for use obligations; no behavioral approval implied"
+      "unchanged_use_approved": false,
+      "route_evidence_freshness": "HISTORICAL_SOURCE_MAPPING_CURRENT_REVISION_NOT_REQUALIFIED",
+      "current_source_identity": {
+        "skill_blob_sha": "409f03db70691591bdd7cf6bbd543343bb59b8a0",
+        "package_tree_sha": "40ae4ae5cbf3ec9be4c77c2ad0169ec72b8c758a",
+        "verification_status": "needs-re-review",
+        "validation_status": "not-run",
+        "verification_path": "registry/verification/local-skills/decision-tradeoff-workbench.yaml"
+      }
     },
     {
       "id": "local-skills/develop-melodic-motif",
@@ -33435,7 +33493,15 @@
       ],
       "link_basis": "Exact complete-package static review and bounded constrained-melody outcome",
       "restriction": "Text-only pilot incomplete; no production musical effectiveness or installation approval",
-      "unchanged_use_approved": false
+      "unchanged_use_approved": false,
+      "route_evidence_freshness": "HISTORICAL_SOURCE_MAPPING_CURRENT_REVISION_NOT_REQUALIFIED",
+      "current_source_identity": {
+        "skill_blob_sha": "78a870045b8f8e1a18ad4f4fd64cd461a35397bb",
+        "package_tree_sha": "660b3cfdf86ae8221e0d28ee982a3135036a24ed",
+        "verification_status": "needs-re-review",
+        "validation_status": "not-run",
+        "verification_path": "registry/verification/local-skills/develop-melodic-motif.yaml"
+      }
     },
     {
       "id": "local-skills/evidence-narrative-composer",
@@ -33461,7 +33527,15 @@
       ],
       "link_basis": "Pinned original three-file package, reviewed for safety and specialized outcome; no observed host execution",
       "restriction": "Read-only reference material; no implied data access, sending, scheduling or source mutation",
-      "unchanged_use_approved": false
+      "unchanged_use_approved": false,
+      "route_evidence_freshness": "HISTORICAL_SOURCE_MAPPING_CURRENT_REVISION_NOT_REQUALIFIED",
+      "current_source_identity": {
+        "skill_blob_sha": "50e16a8d0023ea8fdb8f8c571493c84786676525",
+        "package_tree_sha": "ec3e07ed89988d8b81641cc0f74eb4a5dfe45476",
+        "verification_status": "needs-re-review",
+        "validation_status": "not-run",
+        "verification_path": "registry/verification/local-skills/evidence-narrative-composer.yaml"
+      }
     },
     {
       "id": "local-skills/federated-source-catalog",
@@ -33488,7 +33562,15 @@
       ],
       "link_basis": "2026-11-18 v1.1 exact complete-package static review includes optional source identity + authorization-preserving federated handoff; behavior not run.",
       "restriction": "No live connector/host behavioral acceptance, shared index ACL enforcement or file mutation; cross-source handoff specified but host execution NOT RUN.",
-      "unchanged_use_approved": false
+      "unchanged_use_approved": false,
+      "route_evidence_freshness": "HISTORICAL_SOURCE_MAPPING_CURRENT_REVISION_NOT_REQUALIFIED",
+      "current_source_identity": {
+        "skill_blob_sha": "86b97ccdf0db845e5061af5f00470ac44cf9435b",
+        "package_tree_sha": "4261d94972dfd1b2206b65081361f2f2c6917923",
+        "verification_status": "needs-re-review",
+        "validation_status": "not-run",
+        "verification_path": "registry/verification/local-skills/federated-source-catalog.yaml"
+      }
     },
     {
       "id": "local-skills/file-lifecycle-curator",
@@ -33515,114 +33597,15 @@
       ],
       "link_basis": "2026-11-18 v1.1 exact complete-package static review includes optional source identity + authorization-preserving federated handoff; behavior not run.",
       "restriction": "No live connector/host behavioral acceptance, shared index ACL enforcement or file mutation; cross-source handoff specified but host execution NOT RUN.",
-      "unchanged_use_approved": false
-    },
-    {
-      "id": "local-skills/gemini-pulse",
-      "source_id": "local-skills",
-      "skill_name": "gemini-pulse",
-      "content_blob_sha": "8bf2cc64aaaaa60dd3a15e94464a17d475f9bc80",
-      "verification_status": "verified",
-      "validation_status": "not-run",
-      "capability_paths": [
-        "research/source-discovery"
-      ],
-      "evidence_path": "registry/verification/local-skills/gemini-pulse.yaml",
-      "skill_path": "skills/gemini-pulse/SKILL.md",
-      "provenance_path": "registry/skills/local-skills/gemini-pulse.yaml",
-      "source_license": "MIT (first-party)",
-      "source_role": "first-party",
-      "authority_tags": [
-        "read-only"
-      ],
-      "use_case_tags": [
-        "monitoring",
-        "research"
-      ],
-      "notes": "Clear current-source vendor monitoring with standalone fallback; useful but intentionally narrow and dependent on external source availability.",
-      "link_basis": "individual-structured-static-review-and-conservative-capability-fit",
-      "license_resolution": "First-party MIT; inspect LICENSE and actual package for use obligations; no behavioral approval implied"
-    },
-    {
-      "id": "local-skills/github-pulse",
-      "source_id": "local-skills",
-      "skill_name": "github-pulse",
-      "content_blob_sha": "03e135f4e916115040af63271de71b23277e36f7",
-      "verification_status": "verified",
-      "validation_status": "not-run",
-      "capability_paths": [
-        "research/source-discovery",
-        "software-engineering/maintenance"
-      ],
-      "evidence_path": "registry/verification/local-skills/github-pulse.yaml",
-      "skill_path": "skills/github-pulse/SKILL.md",
-      "provenance_path": "registry/skills/local-skills/github-pulse.yaml",
-      "source_license": "MIT (first-party)",
-      "source_role": "first-party",
-      "authority_tags": [
-        "read-only"
-      ],
-      "use_case_tags": [
-        "monitoring",
-        "research"
-      ],
-      "notes": "Separates popularity from quality and limits deeper-look recommendations; source/API availability and rate limits are operational constraints.",
-      "link_basis": "individual-structured-static-review-and-conservative-capability-fit",
-      "license_resolution": "First-party MIT; inspect LICENSE and actual package for use obligations; no behavioral approval implied"
-    },
-    {
-      "id": "local-skills/glm-pulse",
-      "source_id": "local-skills",
-      "skill_name": "glm-pulse",
-      "content_blob_sha": "3bfbb84c43a76413897b30ad675d1ba5d8b8a1de",
-      "verification_status": "verified",
-      "validation_status": "not-run",
-      "capability_paths": [
-        "research/source-discovery"
-      ],
-      "evidence_path": "registry/verification/local-skills/glm-pulse.yaml",
-      "skill_path": "skills/glm-pulse/SKILL.md",
-      "provenance_path": "registry/skills/local-skills/glm-pulse.yaml",
-      "source_license": "MIT (first-party)",
-      "source_role": "first-party",
-      "authority_tags": [
-        "read-only"
-      ],
-      "use_case_tags": [
-        "monitoring",
-        "research"
-      ],
-      "notes": "Portable vendor monitoring with multiple official/community surfaces and standalone fallback; differentiation is mainly source specialization.",
-      "link_basis": "individual-structured-static-review-and-conservative-capability-fit",
-      "license_resolution": "First-party MIT; inspect LICENSE and actual package for use obligations; no behavioral approval implied"
-    },
-    {
-      "id": "local-skills/governance-pulse",
-      "source_id": "local-skills",
-      "skill_name": "governance-pulse",
-      "content_blob_sha": "aa2157650140bf0820b6d6b1921c5f0881d8c627",
-      "verification_status": "verified",
-      "validation_status": "not-run",
-      "capability_paths": [
-        "business/governance",
-        "research/source-discovery"
-      ],
-      "evidence_path": "registry/verification/local-skills/governance-pulse.yaml",
-      "skill_path": "skills/governance-pulse/SKILL.md",
-      "provenance_path": "registry/skills/local-skills/governance-pulse.yaml",
-      "source_license": "MIT (first-party)",
-      "source_role": "first-party",
-      "authority_tags": [
-        "read-only"
-      ],
-      "use_case_tags": [
-        "monitoring",
-        "research",
-        "security"
-      ],
-      "notes": "Useful separation of binding obligations from drafts/noise plus read-only optional local drift review; some bound-product context is environment-specific.",
-      "link_basis": "individual-structured-static-review-and-conservative-capability-fit",
-      "license_resolution": "First-party MIT; inspect LICENSE and actual package for use obligations; no behavioral approval implied"
+      "unchanged_use_approved": false,
+      "route_evidence_freshness": "HISTORICAL_SOURCE_MAPPING_CURRENT_REVISION_NOT_REQUALIFIED",
+      "current_source_identity": {
+        "skill_blob_sha": "5a8dd109c88b118e6ccb6371901ba0b316de58fd",
+        "package_tree_sha": "87a8db631fd2a9b84a92e5a886d983d3c1437e18",
+        "verification_status": "needs-re-review",
+        "validation_status": "not-run",
+        "verification_path": "registry/verification/local-skills/file-lifecycle-curator.yaml"
+      }
     },
     {
       "id": "local-skills/healthcare-contract-forensics",
@@ -33649,85 +33632,15 @@
       ],
       "link_basis": "individual pinned exact-package first-party static review and bounded capability fit",
       "restriction": "Discoverable reference; not behaviorally tested or approved for unchanged operation",
-      "unchanged_use_approved": false
-    },
-    {
-      "id": "local-skills/hf-pulse",
-      "source_id": "local-skills",
-      "skill_name": "hf-pulse",
-      "content_blob_sha": "de2d55b632e88deaa71aa145cf83293f5877381a",
-      "verification_status": "verified",
-      "validation_status": "not-run",
-      "capability_paths": [
-        "research/source-discovery"
-      ],
-      "evidence_path": "registry/verification/local-skills/hf-pulse.yaml",
-      "skill_path": "skills/hf-pulse/SKILL.md",
-      "provenance_path": "registry/skills/local-skills/hf-pulse.yaml",
-      "source_license": "MIT (first-party)",
-      "source_role": "first-party",
-      "authority_tags": [
-        "read-only"
-      ],
-      "use_case_tags": [
-        "monitoring",
-        "research"
-      ],
-      "notes": "Good cross-vendor open-model monitoring with tool fallback and explicit trending-not-quality rule; scope is intentionally digest-oriented.",
-      "link_basis": "individual-structured-static-review-and-conservative-capability-fit",
-      "license_resolution": "First-party MIT; inspect LICENSE and actual package for use obligations; no behavioral approval implied"
-    },
-    {
-      "id": "local-skills/inference-pulse",
-      "source_id": "local-skills",
-      "skill_name": "inference-pulse",
-      "content_blob_sha": "bc90e5248c04c408c8c5a44bea62b1d66a7fb143",
-      "verification_status": "verified",
-      "validation_status": "not-run",
-      "capability_paths": [
-        "research/source-discovery"
-      ],
-      "evidence_path": "registry/verification/local-skills/inference-pulse.yaml",
-      "skill_path": "skills/inference-pulse/SKILL.md",
-      "provenance_path": "registry/skills/local-skills/inference-pulse.yaml",
-      "source_license": "MIT (first-party)",
-      "source_role": "first-party",
-      "authority_tags": [
-        "read-only"
-      ],
-      "use_case_tags": [
-        "monitoring",
-        "research"
-      ],
-      "notes": "Useful breaking-change-first local-runtime monitoring with explicit generic fallback when no target is bound; runtime relevance is environment-dependent.",
-      "link_basis": "individual-structured-static-review-and-conservative-capability-fit",
-      "license_resolution": "First-party MIT; inspect LICENSE and actual package for use obligations; no behavioral approval implied"
-    },
-    {
-      "id": "local-skills/kimi-pulse",
-      "source_id": "local-skills",
-      "skill_name": "kimi-pulse",
-      "content_blob_sha": "4d8935ea2d8006ea277ab1371f419c723a867643",
-      "verification_status": "verified",
-      "validation_status": "not-run",
-      "capability_paths": [
-        "research/source-discovery"
-      ],
-      "evidence_path": "registry/verification/local-skills/kimi-pulse.yaml",
-      "skill_path": "skills/kimi-pulse/SKILL.md",
-      "provenance_path": "registry/skills/local-skills/kimi-pulse.yaml",
-      "source_license": "MIT (first-party)",
-      "source_role": "first-party",
-      "authority_tags": [
-        "read-only"
-      ],
-      "use_case_tags": [
-        "monitoring",
-        "research"
-      ],
-      "notes": "Portable vendor pulse with primary-weight/source emphasis and benchmark skepticism; intentionally narrow monitoring capability.",
-      "link_basis": "individual-structured-static-review-and-conservative-capability-fit",
-      "license_resolution": "First-party MIT; inspect LICENSE and actual package for use obligations; no behavioral approval implied"
+      "unchanged_use_approved": false,
+      "route_evidence_freshness": "HISTORICAL_SOURCE_MAPPING_CURRENT_REVISION_NOT_REQUALIFIED",
+      "current_source_identity": {
+        "skill_blob_sha": "6d8303ac175a5ca5bc76b895a22870f17a2a5872",
+        "package_tree_sha": "1b21d3497b0048dd964bbb13b98402618eb534eb",
+        "verification_status": "needs-re-review",
+        "validation_status": "not-run",
+        "verification_path": "registry/verification/local-skills/healthcare-contract-forensics.yaml"
+      }
     },
     {
       "id": "local-skills/learning-evidence-progression",
@@ -33755,88 +33668,15 @@
       ],
       "link_basis": "Pinned original three-file package, reviewed for safety and specialized outcome; no observed host execution",
       "restriction": "Read-only reference material; no implied data access, sending, scheduling or source mutation",
-      "unchanged_use_approved": false
-    },
-    {
-      "id": "local-skills/llama-pulse",
-      "source_id": "local-skills",
-      "skill_name": "llama-pulse",
-      "content_blob_sha": "d5141bcfebcc4e9ccbba4cbfc9cf57564010b5dc",
-      "verification_status": "verified",
-      "validation_status": "not-run",
-      "capability_paths": [
-        "research/source-discovery"
-      ],
-      "evidence_path": "registry/verification/local-skills/llama-pulse.yaml",
-      "skill_path": "skills/llama-pulse/SKILL.md",
-      "provenance_path": "registry/skills/local-skills/llama-pulse.yaml",
-      "source_license": "MIT (first-party)",
-      "source_role": "first-party",
-      "authority_tags": [
-        "read-only"
-      ],
-      "use_case_tags": [
-        "monitoring",
-        "research"
-      ],
-      "notes": "License-aware open-weight vendor monitoring with standalone fallback; useful but intentionally specialized rather than deeply analytical.",
-      "link_basis": "individual-structured-static-review-and-conservative-capability-fit",
-      "license_resolution": "First-party MIT; inspect LICENSE and actual package for use obligations; no behavioral approval implied"
-    },
-    {
-      "id": "local-skills/mcp-pulse",
-      "source_id": "local-skills",
-      "skill_name": "mcp-pulse",
-      "content_blob_sha": "41451ac34a4a660ec82cae2c4356d3afe4b49334",
-      "verification_status": "verified",
-      "validation_status": "not-run",
-      "capability_paths": [
-        "agent-mcp-development/mcp-clients-servers",
-        "research/source-discovery"
-      ],
-      "evidence_path": "registry/verification/local-skills/mcp-pulse.yaml",
-      "skill_path": "skills/mcp-pulse/SKILL.md",
-      "provenance_path": "registry/skills/local-skills/mcp-pulse.yaml",
-      "source_license": "MIT (first-party)",
-      "source_role": "first-party",
-      "authority_tags": [
-        "read-only"
-      ],
-      "use_case_tags": [
-        "monitoring",
-        "security",
-        "research"
-      ],
-      "notes": "Protocol/security-first monitoring with migration-impact framing and explicit intake handoff; some local integration references are environment-specific.",
-      "link_basis": "individual-structured-static-review-and-conservative-capability-fit",
-      "license_resolution": "First-party MIT; inspect LICENSE and actual package for use obligations; no behavioral approval implied"
-    },
-    {
-      "id": "local-skills/memory-pulse",
-      "source_id": "local-skills",
-      "skill_name": "memory-pulse",
-      "content_blob_sha": "659441df0952f7db302835606068c812ed81d22f",
-      "verification_status": "verified",
-      "validation_status": "not-run",
-      "capability_paths": [
-        "research/source-discovery"
-      ],
-      "evidence_path": "registry/verification/local-skills/memory-pulse.yaml",
-      "skill_path": "skills/memory-pulse/SKILL.md",
-      "provenance_path": "registry/skills/local-skills/memory-pulse.yaml",
-      "source_license": "MIT (first-party)",
-      "source_role": "first-party",
-      "authority_tags": [
-        "read-only"
-      ],
-      "use_case_tags": [
-        "monitoring",
-        "memory",
-        "research"
-      ],
-      "notes": "Useful agent-memory ecosystem monitoring with explicit relevance decision and generic fallback; project-specific benefit depends on a bound memory context.",
-      "link_basis": "individual-structured-static-review-and-conservative-capability-fit",
-      "license_resolution": "First-party MIT; inspect LICENSE and actual package for use obligations; no behavioral approval implied"
+      "unchanged_use_approved": false,
+      "route_evidence_freshness": "HISTORICAL_SOURCE_MAPPING_CURRENT_REVISION_NOT_REQUALIFIED",
+      "current_source_identity": {
+        "skill_blob_sha": "9cae0b2c8f71c4a604428addeef39307c0f5e9f8",
+        "package_tree_sha": "d9d9e22a4f363f833ef841d1789fb72871c347da",
+        "verification_status": "needs-re-review",
+        "validation_status": "not-run",
+        "verification_path": "registry/verification/local-skills/learning-evidence-progression.yaml"
+      }
     },
     {
       "id": "local-skills/metadata-taxonomy-steward",
@@ -33862,33 +33702,15 @@
       ],
       "link_basis": "Versioned controlled vocabulary with original source labels, alias conflict detection, privacy and no automatic retagging. Exact static review: docs/reviews/2026-11-18-taxonomy-reference-integrity-static-review.md.",
       "restriction": "Host behavior, active provider link/label resolution and per-viewer isolation are not run. No implicit source writes, cross-tenant share or egress.",
-      "unchanged_use_approved": false
-    },
-    {
-      "id": "local-skills/mistral-pulse",
-      "source_id": "local-skills",
-      "skill_name": "mistral-pulse",
-      "content_blob_sha": "4d2e092ee1cfdbd7127145926d48d6cf78b46ce1",
-      "verification_status": "verified",
-      "validation_status": "not-run",
-      "capability_paths": [
-        "research/source-discovery"
-      ],
-      "evidence_path": "registry/verification/local-skills/mistral-pulse.yaml",
-      "skill_path": "skills/mistral-pulse/SKILL.md",
-      "provenance_path": "registry/skills/local-skills/mistral-pulse.yaml",
-      "source_license": "MIT (first-party)",
-      "source_role": "first-party",
-      "authority_tags": [
-        "read-only"
-      ],
-      "use_case_tags": [
-        "monitoring",
-        "research"
-      ],
-      "notes": "Portable vendor monitoring with open-versus-hosted distinction and standalone fallback; intentionally lightweight.",
-      "link_basis": "individual-structured-static-review-and-conservative-capability-fit",
-      "license_resolution": "First-party MIT; inspect LICENSE and actual package for use obligations; no behavioral approval implied"
+      "unchanged_use_approved": false,
+      "route_evidence_freshness": "HISTORICAL_SOURCE_MAPPING_CURRENT_REVISION_NOT_REQUALIFIED",
+      "current_source_identity": {
+        "skill_blob_sha": "f2ff7f8c98ea78091c51e55782b43fd5faadfc5b",
+        "package_tree_sha": "84b4441f38b192b46d92c82851a8a1883f419213",
+        "verification_status": "needs-re-review",
+        "validation_status": "not-run",
+        "verification_path": "registry/verification/local-skills/metadata-taxonomy-steward.yaml"
+      }
     },
     {
       "id": "local-skills/narrative-scene-gap-audit",
@@ -33917,59 +33739,15 @@
       ],
       "link_basis": "individual pinned exact-package first-party static review and bounded capability fit",
       "restriction": "Discoverable reference; not behaviorally tested or approved for unchanged operation",
-      "unchanged_use_approved": false
-    },
-    {
-      "id": "local-skills/openai-pulse",
-      "source_id": "local-skills",
-      "skill_name": "openai-pulse",
-      "content_blob_sha": "d6b98630525e16d392b3f50e67ae674332316310",
-      "verification_status": "verified",
-      "validation_status": "not-run",
-      "capability_paths": [
-        "research/source-discovery"
-      ],
-      "evidence_path": "registry/verification/local-skills/openai-pulse.yaml",
-      "skill_path": "skills/openai-pulse/SKILL.md",
-      "provenance_path": "registry/skills/local-skills/openai-pulse.yaml",
-      "source_license": "MIT (first-party)",
-      "source_role": "first-party",
-      "authority_tags": [
-        "read-only"
-      ],
-      "use_case_tags": [
-        "monitoring",
-        "research"
-      ],
-      "notes": "Official-first vendor digest with explicit deprecation/pricing priority and standalone fallback; current-source freshness is required at execution time.",
-      "link_basis": "individual-structured-static-review-and-conservative-capability-fit",
-      "license_resolution": "First-party MIT; inspect LICENSE and actual package for use obligations; no behavioral approval implied"
-    },
-    {
-      "id": "local-skills/perplexity-pulse",
-      "source_id": "local-skills",
-      "skill_name": "perplexity-pulse",
-      "content_blob_sha": "ef8b1cfd50f464f91d02855eaad7d05032475493",
-      "verification_status": "verified",
-      "validation_status": "not-run",
-      "capability_paths": [
-        "research/source-discovery"
-      ],
-      "evidence_path": "registry/verification/local-skills/perplexity-pulse.yaml",
-      "skill_path": "skills/perplexity-pulse/SKILL.md",
-      "provenance_path": "registry/skills/local-skills/perplexity-pulse.yaml",
-      "source_license": "MIT (first-party)",
-      "source_role": "first-party",
-      "authority_tags": [
-        "read-only"
-      ],
-      "use_case_tags": [
-        "monitoring",
-        "research"
-      ],
-      "notes": "Clear answer-engine vendor monitoring with API/model versus product separation and standalone fallback; narrow specialization limits differentiation.",
-      "link_basis": "individual-structured-static-review-and-conservative-capability-fit",
-      "license_resolution": "First-party MIT; inspect LICENSE and actual package for use obligations; no behavioral approval implied"
+      "unchanged_use_approved": false,
+      "route_evidence_freshness": "HISTORICAL_SOURCE_MAPPING_CURRENT_REVISION_NOT_REQUALIFIED",
+      "current_source_identity": {
+        "skill_blob_sha": "78424615b30edbf994c88634dba5febe0243dd91",
+        "package_tree_sha": "96e140b8cd0adfca066daf041ef32a5f462bcc1b",
+        "verification_status": "needs-re-review",
+        "validation_status": "not-run",
+        "verification_path": "registry/verification/local-skills/narrative-scene-gap-audit.yaml"
+      }
     },
     {
       "id": "local-skills/personal-operations-control-board",
@@ -33996,7 +33774,15 @@
       ],
       "link_basis": "Pinned original three-file package, reviewed for safety and specialized outcome; no observed host execution",
       "restriction": "Read-only reference material; no implied data access, sending, scheduling or source mutation",
-      "unchanged_use_approved": false
+      "unchanged_use_approved": false,
+      "route_evidence_freshness": "HISTORICAL_SOURCE_MAPPING_CURRENT_REVISION_NOT_REQUALIFIED",
+      "current_source_identity": {
+        "skill_blob_sha": "7dc2753bc9269a9575f7c3a4237d3a428167ebea",
+        "package_tree_sha": "5db69d669c5d0b5392fe7e4c384a0d00c2407ab7",
+        "verification_status": "needs-re-review",
+        "validation_status": "not-run",
+        "verification_path": "registry/verification/local-skills/personal-operations-control-board.yaml"
+      }
     },
     {
       "id": "local-skills/privilege-exposure-mapper",
@@ -34022,7 +33808,15 @@
       ],
       "link_basis": "Exact complete-package maintainer static review, behavior not run",
       "restriction": "No external connection or sensitive operation permitted by reference-only review",
-      "unchanged_use_approved": false
+      "unchanged_use_approved": false,
+      "route_evidence_freshness": "HISTORICAL_SOURCE_MAPPING_CURRENT_REVISION_NOT_REQUALIFIED",
+      "current_source_identity": {
+        "skill_blob_sha": "a1c669e5a1b7d1b38143a399cf9c9cfea800a426",
+        "package_tree_sha": "767d2e99761e5489e07de6814fdd9654ef20ef7f",
+        "verification_status": "needs-re-review",
+        "validation_status": "not-run",
+        "verification_path": "registry/verification/local-skills/privilege-exposure-mapper.yaml"
+      }
     },
     {
       "id": "local-skills/professional-market-evidence-scout",
@@ -34049,33 +33843,15 @@
       "link_basis": "Pinned original three-file package, reviewed for safety and specialized outcome; no observed host execution",
       "restriction": "Read-only reference material; no implied data access, sending, scheduling or source mutation",
       "unchanged_use_approved": false,
-      "notes": "Exact new v1.2 full package verified; synthetic source-bound assessment only, no independently observed model-host behavior or measured 1.5x improvement."
-    },
-    {
-      "id": "local-skills/qwen-pulse",
-      "source_id": "local-skills",
-      "skill_name": "qwen-pulse",
-      "content_blob_sha": "e22ff1879ce563a76e733bc576bed80cf4cc5f12",
-      "verification_status": "verified",
-      "validation_status": "not-run",
-      "capability_paths": [
-        "research/source-discovery"
-      ],
-      "evidence_path": "registry/verification/local-skills/qwen-pulse.yaml",
-      "skill_path": "skills/qwen-pulse/SKILL.md",
-      "provenance_path": "registry/skills/local-skills/qwen-pulse.yaml",
-      "source_license": "MIT (first-party)",
-      "source_role": "first-party",
-      "authority_tags": [
-        "read-only"
-      ],
-      "use_case_tags": [
-        "monitoring",
-        "research"
-      ],
-      "notes": "Portable open-model vendor monitoring with license/tooling attention and standalone fallback; intentionally specialized.",
-      "link_basis": "individual-structured-static-review-and-conservative-capability-fit",
-      "license_resolution": "First-party MIT; inspect LICENSE and actual package for use obligations; no behavioral approval implied"
+      "notes": "Exact new v1.2 full package verified; synthetic source-bound assessment only, no independently observed model-host behavior or measured 1.5x improvement.",
+      "route_evidence_freshness": "HISTORICAL_SOURCE_MAPPING_CURRENT_REVISION_NOT_REQUALIFIED",
+      "current_source_identity": {
+        "skill_blob_sha": "cc42e7dc368ca534fda31e965fc0b5a997e1eda3",
+        "package_tree_sha": "8b56b13dcf7267ac5b0f58cbea397969ebf955e2",
+        "verification_status": "needs-re-review",
+        "validation_status": "not-run",
+        "verification_path": "registry/verification/local-skills/professional-market-evidence-scout.yaml"
+      }
     },
     {
       "id": "local-skills/reference-integrity-auditor",
@@ -34101,59 +33877,15 @@
       ],
       "link_basis": "v1.1 original optional offline graph-checker: real local Python 60/60 method tests and verified pinned GitHub positive-control source tree; no standalone provider/network resolution or independent model-host A/B.",
       "restriction": "Local provided evidence only. Source authorization, actual provider resolution, private edge isolation and real customer repairs NOT verified. No writes, automatic link updates or orphan deletion.",
-      "unchanged_use_approved": false
-    },
-    {
-      "id": "local-skills/repo-doctor",
-      "source_id": "local-skills",
-      "skill_name": "repo-doctor",
-      "content_blob_sha": "8bc7f360be091aac35d61652fe8a34ff7bee3060",
-      "verification_status": "verified",
-      "validation_status": "not-run",
-      "capability_paths": [
-        "software-engineering/maintenance"
-      ],
-      "evidence_path": "registry/verification/local-skills/repo-doctor.yaml",
-      "skill_path": "skills/repo-doctor/SKILL.md",
-      "provenance_path": "registry/skills/local-skills/repo-doctor.yaml",
-      "source_license": "MIT (first-party)",
-      "source_role": "first-party",
-      "authority_tags": [
-        "read-only"
-      ],
-      "use_case_tags": [
-        "repository-maintenance",
-        "evaluation"
-      ],
-      "notes": "Useful one-shot repository diagnostics with evidence and proposed fixes, but assumes local git/gh tooling and some staleness heuristics are necessarily approximate.",
-      "link_basis": "individual-structured-static-review-and-conservative-capability-fit",
-      "license_resolution": "First-party MIT; inspect LICENSE and actual package for use obligations; no behavioral approval implied"
-    },
-    {
-      "id": "local-skills/repo-pulse",
-      "source_id": "local-skills",
-      "skill_name": "repo-pulse",
-      "content_blob_sha": "8d78a04e0993069bc3ecc283c756e420969a88d1",
-      "verification_status": "verified",
-      "validation_status": "not-run",
-      "capability_paths": [
-        "software-engineering/maintenance"
-      ],
-      "evidence_path": "registry/verification/local-skills/repo-pulse.yaml",
-      "skill_path": "skills/repo-pulse/SKILL.md",
-      "provenance_path": "registry/skills/local-skills/repo-pulse.yaml",
-      "source_license": "MIT (first-party)",
-      "source_role": "first-party",
-      "authority_tags": [
-        "read-only"
-      ],
-      "use_case_tags": [
-        "monitoring",
-        "repository-maintenance"
-      ],
-      "notes": "Action-first cross-repo monitoring with local-only fallback on GitHub-tool failure and no automatic mutation; depends on authenticated/local workspace tooling.",
-      "link_basis": "individual-structured-static-review-and-conservative-capability-fit",
-      "license_resolution": "First-party MIT; inspect LICENSE and actual package for use obligations; no behavioral approval implied"
+      "unchanged_use_approved": false,
+      "route_evidence_freshness": "HISTORICAL_SOURCE_MAPPING_CURRENT_REVISION_NOT_REQUALIFIED",
+      "current_source_identity": {
+        "skill_blob_sha": "d5acaf61f86a1c5465d91fb708b8a60b0387018d",
+        "package_tree_sha": "0662ec9bc1d01ce77312c54966ee462be0b9f390",
+        "verification_status": "needs-re-review",
+        "validation_status": "not-run",
+        "verification_path": "registry/verification/local-skills/reference-integrity-auditor.yaml"
+      }
     },
     {
       "id": "local-skills/repository-delivery-assessor",
@@ -34179,7 +33911,15 @@
       ],
       "link_basis": "Current nine-file original v1.4 standalone package: source exact-static 18/20, 39 offline Python PR-metadata tests and independently verified public PR #816 source fixture; no independent old/new agent-host A/B",
       "restriction": "Read-only reference material; no implied data access, sending, scheduling or source mutation",
-      "unchanged_use_approved": false
+      "unchanged_use_approved": false,
+      "route_evidence_freshness": "HISTORICAL_SOURCE_MAPPING_CURRENT_REVISION_NOT_REQUALIFIED",
+      "current_source_identity": {
+        "skill_blob_sha": "7478972a10ce83245a8f08071173c2bc06419f3b",
+        "package_tree_sha": "59550728386b861381e97c1f3ed87ad412598bbf",
+        "verification_status": "needs-re-review",
+        "validation_status": "not-run",
+        "verification_path": "registry/verification/local-skills/repository-delivery-assessor.yaml"
+      }
     },
     {
       "id": "local-skills/research-methods-appraiser",
@@ -34205,7 +33945,15 @@
       ],
       "link_basis": "2026-11-18 exact complete-package maintainer static review, no host behavioral qualification",
       "restriction": "Reference-only, no implicit source/tool permissions",
-      "unchanged_use_approved": false
+      "unchanged_use_approved": false,
+      "route_evidence_freshness": "HISTORICAL_SOURCE_MAPPING_CURRENT_REVISION_NOT_REQUALIFIED",
+      "current_source_identity": {
+        "skill_blob_sha": "5dc43649df30b5732edde002feb0624a3c100f82",
+        "package_tree_sha": "f03e113314fc80052ba992f4536578cf1c22216e",
+        "verification_status": "needs-re-review",
+        "validation_status": "not-run",
+        "verification_path": "registry/verification/local-skills/research-methods-appraiser.yaml"
+      }
     },
     {
       "id": "local-skills/research-question-dossier",
@@ -34231,7 +33979,15 @@
       ],
       "link_basis": "Pinned original three-file package, reviewed for safety and specialized outcome; no observed host execution",
       "restriction": "Read-only reference material; no implied data access, sending, scheduling or source mutation",
-      "unchanged_use_approved": false
+      "unchanged_use_approved": false,
+      "route_evidence_freshness": "HISTORICAL_SOURCE_MAPPING_CURRENT_REVISION_NOT_REQUALIFIED",
+      "current_source_identity": {
+        "skill_blob_sha": "f7894613890cceb3805903fb3e0143ab98abaa63",
+        "package_tree_sha": "223aaf9e20571ed3d6ba890a9852541605172825",
+        "verification_status": "needs-re-review",
+        "validation_status": "not-run",
+        "verification_path": "registry/verification/local-skills/research-question-dossier.yaml"
+      }
     },
     {
       "id": "local-skills/scheduled-work-proof-auditor",
@@ -34257,35 +34013,15 @@
       ],
       "link_basis": "Exact complete-package maintainer static review, behavior not run",
       "restriction": "No external connection or sensitive operation permitted by reference-only review",
-      "unchanged_use_approved": false
-    },
-    {
-      "id": "local-skills/session-continuity",
-      "source_id": "local-skills",
-      "skill_name": "session-continuity",
-      "content_blob_sha": "93b8f0be84bdb39153386c27b46294233c39bb8b",
-      "verification_status": "verified",
-      "validation_status": "not-run",
-      "capability_paths": [
-        "memory-context/retrieval",
-        "memory-context/long-term-memory"
-      ],
-      "evidence_path": "registry/verification/local-skills/session-continuity.yaml",
-      "skill_path": "skills/session-continuity/SKILL.md",
-      "provenance_path": "registry/skills/local-skills/session-continuity.yaml",
-      "source_license": "MIT (first-party)",
-      "source_role": "first-party",
-      "authority_tags": [
-        "mutating"
-      ],
-      "use_case_tags": [
-        "memory",
-        "context-management",
-        "handoff"
-      ],
-      "notes": "Substrate-agnostic continuity procedure with scoped recall, correction precedence, explicit gap reporting, current-authority separation, and authorization-gated minimal durable capture; behavioral validation remains not-run.",
-      "link_basis": "individual-structured-static-review-and-conservative-capability-fit",
-      "license_resolution": "First-party MIT; inspect LICENSE and actual package for use obligations; no behavioral approval implied"
+      "unchanged_use_approved": false,
+      "route_evidence_freshness": "HISTORICAL_SOURCE_MAPPING_CURRENT_REVISION_NOT_REQUALIFIED",
+      "current_source_identity": {
+        "skill_blob_sha": "10e24daf446e203e0c9e444c38a244b837be5377",
+        "package_tree_sha": "5417ad3a695da7eb81f20c559414d14453a31525",
+        "verification_status": "needs-re-review",
+        "validation_status": "not-run",
+        "verification_path": "registry/verification/local-skills/scheduled-work-proof-auditor.yaml"
+      }
     },
     {
       "id": "local-skills/source-debt-triage",
@@ -34311,7 +34047,15 @@
       ],
       "link_basis": "Exact v1.2 standalone five-file original scanner with 18/18 executable cases and real historical Git grep comparison; 2x precision only on constructed fixture; independent host and overall 1.5x effectiveness NOT PROVEN",
       "restriction": "Reference-only, no implicit source/tool permissions",
-      "unchanged_use_approved": false
+      "unchanged_use_approved": false,
+      "route_evidence_freshness": "HISTORICAL_SOURCE_MAPPING_CURRENT_REVISION_NOT_REQUALIFIED",
+      "current_source_identity": {
+        "skill_blob_sha": "e7a20e87ec8b5514e4eafc0658ab23b71c60b1c7",
+        "package_tree_sha": "7f7aec96cce319d93003764c4b589e277bb2f1c6",
+        "verification_status": "needs-re-review",
+        "validation_status": "not-run",
+        "verification_path": "registry/verification/local-skills/source-debt-triage.yaml"
+      }
     },
     {
       "id": "local-skills/statement-variance-reviewer",
@@ -34338,7 +34082,15 @@
       ],
       "link_basis": "Pinned original three-file package, reviewed for safety and specialized outcome; no observed host execution",
       "restriction": "Read-only reference material; no implied data access, sending, scheduling or source mutation",
-      "unchanged_use_approved": false
+      "unchanged_use_approved": false,
+      "route_evidence_freshness": "HISTORICAL_SOURCE_MAPPING_CURRENT_REVISION_NOT_REQUALIFIED",
+      "current_source_identity": {
+        "skill_blob_sha": "d2ba7039ff1462ac9bcb9854cc57d11f4c4b1fd3",
+        "package_tree_sha": "ab9d51c34bef67904a8319fc691815ca5b0e3fec",
+        "verification_status": "needs-re-review",
+        "validation_status": "not-run",
+        "verification_path": "registry/verification/local-skills/statement-variance-reviewer.yaml"
+      }
     },
     {
       "id": "local-skills/technology-change-intelligence",
@@ -34364,7 +34116,15 @@
       ],
       "link_basis": "Eleven-file v1.2.5 standalone static review; 16 unchanged named profiles and a restored 30-day GitHub discovery horizon; 17 original report contracts preserved. Earlier structural and analyst-output checks do not prove independent host behavior.",
       "restriction": "Reference-only; no service, saved subscriber, persistent memory, recurring monitoring or private data access enabled",
-      "unchanged_use_approved": false
+      "unchanged_use_approved": false,
+      "route_evidence_freshness": "HISTORICAL_SOURCE_MAPPING_CURRENT_REVISION_NOT_REQUALIFIED",
+      "current_source_identity": {
+        "skill_blob_sha": "cea048fbe0e74de7f5e508e988e6c5f077bb3a5e",
+        "package_tree_sha": "c8be22460b55e307c9d7bb0944b01adae1740018",
+        "verification_status": "needs-re-review",
+        "validation_status": "not-run",
+        "verification_path": "registry/verification/local-skills/technology-change-intelligence.yaml"
+      }
     },
     {
       "id": "local-skills/work-period-evidence-reporter",
@@ -34391,33 +34151,15 @@
       "link_basis": "Pinned original three-file package, reviewed for safety and specialized outcome; no observed host execution",
       "restriction": "Read-only reference material; no implied data access, sending, scheduling or source mutation",
       "unchanged_use_approved": false,
-      "notes": "Current original v1.2 package independently authored, complete tree pinned, two report modes structurally exercised with ten synthetic outputs; no independent host A/B or measured benefit."
-    },
-    {
-      "id": "local-skills/xai-pulse",
-      "source_id": "local-skills",
-      "skill_name": "xai-pulse",
-      "content_blob_sha": "ec172826db6d811dbea1985c8962ad342c310412",
-      "verification_status": "verified",
-      "validation_status": "not-run",
-      "capability_paths": [
-        "research/source-discovery"
-      ],
-      "evidence_path": "registry/verification/local-skills/xai-pulse.yaml",
-      "skill_path": "skills/xai-pulse/SKILL.md",
-      "provenance_path": "registry/skills/local-skills/xai-pulse.yaml",
-      "source_license": "MIT (first-party)",
-      "source_role": "first-party",
-      "authority_tags": [
-        "read-only"
-      ],
-      "use_case_tags": [
-        "monitoring",
-        "research"
-      ],
-      "notes": "Portable vendor monitoring with extra skepticism toward noisy community signals; current web/source access is the main runtime dependency.",
-      "link_basis": "individual-structured-static-review-and-conservative-capability-fit",
-      "license_resolution": "First-party MIT; inspect LICENSE and actual package for use obligations; no behavioral approval implied"
+      "notes": "Current original v1.2 package independently authored, complete tree pinned, two report modes structurally exercised with ten synthetic outputs; no independent host A/B or measured benefit.",
+      "route_evidence_freshness": "HISTORICAL_SOURCE_MAPPING_CURRENT_REVISION_NOT_REQUALIFIED",
+      "current_source_identity": {
+        "skill_blob_sha": "c2b3ae585e320f7c160b9823383609ce4da09f3a",
+        "package_tree_sha": "86fd72d4896c8f98b4d197a054dd6d9b794ac751",
+        "verification_status": "needs-re-review",
+        "validation_status": "not-run",
+        "verification_path": "registry/verification/local-skills/work-period-evidence-reporter.yaml"
+      }
     },
     {
       "id": "mattpocock-skills/code-review",
@@ -34528,7 +34270,15 @@
       ],
       "link_basis": "Exact v1.3 ten-file source with classification-first CI generation and cost controls; 16/16 classifier CPU tests passed, while cross-model and real savings remain unmeasured",
       "restriction": "Read-only reference. External CI changes, token/branch-rule edits, merging and deployment need separate authorization.",
-      "unchanged_use_approved": false
+      "unchanged_use_approved": false,
+      "route_evidence_freshness": "HISTORICAL_SOURCE_MAPPING_CURRENT_REVISION_NOT_REQUALIFIED",
+      "current_source_identity": {
+        "skill_blob_sha": "6785ce57b68fda3eaaa3b92a5ea068c4de214248",
+        "package_tree_sha": "07d0adbe3a52aefb4f72324da1cad2a704b22ffa",
+        "verification_status": "needs-re-review",
+        "validation_status": "not-run",
+        "verification_path": "registry/verification/local-skills/ci-guard.yaml"
+      }
     },
     {
       "id": "local-skills/skill-trial-evidence-auditor",
@@ -34554,16 +34304,24 @@
       ],
       "link_basis": "Original eight-file standalone exact source; 44/44 actual local Python integrity-method checks; 3 external pinned README prior-art comparisons, not complete code reviews. Independent agent-host A/B NOT_RUN.",
       "restriction": "No automatic agent evaluations, permission expansion, receipt authentication, user-impact claims, 1.5x proof, scheduled runs or repo mutations.",
-      "unchanged_use_approved": false
+      "unchanged_use_approved": false,
+      "route_evidence_freshness": "HISTORICAL_SOURCE_MAPPING_CURRENT_REVISION_NOT_REQUALIFIED",
+      "current_source_identity": {
+        "skill_blob_sha": "7a7869a1f52beeaeaadd3bbf17e4de10d274620e",
+        "package_tree_sha": "6b0367f88c37e7427aa906eeb099cdbbb30f7035",
+        "verification_status": "needs-re-review",
+        "validation_status": "not-run",
+        "verification_path": "registry/verification/local-skills/skill-trial-evidence-auditor.yaml"
+      }
     }
   ],
-  "identity_level_capability_links_mapped": 133,
-  "third_party_identity_links_remaining": 921,
+  "identity_level_capability_links_mapped": 111,
+  "third_party_identity_links_remaining": 916,
   "population_accounting": {
     "owner_target": "Continuous expansion: discover, index and individually review every distinct eligible skill in each declared snapshot, while adding new sources, skills and revisions",
     "known_persisted_third_party_exact_version_review_records": 995,
-    "known_first_party_skill_records": 54,
-    "known_total_governed_review_records": 1049,
+    "known_first_party_skill_records": 45,
+    "known_total_governed_review_records": 1040,
     "discovered_distinct_skill_denominator": null,
     "eligible_distinct_skill_denominator": null,
     "source_overlap_deduplication_status": "not-reconciled",
@@ -34600,7 +34358,7 @@
     "consumer_contract": "docs/consumer-discovery-and-installation.md",
     "registered_source_identities_observed": 25,
     "discovery_scope_note": "Four current discovery-only source snapshots list 4813 raw SKILL.md paths, 4537 direct-shape; not a deduplicated eligible package denominator, not a fixed volume target",
-    "retired_legacy_first_party_record_count": 9
+    "retired_legacy_first_party_record_count": 44
   },
   "discovery_manifests": {
     "entry": "registry/discovery/dynamic-four-source-frontier-20261101.json",
@@ -34620,18 +34378,18 @@
     "openai_plugins_capability_index_20261102": "registry/discovery/openai-plugins-capability-index-20261102.json",
     "j4flmao_agent_skills_capability_index_20261102": "registry/discovery/j4flmao-agent-skills-capability-index-20261102.json"
   },
-  "first_party_identity_links_mapped": 54,
+  "first_party_identity_links_mapped": 32,
   "third_party_identity_links_mapped": 79,
-  "unmapped_review_identity_count": 916,
+  "unmapped_review_identity_count": 929,
   "navigation_population": {
-    "mapped_first_party_distinct": 54,
+    "mapped_first_party_distinct": 32,
     "mapped_third_party_distinct": 79,
-    "mapped_total_distinct": 133,
-    "subdomains_with_evidence_linked_examples": 88,
+    "mapped_total_distinct": 111,
+    "subdomains_with_evidence_linked_examples": 87,
     "total_subdomains": 247,
-    "status": "partial and open-ended; external corpus discovery remains broader than links",
+    "status": "Partial identity-level navigation from the dated evidence snapshot; current source freshness and eligibility require exact companion/package inspection.",
     "no_false_absence": "An empty subdomain means no evidence-linked examples yet; use the governed review name index and discovery manifests.",
-    "note": "44 historical entrypoints retired under owner-accepted source-specific procedures; none active. Independent paired host A/B and 1.5x effectiveness remain not proven.",
+    "note": "44 retired identities are historical only; 22 formerly mapped identities are retained in historical_skill_records and historical_matched_skill_ids. Independent paired host A/B and 1.5x effectiveness remain not proven.",
     "q8_study_method_examples": 50,
     "q8_study_methods_domains": 33
   },
@@ -34937,5 +34695,633 @@
       "research/reproducibility"
     ],
     "novelty": "NOT_PROVEN_GLOBALLY"
+  },
+  "historical_skill_records": [
+    {
+      "id": "local-skills/brief-writer",
+      "source_id": "local-skills",
+      "skill_name": "brief-writer",
+      "content_blob_sha": "0eb629e92e53a03c26df0ebef15662e1888c25b0",
+      "verification_status": "verified",
+      "validation_status": "not-run",
+      "capability_paths": [
+        "communication/organizational-communication",
+        "planning/decision-frameworks"
+      ],
+      "evidence_path": "registry/verification/local-skills/brief-writer.yaml",
+      "skill_path": "skills/brief-writer/SKILL.md",
+      "provenance_path": "registry/skills/local-skills/brief-writer.yaml",
+      "source_license": "MIT (first-party)",
+      "source_role": "first-party",
+      "authority_tags": [
+        "generate-only"
+      ],
+      "use_case_tags": [
+        "decision-support",
+        "writing",
+        "communication"
+      ],
+      "notes": "Clear decision-first structure, anti-fabrication rules, reversibility framing, and compact output; effectiveness is design-credible but not behaviorally measured.",
+      "link_basis": "individual-structured-static-review-and-conservative-capability-fit",
+      "license_resolution": "First-party MIT; inspect LICENSE and actual package for use obligations; no behavioral approval implied"
+    },
+    {
+      "id": "local-skills/claude-pulse",
+      "source_id": "local-skills",
+      "skill_name": "claude-pulse",
+      "content_blob_sha": "0f1db475d8d5b93513a7fd9f6ca8416ed1c468c4",
+      "verification_status": "verified",
+      "validation_status": "not-run",
+      "capability_paths": [
+        "research/source-discovery"
+      ],
+      "evidence_path": "registry/verification/local-skills/claude-pulse.yaml",
+      "skill_path": "skills/claude-pulse/SKILL.md",
+      "provenance_path": "registry/skills/local-skills/claude-pulse.yaml",
+      "source_license": "MIT (first-party)",
+      "source_role": "first-party",
+      "authority_tags": [
+        "read-only"
+      ],
+      "use_case_tags": [
+        "monitoring",
+        "research"
+      ],
+      "notes": "Official-first, read-only Claude monitoring is fully host-driven and passive, with current-source verification, clear authority separation, and community commentary treated as signal rather than truth.",
+      "link_basis": "individual-structured-static-review-and-conservative-capability-fit",
+      "license_resolution": "First-party MIT; inspect LICENSE and actual package for use obligations; no behavioral approval implied"
+    },
+    {
+      "id": "local-skills/compare",
+      "source_id": "local-skills",
+      "skill_name": "compare",
+      "content_blob_sha": "b933a8266b8eda18807de9b9717436c54af0362d",
+      "verification_status": "verified",
+      "validation_status": "not-run",
+      "capability_paths": [
+        "planning/decision-frameworks",
+        "research/synthesis"
+      ],
+      "evidence_path": "registry/verification/local-skills/compare.yaml",
+      "skill_path": "skills/compare/SKILL.md",
+      "provenance_path": "registry/skills/local-skills/compare.yaml",
+      "source_license": "MIT (first-party)",
+      "source_role": "first-party",
+      "authority_tags": [
+        "read-only"
+      ],
+      "use_case_tags": [
+        "decision-support",
+        "research",
+        "evaluation"
+      ],
+      "notes": "Strong precommitted-criteria discipline, explicit missing-data handling, weighted evidence, and counter-argument requirement; scoring remains a decision aid rather than proof.",
+      "link_basis": "individual-structured-static-review-and-conservative-capability-fit",
+      "license_resolution": "First-party MIT; inspect LICENSE and actual package for use obligations; no behavioral approval implied"
+    },
+    {
+      "id": "local-skills/deepseek-pulse",
+      "source_id": "local-skills",
+      "skill_name": "deepseek-pulse",
+      "content_blob_sha": "e5778521bac5459432731814755dd2c4d60ff705",
+      "verification_status": "verified",
+      "validation_status": "not-run",
+      "capability_paths": [
+        "research/source-discovery"
+      ],
+      "evidence_path": "registry/verification/local-skills/deepseek-pulse.yaml",
+      "skill_path": "skills/deepseek-pulse/SKILL.md",
+      "provenance_path": "registry/skills/local-skills/deepseek-pulse.yaml",
+      "source_license": "MIT (first-party)",
+      "source_role": "first-party",
+      "authority_tags": [
+        "read-only"
+      ],
+      "use_case_tags": [
+        "monitoring",
+        "research"
+      ],
+      "notes": "Portable source-driven vendor monitoring with standalone fallback; deliberately lightweight and less differentiated than analytical research skills.",
+      "link_basis": "individual-structured-static-review-and-conservative-capability-fit",
+      "license_resolution": "First-party MIT; inspect LICENSE and actual package for use obligations; no behavioral approval implied"
+    },
+    {
+      "id": "local-skills/gemini-pulse",
+      "source_id": "local-skills",
+      "skill_name": "gemini-pulse",
+      "content_blob_sha": "8bf2cc64aaaaa60dd3a15e94464a17d475f9bc80",
+      "verification_status": "verified",
+      "validation_status": "not-run",
+      "capability_paths": [
+        "research/source-discovery"
+      ],
+      "evidence_path": "registry/verification/local-skills/gemini-pulse.yaml",
+      "skill_path": "skills/gemini-pulse/SKILL.md",
+      "provenance_path": "registry/skills/local-skills/gemini-pulse.yaml",
+      "source_license": "MIT (first-party)",
+      "source_role": "first-party",
+      "authority_tags": [
+        "read-only"
+      ],
+      "use_case_tags": [
+        "monitoring",
+        "research"
+      ],
+      "notes": "Clear current-source vendor monitoring with standalone fallback; useful but intentionally narrow and dependent on external source availability.",
+      "link_basis": "individual-structured-static-review-and-conservative-capability-fit",
+      "license_resolution": "First-party MIT; inspect LICENSE and actual package for use obligations; no behavioral approval implied"
+    },
+    {
+      "id": "local-skills/github-pulse",
+      "source_id": "local-skills",
+      "skill_name": "github-pulse",
+      "content_blob_sha": "03e135f4e916115040af63271de71b23277e36f7",
+      "verification_status": "verified",
+      "validation_status": "not-run",
+      "capability_paths": [
+        "research/source-discovery",
+        "software-engineering/maintenance"
+      ],
+      "evidence_path": "registry/verification/local-skills/github-pulse.yaml",
+      "skill_path": "skills/github-pulse/SKILL.md",
+      "provenance_path": "registry/skills/local-skills/github-pulse.yaml",
+      "source_license": "MIT (first-party)",
+      "source_role": "first-party",
+      "authority_tags": [
+        "read-only"
+      ],
+      "use_case_tags": [
+        "monitoring",
+        "research"
+      ],
+      "notes": "Separates popularity from quality and limits deeper-look recommendations; source/API availability and rate limits are operational constraints.",
+      "link_basis": "individual-structured-static-review-and-conservative-capability-fit",
+      "license_resolution": "First-party MIT; inspect LICENSE and actual package for use obligations; no behavioral approval implied"
+    },
+    {
+      "id": "local-skills/glm-pulse",
+      "source_id": "local-skills",
+      "skill_name": "glm-pulse",
+      "content_blob_sha": "3bfbb84c43a76413897b30ad675d1ba5d8b8a1de",
+      "verification_status": "verified",
+      "validation_status": "not-run",
+      "capability_paths": [
+        "research/source-discovery"
+      ],
+      "evidence_path": "registry/verification/local-skills/glm-pulse.yaml",
+      "skill_path": "skills/glm-pulse/SKILL.md",
+      "provenance_path": "registry/skills/local-skills/glm-pulse.yaml",
+      "source_license": "MIT (first-party)",
+      "source_role": "first-party",
+      "authority_tags": [
+        "read-only"
+      ],
+      "use_case_tags": [
+        "monitoring",
+        "research"
+      ],
+      "notes": "Portable vendor monitoring with multiple official/community surfaces and standalone fallback; differentiation is mainly source specialization.",
+      "link_basis": "individual-structured-static-review-and-conservative-capability-fit",
+      "license_resolution": "First-party MIT; inspect LICENSE and actual package for use obligations; no behavioral approval implied"
+    },
+    {
+      "id": "local-skills/governance-pulse",
+      "source_id": "local-skills",
+      "skill_name": "governance-pulse",
+      "content_blob_sha": "aa2157650140bf0820b6d6b1921c5f0881d8c627",
+      "verification_status": "verified",
+      "validation_status": "not-run",
+      "capability_paths": [
+        "business/governance",
+        "research/source-discovery"
+      ],
+      "evidence_path": "registry/verification/local-skills/governance-pulse.yaml",
+      "skill_path": "skills/governance-pulse/SKILL.md",
+      "provenance_path": "registry/skills/local-skills/governance-pulse.yaml",
+      "source_license": "MIT (first-party)",
+      "source_role": "first-party",
+      "authority_tags": [
+        "read-only"
+      ],
+      "use_case_tags": [
+        "monitoring",
+        "research",
+        "security"
+      ],
+      "notes": "Useful separation of binding obligations from drafts/noise plus read-only optional local drift review; some bound-product context is environment-specific.",
+      "link_basis": "individual-structured-static-review-and-conservative-capability-fit",
+      "license_resolution": "First-party MIT; inspect LICENSE and actual package for use obligations; no behavioral approval implied"
+    },
+    {
+      "id": "local-skills/hf-pulse",
+      "source_id": "local-skills",
+      "skill_name": "hf-pulse",
+      "content_blob_sha": "de2d55b632e88deaa71aa145cf83293f5877381a",
+      "verification_status": "verified",
+      "validation_status": "not-run",
+      "capability_paths": [
+        "research/source-discovery"
+      ],
+      "evidence_path": "registry/verification/local-skills/hf-pulse.yaml",
+      "skill_path": "skills/hf-pulse/SKILL.md",
+      "provenance_path": "registry/skills/local-skills/hf-pulse.yaml",
+      "source_license": "MIT (first-party)",
+      "source_role": "first-party",
+      "authority_tags": [
+        "read-only"
+      ],
+      "use_case_tags": [
+        "monitoring",
+        "research"
+      ],
+      "notes": "Good cross-vendor open-model monitoring with tool fallback and explicit trending-not-quality rule; scope is intentionally digest-oriented.",
+      "link_basis": "individual-structured-static-review-and-conservative-capability-fit",
+      "license_resolution": "First-party MIT; inspect LICENSE and actual package for use obligations; no behavioral approval implied"
+    },
+    {
+      "id": "local-skills/inference-pulse",
+      "source_id": "local-skills",
+      "skill_name": "inference-pulse",
+      "content_blob_sha": "bc90e5248c04c408c8c5a44bea62b1d66a7fb143",
+      "verification_status": "verified",
+      "validation_status": "not-run",
+      "capability_paths": [
+        "research/source-discovery"
+      ],
+      "evidence_path": "registry/verification/local-skills/inference-pulse.yaml",
+      "skill_path": "skills/inference-pulse/SKILL.md",
+      "provenance_path": "registry/skills/local-skills/inference-pulse.yaml",
+      "source_license": "MIT (first-party)",
+      "source_role": "first-party",
+      "authority_tags": [
+        "read-only"
+      ],
+      "use_case_tags": [
+        "monitoring",
+        "research"
+      ],
+      "notes": "Useful breaking-change-first local-runtime monitoring with explicit generic fallback when no target is bound; runtime relevance is environment-dependent.",
+      "link_basis": "individual-structured-static-review-and-conservative-capability-fit",
+      "license_resolution": "First-party MIT; inspect LICENSE and actual package for use obligations; no behavioral approval implied"
+    },
+    {
+      "id": "local-skills/kimi-pulse",
+      "source_id": "local-skills",
+      "skill_name": "kimi-pulse",
+      "content_blob_sha": "4d8935ea2d8006ea277ab1371f419c723a867643",
+      "verification_status": "verified",
+      "validation_status": "not-run",
+      "capability_paths": [
+        "research/source-discovery"
+      ],
+      "evidence_path": "registry/verification/local-skills/kimi-pulse.yaml",
+      "skill_path": "skills/kimi-pulse/SKILL.md",
+      "provenance_path": "registry/skills/local-skills/kimi-pulse.yaml",
+      "source_license": "MIT (first-party)",
+      "source_role": "first-party",
+      "authority_tags": [
+        "read-only"
+      ],
+      "use_case_tags": [
+        "monitoring",
+        "research"
+      ],
+      "notes": "Portable vendor pulse with primary-weight/source emphasis and benchmark skepticism; intentionally narrow monitoring capability.",
+      "link_basis": "individual-structured-static-review-and-conservative-capability-fit",
+      "license_resolution": "First-party MIT; inspect LICENSE and actual package for use obligations; no behavioral approval implied"
+    },
+    {
+      "id": "local-skills/llama-pulse",
+      "source_id": "local-skills",
+      "skill_name": "llama-pulse",
+      "content_blob_sha": "d5141bcfebcc4e9ccbba4cbfc9cf57564010b5dc",
+      "verification_status": "verified",
+      "validation_status": "not-run",
+      "capability_paths": [
+        "research/source-discovery"
+      ],
+      "evidence_path": "registry/verification/local-skills/llama-pulse.yaml",
+      "skill_path": "skills/llama-pulse/SKILL.md",
+      "provenance_path": "registry/skills/local-skills/llama-pulse.yaml",
+      "source_license": "MIT (first-party)",
+      "source_role": "first-party",
+      "authority_tags": [
+        "read-only"
+      ],
+      "use_case_tags": [
+        "monitoring",
+        "research"
+      ],
+      "notes": "License-aware open-weight vendor monitoring with standalone fallback; useful but intentionally specialized rather than deeply analytical.",
+      "link_basis": "individual-structured-static-review-and-conservative-capability-fit",
+      "license_resolution": "First-party MIT; inspect LICENSE and actual package for use obligations; no behavioral approval implied"
+    },
+    {
+      "id": "local-skills/mcp-pulse",
+      "source_id": "local-skills",
+      "skill_name": "mcp-pulse",
+      "content_blob_sha": "41451ac34a4a660ec82cae2c4356d3afe4b49334",
+      "verification_status": "verified",
+      "validation_status": "not-run",
+      "capability_paths": [
+        "agent-mcp-development/mcp-clients-servers",
+        "research/source-discovery"
+      ],
+      "evidence_path": "registry/verification/local-skills/mcp-pulse.yaml",
+      "skill_path": "skills/mcp-pulse/SKILL.md",
+      "provenance_path": "registry/skills/local-skills/mcp-pulse.yaml",
+      "source_license": "MIT (first-party)",
+      "source_role": "first-party",
+      "authority_tags": [
+        "read-only"
+      ],
+      "use_case_tags": [
+        "monitoring",
+        "security",
+        "research"
+      ],
+      "notes": "Protocol/security-first monitoring with migration-impact framing and explicit intake handoff; some local integration references are environment-specific.",
+      "link_basis": "individual-structured-static-review-and-conservative-capability-fit",
+      "license_resolution": "First-party MIT; inspect LICENSE and actual package for use obligations; no behavioral approval implied"
+    },
+    {
+      "id": "local-skills/memory-pulse",
+      "source_id": "local-skills",
+      "skill_name": "memory-pulse",
+      "content_blob_sha": "659441df0952f7db302835606068c812ed81d22f",
+      "verification_status": "verified",
+      "validation_status": "not-run",
+      "capability_paths": [
+        "research/source-discovery"
+      ],
+      "evidence_path": "registry/verification/local-skills/memory-pulse.yaml",
+      "skill_path": "skills/memory-pulse/SKILL.md",
+      "provenance_path": "registry/skills/local-skills/memory-pulse.yaml",
+      "source_license": "MIT (first-party)",
+      "source_role": "first-party",
+      "authority_tags": [
+        "read-only"
+      ],
+      "use_case_tags": [
+        "monitoring",
+        "memory",
+        "research"
+      ],
+      "notes": "Useful agent-memory ecosystem monitoring with explicit relevance decision and generic fallback; project-specific benefit depends on a bound memory context.",
+      "link_basis": "individual-structured-static-review-and-conservative-capability-fit",
+      "license_resolution": "First-party MIT; inspect LICENSE and actual package for use obligations; no behavioral approval implied"
+    },
+    {
+      "id": "local-skills/mistral-pulse",
+      "source_id": "local-skills",
+      "skill_name": "mistral-pulse",
+      "content_blob_sha": "4d2e092ee1cfdbd7127145926d48d6cf78b46ce1",
+      "verification_status": "verified",
+      "validation_status": "not-run",
+      "capability_paths": [
+        "research/source-discovery"
+      ],
+      "evidence_path": "registry/verification/local-skills/mistral-pulse.yaml",
+      "skill_path": "skills/mistral-pulse/SKILL.md",
+      "provenance_path": "registry/skills/local-skills/mistral-pulse.yaml",
+      "source_license": "MIT (first-party)",
+      "source_role": "first-party",
+      "authority_tags": [
+        "read-only"
+      ],
+      "use_case_tags": [
+        "monitoring",
+        "research"
+      ],
+      "notes": "Portable vendor monitoring with open-versus-hosted distinction and standalone fallback; intentionally lightweight.",
+      "link_basis": "individual-structured-static-review-and-conservative-capability-fit",
+      "license_resolution": "First-party MIT; inspect LICENSE and actual package for use obligations; no behavioral approval implied"
+    },
+    {
+      "id": "local-skills/openai-pulse",
+      "source_id": "local-skills",
+      "skill_name": "openai-pulse",
+      "content_blob_sha": "d6b98630525e16d392b3f50e67ae674332316310",
+      "verification_status": "verified",
+      "validation_status": "not-run",
+      "capability_paths": [
+        "research/source-discovery"
+      ],
+      "evidence_path": "registry/verification/local-skills/openai-pulse.yaml",
+      "skill_path": "skills/openai-pulse/SKILL.md",
+      "provenance_path": "registry/skills/local-skills/openai-pulse.yaml",
+      "source_license": "MIT (first-party)",
+      "source_role": "first-party",
+      "authority_tags": [
+        "read-only"
+      ],
+      "use_case_tags": [
+        "monitoring",
+        "research"
+      ],
+      "notes": "Official-first vendor digest with explicit deprecation/pricing priority and standalone fallback; current-source freshness is required at execution time.",
+      "link_basis": "individual-structured-static-review-and-conservative-capability-fit",
+      "license_resolution": "First-party MIT; inspect LICENSE and actual package for use obligations; no behavioral approval implied"
+    },
+    {
+      "id": "local-skills/perplexity-pulse",
+      "source_id": "local-skills",
+      "skill_name": "perplexity-pulse",
+      "content_blob_sha": "ef8b1cfd50f464f91d02855eaad7d05032475493",
+      "verification_status": "verified",
+      "validation_status": "not-run",
+      "capability_paths": [
+        "research/source-discovery"
+      ],
+      "evidence_path": "registry/verification/local-skills/perplexity-pulse.yaml",
+      "skill_path": "skills/perplexity-pulse/SKILL.md",
+      "provenance_path": "registry/skills/local-skills/perplexity-pulse.yaml",
+      "source_license": "MIT (first-party)",
+      "source_role": "first-party",
+      "authority_tags": [
+        "read-only"
+      ],
+      "use_case_tags": [
+        "monitoring",
+        "research"
+      ],
+      "notes": "Clear answer-engine vendor monitoring with API/model versus product separation and standalone fallback; narrow specialization limits differentiation.",
+      "link_basis": "individual-structured-static-review-and-conservative-capability-fit",
+      "license_resolution": "First-party MIT; inspect LICENSE and actual package for use obligations; no behavioral approval implied"
+    },
+    {
+      "id": "local-skills/qwen-pulse",
+      "source_id": "local-skills",
+      "skill_name": "qwen-pulse",
+      "content_blob_sha": "e22ff1879ce563a76e733bc576bed80cf4cc5f12",
+      "verification_status": "verified",
+      "validation_status": "not-run",
+      "capability_paths": [
+        "research/source-discovery"
+      ],
+      "evidence_path": "registry/verification/local-skills/qwen-pulse.yaml",
+      "skill_path": "skills/qwen-pulse/SKILL.md",
+      "provenance_path": "registry/skills/local-skills/qwen-pulse.yaml",
+      "source_license": "MIT (first-party)",
+      "source_role": "first-party",
+      "authority_tags": [
+        "read-only"
+      ],
+      "use_case_tags": [
+        "monitoring",
+        "research"
+      ],
+      "notes": "Portable open-model vendor monitoring with license/tooling attention and standalone fallback; intentionally specialized.",
+      "link_basis": "individual-structured-static-review-and-conservative-capability-fit",
+      "license_resolution": "First-party MIT; inspect LICENSE and actual package for use obligations; no behavioral approval implied"
+    },
+    {
+      "id": "local-skills/repo-doctor",
+      "source_id": "local-skills",
+      "skill_name": "repo-doctor",
+      "content_blob_sha": "8bc7f360be091aac35d61652fe8a34ff7bee3060",
+      "verification_status": "verified",
+      "validation_status": "not-run",
+      "capability_paths": [
+        "software-engineering/maintenance"
+      ],
+      "evidence_path": "registry/verification/local-skills/repo-doctor.yaml",
+      "skill_path": "skills/repo-doctor/SKILL.md",
+      "provenance_path": "registry/skills/local-skills/repo-doctor.yaml",
+      "source_license": "MIT (first-party)",
+      "source_role": "first-party",
+      "authority_tags": [
+        "read-only"
+      ],
+      "use_case_tags": [
+        "repository-maintenance",
+        "evaluation"
+      ],
+      "notes": "Useful one-shot repository diagnostics with evidence and proposed fixes, but assumes local git/gh tooling and some staleness heuristics are necessarily approximate.",
+      "link_basis": "individual-structured-static-review-and-conservative-capability-fit",
+      "license_resolution": "First-party MIT; inspect LICENSE and actual package for use obligations; no behavioral approval implied"
+    },
+    {
+      "id": "local-skills/repo-pulse",
+      "source_id": "local-skills",
+      "skill_name": "repo-pulse",
+      "content_blob_sha": "8d78a04e0993069bc3ecc283c756e420969a88d1",
+      "verification_status": "verified",
+      "validation_status": "not-run",
+      "capability_paths": [
+        "software-engineering/maintenance"
+      ],
+      "evidence_path": "registry/verification/local-skills/repo-pulse.yaml",
+      "skill_path": "skills/repo-pulse/SKILL.md",
+      "provenance_path": "registry/skills/local-skills/repo-pulse.yaml",
+      "source_license": "MIT (first-party)",
+      "source_role": "first-party",
+      "authority_tags": [
+        "read-only"
+      ],
+      "use_case_tags": [
+        "monitoring",
+        "repository-maintenance"
+      ],
+      "notes": "Action-first cross-repo monitoring with local-only fallback on GitHub-tool failure and no automatic mutation; depends on authenticated/local workspace tooling.",
+      "link_basis": "individual-structured-static-review-and-conservative-capability-fit",
+      "license_resolution": "First-party MIT; inspect LICENSE and actual package for use obligations; no behavioral approval implied"
+    },
+    {
+      "id": "local-skills/session-continuity",
+      "source_id": "local-skills",
+      "skill_name": "session-continuity",
+      "content_blob_sha": "93b8f0be84bdb39153386c27b46294233c39bb8b",
+      "verification_status": "verified",
+      "validation_status": "not-run",
+      "capability_paths": [
+        "memory-context/retrieval",
+        "memory-context/long-term-memory"
+      ],
+      "evidence_path": "registry/verification/local-skills/session-continuity.yaml",
+      "skill_path": "skills/session-continuity/SKILL.md",
+      "provenance_path": "registry/skills/local-skills/session-continuity.yaml",
+      "source_license": "MIT (first-party)",
+      "source_role": "first-party",
+      "authority_tags": [
+        "mutating"
+      ],
+      "use_case_tags": [
+        "memory",
+        "context-management",
+        "handoff"
+      ],
+      "notes": "Substrate-agnostic continuity procedure with scoped recall, correction precedence, explicit gap reporting, current-authority separation, and authorization-gated minimal durable capture; behavioral validation remains not-run.",
+      "link_basis": "individual-structured-static-review-and-conservative-capability-fit",
+      "license_resolution": "First-party MIT; inspect LICENSE and actual package for use obligations; no behavioral approval implied"
+    },
+    {
+      "id": "local-skills/xai-pulse",
+      "source_id": "local-skills",
+      "skill_name": "xai-pulse",
+      "content_blob_sha": "ec172826db6d811dbea1985c8962ad342c310412",
+      "verification_status": "verified",
+      "validation_status": "not-run",
+      "capability_paths": [
+        "research/source-discovery"
+      ],
+      "evidence_path": "registry/verification/local-skills/xai-pulse.yaml",
+      "skill_path": "skills/xai-pulse/SKILL.md",
+      "provenance_path": "registry/skills/local-skills/xai-pulse.yaml",
+      "source_license": "MIT (first-party)",
+      "source_role": "first-party",
+      "authority_tags": [
+        "read-only"
+      ],
+      "use_case_tags": [
+        "monitoring",
+        "research"
+      ],
+      "notes": "Portable vendor monitoring with extra skepticism toward noisy community signals; current web/source access is the main runtime dependency.",
+      "link_basis": "individual-structured-static-review-and-conservative-capability-fit",
+      "license_resolution": "First-party MIT; inspect LICENSE and actual package for use obligations; no behavioral approval implied"
+    }
+  ],
+  "route_identity_reconciliation": {
+    "as_of": "2026-12-05",
+    "base_commit": "86373cb79998dd757b7951a65dbe3d3e14f19170",
+    "governed_name_index_blob": "cafae82d0e382cb76f37052d983c464d1aa14c10",
+    "authored_index_blob": "f56c4014227f327665705b9d4f86add4e6d2200a",
+    "prior_directory_blob": "32f50bc120a2eddede9f52877ee6e2bcd5de53a6",
+    "prior_navigation_snapshot": {
+      "snapshot_date": "2026-11-20",
+      "governed_identity_denominator": 1049,
+      "identity_level_capability_links_mapped": 133,
+      "first_party_identity_links_mapped": 54,
+      "unmapped_review_identity_count": 916,
+      "navigation_population": {
+        "mapped_first_party_distinct": 54,
+        "mapped_third_party_distinct": 79,
+        "mapped_total_distinct": 133,
+        "subdomains_with_evidence_linked_examples": 88,
+        "total_subdomains": 247,
+        "status": "partial and open-ended; external corpus discovery remains broader than links",
+        "no_false_absence": "An empty subdomain means no evidence-linked examples yet; use the governed review name index and discovery manifests.",
+        "note": "44 historical entrypoints retired under owner-accepted source-specific procedures; none active. Independent paired host A/B and 1.5x effectiveness remain not proven.",
+        "q8_study_method_examples": 50,
+        "q8_study_methods_domains": 33
+      },
+      "population_counts": {
+        "first_party": 54,
+        "total": 1049,
+        "retired_legacy_first_party_record_count": 9
+      }
+    },
+    "current_identities": 1040,
+    "retired_identities": 44,
+    "retired_route_occurrences": 28,
+    "retired_preview_occurrences": 9,
+    "retired_mapped_identities": 22,
+    "authored_mapped_source_revision_drift": 32,
+    "unmapped_current_authored": 13,
+    "unmapped_current_external": 916,
+    "scope": "Identity membership and accounting only; old review evidence is preserved, no source re-review, new mapping, grading, rights, security or behavioral promotion.",
+    "history_lookup": "registry/governed-review-name-index.json retired_legacy_ids; registry/migration/frostwulf-independent-replacement-ledger-20261118.json",
+    "outcome_register_active_route_discrepancies": 38
   }
 }
