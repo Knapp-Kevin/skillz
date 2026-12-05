@@ -1357,7 +1357,7 @@
       "provenance_path": "registry/skills/local-skills/effort-allocation-navigator.yaml",
       "verification_path": "registry/verification/local-skills/effort-allocation-navigator.yaml",
       "skill_blob_sha": "69e36821d3e46d6abf6a9d736d4174d35a4f1b62",
-      "package_tree_sha": "84c418de4fe6747f02c019ade203859d9a264459",
+      "package_tree_sha": "5a9197bf8aede5b86798d738c1895722c152a43b",
       "package_file_count": 20,
       "review_status": "needs-re-review",
       "review_score": "NOT_ASSESSED_UPDATED_SOURCE",
@@ -1371,7 +1371,7 @@
         "time-productivity/personal-planning",
         "planning/decision-frameworks"
       ],
-      "review_note": "v0.4.1 boundary remediation candidate #1143: four reproduced defect categories addressed, 161 defined methods including five targeted mutation challenges, 28 designed cases; exact successor qualification pending. No actual host behavior, task completion or human productivity outcome claimed.",
+      "review_note": "v0.4.1 boundary remediation candidate #1143: four reproduced defect categories addressed, 162 defined methods including five targeted mutation challenges and one red-first protected-scope probe, 28 designed cases; exact successor qualification pending. No actual host behavior, task completion or human productivity outcome claimed.",
       "previous_reviewed_skill_blob_sha": "bc3710ae61508e24860e83d8023e66aab2438050",
       "previous_reviewed_package_tree_sha": "1de24c983592388706d89361ae2cf0706b789624"
     },

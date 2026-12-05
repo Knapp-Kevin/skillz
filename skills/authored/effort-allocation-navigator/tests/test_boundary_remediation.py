@@ -128,6 +128,24 @@ class BoundaryTests(unittest.TestCase):
         self.assertEqual(result, planner.plan(data))
 
 
+    def test_off_goal_unverified_protected_done_not_hidden(self):
+        for obligation in ({"obligation": "safety"},
+                           {"due_date": "2026-11-24", "deadline_evidence": "owner-confirmed"}):
+            with self.subTest(obligation=obligation):
+                goal = task("goal", kind="milestone", state="done",
+                            effort_minutes=None, value=None)
+                before = snap(goal, task("protected", label="old", **obligation), goal="goal")
+                after = snap(goal, task("protected", label="new", state="done", **obligation), goal="goal")
+                delta = planner.compare_snapshots(before, after)
+                self.assertEqual(delta["current_identity_hold_ids"], ["protected"])
+                result = planner.plan(after, identity_holds=delta["current_identity_hold_ids"])
+                self.assertEqual(result["mode"], "BLOCKED")
+                self.assertEqual(result["scope_extension_ids"], ["protected"])
+                self.assertEqual(result["choices"], [])
+                self.assertTrue(result["blocked"][0]["identity_review_hold"])
+                self.assertEqual(planner.plan(after)["mode"], "COMPLETE")
+
+
     def test_targeted_mutations_are_detected(self):
         """Each isolated mutation must produce an assertion failure, not an error."""
         original = Path(planner.__file__).read_text(encoding="utf-8")
