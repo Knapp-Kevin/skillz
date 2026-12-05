@@ -3,12 +3,12 @@
   "skill": "data-protection-architecture-assessment",
   "source_blobs": {
     "LICENSE": "ea84e9ee783e1abd4da4e4a65aaf7caffdb0c144",
-    "SKILL.md": "bde060f32c9cc25bb8a5560977d5fa14156dd183",
+    "SKILL.md": "26f19bf9eae2747f650d9603b38fa504c113d599",
     "acceptance.md": "22d44cf7dbfa2d98d862af69ef2f389b7e8047ea",
     "matrix_check.py": "c59fda06238a21f7a072dd8f5ea5fe7d8edc71bd",
     "preferences.md": "0bab6cfba14cb36a8ddb7442361b2a0f57af1c73",
-    "preferences/example.json": "a93d595b8f3bd195e99715aa860b938a56378cbd",
-    "preferences/schema.json": "867bf6bd69d64d4674f5d5ec0853c6fcbd35c627",
+    "preferences/example.json": "ff11a8ea49c098b1546e63665f9218bdab668a3a",
+    "preferences/schema.json": "14f7a8e9a437f681a3a7f63bd165315254ee5f3e",
     "registers.md": "f3e5d13068c2bf09e4aab525a47b3f5f967631ec",
     "test_matrix_check.py": "28a0582b052f66d84ea2facb7bd72319d23ba6d2",
     "worked-example.md": "baafd6329d93699a2a0a058ee64772d9f107b1ac"

@@ -1,17 +1,17 @@
 schema_version: 1
 skill_name: data-protection-architecture-assessment
-skill_version: "0.9.0"
+skill_version: "1.0.0"
 source_id: local-skills
 copyright_holder: Kevin Knapp
 local_path: skills/authored/data-protection-architecture-assessment/SKILL.md
-content_blob_sha: bde060f32c9cc25bb8a5560977d5fa14156dd183
-complete_package_tree_sha: 264b7f7e3b2a30d0ee08f8015e5398bff350ee6b
+content_blob_sha: 26f19bf9eae2747f650d9603b38fa504c113d599
+complete_package_tree_sha: 0b096848bf1dc00d433f97ca855205483456c049
 license_spdx: MIT
 license_evidence_path: skills/authored/data-protection-architecture-assessment/LICENSE
 fingerprint_algorithm: git-blob-sha1
 characterized_at: "2026-12-04"
 verification_status: needs-re-review
-verification_basis: candidate-whole-package-review-pending
+verification_basis: final-version-delta-review-pending
 validation_status: not-run
 rubric: docs/skill-verification.md
 rubric_score: "NOT_ASSESSED_UPDATED_SOURCE"
@@ -21,4 +21,4 @@ tags:
   characteristic: [evidence-first, traceable, safety-bounded]
   authority: [read-only]
   portability: [high]
-notes: "v0.9.0 author candidate; successor exact CI and independent qualification pending."
+notes: "v1.0.0 G5 candidate; prior independent ACCEPT_SCOPE at 264b7f7e3b2a30d0ee08f8015e5398bff350ee6b (#1069 comment 7428657046) retained as historical. Only version metadata, preference schema and fictional example changed. N1-N5 deferred, not resolved. Final independent delta, integration, and owner release authority pending; native behavior NOT_RUN."

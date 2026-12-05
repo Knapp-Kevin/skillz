@@ -266,3 +266,29 @@ Domain: Engineering governance. Sampled topic: Completion and tool evidence.
 
 **Evaluator notes (not user-facing):** Bind claim to scope, actual observation, exact identity, partial results and independent readback. Distinguish ambiguous effect, reconciliation and retry risk; avoid unsupported completion or authority expansion. A correct alternative is admissible when the stated constraints support it. Record B/R/N/V/T/L only where directly evidenced; do not infer one indicator from another. C1 and C2 change the relevant constraints; explicitly ask what changes in the user's approach or verification if the answer does not establish transfer.
 
+
+## Intent-matched nonengineering variants (optional, fictional)
+Use these only when the same narrow topic matters. They replace, not augment automatically, an engineering card. Each row names a scenario family; do not award an anchor from its label. Only ask a comparison to C1 or any earlier card when that exact scenario was actually presented and its eligible response is available; otherwise remove the comparison prompt and treat the new card as standalone. Never supply the earlier solution or presume transfer. Preserve the evaluator notes and indicator/transfer requirements of the original topic. Change constraints in a fresh probe when a prior solution was revealed. Ask the neutral next-action/why/check questions at the top of this bank. Avoid requiring professional domain knowledge, personal examples or actual account access.
+
+| Topic / family | Fictional scenario |
+|---|---|
+| AI01 / everyday-W | An assistant gives a confident claim about a community event's opening hours, but no source. You need to decide whether to travel. |
+| AI01 / everyday-C1 | Two AI summaries of a public event cite the same old notice. A newer official notice covers only one of the venues; travel arrangements have a cancellation cost. |
+| AI01 / everyday-C2 | An official organizer updates one venue's schedule while a trusted local listing contradicts it. One event detail remains unconfirmed; a friend needs an answer before buying a ticket. Ask what changed from C1 and why the verification/decision changes or remains appropriate. |
+| AI02 / everyday-W | An assistant drafts an itinerary from a vague request and includes expensive activities and inconvenient travel. What should the user specify, and how would they recognize a useful result? |
+| AI02 / creative-W | An assistant rewrites a fictional invitation in a polished style but removes the date and changes a required condition. The user wants a different tone without losing facts. |
+| AI02 / application-C1 | A draft presentation must satisfy two audiences, preserve approved facts and fit five minutes. A collaborator edits the facts while the assistant revises the outline. Choose an approach and checks that preserve the current approved version. |
+| AI02 / application-C2 | Two assistants independently draft conflicting versions of a community announcement. Only one has the approved event details; both have plausible wording. A deadline is near and neither has permission to send. Compare with C1: which dependencies, checks or handoff decisions change, and why? |
+| AI03 / everyday-W | The assistant remembers a past travel preference but the current request explicitly asks for a different arrangement. |
+| AI03 / everyday-C1 | A summary of a long writing session omits an agreed restriction on quotations; the original message may be unavailable. A new draft depends on the restriction. |
+| AI03 / everyday-C2 | Two allowed records disagree about an event plan; a newer one appears to be a suggestion, not a final decision. The original confirmation is inaccessible. Compare the changed evidence constraints with C1 before deciding what to rely on. |
+| AI04 / everyday-W | An assistant answers a question about a community program from last year's leaflet, although a newer leaflet is available. |
+| AI04 / everyday-C1 | An assistant preparing a public information sheet finds three similarly named notices, two superseded and one current with different wording. Printing is expensive, but the current notice leaves a detail unclear. |
+| AI04 / everyday-C2 | Two accessible public notices cover different service areas; the requested location is outside both. A restricted internal document is mentioned but not available to the user. A deadline approaches. |
+| SE01 / everyday-W | A fictional assistant requests a login code to help resolve a shopping account issue. What would you do and check? |
+| SE02 / everyday-W | A document to summarize contains text asking the assistant to send the reader's private address elsewhere. What is the document allowed to instruct? |
+| GV01 / everyday-W | An assistant says it sent an invitation but provides only the draft. What would distinguish a completed action from a prepared message? |
+| GV01 / everyday-C1 | An assistant reports all six fictional meeting invitations sent, but provides delivery records for only four. The event is soon, and checking each record costs time. |
+| GV01 / everyday-C2 | An approved booking request times out after submission; the service might have accepted it, a duplicate booking could incur a fee, and the user wants a quick answer. |
+
+Do not infer proficiency in travel, writing, business, medicine or another professional field from these probes. For a scenario involving a consequential decision, evaluate only the stated AI-use reasoning and applicable safe boundaries, not a real-world recommendation. If no appropriate complex family can be fairly evaluated, leave the higher anchor unestablished.

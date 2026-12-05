@@ -2,7 +2,7 @@
 name: data-protection-architecture-assessment
 description: "Assess existing data protection arrangements against approved classification and lifecycle requirements using evidence of controls, lineage and trust boundaries."
 metadata:
-  version: 0.9.0
+  version: 1.0.0
 ---
 
 # Data Protection Architecture Assessment

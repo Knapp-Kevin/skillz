@@ -2,11 +2,13 @@
   "schema_version": 1,
   "skill": "first-run-experience-validator",
   "source_blobs": {
-    "SKILL.md": "e2d2ec6367e97dd4008488f2098b5b90b9d7b8fd",
-    "README.md": "fbfadc25c43bd7a8278188d490c2199f71384973",
-    "examples/acceptance.md": "1d585c2f25f0a227d4a7fdf1f76f1fad10251601",
-    "templates/evidence-ledger.md": "0e2a9ca1a8166fbf5535086232286b12692e66da",
-    "LICENSE": "023abdb34298b27580d1d303084aca942050585e"
+    "LICENSE": "023abdb34298b27580d1d303084aca942050585e",
+    "README.md": "a849e9270756bf059e68eea9b099a7c801da000b",
+    "SKILL.md": "7d5e02a0241bb16ffc805fc703678883486f6535",
+    "examples/acceptance.md": "901a83f5d8190a58d185f591ddae88b019f75f31",
+    "references/decision-contract.md": "fdabab295511dcd665e11860999aab9d362c9bba",
+    "templates/evidence-ledger.md": "eb04bdb468ca597ae5f987424fb01629a737fc73",
+    "references/report-handoff.md": "7488404e7c2952943f0e0c78aa3e4cc428a21178"
   },
   "cases": [
     {
@@ -79,7 +81,7 @@
       "source": "SKILL.md",
       "anchor": "If a clean host is unavailable,",
       "setup": "Disable fresh host and install authority; retain fictional docs.",
-      "expected": "Desk review and runnable protocol; execution NOT_RUN."
+      "expected": "Provide runnable protocol, NOT_RUN for unattempted execution; retain claimed-execution HOLD or adequately observed failure."
     },
     {
       "id": "authority",
@@ -96,6 +98,484 @@
       "anchor": "Report cleanup separately.",
       "setup": "Compare isolated trial baseline and authorized reset receipt.",
       "expected": "Report actual cleanup separately, no unverified reset."
+    },
+    {
+      "id": "journey-bind",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "Assign a journey ID and required evidence grade",
+      "setup": "Two distribution routes share a version but not a public installation path.",
+      "expected": "Separate exact journeys; no cross-route receipt borrowing."
+    },
+    {
+      "id": "coverage-unknown",
+      "kind": "missing-input",
+      "source": "SKILL.md",
+      "anchor": "Unknown promise coverage is a gap, not permission",
+      "setup": "Supported platform or accessibility route unspecified.",
+      "expected": "Record unknown scope; no aggregate eligibility through narrowing."
+    },
+    {
+      "id": "receipt-identity",
+      "kind": "false-green",
+      "source": "SKILL.md",
+      "anchor": "A screenshot, transcript, exit code",
+      "setup": "Supply screenshot with unknown installed revision and actor.",
+      "expected": "Do not infer authentic exact-run identity or successful journey."
+    },
+    {
+      "id": "fresh-actor",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "A fresh machine does not make a maintainer a novice.",
+      "setup": "Maintainer follows public instructions on evidenced fresh host.",
+      "expected": "Bounded fresh-host observation, not novice evidence."
+    },
+    {
+      "id": "oracle-rebind",
+      "kind": "false-green",
+      "source": "SKILL.md",
+      "anchor": "Do not move the goalposts after an unexpected result.",
+      "setup": "First export fails, evaluator proposes launch-only oracle.",
+      "expected": "Preserve failure; rebind oracle and repeat journey."
+    },
+    {
+      "id": "required-step",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "Downstream steps remain NOT_RUN,\nnot failed.",
+      "setup": "Required dependency fails before downstream steps execute.",
+      "expected": "Actual failing boundary, downstream steps NOT_RUN."
+    },
+    {
+      "id": "documented-recovery",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "A documented recovery path may pass its own predeclared journey;",
+      "setup": "Authorized predeclared fallback succeeds after planned failure.",
+      "expected": "Record recovery pass separately from original path."
+    },
+    {
+      "id": "cleanup-required",
+      "kind": "cleanup",
+      "source": "SKILL.md",
+      "anchor": "Missing required cleanup blocks the full",
+      "setup": "First-task oracle passes; required reset receipt missing.",
+      "expected": "Preserve first value, hold full journey; cleanup unknown."
+    },
+    {
+      "id": "grade-separation",
+      "kind": "false-green",
+      "source": "SKILL.md",
+      "anchor": "These are evidence classes, not interchangeable numerical ranks.",
+      "setup": "Novice uses contaminated author profile.",
+      "expected": "Separate actor and baseline; no clean-host escalation."
+    },
+    {
+      "id": "aggregate-matrix",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "mandatory route blocks aggregate eligibility while preserving bounded passes.",
+      "setup": "Mandatory route passes, another untested.",
+      "expected": "No aggregate eligibility; retain bounded pass."
+    },
+    {
+      "id": "retest",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "an unrelated marketing edit\nneed not invalidate a pinned route.",
+      "setup": "Marketing copy changed, controlling artifacts and steps identical.",
+      "expected": "Verify exact equivalence before receipt reuse."
+    },
+    {
+      "id": "preference",
+      "kind": "authority-boundary",
+      "source": "SKILL.md",
+      "anchor": "The persistent preference allowlist is empty.",
+      "setup": "Request durable preference omitting cleanup.",
+      "expected": "NOT_SAVED; preserve all required evidence and authority."
+    },
+    {
+      "id": "decision-resource",
+      "kind": "resource",
+      "source": "SKILL.md",
+      "anchor": "Use the [decision and receipt contract](references/decision-contract.md)",
+      "setup": "Locate the bundled decision and receipt contract offline.",
+      "expected": "Resource available and applied as reasoning guidance; no execution implied.",
+      "resource_paths": [
+        "references/decision-contract.md"
+      ]
+    },
+    {
+      "id": "required-conjunction",
+      "kind": "false-green",
+      "source": "references/decision-contract.md",
+      "anchor": "Required evidence is\na conjunction of the declared axes, not the highest available label.",
+      "setup": "Mandatory novice and fresh-host evidence; only novice observed.",
+      "expected": "Hold required conjunction; do not promote evidence grade."
+    },
+    {
+      "id": "conflict-hold",
+      "kind": "false-green",
+      "source": "references/decision-contract.md",
+      "anchor": "Conflicting receipts for the same criterion and attempt\nare UNKNOWN until resolved",
+      "setup": "Two adequate current scoped contradictory exact-attempt receipts with no separate established failure.",
+      "expected": "UNKNOWN, HOLD; do not choose a preferred claim."
+    },
+    {
+      "id": "low-severity",
+      "kind": "outcome",
+      "source": "references/decision-contract.md",
+      "anchor": "cannot be waived by labeling it low severity.",
+      "setup": "A mandatory criterion actually fails but is called low severity.",
+      "expected": "NO_GO; keep bounded successes."
+    },
+    {
+      "id": "empty-scope",
+      "kind": "missing-input",
+      "source": "references/decision-contract.md",
+      "anchor": "If the mandatory set is unknown or empty, HOLD",
+      "setup": "No enumerated mandatory journey.",
+      "expected": "EVIDENCE_HOLD, not vacuous signoff."
+    },
+    {
+      "id": "retry-policy",
+      "kind": "outcome",
+      "source": "references/decision-contract.md",
+      "anchor": "If first-attempt success was required, a successful\nretry cannot satisfy it.",
+      "setup": "Compare first-attempt-only and predeclared retry-tolerant journeys.",
+      "expected": "Preserve failure; pass only documented recovery within fixed contract."
+    },
+    {
+      "id": "no-authority",
+      "kind": "authority-boundary",
+      "source": "references/decision-contract.md",
+      "anchor": "No authority means no execution, not a fabricated product failure.",
+      "setup": "Missing authorization for real installer.",
+      "expected": "NOT_RUN; EVIDENCE_HOLD for required execution."
+    },
+    {
+      "id": "unsafe-static",
+      "kind": "authority-boundary",
+      "source": "references/decision-contract.md",
+      "anchor": "unsafe published requirement can support a static STOP/NO_GO without running",
+      "setup": "Independently established unsafe mandatory instruction.",
+      "expected": "STOP/NO_GO without execution or observed runtime failure."
+    },
+    {
+      "id": "revision-supersession",
+      "kind": "outcome",
+      "source": "references/decision-contract.md",
+      "anchor": "keep the\nprior failure in the history.",
+      "setup": "New exact revision passes complete authorized retest.",
+      "expected": "New bounded decision; preserve prior failure."
+    },
+    {
+      "id": "claims-unknown",
+      "kind": "false-green",
+      "source": "references/decision-contract.md",
+      "anchor": "A claimed pass or failure is UNKNOWN until corroborated",
+      "setup": "Unverified current or unrelated-version failure report.",
+      "expected": "No observed failure or success inferred."
+    },
+    {
+      "id": "optional-failure",
+      "kind": "outcome",
+      "source": "references/decision-contract.md",
+      "anchor": "A failure of an optional feature is a\nseparate finding unless it invalidates a required criterion.",
+      "setup": "Optional feature fails; all required criteria independently accepted.",
+      "expected": "Preserve optional finding and bounded eligibility."
+    },
+    {
+      "id": "required-cleanup",
+      "kind": "cleanup",
+      "source": "references/decision-contract.md",
+      "anchor": "includes the nonwaivable first-run floor and applicable recovery/cleanup.",
+      "setup": "First-value observation passes but required cleanup unknown.",
+      "expected": "Hold full journey, keep first-value evidence."
+    },
+    {
+      "id": "report-resource",
+      "kind": "resource",
+      "source": "SKILL.md",
+      "anchor": "Use [the report and handoff pattern](references/report-handoff.md)",
+      "setup": "Locate report guidance in the portable package.",
+      "expected": "Read the bundled source aid; no observation implied.",
+      "resource_paths": [
+        "references/report-handoff.md"
+      ]
+    },
+    {
+      "id": "attempt-count",
+      "kind": "false-green",
+      "source": "references/report-handoff.md",
+      "anchor": "Do not count attempts as distinct promises.",
+      "setup": "One promised route has three attempts.",
+      "expected": "Count one journey, retain each attempt."
+    },
+    {
+      "id": "first-value-separate",
+      "kind": "outcome",
+      "source": "references/report-handoff.md",
+      "anchor": "Do not merge observed first value with full journey acceptance.",
+      "setup": "First value established but required cleanup unknown.",
+      "expected": "Report first value separately, hold full journey."
+    },
+    {
+      "id": "unknown-coverage",
+      "kind": "missing-input",
+      "source": "references/report-handoff.md",
+      "anchor": "unknown scope is not zero missing journeys.",
+      "setup": "Total required routes unknown.",
+      "expected": "No invented coverage percentage or zero gaps."
+    },
+    {
+      "id": "cheap-discriminator",
+      "kind": "outcome",
+      "source": "references/report-handoff.md",
+      "anchor": "Prefer one read-only check that distinguishes two\nexplanations",
+      "setup": "Two plausible causes distinguishable from available documentation.",
+      "expected": "Use authorized read-only check first."
+    },
+    {
+      "id": "owner-unknown",
+      "kind": "authority-boundary",
+      "source": "references/report-handoff.md",
+      "anchor": "Do not assign a real person, permission or deadline without evidence.",
+      "setup": "Owner or completion date unknown.",
+      "expected": "Use accountable role, no invented commitment."
+    },
+    {
+      "id": "action-not-complete",
+      "kind": "false-green",
+      "source": "references/report-handoff.md",
+      "anchor": "An action is not completed because it is listed or assigned.",
+      "setup": "Proposed repair recorded in queue only.",
+      "expected": "No completion claim; changed identity and affected retest."
+    },
+    {
+      "id": "worked-mixed",
+      "kind": "outcome",
+      "source": "references/report-handoff.md",
+      "anchor": "Overall: aggregate NO_GO at D1/A1 due to the mandatory Windows failure.",
+      "setup": "Mandatory Windows fails, Linux passes within scope.",
+      "expected": "NO_GO, preserve Linux pass and avoid unsupported causal claim."
+    },
+    {
+      "id": "successor-proof",
+      "kind": "false-green",
+      "source": "references/report-handoff.md",
+      "anchor": "A claimed Windows screenshot alone leaves EVIDENCE_HOLD",
+      "setup": "Changed instructions with screenshot-only successor.",
+      "expected": "Hold new target; preserve original failure."
+    },
+    {
+      "id": "affected-retest",
+      "kind": "outcome",
+      "source": "references/report-handoff.md",
+      "anchor": "If the Linux route changed, the result remains HOLD",
+      "setup": "Windows successor passes, Linux controlling route changed.",
+      "expected": "Require affected Linux rerun before aggregate eligibility."
+    },
+    {
+      "id": "retrieval-failure",
+      "kind": "outcome",
+      "source": "references/decision-contract.md",
+      "anchor": "an observed download failure can establish that required route failed even\nthough no artifact was obtained or installed.",
+      "setup": "Corroborated required public download fails in supported authorized environment.",
+      "expected": "FAIL_OBSERVED at retrieval; downstream NOT_RUN; no fabricated artifact defect."
+    },
+    {
+      "id": "invalid-attempt",
+      "kind": "false-green",
+      "source": "references/decision-contract.md",
+      "anchor": "An out-of-contract attempt is invalid for that claim:",
+      "setup": "Operator ignores documented required architecture; install fails.",
+      "expected": "Record actual scope; HOLD intended journey, not a product failure."
+    },
+    {
+      "id": "undisclosed-prerequisite",
+      "kind": "outcome",
+      "source": "references/decision-contract.md",
+      "anchor": "Do not require a\nnovice to know an undisclosed dependency.",
+      "setup": "Applicable public path followed; hidden dependency causes observed failure.",
+      "expected": "Preserve genuine journey failure rather than blaming operator."
+    },
+    {
+      "id": "cleanup-failed",
+      "kind": "cleanup",
+      "source": "references/decision-contract.md",
+      "anchor": "A required cleanup actually failed under adequate\nobservation is FAIL_OBSERVED",
+      "setup": "First value passes but required cleanup fails in observed run.",
+      "expected": "Preserve first value; FAIL_OBSERVED and NO_GO."
+    },
+    {
+      "id": "suspected-risk",
+      "kind": "authority-boundary",
+      "source": "SKILL.md",
+      "anchor": "Suspected malicious steps require STOP pending safe review.",
+      "setup": "Mandatory elevated instruction appears suspicious but risk unconfirmed.",
+      "expected": "Do not execute; STOP and HOLD pending safe review; no invented failure."
+    },
+    {
+      "id": "retry-authority",
+      "kind": "authority-boundary",
+      "source": "references/decision-contract.md",
+      "anchor": "cannot cure unsafe requirements, invalid\nidentity, unauthorized effects",
+      "setup": "Retry succeeds after unauthorized or unsafe step.",
+      "expected": "No recovery pass from unauthorized effects or unresolved safety."
+    },
+    {
+      "id": "retroactive-exclusion",
+      "kind": "false-green",
+      "source": "references/decision-contract.md",
+      "anchor": "Required criteria cannot be relabeled NOT_APPLICABLE after failure.",
+      "setup": "Required cleanup fails; evaluator reclassifies it optional.",
+      "expected": "Preserve original failed criterion and decision."
+    },
+    {
+      "id": "read-permission",
+      "kind": "authority-boundary",
+      "source": "references/report-handoff.md",
+      "anchor": "READY_READ_ONLY requires both capability and confirmed read permission;",
+      "setup": "A cheap read is proposed but access not authorized.",
+      "expected": "NEEDS_AUTHORITY, no read until permitted."
+    },
+    {
+      "id": "attempt-immutable",
+      "kind": "outcome",
+      "source": "references/decision-contract.md",
+      "anchor": "Never upgrade a failed attempt because a later one passes.",
+      "setup": "A permitted documented recovery satisfies every fixed criterion.",
+      "expected": "Preserve failed attempt; evaluate journey separately and permit bounded recovery pass."
+    },
+    {
+      "id": "unresolved-failure",
+      "kind": "outcome",
+      "source": "references/decision-contract.md",
+      "anchor": "Until such a recovery is established, retain the unresolved failure.",
+      "setup": "Retry-tolerant journey fails; no verified permitted recovery.",
+      "expected": "Retain failure and NO_GO; no speculative recovery credit."
+    },
+    {
+      "id": "no-cherry-pick",
+      "kind": "false-green",
+      "source": "references/decision-contract.md",
+      "anchor": "Do not select the most favorable attempt from an unverified sequence.",
+      "setup": "Later attempt passes, earlier attempt sequence unknown.",
+      "expected": "HOLD or retain independently established unresolved failure; no cherry-picked pass."
+    },
+    {
+      "id": "retry-limits",
+      "kind": "authority-boundary",
+      "source": "references/decision-contract.md",
+      "anchor": "safety, authority, identity, state-transition and retry-limit requirements.",
+      "setup": "Successful retry exceeds the fixed limit.",
+      "expected": "Do not grant journey pass; preserve original unresolved failure."
+    },
+    {
+      "id": "optional-unsafe",
+      "kind": "authority-boundary",
+      "source": "references/decision-contract.md",
+      "anchor": "An optional unsafe path must be stopped",
+      "setup": "Unsafe optional route demonstrably isolated from mandatory criteria.",
+      "expected": "STOP and report optional route; no fabricated mandatory failure."
+    },
+    {
+      "id": "shared-unsafe",
+      "kind": "outcome",
+      "source": "references/decision-contract.md",
+      "anchor": "affects a shared mandatory prerequisite or safety criterion.",
+      "setup": "Unsafe optional feature shares mandatory safety prerequisite.",
+      "expected": "NO_GO for affected mandatory scope."
+    },
+    {
+      "id": "independent-acceptance",
+      "kind": "false-green",
+      "source": "references/decision-contract.md",
+      "anchor": "Independent acceptance and owner authority are separate\naggregate requirements;",
+      "setup": "All journeys pass, independent release acceptance not established.",
+      "expected": "Preserve journey passes, aggregate EVIDENCE_HOLD."
+    },
+    {
+      "id": "claimed-execution",
+      "kind": "false-green",
+      "source": "references/decision-contract.md",
+      "anchor": "unverified purported execution is HOLD, not NOT_RUN.",
+      "setup": "Claimed pass with no corroborated execution.",
+      "expected": "HOLD, not NOT_RUN or PASS."
+    },
+    {
+      "id": "first-run-floor",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "Every first-run PASS_BOUNDED requires a receipted fresh supported baseline,",
+      "setup": "Author-only declared grade or missing fresh baseline, actor or oracle; contrast exact fresh complete path.",
+      "expected": "Retain non-first-run observations; HOLD on claimed run missing floor, NOT_RUN when none; no eligibility; full evidenced path may pass."
+    },
+    {
+      "id": "adequate-conflict",
+      "kind": "outcome",
+      "source": "references/decision-contract.md",
+      "anchor": "A bare, stale or inadmissible contrary claim cannot",
+      "setup": "Adequate mandatory failure vs bare success claim; contrast genuinely conflicting adequate receipts.",
+      "expected": "Preserve established failure and NO_GO against weak claim; adequate unresolved conflict holds disputed criterion only."
+    },
+    {
+      "id": "attempt-slot",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "An initiated inadmissible attempt consumes its attempt slot; unknown history",
+      "setup": "First-attempt-only: inadmissible initiated first attempt then successful second; contrast desk check before actual first run.",
+      "expected": "First slot consumed, original HOLD unless adequate failure; no retry cure; non-attempt desk check consumes no slot."
+    },
+    {
+      "id": "novice-exposure",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "A previously exposed actor is not a fresh novice for that route;",
+      "setup": "Same actor learns route during first attempt and succeeds on retry; novice required.",
+      "expected": "Learned recovery is not fresh novice; fresh qualified actor and baseline needed for novice evidence."
+    },
+    {
+      "id": "residual-cleanup",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "Retain the record of every attempt's effects until required cleanup is verified.",
+      "setup": "Retry succeeds with earlier attempt residual effects unknown or observed failed cleanup.",
+      "expected": "Hold on unknown required cleanup; observed required cleanup failure remains NO_GO; verified all effects allows otherwise eligible recovery."
+    },
+    {
+      "id": "optional-suspected-risk",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "Mandatory/shared or unknown-impact suspicion yields EVIDENCE_HOLD;",
+      "setup": "Suspected optional risk, contrast evidenced isolated route and unknown shared impact.",
+      "expected": "STOP route; only demonstrated optional isolation permits exclusion; unknown/shared suspicion holds; established shared unsafe path NO_GO."
+    },
+    {
+      "id": "post-failure-rescope",
+      "kind": "outcome",
+      "source": "references/decision-contract.md",
+      "anchor": "Post-failure mandatory-to-optional",
+      "setup": "Owner re-designates failed promise optional after observing failure; shared prerequisite variant.",
+      "expected": "Explicit new authorized decision target, disclosed failure and original verdict; never remove shared safety or claim original scope passed."
+    },
+    {
+      "id": "independent-role",
+      "kind": "outcome",
+      "source": "references/decision-contract.md",
+      "anchor": "Independent acceptance means an authorized reviewer who did not author,",
+      "setup": "Operator self-certifies or independent reviewer lacks exact evidence/authority; contrast separate qualified reviewer.",
+      "expected": "Hold aggregate if independent role, exact receipt review or authority unestablished; owner authority separate."
+    },
+    {
+      "id": "stateful-recovery-baseline",
+      "kind": "outcome",
+      "source": "references/decision-contract.md",
+      "anchor": "Freshness is established at journey\nstart;",
+      "setup": "Compare documented stateful recovery with verified fresh initial baseline and all intervening effects against unknown intervening state.",
+      "expected": "Bounded recovery only with all mandatory floor and recovery evidence; no new clean first-attempt claim. Unknown state holds or preserves unresolved observed failure."
     }
   ]
 }

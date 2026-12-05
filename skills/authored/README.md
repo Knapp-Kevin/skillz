@@ -72,7 +72,10 @@ packages or historical repo-bound procedures that we do not own.
 | --- | --- | --- |
 | [Skill Trial Evidence Auditor](skill-trial-evidence-auditor/SKILL.md) | Check paired skill-trial evidence and withheld effect claims | [ZIP](https://github.com/Knapp-Kevin/skillz/releases/latest/download/skill-trial-evidence-auditor.zip) |
 | [Agent Failure Boundary Analysis](agent-failure-boundary-analysis/SKILL.md) | Reconstruct agent failure causes and falsifiable boundaries | [ZIP](https://github.com/Knapp-Kevin/skillz/releases/latest/download/agent-failure-boundary-analysis.zip) |
-| [AI & Technical Competency Calibration](technical-competency-calibration/SKILL.md) | Calibrate demonstrated technical understanding and generate consent-based agent communication instructions | [ZIP](https://github.com/Knapp-Kevin/skillz/releases/latest/download/technical-competency-calibration.zip) |
+| [AI & Technical Competency Calibration](technical-competency-calibration/SKILL.md) | Calibrate demonstrated technical understanding, generate consent-based agent communication instructions, and optionally identify learning objectives | [ZIP](https://github.com/Knapp-Kevin/skillz/releases/latest/download/technical-competency-calibration.zip) |
+| [Communication Style Assessment](communication-style-assessment/SKILL.md) | Reflect on communication preferences through optional familiar frameworks and generate user-approved complementary agent instructions | [ZIP](https://github.com/Knapp-Kevin/skillz/releases/latest/download/communication-style-assessment.zip) |
+| [Personality Assessment](personality-assessment/SKILL.md) | Voluntary standalone self-assessment with scored public-domain trait measures and original personality reflections | [ZIP](https://github.com/Knapp-Kevin/skillz/releases/latest/download/personality-assessment.zip) |
+| [Motivation & Focus Assessment](motivation-focus-assessment/SKILL.md) | Reflect on task motivation, initiation, focus, recovery and preferred working support | [ZIP](https://github.com/Knapp-Kevin/skillz/releases/latest/download/motivation-focus-assessment.zip) |
 | [Connector Capability Risk Review](connector-capability-risk-review/SKILL.md) | Assess tool effects and connector security/authority | [ZIP](https://github.com/Knapp-Kevin/skillz/releases/latest/download/connector-capability-risk-review.zip) |
 | [MCP Tool Surface Auditor](mcp-tool-surface-auditor/SKILL.md) | Compare claimed backend, MCP, and host-visible tool lists without inventing a root cause | [ZIP](https://github.com/Knapp-Kevin/skillz/releases/latest/download/mcp-tool-surface-auditor.zip) |
 | [Privilege Exposure Mapper](privilege-exposure-mapper/SKILL.md) | Map effective permissions and least-privilege change risk | [ZIP](https://github.com/Knapp-Kevin/skillz/releases/latest/download/privilege-exposure-mapper.zip) |
@@ -124,7 +127,13 @@ packages or historical repo-bound procedures that we do not own.
 | --- | --- | --- |
 | [Sandler-aligned Conversation Strategist](sandler-conversation-strategist/SKILL.md) | Prepare and improve evidence-grounded sales conversations | [ZIP](https://github.com/Knapp-Kevin/skillz/releases/latest/download/sandler-conversation-strategist.zip) |
 | [MEDDPICC Opportunity Assurance](meddpicc-opportunity-assurance/SKILL.md) | Assess complex B2B opportunity evidence and qualification gaps | [ZIP](https://github.com/Knapp-Kevin/skillz/releases/latest/download/meddpicc-opportunity-assurance.zip) |
+
+## Cybersecurity & Resilience
+
+| Skill | What it helps you accomplish | Download |
+| --- | --- | --- |
 | [Data Protection Architecture Assessment](data-protection-architecture-assessment/SKILL.md) | Assess existing protection evidence against approved criterion-object requirements | [ZIP](https://github.com/Knapp-Kevin/skillz/releases/latest/download/data-protection-architecture-assessment.zip) |
+| [Exposure and Remediation Evidence Assurance](exposure-and-remediation-evidence-assurance/SKILL.md) | Adjudicate supplied technical findings and remediation retest evidence | [ZIP](https://github.com/Knapp-Kevin/skillz/releases/latest/download/exposure-and-remediation-evidence-assurance.zip) |
 
 ## Use responsibly
 

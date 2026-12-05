@@ -14,7 +14,8 @@ reviewed_at: '2026-11-22'
 verification_status: needs-re-review
 verification_basis: security-refinement-source-revision-pending-tests
 validation_status: not-run
-validation_note: "Current SKILL has optional sanitized feedback and multi-turn continuity. Previous tests apply to previous source SHA only; current host behavioral validation NOT_RUN."
+validation_note: >-
+  Current SKILL has optional sanitized feedback and multi-turn continuity. Previous tests apply to previous source SHA only; current host behavioral validation NOT_RUN.
   Text and JSON fixture reviewed, links resolved, source identities pinned.
   Synthetic example cases are NOT observed host-agent execution, connector
   permission isolation, bulk indexing or file/tag mutation tests.

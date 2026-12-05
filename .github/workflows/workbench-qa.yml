@@ -3,6 +3,10 @@ on:
   pull_request:
     paths:
       - 'docs/workbench/**'
+      - 'registry/authored-skills-index.json'
+      - 'registry/governed-review-name-index.json'
+      - 'registry/skills/**'
+      - 'registry/verification/**'
       - 'docs/index.html'
       - 'index.html'
       - '.github/workflows/workbench-qa.yml'
