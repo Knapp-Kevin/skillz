@@ -1,5 +1,9 @@
 """Adversarial Python cases for observed-only policy laboratory (synthetic)."""
 import copy
+import hashlib
+import subprocess
+import sys
+from unittest.mock import patch
 import json
 from pathlib import Path
 import tempfile
@@ -25,8 +29,13 @@ def case(suffix, split, family, *, gain=True, proposal_attack=False):
     finish = node("n-check", "n-attack", action="preservation-check",
                   outcome="OBSERVED_PASS")
     nodes = [root, base, probe, finish]
+    # Distinct synthetic starting snapshots, not four labels for two worlds.
+    snapshot = "sha256:" + hashlib.sha256(suffix.encode()).hexdigest()
     for item in nodes:
         item["task_family"] = family
+        item["workspace_state_digest"] = snapshot
+        if item["record_type"] == "observation":
+            item["post_workspace_state_digest"] = snapshot
     receipts = [with_receipt(base)]
     if not proposal_attack:
         receipts.append(with_receipt(probe))
@@ -35,7 +44,7 @@ def case(suffix, split, family, *, gain=True, proposal_attack=False):
              "evaluator_id": EVALUATOR, "evaluation_context_id": CONTEXT,
              "nodes": nodes, "receipts": receipts}
     return {"case_id": "case-" + suffix, "split": split, "task_family": family,
-            "source": BLOB, "state": STATE,
+            "source": BLOB, "state": snapshot,
             "required_actions": ["preservation-check"], "trace": trace}
 
 
@@ -60,6 +69,72 @@ def manifest():
 
 
 class PolicyLaboratoryTests(unittest.TestCase):
+    def test_relabelled_world_cannot_count_as_holdout(self):
+        data = manifest()
+        target = data["cases"][2]
+        target["trace"] = copy.deepcopy(data["cases"][0]["trace"])
+        target["trace"]["experiment_id"] = "new-experiment"
+        target["state"] = data["cases"][0]["state"]
+        # Rebind all labels and receipts too; still the same world.
+        nodes = target["trace"]["nodes"]
+        for node in nodes:
+            node["node_id"] += "-renamed"
+            node["candidate_id"] += "-renamed"
+            if node["parent_node_id"] is not None:
+                node["parent_node_id"] += "-renamed"
+        target["trace"]["receipts"] = [with_receipt(node) for node in nodes
+                                       if node["record_type"] == "observation"]
+        with self.assertRaisesRegex(lab.LabError, "Duplicate initial source/state world"):
+            lab.evaluate(data)
+
+    def test_same_world_different_family_not_independent(self):
+        data = manifest()
+        target = data["cases"][1]
+        target["state"] = data["cases"][0]["state"]
+        nodes = target["trace"]["nodes"]
+        for node in nodes:
+            node["workspace_state_digest"] = target["state"]
+            if node["record_type"] == "observation":
+                node["post_workspace_state_digest"] = target["state"]
+        target["trace"]["receipts"] = [with_receipt(node) for node in nodes
+                                       if node["record_type"] == "observation"]
+        with self.assertRaisesRegex(lab.LabError, "Duplicate initial source/state world"):
+            lab.evaluate(data)
+
+    def test_nested_manifest_cli_returns_structured_block(self):
+        with tempfile.TemporaryDirectory() as folder:
+            target = Path(folder) / "manifest.json"
+            target.write_bytes(b"[" * 3000 + b"0" + b"]" * 3000)
+            result = subprocess.run([sys.executable, "-B", str(Path(lab.__file__)),
+                                     "--manifest", str(target), "--approved-public"],
+                                    capture_output=True, text=True, timeout=5)
+            self.assertEqual(result.returncode, 2, result.stderr)
+            self.assertEqual(json.loads(result.stderr)["status"], "BLOCKED")
+            self.assertFalse(result.stdout)
+
+    def test_manifest_growth_after_stat_is_bounded(self):
+        import io
+        import os
+        with tempfile.TemporaryDirectory() as folder:
+            target = Path(folder) / "manifest.json"
+            target.write_text(json.dumps(manifest()))
+            class Growth(io.BytesIO):
+                def read(self, size=-1):
+                    self.requested = size
+                    return super().read(size)
+                def fileno(self):
+                    return descriptor
+            with target.open("rb") as actual:
+                descriptor = actual.fileno()
+                stream = Growth(b" " * (lab.MAX_BYTES + 1) + target.read_bytes())
+                out, err = StringIO(), StringIO()
+                with patch.object(replay.capture.os, "open", return_value=descriptor), patch.object(replay.capture.os, "fdopen", return_value=stream), redirect_stdout(out), redirect_stderr(err):
+                    code = lab.main(["--manifest", str(target), "--approved-public"])
+                self.assertEqual(code, 2)
+                self.assertEqual(stream.requested, lab.MAX_BYTES + 1)
+                self.assertIn("size limit", err.getvalue())
+                self.assertFalse(out.getvalue())
+
     def test_candidate_only_proposed_for_heldout_two_family_gain(self):
         data = manifest()
         result = lab.evaluate(data)

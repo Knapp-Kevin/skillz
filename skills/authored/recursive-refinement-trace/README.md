@@ -120,7 +120,7 @@ log, or evaluator mismatch results in `BLOCKED`, not invented evidence.
 
 This package includes a **read-only host-invoked**
 [policy_lab.py](policy_lab.py) and a
-[20-case synthetic adversarial suite](test_policy_lab.py).
+[26-case synthetic adversarial suite](test_policy_lab.py).
 Unlike Phase-2 replay, it proposes a comparison decision against
 a deliberately frozen `recorded-order` incumbent. It never
 executes an agent, evaluates code under test, changes a skill,
@@ -147,12 +147,14 @@ or synthetic JSON manifest containing these exact fields:
   `required_actions`, and the exact `trace` exported
   by the bundled recorder. Each v1 export has one frozen
   evaluator/context and bound evidence receipts. Include at
-  least two heldout task families represented in development.
+  least two heldout task families represented in development. Each case must
+  have a distinct initial source/snapshot pair; renamed experiments or
+  repeated trials of the same starting world cannot count independently.
 
 The host is responsible for constructing *real* development
 and withheld splits from authorized traces. A JSON statement
 that an experiment was held out is not independent proof of
-blindness. Policy data cannot introduce executable commands,
+blindness. Different snapshot hashes do not prove actual independent trials. Policy data cannot introduce executable commands,
 arbitrary branch-creation, evaluator overrides, approval
 decisions or private preferences. Protected checks must have
 observed PASS. Candidate proposals that skip/fail them are
@@ -183,11 +185,12 @@ cooperating writers: nonblocking POSIX advisory file lock. Each event
 is one append-only JSONL record with monotonic sequence, prior-record
 SHA-256 and content digest, fsynced and reopened for verification.
 A truncated tail, altered receipt, wrong parent snapshot, conflicting
-source/evaluator or duplicate ID causes an explicit BLOCKED state.
+source/evaluator, task-family drift or duplicate ID causes an explicit BLOCKED state.
 Explicit full revocation remains possible on malformed JSON.
 
 Hard maximum input file size 1 MiB, trace size 1 MiB, event 8 KiB,
-1,000 nodes. No deletion of individual historic events or silent
+1,000 nodes; JSON depth 64, bounded reads even if input grows after inspection.
+All capture/replay/lab public inputs reject linked ancestors. No deletion of individual historic events or silent
 migration/recovery; the host must retain logs or explicitly revoke all.
 Reading/verification never creates a trace or lock. No host-native
 Windows ACL implementation; a Windows host without independently
@@ -229,7 +232,7 @@ The helper never authenticates user intent, external evaluator execution,
 independent agent behavior or real downstream skill effectiveness. Those
 claims require separate observable evidence, not self-generated receipts.
 
-## RSI-P3-PATH: portable offline source-boundary negative controls (v0.3.1)
+## RSI-P3-PATH: portable offline source-boundary negative controls (v0.3.2)
 
 Only this skill folder is installed, and a user supplies a synthetic
 JSON input path. First, a regular in-scope JSON input preserves existing
@@ -241,3 +244,7 @@ content read** and must produce no purported result. The bundled
 Python source tests include both variants, but a source-file receipt
 must not be passed off as independently authenticated authorization,
 model-host behavior or adversarial concurrent filesystem protection.
+
+## v0.3.2 targeted boundary acceptance
+
+Synthetic cases: deeply nested event/manifest returns BLOCKED on supported runtimes; authorized clear still removes a corrupt log. Oversized post-stat manifest read blocks without a policy decision. Linked source/state/evidence ancestor blocks before content access. A different task family cannot append or verify even after digest recomputation. A relabelled starting world cannot qualify as heldout evidence; distinct cleared starting snapshots retain the existing positive path. These are designed cases until executed against exact source.

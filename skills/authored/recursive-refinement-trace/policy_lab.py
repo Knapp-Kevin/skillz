@@ -52,18 +52,6 @@ def digest(value):
     return "sha256:" + hashlib.sha256(body).hexdigest()
 
 
-def strict_pairs(pairs):
-    out = {}
-    for k, v in pairs:
-        require(k not in out, "Duplicate JSON key")
-        out[k] = v
-    return out
-
-
-def reject_constant(_):
-    raise LabError("Nonfinite JSON number")
-
-
 def validate_policy(obj, budget):
     exact(obj, POLICY_KEYS, "policy")
     require(type(obj["schema_version"]) is int and obj["schema_version"] == 1,
@@ -102,7 +90,7 @@ def evaluate(data):
     cases = data["cases"]
     require(type(cases) is list and 4 <= len(cases) <= MAX_CASES,
             "Insufficient or excessive cases")
-    seen_ids, seen_experiments = set(), set()
+    seen_ids, seen_experiments, seen_worlds = set(), set(), set()
     families = {split: set() for split in SPLITS}
     results = []
     for c in cases:
@@ -130,6 +118,13 @@ def evaluate(data):
                 "Evaluator/context drift")
         require(nodes[root]["task_family"] == c["task_family"],
                 "Case/trace task-family mismatch")
+        # A repeated initial source/snapshot pair is not a separate world
+        # for this lab, even when experiment/node IDs or task labels change.
+        # Same source with genuinely distinct snapshots remains supported.
+        world = (nodes[root]["source_artifact_git_blob"],
+                 nodes[root]["workspace_state_digest"])
+        require(world not in seen_worlds, "Duplicate initial source/state world")
+        seen_worlds.add(world)
         require(any(n["record_type"] == "observation" and
                     n["action"] in c["required_actions"] for n in nodes.values()),
                 "No recorded protected verifier")
@@ -233,9 +228,7 @@ def main(argv=None):
                 "Symlinked manifest or ancestor refused")
         require(path.is_file() and path.stat().st_size <= MAX_BYTES,
                 "Invalid manifest path or size")
-        manifest = json.loads(path.read_text(encoding="utf-8"),
-                              object_pairs_hook=strict_pairs,
-                              parse_constant=reject_constant)
+        manifest = replay.capture.load_json(replay.capture._read_regular_file(path))
         print(json.dumps(evaluate(manifest), sort_keys=True))
     except (LabError, replay.ReplayError, OSError, UnicodeError,
             ValueError, TypeError, KeyError) as exc:

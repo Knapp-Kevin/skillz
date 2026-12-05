@@ -11,7 +11,7 @@ metadata:
   author: Skillz Maintainers
   category: Software Engineering
   display-name: Recursive Refinement Trace
-  version: 0.3.1
+  version: 0.3.2
   license: MIT
 ---
 
@@ -84,7 +84,7 @@ network access, a GitHub checkout, background services or a second AI agent.
    `path-isolation`, `ci-classification`), actual source artifact bytes,
    explicitly bounded workspace-snapshot bytes, evaluator and context IDs,
    a concrete positive/preservation test and an adversarial negative test.
-   This small v1 capability allowlist is deliberate, not a classification of
+   A task family is frozen for the entire experiment; reject drift before append or during verification. This small v1 capability allowlist is deliberate, not a classification of
    all skill domains. A snapshot digest covers *that supplied file*, not an
    unexamined entire workspace. Do not assert full-state replayability.
 2. **Create an opt-in experiment.** With a host-confirmed existing private
@@ -178,7 +178,7 @@ may weaken evaluator, privacy or authority checks.
 [policy_lab.py](policy_lab.py) to compare a *frozen* recorded-order
 incumbent to one versioned declarative exploration-policy candidate,
 using only public/synthetic, host-cleared v1 trace exports. The
-[20 adversarial local test cases](test_policy_lab.py) ship with this
+[26 adversarial local test cases](test_policy_lab.py) ship with this
 package. This is an **opt-in standalone Python 3.9+ read-only
 method**, not a Skillz service, a mandatory skill runtime, or an
 automatic self-improvement process.
@@ -192,6 +192,11 @@ trace export, cleared source/state fingerprints, exact task-family,
 and mandatory protected verification actions. Heldouts must cover
 at least **two distinct task families also represented in
 development**; no experiment may appear in both partitions.
+Reject repeated initial source/snapshot pairs across all cases, regardless of
+experiment, node, candidate or task-family labels. Repeated trials of one
+world do not count as independent worlds in this lab. A shared source with
+distinct snapshot digests remains valid; distinct digests cannot authenticate
+real independence, blindness or absence of leakage.
 The host must verify that the supplied exports correspond to
 genuinely cleared, correctly captured prior traces. This helper
 validates internal structure but cannot authenticate the external
@@ -252,17 +257,19 @@ preservation outcomes, and stop when the evidence meets the frozen criterion.
 When privacy, host storage or execution proof is unavailable, return an
 explicit HOLD/NOT_RUN rather than create an untrusted persistent profile.
 
-### Standalone optional-file input boundary (v0.3.1)
+### Standalone optional-file input boundary (v0.3.2)
 
-When using the bundled Python command on a caller-selected local JSON
-input, reject the supplied **file and any symlinked path ancestor before
+For capture, replay and lab input files, reject the supplied **file and any symlinked path ancestor before
 stat/open/read**, rather than assuming a user-specified filename resolves
 within its apparent directory. This lexical preflight is not a TOCTOU-proof
 sandbox on an attacker-controlled, concurrently changing filesystem; for
 that threat model the authorized host must supply a stable isolated
 snapshot or stronger descriptor-enforced containment. Never silently
 follow a linked source, read another tenant's material, or imply that
-the optional checker authenticates the input's provenance. Its positive
+the optional checker authenticates the input's provenance. The helper enforces bounded descriptor reads (1 MiB; trace event 8 KiB),
+JSON depth at most 64 container levels, and controlled BLOCKED errors across
+supported parsers. Approved full trace revocation does not parse the log.
+Its positive
 ordinary-file path remains available with the original source and
 verification limitations.
 

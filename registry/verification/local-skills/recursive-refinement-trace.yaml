@@ -1,20 +1,20 @@
 schema_version: 1
 skill_name: recursive-refinement-trace
-skill_version: "0.3.1"
+skill_version: "0.3.2"
 source_id: local-skills
 license_spdx: MIT
 license_evidence_path: skills/authored/recursive-refinement-trace/LICENSE
 copyright_holder: Kevin Knapp
 local_path: skills/authored/recursive-refinement-trace/SKILL.md
 fingerprint_algorithm: git-blob-sha1
-content_blob_sha: 40fbbf386f70128045eb4edd8e53a234e0cd4113
-complete_package_tree_sha: 46f09ce08f3f58276792526ecd0ea7626155100a
+content_blob_sha: 316e9c2242ecbd6c32d7b8431b3782dc54193f78
+complete_package_tree_sha: 0b5ae69385e20bf5c1a2f9b1e2a49a788a994e87
 characterized_at: "2026-11-22"
 reviewed_at: "2026-11-22"
 verification_status: needs-re-review
-verification_basis: updated-feedback-and-multiturn-text-pending-exact-source-review
+verification_basis: v032-boundary-remediation-pending-exact-head-tests
 validation_status: not-run
-validation_note: "Current SKILL has optional sanitized feedback and multi-turn continuity. Previous tests apply to previous source SHA only; current host behavioral validation NOT_RUN."
+validation_note: "v0.3.2 author remediation #1136: five reproduced boundary defects addressed by bounded parser/read, lexical input checks, frozen family and distinct initial world pairs. 115 defined test methods, 24 designed source cases. Exact successor qualification pending; no native behavior or actual independent holdout claims."
   Exact-source v0.3.1 hosted PR #862 run #45072270335 completed
   successfully against 9a9efb66397dd8f8cc9d5bee5af691d636497675:
   106/106 replay, trace and Phase-3 policy lab Python methods PASS.

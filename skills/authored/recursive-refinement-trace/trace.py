@@ -26,6 +26,7 @@ except ImportError:
 FORMAT = 1
 LIMIT = 1_048_576
 MAX_NODES = 1000
+MAX_JSON_DEPTH = 64
 ID = re.compile(r"^[a-z][a-z0-9-]{0,63}$")
 SHA256 = re.compile(r"^sha256:[0-9a-f]{64}$")
 SHA1 = re.compile(r"^[0-9a-f]{40}$")
@@ -82,11 +83,32 @@ def invalid_constant(value):
 
 
 def load_json(raw):
+    """Bound parser structure before runtime-dependent decoding."""
+    require(len(raw) <= LIMIT, "JSON input size limit exceeded")
     try:
-        return json.loads(raw.decode("utf-8"), object_pairs_hook=json_pairs, parse_constant=invalid_constant)
+        text = raw.decode("utf-8")
+        depth = 0
+        quoted = escaped = False
+        for ch in text:
+            if quoted:
+                if escaped:
+                    escaped = False
+                elif ch == "\\":
+                    escaped = True
+                elif ch == '"':
+                    quoted = False
+            elif ch == '"':
+                quoted = True
+            elif ch in "[{":
+                depth += 1
+                require(depth <= MAX_JSON_DEPTH, "JSON nesting limit exceeded")
+            elif ch in "]}":
+                depth -= 1
+                require(depth >= 0, "Invalid JSON nesting")
+        return json.loads(text, object_pairs_hook=json_pairs, parse_constant=invalid_constant)
     except TraceError:
         raise
-    except (ValueError, UnicodeError) as exc:
+    except (ValueError, UnicodeError, RecursionError) as exc:
         raise TraceError("Invalid JSON or encoding") from exc
 
 
@@ -98,7 +120,10 @@ def receipt_digest(payload):
 
 
 def _read_regular_file(path):
-    path = Path(path)
+    path = Path(path).absolute()
+    # Lexical ancestor rejection is not a concurrent path-swap sandbox.
+    require(not any(part.is_symlink() for part in (path, *path.parents)),
+            "Symlinked input or ancestor refused")
     try:
         fd = os.open(path, os.O_RDONLY | os.O_NONBLOCK | os.O_NOFOLLOW | os.O_CLOEXEC)
         with os.fdopen(fd, "rb") as stream:
@@ -218,6 +243,7 @@ def _check_log(raw):
         fingerprint(wrapper["evidence_file_digest"], SHA256, "evidence input")
         node, receipt = wrapper["node"], wrapper["receipt"]
         _validate_node(node, header, observed=True)
+        require(node["task_family"] == root["task_family"], "Task family drift within a frozen experiment")
         require(node["node_id"] not in nodes, "Duplicate node")
         parent = nodes.get(node["parent_node_id"])
         require(parent is not None, "Unobserved parent or cycle")
@@ -332,6 +358,7 @@ def observe(root_arg, experiment_id, parent_node_id, evaluator_id, context_id,
         require(evaluator_id == header["evaluator_id"] and context_id == header["evaluation_context_id"], "Evaluator/context mismatch")
         parent = trace["nodes"].get(parent_node_id)
         require(parent is not None, "Unknown parent")
+        require(task_family == parent["task_family"], "Task family drift within a frozen experiment")
         require(len(trace["nodes"]) < MAX_NODES, "Node budget exhausted")
         expected_source = parent["post_source_artifact_git_blob"] if parent["record_type"] == "observation" else parent["source_artifact_git_blob"]
         expected_state = parent["post_workspace_state_digest"] if parent["record_type"] == "observation" else parent["workspace_state_digest"]

@@ -1133,8 +1133,8 @@
       "license_verified_at": "2026-11-22",
       "provenance_path": "registry/skills/local-skills/recursive-refinement-trace.yaml",
       "verification_path": "registry/verification/local-skills/recursive-refinement-trace.yaml",
-      "skill_blob_sha": "40fbbf386f70128045eb4edd8e53a234e0cd4113",
-      "package_tree_sha": "46f09ce08f3f58276792526ecd0ea7626155100a",
+      "skill_blob_sha": "316e9c2242ecbd6c32d7b8431b3782dc54193f78",
+      "package_tree_sha": "0b5ae69385e20bf5c1a2f9b1e2a49a788a994e87",
       "package_file_count": 12,
       "review_status": "needs-re-review",
       "review_score": "NOT_ASSESSED_UPDATED_SOURCE",
@@ -1142,12 +1142,12 @@
       "host_authority": "user-approved public/synthetic host-local write; read-only inspect/export",
       "publication_status": "reference-only-not-production-qualified",
       "rights_note": "Original MIT first-party package; no user transcripts or preferences in source; optional recorder requires explicit host clearance. Exact content hashes are structural, not proof of consent.",
-      "package_version": "0.3.1",
+      "package_version": "0.3.2",
       "capability_paths": [
         "software-engineering/maintenance",
         "agent-mcp-development/evaluation"
       ],
-      "review_note": "Current package includes OPTIONAL sanitized agent-observed GitHub issue route and multi-turn task continuation with explicit authority; source fingerprint updated without publishing an arbitrary version bump. Source-only contract QA pending. Previous exact-source reviews/host tests refer to the former blob e4f8a1668b48646c99ae2aaf60dac076aae3ebe6 and remain historical, not current-content validation. GitHub posting account is not anonymous. 2026-12-01 #1033 bounded adaptation reconciliation: existing choices and executable behavior retained; common lifecycle or explicit empty allowlist plus outcome feedback; exact prior review evidence remains historical. Native behavior NOT_RUN.",
+      "review_note": "v0.3.2 author remediation #1136: five reproduced boundary defects addressed by bounded parser/read, lexical input checks, frozen family and distinct initial world pairs. 115 defined test methods, 24 designed source cases. Exact successor qualification pending; no native behavior or actual independent holdout claims.",
       "previous_reviewed_skill_blob_sha": "e4f8a1668b48646c99ae2aaf60dac076aae3ebe6",
       "previous_reviewed_package_tree_sha": "d46950b4d62d3eae06080b980b3ed7c8d8767014"
     },

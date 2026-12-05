@@ -54,6 +54,72 @@ class TraceTests(unittest.TestCase):
     def path(self):
         return self.root / (self.experiment + ".trace.jsonl")
 
+    def test_nested_log_cli_blocks_and_clear_preserves_revocation(self):
+        self.init()
+        raw = self.path().read_bytes() + b"[" * 3000 + b"0" + b"]" * 3000 + b"\n"
+        self.path().write_bytes(raw)
+        cmd = [sys.executable, "-B", str(HERE / "trace.py"), "--root",
+               str(self.root), "--experiment-id", self.experiment]
+        for action in ("verify", "export"):
+            result = subprocess.run(cmd + [action], capture_output=True, text=True, timeout=5)
+            self.assertEqual(result.returncode, 2, result.stderr)
+            self.assertEqual(json.loads(result.stderr)["status"], "BLOCKED")
+            self.assertEqual(self.path().read_bytes(), raw)
+        result = subprocess.run([sys.executable, "-B", str(HERE / "replay.py"),
+                                 "--root", str(self.root), "--experiment-id", self.experiment,
+                                 "--source", str(self.source), "--state", str(self.state),
+                                 "--expected-evaluator", self.evaluator, "--expected-context",
+                                 self.context, "--budget", "3", "--approved-public"],
+                                capture_output=True, text=True, timeout=5)
+        self.assertEqual(result.returncode, 2, result.stderr)
+        self.assertEqual(json.loads(result.stderr)["status"], "BLOCKED")
+        self.assertEqual(self.path().read_bytes(), raw)
+        self.assertEqual(trace.clear(self.root, self.experiment, True)["status"], "REMOVED")
+        self.assertFalse(self.path().exists())
+
+    def test_json_depth_and_quoted_delimiters(self):
+        value = "[{" * 100 + '"' + "]}" * 100
+        self.assertEqual(trace.load_json(json.dumps({"value": value}).encode()), {"value": value})
+        self.assertIsInstance(trace.load_json(b"[" * 64 + b"0" + b"]" * 64), list)
+        with self.assertRaisesRegex(trace.TraceError, "nesting limit"):
+            trace.load_json(b"[" * 65 + b"0" + b"]" * 65)
+        with patch.object(trace.json, "loads", side_effect=RecursionError):
+            with self.assertRaises(trace.TraceError):
+                trace.load_json(b"{}")
+
+    def test_linked_input_ancestor_refused_before_open(self):
+        base = self.root.parent
+        actual = base / "actual"
+        actual.mkdir()
+        (actual / "artifact").write_text("synthetic")
+        alias = base / "alias"
+        alias.symlink_to(actual, target_is_directory=True)
+        self.assertEqual(trace.public_source(actual / "artifact"),
+                         trace.public_source(actual / "artifact"))
+        for fn in (trace.public_source, trace.public_snapshot):
+            with patch.object(trace.os, "open", side_effect=AssertionError("must not open")):
+                with self.assertRaisesRegex(trace.TraceError, "Symlinked"):
+                    fn(alias / "artifact")
+
+    def test_family_drift_refused_before_append(self):
+        parent = self.init()["root_node_id"]
+        raw = self.path().read_bytes()
+        with self.assertRaisesRegex(trace.TraceError, "Task family drift"):
+            self.record(parent, task_family="path-isolation")
+        self.assertEqual(self.path().read_bytes(), raw)
+        self.assertEqual(self.record(parent)["status"], "RECORDED_STRUCTURE_ONLY")
+
+    def test_rehashed_mixed_family_log_refused(self):
+        parent = self.init()["root_node_id"]
+        self.record(parent)
+        events = [json.loads(line) for line in self.path().read_text().splitlines()]
+        final = events[-1]
+        final["payload"]["node"]["task_family"] = "path-isolation"
+        raw, _ = trace._event(final["seq"], final["previous_digest"], final["kind"], final["payload"])
+        self.path().write_bytes(b"".join(trace.canonical(e) for e in events[:-1]) + raw)
+        with self.assertRaisesRegex(trace.TraceError, "Task family drift"):
+            trace.inspect(self.root, self.experiment, export=True)
+
     def test_zero_side_effects_on_import_or_read_without_log(self):
         self.assertFalse(list(self.root.iterdir()))
         with self.assertRaisesRegex(trace.TraceError, "Trace not found"):

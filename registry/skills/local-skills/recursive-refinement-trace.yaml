@@ -1,7 +1,7 @@
 schema_version: 1
 skill_name: recursive-refinement-trace
 display_name: Recursive Refinement Trace
-skill_version: "0.3.1"
+skill_version: "0.3.2"
 source_id: local-skills
 source_repository: https://github.com/Knapp-Kevin/skillz
 source_path: skills/authored/recursive-refinement-trace/SKILL.md
@@ -24,12 +24,12 @@ dependencies: >-
   No Skillz monorepo, sibling skill, network, automatic CI or second agent
   required. POSIX secure host-owned mode-0700 storage is required for capture
   and replay input; read-only reasoning remains available without running code.
-content_blob_sha: 40fbbf386f70128045eb4edd8e53a234e0cd4113
-complete_package_tree_sha: 46f09ce08f3f58276792526ecd0ea7626155100a
+content_blob_sha: 316e9c2242ecbd6c32d7b8431b3782dc54193f78
+complete_package_tree_sha: 0b5ae69385e20bf5c1a2f9b1e2a49a788a994e87
 authored_index_path: registry/authored-skills-index.json
 import_eligibility: review-required
 rationale: >-
-  Current v0.3.1 exact-source standalone input-boundary and original
+  Historical v0.3.1 standalone input-boundary and original
   functional method suite qualified against GitHub Actions PR #862,
   run #45072270335, head 9a9efb66397dd8f8cc9d5bee5af691d636497675:
   106/106 Python methods PASS, including the new file and ancestor
@@ -38,7 +38,7 @@ rationale: >-
   The source checker does not independently authenticate input rights,
   consent, external host behavior, benefit or concurrent path-swap safety.
 
-# 2026-11-22: exact current source and 207/207 combined suite receipt
+# 2026-11-22: historical source and 207/207 combined suite receipt
 # https://github.com/Knapp-Kevin/skillz/actions/runs/45072270335
 # Behavior in a consuming model host and real-user outcomes NOT_RUN.
 
