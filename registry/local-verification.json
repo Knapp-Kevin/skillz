@@ -1156,7 +1156,8 @@
           "high"
         ]
       },
-      "notes": "Author development candidate v0.9.1 (#1141), not admitted or independently reviewed. G0 BUILD disposition #7428881082. Original voluntary communication reflection and agent instructions; 92 behavioral definitions NOT_RUN; no official instrument, native behavior or psychometric validation. No publication authorization."
+      "notes": "Independent exact v0.9.1 ACCEPT_SCOPE for stable portable source reference only: https://github.com/Knapp-Kevin/skillz/issues/1141#issuecomment-7429873717. Seven static regression suites (167 checks) passed; ten assessed host packaging profiles ready, two unassessed; three hosted workflows passed. Four single-run controlled emulation scripts reported successful, not native host tests. 92 behavioral definitions NOT_RUN as suite; 54 source anchors verified. Seven reviewer advisories, unrelated registry validation failures, vendor rights owner confirmation and contextual same-account independence limitations retained. Owner gate, integrated-head checks and actual delivery pending. No numeric rubric, professional, psychometric or production validation. See docs/reviews/2026-12-04-communication-style-assessment-v091-admission.md.",
+      "reviewed_at": "2026-12-04"
     }
   ],
   "retired_legacy_records": [
