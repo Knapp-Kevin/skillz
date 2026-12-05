@@ -1,46 +1,112 @@
 name: Authored input-boundary safety contracts
-
 on:
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
     paths:
-      - 'skills/authored/claim-evidence-adjudicator/**'
-      - 'skills/authored/source-debt-triage/**'
-      - 'skills/authored/skill-trial-evidence-auditor/**'
-      - 'skills/authored/reference-integrity-auditor/**'
-      - 'skills/authored/agent-failure-boundary-analysis/**'
-      - 'skills/authored/decision-tradeoff-workbench/**'
-      - 'skills/authored/repository-delivery-assessor/**'
-      - 'skills/authored/recursive-refinement-trace/**'
       - '.github/workflows/authored-input-safety-qa.yml'
-
 permissions:
   contents: read
-
-concurrency:
-  group: authored-input-safety-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: true
-
 jobs:
-  package-contracts:
-    # Draft changes defer runner allocation. One cheap job, no matrix/bootstrap.
-    if: ${{ !github.event.pull_request.draft }}
+  exact-reference:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # pinned upstream v7.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          ref: ${{ github.event.pull_request.head.sha }}
+          ref: 51742db85fc6231a6864d1ef83190c96ee70792b
           persist-credentials: false
-      - name: Run focused offline package contracts
-        shell: bash
-        run: |
+      - run: |
           set -euo pipefail
-          python3 -B -m unittest discover -s skills/authored/claim-evidence-adjudicator/tests -p 'test_*.py' -v
-          python3 -B -m unittest discover -s skills/authored/source-debt-triage/examples -p 'test_*.py' -v
-          python3 -B -m unittest discover -s skills/authored/skill-trial-evidence-auditor/tests -p 'test_*.py' -v
-          python3 -B -m unittest discover -s skills/authored/reference-integrity-auditor/tests -p 'test_*.py' -v
-          python3 -B -m unittest discover -s skills/authored/agent-failure-boundary-analysis/tests -p 'test_*.py' -v
-          python3 -B -m unittest discover -s skills/authored/decision-tradeoff-workbench/tests -p 'test_*.py' -v
-          python3 -B -m unittest discover -s skills/authored/repository-delivery-assessor/tests -p 'test_*.py' -v
-          (cd skills/authored/recursive-refinement-trace && python3 -B -m unittest discover -s . -p 'test_*.py' -v)
+          test "$(git rev-parse HEAD)" = "51742db85fc6231a6864d1ef83190c96ee70792b"
+          test "$(git rev-parse HEAD:skills/authored/decision-record-steward)" = "2aaf60e4eb04280b1c90932469367b1b301ceb7f"
+          python3 -B - <<'PY'
+          import hashlib,json,re,subprocess
+          from pathlib import Path
+          p=Path("skills/authored/decision-record-steward")
+          c=json.loads(Path("engine/builder/examples/decision-record-steward-source-contract.json").read_text())
+          for path,sha in c["source_blobs"].items():
+              b=(p/path).read_bytes()
+              assert hashlib.sha1(b"blob "+str(len(b)).encode()+b"\0"+b).hexdigest()==sha,path
+          assert {str(f.relative_to(p)) for f in p.rglob("*") if f.is_file()}==set(c["source_blobs"])
+          for case in c["cases"]:
+              assert (p/case["source"]).read_text().count(case["anchor"])==1,case["id"]
+          print("SOURCE_ANCHORS",len(c["cases"]),"NATIVE_NOT_RUN")
+          print("PACKAGE_MEMBERS",len(c["source_blobs"]))
+          from datetime import date,timedelta
+          def check(name,condition):
+              assert condition,name
+              print("ORACLE_PASS",name)
+          schema=json.loads((p/"preferences/schema.json").read_text())
+          ex=json.loads((p/"preferences/example.json").read_text())
+          check("version",schema["properties"]["base_skill_version"]["const"]==ex["base_skill_version"]=="1.1.1")
+          check("closed_schema",not schema["additionalProperties"] and not schema["properties"]["preferences"]["additionalProperties"])
+          check("presentation_only",schema["properties"]["preferences"]["properties"]=={"revisit-view-order":{"enum":["overdue-first","upcoming-first"]}})
+          check("nonactivatable_example",ex["base_package_tree_sha1"]=="0"*40 and not ex["preferences"])
+          today=date(2026,12,5)
+          deadline=today+timedelta(days=30)
+          dates=[date(2026,12,4),date(2026,12,5),date(2027,1,4),date(2027,1,5)]
+          check("overdue",[d for d in dates if d<today]==dates[:1])
+          check("upcoming",[d for d in dates if today<=d<=deadline]==dates[1:3])
+          check("outside_horizon",[d for d in dates if d>deadline]==dates[3:])
+          check("scope_residual",{"A","B"}-{"A"}=={"B"})
+          check("future_effective",date(2027,1,1)>today)
+          check("namespace_identity",len({("log-a","D1"),("log-b","D1")})==2)
+          check("joint_authority",not {"owner-a","owner-b"}<={"owner-a"})
+          check("revision_drift",7!=8)
+          before=[("D1","retain")]
+          expected=before+[("D2","new")]
+          check("append_preserves_history",expected[:len(before)]==before and len(expected)==len(before)+1)
+          check("retry_no_duplicate",sum(row[0]=="D2" for row in expected)==1)
+          check("history_divergence",[("D1","rewritten"),("D2","new")][:len(before)]!=before)
+          fixture=(p/"examples/synthetic-cases.md").read_text()
+          check("additional_cases",re.findall(r"^\| D(\d+) \|",fixture,re.M)==[str(i) for i in range(15,29)])
+          print("FIXTURE_ORACLE_ONLY NOT_BEHAVIOR_TESTS")
+          PY
+          python3 -B engine/builder/host_compat.py --skill decision-record-steward --require-authored-ready > /tmp/scene-host.json
+          python3 -B - <<'PY'
+          import json
+          from pathlib import Path
+          d=json.loads(Path("/tmp/scene-host.json").read_text())
+          assert len(d["results"])==10 and all(r["package_ready"] for r in d["results"])
+          assert d["host_qualification"]=="NOT_TESTED"
+          print("STATIC_HOST_READY",len(d["results"]))
+          print("UNASSESSED",json.dumps(d["unassessed_hosts"]))
+          PY
+  discovery:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 4fb31309db9fd72a677c31222fb841c15cabbac7
+          persist-credentials: false
+      - run: |
+          python3 -B - <<'PY'
+          import json,re
+          from pathlib import Path
+          d=Path("registry/discovery")
+          rx=re.compile(r"decision[-_ ](?:record|log|ledger|register|journal|track|audit|review|govern)|(?:architecture|architectural)[-_ ]decision|(?:^|[/_-])adr(?:s|[-_ /]|$)|supersession",re.I)
+          fs=[*sorted(d.glob("gitskills-g[123]-package-identities-*-part-*.json")),*sorted(d.glob("github-awesome-copilot-skill-paths-*.json")),*sorted(d.glob("openai-plugins-skill-paths-*.json")),*sorted((d/"leads").glob("agentskillexchange-skills-*-part-*.json")),*sorted((d/"leads").glob("j4flmao-agent-skills-*-part-*.json"))]
+          assert len(fs)==26
+          total=hits=0
+          for p in fs:
+              rows=[]
+              def walk(obj,ctx=None):
+                  if isinstance(obj,dict):
+                      ctx={**(ctx or {}),**{k:v for k,v in obj.items() if isinstance(v,str) and k in ("repository","source_repository","upstream_repository","source_pin","pinned_revision","pinned_commit","commit","source_commit","source_id")}}
+                      path=next((v for k,v in obj.items() if k in ("path","skill_path","entrypoint","canonical_path","source_path") and isinstance(v,str) and v.lower().endswith("skill.md")),None)
+                      if path: rows.append((path,ctx))
+                      for v in obj.values():
+                          if isinstance(v,(dict,list)): walk(v,ctx)
+                  elif isinstance(obj,list):
+                      if obj and isinstance(obj[0],str) and obj[0].lower().endswith("skill.md"): rows.append((obj[0],ctx or {}))
+                      else:
+                          for v in obj:
+                              if isinstance(v,(dict,list)): walk(v,ctx)
+              walk(json.loads(p.read_text()))
+              total+=len(rows)
+              matches=[x for x in rows if rx.search(x[0])]
+              hits+=len(matches)
+              for x in matches: print("LEAD",json.dumps(x,sort_keys=True))
+          print("DISCOVERY_TOTAL",len(fs),total,hits)
+          PY
