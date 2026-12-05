@@ -1163,8 +1163,8 @@
       "skill_name": "motivation-focus-assessment",
       "local_path": "skills/authored/motivation-focus-assessment/SKILL.md",
       "fingerprint_algorithm": "git-blob-sha1",
-      "content_blob_sha": "5e2a1d1a4fa3704efff8c44cd0fe7f53a909d683",
-      "complete_package_tree_sha": "b4a3deaa9fd222226b3cdd1b577b8534f9de969c",
+      "content_blob_sha": "7408fe368fb3edf63fe511d88a3b4f08864addf8",
+      "complete_package_tree_sha": "d6b91ade0fc69fb18054641e4a8ac0a7bfe2860e",
       "verification_status": "unverified",
       "validation_status": "not-run",
       "rubric_score": "NOT_ASSESSED_NUMERIC_RUBRIC",
@@ -1189,7 +1189,7 @@
           "high"
         ]
       },
-      "notes": "Author mature candidate v0.9.0 (#1174), G0 BUILD #7432270914. Six core dimensions, seven deeper lenses, eight direct support-preference dimensions (47 available original prompts); independent routes, scoped import and origin reconciliation, comparison revision/withdrawal, final output gates and eight fictional worked journeys. Author concept-source and item-rights boundary reconciliation. 140 behavioral definitions NOT_RUN. Deliberately non-scored contextual assessment; no imported questionnaire items, clinical inference, independent review, admission or publication."
+      "notes": "Author mature candidate v0.9.1 (#1174), G0 BUILD #7432270914. Six core dimensions, seven deeper lenses, eight direct support-preference dimensions (47 available original prompts); independent routes, scoped import and origin reconciliation, comparison revision/withdrawal, final output gates and eight fictional worked journeys. Author concept-source and item-rights boundary reconciliation. 152 behavioral definitions NOT_RUN. Deliberately non-scored contextual assessment; no imported questionnaire items, clinical inference, independent review, admission or publication."
     }
   ],
   "retired_legacy_records": [
