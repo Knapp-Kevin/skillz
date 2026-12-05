@@ -175,7 +175,7 @@ CLAUDE_DISCOVERY = {
         "Capture or reconcile decision records with owner authority, sourced rationale, supersession and revisit rules. Never silently create policy.",
     ),
     "decision-tradeoff-workbench": (
-        "409f03db70691591bdd7cf6bbd543343bb59b8a0",
+        "b6dac3ea2dc8c48dcdedb16a354ea292b584b07a",
         "Compare alternatives or write decision briefs using sourced criteria, evidence, uncertainty, sensitivity and reversibility. Recommend without deciding or purchasing for the user.",
     ),
     "develop-melodic-motif": (
