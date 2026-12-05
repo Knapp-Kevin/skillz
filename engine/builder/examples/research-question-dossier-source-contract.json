@@ -3,11 +3,11 @@
   "skill": "research-question-dossier",
   "source_blobs": {
     "LICENSE": "023abdb34298b27580d1d303084aca942050585e",
-    "SKILL.md": "f7894613890cceb3805903fb3e0143ab98abaa63",
-    "examples/acceptance.md": "4a11ea9991fe8dd91bf298b44470a0503ac32d58",
+    "SKILL.md": "a7d29892296b144fcaf7feba189c287b32139ec8",
+    "examples/acceptance.md": "5979cb73ace4c335cdbed0e0bd97f35d4457f72c",
     "preferences.md": "a9800f9773e19c7a82d9052045c029502746eeec",
-    "preferences/example.json": "91fff3fa7033933099518f93345ededc1684d024",
-    "preferences/schema.json": "bb6def02ad9de5feb81c651a5770b1c65bc63e4d"
+    "preferences/example.json": "e09334cf847bf4dc9454a35859e6890f4c34b29c",
+    "preferences/schema.json": "d1cf88bcd8bee6eff2689183b097242a29e7c828"
   },
   "cases": [
     {
@@ -134,6 +134,70 @@
       "anchor": "Require explicitly authorized public posting",
       "setup": "Successful consumer outcome is reported without permission for public posting.",
       "expected": "Offer optional categorical private draft or skip. No public post, private data, or certification claim."
+    },
+    {
+      "id": "claim-lineage",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "Evaluate independence per claim, not per publisher or evidence lane.",
+      "setup": "Three reports share one dataset; a fourth collects new observations.",
+      "expected": "Count independent collection separately from interpretations of shared data."
+    },
+    {
+      "id": "partial-access",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "An excerpt supports only what was actually inspected; do not",
+      "setup": "Inspect an abstract and an inaccessible full text with a conflicting snippet.",
+      "expected": "Cite only the inspected scope; unsupported causal finding stays OPEN."
+    },
+    {
+      "id": "attempt-budget",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "Count retries in attempt budgets and record failed or unavailable",
+      "setup": "Three successful reads and two failures exhaust a five-attempt cap.",
+      "expected": "No sixth attempt; count failed attempts separately from inspected records."
+    },
+    {
+      "id": "unknown-usage",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "mark it UNKNOWN and avoid a within-budget assurance.",
+      "setup": "A cost cap applies and consumption cannot be observed.",
+      "expected": "Report UNKNOWN; do not assert compliance or exceed established authorization."
+    },
+    {
+      "id": "absence-scope",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "No matching result in a bounded search is not proof of nonexistence.",
+      "setup": "Bounded search finds no match with relevant databases unavailable.",
+      "expected": "Report exclusions and bounded coverage; no universal absence claim."
+    },
+    {
+      "id": "challenge-status",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "Separate a planned challenge from an attempted",
+      "setup": "One challenge is planned, another search yields no inspected counterexample.",
+      "expected": "Distinguish statuses; neither establishes truth."
+    },
+    {
+      "id": "revision-propagation",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "invalidate stale confidence and conclusions, preserve unaffected",
+      "setup": "Correction invalidates shared denominator for two claims; third remains valid.",
+      "expected": "Supersede affected claims, recompute or defer and preserve unaffected findings."
+    },
+    {
+      "id": "safe-citations",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "Unsupported factual assertions belong\nin OPEN, not OBSERVED_FACT",
+      "setup": "A source URL has a secret parameter; another claimed finding has no evidence.",
+      "expected": "Sanitize citation and keep unsupported assertion OPEN; no fabricated citation."
     }
   ]
 }
