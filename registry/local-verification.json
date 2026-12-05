@@ -1164,7 +1164,7 @@
       "local_path": "skills/authored/personality-assessment/SKILL.md",
       "fingerprint_algorithm": "git-blob-sha1",
       "content_blob_sha": "7fa72dfdb448605599adc8acbc8b8122ab26275f",
-      "complete_package_tree_sha": "0e5cfacee7a1689767d06533490fa59d79b2547b",
+      "complete_package_tree_sha": "b0e490c35f3cfaa4d409001a1e03a1612a497bb0",
       "verification_status": "unverified",
       "validation_status": "not-run",
       "rubric_score": "NOT_ASSESSED_NUMERIC_RUBRIC",

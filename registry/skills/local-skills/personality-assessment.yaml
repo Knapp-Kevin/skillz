@@ -20,7 +20,7 @@ review_status: needs-re-review
 dependency_status: self-contained
 dependencies: "Eight-file standalone development candidate; optional Python 3 standard-library scorer, no network."
 content_blob_sha: 7fa72dfdb448605599adc8acbc8b8122ab26275f
-complete_package_tree_sha: 0e5cfacee7a1689767d06533490fa59d79b2547b
+complete_package_tree_sha: b0e490c35f3cfaa4d409001a1e03a1612a497bb0
 import_eligibility: review-required
 source_rights: "Original MIT-authored material and public-domain IPIP items/keys; no copied proprietary instruments."
 rationale: >-

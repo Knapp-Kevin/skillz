@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Optional local deterministic scoring. No writes, network, or inference."""
+import hashlib
 import json
 import sys
 from pathlib import Path
@@ -25,7 +26,13 @@ def unique_pairs(pairs):
     return result
 
 def load_bank():
-    data = json.loads(BANK.read_text(encoding="utf-8"), object_pairs_hook=unique_pairs)
+    raw = BANK.read_bytes()
+    # Exact bundled Git source identity, not a signature or trust attestation.
+    fingerprint = hashlib.sha1(b"blob " + str(len(raw)).encode("ascii") + b"\0" + raw,
+                               usedforsecurity=False).hexdigest()
+    if fingerprint != "e74bb6284ed1c7d68e9425dd9e0ce42c5a67badd":
+        raise ValueError("instrument bank source identity mismatch")
+    data = json.loads(raw.decode("utf-8"), object_pairs_hook=unique_pairs)
     if type(data.get("schema_version")) is not int or data["schema_version"] != 2:
         raise ValueError("unsupported bank")
     measures = {}
