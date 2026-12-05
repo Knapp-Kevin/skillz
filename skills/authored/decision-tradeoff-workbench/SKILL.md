@@ -10,7 +10,7 @@ metadata:
   author: Skillz Maintainers
   category: Planning
   display-name: Decision Tradeoff Workbench
-  version: 1.2.1
+  version: 1.3.0
   license: MIT
 ---
 
@@ -220,11 +220,11 @@ that an unrun benchmark was independently validated.
 ## Qualification cases
 
 See [original synthetic acceptance cases](examples/acceptance.md), including
-25 actual Python method regression tests.
+36 executable Python regression methods.
 They are test specifications, not observed host behavior or proof of
 1.5× improvement over historical comparison skills.
 
-### Standalone optional-file input boundary (v1.2.1)
+### Standalone optional-file input boundary (v1.3.0)
 
 When using the bundled Python command on a caller-selected local JSON
 input, reject the supplied **file and any symlinked path ancestor before
@@ -238,9 +238,39 @@ the optional checker authenticates the input's provenance. Its positive
 ordinary-file path remains available with the original source and
 verification limitations.
 
+Reject nonregular and multiply linked inputs, including named pipes.
+Read through a bounded descriptor (at most 1 MiB plus one detection
+byte); compare file identity and metadata before and after reading.
+Malformed or deeply nested JSON and excessive integer tokens must
+fail without emitting a result or disclosing paths or arbitrary field
+names. These measures are not proof of containment on a hostile
+concurrently changing filesystem.
+
 ## Multi-turn continuity when the work is not one-shot
 
 Treat follow-up messages as continuation of the active task unless the user explicitly changes its objective. Before the next substantive action, recover from available conversation or authorized artifacts: **objective, confirmed decisions, completed and uncompleted work, protected checks, blockers, and next acceptance step**. Do not invent unavailable history or claim persistent storage. Reconcile new instructions with this state; current user direction may change scope, but never silently remove safety, approval, source integrity or verification gates. Execute the next concrete step rather than repeatedly restating a plan. For longer work, provide a compact progress/handoff note showing what is done, what remains, and what evidence supports completion. Do not equate a drafted artifact, open PR, proposed test or green isolated check with the user's actual finished outcome. No autonomous follow-up, session creation or background execution is implied.
+
+## Consumer-local preferences and evidence changes
+
+Only presentation preferences (comparison versus brief, table layout,
+detail level and terminology) are eligible for optional private
+retention. Ask before persisting and identify the authorized private
+destination, current value, revision and deletion route. Without
+storage or approval, apply session-local preferences only. Never
+persist decision-specific evidence, rankings, weights, constraints,
+source credentials or approval as reusable preferences. A remembered
+presentation preference cannot override a current owner's instructions,
+hard gates, evidence standards or the one-page content budget.
+Separate shared reproducible defects from consumer-specific preferences;
+do not send private preference records upstream.
+
+When a previously used source or assumption changes, mark dependent
+advice stale, retain the prior rationale with its source and date,
+and recompute affected cells, gates, totals and sensitivity scenarios.
+Preserve still-valid evidence and confirmed weights unless the owner
+changes them; revisit any shared normalization affected by the change.
+Reissue a pending brief or defer when evidence is inadequate. Never
+silently amend an approved decision record or imply new authorization.
 
 ## Optional, anonymized-content skill feedback
 
