@@ -99,7 +99,6 @@ packages or historical repo-bound procedures that we do not own.
 
 | Skill | What it helps you accomplish | Download |
 | --- | --- | --- |
-| [Cyber Incident Readiness Assessment](cyber-incident-readiness-assessment/SKILL.md) | Assess approved incident decision and coordination readiness from supplied evidence; reference-only candidate | [ZIP](https://github.com/Knapp-Kevin/skillz/releases/latest/download/cyber-incident-readiness-assessment.zip) |
 | [Healthcare Contract Forensics](healthcare-contract-forensics/SKILL.md) | Review healthcare contracts against supplied evidence | [ZIP](https://github.com/Knapp-Kevin/skillz/releases/latest/download/healthcare-contract-forensics.zip) |
 | [Professional Market Evidence Scout](professional-market-evidence-scout/SKILL.md) | Research professional roles and compensation evidence | [ZIP](https://github.com/Knapp-Kevin/skillz/releases/latest/download/professional-market-evidence-scout.zip) |
 | [Statement Variance Reviewer](statement-variance-reviewer/SKILL.md) | Reconcile financial statements and explain variances | [ZIP](https://github.com/Knapp-Kevin/skillz/releases/latest/download/statement-variance-reviewer.zip) |
