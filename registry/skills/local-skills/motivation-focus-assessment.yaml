@@ -1,7 +1,7 @@
 schema_version: 1
 skill_name: motivation-focus-assessment
 display_name: "Motivation & Focus Assessment"
-skill_version: "0.5.0"
+skill_version: "0.9.0"
 source_id: local-skills
 source_repository: https://github.com/Knapp-Kevin/skillz
 source_path: skills/authored/motivation-focus-assessment/SKILL.md
@@ -19,9 +19,9 @@ portability: high
 review_status: needs-re-review
 dependency_status: self-contained
 dependencies: "Nine-file standalone development candidate; no external runtime or network."
-content_blob_sha: 7af4b6d9363e57e0a8741f44070481d6cb2bf856
-complete_package_tree_sha: 4cbb919695c873e662f19a61259d992559a521dc
+content_blob_sha: 5e2a1d1a4fa3704efff8c44cd0fe7f53a909d683
+complete_package_tree_sha: b4a3deaa9fd222226b3cdd1b577b8534f9de969c
 import_eligibility: review-required
 source_rights: "Original MIT-authored non-scored material; no proprietary questionnaire or scoring."
 rationale: >-
-  Author development candidate v0.5.0 (#1174), G0 BUILD #7432270914. Six core dimensions, seven deeper lenses, eight direct support-preference dimensions; deterministic origin and dependency reconciliation, context-aware coverage and revision integrity, separate observation/decision axes, equivalent-content rehearsal and six fictional worked journeys. 120 behavioral definitions NOT_RUN. No contextual scoring equivalence established, third-party questionnaire imports, normative score, clinical inference, independent review, admission or publication.
+  Author mature candidate v0.9.0 (#1174), G0 BUILD #7432270914. Six core dimensions, seven deeper lenses, eight direct support-preference dimensions (47 available original prompts); independent routes, scoped import and origin reconciliation, comparison revision/withdrawal, final output gates and eight fictional worked journeys. Author concept-source and item-rights boundary reconciliation. 140 behavioral definitions NOT_RUN. Deliberately non-scored contextual assessment; no imported questionnaire items, clinical inference, independent review, admission or publication.

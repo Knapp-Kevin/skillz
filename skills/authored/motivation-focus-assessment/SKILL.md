@@ -3,7 +3,7 @@ name: motivation-focus-assessment
 description: Conduct a voluntary standalone assessment of task motivation, initiation, focus, recovery and follow-through; deliver reviewed support preferences.
 metadata:
   display-name: Motivation & Focus Assessment
-  version: 0.5.0
+  version: 0.9.0
   author: Skillz Maintainers
   category: Memory & Agent Operations
   license: MIT
@@ -18,7 +18,7 @@ Activate only for an explicit request to understand the user's own motivation, f
 Read references/interview.md for the six dimensions and evidence rules, references/lenses.md for optional deeper concept-informed exploration, references/experiments.md for optional user-run comparisons, references/support-calibration.md for optional direct preference calibration and rehearsal, references/exports.md for outputs, references/worked-journeys.md for fictional examples of evidence reconciliation, and references/acceptance-cases.md for qualification definitions. No scripts, external services, account access or network required. If references are unavailable, disclose missing capability and use only available supported procedures or stop.
 
 ## Procedure
-1. Obtain affirmative current consent, purpose, one or more selected contexts, desired assessment depth, question budget and outputs. Offer quick, full, targeted, preference-only or no assessment; no pressure to continue. Ask about ordinary activities, not private history. Explain that skipping is allowed.
+1. Obtain affirmative current consent, purpose, one or more selected contexts, desired assessment depth, question budget and outputs. Offer quick, full, targeted, preference-only or no assessment; optional deep lenses can be selected without the core route; no pressure to continue. Ask about ordinary activities, not private history. Explain that skipping is allowed.
 2. Use the selected prompts from references/interview.md in batches of at most three, or individually if preferred. A quick route covers all six dimensions with one question each; full uses three per dimension (18 core questions); targeted uses three per selected dimension. Additional clarification requires budget and permission. Offer an explicitly selected deep lens from references/lenses.md only when useful; each has three original prompts and its own coverage, not a mandatory extension of the core route. Record selected, answered, skipped, withdrawn and pending prompts separately by route and context; do not infer an answer from silence or unrelated chat. Allow corrections, partial completion and withdrawal.
 3. Record current self-description separately from actual user-endorsed examples, possible supports and directly requested agent behavior. Use origin IDs, context, date if known, and review status. Two distinct compatible actual examples may support a tentative contextual pattern, not independently validated evidence. Do not infer a trait or a deficit from one incident, job role, deadline or lack of progress. Preserve mixed or unresolved findings and external constraints.
 4. Explore what makes the work worthwhile, what blocks starting, conditions for sustained focus, transitions and recovery, completion and accountability, and preferences for help. Separate motivation from opportunity, skill, available resources and other obligations. Avoid interpreting difficulty as laziness or escalating pressure. A preference for starting with easy tasks does not authorize ignoring important obligations.
@@ -37,7 +37,7 @@ Treat follow-up messages as continuation of the active interview while current c
 No durable local overlay keys are allowed. User-approved output is a user-owned artifact, not skill configuration. Respect scope, corrections and withdrawals; no implicit persistence.
 
 ## Execution closeout: evidence-backed self-review
-Check consent, selected coverage, distinct evidence, contextual limitations, corrections and approved output. Separate source checks from behavior and observed effects. Classify feedback CANONICAL_IMPROVEMENT, LOCAL_PREFERENCE, or NO_ACTION; do not edit canonical source or post automatically.
+Check consent, selected coverage, distinct evidence, contextual limitations, corrections and approved output. Read the final gate in references/exports.md before delivery; if a required check fails, withhold the affected content rather than claiming completion. Separate source checks from behavior and observed effects. Classify feedback CANONICAL_IMPROVEMENT, LOCAL_PREFERENCE, or NO_ACTION; do not edit canonical source or post automatically.
 
 ## Optional, anonymized-content skill feedback
 Feedback is **not required** for activation or completion. With explicitly authorized public posting of the exact sanitized fictional or cleared public content and destination, a capable host may submit via https://github.com/Knapp-Kevin/skillz/issues/new?template=agent-skill-feedback.yml or https://github.com/Knapp-Kevin/skillz/issues/new?template=agent-skill-outcome.yml ; otherwise offer a copyable draft or no feedback. Use fictional or cleared public examples only; never submit private responses, profiles, personal identifiers or work history. GitHub displays the posting account; only the **content** can be anonymized, not the account identity. Report actual evidence tier. No telemetry, automatic reporting, or background network activity.
