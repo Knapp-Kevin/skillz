@@ -1522,7 +1522,7 @@
       "provenance_path": "registry/skills/local-skills/cybersecurity-visibility-baseline-assurance.yaml",
       "verification_path": "registry/verification/local-skills/cybersecurity-visibility-baseline-assurance.yaml",
       "skill_blob_sha": "c78476b7686faa25616e8754567bdb94806b6df0",
-      "package_tree_sha": "b0dda7a20caf6ebb4f73c7b8b2c4c8cf8d2b3125",
+      "package_tree_sha": "c4a9e92faf11da03a346eaf324872d5b476cca4d",
       "package_file_count": 9,
       "review_status": "needs-re-review",
       "review_score": "NOT_ASSESSED_UPDATED_SOURCE",
@@ -1534,7 +1534,7 @@
       "capability_paths": [
         "business/risk"
       ],
-      "review_note": "G4 REMEDIATE on predecessor; F1–F5 addressed in successor. 55 portable / 65 source-bound planned cases, eight regression methods; fresh independent determination and execution pending."
+      "review_note": "G4 REMEDIATE on predecessor; F1–F5 addressed in successor. 55 portable / 65 source-bound planned cases, eight regression methods; fresh independent determination and execution pending. Preference schema and fictional example rebound to 0.9.0; exact helper/test blobs passed 8/8 local Python 3.13.5. Independent successor and integrated CI still pending."
     }
   ]
 }
