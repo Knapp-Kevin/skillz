@@ -1551,8 +1551,8 @@
       "license_verified_at": "2026-12-04",
       "provenance_path": "registry/skills/local-skills/personality-assessment.yaml",
       "verification_path": "registry/verification/local-skills/personality-assessment.yaml",
-      "skill_blob_sha": "2f8f29825299e83c3290c1e7d703966b74a7f1c6",
-      "package_tree_sha": "1bdb2039604d77e0b8b2a6293b98d78f9bf4949b",
+      "skill_blob_sha": "f52b2284fc755ff03f4b3cdad6b881a915225ca3",
+      "package_tree_sha": "45304f789c699ca5c0ac0433b8c1cc17860b1792",
       "package_file_count": 8,
       "review_status": "needs-re-review",
       "review_score": "NOT_ASSESSED_NUMERIC_RUBRIC",
@@ -1560,8 +1560,8 @@
       "host_authority": "generate-only; no persistence or external actions",
       "publication_status": "reference-only-not-production-qualified",
       "rights_note": "Public-domain IPIP item text/keys from original sources; original qualitative scenarios, no proprietary items, official result or psychometric claim.",
-      "package_version": "0.9.1",
-      "review_note": "Author mature candidate v0.9.1 (#1153), G0 BUILD/REUSE #7430975741. Seven scored routes (550 item entries), 94 individual scales, four descriptive aggregates, seven original qualitative lenses, selected-scope synthesis, optional offline arithmetic helper with explicit selected-scale validation and skipped/pending counts, bounded interview, strict same-route evidence reuse, qualitative evidence gate and revision handoff. Author manual source-key reconciliation and fixed source-position oracle; 151 behavioral definitions NOT_RUN. Controlled nested JSON rejection and CLI subprocess regressions added; exact successor qualification pending. Expanded preliminary IPIP HEXACO-related and IPIP-VIA-R short scale routes each preserve 23 of 24 original scales; O:Inqu and SPI omitted. Full Openness aggregate unavailable; no official HEXACO/VIA equivalence. Exact-head qualification, independent review, admission and publication outstanding; no psychometric validation of agent administration."
+      "package_version": "0.9.2",
+      "review_note": "Author mature candidate v0.9.2 (#1153), G0 BUILD/REUSE #7430975741. Seven scored routes (550 item entries), 94 individual scales, four descriptive aggregates, seven original qualitative lenses, selected-scope synthesis, optional offline arithmetic helper with explicit selected-scale validation and skipped/pending counts, bounded interview, strict same-route evidence reuse, qualitative evidence gate and revision handoff. Author manual source-key reconciliation and fixed source-position oracle; 162 behavioral definitions NOT_RUN. G4 REMEDIATE #7443348966: distress, pause/withdrawal, interleaved budget, export floor and ASCII stdout corrected; primary-source wording review outstanding. Controlled nested JSON rejection and CLI subprocess regressions added; exact successor qualification pending. Expanded preliminary IPIP HEXACO-related and IPIP-VIA-R short scale routes each preserve 23 of 24 original scales; O:Inqu and SPI omitted. Full Openness aggregate unavailable; no official HEXACO/VIA equivalence. Exact-head qualification, independent review, admission and publication outstanding; no psychometric validation of agent administration."
     }
   ]
 }

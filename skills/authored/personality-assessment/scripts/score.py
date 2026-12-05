@@ -400,6 +400,15 @@ def self_test():
         check(child.returncode == 2)
         check(child.stdout == "")
         check(child.stderr.strip() == "Scoring rejected: " + message)
+    # ASCII-only host stdout must preserve a valid Unicode-bearing score report.
+    import os
+    child = subprocess.run([sys.executable, "-B", str(Path(__file__).resolve())],
+                           input='{"instrument":"ipip-neo-facets-116","responses":{}}',
+                           text=True, encoding="ascii", capture_output=True, timeout=10,
+                           env={**os.environ, "PYTHONIOENCODING": "ascii"})
+    check(child.returncode == 0)
+    check(child.stderr == "")
+    check(json.loads(child.stdout) == score({"instrument": "ipip-neo-facets-116", "responses": {}}, measures))
     print(f"PASS: {checks} synthetic scoring assertions")
 
 def main():
@@ -413,7 +422,7 @@ def main():
         if len(raw) > 65536:
             raise ValueError("input too long")
         payload = json.loads(raw, object_pairs_hook=unique_pairs)
-        print(json.dumps(score(payload), ensure_ascii=False, indent=2))
+        print(json.dumps(score(payload), ensure_ascii=True, indent=2))
         return 0
     except RecursionError:
         print("Scoring rejected: input nesting too deep", file=sys.stderr)
