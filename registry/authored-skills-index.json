@@ -1523,8 +1523,8 @@
       "copyright_holder": "Kevin Knapp",
       "provenance_path": "registry/skills/local-skills/cyber-incident-readiness-assessment.yaml",
       "verification_path": "registry/verification/local-skills/cyber-incident-readiness-assessment.yaml",
-      "skill_blob_sha": "4b14000ac4dfb567f8089f835ab58e348492381b",
-      "package_tree_sha": "7b708c2026781b2f0560724ed730164a125c20b1",
+      "skill_blob_sha": "f0380e4710a29d0e4956f5f9ee2eab176005bd27",
+      "package_tree_sha": "2243fc91392d4c314e14969bdc80dcf6e4d07c77",
       "package_file_count": 9,
       "review_status": "needs-re-review",
       "review_score": "NOT_ASSESSED_UPDATED_SOURCE",
@@ -1532,11 +1532,11 @@
       "host_authority": "read-only",
       "publication_status": "reference-only-not-production-qualified",
       "rights_note": "Original development candidate; independent originality review pending.",
-      "package_version": "0.2.0",
+      "package_version": "0.9.0",
       "capability_paths": [
         "business/risk"
       ],
-      "review_note": "Isolated author refinement; 82 portable and 46 source-bound planned cases; G3 pending, G4 deferred."
+      "review_note": "v0.9.0 mature candidate proposed; exact-head CI and independent qualification pending. 82 portable / 46 source-bound planned cases, overlap not additive; native behavior not run."
     }
   ]
 }

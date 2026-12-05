@@ -2,7 +2,7 @@
 name: cyber-incident-readiness-assessment
 description: "Assess pre-incident decision authority, escalation, communication and evidence-preservation readiness from approved plans and prior exercise evidence."
 metadata:
-  version: 0.2.0
+  version: 0.9.0
 ---
 
 # Cyber Incident Readiness Assessment
