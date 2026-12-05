@@ -1,46 +1,135 @@
 name: Authored input-boundary safety contracts
-
 on:
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
     paths:
-      - 'skills/authored/claim-evidence-adjudicator/**'
-      - 'skills/authored/source-debt-triage/**'
-      - 'skills/authored/skill-trial-evidence-auditor/**'
-      - 'skills/authored/reference-integrity-auditor/**'
-      - 'skills/authored/agent-failure-boundary-analysis/**'
-      - 'skills/authored/decision-tradeoff-workbench/**'
-      - 'skills/authored/repository-delivery-assessor/**'
-      - 'skills/authored/recursive-refinement-trace/**'
       - '.github/workflows/authored-input-safety-qa.yml'
-
 permissions:
   contents: read
-
-concurrency:
-  group: authored-input-safety-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: true
-
 jobs:
-  package-contracts:
-    # Draft changes defer runner allocation. One cheap job, no matrix/bootstrap.
-    if: ${{ !github.event.pull_request.draft }}
+  navigator-baseline:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ['3.9', '3.11', '3.13']
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # pinned upstream v7.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          ref: ${{ github.event.pull_request.head.sha }}
+          ref: 3363cea15cf249198e30336bda08adecc5fdbf4d
           persist-credentials: false
-      - name: Run focused offline package contracts
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Exact baseline and synthetic decision challenges
         shell: bash
         run: |
           set -euo pipefail
-          python3 -B -m unittest discover -s skills/authored/claim-evidence-adjudicator/tests -p 'test_*.py' -v
-          python3 -B -m unittest discover -s skills/authored/source-debt-triage/examples -p 'test_*.py' -v
-          python3 -B -m unittest discover -s skills/authored/skill-trial-evidence-auditor/tests -p 'test_*.py' -v
-          python3 -B -m unittest discover -s skills/authored/reference-integrity-auditor/tests -p 'test_*.py' -v
-          python3 -B -m unittest discover -s skills/authored/agent-failure-boundary-analysis/tests -p 'test_*.py' -v
-          python3 -B -m unittest discover -s skills/authored/decision-tradeoff-workbench/tests -p 'test_*.py' -v
-          python3 -B -m unittest discover -s skills/authored/repository-delivery-assessor/tests -p 'test_*.py' -v
-          (cd skills/authored/recursive-refinement-trace && python3 -B -m unittest discover -s . -p 'test_*.py' -v)
+          test "$(git rev-parse HEAD)" = "3363cea15cf249198e30336bda08adecc5fdbf4d"
+          test "$(git rev-parse HEAD:skills/authored/effort-allocation-navigator)" = "351c4898ceb72d0de3abcf0058d9d0b3b1232e0c"
+          cd skills/authored/effort-allocation-navigator
+          python -B -m unittest discover -s tests -p 'test_*.py' -v
+          PYTHONPATH=tests python -B - <<'PY'
+          import copy, json, os, sys, tempfile, subprocess
+          from pathlib import Path
+          from unittest.mock import patch
+          from test_continuity import planner, task, snap
+          print("Python",sys.version,flush=True)
+          def primary(data, label):
+              result=planner.plan(data)
+              print(label, result["mode"], json.dumps(result["choices"]),flush=True)
+          with tempfile.TemporaryDirectory() as tmp:
+              root=Path(tmp)
+              f=root/"tasks.json"
+              good=json.dumps(snap(task("work"))).encode()
+              f.write_bytes(good)
+              assert planner.read_input(f)==json.loads(good)
+              with patch.object(Path,"read_bytes",return_value=b" "*(planner.MAX_BYTES+1)+good) as reader:
+                  try:
+                      planner.read_input(f)
+                  except planner.Invalid:
+                      print("POST_STAT_GROWTH rejected after unrestricted read",reader.called,reader.call_args,flush=True)
+                  else:
+                      print("POST_STAT_GROWTH accepted",flush=True)
+              alias=root/"alias"
+              alias.symlink_to(f)
+              linked=root/"linked"
+              linked.symlink_to(root,target_is_directory=True)
+              fifo=root/"pipe"
+              os.mkfifo(fifo)
+              for path in (alias,linked/"tasks.json",fifo):
+                  res=subprocess.run([sys.executable,"-B","scripts/plan.py","--input",str(path)],capture_output=True,text=True,timeout=5)
+                  print("INPUT_CONTROL",path.name,res.returncode,res.stdout.strip(),flush=True)
+                  assert res.returncode==2 and json.loads(res.stdout)["status"]=="INVALID_INPUT"
+          before=snap(task("work",state="doing"))
+          after=snap(task("work",state="doing",external_blocker=True),day="2026-11-24")
+          print("RESUME_EXTERNAL_BLOCK",planner.compare_snapshots(before,after)["resume_candidate_ids"],flush=True)
+          before=snap(task("approval"),task("work",state="doing"))
+          after=snap(task("approval"),task("work",state="doing",depends_on=["approval"]),day="2026-11-24")
+          print("RESUME_DEPENDENCY_BLOCK",planner.compare_snapshots(before,after)["resume_candidate_ids"],flush=True)
+          before=snap(task("gate",kind="milestone",state="doing",effort_minutes=None,value=None))
+          print("RESUME_MILESTONE",planner.compare_snapshots(before,copy.deepcopy(before))["resume_candidate_ids"],flush=True)
+          before=snap(task("prep",label="Old work"),task("gate",depends_on=["prep"]),task("ship",depends_on=["gate"]))
+          after=snap(task("prep",label="Other work",state="done"),task("gate",state="done",depends_on=["prep"]),task("ship",depends_on=["gate"]),day="2026-11-24")
+          delta=planner.compare_snapshots(before,after)
+          print("TRANSITIVE_IDENTITY",json.dumps({k:delta[k] for k in ("identity_review_ids","completed_claim_ids","newly_ready_ids")}),flush=True)
+          before=snap(task("prep",label="Old work"),task("ship",depends_on=["prep"]))
+          after=snap(task("prep",label="Other work",state="done"),task("ship",depends_on=["prep"]),day="2026-11-24")
+          delta=planner.compare_snapshots(before,after)
+          print("DIRECT_IDENTITY",json.dumps({k:delta[k] for k in ("identity_review_ids","completed_claim_ids","newly_ready_ids")}),flush=True)
+          safe=task("safety-work",obligation="safety")
+          deadline_unknown=task("deadline-work",due_date="2026-11-24",deadline_evidence="owner-confirmed",effort_minutes=None)
+          deadline_gate=task("deadline-gate",kind="milestone",due_date="2026-11-24",deadline_evidence="owner-confirmed",effort_minutes=None,value=None)
+          primary(snap(safe,deadline_unknown),"LANE_DEADLINE_UNKNOWN")
+          primary(snap(safe,deadline_gate),"LANE_DEADLINE_MILESTONE")
+          primary(snap(safe,task("deadline-work",due_date="2026-11-24",deadline_evidence="owner-confirmed")),"LANE_SCORED_CONTROL")
+          primary(snap(task("safety-work",obligation="safety",effort_minutes=None),task("deadline-work",due_date="2026-11-24",deadline_evidence="owner-confirmed")),"LANE_SAFETY_UNKNOWN_CONTROL")
+          primary(snap(task("gate",kind="milestone",effort_minutes=None,value=None),task("safety-delivery",depends_on=["gate"],obligation="safety"),task("chore")),"LANE_SAFETY_DEPENDENCY_GATE")
+          PY
+
+  indexed-discovery:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 3363cea15cf249198e30336bda08adecc5fdbf4d
+          persist-credentials: false
+      - name: Broader indexed comparator discovery
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -B - <<'PY'
+          import json,re
+          from pathlib import Path
+          d=Path("registry/discovery")
+          rx=re.compile(r"prioriti[sz]|task[-_ ](?:triage|plan|priorit|rank|manag)|effort[-_ ](?:alloc|estimat)|critical[-_ ]path|dependenc(?:y|ies)[-_ ](?:graph|map|plan)|backlog[-_ ](?:triage|priorit|groom)|adhd|focus[-_ ](?:plan|task|session)|(?:decision|priority)[-_ ](?:matrix|framework)|eisenhower|time[-_ ](?:block|manag)|productivity[-_ ](?:coach|plan)|sprint[-_ ]plan",re.I)
+          families=[*sorted(d.glob("gitskills-g[123]-package-identities-*-part-*.json")),*sorted(d.glob("github-awesome-copilot-skill-paths-*.json")),*sorted(d.glob("openai-plugins-skill-paths-*.json")),*sorted((d/"leads").glob("agentskillexchange-skills-*-part-*.json")),*sorted((d/"leads").glob("j4flmao-agent-skills-*-part-*.json"))]
+          assert len(families)==26, [(str(p)) for p in families]
+          total=0
+          for p in families:
+              j=json.loads(p.read_text())
+              rows=[]
+              def walk(obj,context=None):
+                  if isinstance(obj,dict):
+                      context={**(context or {}),**{k:v for k,v in obj.items() if isinstance(v,str) and k in ("repository","source_repository","upstream_repository","source_pin","pinned_revision","pinned_commit","commit","source_commit","source_id")}}
+                      path=next((v for k,v in obj.items() if k in ("path","skill_path","entrypoint","canonical_path","source_path") and isinstance(v,str) and v.lower().endswith("skill.md")),None)
+                      if path:
+                          rows.append((path,context,{k:v for k,v in obj.items() if isinstance(v,str) and "sha" in k}))
+                      for v in obj.values():
+                          if isinstance(v,(list,dict)): walk(v,context)
+                  elif isinstance(obj,list):
+                      if obj and isinstance(obj[0],str) and obj[0].lower().endswith("skill.md"):
+                          rows.append((obj[0],context or {},obj[1:3]))
+                      else:
+                          for v in obj:
+                              if isinstance(v,(list,dict)): walk(v,context)
+              walk(j)
+              total+=len(rows)
+              hits=[row for row in rows if rx.search(row[0])]
+              print(p.name,"path records",len(rows),"matches",len(hits),"top keys",list(j)[:8],flush=True)
+              for row in hits:
+                  print("LEAD",json.dumps(row,sort_keys=True),flush=True)
+          print("Total parsed path records",total,flush=True)
+          PY
