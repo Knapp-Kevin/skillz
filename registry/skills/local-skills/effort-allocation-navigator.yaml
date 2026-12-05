@@ -20,7 +20,7 @@ review_status: needs-re-review
 dependency_status: self-contained-python-stdlib-optional
 dependencies: "Twenty original first-party files, optional Python 3.9+ standard-library graph planner, fictional fixtures and blank preference schema; no network or other skills are required."
 content_blob_sha: 69e36821d3e46d6abf6a9d736d4174d35a4f1b62
-complete_package_tree_sha: 847b3b8ab0ccc7f8616d8ac0b9815a9d006e04f2
+complete_package_tree_sha: 84c418de4fe6747f02c019ade203859d9a264459
 import_eligibility: review-required
 source_rights: "Independent MIT expression, not copied from third-party task-management skills. No real personal data, account history, user memory, telemetry or private preference files."
 rationale: "v0.3.0 optional current-run chosen focus continuity within the highest eligible priority lane and source-identity review of label/type-changed task IDs. Exact red-first PR #915 CI #45445942389: 148 tests, 4 failures and 12 errors in new scenarios; corrected script interim CI #45446142605 148/148 passed. Existing 130 tests preserved. No actual host or ADHD outcome evidence. See docs/reviews/2026-11-24-navigator-focus-identity-red-first.md."

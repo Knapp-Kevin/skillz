@@ -7,6 +7,7 @@ import copy
 import importlib.util
 import json
 import pathlib
+import re
 import tempfile
 import unittest
 
@@ -111,7 +112,11 @@ class TestPlanner(unittest.TestCase):
         props = schema["properties"]["preferences"]
         self.assertFalse(props["additionalProperties"])
         self.assertEqual(set(props["properties"]), planner.PREF_KEYS)
-        self.assertEqual(schema["properties"]["base_skill_version"]["const"], "0.4.0")
+        frontmatter = (root / "SKILL.md").read_text(encoding="utf-8").split("---", 2)[1]
+        versions = re.findall(r"^  version: ([0-9]+\.[0-9]+\.[0-9]+)$", frontmatter, re.MULTILINE)
+        self.assertEqual(len(versions), 1)
+        self.assertEqual(schema["properties"]["base_skill_version"]["const"], versions[0])
+        self.assertEqual(example["base_skill_version"], versions[0])
         self.assertEqual(example["base_package_tree_sha1"], "0" * 40)
         self.assertEqual(example["preferences"], {})
         self.assertEqual(props["properties"]["choice_count"]["enum"], [1, 2, 3])

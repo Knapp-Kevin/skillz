@@ -5,6 +5,7 @@ import io
 import json
 import tempfile
 import unittest
+import types
 from pathlib import Path
 from unittest.mock import patch
 
@@ -125,6 +126,57 @@ class BoundaryTests(unittest.TestCase):
         self.assertEqual([x["task_id"] for x in result["choices"]], ["zz-safety"])
         data["tasks"].reverse()
         self.assertEqual(result, planner.plan(data))
+
+
+    def test_targeted_mutations_are_detected(self):
+        """Each isolated mutation must produce an assertion failure, not an error."""
+        original = Path(planner.__file__).read_text(encoding="utf-8")
+        mutations = [
+          [
+            "bounded_read",
+            "stream.read(MAX_BYTES + 1)",
+            "stream.read()",
+            "test_actual_read_bounded_after_stat"
+          ],
+          [
+            "resume_readiness",
+            "and newer[key][\"state\"] == \"doing\"\n                               and ready(newer, key))",
+            "and newer[key][\"state\"] == \"doing\")",
+            "test_blocked_doing_not_resumable"
+          ],
+          [
+            "dependency_hold",
+            "stable_ids = set(shared) - identity_set - set(dependency_review)",
+            "stable_ids = set(shared) - identity_set",
+            "test_transitive_identity_hold_and_unaffected_work"
+          ],
+          [
+            "paired_recommendation",
+            "response = plan(current, identity_holds=transition[\"current_identity_hold_ids\"])",
+            "response = plan(current)",
+            "test_transitive_identity_hold_and_unaffected_work"
+          ],
+          [
+            "shared_lane",
+            "chosen = [key for key in ids if priority_lane(key) == best_lane]",
+            "chosen = list(ids)",
+            "test_lower_lane_milestone_cannot_preempt_safety"
+          ]
+        ]
+        for name, anchor, replacement, test_name in mutations:
+            with self.subTest(mutation=name):
+                self.assertEqual(original.count(anchor), 1)
+                mutated = types.ModuleType("mutated_effort_plan")
+                mutated.__file__ = planner.__file__
+                exec(compile(original.replace(anchor, replacement, 1),
+                             mutated.__file__, "exec"), mutated.__dict__)
+                result = unittest.TestResult()
+                with patch(__name__ + ".planner", mutated):
+                    BoundaryTests(test_name).run(result)
+                self.assertEqual(result.testsRun, 1)
+                self.assertEqual(result.errors, [])
+                self.assertEqual(len(result.failures), 1,
+                                 "boundary mutation survived: " + name)
 
 
 if __name__ == "__main__":

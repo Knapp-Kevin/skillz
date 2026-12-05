@@ -19,9 +19,9 @@
     "tests/test_continuity.py": "e5177fce506a2125e278dfa2bbc26e50cbf3380b",
     "tests/test_engagement_adversarial.py": "afebf0ccaa6d526ec7efd92c97ebb2a0b2b4e204",
     "tests/test_focus_identity_adversarial.py": "32dc6278f97538490b8a4f8b163b41c9c8f11d77",
-    "tests/test_plan.py": "a8b2c5ff9af36d9bb59fae2fe266085ff78b68bf",
+    "tests/test_plan.py": "1a5c31bd8aa063346f37bdf518e923ab5fdc17aa",
     "tests/test_refinement_adversarial.py": "b5aad953a54fa8298237e7e13a36377f4cee8570",
-    "tests/test_boundary_remediation.py": "512023a75d94c2d6be3568e197bd50ec0d304b50"
+    "tests/test_boundary_remediation.py": "7bad01788a5638ed9166ab810186fc382e6af5e5"
   },
   "cases": [
     {
