@@ -19,6 +19,7 @@ jobs:
         run: |
           set -euo pipefail
           cp .github/qualification/composer-author-package.py "$RUNNER_TEMP/composer-author-package.py"
+          git fetch --no-tags --depth=1 origin 4b490aa88ed9a588614ca0fc52900b56fc196569
           git checkout --detach 4b490aa88ed9a588614ca0fc52900b56fc196569
           python3 -B "$RUNNER_TEMP/composer-author-package.py"
       - name: Retain verified candidate archives and synthetic receipt
