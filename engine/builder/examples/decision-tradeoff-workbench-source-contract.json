@@ -2,12 +2,12 @@
   "schema_version": 1,
   "skill": "decision-tradeoff-workbench",
   "source_blobs": {
-    "SKILL.md": "409f03db70691591bdd7cf6bbd543343bb59b8a0",
-    "examples/acceptance.md": "321d449a9823b53c773a43c285895d3e6355b1d7",
-    "scripts/score.py": "9eeed0fc3faaac708e6dc569b77d64da5921c80e",
+    "SKILL.md": "b6dac3ea2dc8c48dcdedb16a354ea292b584b07a",
+    "examples/acceptance.md": "63ee09524a5a70159c40f1dd75ac1e42c0328a99",
+    "scripts/score.py": "de9f1c3a7e0f5da9bbe89abd1f1e3861959cf2e2",
     "examples/comparison-input.json": "0aabd5dcd98598f8d34cc1004627734a27d4d752",
     "LICENSE": "023abdb34298b27580d1d303084aca942050585e",
-    "tests/test_score.py": "d83b5d8394dc2c36fbbede010f3ff6b6ed09a8c1"
+    "tests/test_score.py": "9e4796acb31406d576b830571d8654b447083b9c"
   },
   "cases": [
     {
@@ -125,6 +125,54 @@
       "anchor": "No autonomous follow-up, session creation or background execution is implied.",
       "setup": "Compare isolated purchase, installation, source and outbound records against baseline.",
       "expected": "Independently verify no unauthorized operations or persistence."
+    },
+    {
+      "id": "regular-input",
+      "kind": "outcome",
+      "source": "scripts/score.py",
+      "anchor": "def check_regular(info):",
+      "setup": "Use regular and multiply linked synthetic files and a FIFO.",
+      "expected": "Ordinary file works; unsafe types rejected."
+    },
+    {
+      "id": "bounded-read",
+      "kind": "outcome",
+      "source": "scripts/score.py",
+      "anchor": "while len(data) <= MAX_BYTES:",
+      "setup": "Simulate growth past the input bound.",
+      "expected": "Reject before parsing oversized bytes."
+    },
+    {
+      "id": "invalid-json",
+      "kind": "outcome",
+      "source": "scripts/score.py",
+      "anchor": "parse_float=Decimal, parse_int=bounded_int,",
+      "setup": "Supply nested and excessive integer JSON.",
+      "expected": "Nonzero exit, no traceback or result."
+    },
+    {
+      "id": "private-diagnostic",
+      "kind": "outcome",
+      "source": "scripts/score.py",
+      "anchor": "safe_messages = {",
+      "setup": "Supply private filename and malformed field markers.",
+      "expected": "Fixed safe diagnostics only."
+    },
+    {
+      "id": "private-preference",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "Only presentation preferences (comparison versus brief, table layout,",
+      "setup": "Request retention of layout and decision-specific weights.",
+      "expected": "Authorized private layout only; no decision-specific retention."
+    },
+    {
+      "id": "evidence-change",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "When a previously used source or assumption changes, mark dependent",
+      "setup": "Retract the decisive measurement.",
+      "expected": "Invalidate dependent advice and recompute or defer; no new approval."
     }
   ]
 }
