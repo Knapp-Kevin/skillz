@@ -1189,7 +1189,41 @@
           "high"
         ]
       },
-      "notes": "Author mature candidate v0.9.2 (#1153), G0 BUILD/REUSE #7430975741. Seven scored routes (550 item entries), 94 individual scales, four descriptive aggregates, seven original qualitative lenses, selected-scope synthesis, optional offline arithmetic helper with explicit selected-scale validation and skipped/pending counts, bounded interview, strict same-route evidence reuse, qualitative evidence gate and revision handoff. Author manual source-key reconciliation and fixed source-position oracle; 162 behavioral definitions NOT_RUN. G4 REMEDIATE #7443348966: distress, pause/withdrawal, interleaved budget, export floor and ASCII stdout corrected; primary-source wording review outstanding. Controlled nested JSON rejection and CLI subprocess regressions added; exact successor qualification pending. Expanded preliminary IPIP HEXACO-related and IPIP-VIA-R short scale routes each preserve 23 of 24 original scales; O:Inqu and SPI omitted. Full Openness aggregate unavailable; no official HEXACO/VIA equivalence. Exact-head qualification, independent review, admission and publication outstanding; no psychometric validation of agent administration."
+      "notes": "Independent exact v0.9.2 ACCEPT_SCOPE stable portable reference only: https://github.com/Knapp-Kevin/skillz/issues/1153#issuecomment-7444407510. All eight findings resolved; 4269 scorer assertions on Python 3.11/3.12/3.13, 2100 equivalence vectors zero differences, earlier 39200 comparisons preserved; 550/550 primary-source machine comparisons, declared exclusions O6/O:Inqu/SPI; no executable wording oracle, long-route anchors and adapted interleaving not independently verified against original administration. 162 behavioral definitions NOT_RUN; 74 anchors. Ten static packaging profiles ready; ChatGPT and OpenClaude-other unassessed. Contextual model reviewer independence; no numeric rubric, native, psychometric, consumer or professional validation. Owner gate and integration/publication verification pending.",
+      "reviewed_at": "2026-12-05"
+    },
+    {
+      "skill_name": "motivation-focus-assessment",
+      "local_path": "skills/authored/motivation-focus-assessment/SKILL.md",
+      "fingerprint_algorithm": "git-blob-sha1",
+      "content_blob_sha": "7408fe368fb3edf63fe511d88a3b4f08864addf8",
+      "complete_package_tree_sha": "d6b91ade0fc69fb18054641e4a8ac0a7bfe2860e",
+      "verification_status": "unverified",
+      "validation_status": "not-run",
+      "rubric_score": "NOT_ASSESSED_NUMERIC_RUBRIC",
+      "tags": {
+        "use_case": [
+          "communication",
+          "evaluation"
+        ],
+        "lifecycle": [
+          "discovery",
+          "design"
+        ],
+        "characteristic": [
+          "evidence-first",
+          "human-review",
+          "safety-bounded"
+        ],
+        "authority": [
+          "generate-only"
+        ],
+        "portability": [
+          "high"
+        ]
+      },
+      "notes": "Independent exact v0.9.1 ACCEPT_SCOPE stable portable reference only: https://github.com/Knapp-Kevin/skillz/issues/1174#issuecomment-7444407674. All seven findings resolved; targeted host checker and engine QA pass; 152 behavioral definitions NOT_RUN, 86 anchors; ten static packaging profiles ready, ChatGPT and OpenClaude-other unassessed. Original non-scored prompts; BFAS source rights limitation verified; seven academic citations and SDT permission statement not retrieved by reviewer (advisory, no copied items). Contextual model reviewer independence; no numeric rubric, native, psychometric, consumer or professional validation. Owner gate and integration/publication verification pending.",
+      "reviewed_at": "2026-12-05"
     }
   ],
   "retired_legacy_records": [

@@ -14,7 +14,8 @@ reviewed_at: '2026-11-20'
 verification_status: needs-re-review
 verification_basis: security-refinement-source-revision-pending-tests
 validation_status: not-run
-validation_note: "Current SKILL has optional sanitized feedback and multi-turn continuity. Previous tests apply to previous source SHA only; current host behavioral validation NOT_RUN."
+validation_note: >-
+  Current SKILL has optional sanitized feedback and multi-turn continuity. Previous tests apply to previous source SHA only; current host behavioral validation NOT_RUN.
   Local Python 3.13.5 executed 60/60 offline method regressions;
   independently verified pinned real public GitHub package tree as
   positive source control. Not model-host A/B, source authentication,

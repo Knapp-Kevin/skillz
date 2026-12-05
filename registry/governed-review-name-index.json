@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "snapshot_date": "2026-12-04",
-  "purpose": "Searchable governed review companions: 46 current authored, 995 external, 44 retired historical. Listing is not approval; wider discovery and historic evaluation ledgers remain separate.",
+  "snapshot_date": "2026-12-05",
+  "purpose": "Searchable governed review companions: 47 current authored, 995 external, 44 retired historical. Listing is not approval; wider discovery and historic evaluation ledgers remain separate.",
   "lookup": "For id source/skill, read registry/verification/source/skill.yaml and registry/skills/source/skill.yaml. Read complete exact source and license/notice evidence. Search retired_legacy_ids for historical context only; retirement or discovery is not reuse authority.",
-  "source_snapshot": "4fb31309db9fd72a677c31222fb841c15cabbac7 plus candidate companion pair for #1153; historical extension blocks retained.",
+  "source_snapshot": "86373cb79998dd757b7951a65dbe3d3e14f19170 plus exact accepted candidates #1153 and #1174; historical extension blocks retained.",
   "record_counts": {
-    "first_party": 46,
+    "first_party": 47,
     "third_party": 995,
-    "total": 1041
+    "total": 1042
   },
   "first_party_ids": [
     "local-skills/accounting-finance",
@@ -34,6 +34,7 @@
     "local-skills/mcp-tool-surface-auditor",
     "local-skills/meddpicc-opportunity-assurance",
     "local-skills/metadata-taxonomy-steward",
+    "local-skills/motivation-focus-assessment",
     "local-skills/narrative-scene-gap-audit",
     "local-skills/offline-hyperv-qual-vm",
     "local-skills/personal-operations-control-board",
@@ -1583,13 +1584,13 @@
     "corpus_wide_novelty_claim": false
   },
   "identity_reconciliation": {
-    "source_commit": "4fb31309db9fd72a677c31222fb841c15cabbac7",
-    "paired_verification_and_provenance": 1085,
-    "current_list_identities": 1041,
+    "source_commit": "86373cb79998dd757b7951a65dbe3d3e14f19170",
+    "paired_verification_and_provenance": 1086,
+    "current_list_identities": 1042,
     "retired_historical": 44,
-    "all_companion_identities": 1085,
+    "all_companion_identities": 1086,
     "capability_directory_note": "Dated partial capability crosswalk, not updated by identity reconciliation. Consult current companions.",
     "historical_evidence": "Migration, registry/reviews, registry/evaluation, historic issues and source snapshots remain searchable; census is not a count of every historical evaluation event.",
-    "scope_note": "Candidate census includes personality-assessment; verify at integration tree."
+    "scope_note": "Integration candidate census includes both assessments; verify at canonical integration."
   }
 }
