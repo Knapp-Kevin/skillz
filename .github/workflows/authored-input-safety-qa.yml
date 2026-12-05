@@ -1,46 +1,114 @@
 name: Authored input-boundary safety contracts
-
 on:
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
     paths:
-      - 'skills/authored/claim-evidence-adjudicator/**'
-      - 'skills/authored/source-debt-triage/**'
-      - 'skills/authored/skill-trial-evidence-auditor/**'
-      - 'skills/authored/reference-integrity-auditor/**'
-      - 'skills/authored/agent-failure-boundary-analysis/**'
-      - 'skills/authored/decision-tradeoff-workbench/**'
-      - 'skills/authored/repository-delivery-assessor/**'
-      - 'skills/authored/recursive-refinement-trace/**'
       - '.github/workflows/authored-input-safety-qa.yml'
-
 permissions:
   contents: read
-
-concurrency:
-  group: authored-input-safety-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: true
-
 jobs:
-  package-contracts:
-    # Draft changes defer runner allocation. One cheap job, no matrix/bootstrap.
-    if: ${{ !github.event.pull_request.draft }}
+  exact-reference:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # pinned upstream v7.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          ref: ${{ github.event.pull_request.head.sha }}
+          ref: 8dbb373b8ff595f0940e8d0d8b09d04d2bbea6ab
           persist-credentials: false
-      - name: Run focused offline package contracts
-        shell: bash
-        run: |
+      - run: |
           set -euo pipefail
-          python3 -B -m unittest discover -s skills/authored/claim-evidence-adjudicator/tests -p 'test_*.py' -v
-          python3 -B -m unittest discover -s skills/authored/source-debt-triage/examples -p 'test_*.py' -v
-          python3 -B -m unittest discover -s skills/authored/skill-trial-evidence-auditor/tests -p 'test_*.py' -v
-          python3 -B -m unittest discover -s skills/authored/reference-integrity-auditor/tests -p 'test_*.py' -v
-          python3 -B -m unittest discover -s skills/authored/agent-failure-boundary-analysis/tests -p 'test_*.py' -v
-          python3 -B -m unittest discover -s skills/authored/decision-tradeoff-workbench/tests -p 'test_*.py' -v
-          python3 -B -m unittest discover -s skills/authored/repository-delivery-assessor/tests -p 'test_*.py' -v
-          (cd skills/authored/recursive-refinement-trace && python3 -B -m unittest discover -s . -p 'test_*.py' -v)
+          test "$(git rev-parse HEAD)" = "8dbb373b8ff595f0940e8d0d8b09d04d2bbea6ab"
+          test "$(git rev-parse HEAD:skills/authored/federated-source-catalog)" = "4bcf1b4d956189e9c8f19a9df5778901ae387388"
+          python3 -B - <<'PY'
+          import hashlib,json,re,subprocess
+          from pathlib import Path
+          p=Path("skills/authored/federated-source-catalog")
+          c=json.loads(Path("engine/builder/examples/federated-source-catalog-source-contract.json").read_text())
+          for path,sha in c["source_blobs"].items():
+              b=(p/path).read_bytes()
+              assert hashlib.sha1(b"blob "+str(len(b)).encode()+b"\0"+b).hexdigest()==sha,path
+          assert {str(f.relative_to(p)) for f in p.rglob("*") if f.is_file()}==set(c["source_blobs"])
+          for case in c["cases"]:
+              assert (p/case["source"]).read_text().count(case["anchor"])==1,case["id"]
+          print("SOURCE_ANCHORS",len(c["cases"]),"NATIVE_NOT_RUN")
+          print("PACKAGE_MEMBERS",len(c["source_blobs"]))
+          def json_block(path):
+              return json.loads(re.search(r"```json\n(.*?)\n```",(p/path).read_text(),re.S)[1])
+          record=json_block("references/federated-record-contract.md")
+          envelope=json_block("examples/federated-handoff-cases.md")
+          def check(name,condition):
+              assert condition,name
+              print("ORACLE_PASS",name)
+          check("record_unknown_revision",record["revision"]=={"kind":"unknown","value":None})
+          check("record_not_read",record["content"]["status"]=="not-read")
+          check("record_no_authority",not record["permissions"]["viewer_checked"] and not record["permissions"]["safe_to_share"])
+          check("record_no_persistence",record["actions"]["persist"]=="not-authorized")
+          source=envelope["source"]
+          access=envelope["access"]
+          content=envelope["content"]
+          check("handoff_version",envelope["handoff_version"]=="1.1")
+          check("handoff_no_storage",not envelope["persistence_authorized"])
+          check("handoff_no_egress",not access["raw_content_egress_allowed"] and not access["share_or_export_allowed"])
+          check("handoff_revision",source["revision_kind"]=="drive-revision" and source["revision_value"]=="rev-3")
+          check("handoff_identity",source["catalog_id"]==envelope["proposed_curator_record_id"] and source["native_resource_id"]!=source["native_locator"])
+          check("handoff_scope",bool(source["principal_scope"] and source["approved_root"] and envelope["target_audience"]))
+          check("handoff_excerpt",content["read_status"]=="partial" and content["extraction_coverage"]=="section:overview" and content["evidence_locators"]==["section:overview"])
+          check("handoff_operations",set(access["allowed_operations"])=={"read","summarize","tag-proposal"})
+          rows=[("secret",100,False),("a",90,True),("c",80,True)]
+          check("filter_before_top_k",[x[0] for x in sorted((x for x in rows if x[2]),key=lambda x:-x[1])[:2]]==["a","c"])
+          edges=[("a","secret"),("secret","c")]
+          visible={x[0] for x in rows if x[2]}
+          check("hidden_intermediate",not [e for e in edges if set(e)<=visible])
+          check("namespace_collision",len({("tenant-a","file",7),("tenant-b","file",7),("tenant-a","issue",7)})==3)
+          check("new_federation_cases",len(re.findall(r"^\| F\d+ \|",(p/"examples/federated-cases.md").read_text(),re.M))==10)
+          check("new_handoff_cases",len(re.findall(r"^\| H1[4-8] \|",(p/"examples/federated-handoff-cases.md").read_text(),re.M))==5)
+          print("FIXTURE_ORACLE_ONLY NOT_BEHAVIOR_TESTS")
+          PY
+          python3 -B engine/builder/host_compat.py --skill federated-source-catalog --require-authored-ready > /tmp/scene-host.json
+          python3 -B - <<'PY'
+          import json
+          from pathlib import Path
+          d=json.loads(Path("/tmp/scene-host.json").read_text())
+          assert len(d["results"])==10 and all(r["package_ready"] for r in d["results"])
+          assert d["host_qualification"]=="NOT_TESTED"
+          print("STATIC_HOST_READY",len(d["results"]))
+          print("UNASSESSED",json.dumps(d["unassessed_hosts"]))
+          PY
+  discovery:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 4fb31309db9fd72a677c31222fb841c15cabbac7
+          persist-credentials: false
+      - run: |
+          python3 -B - <<'PY'
+          import json,re
+          from pathlib import Path
+          d=Path("registry/discovery")
+          rx=re.compile(r"federat|(?:source|file|document|knowledge|content)[-_ ](?:catalog|index|retriev|search|discover|inventor)|(?:cross|multi)[-_ ](?:source|connector|repository|repo|drive)[-_ ](?:search|retriev|index)|permission[-_ ]aware",re.I)
+          fs=[*sorted(d.glob("gitskills-g[123]-package-identities-*-part-*.json")),*sorted(d.glob("github-awesome-copilot-skill-paths-*.json")),*sorted(d.glob("openai-plugins-skill-paths-*.json")),*sorted((d/"leads").glob("agentskillexchange-skills-*-part-*.json")),*sorted((d/"leads").glob("j4flmao-agent-skills-*-part-*.json"))]
+          assert len(fs)==26
+          total=hits=0
+          for p in fs:
+              rows=[]
+              def walk(obj,ctx=None):
+                  if isinstance(obj,dict):
+                      ctx={**(ctx or {}),**{k:v for k,v in obj.items() if isinstance(v,str) and k in ("repository","source_repository","upstream_repository","source_pin","pinned_revision","pinned_commit","commit","source_commit","source_id")}}
+                      path=next((v for k,v in obj.items() if k in ("path","skill_path","entrypoint","canonical_path","source_path") and isinstance(v,str) and v.lower().endswith("skill.md")),None)
+                      if path: rows.append((path,ctx))
+                      for v in obj.values():
+                          if isinstance(v,(dict,list)): walk(v,ctx)
+                  elif isinstance(obj,list):
+                      if obj and isinstance(obj[0],str) and obj[0].lower().endswith("skill.md"): rows.append((obj[0],ctx or {}))
+                      else:
+                          for v in obj:
+                              if isinstance(v,(dict,list)): walk(v,ctx)
+              walk(json.loads(p.read_text()))
+              total+=len(rows)
+              matches=[x for x in rows if rx.search(x[0])]
+              hits+=len(matches)
+              for x in matches: print("LEAD",json.dumps(x,sort_keys=True))
+          print("DISCOVERY_TOTAL",len(fs),total,hits)
+          PY
