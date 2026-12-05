@@ -32,3 +32,76 @@ jobs:
           node docs/workbench/test.js
           node --check scripts/qa/test-workbench-browser.cjs
           node scripts/qa/test-workbench-browser.cjs
+
+  public-assessment-readback:
+    if: ${{ !github.event.pull_request.draft }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 7ae9711519c527e6594b184133d36b77c2b6b52d
+          persist-credentials: false
+      - name: Verify anonymous public bytes and discovery
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib, json, pathlib, subprocess, tempfile, zipfile
+          root = pathlib.Path.cwd()
+          sha = "7ae9711519c527e6594b184133d36b77c2b6b52d"
+          expected = {
+              "authored-download-manifest.json": (210952, "489dce4b1d5b8455898de3b5b46717896535274cfbcfd19645045147b3f5b250"),
+              "motivation-focus-assessment.zip": (37413, "288a755f1a896e162ecb525d31175b0b389f4c2670599b9386f8cc8ab6534601"),
+              "motivation-focus-assessment-gemini.zip": (36917, "366b92766378f0bc91e829daa47a672cdebb2ad6258f8de209b56a8d1d411a29"),
+              "motivation-focus-assessment-m365.zip": (36917, "366b92766378f0bc91e829daa47a672cdebb2ad6258f8de209b56a8d1d411a29"),
+              "personality-assessment.zip": (54897, "b7e51a174d5ae3ea3735085e5f6ebd73a31a03013769052846e381bfe245274f"),
+              "personality-assessment-gemini.zip": (54537, "dbd7e918796f3a7501e2d7cb372b08f207b76c118c047a3028881317452fe83a"),
+              "personality-assessment-m365.zip": (54537, "dbd7e918796f3a7501e2d7cb372b08f207b76c118c047a3028881317452fe83a"),
+          }
+          packages = {
+              "personality-assessment": ("45304f789c699ca5c0ac0433b8c1cc17860b1792", "f52b2284fc755ff03f4b3cdad6b881a915225ca3", "0.9.2", 8),
+              "motivation-focus-assessment": ("d6b91ade0fc69fb18054641e4a8ac0a7bfe2860e", "7408fe368fb3edf63fe511d88a3b4f08864addf8", "0.9.1", 9),
+          }
+          def fetch(url,out):
+              subprocess.run(["curl","--fail","--silent","--show-error","--location","--proto","=https","--proto-redir","=https","--connect-timeout","10","--max-time","30","--output",str(out),url],check=True)
+              return out.read_bytes()
+          def digest(data): return hashlib.sha256(data).hexdigest()
+          host="https://github.com/Knapp-Kevin/skillz/releases/"
+          raw="https://raw.githubusercontent.com/Knapp-Kevin/skillz/"
+          with tempfile.TemporaryDirectory() as tmp:
+              d=pathlib.Path(tmp)
+              for route in ("download/authored-"+sha+"/","latest/download/"):
+                  for name,(size,hash_) in expected.items():
+                      data=fetch(host+route+name,d/name)
+                      assert (len(data),digest(data))==(size,hash_), (route,name,len(data),digest(data))
+                      print("PUBLIC_BYTES_OK",route+name,len(data),hash_,flush=True)
+              manifest=json.loads((d/"authored-download-manifest.json").read_bytes())
+              assert manifest["source_commit"]==sha
+              for slug,(tree,blob,version,count) in packages.items():
+                  rows=[r for r in manifest["skills"] if r["id"]==slug]
+                  assert len(rows)==1
+                  row=rows[0]
+                  assert (row["package_tree_sha"],row["skill_blob_sha"],row["license"])==(tree,blob,"MIT")
+                  assert row["canonical"]=={"asset":slug+".zip","sha256":expected[slug+".zip"][1]}
+                  hosts=row["hosts"]
+                  assert {h for h,x in hosts.items() if x["status"]=="HOLD"}=={"chatgpt","openclaude-other"}
+                  ready=[x for x in hosts.values() if x["status"]=="PACKAGE_READY"]
+                  assert len(ready)==10
+                  assert all(x["asset"] in expected and x["sha256"]==expected[x["asset"]][1] and x["behavior"]=="NOT_TESTED" for x in ready)
+                  assert all(not hosts[h]["asset"] and not hosts[h]["sha256"] for h in ("chatgpt","openclaude-other"))
+                  folder=root/"skills/authored"/slug
+                  files={p.relative_to(folder).as_posix():p.read_bytes() for p in folder.rglob("*") if p.is_file()}
+                  with zipfile.ZipFile(d/(slug+".zip")) as z:
+                      assert len(z.namelist())==count and z.testzip() is None
+                      assert {n:z.read(n) for n in z.namelist()}=={slug+"/"+n:b for n,b in files.items()}
+                  print("MANIFEST_AND_CANONICAL_MEMBERS_OK",slug,tree,blob,"10 ready; 2 held;",count,"exact members",flush=True)
+              for ref in (sha,"main"):
+                  a=json.loads(fetch(raw+ref+"/registry/authored-skills-index.json",d/"authored.json"))
+                  g=json.loads(fetch(raw+ref+"/registry/governed-review-name-index.json",d/"governed.json"))
+                  assert {"local-skills/"+x["id"] for x in a["skills"]}==set(g["first_party_ids"])
+                  for slug,(tree,blob,version,count) in packages.items():
+                      row=next(x for x in a["skills"] if x["id"]==slug)
+                      assert (row["package_tree_sha"],row["skill_blob_sha"],row["package_version"])==(tree,blob,version)
+                  print("PUBLIC_DISCOVERY_OK",ref,len(a["skills"]),len(g["third_party_ids"]),flush=True)
+          PY
