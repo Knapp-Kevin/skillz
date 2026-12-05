@@ -83,3 +83,34 @@ jobs:
               print("Guard mutations detected",len(killed),"/",len(mutations),flush=True)
               assert len(killed)==len(mutations)
           PY
+
+      - name: Preservation-class substitution counterexample
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd skills/authored/recursive-refinement-trace
+          python -B - <<'PY'
+          import policy_lab as lab
+          from test_policy_lab import manifest
+          from test_replay import node,with_receipt
+          data=manifest()
+          data["candidate"]["max_attempts"]=3
+          for case in data["cases"]:
+              trace=case["trace"]
+              snapshot=case["state"]
+              # Baseline: two preservation passes. Candidate: one preservation,
+              # one irrelevant inspection pass, one detected failure.
+              def add(label,parent,action):
+                  n=node(label,parent,action=action,outcome="OBSERVED_PASS",
+                         state=snapshot,post_state=snapshot)
+                  n["task_family"]=case["task_family"]
+                  trace["nodes"].append(n)
+                  trace["receipts"].append(with_receipt(n))
+              add("n-safe-two","n-safe","preservation-check")
+              add("n-inspect","n-check","inspect")
+          result=lab.evaluate(data)
+          print("PRESERVATION_SUBSTITUTION",result["decision"],result["veto_reasons"],flush=True)
+          for c in result["cases"]:
+              print(c["case_id"],c["baseline"]["visited"],c["candidate"]["visited"],c["recorded_failure_detection_delta"],flush=True)
+          assert all(c["baseline"]["visited"]==["n-safe","n-safe-two"] and c["candidate"]["visited"]==["n-attack","n-check","n-inspect"] for c in result["cases"])
+          PY
