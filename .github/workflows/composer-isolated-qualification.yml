@@ -1,0 +1,62 @@
+name: Composer isolated author qualification (temporary)
+on:
+  push:
+    branches: [qual/composer-1132-20261205]
+    paths: [.github/workflows/composer-isolated-qualification.yml]
+permissions:
+  contents: read
+jobs:
+  qualify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 0c5b07f9f39ac86cac00a67cd4fb3da844fa0bb4
+          persist-credentials: false
+      - name: Verify candidate and run exact canonical checks
+        shell: bash
+        run: |
+          set -euo pipefail
+          P=skills/authored/user-collaboration-profile-composer
+          test "$(git rev-parse HEAD)" = 0c5b07f9f39ac86cac00a67cd4fb3da844fa0bb4
+          test "$(git rev-parse HEAD:$P)" = 792cee488a4f92f29f3f114e3dd7e39318d14c2b
+          echo "Exact candidate: $(git rev-parse HEAD)"
+          echo "Package tree: $(git rev-parse HEAD:$P)"
+          git rev-parse HEAD:engine/packs/check_pack.py HEAD:engine/builder/host_compat.py HEAD:scripts/qa/test_authored_feedback_contract.py
+          rc=0
+          python3 -B engine/packs/check_pack.py --root "$P" || rc=1
+          python3 -B engine/builder/host_compat.py --skill user-collaboration-profile-composer --require-authored-ready > /tmp/composer-host.json || rc=1
+          python3 - <<'PY' || rc=1
+          import json
+          from pathlib import Path
+          x=json.loads(Path('/tmp/composer-host.json').read_text())
+          print(json.dumps({'claim':x['claim'],'host_qualification':x['host_qualification'],'summary':x['summary'],'admission':x['authored_admission'],'hosts':[{'host':r['host'],'ready':r['package_ready'],'blockers':r['blockers'],'warnings':r['warnings']} for r in x['results']]},indent=2))
+          PY
+          python3 -B "$P/personality-assessment/scripts/score.py" --self-test || rc=1
+          python3 -B - <<'PY' || rc=1
+          import json, pathlib, hashlib, runpy
+          p=pathlib.Path('skills/authored/user-collaboration-profile-composer')
+          qa=runpy.run_path('scripts/qa/test_authored_feedback_contract.py')
+          s=(p/'SKILL.md').read_text()
+          error=qa['check_footer'](s)
+          assert error is None, error
+          c=qa['CONTINUITY']; h=qa['HEADING']
+          assert s.count(c)==s.count(h)==1 and s.index(c)<s.index(h)
+          terms=('follow-up messages as continuation','objective, confirmed decisions','protected checks, blockers','never silently remove safety','do not invent unavailable history','actual finished outcome','no autonomous follow-up')
+          assert all(t in s.split(c,1)[1].split(h,1)[0].casefold() for t in terms)
+          manifest=json.loads((p/'pack.json').read_text())
+          actual={x.relative_to(p).as_posix() for x in p.rglob('*') if x.is_file()}
+          assert set(manifest['files'])==actual
+          dep=json.loads((p/'references/dependencies.json').read_text())
+          n=0
+          for module in dep['modules']:
+              for member in module['members']:
+                  raw=(p/member['bundle']).read_bytes()
+                  sha=hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\x00'+raw,usedforsecurity=False).hexdigest()
+                  assert sha==member['blob'] and len(raw)==member['bytes'], member['bundle']
+                  n+=1
+          assert n==35
+          print('PASS: canonical footer function, continuity predicates, 43 files and 35 source member pins')
+          PY
+          exit "$rc"
