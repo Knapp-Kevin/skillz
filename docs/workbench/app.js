@@ -14,7 +14,7 @@ for(const p of C.profiles)option($("host"),p.id,p.label);$("host").value="other"
 function host(){return C.profiles.find(p=>p.id===val("host"))||C.profiles.at(-1);}
 function hostNote(){const p=host();$("host-note").textContent=p.mode==="manual"?"Native installation is not established by the automated profile. Your agent must check the current official method.":(p.strict?"Strict entrypoint limit: fewer than 20,000 characters; ":"")+"Package shape: "+p.mode+". This is a documented profile, not proof of access to your host.";}
 $("host").addEventListener("change",hostNote);hostNote();
-$("find-from-need").addEventListener("click",()=>{$("search").value=val("need");$("filter-domain").value=val("domain");limit=18;go("discover");});
+$("find-from-need").addEventListener("click",()=>{$("search").value=val("need");$("filter-domain").value=val("domain");$("source").value="";limit=18;go("discover");});
 $("browse-all").addEventListener("click",()=>{$("search").value="";$("filter-domain").value="";$("source").value="";limit=18;go("discover");});
 for(const id of ["search","filter-domain","source"])$(id).addEventListener("input",()=>{limit=18;renderResults();});
 function add(row){if(row.type==="historical"||cart.has(row.id))return;cart.set(row.id,{row,need:val("need").trim(),benefit:val("desired-benefit"),evidence:val("success-evidence"),uses:val("uses"),before:val("before"),after:"",setup:"",maintenance:"",confirmed:false});updateCount();renderResults();}

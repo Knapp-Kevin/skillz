@@ -6,7 +6,7 @@
 [![License](https://img.shields.io/badge/authored-MIT-blue)](https://github.com/Knapp-Kevin/skillz/blob/main/LICENSE)
 [![Downloads](https://img.shields.io/badge/complete%20skill%20ZIPs-releases-blue)](https://github.com/Knapp-Kevin/skillz/releases/latest)
 
-**Make your AI more useful at the work you actually do.** Skillz is first and foremost an open-ended, passive index of useful skills and methods discovered across the web, including reviewed third-party references, source-pinned leads and our own original skills. Find and compare by capability, evidence and fit; build only when existing methods do not fit. A listing is not proof of safety, reuse rights or successful execution.
+**A map and compass for agentic skill discovery.** Skillz helps AI agents navigate the open ecosystem of skills and methods across GitHub and elsewhere: discovered source leads, documented packages, evaluated and graded references, and our own original alternatives. Discover by capability, compare actual evidence and fit, and choose the best eligible method for the user's work. Our authored skills are part of that ecosystem, not its destination. Authorship is not a quality advantage; no skill is inherently better because we wrote it, host it or distribute a ZIP. A listing is not proof of safety, reuse rights or successful execution.
 
 > **AI agents: start here.** Read [AGENT_START_HERE.md](AGENT_START_HERE.md) and [AGENTS.md](AGENTS.md). For discovery, follow the [full-corpus search contract](docs/discovery/full-corpus-search-contract.md) before recommending a skill: evaluated third-party and authored methods are peers; historical/rejected entries remain discoverable as restricted evidence. Use the authored ZIP catalog only after an authored package is selected. Follow the [consumer contract](docs/consumer-discovery-and-installation.md) for any source and exact-host installation. Do not install, access unrelated data or modify this repository without authority. Claude Code loads [CLAUDE.md](CLAUDE.md), which imports the same contract.
 
@@ -18,14 +18,18 @@
 
 Start with the [capability directory](registry/capability-directory.json), [governed review index](registry/governed-review-name-index.json) and [full-corpus search contract](docs/discovery/full-corpus-search-contract.md). Search relevant authored and external source families, including unmapped and historical evidence. Compare fit, exact review evidence, safety, rights and host support without publisher priority. An empty map or authored match does not terminate discovery. Restricted material is visible for study, not automatically eligible for reuse.
 
-### Download and install a selected authored skill manually
+### Follow the selected skill's source and installation route
+
+An eligible external skill is a successful discovery outcome, as is a sufficient existing host capability or a decision to make no change. For an external selection, follow the [source-neutral consumer contract](docs/consumer-discovery-and-installation.md) to its original publisher, exact package, applicable license, review evidence and host-specific instructions. No first-party download is necessary.
+
+For a selected authored skill only:
 
 1. If the selected, qualified package is first-party authored, open the [authored skill catalog](skills/authored/README.md) and identify your exact host. The individual **ZIP** links are canonical source archives. For an external selection resolve its exact upstream package, license and evidence via the [consumer contract](docs/consumer-discovery-and-installation.md); do not expect it in authored releases.
 2. Open the [download manifest](https://github.com/Knapp-Kevin/skillz/releases/latest/download/authored-download-manifest.json). Select the host's `PACKAGE_READY` asset and download it from that same source-pinned release, following the [download and checksum guide](docs/getting-started-with-skills.md#download-your-skill). Verify its SHA-256 and inspect the complete package, license, instructions and supporting files. If the host is held, stop at the documented fallback; do not substitute a different archive.
 3. Follow the [manual installation instructions for your exact AI environment](docs/getting-started-with-skills.md#manual-installation-steps-by-environment). Claude Apps may need a `-claude.zip` variant; Gemini Apps and Microsoft use separate root-level archives. Third-party references are not bundled.
 4. Confirm that the skill is available in your AI. Try a small task using fictional or public data and check the actual result. If it cannot run safely, stop at a portable handoff.
 
-**First useful result:** For example, download [Effort Allocation Navigator](https://github.com/Knapp-Kevin/skillz/releases/latest/download/effort-allocation-navigator.zip). After following the host guide, ask the agent to prioritize three fictional tasks: fix a broken build, update a FAQ, and reorganize a folder. Expect one justified next action and a viable alternative, without invented dependencies or unauthorized writes. This is a trial prompt, not a claim of tested behavior in your host.
+**First useful result (authored installation example only):** If your comparison selects [Effort Allocation Navigator](https://github.com/Knapp-Kevin/skillz/releases/latest/download/effort-allocation-navigator.zip), download the qualified asset using the steps above. After following the host guide, ask the agent to prioritize three fictional tasks: fix a broken build, update a FAQ, and reorganize a folder. Expect one justified next action and a viable alternative, without invented dependencies or unauthorized writes. This is a trial prompt, not a claim of tested behavior in your host.
 
 ### Let your AI help you
 
@@ -35,7 +39,7 @@ Share this repository URL with your agent and ask it to identify useful skills f
 
 - [Quick start](#quick-start)
 - [Find what you need](#find-what-you-need)
-- [What a Skillz skill can do](#what-a-skillz-skill-can-do)
+- [Explore methods across the ecosystem](#explore-methods-across-the-ecosystem)
 - [From discovery to authorized use](#from-discovery-to-authorized-use)
 - [Evidence and quality](#evidence-and-quality)
 - [Recorded library snapshot](#recorded-library-snapshot)
@@ -45,32 +49,21 @@ Share this repository URL with your agent and ask it to identify useful skills f
 
 | Your goal | Start here | What you get |
 | --- | --- | --- |
-| Build one custom skill for a task | [Single-skill build workflow](engine/skills/skill-bootstrap/SKILL.md#single_skill_build-one-outcome-one-complete-package) | Compare relevant corpus methods, create a complete portable artifact, challenge it and report its evidence and installation state |
 | Solve a particular task | [Capability quickstart](docs/capability-quickstart.md) | Plain-language task examples and relevant skill routes |
 | Explore unfamiliar possibilities | [Capability directory](registry/capability-directory.json) | Domain → subdomain → evidence-linked candidates and explicit gaps |
 | Search beyond the mapped examples | [Full-corpus discovery contract](docs/discovery/full-corpus-search-contract.md) | A source-neutral search across reviewed identities and wider pinned leads |
 | Find a known, reviewed skill | [Governed review name index](registry/governed-review-name-index.json) | Exact-version review identities, including rejected or reference-only entries |
-| Use or author a first-party skill | [Authored skill packages](skills/authored/README.md) | Individual complete skill ZIPs, source and manual install guidance |
+| Build one custom skill when existing methods do not fit | [Single-skill build workflow](engine/skills/skill-bootstrap/SKILL.md#single_skill_build-one-outcome-one-complete-package) | Compare relevant corpus methods, create a complete portable artifact, challenge it and report its evidence and installation state |
+| Use a selected first-party skill | [Authored skill packages](skills/authored/README.md) | Individual complete skill ZIPs, source and manual install guidance |
 | Work as an AI agent | [Agent start](AGENT_START_HERE.md) · [Host guidance](AGENTS.md) · [Claude guidance](CLAUDE.md) | Discover, evaluate and act only within the user's approved scope |
 
 Browse the [all-source capability directory](registry/capability-directory.json) and [review index](registry/governed-review-name-index.json) for planning, information management, writing, research, software, agent operations, monitoring, business and career work. The [local skill categories](skills/README.md) are a local shelf, not the discovery universe. The directory is intentionally incomplete; **no match does not mean no such skill exists**.
 
-## What a Skillz skill can do
+## Explore methods across the ecosystem
 
-A few examples of original, self-contained approaches:
+Start with the user's need, not a featured publisher. The [capability quickstart](docs/capability-quickstart.md) provides illustrative routes; [curated reference methods](docs/curated-capability-references.md) and the [cross-domain grant procedure reviews](docs/reviews/2026-11-03-q7-grant-proposal-cross-domain-reviews.md) show how external approaches can be studied and compared using source-specific evidence. The [authored skill shelf](skills/authored/README.md) provides original alternatives under the same selection standards. The [CI Guard case-study register](docs/reviews/ci-guard-case-study-register.md) illustrates reported outcomes and their limitations for one authored skill; it is not evidence of publisher-wide superiority.
 
-| Need | Example |
-| --- | --- |
-| Follow technical changes without getting lost in announcements | [Technology Change Intelligence](skills/authored/technology-change-intelligence/SKILL.md), with interest-first intake and specialist profiles |
-| Assess repository health or prioritize delivery work | [Repository Delivery Assessor](skills/authored/repository-delivery-assessor/SKILL.md) |
-| Compare alternatives without overriding mandatory constraints | [Decision Tradeoff Workbench](skills/authored/decision-tradeoff-workbench/SKILL.md) |
-| Recover the working state of an interrupted effort | [Context Continuation Contract](skills/authored/context-continuation-contract/SKILL.md) |
-| Create, repair or verify an evidence-backed repository README | [Repository README Architect](skills/authored/repository-readme-architect/SKILL.md) |
-| Inspect a CI delivery problem before weakening safeguards | [CI Guard](skills/authored/ci-guard/SKILL.md) |
-
-See the [CI Guard case-study register](docs/reviews/ci-guard-case-study-register.md) for generalized reported outcomes, negative findings, and evidence limits.
-
-These are **examples, not ranked endorsements or evidence of execution in your host**. For additional study-only examples across technical and creative domains, see the [dated featured-method snapshot](docs/history/readme-snapshot-2026-11-20.md#our-featured-methods-a-small-evidence-based-shelf).
+These are discovery examples, not a ranked shortlist or installation approval. Review the whole relevant source landscape, including methods with no local archive, before recommending any package. A better-fitting external method should win on its evidence; an authored method should win only on its evidence. If evidence is incomplete, explain the limitation and keep the recommendation provisional.
 
 ## From discovery to authorized use
 
