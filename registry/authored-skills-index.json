@@ -1508,6 +1508,33 @@
       "review_note": "Independent exact v1.3.0 ACCEPT_SCOPE for stable portable reference, source only: https://github.com/Knapp-Kevin/skillz/issues/1129#issuecomment-7426876032. No material findings; N1/N2 retained as non-blocking advisories, N3 addressed by staged admission metadata. Targeted checker 10/10 assessed package-ready, 2 unassessed; 12 independent regression scripts and 3 exact-head hosted workflows passed. 31 A13 definitions and 59 source cases NOT_RUN as behavioral trials. Contextual same-account independence disclosed; owner gate, integrated-head checks and canonical delivery pending. No native, comparative, professional or psychometric validation or numeric rubric promotion. See docs/reviews/2026-12-04-technical-competency-calibration-v130-admission.md.",
       "previous_reviewed_skill_blob_sha": "b4cb6b94e4089d371cce12014111d6cbe8f8ab55",
       "previous_reviewed_package_tree_sha": "9c4f40c4316b6fe49a51096bc3153e3b294ef2dd"
+    },
+    {
+      "id": "communication-style-assessment",
+      "display_name": "Communication Style Assessment",
+      "source_class": "first-party-authored",
+      "origin_issue": "https://github.com/Knapp-Kevin/skillz/issues/1141",
+      "package_path": "skills/authored/communication-style-assessment",
+      "entrypoint": "skills/authored/communication-style-assessment/SKILL.md",
+      "source_repository": "https://github.com/Knapp-Kevin/skillz",
+      "license_spdx": "MIT",
+      "license_file": "skills/authored/communication-style-assessment/LICENSE",
+      "license_inheritance": "Original authored instructions and fictional scenarios; bundled MIT license.",
+      "copyright_holder": "Kevin Knapp",
+      "license_verified_at": "2026-12-04",
+      "provenance_path": "registry/skills/local-skills/communication-style-assessment.yaml",
+      "verification_path": "registry/verification/local-skills/communication-style-assessment.yaml",
+      "skill_blob_sha": "01dfc477b4192de260a025cb56ef247e866a1b7b",
+      "package_tree_sha": "374798a9aca4a06056c49946a8ed68e45880cb12",
+      "package_file_count": 6,
+      "review_status": "needs-re-review",
+      "review_score": "NOT_ASSESSED_NUMERIC_RUBRIC",
+      "behavioral_validation": "not-run",
+      "host_authority": "generate-only; no persistence or external actions",
+      "publication_status": "reference-only-not-production-qualified",
+      "rights_note": "Original informal reflection; no proprietary instrument items or scoring; no official equivalence or psychometric claim.",
+      "package_version": "0.9.1",
+      "review_note": "Independent exact v0.9.1 ACCEPT_SCOPE for stable portable source reference only: https://github.com/Knapp-Kevin/skillz/issues/1141#issuecomment-7429873717. Seven static regression suites (167 checks) passed; ten assessed host packaging profiles ready, two unassessed; three hosted workflows passed. Four single-run controlled emulation scripts reported successful, not native host tests. 92 behavioral definitions NOT_RUN as suite; 54 source anchors verified. Seven reviewer advisories, unrelated registry validation failures, vendor rights owner confirmation and contextual same-account independence limitations retained. Owner gate, integrated-head checks and actual delivery pending. No numeric rubric, professional, psychometric or production validation. See docs/reviews/2026-12-04-communication-style-assessment-v091-admission.md."
     }
   ]
 }

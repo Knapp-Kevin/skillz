@@ -1125,6 +1125,39 @@
       },
       "notes": "Exact v1.0.0 independent G5 ACCEPT_SCOPE for stable portable reference, source only: https://github.com/Knapp-Kevin/skillz/issues/1101#issuecomment-7423040135; separate receipt 7422714130. Carried 19/20 static rubric, no material findings; 10/10 assessed profiles ready, 2 unassessed HOLD, 82 fictional scenarios and 70 source cases NOT_RUN. Context-only reviewer separation disclosed; owner admission/publication decision pending. Native, installation, professional, comparative and consumer outcomes NOT_RUN.",
       "reviewed_at": "2026-12-04"
+    },
+    {
+      "skill_name": "communication-style-assessment",
+      "local_path": "skills/authored/communication-style-assessment/SKILL.md",
+      "fingerprint_algorithm": "git-blob-sha1",
+      "content_blob_sha": "01dfc477b4192de260a025cb56ef247e866a1b7b",
+      "complete_package_tree_sha": "374798a9aca4a06056c49946a8ed68e45880cb12",
+      "verification_status": "unverified",
+      "validation_status": "not-run",
+      "rubric_score": "NOT_ASSESSED_NUMERIC_RUBRIC",
+      "tags": {
+        "use_case": [
+          "communication",
+          "evaluation"
+        ],
+        "lifecycle": [
+          "discovery",
+          "design"
+        ],
+        "characteristic": [
+          "evidence-first",
+          "human-review",
+          "safety-bounded"
+        ],
+        "authority": [
+          "generate-only"
+        ],
+        "portability": [
+          "high"
+        ]
+      },
+      "notes": "Independent exact v0.9.1 ACCEPT_SCOPE for stable portable source reference only: https://github.com/Knapp-Kevin/skillz/issues/1141#issuecomment-7429873717. Seven static regression suites (167 checks) passed; ten assessed host packaging profiles ready, two unassessed; three hosted workflows passed. Four single-run controlled emulation scripts reported successful, not native host tests. 92 behavioral definitions NOT_RUN as suite; 54 source anchors verified. Seven reviewer advisories, unrelated registry validation failures, vendor rights owner confirmation and contextual same-account independence limitations retained. Owner gate, integrated-head checks and actual delivery pending. No numeric rubric, professional, psychometric or production validation. See docs/reviews/2026-12-04-communication-style-assessment-v091-admission.md.",
+      "reviewed_at": "2026-12-04"
     }
   ],
   "retired_legacy_records": [
