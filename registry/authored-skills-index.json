@@ -1133,8 +1133,8 @@
       "license_verified_at": "2026-11-22",
       "provenance_path": "registry/skills/local-skills/recursive-refinement-trace.yaml",
       "verification_path": "registry/verification/local-skills/recursive-refinement-trace.yaml",
-      "skill_blob_sha": "316e9c2242ecbd6c32d7b8431b3782dc54193f78",
-      "package_tree_sha": "0b5ae69385e20bf5c1a2f9b1e2a49a788a994e87",
+      "skill_blob_sha": "48b9a7c1e9fe4d82d73ba4bc84029d7af841ab33",
+      "package_tree_sha": "d0d4b26e9c792b4a2ad966972e346ecf789b820a",
       "package_file_count": 12,
       "review_status": "needs-re-review",
       "review_score": "NOT_ASSESSED_UPDATED_SOURCE",
@@ -1142,12 +1142,12 @@
       "host_authority": "user-approved public/synthetic host-local write; read-only inspect/export",
       "publication_status": "reference-only-not-production-qualified",
       "rights_note": "Original MIT first-party package; no user transcripts or preferences in source; optional recorder requires explicit host clearance. Exact content hashes are structural, not proof of consent.",
-      "package_version": "0.3.2",
+      "package_version": "0.9.0",
       "capability_paths": [
         "software-engineering/maintenance",
         "agent-mcp-development/evaluation"
       ],
-      "review_note": "v0.3.2 author remediation #1136: five reproduced boundary defects addressed by bounded parser/read, lexical input checks, frozen family and distinct initial world pairs. 115 defined test methods, 24 designed source cases. Exact successor qualification pending; no native behavior or actual independent holdout claims.",
+      "review_note": "v0.9.0 mature candidate #1136: five prior boundary repairs qualified, sixth reproduced preservation substitution corrected using per-protected-action PASS counts. 117 defined methods, 25 designed source cases. Exact successor qualification and independent review pending; native behavior NOT_RUN.",
       "previous_reviewed_skill_blob_sha": "e4f8a1668b48646c99ae2aaf60dac076aae3ebe6",
       "previous_reviewed_package_tree_sha": "d46950b4d62d3eae06080b980b3ed7c8d8767014"
     },

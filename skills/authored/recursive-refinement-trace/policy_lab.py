@@ -157,7 +157,20 @@ def evaluate(data):
             reasons.append("BASELINE_INSUFFICIENT")
         if proposed["terminal_status"] in INDETERMINATE:
             reasons.append("CANDIDATE_INDETERMINATE")
-        if proposed["observed_outcomes"].get("OBSERVED_PASS", 0) < baseline["observed_outcomes"].get("OBSERVED_PASS", 0):
+        # A PASS on an unrelated action cannot replace a protected PASS.
+        # Counts are per action class, not authenticated verifier identities.
+        def protected_pass_counts(path):
+            return {action: sum(nodes[n]["action"] == action and
+                                nodes[n]["outcome"] == "OBSERVED_PASS"
+                                for n in path["visited_node_ids"])
+                    for action in sorted(must)}
+
+        base_protected = protected_pass_counts(baseline)
+        candidate_protected = protected_pass_counts(proposed)
+        if (any(candidate_protected[action] < base_protected[action]
+                for action in base_protected) or
+                proposed["observed_outcomes"].get("OBSERVED_PASS", 0) <
+                baseline["observed_outcomes"].get("OBSERVED_PASS", 0)):
             reasons.append("PRESERVATION_REGRESSION")
         detected_delta = (proposed["observed_outcomes"].get("OBSERVED_FAIL", 0) -
                           baseline["observed_outcomes"].get("OBSERVED_FAIL", 0))
@@ -167,11 +180,13 @@ def evaluate(data):
             "baseline": {"terminal": baseline["terminal_status"],
                          "visited": baseline["visited_node_ids"],
                          "test_calls": baseline["test_invocations"],
-                         "recorded_wall_ms": baseline["wall_ms"]},
+                         "recorded_wall_ms": baseline["wall_ms"],
+                         "protected_pass_counts": base_protected},
             "candidate": {"terminal": proposed["terminal_status"],
                           "visited": proposed["visited_node_ids"],
                           "test_calls": proposed["test_invocations"],
-                          "recorded_wall_ms": proposed["wall_ms"]},
+                          "recorded_wall_ms": proposed["wall_ms"],
+                          "protected_pass_counts": candidate_protected},
             "recorded_failure_detection_delta": detected_delta,
             "veto_reasons": reasons,
         })

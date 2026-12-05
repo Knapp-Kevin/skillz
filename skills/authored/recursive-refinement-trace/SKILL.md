@@ -11,7 +11,7 @@ metadata:
   author: Skillz Maintainers
   category: Software Engineering
   display-name: Recursive Refinement Trace
-  version: 0.3.2
+  version: 0.9.0
   license: MIT
 ---
 
@@ -178,7 +178,7 @@ may weaken evaluator, privacy or authority checks.
 [policy_lab.py](policy_lab.py) to compare a *frozen* recorded-order
 incumbent to one versioned declarative exploration-policy candidate,
 using only public/synthetic, host-cleared v1 trace exports. The
-[26 adversarial local test cases](test_policy_lab.py) ship with this
+[28 adversarial local test cases](test_policy_lab.py) ship with this
 package. This is an **opt-in standalone Python 3.9+ read-only
 method**, not a Skillz service, a mandatory skill runtime, or an
 automatic self-improvement process.
@@ -218,7 +218,12 @@ The deterministic lab executes the bundled read-only
 [replay.py](replay.py), never tested code. It rejects candidates
 that skip/fail mandatory protection, lose recorded preservation
 passes, exceed/avoid required checks, or rely on unknown branches.
-An impressive development replay with weak heldouts results in
+Compare successful observation counts separately for each required protected
+action class, in addition to total successful observations. An unrelated
+inspection PASS cannot compensate for a lost preservation-check PASS. The
+reported counts cannot identify or authenticate individual verifier tests;
+the host must separately establish equivalent protected obligations before a
+live pilot. An impressive development replay with weak heldouts results in
 `HOLD_INCUMBENT`; a clean positive result can return only
 `PROPOSE_BOUNDED_LIVE_PILOT`, **not** activation or verified
 improvement. All records are self-reported historic structure
@@ -257,7 +262,7 @@ preservation outcomes, and stop when the evidence meets the frozen criterion.
 When privacy, host storage or execution proof is unavailable, return an
 explicit HOLD/NOT_RUN rather than create an untrusted persistent profile.
 
-### Standalone optional-file input boundary (v0.3.2)
+### Standalone optional-file input boundary (v0.9.0)
 
 For capture, replay and lab input files, reject the supplied **file and any symlinked path ancestor before
 stat/open/read**, rather than assuming a user-specified filename resolves

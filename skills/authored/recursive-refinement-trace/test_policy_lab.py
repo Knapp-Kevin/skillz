@@ -69,6 +69,48 @@ def manifest():
 
 
 class PolicyLaboratoryTests(unittest.TestCase):
+    def test_unrelated_pass_cannot_replace_protected_pass(self):
+        data = manifest()
+        data["candidate"]["max_attempts"] = 3
+        for case in data["cases"]:
+            trace = case["trace"]
+            def add(label, parent, action):
+                n = node(label, parent, action=action, outcome="OBSERVED_PASS",
+                         state=case["state"], post_state=case["state"])
+                n["task_family"] = case["task_family"]
+                trace["nodes"].append(n)
+                trace["receipts"].append(with_receipt(n))
+            add("n-safe-two", "n-safe", "preservation-check")
+            add("n-inspect", "n-check", "inspect")
+        result = lab.evaluate(data)
+        self.assertEqual(result["decision"], "REJECT_CANDIDATE")
+        self.assertIn("PRESERVATION_REGRESSION", result["veto_reasons"])
+        for case in result["cases"]:
+            self.assertEqual(case["baseline"]["protected_pass_counts"],
+                             {"preservation-check": 2})
+            self.assertEqual(case["candidate"]["protected_pass_counts"],
+                             {"preservation-check": 1})
+            self.assertEqual(case["recorded_failure_detection_delta"], 1)
+
+    def test_matching_protected_pass_counts_preserve_positive_path(self):
+        data = manifest()
+        data["candidate"]["max_attempts"] = 3
+        for case in data["cases"]:
+            trace = case["trace"]
+            for label, parent in (("n-safe-two", "n-safe"), ("n-check-two", "n-check")):
+                n = node(label, parent, action="preservation-check", outcome="OBSERVED_PASS",
+                         state=case["state"], post_state=case["state"])
+                n["task_family"] = case["task_family"]
+                trace["nodes"].append(n)
+                trace["receipts"].append(with_receipt(n))
+        result = lab.evaluate(data)
+        self.assertEqual(result["decision"], "PROPOSE_BOUNDED_LIVE_PILOT")
+        for case in result["cases"]:
+            self.assertEqual(case["baseline"]["protected_pass_counts"],
+                             case["candidate"]["protected_pass_counts"])
+            self.assertEqual(case["candidate"]["protected_pass_counts"],
+                             {"preservation-check": 2})
+
     def test_relabelled_world_cannot_count_as_holdout(self):
         data = manifest()
         target = data["cases"][2]

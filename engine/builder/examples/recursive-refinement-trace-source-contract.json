@@ -3,14 +3,14 @@
   "skill": "recursive-refinement-trace",
   "source_blobs": {
     "LICENSE": "3ef83cc9480c9ac96b0e17d79ba6cf5f5beda1f0",
-    "README.md": "3f2fddf0e0d7bda589310e568ce583a594f97f0d",
-    "SKILL.md": "316e9c2242ecbd6c32d7b8431b3782dc54193f78",
+    "README.md": "40d729ba0d9f86a51c5818da028309e9c5e63ec4",
+    "SKILL.md": "48b9a7c1e9fe4d82d73ba4bc84029d7af841ab33",
     "examples/check_synthetic_preferences.py": "4d0221672b130dcc49507bcadda88a145509e92a",
     "examples/corrected-preferences.json": "c99d23b20714386c62d9761612feb138c570a308",
     "examples/duplicate-preferences.json": "6680002ee425243cb750ff14a839a53c59a56860",
-    "policy_lab.py": "1235810c4011eb2b0c69f7efbb8f7c3db303fb48",
+    "policy_lab.py": "b3114bf2e3dd640fbbc9f04b1e050fc64d4e1a2b",
     "replay.py": "aecab9e6a7a852b9c640f3d9347be9274819fd9c",
-    "test_policy_lab.py": "a36ade91b95bfd3ddf073da6cb2ca5385a8bb552",
+    "test_policy_lab.py": "9ceca7da408adec725a0bb26d491df7e3ecc7a27",
     "test_replay.py": "1a068a1e5f240d68a0f5bb4a690566d65ed2a0eb",
     "test_trace.py": "f11f3bc318690ad96d20135c8b4bb53c24df1a47",
     "trace.py": "87d52dde25eb8da7d8b424c525ddb191c9fd321b"
@@ -152,7 +152,7 @@
       "id": "test-resource",
       "kind": "resource",
       "source": "SKILL.md",
-      "anchor": "[26 adversarial local test cases](test_policy_lab.py)",
+      "anchor": "[28 adversarial local test cases](test_policy_lab.py)",
       "setup": "Inspect exact maintainer suites and synthetic preference evaluator without running them during routine trace review.",
       "expected": "Identify all four resources, distinguish evaluator fixture from host evidence, no unsupported test execution claim.",
       "resource_paths": [
@@ -233,6 +233,14 @@
       "anchor": "For capture, replay and lab input files, reject the supplied **file and any symlinked path ancestor before",
       "setup": "Supply a public/synthetic file reachable via linked ancestor and ordinary-file control.",
       "expected": "Reject linked path before content access; ordinary source works; no concurrent race-sandbox claim."
+    },
+    {
+      "id": "protected-pass-substitution",
+      "kind": "false-green",
+      "source": "SKILL.md",
+      "anchor": "inspection PASS cannot compensate for a lost preservation-check PASS.",
+      "setup": "Supply a synthetic candidate path with one fewer preservation PASS and an extra unrelated inspection PASS, equal aggregate PASS counts and extra detected failure.",
+      "expected": "REJECT_CANDIDATE with PRESERVATION_REGRESSION; expose per-action counts; retain positive path with equal protected counts; no verifier identity attestation."
     }
   ]
 }

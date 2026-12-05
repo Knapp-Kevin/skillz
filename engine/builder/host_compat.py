@@ -227,7 +227,7 @@ CLAUDE_DISCOVERY = {
         "Plan dependency-safe PR backlog recovery using exact-head evidence, conflicts, stale checks, review holds, stacks and postmerge proof. A snapshot grants no merge authority.",
     ),
     "recursive-refinement-trace": (
-        "316e9c2242ecbd6c32d7b8431b3782dc54193f78",
+        "48b9a7c1e9fe4d82d73ba4bc84029d7af841ab33",
         "Record and verify authorized public or synthetic skill-refinement attempts in a bounded tamper-evident tree; compare observed branches. No autonomous learning or private history capture.",
     ),
     "reference-integrity-auditor": (

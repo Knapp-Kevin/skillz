@@ -1,7 +1,7 @@
 schema_version: 1
 skill_name: recursive-refinement-trace
 display_name: Recursive Refinement Trace
-skill_version: "0.3.2"
+skill_version: "0.9.0"
 source_id: local-skills
 source_repository: https://github.com/Knapp-Kevin/skillz
 source_path: skills/authored/recursive-refinement-trace/SKILL.md
@@ -24,8 +24,8 @@ dependencies: >-
   No Skillz monorepo, sibling skill, network, automatic CI or second agent
   required. POSIX secure host-owned mode-0700 storage is required for capture
   and replay input; read-only reasoning remains available without running code.
-content_blob_sha: 316e9c2242ecbd6c32d7b8431b3782dc54193f78
-complete_package_tree_sha: 0b5ae69385e20bf5c1a2f9b1e2a49a788a994e87
+content_blob_sha: 48b9a7c1e9fe4d82d73ba4bc84029d7af841ab33
+complete_package_tree_sha: d0d4b26e9c792b4a2ad966972e346ecf789b820a
 authored_index_path: registry/authored-skills-index.json
 import_eligibility: review-required
 rationale: >-

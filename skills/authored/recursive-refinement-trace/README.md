@@ -120,7 +120,7 @@ log, or evaluator mismatch results in `BLOCKED`, not invented evidence.
 
 This package includes a **read-only host-invoked**
 [policy_lab.py](policy_lab.py) and a
-[26-case synthetic adversarial suite](test_policy_lab.py).
+[28-case synthetic adversarial suite](test_policy_lab.py).
 Unlike Phase-2 replay, it proposes a comparison decision against
 a deliberately frozen `recorded-order` incumbent. It never
 executes an agent, evaluates code under test, changes a skill,
@@ -157,7 +157,10 @@ that an experiment was held out is not independent proof of
 blindness. Different snapshot hashes do not prove actual independent trials. Policy data cannot introduce executable commands,
 arbitrary branch-creation, evaluator overrides, approval
 decisions or private preferences. Protected checks must have
-observed PASS. Candidate proposals that skip/fail them are
+observed PASS. Each protected action class must retain at least the
+incumbent's successful observation count; unrelated inspection PASS cannot
+substitute for protection. These counts cannot authenticate individual
+verifier identity or obligation equivalence. Candidate proposals that skip/fail them are
 rejected even when cheaper; overfit, indistinguishable or
 unreliable replay retains the incumbent.
 
@@ -168,7 +171,7 @@ python -m unittest test_policy_lab -v
 
 Output is JSON with exact manifest/policy hashes, frozen
 evaluator/context, per-case visited nodes, test-call counts,
-recorded elapsed time, differences in recorded failure detection
+recorded elapsed time, per-protected-action PASS counts, differences in recorded failure detection
 and a `PROPOSE_BOUNDED_LIVE_PILOT`,
 `HOLD_INCUMBENT` or `REJECT_CANDIDATE` decision.
 **No result is automatic promotion** or proof of live model
@@ -248,3 +251,7 @@ model-host behavior or adversarial concurrent filesystem protection.
 ## v0.3.2 targeted boundary acceptance
 
 Synthetic cases: deeply nested event/manifest returns BLOCKED on supported runtimes; authorized clear still removes a corrupt log. Oversized post-stat manifest read blocks without a policy decision. Linked source/state/evidence ancestor blocks before content access. A different task family cannot append or verify even after digest recomputation. A relabelled starting world cannot qualify as heldout evidence; distinct cleared starting snapshots retain the existing positive path. These are designed cases until executed against exact source.
+
+## v0.9.0 preservation scoring acceptance
+
+A synthetic incumbent records two preservation passes. The proposed path records one preservation pass, one inspection pass and an adversarial failure. Reject with PRESERVATION_REGRESSION even though aggregate PASS counts match. If both paths retain two preservation passes and the candidate detects an extra failure at matched budget, the existing bounded-pilot proposal remains available. Individual verifier equivalence and actual execution are not established by action-class counts. These cases are designed until exact execution.

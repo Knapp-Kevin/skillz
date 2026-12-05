@@ -1,20 +1,20 @@
 schema_version: 1
 skill_name: recursive-refinement-trace
-skill_version: "0.3.2"
+skill_version: "0.9.0"
 source_id: local-skills
 license_spdx: MIT
 license_evidence_path: skills/authored/recursive-refinement-trace/LICENSE
 copyright_holder: Kevin Knapp
 local_path: skills/authored/recursive-refinement-trace/SKILL.md
 fingerprint_algorithm: git-blob-sha1
-content_blob_sha: 316e9c2242ecbd6c32d7b8431b3782dc54193f78
-complete_package_tree_sha: 0b5ae69385e20bf5c1a2f9b1e2a49a788a994e87
+content_blob_sha: 48b9a7c1e9fe4d82d73ba4bc84029d7af841ab33
+complete_package_tree_sha: d0d4b26e9c792b4a2ad966972e346ecf789b820a
 characterized_at: "2026-11-22"
 reviewed_at: "2026-11-22"
 verification_status: needs-re-review
-verification_basis: v032-boundary-remediation-pending-exact-head-tests
+verification_basis: v090-preservation-remediation-pending-exact-head-tests
 validation_status: not-run
-validation_note: "v0.3.2 author remediation #1136: five reproduced boundary defects addressed by bounded parser/read, lexical input checks, frozen family and distinct initial world pairs. 115 defined test methods, 24 designed source cases. Exact successor qualification pending; no native behavior or actual independent holdout claims."
+validation_note: "v0.9.0 mature candidate #1136: five prior boundary repairs qualified, sixth reproduced preservation substitution corrected using per-protected-action PASS counts. 117 defined methods, 25 designed source cases. Exact successor qualification and independent review pending; native behavior NOT_RUN."
   Exact-source v0.3.1 hosted PR #862 run #45072270335 completed
   successfully against 9a9efb66397dd8f8cc9d5bee5af691d636497675:
   106/106 replay, trace and Phase-3 policy lab Python methods PASS.
