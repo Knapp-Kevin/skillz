@@ -79,3 +79,8 @@ content read** and must produce no purported result. The bundled
 Python source tests include both variants, but a source-file receipt
 must not be passed off as independently authenticated authorization,
 model-host behavior or adversarial concurrent filesystem protection.
+
+## Decision evidence revision regression scenarios (#738)
+
+- A pending approval brief recommends migration conditional on no new regulatory constraint. An authorized newer notice invalidates the condition. Preserve the superseded advice and source/time, recheck feasibility and return a corrected one-page brief or DEFER with exact verification gaps. No approval or decision-log write.
+- A near-tie comparison has frozen owner-approved weights and high switching costs. New comparable evidence changes one cell; preserve still-valid unaffected cells, trace old/new source and score, recompute dependent totals and sensitivity, and state the incumbent-switch threshold. If the source invalidates shared normalization, revisit every dependent cell; if incomparable, mark UNKNOWN. No automatic migration.

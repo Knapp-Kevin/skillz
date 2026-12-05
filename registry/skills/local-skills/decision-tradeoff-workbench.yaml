@@ -19,8 +19,8 @@ portability: high
 review_status: needs-re-review
 dependency_status: self-contained-python-stdlib-optional
 dependencies: "Six-file standalone package; optional Python 3.9+ stdlib scorer, safe manual comparison fallback"
-content_blob_sha: 409f03db70691591bdd7cf6bbd543343bb59b8a0
-complete_package_tree_sha: 40ae4ae5cbf3ec9be4c77c2ad0169ec72b8c758a
+content_blob_sha: a42aeb8c1056c15ea99e472274ef78a19b3945b3
+complete_package_tree_sha: 143ec0c37a9edeae17406581787856737a08cc95
 historical_comparators: "skills/brief-writer/SKILL.md; skills/compare/SKILL.md"
 historical_origin_status: "Historical author marker/account ownership known, underlying authorship and rights not proven"
 rights_resolution: "Only new independently drafted content MIT; legacy files unchanged"
@@ -38,3 +38,5 @@ rationale: >-
 # 2026-11-22: exact current source and 207/207 combined suite receipt
 # https://github.com/Knapp-Kevin/skillz/actions/runs/45072270335
 # Behavior in a consuming model host and real-user outcomes NOT_RUN.
+
+current_change_note: "Issue #738 evidence revision and incremental comparison; exact-head qualification pending, native behavior NOT_RUN, version unchanged."

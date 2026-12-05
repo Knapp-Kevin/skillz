@@ -107,6 +107,30 @@ instruction or permission to act.
    data transfer. Those actions require separate scoped permission
    and actual execution/verification receipts.
 
+## Revision after material evidence changes
+
+Before presenting or reusing advice, compare newly authorized evidence
+with the prior decision conditions, source dates and hard gates. When a
+decisive condition is contradicted or expires, mark the prior advice
+SUPERSEDED, retain its source/time and rationale, and identify the
+specific changed condition. Reassess feasibility and recommendation;
+if unresolved, defer rather than reuse the old advice. For a pending
+brief, issue a corrected one-page decision artifact with current gaps
+and the approval status; a prior approval is not authority for a changed
+decision. Do not modify the decision log without separate authorization.
+
+For an existing comparison with unchanged approved criteria, identify
+the affected option/criterion cells and record old and new observations,
+sources, dates, and comparability. Recompute only affected cell ratings
+and contributions, then recompute dependent totals, coverage, hard-gate
+status, sensitivity and recommendation. Preserve still-valid unaffected
+cells and approved weights; an expired or incomparable observation
+becomes UNKNOWN, not an unchanged score. If a changed measurement
+invalidates a shared normalization basis, all dependent cells are
+affected. Reassess switching costs, the strongest opposing case and
+the observation needed to justify switching from the incumbent.
+No automatic migration, purchase or approval follows.
+
 ## Optional executable score verification
 
 For compare-mode decisions with user-supplied bounded ratings, the
