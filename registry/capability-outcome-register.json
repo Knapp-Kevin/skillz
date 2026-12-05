@@ -124,10 +124,16 @@
         "Validate conventional branch names separately from checkout or remote pull",
         "Draft change-intent commit messages without inventing rationale or executing commits"
       ],
-      "governed_review_links": [],
+      "governed_review_links": [
+        "local-skills/repository-readme-architect"
+      ],
       "qualified_essential_outcome_count": null,
       "qualification_status": "not-established-from-navigation-links",
-      "next_action": "Define essential inputs, outputs and acceptance criteria; compare exact complete packages before claiming coverage."
+      "next_action": "Define essential inputs, outputs and acceptance criteria; compare exact complete packages before claiming coverage.",
+      "historical_source_mapping_current_identity_links": [
+        "local-skills/repository-readme-architect"
+      ],
+      "historical_source_mapping_scope": "Current identity membership; source-version review and capability mapping are historical. No current grade or essential-outcome qualification transfers. Inspect current exact companion and package."
     },
     {
       "path": "software-engineering/maintenance",
@@ -161,7 +167,11 @@
       "governed_review_links": [
         "addyosmani-agent-skills/code-review-and-quality",
         "mattpocock-skills/code-review",
-        "local-skills/reference-integrity-auditor"
+        "local-skills/reference-integrity-auditor",
+        "local-skills/source-debt-triage",
+        "local-skills/agent-workspace-footprint-assessor",
+        "local-skills/repository-delivery-assessor",
+        "local-skills/ci-guard"
       ],
       "qualified_essential_outcome_count": null,
       "qualification_status": "not-established-from-navigation-links",
@@ -173,7 +183,14 @@
         "local-skills/repo-doctor",
         "local-skills/repo-pulse",
         "local-skills/todo-harvester"
-      ]
+      ],
+      "historical_source_mapping_current_identity_links": [
+        "local-skills/source-debt-triage",
+        "local-skills/agent-workspace-footprint-assessor",
+        "local-skills/repository-delivery-assessor",
+        "local-skills/ci-guard"
+      ],
+      "historical_source_mapping_scope": "Current identity membership; source-version review and capability mapping are historical. No current grade or essential-outcome qualification transfers. Inspect current exact companion and package."
     },
     {
       "path": "testing/unit-integration",
@@ -207,7 +224,8 @@
       ],
       "qualified_essential_outcome_count": null,
       "qualification_status": "not-established-from-navigation-links",
-      "next_action": "Define essential inputs, outputs and acceptance criteria; compare exact complete packages before claiming coverage."
+      "next_action": "Define essential inputs, outputs and acceptance criteria; compare exact complete packages before claiming coverage.",
+      "governed_route_evidence_scope": "Rejected unchanged references only; usable alternative not established. Continue source-neutral discovery."
     },
     {
       "path": "testing/performance",
@@ -221,7 +239,8 @@
       ],
       "qualified_essential_outcome_count": null,
       "qualification_status": "not-established-from-navigation-links",
-      "next_action": "Define essential inputs, outputs and acceptance criteria; compare exact complete packages before claiming coverage."
+      "next_action": "Define essential inputs, outputs and acceptance criteria; compare exact complete packages before claiming coverage.",
+      "governed_route_evidence_scope": "Rejected unchanged references only; usable alternative not established. Continue source-neutral discovery."
     },
     {
       "path": "testing/accessibility",
@@ -299,7 +318,8 @@
       ],
       "qualified_essential_outcome_count": null,
       "qualification_status": "not-established-from-navigation-links",
-      "next_action": "Define essential inputs, outputs and acceptance criteria; compare exact complete packages before claiming coverage."
+      "next_action": "Define essential inputs, outputs and acceptance criteria; compare exact complete packages before claiming coverage.",
+      "governed_route_evidence_scope": "Rejected unchanged references only; usable alternative not established. Continue source-neutral discovery."
     },
     {
       "path": "agent-mcp-development/mcp-clients-servers",
@@ -308,13 +328,19 @@
       "existing_capability_statements": [
         "Track MCP ecosystem changes; client/server implementation requires a separate fit check"
       ],
-      "governed_review_links": [],
+      "governed_review_links": [
+        "local-skills/connector-capability-risk-review"
+      ],
       "qualified_essential_outcome_count": null,
       "qualification_status": "not-established-from-navigation-links",
       "next_action": "Define essential inputs, outputs and acceptance criteria; compare exact complete packages before claiming coverage.",
       "historical_governed_review_links": [
         "local-skills/mcp-pulse"
-      ]
+      ],
+      "historical_source_mapping_current_identity_links": [
+        "local-skills/connector-capability-risk-review"
+      ],
+      "historical_source_mapping_scope": "Current identity membership; source-version review and capability mapping are historical. No current grade or essential-outcome qualification transfers. Inspect current exact companion and package."
     },
     {
       "path": "agent-mcp-development/orchestration",
@@ -333,14 +359,20 @@
       "existing_capability_statements": [
         "Inspect MCP integrations and agent access permissions before connection"
       ],
-      "governed_review_links": [],
+      "governed_review_links": [
+        "local-skills/privilege-exposure-mapper"
+      ],
       "qualified_essential_outcome_count": null,
       "qualification_status": "not-established-from-navigation-links",
       "next_action": "Define essential inputs, outputs and acceptance criteria; compare exact complete packages before claiming coverage.",
       "historical_governed_review_links": [
         "local-skills/mcp-vetting",
         "local-skills/permissions-review"
-      ]
+      ],
+      "historical_source_mapping_current_identity_links": [
+        "local-skills/privilege-exposure-mapper"
+      ],
+      "historical_source_mapping_scope": "Current identity membership; source-version review and capability mapping are historical. No current grade or essential-outcome qualification transfers. Inspect current exact companion and package."
     },
     {
       "path": "agent-mcp-development/evaluation",
@@ -352,14 +384,21 @@
         "Compare prompt-injection, bias and privacy risks in a supplied prompt"
       ],
       "governed_review_links": [
-        "google-agents-cli/google-agents-cli-eval"
+        "google-agents-cli/google-agents-cli-eval",
+        "local-skills/agent-failure-boundary-analysis",
+        "local-skills/skill-trial-evidence-auditor"
       ],
       "qualified_essential_outcome_count": null,
       "qualification_status": "not-established-from-navigation-links",
       "next_action": "Define essential inputs, outputs and acceptance criteria; compare exact complete packages before claiming coverage.",
       "historical_governed_review_links": [
         "local-skills/agent-postmortem"
-      ]
+      ],
+      "historical_source_mapping_current_identity_links": [
+        "local-skills/agent-failure-boundary-analysis",
+        "local-skills/skill-trial-evidence-auditor"
+      ],
+      "historical_source_mapping_scope": "Current identity membership; source-version review and capability mapping are historical. No current grade or essential-outcome qualification transfers. Inspect current exact companion and package."
     },
     {
       "path": "agent-mcp-development/agent-observability",
@@ -368,23 +407,37 @@
       "existing_capability_statements": [
         "Verify claimed automation status against durable run evidence"
       ],
-      "governed_review_links": [],
+      "governed_review_links": [
+        "local-skills/agent-workspace-footprint-assessor",
+        "local-skills/scheduled-work-proof-auditor"
+      ],
       "qualified_essential_outcome_count": null,
       "qualification_status": "not-established-from-navigation-links",
       "next_action": "Define essential inputs, outputs and acceptance criteria; compare exact complete packages before claiming coverage.",
       "historical_governed_review_links": [
         "local-skills/automation-receipts"
-      ]
+      ],
+      "historical_source_mapping_current_identity_links": [
+        "local-skills/agent-workspace-footprint-assessor",
+        "local-skills/scheduled-work-proof-auditor"
+      ],
+      "historical_source_mapping_scope": "Current identity membership; source-version review and capability mapping are historical. No current grade or essential-outcome qualification transfers. Inspect current exact companion and package."
     },
     {
       "path": "agent-mcp-development/multi-agent-collaboration",
       "outcome_definition_status": "needs-workflow-decomposition",
       "essential_outcomes": [],
       "existing_capability_statements": [],
-      "governed_review_links": [],
+      "governed_review_links": [
+        "local-skills/context-continuation-contract"
+      ],
       "qualified_essential_outcome_count": null,
       "qualification_status": "not-established-from-navigation-links",
-      "next_action": "Define essential inputs, outputs and acceptance criteria; compare exact complete packages before claiming coverage."
+      "next_action": "Define essential inputs, outputs and acceptance criteria; compare exact complete packages before claiming coverage.",
+      "historical_source_mapping_current_identity_links": [
+        "local-skills/context-continuation-contract"
+      ],
+      "historical_source_mapping_scope": "Current identity membership; source-version review and capability mapping are historical. No current grade or essential-outcome qualification transfers. Inspect current exact companion and package."
     },
     {
       "path": "cloud-devops/cloud-architecture",
@@ -398,7 +451,8 @@
       ],
       "qualified_essential_outcome_count": null,
       "qualification_status": "not-established-from-navigation-links",
-      "next_action": "Define essential inputs, outputs and acceptance criteria; compare exact complete packages before claiming coverage."
+      "next_action": "Define essential inputs, outputs and acceptance criteria; compare exact complete packages before claiming coverage.",
+      "governed_route_evidence_scope": "Rejected unchanged references only; usable alternative not established. Continue source-neutral discovery."
     },
     {
       "path": "cloud-devops/infrastructure-as-code",
@@ -412,17 +466,26 @@
       ],
       "qualified_essential_outcome_count": null,
       "qualification_status": "not-established-from-navigation-links",
-      "next_action": "Define essential inputs, outputs and acceptance criteria; compare exact complete packages before claiming coverage."
+      "next_action": "Define essential inputs, outputs and acceptance criteria; compare exact complete packages before claiming coverage.",
+      "governed_route_evidence_scope": "Rejected unchanged references only; usable alternative not established. Continue source-neutral discovery."
     },
     {
       "path": "cloud-devops/ci-cd",
       "outcome_definition_status": "needs-workflow-decomposition",
       "essential_outcomes": [],
       "existing_capability_statements": [],
-      "governed_review_links": [],
+      "governed_review_links": [
+        "local-skills/repository-delivery-assessor",
+        "local-skills/ci-guard"
+      ],
       "qualified_essential_outcome_count": null,
       "qualification_status": "not-established-from-navigation-links",
-      "next_action": "Define essential inputs, outputs and acceptance criteria; compare exact complete packages before claiming coverage."
+      "next_action": "Define essential inputs, outputs and acceptance criteria; compare exact complete packages before claiming coverage.",
+      "historical_source_mapping_current_identity_links": [
+        "local-skills/repository-delivery-assessor",
+        "local-skills/ci-guard"
+      ],
+      "historical_source_mapping_scope": "Current identity membership; source-version review and capability mapping are historical. No current grade or essential-outcome qualification transfers. Inspect current exact companion and package."
     },
     {
       "path": "cloud-devops/containers",
@@ -495,13 +558,19 @@
       "existing_capability_statements": [
         "Review permissions and least-privilege exposure without accessing secret values"
       ],
-      "governed_review_links": [],
+      "governed_review_links": [
+        "local-skills/privilege-exposure-mapper"
+      ],
       "qualified_essential_outcome_count": null,
       "qualification_status": "not-established-from-navigation-links",
       "next_action": "Define essential inputs, outputs and acceptance criteria; compare exact complete packages before claiming coverage.",
       "historical_governed_review_links": [
         "local-skills/permissions-review"
-      ]
+      ],
+      "historical_source_mapping_current_identity_links": [
+        "local-skills/privilege-exposure-mapper"
+      ],
+      "historical_source_mapping_scope": "Current identity membership; source-version review and capability mapping are historical. No current grade or essential-outcome qualification transfers. Inspect current exact companion and package."
     },
     {
       "path": "security/threat-modeling",
@@ -535,23 +604,35 @@
       "existing_capability_statements": [
         "Review MCP tool provenance, data flows, dependencies, and trust boundaries"
       ],
-      "governed_review_links": [],
+      "governed_review_links": [
+        "local-skills/connector-capability-risk-review"
+      ],
       "qualified_essential_outcome_count": null,
       "qualification_status": "not-established-from-navigation-links",
       "next_action": "Define essential inputs, outputs and acceptance criteria; compare exact complete packages before claiming coverage.",
       "historical_governed_review_links": [
         "local-skills/mcp-vetting"
-      ]
+      ],
+      "historical_source_mapping_current_identity_links": [
+        "local-skills/connector-capability-risk-review"
+      ],
+      "historical_source_mapping_scope": "Current identity membership; source-version review and capability mapping are historical. No current grade or essential-outcome qualification transfers. Inspect current exact companion and package."
     },
     {
       "path": "security/incident-response",
       "outcome_definition_status": "needs-workflow-decomposition",
       "essential_outcomes": [],
       "existing_capability_statements": [],
-      "governed_review_links": [],
+      "governed_review_links": [
+        "local-skills/agent-failure-boundary-analysis"
+      ],
       "qualified_essential_outcome_count": null,
       "qualification_status": "not-established-from-navigation-links",
-      "next_action": "Define essential inputs, outputs and acceptance criteria; compare exact complete packages before claiming coverage."
+      "next_action": "Define essential inputs, outputs and acceptance criteria; compare exact complete packages before claiming coverage.",
+      "historical_source_mapping_current_identity_links": [
+        "local-skills/agent-failure-boundary-analysis"
+      ],
+      "historical_source_mapping_scope": "Current identity membership; source-version review and capability mapping are historical. No current grade or essential-outcome qualification transfers. Inspect current exact companion and package."
     },
     {
       "path": "security/privacy-engineering",
@@ -565,7 +646,8 @@
       ],
       "qualified_essential_outcome_count": null,
       "qualification_status": "not-established-from-navigation-links",
-      "next_action": "Define essential inputs, outputs and acceptance criteria; compare exact complete packages before claiming coverage."
+      "next_action": "Define essential inputs, outputs and acceptance criteria; compare exact complete packages before claiming coverage.",
+      "governed_route_evidence_scope": "Rejected unchanged references only; usable alternative not established. Continue source-neutral discovery."
     },
     {
       "path": "research/literature-review",
@@ -576,14 +658,19 @@
         "Survey published HCI and UX prior art; rejected unchanged for missing private-context disclosure gate on external queries"
       ],
       "governed_review_links": [
-        "bm629-agent-skills/user-research-prior-art-survey"
+        "bm629-agent-skills/user-research-prior-art-survey",
+        "local-skills/research-methods-appraiser"
       ],
       "qualified_essential_outcome_count": null,
       "qualification_status": "not-established-from-navigation-links",
       "next_action": "Define essential inputs, outputs and acceptance criteria; compare exact complete packages before claiming coverage.",
       "historical_governed_review_links": [
         "local-skills/paper-digest"
-      ]
+      ],
+      "historical_source_mapping_current_identity_links": [
+        "local-skills/research-methods-appraiser"
+      ],
+      "historical_source_mapping_scope": "Current identity membership; source-version review and capability mapping are historical. No current grade or essential-outcome qualification transfers. Inspect current exact companion and package."
     },
     {
       "path": "research/source-discovery",
@@ -594,7 +681,9 @@
         "Study bounded cloud data catalog search but do not execute unapproved downloaded dependencies"
       ],
       "governed_review_links": [
-        "cline-skills/knowledge-catalog-discovery"
+        "cline-skills/knowledge-catalog-discovery",
+        "local-skills/technology-change-intelligence",
+        "local-skills/research-question-dossier"
       ],
       "qualified_essential_outcome_count": null,
       "qualification_status": "not-established-from-navigation-links",
@@ -618,7 +707,12 @@
         "local-skills/perplexity-pulse",
         "local-skills/qwen-pulse",
         "local-skills/xai-pulse"
-      ]
+      ],
+      "historical_source_mapping_current_identity_links": [
+        "local-skills/technology-change-intelligence",
+        "local-skills/research-question-dossier"
+      ],
+      "historical_source_mapping_scope": "Current identity membership; source-version review and capability mapping are historical. No current grade or essential-outcome qualification transfers. Inspect current exact companion and package."
     },
     {
       "path": "research/synthesis",
@@ -631,7 +725,9 @@
       ],
       "governed_review_links": [
         "bm629-agent-skills/reviewing-user-research-prior-art-survey",
-        "anthropic-knowledge-work-plugins/knowledge-synthesis"
+        "anthropic-knowledge-work-plugins/knowledge-synthesis",
+        "local-skills/technology-change-intelligence",
+        "local-skills/research-question-dossier"
       ],
       "qualified_essential_outcome_count": null,
       "qualification_status": "not-established-from-navigation-links",
@@ -639,7 +735,12 @@
       "historical_governed_review_links": [
         "local-skills/compare",
         "local-skills/deep-dive"
-      ]
+      ],
+      "historical_source_mapping_current_identity_links": [
+        "local-skills/technology-change-intelligence",
+        "local-skills/research-question-dossier"
+      ],
+      "historical_source_mapping_scope": "Current identity membership; source-version review and capability mapping are historical. No current grade or essential-outcome qualification transfers. Inspect current exact companion and package."
     },
     {
       "path": "research/systematic-review",
@@ -659,14 +760,19 @@
         "Decompose claims and verify each subclaim against primary dated sources"
       ],
       "governed_review_links": [
-        "archieindian-superpowers/fact-check-before-trust"
+        "archieindian-superpowers/fact-check-before-trust",
+        "local-skills/claim-evidence-adjudicator"
       ],
       "qualified_essential_outcome_count": null,
       "qualification_status": "not-established-from-navigation-links",
       "next_action": "Define essential inputs, outputs and acceptance criteria; compare exact complete packages before claiming coverage.",
       "historical_governed_review_links": [
         "local-skills/fact-check"
-      ]
+      ],
+      "historical_source_mapping_current_identity_links": [
+        "local-skills/claim-evidence-adjudicator"
+      ],
+      "historical_source_mapping_scope": "Current identity membership; source-version review and capability mapping are historical. No current grade or essential-outcome qualification transfers. Inspect current exact companion and package."
     },
     {
       "path": "research/field-methods",
@@ -683,10 +789,18 @@
       "outcome_definition_status": "needs-workflow-decomposition",
       "essential_outcomes": [],
       "existing_capability_statements": [],
-      "governed_review_links": [],
+      "governed_review_links": [
+        "local-skills/research-methods-appraiser",
+        "local-skills/skill-trial-evidence-auditor"
+      ],
       "qualified_essential_outcome_count": null,
       "qualification_status": "not-established-from-navigation-links",
-      "next_action": "Define essential inputs, outputs and acceptance criteria; compare exact complete packages before claiming coverage."
+      "next_action": "Define essential inputs, outputs and acceptance criteria; compare exact complete packages before claiming coverage.",
+      "historical_source_mapping_current_identity_links": [
+        "local-skills/research-methods-appraiser",
+        "local-skills/skill-trial-evidence-auditor"
+      ],
+      "historical_source_mapping_scope": "Current identity membership; source-version review and capability mapping are historical. No current grade or essential-outcome qualification transfers. Inspect current exact companion and package."
     },
     {
       "path": "planning/strategic-planning",
@@ -711,7 +825,8 @@
       ],
       "qualified_essential_outcome_count": null,
       "qualification_status": "not-established-from-navigation-links",
-      "next_action": "Define essential inputs, outputs and acceptance criteria; compare exact complete packages before claiming coverage."
+      "next_action": "Define essential inputs, outputs and acceptance criteria; compare exact complete packages before claiming coverage.",
+      "governed_route_evidence_scope": "Rejected unchanged references only; usable alternative not established. Continue source-neutral discovery."
     },
     {
       "path": "planning/resource-allocation",
@@ -745,7 +860,10 @@
         "Compare options, frame decisions, and record outcomes with explicit authority",
         "Time-box a technical uncertainty with evidence and a decision receipt"
       ],
-      "governed_review_links": [],
+      "governed_review_links": [
+        "local-skills/decision-record-steward",
+        "local-skills/decision-tradeoff-workbench"
+      ],
       "qualified_essential_outcome_count": null,
       "qualification_status": "not-established-from-navigation-links",
       "next_action": "Define essential inputs, outputs and acceptance criteria; compare exact complete packages before claiming coverage.",
@@ -753,7 +871,12 @@
         "local-skills/brief-writer",
         "local-skills/compare",
         "local-skills/decision-log"
-      ]
+      ],
+      "historical_source_mapping_current_identity_links": [
+        "local-skills/decision-record-steward",
+        "local-skills/decision-tradeoff-workbench"
+      ],
+      "historical_source_mapping_scope": "Current identity membership; source-version review and capability mapping are historical. No current grade or essential-outcome qualification transfers. Inspect current exact companion and package."
     },
     {
       "path": "planning/risk-planning",
@@ -797,11 +920,18 @@
         "social media content planning"
       ],
       "governed_review_links": [
-        "corey-haines-marketing-skills/social"
+        "corey-haines-marketing-skills/social",
+        "local-skills/repository-readme-architect",
+        "local-skills/evidence-narrative-composer"
       ],
       "qualified_essential_outcome_count": null,
       "qualification_status": "not-established-from-navigation-links",
-      "next_action": "Define essential inputs, outputs and acceptance criteria; compare exact complete packages before claiming coverage."
+      "next_action": "Define essential inputs, outputs and acceptance criteria; compare exact complete packages before claiming coverage.",
+      "historical_source_mapping_current_identity_links": [
+        "local-skills/repository-readme-architect",
+        "local-skills/evidence-narrative-composer"
+      ],
+      "historical_source_mapping_scope": "Current identity membership; source-version review and capability mapping are historical. No current grade or essential-outcome qualification transfers. Inspect current exact companion and package."
     },
     {
       "path": "marketing/seo",
@@ -813,11 +943,16 @@
       ],
       "governed_review_links": [
         "corey-haines-marketing-skills/seo-audit",
-        "corey-haines-marketing-skills/schema"
+        "corey-haines-marketing-skills/schema",
+        "local-skills/business-presence-observatory"
       ],
       "qualified_essential_outcome_count": null,
       "qualification_status": "not-established-from-navigation-links",
-      "next_action": "Define essential inputs, outputs and acceptance criteria; compare exact complete packages before claiming coverage."
+      "next_action": "Define essential inputs, outputs and acceptance criteria; compare exact complete packages before claiming coverage.",
+      "historical_source_mapping_current_identity_links": [
+        "local-skills/business-presence-observatory"
+      ],
+      "historical_source_mapping_scope": "Current identity membership; source-version review and capability mapping are historical. No current grade or essential-outcome qualification transfers. Inspect current exact companion and package."
     },
     {
       "path": "marketing/paid-acquisition",
@@ -831,7 +966,8 @@
       ],
       "qualified_essential_outcome_count": null,
       "qualification_status": "not-established-from-navigation-links",
-      "next_action": "Define essential inputs, outputs and acceptance criteria; compare exact complete packages before claiming coverage."
+      "next_action": "Define essential inputs, outputs and acceptance criteria; compare exact complete packages before claiming coverage.",
+      "governed_route_evidence_scope": "Rejected unchanged references only; usable alternative not established. Continue source-neutral discovery."
     },
     {
       "path": "marketing/growth",
@@ -855,7 +991,8 @@
       ],
       "qualified_essential_outcome_count": null,
       "qualification_status": "not-established-from-navigation-links",
-      "next_action": "Define essential inputs, outputs and acceptance criteria; compare exact complete packages before claiming coverage."
+      "next_action": "Define essential inputs, outputs and acceptance criteria; compare exact complete packages before claiming coverage.",
+      "governed_route_evidence_scope": "Rejected unchanged references only; usable alternative not established. Continue source-neutral discovery."
     },
     {
       "path": "marketing/attribution",
@@ -872,28 +1009,34 @@
       "outcome_definition_status": "needs-workflow-decomposition",
       "essential_outcomes": [],
       "existing_capability_statements": [
-        "Study customer needs, jobs-to-be-done, interview synthesis and voice-of-customer evidence"
+        "Study customer needs, jobs-to-be-done, interview synthesis and voice-of-customer evidence",
+        "Synthesize existing customer and product evidence with source attribution and uncertainty; narrow secondary-research reference."
       ],
       "governed_review_links": [
-        "corey-haines-marketing-skills/customer-research"
+        "corey-haines-marketing-skills/customer-research",
+        "anthropic-knowledge-work-plugins/customer-research"
       ],
       "qualified_essential_outcome_count": null,
       "qualification_status": "not-established-from-navigation-links",
-      "next_action": "Define essential inputs, outputs and acceptance criteria; compare exact complete packages before claiming coverage."
+      "next_action": "Define essential inputs, outputs and acceptance criteria; compare exact complete packages before claiming coverage.",
+      "governed_route_evidence_scope": "Includes a non-rejected historical static reference for a bounded component; current reuse and full outcome coverage not established."
     },
     {
       "path": "product/discovery",
       "outcome_definition_status": "needs-workflow-decomposition",
       "essential_outcomes": [],
       "existing_capability_statements": [
-        "Existing static-reviewed reference for discovery"
+        "Existing static-reviewed reference for discovery",
+        "Investigate existing customer questions, reported problems and product evidence; not full product discovery."
       ],
       "governed_review_links": [
-        "cole-medin-skills/opportunity-scan"
+        "cole-medin-skills/opportunity-scan",
+        "anthropic-knowledge-work-plugins/customer-research"
       ],
       "qualified_essential_outcome_count": null,
       "qualification_status": "not-established-from-navigation-links",
-      "next_action": "Define essential inputs, outputs and acceptance criteria; compare exact complete packages before claiming coverage."
+      "next_action": "Define essential inputs, outputs and acceptance criteria; compare exact complete packages before claiming coverage.",
+      "governed_route_evidence_scope": "Includes a non-rejected historical static reference for a bounded component; current reuse and full outcome coverage not established."
     },
     {
       "path": "product/requirements",
@@ -944,7 +1087,8 @@
       ],
       "qualified_essential_outcome_count": null,
       "qualification_status": "not-established-from-navigation-links",
-      "next_action": "Define essential inputs, outputs and acceptance criteria; compare exact complete packages before claiming coverage."
+      "next_action": "Define essential inputs, outputs and acceptance criteria; compare exact complete packages before claiming coverage.",
+      "governed_route_evidence_scope": "Rejected unchanged references only; usable alternative not established. Continue source-neutral discovery."
     },
     {
       "path": "product/product-analytics",
@@ -1056,7 +1200,8 @@
       ],
       "qualified_essential_outcome_count": null,
       "qualification_status": "not-established-from-navigation-links",
-      "next_action": "Define essential inputs, outputs and acceptance criteria; compare exact complete packages before claiming coverage."
+      "next_action": "Define essential inputs, outputs and acceptance criteria; compare exact complete packages before claiming coverage.",
+      "governed_route_evidence_scope": "Rejected unchanged references only; usable alternative not established. Continue source-neutral discovery."
     },
     {
       "path": "ux-ui/accessibility",
@@ -1420,7 +1565,8 @@
       ],
       "qualified_essential_outcome_count": null,
       "qualification_status": "not-established-from-navigation-links",
-      "next_action": "Define essential inputs, outputs and acceptance criteria; compare exact complete packages before claiming coverage."
+      "next_action": "Define essential inputs, outputs and acceptance criteria; compare exact complete packages before claiming coverage.",
+      "governed_route_evidence_scope": "Rejected unchanged references only; usable alternative not established. Continue source-neutral discovery."
     },
     {
       "path": "fiction-narrative-worldbuilding/plotting",
@@ -1713,11 +1859,16 @@
         "local-skills/file-lifecycle-curator",
         "local-skills/federated-source-catalog",
         "local-skills/metadata-taxonomy-steward",
-        "bm629-agent-skills/reviewing-document-set"
+        "bm629-agent-skills/reviewing-document-set",
+        "local-skills/repository-readme-architect"
       ],
       "qualified_essential_outcome_count": null,
       "qualification_status": "not-established-from-navigation-links",
-      "next_action": "Define essential inputs, outputs and acceptance criteria; compare exact complete packages before claiming coverage."
+      "next_action": "Define essential inputs, outputs and acceptance criteria; compare exact complete packages before claiming coverage.",
+      "historical_source_mapping_current_identity_links": [
+        "local-skills/repository-readme-architect"
+      ],
+      "historical_source_mapping_scope": "Current identity membership; source-version review and capability mapping are historical. No current grade or essential-outcome qualification transfers. Inspect current exact companion and package."
     },
     {
       "path": "technical-writing/localization",
@@ -1891,7 +2042,8 @@
       ],
       "qualified_essential_outcome_count": null,
       "qualification_status": "not-established-from-navigation-links",
-      "next_action": "Define essential inputs, outputs and acceptance criteria; compare exact complete packages before claiming coverage."
+      "next_action": "Define essential inputs, outputs and acceptance criteria; compare exact complete packages before claiming coverage.",
+      "governed_route_evidence_scope": "Rejected unchanged references only; usable alternative not established. Continue source-neutral discovery."
     },
     {
       "path": "audio-voice-sound/acoustics",
@@ -1941,7 +2093,8 @@
       ],
       "qualified_essential_outcome_count": null,
       "qualification_status": "not-established-from-navigation-links",
-      "next_action": "Define essential inputs, outputs and acceptance criteria; compare exact complete packages before claiming coverage."
+      "next_action": "Define essential inputs, outputs and acceptance criteria; compare exact complete packages before claiming coverage.",
+      "governed_route_evidence_scope": "Rejected unchanged references only; usable alternative not established. Continue source-neutral discovery."
     },
     {
       "path": "video-film/cinematography",
@@ -2030,13 +2183,19 @@
       "existing_capability_statements": [
         "Outline a coherent slide narrative before slide production"
       ],
-      "governed_review_links": [],
+      "governed_review_links": [
+        "local-skills/evidence-narrative-composer"
+      ],
       "qualified_essential_outcome_count": null,
       "qualification_status": "not-established-from-navigation-links",
       "next_action": "Define essential inputs, outputs and acceptance criteria; compare exact complete packages before claiming coverage.",
       "historical_governed_review_links": [
         "local-skills/deck-outline"
-      ]
+      ],
+      "historical_source_mapping_current_identity_links": [
+        "local-skills/evidence-narrative-composer"
+      ],
+      "historical_source_mapping_scope": "Current identity membership; source-version review and capability mapping are historical. No current grade or essential-outcome qualification transfers. Inspect current exact companion and package."
     },
     {
       "path": "communication/facilitation",
@@ -2085,7 +2244,10 @@
       "existing_capability_statements": [
         "Write evidence-backed updates, handoffs, briefs, and standups"
       ],
-      "governed_review_links": [],
+      "governed_review_links": [
+        "local-skills/personal-operations-control-board",
+        "local-skills/work-period-evidence-reporter"
+      ],
       "qualified_essential_outcome_count": null,
       "qualification_status": "not-established-from-navigation-links",
       "next_action": "Define essential inputs, outputs and acceptance criteria; compare exact complete packages before claiming coverage.",
@@ -2094,7 +2256,12 @@
         "local-skills/devlog-draft",
         "local-skills/handoff-writer",
         "local-skills/standup-writer"
-      ]
+      ],
+      "historical_source_mapping_current_identity_links": [
+        "local-skills/personal-operations-control-board",
+        "local-skills/work-period-evidence-reporter"
+      ],
+      "historical_source_mapping_scope": "Current identity membership; source-version review and capability mapping are historical. No current grade or essential-outcome qualification transfers. Inspect current exact companion and package."
     },
     {
       "path": "analytics/descriptive-analytics",
@@ -2111,14 +2278,17 @@
       "outcome_definition_status": "needs-workflow-decomposition",
       "essential_outcomes": [],
       "existing_capability_statements": [
-        "Reference dashboard workflows; unchanged output may leak private data and use CDN code"
+        "Reference dashboard workflows; unchanged output may leak private data and use CDN code",
+        "Design accessible multi-metric dashboard charts using consistent scales and small multiples."
       ],
       "governed_review_links": [
-        "anthropic-knowledge-work-plugins/build-dashboard"
+        "anthropic-knowledge-work-plugins/build-dashboard",
+        "anthropic-knowledge-work-plugins/data-visualization"
       ],
       "qualified_essential_outcome_count": null,
       "qualification_status": "not-established-from-navigation-links",
-      "next_action": "Define essential inputs, outputs and acceptance criteria; compare exact complete packages before claiming coverage."
+      "next_action": "Define essential inputs, outputs and acceptance criteria; compare exact complete packages before claiming coverage.",
+      "governed_route_evidence_scope": "Includes a non-rejected historical static reference for a bounded component; current reuse and full outcome coverage not established."
     },
     {
       "path": "analytics/experimentation",
@@ -2152,7 +2322,8 @@
       ],
       "qualified_essential_outcome_count": null,
       "qualification_status": "not-established-from-navigation-links",
-      "next_action": "Define essential inputs, outputs and acceptance criteria; compare exact complete packages before claiming coverage."
+      "next_action": "Define essential inputs, outputs and acceptance criteria; compare exact complete packages before claiming coverage.",
+      "governed_route_evidence_scope": "Rejected unchanged references only; usable alternative not established. Continue source-neutral discovery."
     },
     {
       "path": "analytics/visualization",
@@ -2185,7 +2356,10 @@
       "existing_capability_statements": [
         "Prepare daily and weekly planning briefs and grounded learning plans"
       ],
-      "governed_review_links": [],
+      "governed_review_links": [
+        "local-skills/personal-operations-control-board",
+        "local-skills/learning-evidence-progression"
+      ],
       "qualified_essential_outcome_count": null,
       "qualification_status": "not-established-from-navigation-links",
       "next_action": "Define essential inputs, outputs and acceptance criteria; compare exact complete packages before claiming coverage.",
@@ -2193,7 +2367,12 @@
         "local-skills/daily-briefing",
         "local-skills/learning-plan",
         "local-skills/week-in-review"
-      ]
+      ],
+      "historical_source_mapping_current_identity_links": [
+        "local-skills/personal-operations-control-board",
+        "local-skills/learning-evidence-progression"
+      ],
+      "historical_source_mapping_scope": "Current identity membership; source-version review and capability mapping are historical. No current grade or essential-outcome qualification transfers. Inspect current exact companion and package."
     },
     {
       "path": "time-productivity/task-systems",
@@ -2202,14 +2381,20 @@
       "existing_capability_statements": [
         "Triage incoming tasks and coordinate approved task pointers"
       ],
-      "governed_review_links": [],
+      "governed_review_links": [
+        "local-skills/personal-operations-control-board"
+      ],
       "qualified_essential_outcome_count": null,
       "qualification_status": "not-established-from-navigation-links",
       "next_action": "Define essential inputs, outputs and acceptance criteria; compare exact complete packages before claiming coverage.",
       "historical_governed_review_links": [
         "local-skills/inbox-triage",
         "local-skills/task-surface"
-      ]
+      ],
+      "historical_source_mapping_current_identity_links": [
+        "local-skills/personal-operations-control-board"
+      ],
+      "historical_source_mapping_scope": "Current identity membership; source-version review and capability mapping are historical. No current grade or essential-outcome qualification transfers. Inspect current exact companion and package."
     },
     {
       "path": "time-productivity/focus",
@@ -2236,10 +2421,16 @@
       "outcome_definition_status": "needs-workflow-decomposition",
       "essential_outcomes": [],
       "existing_capability_statements": [],
-      "governed_review_links": [],
+      "governed_review_links": [
+        "local-skills/scheduled-work-proof-auditor"
+      ],
       "qualified_essential_outcome_count": null,
       "qualification_status": "not-established-from-navigation-links",
-      "next_action": "Define essential inputs, outputs and acceptance criteria; compare exact complete packages before claiming coverage."
+      "next_action": "Define essential inputs, outputs and acceptance criteria; compare exact complete packages before claiming coverage.",
+      "historical_source_mapping_current_identity_links": [
+        "local-skills/scheduled-work-proof-auditor"
+      ],
+      "historical_source_mapping_scope": "Current identity membership; source-version review and capability mapping are historical. No current grade or essential-outcome qualification transfers. Inspect current exact companion and package."
     },
     {
       "path": "time-productivity/workload",
@@ -2256,10 +2447,16 @@
       "outcome_definition_status": "needs-workflow-decomposition",
       "essential_outcomes": [],
       "existing_capability_statements": [],
-      "governed_review_links": [],
+      "governed_review_links": [
+        "local-skills/work-period-evidence-reporter"
+      ],
       "qualified_essential_outcome_count": null,
       "qualification_status": "not-established-from-navigation-links",
-      "next_action": "Define essential inputs, outputs and acceptance criteria; compare exact complete packages before claiming coverage."
+      "next_action": "Define essential inputs, outputs and acceptance criteria; compare exact complete packages before claiming coverage.",
+      "historical_source_mapping_current_identity_links": [
+        "local-skills/work-period-evidence-reporter"
+      ],
+      "historical_source_mapping_scope": "Current identity membership; source-version review and capability mapping are historical. No current grade or essential-outcome qualification transfers. Inspect current exact companion and package."
     },
     {
       "path": "memory-context/retrieval",
@@ -2335,7 +2532,8 @@
       "next_action": "Define essential inputs, outputs and acceptance criteria; compare exact complete packages before claiming coverage.",
       "historical_governed_review_links": [
         "local-skills/session-continuity"
-      ]
+      ],
+      "governed_route_evidence_scope": "Rejected unchanged references only; usable alternative not established. Continue source-neutral discovery."
     },
     {
       "path": "memory-context/provenance",
@@ -2399,11 +2597,16 @@
         "Reference context-budget techniques; autonomous writes/restarts are not approved"
       ],
       "governed_review_links": [
-        "archieindian-superpowers/context-window-management"
+        "archieindian-superpowers/context-window-management",
+        "local-skills/context-continuation-contract"
       ],
       "qualified_essential_outcome_count": null,
       "qualification_status": "not-established-from-navigation-links",
-      "next_action": "Define essential inputs, outputs and acceptance criteria; compare exact complete packages before claiming coverage."
+      "next_action": "Define essential inputs, outputs and acceptance criteria; compare exact complete packages before claiming coverage.",
+      "historical_source_mapping_current_identity_links": [
+        "local-skills/context-continuation-contract"
+      ],
+      "historical_source_mapping_scope": "Current identity membership; source-version review and capability mapping are historical. No current grade or essential-outcome qualification transfers. Inspect current exact companion and package."
     },
     {
       "path": "memory-context/privacy",
@@ -2440,10 +2643,16 @@
       "outcome_definition_status": "needs-workflow-decomposition",
       "essential_outcomes": [],
       "existing_capability_statements": [],
-      "governed_review_links": [],
+      "governed_review_links": [
+        "local-skills/decision-tradeoff-workbench"
+      ],
       "qualified_essential_outcome_count": null,
       "qualification_status": "not-established-from-navigation-links",
-      "next_action": "Define essential inputs, outputs and acceptance criteria; compare exact complete packages before claiming coverage."
+      "next_action": "Define essential inputs, outputs and acceptance criteria; compare exact complete packages before claiming coverage.",
+      "historical_source_mapping_current_identity_links": [
+        "local-skills/decision-tradeoff-workbench"
+      ],
+      "historical_source_mapping_scope": "Current identity membership; source-version review and capability mapping are historical. No current grade or essential-outcome qualification transfers. Inspect current exact companion and package."
     },
     {
       "path": "business/operations",
@@ -2452,13 +2661,19 @@
       "existing_capability_statements": [
         "Monitor bounded small-business operating questions without autonomous changes"
       ],
-      "governed_review_links": [],
+      "governed_review_links": [
+        "local-skills/business-presence-observatory"
+      ],
       "qualified_essential_outcome_count": null,
       "qualification_status": "not-established-from-navigation-links",
       "next_action": "Define essential inputs, outputs and acceptance criteria; compare exact complete packages before claiming coverage.",
       "historical_governed_review_links": [
         "local-skills/smallbiz-ops"
-      ]
+      ],
+      "historical_source_mapping_current_identity_links": [
+        "local-skills/business-presence-observatory"
+      ],
+      "historical_source_mapping_scope": "Current identity membership; source-version review and capability mapping are historical. No current grade or essential-outcome qualification transfers. Inspect current exact companion and package."
     },
     {
       "path": "business/governance",
@@ -2467,13 +2682,19 @@
       "existing_capability_statements": [
         "Monitor governance changes and distinguish binding policy from noise"
       ],
-      "governed_review_links": [],
+      "governed_review_links": [
+        "local-skills/decision-record-steward"
+      ],
       "qualified_essential_outcome_count": null,
       "qualification_status": "not-established-from-navigation-links",
       "next_action": "Define essential inputs, outputs and acceptance criteria; compare exact complete packages before claiming coverage.",
       "historical_governed_review_links": [
         "local-skills/governance-pulse"
-      ]
+      ],
+      "historical_source_mapping_current_identity_links": [
+        "local-skills/decision-record-steward"
+      ],
+      "historical_source_mapping_scope": "Current identity membership; source-version review and capability mapping are historical. No current grade or essential-outcome qualification transfers. Inspect current exact companion and package."
     },
     {
       "path": "business/risk",
@@ -2541,7 +2762,8 @@
       ],
       "qualified_essential_outcome_count": null,
       "qualification_status": "not-established-from-navigation-links",
-      "next_action": "Define essential inputs, outputs and acceptance criteria; compare exact complete packages before claiming coverage."
+      "next_action": "Define essential inputs, outputs and acceptance criteria; compare exact complete packages before claiming coverage.",
+      "governed_route_evidence_scope": "Rejected unchanged references only; usable alternative not established. Continue source-neutral discovery."
     },
     {
       "path": "sales/account-management",
@@ -2589,7 +2811,8 @@
       ],
       "qualified_essential_outcome_count": null,
       "qualification_status": "not-established-from-navigation-links",
-      "next_action": "Define essential inputs, outputs and acceptance criteria; compare exact complete packages before claiming coverage."
+      "next_action": "Define essential inputs, outputs and acceptance criteria; compare exact complete packages before claiming coverage.",
+      "governed_route_evidence_scope": "Rejected unchanged references only; usable alternative not established. Continue source-neutral discovery."
     },
     {
       "path": "career/job-search",
@@ -2598,13 +2821,19 @@
       "existing_capability_statements": [
         "Research current career-market opportunities; not automatic job applications"
       ],
-      "governed_review_links": [],
+      "governed_review_links": [
+        "local-skills/professional-market-evidence-scout"
+      ],
       "qualified_essential_outcome_count": null,
       "qualification_status": "not-established-from-navigation-links",
       "next_action": "Define essential inputs, outputs and acceptance criteria; compare exact complete packages before claiming coverage.",
       "historical_governed_review_links": [
         "local-skills/career-radar"
-      ]
+      ],
+      "historical_source_mapping_current_identity_links": [
+        "local-skills/professional-market-evidence-scout"
+      ],
+      "historical_source_mapping_scope": "Current identity membership; source-version review and capability mapping are historical. No current grade or essential-outcome qualification transfers. Inspect current exact companion and package."
     },
     {
       "path": "career/portfolios",
@@ -2634,13 +2863,19 @@
         "Prepare a learning plan with measurable checkpoints",
         "Backfill evidence-backed engineering accomplishments without fabricated metrics"
       ],
-      "governed_review_links": [],
+      "governed_review_links": [
+        "local-skills/learning-evidence-progression"
+      ],
       "qualified_essential_outcome_count": null,
       "qualification_status": "not-established-from-navigation-links",
       "next_action": "Define essential inputs, outputs and acceptance criteria; compare exact complete packages before claiming coverage.",
       "historical_governed_review_links": [
         "local-skills/learning-plan"
-      ]
+      ],
+      "historical_source_mapping_current_identity_links": [
+        "local-skills/learning-evidence-progression"
+      ],
+      "historical_source_mapping_scope": "Current identity membership; source-version review and capability mapping are historical. No current grade or essential-outcome qualification transfers. Inspect current exact companion and package."
     },
     {
       "path": "career/networking",
@@ -2657,10 +2892,16 @@
       "outcome_definition_status": "needs-workflow-decomposition",
       "essential_outcomes": [],
       "existing_capability_statements": [],
-      "governed_review_links": [],
+      "governed_review_links": [
+        "local-skills/professional-market-evidence-scout"
+      ],
       "qualified_essential_outcome_count": null,
       "qualification_status": "not-established-from-navigation-links",
-      "next_action": "Define essential inputs, outputs and acceptance criteria; compare exact complete packages before claiming coverage."
+      "next_action": "Define essential inputs, outputs and acceptance criteria; compare exact complete packages before claiming coverage.",
+      "historical_source_mapping_current_identity_links": [
+        "local-skills/professional-market-evidence-scout"
+      ],
+      "historical_source_mapping_scope": "Current identity membership; source-version review and capability mapping are historical. No current grade or essential-outcome qualification transfers. Inspect current exact companion and package."
     },
     {
       "path": "career/career-transitions",
@@ -2696,34 +2937,49 @@
       "outcome_definition_status": "needs-workflow-decomposition",
       "essential_outcomes": [],
       "existing_capability_statements": [
-        "Study retrieval practice, spaced learning and feedback; do not adopt unapproved workspace writes"
+        "Study retrieval practice, spaced learning and feedback; do not adopt unapproved workspace writes",
+        "Adapt lessons to individual learning goals and current ability, with practice and feedback."
       ],
       "governed_review_links": [
-        "david-ondrej-skills/teach"
+        "david-ondrej-skills/teach",
+        "mattpocock-skills/teach"
       ],
       "qualified_essential_outcome_count": null,
       "qualification_status": "not-established-from-navigation-links",
-      "next_action": "Define essential inputs, outputs and acceptance criteria; compare exact complete packages before claiming coverage."
+      "next_action": "Define essential inputs, outputs and acceptance criteria; compare exact complete packages before claiming coverage.",
+      "governed_route_evidence_scope": "Includes a non-rejected historical static reference for a bounded component; current reuse and full outcome coverage not established."
     },
     {
       "path": "education/assessment",
       "outcome_definition_status": "needs-workflow-decomposition",
       "essential_outcomes": [],
       "existing_capability_statements": [],
-      "governed_review_links": [],
+      "governed_review_links": [
+        "local-skills/learning-evidence-progression"
+      ],
       "qualified_essential_outcome_count": null,
       "qualification_status": "not-established-from-navigation-links",
-      "next_action": "Define essential inputs, outputs and acceptance criteria; compare exact complete packages before claiming coverage."
+      "next_action": "Define essential inputs, outputs and acceptance criteria; compare exact complete packages before claiming coverage.",
+      "historical_source_mapping_current_identity_links": [
+        "local-skills/learning-evidence-progression"
+      ],
+      "historical_source_mapping_scope": "Current identity membership; source-version review and capability mapping are historical. No current grade or essential-outcome qualification transfers. Inspect current exact companion and package."
     },
     {
       "path": "education/curriculum",
       "outcome_definition_status": "needs-workflow-decomposition",
       "essential_outcomes": [],
       "existing_capability_statements": [],
-      "governed_review_links": [],
+      "governed_review_links": [
+        "local-skills/learning-evidence-progression"
+      ],
       "qualified_essential_outcome_count": null,
       "qualification_status": "not-established-from-navigation-links",
-      "next_action": "Define essential inputs, outputs and acceptance criteria; compare exact complete packages before claiming coverage."
+      "next_action": "Define essential inputs, outputs and acceptance criteria; compare exact complete packages before claiming coverage.",
+      "historical_source_mapping_current_identity_links": [
+        "local-skills/learning-evidence-progression"
+      ],
+      "historical_source_mapping_scope": "Current identity membership; source-version review and capability mapping are historical. No current grade or essential-outcome qualification transfers. Inspect current exact companion and package."
     },
     {
       "path": "education/accessibility",
@@ -2957,7 +3213,8 @@
       ],
       "qualified_essential_outcome_count": null,
       "qualification_status": "not-established-from-navigation-links",
-      "next_action": "Define essential inputs, outputs and acceptance criteria; compare exact complete packages before claiming coverage."
+      "next_action": "Define essential inputs, outputs and acceptance criteria; compare exact complete packages before claiming coverage.",
+      "governed_route_evidence_scope": "Rejected unchanged references only; usable alternative not established. Continue source-neutral discovery."
     },
     {
       "path": "law/legal-drafting",
@@ -3034,10 +3291,16 @@
       "outcome_definition_status": "needs-workflow-decomposition",
       "essential_outcomes": [],
       "existing_capability_statements": [],
-      "governed_review_links": [],
+      "governed_review_links": [
+        "local-skills/statement-variance-reviewer"
+      ],
       "qualified_essential_outcome_count": null,
       "qualification_status": "not-established-from-navigation-links",
-      "next_action": "Define essential inputs, outputs and acceptance criteria; compare exact complete packages before claiming coverage."
+      "next_action": "Define essential inputs, outputs and acceptance criteria; compare exact complete packages before claiming coverage.",
+      "historical_source_mapping_current_identity_links": [
+        "local-skills/statement-variance-reviewer"
+      ],
+      "historical_source_mapping_scope": "Current identity membership; source-version review and capability mapping are historical. No current grade or essential-outcome qualification transfers. Inspect current exact companion and package."
     },
     {
       "path": "finance/reporting",
@@ -3048,14 +3311,19 @@
         "Reconcile healthcare/PBM contract financial amounts to approved source rows"
       ],
       "governed_review_links": [
-        "local-skills/healthcare-contract-forensics"
+        "local-skills/healthcare-contract-forensics",
+        "local-skills/statement-variance-reviewer"
       ],
       "qualified_essential_outcome_count": null,
       "qualification_status": "not-established-from-navigation-links",
       "next_action": "Define essential inputs, outputs and acceptance criteria; compare exact complete packages before claiming coverage.",
       "historical_governed_review_links": [
         "local-skills/finance-review"
-      ]
+      ],
+      "historical_source_mapping_current_identity_links": [
+        "local-skills/statement-variance-reviewer"
+      ],
+      "historical_source_mapping_scope": "Current identity membership; source-version review and capability mapping are historical. No current grade or essential-outcome qualification transfers. Inspect current exact companion and package."
     },
     {
       "path": "finance/financial-literacy",
@@ -3064,13 +3332,19 @@
       "existing_capability_statements": [
         "Explain statement changes and financial context without investment or tax advice"
       ],
-      "governed_review_links": [],
+      "governed_review_links": [
+        "local-skills/statement-variance-reviewer"
+      ],
       "qualified_essential_outcome_count": null,
       "qualification_status": "not-established-from-navigation-links",
       "next_action": "Define essential inputs, outputs and acceptance criteria; compare exact complete packages before claiming coverage.",
       "historical_governed_review_links": [
         "local-skills/finance-review"
-      ]
+      ],
+      "historical_source_mapping_current_identity_links": [
+        "local-skills/statement-variance-reviewer"
+      ],
+      "historical_source_mapping_scope": "Current identity membership; source-version review and capability mapping are historical. No current grade or essential-outcome qualification transfers. Inspect current exact companion and package."
     },
     {
       "path": "robotics-iot/perception",
@@ -3278,5 +3552,54 @@
       "security/privacy-engineering"
     ],
     "evidence": "registry/capability-directory.json#external_capability_mapping_20261205_part2"
+  },
+  "capability_navigation_reconciliation_20261205_part3": {
+    "date": "2026-12-05",
+    "parent_commit": "787f9ea8bb42e89e4249f5b55857300635dc7280",
+    "main_reconciled": "7ae9711519c527e6594b184133d36b77c2b6b52d",
+    "scope": "All 51 historical source links retained as explicit current-identity navigation only; no transfer to current revision or essential outcomes. Four bounded external component links added.",
+    "historical_discrepancies_before": 38,
+    "historical_discrepancies_after": 0,
+    "authored_historical_link_occurrences_added": 51,
+    "external_route_additions": [
+      {
+        "id": "anthropic-knowledge-work-plugins/customer-research",
+        "path": "marketing/market-research"
+      },
+      {
+        "id": "anthropic-knowledge-work-plugins/customer-research",
+        "path": "product/discovery"
+      },
+      {
+        "id": "mattpocock-skills/teach",
+        "path": "education/tutoring"
+      },
+      {
+        "id": "anthropic-knowledge-work-plugins/data-visualization",
+        "path": "analytics/dashboards"
+      }
+    ],
+    "rejected_only_paths": [
+      "testing/end-to-end",
+      "testing/performance",
+      "agent-mcp-development/tool-design",
+      "cloud-devops/cloud-architecture",
+      "cloud-devops/infrastructure-as-code",
+      "security/privacy-engineering",
+      "planning/project-scheduling",
+      "marketing/paid-acquisition",
+      "marketing/lifecycle",
+      "product/experimentation",
+      "ux-ui/prototyping",
+      "game-design/tabletop-games",
+      "audio-voice-sound/speech-voice",
+      "video-film/preproduction",
+      "analytics/forecasting",
+      "memory-context/long-term-memory",
+      "sales/pipeline",
+      "sales/sales-operations",
+      "law/regulatory-analysis"
+    ],
+    "evidence": "registry/capability-directory.json#capability_navigation_reconciliation_20261205_part3"
   }
 }

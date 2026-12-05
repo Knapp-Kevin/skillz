@@ -2588,7 +2588,7 @@
     {
       "domain": "marketing",
       "display_name": "Marketing",
-      "linked_reviewed_examples": 10,
+      "linked_reviewed_examples": 11,
       "subdomains_with_linked_examples": 6,
       "name_only_candidate_count": 25,
       "evidence_preview": [
@@ -2693,6 +2693,19 @@
           "unchanged_use_approved": false,
           "restriction": "Without brand guidance, only generic review; legal and compliance flags are not determinations.",
           "review_evidence_scope": "Historical pinned source review; current upstream not assessed."
+        },
+        {
+          "id": "anthropic-knowledge-work-plugins/customer-research",
+          "verification_status": "verified",
+          "validation_status": "not-run",
+          "static_score": "18/20",
+          "review_evidence_path": "registry/verification/anthropic-knowledge-work-plugins/customer-research.yaml",
+          "source_class": "external-provenance",
+          "path": "marketing/market-research",
+          "capability_example": "Synthesize existing customer and product evidence with source attribution and uncertainty; narrow secondary-research reference.",
+          "unchanged_use_approved": false,
+          "restriction": "Use only authorized customer and product sources; minimize private data and corroborate claims. Not market sizing, primary research recruitment, or product validation.",
+          "review_evidence_scope": "Historical pinned source review; current upstream not assessed. Bounded component reference only."
         }
       ],
       "name_only_preview": [
@@ -2737,7 +2750,7 @@
     {
       "domain": "product",
       "display_name": "Product",
-      "linked_reviewed_examples": 3,
+      "linked_reviewed_examples": 4,
       "subdomains_with_linked_examples": 3,
       "name_only_candidate_count": 13,
       "evidence_preview": [
@@ -2773,6 +2786,19 @@
           "unchanged_use_approved": false,
           "restriction": "REJECT unchanged: inconsistent sample-size guidance and misleading significance interpretation; correct statistics before use.",
           "review_evidence_scope": "Historical pinned source review; current upstream not assessed."
+        },
+        {
+          "id": "anthropic-knowledge-work-plugins/customer-research",
+          "verification_status": "verified",
+          "validation_status": "not-run",
+          "static_score": "18/20",
+          "review_evidence_path": "registry/verification/anthropic-knowledge-work-plugins/customer-research.yaml",
+          "source_class": "external-provenance",
+          "path": "product/discovery",
+          "capability_example": "Investigate existing customer questions, reported problems and product evidence; not full product discovery.",
+          "unchanged_use_approved": false,
+          "restriction": "Use only authorized customer and product sources; minimize private data and corroborate claims. Not market sizing, primary research recruitment, or product validation.",
+          "review_evidence_scope": "Historical pinned source review; current upstream not assessed. Bounded component reference only."
         }
       ],
       "name_only_preview": [
@@ -4254,6 +4280,19 @@
           "unchanged_use_approved": false,
           "restriction": "Requires authorized source data and compatible charting surface; conceptual guidance is not output validation.",
           "review_evidence_scope": "Historical pinned source review; current upstream not assessed."
+        },
+        {
+          "id": "anthropic-knowledge-work-plugins/data-visualization",
+          "verification_status": "verified",
+          "validation_status": "not-run",
+          "static_score": "18/20",
+          "review_evidence_path": "registry/verification/anthropic-knowledge-work-plugins/data-visualization.yaml",
+          "source_class": "external-provenance",
+          "path": "analytics/dashboards",
+          "capability_example": "Design accessible multi-metric dashboard charts using consistent scales and small multiples.",
+          "unchanged_use_approved": false,
+          "restriction": "Chart-design component only; does not establish dashboard data integration, deployment or validation.",
+          "review_evidence_scope": "Historical pinned source review; current upstream not assessed. Bounded component reference only."
         }
       ],
       "name_only_preview": [
@@ -4973,6 +5012,19 @@
           "unchanged_use_approved": false,
           "restriction": "Requires authorized persistent teaching workspace and compatible lesson host; no demonstrated learning outcome.",
           "review_evidence_scope": "Historical pinned source review; current upstream not assessed."
+        },
+        {
+          "id": "mattpocock-skills/teach",
+          "verification_status": "verified",
+          "validation_status": "not-run",
+          "static_score": "18/20",
+          "review_evidence_path": "registry/verification/mattpocock-skills/teach.yaml",
+          "source_class": "external-provenance",
+          "path": "education/tutoring",
+          "capability_example": "Adapt lessons to individual learning goals and current ability, with practice and feedback.",
+          "unchanged_use_approved": false,
+          "restriction": "Requires authorized teaching workspace and compatible lesson host; no validated learning outcome.",
+          "review_evidence_scope": "Historical pinned source review; current upstream not assessed. Bounded component reference only."
         }
       ],
       "name_only_preview": [
@@ -5326,7 +5378,7 @@
     "registry/verification/"
   ],
   "first_party_evidence": "registry/local-verification.json",
-  "governed_identity_denominator": 1040,
+  "governed_identity_denominator": 1042,
   "third_party_identity_denominator": 995,
   "domains": [
     {
@@ -13880,7 +13932,8 @@
               "unchanged_use_approved": false
             }
           ],
-          "agentskillexchange_source_vetted_entries": 43
+          "agentskillexchange_source_vetted_entries": 43,
+          "governed_route_evidence_scope": "Rejected unchanged references only; usable alternative not established. Continue source-neutral discovery."
         },
         {
           "id": "performance",
@@ -14060,7 +14113,8 @@
               "why_study_only": "Bundled SIMD examples omit tail handling and can overrun buffers. The JUCE logging example conflicts with real-time audio safety advice; denormal and profiler assertions need platform-specific verification. Do not copy the implementation snippets or trigger profilers on other people's processes.",
               "record_source": "registry/consumer-positive-references-q8-20261103.json"
             }
-          ]
+          ],
+          "governed_route_evidence_scope": "Rejected unchanged references only; usable alternative not established. Continue source-neutral discovery."
         },
         {
           "id": "accessibility",
@@ -14785,7 +14839,8 @@
               "unchanged_use_approved": false
             }
           ],
-          "agentskillexchange_source_vetted_entries": 47
+          "agentskillexchange_source_vetted_entries": 47,
+          "governed_route_evidence_scope": "Rejected unchanged references only; usable alternative not established. Continue source-neutral discovery."
         },
         {
           "id": "mcp-clients-servers",
@@ -16365,7 +16420,8 @@
               "unchanged_use_approved": false
             }
           ],
-          "agentskillexchange_source_vetted_entries": 11
+          "agentskillexchange_source_vetted_entries": 11,
+          "governed_route_evidence_scope": "Rejected unchanged references only; usable alternative not established. Continue source-neutral discovery."
         },
         {
           "id": "infrastructure-as-code",
@@ -16510,7 +16566,8 @@
               "unchanged_use_approved": false
             }
           ],
-          "agentskillexchange_source_vetted_entries": 71
+          "agentskillexchange_source_vetted_entries": 71,
+          "governed_route_evidence_scope": "Rejected unchanged references only; usable alternative not established. Continue source-neutral discovery."
         },
         {
           "id": "ci-cd",
@@ -21018,7 +21075,8 @@
               "why_study_only": "It points to a shared mobile guide that is not in the package, carries no license text inside the package, and tells the agent to call Jira or GitHub APIs without read-only or minimal-data limits. Vendor details may have drifted.",
               "record_source": "registry/consumer-positive-references-q8-20261103.json"
             }
-          ]
+          ],
+          "governed_route_evidence_scope": "Rejected unchanged references only; usable alternative not established. Continue source-neutral discovery."
         },
         {
           "id": "resource-allocation",
@@ -21595,7 +21653,8 @@
               "admitted_governed_record": false,
               "unchanged_use_approved": false
             }
-          ]
+          ],
+          "governed_route_evidence_scope": "Rejected unchanged references only; usable alternative not established. Continue source-neutral discovery."
         },
         {
           "id": "growth",
@@ -21719,7 +21778,8 @@
               "admitted_governed_record": false,
               "unchanged_use_approved": false
             }
-          ]
+          ],
+          "governed_route_evidence_scope": "Rejected unchanged references only; usable alternative not established. Continue source-neutral discovery."
         },
         {
           "id": "attribution",
@@ -21774,10 +21834,12 @@
           "id": "market-research",
           "name": "market research",
           "capabilities": [
-            "Study customer needs, jobs-to-be-done, interview synthesis and voice-of-customer evidence"
+            "Study customer needs, jobs-to-be-done, interview synthesis and voice-of-customer evidence",
+            "Synthesize existing customer and product evidence with source attribution and uncertainty; narrow secondary-research reference."
           ],
           "matched_skill_ids": [
-            "corey-haines-marketing-skills/customer-research"
+            "corey-haines-marketing-skills/customer-research",
+            "anthropic-knowledge-work-plugins/customer-research"
           ],
           "coverage_status": "partial-linked-evidence",
           "search_hints": [
@@ -21854,7 +21916,7 @@
               "unchanged_use_approved": false
             }
           ],
-          "governed_route_evidence_scope": "Rejected unchanged references only; usable alternative not established. Continue source-neutral discovery."
+          "governed_route_evidence_scope": "Includes a non-rejected historical static reference for a bounded component; current reuse and full outcome coverage not established."
         }
       ],
       "agentskillexchange_source_vetted": {
@@ -21874,10 +21936,12 @@
           "id": "discovery",
           "name": "discovery",
           "capabilities": [
-            "Existing static-reviewed reference for discovery"
+            "Existing static-reviewed reference for discovery",
+            "Investigate existing customer questions, reported problems and product evidence; not full product discovery."
           ],
           "matched_skill_ids": [
-            "cole-medin-skills/opportunity-scan"
+            "cole-medin-skills/opportunity-scan",
+            "anthropic-knowledge-work-plugins/customer-research"
           ],
           "coverage_status": "partial-linked-evidence",
           "search_hints": [
@@ -21889,7 +21953,8 @@
             "corey-haines-marketing-skills/customer-research"
           ],
           "name_only_candidate_basis": "filename-token discovery hint, with precision exclusions where apparent. This is NOT semantic suitability, security/rights acceptance, or install approval. Read review and source evidence.",
-          "name_only_review_hits_in_scope": 3
+          "name_only_review_hits_in_scope": 3,
+          "governed_route_evidence_scope": "Includes a non-rejected historical static reference for a bounded component; current reuse and full outcome coverage not established."
         },
         {
           "id": "requirements",
@@ -22238,7 +22303,8 @@
               "admitted_governed_record": false,
               "unchanged_use_approved": false
             }
-          ]
+          ],
+          "governed_route_evidence_scope": "Rejected unchanged references only; usable alternative not established. Continue source-neutral discovery."
         },
         {
           "id": "product-analytics",
@@ -22702,7 +22768,8 @@
               "admitted_governed_record": false,
               "unchanged_use_approved": false
             }
-          ]
+          ],
+          "governed_route_evidence_scope": "Rejected unchanged references only; usable alternative not established. Continue source-neutral discovery."
         },
         {
           "id": "accessibility",
@@ -24408,7 +24475,8 @@
           ],
           "name_only_review_candidate_ids": [],
           "name_only_candidate_basis": "filename-token discovery hint, with precision exclusions where apparent. This is NOT semantic suitability, security/rights acceptance, or install approval. Read review and source evidence.",
-          "name_only_review_hits_in_scope": 0
+          "name_only_review_hits_in_scope": 0,
+          "governed_route_evidence_scope": "Rejected unchanged references only; usable alternative not established. Continue source-neutral discovery."
         }
       ],
       "agentskillexchange_source_vetted": {
@@ -25856,7 +25924,8 @@
               "admitted_governed_record": false,
               "unchanged_use_approved": false
             }
-          ]
+          ],
+          "governed_route_evidence_scope": "Rejected unchanged references only; usable alternative not established. Continue source-neutral discovery."
         },
         {
           "id": "acoustics",
@@ -25985,7 +26054,8 @@
           ],
           "name_only_review_candidate_ids": [],
           "name_only_candidate_basis": "lexical-title-hints-only; not semantic capability verification, package security or license approval",
-          "name_only_review_hits_in_scope": 0
+          "name_only_review_hits_in_scope": 0,
+          "governed_route_evidence_scope": "Rejected unchanged references only; usable alternative not established. Continue source-neutral discovery."
         },
         {
           "id": "cinematography",
@@ -26708,10 +26778,12 @@
           "id": "dashboards",
           "name": "dashboards",
           "capabilities": [
-            "Reference dashboard workflows; unchanged output may leak private data and use CDN code"
+            "Reference dashboard workflows; unchanged output may leak private data and use CDN code",
+            "Design accessible multi-metric dashboard charts using consistent scales and small multiples."
           ],
           "matched_skill_ids": [
-            "anthropic-knowledge-work-plugins/build-dashboard"
+            "anthropic-knowledge-work-plugins/build-dashboard",
+            "anthropic-knowledge-work-plugins/data-visualization"
           ],
           "coverage_status": "partial-linked-evidence",
           "search_hints": [
@@ -26770,7 +26842,8 @@
               "admitted_governed_record": false,
               "unchanged_use_approved": false
             }
-          ]
+          ],
+          "governed_route_evidence_scope": "Includes a non-rejected historical static reference for a bounded component; current reuse and full outcome coverage not established."
         },
         {
           "id": "experimentation",
@@ -28789,7 +28862,8 @@
           "name_only_candidate_basis": "lexical-title-hints-only; not semantic capability verification, package security or license approval",
           "name_only_review_hits_in_scope": 0,
           "agentskillexchange_source_vetted_entries": 9,
-          "source_vetted_candidate_examples": []
+          "source_vetted_candidate_examples": [],
+          "governed_route_evidence_scope": "Rejected unchanged references only; usable alternative not established. Continue source-neutral discovery."
         }
       ],
       "agentskillexchange_source_vetted": {
@@ -29082,10 +29156,12 @@
           "id": "tutoring",
           "name": "tutoring",
           "capabilities": [
-            "Study retrieval practice, spaced learning and feedback; do not adopt unapproved workspace writes"
+            "Study retrieval practice, spaced learning and feedback; do not adopt unapproved workspace writes",
+            "Adapt lessons to individual learning goals and current ability, with practice and feedback."
           ],
           "matched_skill_ids": [
-            "david-ondrej-skills/teach"
+            "david-ondrej-skills/teach",
+            "mattpocock-skills/teach"
           ],
           "coverage_status": "partial-linked-evidence",
           "search_hints": [
@@ -29130,7 +29206,8 @@
               "admitted_governed_record": false,
               "unchanged_use_approved": false
             }
-          ]
+          ],
+          "governed_route_evidence_scope": "Includes a non-rejected historical static reference for a bounded component; current reuse and full outcome coverage not established."
         },
         {
           "id": "assessment",
@@ -30462,7 +30539,8 @@
               "why_study_only": "Its rules are a dated July 2026 snapshot of standards that change, with no expiry. Outputs need not state that date or say they are not legal or compliance advice. It hands off to sibling skills that are not in the package, and the reuse terms of the embedded government text are not stated.",
               "record_source": "registry/consumer-positive-references-q8-20261103.json"
             }
-          ]
+          ],
+          "governed_route_evidence_scope": "Rejected unchanged references only; usable alternative not established. Continue source-neutral discovery."
         },
         {
           "id": "legal-drafting",
@@ -34860,7 +34938,8 @@
       "validation_status": "not-run",
       "static_score": "18/20",
       "capability_paths": [
-        "education/subject-instruction"
+        "education/subject-instruction",
+        "education/tutoring"
       ],
       "evidence_path": "registry/verification/mattpocock-skills/teach.yaml",
       "provenance_path": "registry/skills/mattpocock-skills/teach.yaml",
@@ -34928,7 +35007,8 @@
       "static_score": "18/20",
       "capability_paths": [
         "analytics/visualization",
-        "visual-design/information-visualization"
+        "visual-design/information-visualization",
+        "analytics/dashboards"
       ],
       "evidence_path": "registry/verification/anthropic-knowledge-work-plugins/data-visualization.yaml",
       "provenance_path": "registry/skills/anthropic-knowledge-work-plugins/data-visualization.yaml",
@@ -34961,15 +35041,38 @@
       "restriction": "Without brand guidance, only generic review; legal and compliance flags are not determinations.",
       "unchanged_use_approved": false,
       "route_evidence_freshness": "PINNED_REVIEW_ENTRYPOINT_MATCH_CURRENT_UPSTREAM_NOT_ASSESSED"
+    },
+    {
+      "id": "anthropic-knowledge-work-plugins/customer-research",
+      "source_id": "anthropic-knowledge-work-plugins",
+      "skill_name": "customer-research",
+      "source_snapshot_revision": "ca3e3fb2c4a1d3eea73fc003998faef6daa650b8",
+      "content_blob_sha": "eaa5e9b99c6124f59752e7d780c2d21eff0dada6",
+      "verification_status": "verified",
+      "validation_status": "not-run",
+      "static_score": "18/20",
+      "capability_paths": [
+        "marketing/market-research",
+        "product/discovery"
+      ],
+      "evidence_path": "registry/verification/anthropic-knowledge-work-plugins/customer-research.yaml",
+      "provenance_path": "registry/skills/anthropic-knowledge-work-plugins/customer-research.yaml",
+      "source_role": "third-party",
+      "source_class": "external-provenance",
+      "link_basis": "Existing dated exact-version review and matching upstream entrypoint; limited secondary customer evidence synthesis, not market sizing, primary interviews or full product discovery.",
+      "license_resolution": "Companion records Apache-2.0; verify controlling package terms and notices before reuse.",
+      "restriction": "Use only authorized customer and product sources; minimize private data and corroborate claims. Not market sizing, primary research recruitment, or product validation.",
+      "unchanged_use_approved": false,
+      "route_evidence_freshness": "PINNED_REVIEW_ENTRYPOINT_MATCH_CURRENT_UPSTREAM_NOT_ASSESSED"
     }
   ],
-  "identity_level_capability_links_mapped": 127,
-  "third_party_identity_links_remaining": 900,
+  "identity_level_capability_links_mapped": 128,
+  "third_party_identity_links_remaining": 899,
   "population_accounting": {
     "owner_target": "Continuous expansion: discover, index and individually review every distinct eligible skill in each declared snapshot, while adding new sources, skills and revisions",
     "known_persisted_third_party_exact_version_review_records": 995,
-    "known_first_party_skill_records": 45,
-    "known_total_governed_review_records": 1040,
+    "known_first_party_skill_records": 47,
+    "known_total_governed_review_records": 1042,
     "discovered_distinct_skill_denominator": null,
     "eligible_distinct_skill_denominator": null,
     "source_overlap_deduplication_status": "not-reconciled",
@@ -35027,19 +35130,23 @@
     "j4flmao_agent_skills_capability_index_20261102": "registry/discovery/j4flmao-agent-skills-capability-index-20261102.json"
   },
   "first_party_identity_links_mapped": 32,
-  "third_party_identity_links_mapped": 95,
-  "unmapped_review_identity_count": 913,
+  "third_party_identity_links_mapped": 96,
+  "unmapped_review_identity_count": 914,
   "navigation_population": {
     "mapped_first_party_distinct": 32,
-    "mapped_third_party_distinct": 95,
-    "mapped_total_distinct": 127,
+    "mapped_third_party_distinct": 96,
+    "mapped_total_distinct": 128,
     "subdomains_with_evidence_linked_examples": 103,
     "total_subdomains": 247,
     "status": "Partial identity-level navigation from the dated evidence snapshot; current source freshness and eligibility require exact companion/package inspection.",
     "no_false_absence": "An empty subdomain means no evidence-linked examples yet; use the governed review name index and discovery manifests.",
     "note": "44 retired identities are historical only; 22 formerly mapped identities are retained in historical_skill_records and historical_matched_skill_ids. Independent paired host A/B and 1.5x effectiveness remain not proven.",
     "q8_study_method_examples": 50,
-    "q8_study_methods_domains": 33
+    "q8_study_methods_domains": 33,
+    "rejected_only_subdomains": 19,
+    "subdomains_with_at_least_one_non_rejected_record": 84,
+    "subdomains_without_governed_links": 144,
+    "route_classification_note": "Non-rejected static records do not establish current source freshness, rights, security, unchanged reuse or essential-outcome qualification."
   },
   "name_only_fallback_summary": {
     "review_identity_source": "registry/governed-review-name-index.json",
@@ -36270,6 +36377,335 @@
         "static_score": "17/20",
         "unchanged_use_approved": false
       }
+    ]
+  },
+  "capability_navigation_reconciliation_20261205_part3": {
+    "date": "2026-12-05",
+    "parent_commit": "787f9ea8bb42e89e4249f5b55857300635dc7280",
+    "main_reconciled": "7ae9711519c527e6594b184133d36b77c2b6b52d",
+    "governed_index_blob": "66b197e6b04dd72c87460a939f580471e2fd4bdd",
+    "authored_index_blob": "174c28026bffb1d5897bc0b54e459d35345a7a34",
+    "prior_governed_population": 1040,
+    "current_governed_population": 1042,
+    "new_unmapped_authored": [
+      "local-skills/motivation-focus-assessment",
+      "local-skills/personality-assessment"
+    ],
+    "unmapped_current_authored": 15,
+    "scope": "Navigation only; no grade changes, full-package rereview, current upstream freshness, security, behavior, rights or unchanged-use approval. Non-rejected components are not complete outcomes.",
+    "authored_historical_navigation_discrepancies_before": 38,
+    "authored_historical_navigation_discrepancies_after": 0,
+    "authored_historical_link_occurrences_added": 51,
+    "authored_historical_distinct_identities": 24,
+    "authored_historical_links": [
+      {
+        "path": "software-engineering/developer-experience",
+        "ids": [
+          "local-skills/repository-readme-architect"
+        ]
+      },
+      {
+        "path": "software-engineering/maintenance",
+        "ids": [
+          "local-skills/source-debt-triage",
+          "local-skills/agent-workspace-footprint-assessor",
+          "local-skills/repository-delivery-assessor",
+          "local-skills/ci-guard"
+        ]
+      },
+      {
+        "path": "agent-mcp-development/mcp-clients-servers",
+        "ids": [
+          "local-skills/connector-capability-risk-review"
+        ]
+      },
+      {
+        "path": "agent-mcp-development/permissions",
+        "ids": [
+          "local-skills/privilege-exposure-mapper"
+        ]
+      },
+      {
+        "path": "agent-mcp-development/evaluation",
+        "ids": [
+          "local-skills/agent-failure-boundary-analysis",
+          "local-skills/skill-trial-evidence-auditor"
+        ]
+      },
+      {
+        "path": "agent-mcp-development/agent-observability",
+        "ids": [
+          "local-skills/agent-workspace-footprint-assessor",
+          "local-skills/scheduled-work-proof-auditor"
+        ]
+      },
+      {
+        "path": "agent-mcp-development/multi-agent-collaboration",
+        "ids": [
+          "local-skills/context-continuation-contract"
+        ]
+      },
+      {
+        "path": "cloud-devops/ci-cd",
+        "ids": [
+          "local-skills/repository-delivery-assessor",
+          "local-skills/ci-guard"
+        ]
+      },
+      {
+        "path": "security/identity-access",
+        "ids": [
+          "local-skills/privilege-exposure-mapper"
+        ]
+      },
+      {
+        "path": "security/supply-chain",
+        "ids": [
+          "local-skills/connector-capability-risk-review"
+        ]
+      },
+      {
+        "path": "security/incident-response",
+        "ids": [
+          "local-skills/agent-failure-boundary-analysis"
+        ]
+      },
+      {
+        "path": "research/literature-review",
+        "ids": [
+          "local-skills/research-methods-appraiser"
+        ]
+      },
+      {
+        "path": "research/source-discovery",
+        "ids": [
+          "local-skills/technology-change-intelligence",
+          "local-skills/research-question-dossier"
+        ]
+      },
+      {
+        "path": "research/synthesis",
+        "ids": [
+          "local-skills/technology-change-intelligence",
+          "local-skills/research-question-dossier"
+        ]
+      },
+      {
+        "path": "research/fact-checking",
+        "ids": [
+          "local-skills/claim-evidence-adjudicator"
+        ]
+      },
+      {
+        "path": "research/reproducibility",
+        "ids": [
+          "local-skills/research-methods-appraiser",
+          "local-skills/skill-trial-evidence-auditor"
+        ]
+      },
+      {
+        "path": "planning/decision-frameworks",
+        "ids": [
+          "local-skills/decision-record-steward",
+          "local-skills/decision-tradeoff-workbench"
+        ]
+      },
+      {
+        "path": "marketing/content",
+        "ids": [
+          "local-skills/repository-readme-architect",
+          "local-skills/evidence-narrative-composer"
+        ]
+      },
+      {
+        "path": "marketing/seo",
+        "ids": [
+          "local-skills/business-presence-observatory"
+        ]
+      },
+      {
+        "path": "technical-writing/documentation-ia",
+        "ids": [
+          "local-skills/repository-readme-architect"
+        ]
+      },
+      {
+        "path": "communication/presentations",
+        "ids": [
+          "local-skills/evidence-narrative-composer"
+        ]
+      },
+      {
+        "path": "communication/organizational-communication",
+        "ids": [
+          "local-skills/personal-operations-control-board",
+          "local-skills/work-period-evidence-reporter"
+        ]
+      },
+      {
+        "path": "time-productivity/personal-planning",
+        "ids": [
+          "local-skills/personal-operations-control-board",
+          "local-skills/learning-evidence-progression"
+        ]
+      },
+      {
+        "path": "time-productivity/task-systems",
+        "ids": [
+          "local-skills/personal-operations-control-board"
+        ]
+      },
+      {
+        "path": "time-productivity/scheduling",
+        "ids": [
+          "local-skills/scheduled-work-proof-auditor"
+        ]
+      },
+      {
+        "path": "time-productivity/collaboration",
+        "ids": [
+          "local-skills/work-period-evidence-reporter"
+        ]
+      },
+      {
+        "path": "memory-context/context-compression",
+        "ids": [
+          "local-skills/context-continuation-contract"
+        ]
+      },
+      {
+        "path": "business/strategy",
+        "ids": [
+          "local-skills/decision-tradeoff-workbench"
+        ]
+      },
+      {
+        "path": "business/operations",
+        "ids": [
+          "local-skills/business-presence-observatory"
+        ]
+      },
+      {
+        "path": "business/governance",
+        "ids": [
+          "local-skills/decision-record-steward"
+        ]
+      },
+      {
+        "path": "career/job-search",
+        "ids": [
+          "local-skills/professional-market-evidence-scout"
+        ]
+      },
+      {
+        "path": "career/professional-development",
+        "ids": [
+          "local-skills/learning-evidence-progression"
+        ]
+      },
+      {
+        "path": "career/compensation",
+        "ids": [
+          "local-skills/professional-market-evidence-scout"
+        ]
+      },
+      {
+        "path": "education/assessment",
+        "ids": [
+          "local-skills/learning-evidence-progression"
+        ]
+      },
+      {
+        "path": "education/curriculum",
+        "ids": [
+          "local-skills/learning-evidence-progression"
+        ]
+      },
+      {
+        "path": "finance/budgeting",
+        "ids": [
+          "local-skills/statement-variance-reviewer"
+        ]
+      },
+      {
+        "path": "finance/reporting",
+        "ids": [
+          "local-skills/statement-variance-reviewer"
+        ]
+      },
+      {
+        "path": "finance/financial-literacy",
+        "ids": [
+          "local-skills/statement-variance-reviewer"
+        ]
+      }
+    ],
+    "external_mapped_before": 95,
+    "external_mapped_after": 96,
+    "rejected_only_before": 23,
+    "rejected_only_after": 19,
+    "route_additions": [
+      {
+        "id": "anthropic-knowledge-work-plugins/customer-research",
+        "path": "marketing/market-research",
+        "capability": "Synthesize existing customer and product evidence with source attribution and uncertainty; narrow secondary-research reference.",
+        "restriction": "Use only authorized customer and product sources; minimize private data and corroborate claims. Not market sizing, primary research recruitment, or product validation.",
+        "pin": "ca3e3fb2c4a1d3eea73fc003998faef6daa650b8",
+        "entrypoint_blob": "eaa5e9b99c6124f59752e7d780c2d21eff0dada6",
+        "verification_path": "registry/verification/anthropic-knowledge-work-plugins/customer-research.yaml",
+        "unchanged_use_approved": false
+      },
+      {
+        "id": "anthropic-knowledge-work-plugins/customer-research",
+        "path": "product/discovery",
+        "capability": "Investigate existing customer questions, reported problems and product evidence; not full product discovery.",
+        "restriction": "Use only authorized customer and product sources; minimize private data and corroborate claims. Not market sizing, primary research recruitment, or product validation.",
+        "pin": "ca3e3fb2c4a1d3eea73fc003998faef6daa650b8",
+        "entrypoint_blob": "eaa5e9b99c6124f59752e7d780c2d21eff0dada6",
+        "verification_path": "registry/verification/anthropic-knowledge-work-plugins/customer-research.yaml",
+        "unchanged_use_approved": false
+      },
+      {
+        "id": "mattpocock-skills/teach",
+        "path": "education/tutoring",
+        "capability": "Adapt lessons to individual learning goals and current ability, with practice and feedback.",
+        "restriction": "Requires authorized teaching workspace and compatible lesson host; no validated learning outcome.",
+        "pin": "6654f6b60cd9d5be8b54c6fafe44346dabeb3b76",
+        "entrypoint_blob": "c679eeccd48ca720c8196e5d9a9e58223abf213b",
+        "verification_path": "registry/verification/mattpocock-skills/teach.yaml",
+        "unchanged_use_approved": false
+      },
+      {
+        "id": "anthropic-knowledge-work-plugins/data-visualization",
+        "path": "analytics/dashboards",
+        "capability": "Design accessible multi-metric dashboard charts using consistent scales and small multiples.",
+        "restriction": "Chart-design component only; does not establish dashboard data integration, deployment or validation.",
+        "pin": "ca3e3fb2c4a1d3eea73fc003998faef6daa650b8",
+        "entrypoint_blob": "409cce60f59b463a8386c83cde03dc7e70be93f3",
+        "verification_path": "registry/verification/anthropic-knowledge-work-plugins/data-visualization.yaml",
+        "unchanged_use_approved": false
+      }
+    ],
+    "rejected_only_paths": [
+      "testing/end-to-end",
+      "testing/performance",
+      "agent-mcp-development/tool-design",
+      "cloud-devops/cloud-architecture",
+      "cloud-devops/infrastructure-as-code",
+      "security/privacy-engineering",
+      "planning/project-scheduling",
+      "marketing/paid-acquisition",
+      "marketing/lifecycle",
+      "product/experimentation",
+      "ux-ui/prototyping",
+      "game-design/tabletop-games",
+      "audio-voice-sound/speech-voice",
+      "video-film/preproduction",
+      "analytics/forecasting",
+      "memory-context/long-term-memory",
+      "sales/pipeline",
+      "sales/sales-operations",
+      "law/regulatory-analysis"
     ]
   }
 }
