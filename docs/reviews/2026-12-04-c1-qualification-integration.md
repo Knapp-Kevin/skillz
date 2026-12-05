@@ -1,0 +1,3 @@
+# C1 qualification integration correction
+
+Predecessor fe27ac6dd12c4977f1d0929a02e29d474d25503c had two confirmed CI causes: CORE_CASE_REQUIRES_NORMATIVE_SOURCE in engine and download handoff, and missing C1 in governed census in Workbench. Move both normative documents unchanged under references/, update entrypoint links and exact source pins. Add C1 to governed census, preserving other IDs. No engine gate changes, no expected-count bypass, no behavioral validation claim. Exact-head hosted rerun required. Package e3490dd8ed2e5aa81e49eccaec93f6783fec0977; entrypoint 5f1a37708d37bac39fe923feb82ff1f3ce4bb9fb.

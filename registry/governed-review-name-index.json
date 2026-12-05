@@ -5,9 +5,9 @@
   "lookup": "For id source/skill, read registry/verification/source/skill.yaml and registry/skills/source/skill.yaml. Read complete exact source and license/notice evidence. Search retired_legacy_ids for historical context only; retirement or discovery is not reuse authority.",
   "source_snapshot": "c252ad4d778b50ae2a9bef09c479b99ca94929a8 exact canonical census reconciliation; historical extension blocks retain original source-era evidence.",
   "record_counts": {
-    "first_party": 45,
+    "first_party": 46,
     "third_party": 995,
-    "total": 1040
+    "total": 1041
   },
   "first_party_ids": [
     "local-skills/accounting-finance",
@@ -20,6 +20,7 @@
     "local-skills/communication-style-assessment",
     "local-skills/connector-capability-risk-review",
     "local-skills/context-continuation-contract",
+    "local-skills/critical-business-infrastructure-discovery",
     "local-skills/decision-record-steward",
     "local-skills/decision-tradeoff-workbench",
     "local-skills/develop-melodic-motif",
@@ -1582,13 +1583,13 @@
     "corpus_wide_novelty_claim": false
   },
   "identity_reconciliation": {
-    "source_commit": "c252ad4d778b50ae2a9bef09c479b99ca94929a8",
-    "paired_verification_and_provenance": 1084,
-    "current_list_identities": 1040,
+    "source_commit": "fe27ac6dd12c4977f1d0929a02e29d474d25503c",
+    "paired_verification_and_provenance": 1085,
+    "current_list_identities": 1041,
     "retired_historical": 44,
-    "all_companion_identities": 1084,
+    "all_companion_identities": 1085,
     "capability_directory_note": "Dated partial capability crosswalk, not updated by identity reconciliation. Consult current companions.",
     "historical_evidence": "Migration, registry/reviews, registry/evaluation, historic issues and source snapshots remain searchable; census is not a count of every historical evaluation event.",
-    "scope_note": "Canonical census includes communication-style-assessment and its exact companion pair; verify at integration tree."
+    "scope_note": "Canonical census includes C1 and communication-style-assessment companion pairs; verify at integration tree."
   }
 }

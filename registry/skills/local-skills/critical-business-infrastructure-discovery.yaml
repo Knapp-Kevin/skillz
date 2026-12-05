@@ -4,8 +4,8 @@ skill_version: "0.9.1"
 source_id: local-skills
 copyright_holder: Kevin Knapp
 local_path: skills/authored/critical-business-infrastructure-discovery/SKILL.md
-content_blob_sha: 5b35d2d59980564d2a63ccda966c5b5bdfbc9a92
-complete_package_tree_sha: e29430872c6c981b8130e83013dbafe75b62115f
+content_blob_sha: 5f1a37708d37bac39fe923feb82ff1f3ce4bb9fb
+complete_package_tree_sha: e3490dd8ed2e5aa81e49eccaec93f6783fec0977
 display_name: Critical Business Infrastructure Discovery
 source_repository: https://github.com/Knapp-Kevin/skillz
 source_path: skills/authored/critical-business-infrastructure-discovery/SKILL.md
