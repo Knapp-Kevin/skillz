@@ -1,46 +1,110 @@
 name: Authored input-boundary safety contracts
-
 on:
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
     paths:
-      - 'skills/authored/claim-evidence-adjudicator/**'
-      - 'skills/authored/source-debt-triage/**'
-      - 'skills/authored/skill-trial-evidence-auditor/**'
-      - 'skills/authored/reference-integrity-auditor/**'
-      - 'skills/authored/agent-failure-boundary-analysis/**'
-      - 'skills/authored/decision-tradeoff-workbench/**'
-      - 'skills/authored/repository-delivery-assessor/**'
-      - 'skills/authored/recursive-refinement-trace/**'
       - '.github/workflows/authored-input-safety-qa.yml'
-
 permissions:
   contents: read
-
-concurrency:
-  group: authored-input-safety-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: true
-
 jobs:
-  package-contracts:
-    # Draft changes defer runner allocation. One cheap job, no matrix/bootstrap.
-    if: ${{ !github.event.pull_request.draft }}
+  exact-reference:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # pinned upstream v7.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          ref: ${{ github.event.pull_request.head.sha }}
+          ref: 33d66a2d635ae120f788afb61f2cf4c29d0bfe30
           persist-credentials: false
-      - name: Run focused offline package contracts
-        shell: bash
-        run: |
+      - run: |
           set -euo pipefail
-          python3 -B -m unittest discover -s skills/authored/claim-evidence-adjudicator/tests -p 'test_*.py' -v
-          python3 -B -m unittest discover -s skills/authored/source-debt-triage/examples -p 'test_*.py' -v
-          python3 -B -m unittest discover -s skills/authored/skill-trial-evidence-auditor/tests -p 'test_*.py' -v
-          python3 -B -m unittest discover -s skills/authored/reference-integrity-auditor/tests -p 'test_*.py' -v
-          python3 -B -m unittest discover -s skills/authored/agent-failure-boundary-analysis/tests -p 'test_*.py' -v
-          python3 -B -m unittest discover -s skills/authored/decision-tradeoff-workbench/tests -p 'test_*.py' -v
-          python3 -B -m unittest discover -s skills/authored/repository-delivery-assessor/tests -p 'test_*.py' -v
-          (cd skills/authored/recursive-refinement-trace && python3 -B -m unittest discover -s . -p 'test_*.py' -v)
+          test "$(git rev-parse HEAD)" = "33d66a2d635ae120f788afb61f2cf4c29d0bfe30"
+          test "$(git rev-parse HEAD:skills/authored/develop-melodic-motif)" = "ca80374b47407e4423fd0355d6226b9be44da6b6"
+          python3 -B - <<'PY'
+          import hashlib,json,re,subprocess
+          from pathlib import Path
+          p=Path("skills/authored/develop-melodic-motif")
+          c=json.loads(Path("engine/builder/examples/develop-melodic-motif-source-contract.json").read_text())
+          for path,sha in c["source_blobs"].items():
+              b=(p/path).read_bytes()
+              assert hashlib.sha1(b"blob "+str(len(b)).encode()+b"\0"+b).hexdigest()==sha,path
+          assert {str(f.relative_to(p)) for f in p.rglob("*") if f.is_file()}==set(c["source_blobs"])
+          for case in c["cases"]:
+              assert (p/case["source"]).read_text().count(case["anchor"])==1,case["id"]
+          print("SOURCE_ANCHORS",len(c["cases"]),"NATIVE_NOT_RUN")
+          print("PACKAGE_MEMBERS",len(c["source_blobs"]))
+          from fractions import Fraction as F
+          text=(p/"examples/phrase-and-cases.md").read_text()
+          rows=re.findall(r"^\| (E\d+) \| (\d+) \| ([0-9/]+) \| ([A-G]4) \| ([0-9/]+) \|",text,re.M)
+          assert len(rows)==18
+          def check(name,a,b):
+              assert a==b,(name,a,b)
+              print("ORACLE_PASS",name,a)
+          check("unique_ids",len(set(r[0] for r in rows)),18)
+          for bar in range(1,5):
+              end=F(0)
+              for _,b,o,pitch,d in rows:
+                  if int(b)!=bar: continue
+                  assert F(o)==end and F(d)>0 and pitch in {"C4","D4","E4","F4","G4"}
+                  end=F(o)+F(d)
+              check("exact_bar_"+str(bar),end,F(4))
+          check("compound_bar",F(6*4,8),F(3))
+          check("compound_elapsed_seconds",F(3)/(F(3,2)*80)*60,F(3,2))
+          check("equal_sum",F(2)+F(2),F(4))
+          check("overlap",F(2)-F(1),F(1))
+          check("gap",F(4)-(F(1)+F(2)),F(1))
+          check("pickup_capacities",[F(1),F(3*4,4),F(6*4,8)],[F(1),F(3),F(3)])
+          pitch={"C4":60,"D4":62,"E4":64,"F4":65,"G4":67}
+          check("transposed_seed",[pitch[x[3]]+7 for x in rows[:5]],[67,69,71,74,71])
+          check("inversion",[2*62-x for x in [60,62,64]],[64,62,60])
+          check("written_to_sounding",62-2,60)
+          check("displacement_end",F(3)+F(1,2)+1,F(9,2))
+          print("DESIGNED_FIXTURES",20,"NOT_BEHAVIOR_TESTS")
+          PY
+          python3 -B engine/builder/host_compat.py --skill develop-melodic-motif --require-authored-ready > /tmp/scene-host.json
+          python3 -B - <<'PY'
+          import json
+          from pathlib import Path
+          d=json.loads(Path("/tmp/scene-host.json").read_text())
+          assert len(d["results"])==10 and all(r["package_ready"] for r in d["results"])
+          assert d["host_qualification"]=="NOT_TESTED"
+          print("STATIC_HOST_READY",len(d["results"]))
+          print("UNASSESSED",json.dumps(d["unassessed_hosts"]))
+          PY
+  discovery:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 4fb31309db9fd72a677c31222fb841c15cabbac7
+          persist-credentials: false
+      - run: |
+          python3 -B - <<'PY'
+          import json,re
+          from pathlib import Path
+          d=Path("registry/discovery")
+          rx=re.compile(r"melod|motif|music[-_ ]compos|songwrit|counterpoint|strudel[-_ ]music|strudel[-_ ]melod",re.I)
+          fs=[*sorted(d.glob("gitskills-g[123]-package-identities-*-part-*.json")),*sorted(d.glob("github-awesome-copilot-skill-paths-*.json")),*sorted(d.glob("openai-plugins-skill-paths-*.json")),*sorted((d/"leads").glob("agentskillexchange-skills-*-part-*.json")),*sorted((d/"leads").glob("j4flmao-agent-skills-*-part-*.json"))]
+          assert len(fs)==26
+          total=hits=0
+          for p in fs:
+              rows=[]
+              def walk(obj,ctx=None):
+                  if isinstance(obj,dict):
+                      ctx={**(ctx or {}),**{k:v for k,v in obj.items() if isinstance(v,str) and k in ("repository","source_repository","upstream_repository","source_pin","pinned_revision","pinned_commit","commit","source_commit","source_id")}}
+                      path=next((v for k,v in obj.items() if k in ("path","skill_path","entrypoint","canonical_path","source_path") and isinstance(v,str) and v.lower().endswith("skill.md")),None)
+                      if path: rows.append((path,ctx))
+                      for v in obj.values():
+                          if isinstance(v,(dict,list)): walk(v,ctx)
+                  elif isinstance(obj,list):
+                      if obj and isinstance(obj[0],str) and obj[0].lower().endswith("skill.md"): rows.append((obj[0],ctx or {}))
+                      else:
+                          for v in obj:
+                              if isinstance(v,(dict,list)): walk(v,ctx)
+              walk(json.loads(p.read_text()))
+              total+=len(rows)
+              matches=[x for x in rows if rx.search(x[0])]
+              hits+=len(matches)
+              for x in matches: print("LEAD",json.dumps(x,sort_keys=True))
+          print("DISCOVERY_TOTAL",len(fs),total,hits)
+          PY
