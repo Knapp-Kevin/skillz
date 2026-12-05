@@ -7,62 +7,33 @@ on:
 permissions:
   contents: read
 jobs:
-  curator-baseline:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 8
-    strategy:
-      fail-fast: false
-      matrix:
-        python-version: ['3.9', '3.11', '3.13']
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        with:
-          ref: 4fb31309db9fd72a677c31222fb841c15cabbac7
-          persist-credentials: false
-      - uses: actions/setup-python@v6
-        with:
-          python-version: ${{ matrix.python-version }}
-      - run: |
-          set -euo pipefail
-          test "$(git rev-parse HEAD)" = "4fb31309db9fd72a677c31222fb841c15cabbac7"
-          test "$(git rev-parse HEAD:skills/authored/file-lifecycle-curator)" = "87a8db631fd2a9b84a92e5a886d983d3c1437e18"
-          cd skills/authored/file-lifecycle-curator
-          python -B -m unittest discover -s tests -p 'test_*.py' -v
-  indexed-discovery:
+  curator-counterexamples:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          ref: 4fb31309db9fd72a677c31222fb841c15cabbac7
+          ref: 97f3ef66788dd354b63cb02d6102b2670194d5ce
           persist-credentials: false
-      - run: |
-          python3 -B - <<'PY'
-          import json,re
-          from pathlib import Path
-          d=Path("registry/discovery")
-          rx=re.compile(r"(?:file|folder|document|library)[-_ ](?:organiz|curat|index|manag|maintenance|catalog)|(?:knowledge|memory)[-_ ](?:retriev|index|catalog|mainten)|(?:scheduled|recurring)[-_ ](?:mainten|curat|agent)|personal[-_ ]knowledge|document[-_ ]search",re.I)
-          fs=[*sorted(d.glob("gitskills-g[123]-package-identities-*-part-*.json")),*sorted(d.glob("github-awesome-copilot-skill-paths-*.json")),*sorted(d.glob("openai-plugins-skill-paths-*.json")),*sorted((d/"leads").glob("agentskillexchange-skills-*-part-*.json")),*sorted((d/"leads").glob("j4flmao-agent-skills-*-part-*.json"))]
-          assert len(fs)==26
-          total=hits=0
-          for p in fs:
-              rows=[]
-              def walk(obj,ctx=None):
-                  if isinstance(obj,dict):
-                      ctx={**(ctx or {}),**{k:v for k,v in obj.items() if isinstance(v,str) and k in ("repository","source_repository","upstream_repository","source_pin","pinned_revision","pinned_commit","commit","source_commit","source_id")}}
-                      path=next((v for k,v in obj.items() if k in ("path","skill_path","entrypoint","canonical_path","source_path") and isinstance(v,str) and v.lower().endswith("skill.md")),None)
-                      if path: rows.append((path,ctx))
-                      for v in obj.values():
-                          if isinstance(v,(dict,list)): walk(v,ctx)
-                  elif isinstance(obj,list):
-                      if obj and isinstance(obj[0],str) and obj[0].lower().endswith("skill.md"): rows.append((obj[0],ctx or {}))
-                      else:
-                          for v in obj:
-                              if isinstance(v,(dict,list)): walk(v,ctx)
-              walk(json.loads(p.read_text()))
-              total+=len(rows)
-              matches=[x for x in rows if rx.search(x[0])]
-              hits+=len(matches)
-              for x in matches: print("LEAD",json.dumps(x,sort_keys=True))
-          print("DISCOVERY_TOTAL",len(fs),total,hits)
+      - name: Exact candidate synthetic challenges
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "97f3ef66788dd354b63cb02d6102b2670194d5ce"
+          test "$(git rev-parse HEAD:skills/authored/file-lifecycle-curator)" = "a1a93f535b510347c23c359eaec0de127b73c935"
+          cd skills/authored/file-lifecycle-curator
+          PYTHONPATH=tests python3 -B - <<'PY'
+          import copy, json
+          from test_recurring_access import RecurringAccessTests, access, reconcile
+          t=RecurringAccessTests(); t.setUp()
+          print("PROBE_CONFIG_WITHOUT_EXACT_SLOT",t.setup_status())
+          r=dict(scheduler_id="unbound-other-job",config=t.config,enabled=True,readback_verified=True)
+          print("PROBE_UNBOUND_SCHEDULER",t.setup_status(lookup="existing",receipt=r))
+          print("PROBE_REPEATED_OFFER",t.setup_status(choice="undecided"),t.setup_status(choice="undecided"))
+          c=t.candidates(); c[0]["disclosure_check"]="denied"
+          try:
+              out=t.query(candidates=[c[0],copy.deepcopy(c[0]),c[1]])
+              print("PROBE_HIDDEN_DUPLICATE",out["status"],len(out["results"]))
+          except reconcile.Invalid:
+              print("PROBE_HIDDEN_DUPLICATE","INVALID_INSTEAD_OF_SUPPRESSION")
+          print("PROBE_INVOCATION_GATE_PRESENT",hasattr(access,"run_decision"))
           PY
