@@ -19,7 +19,7 @@
       "const": "agentic-ai-workflow-security-assessment"
     },
     "base_skill_version": {
-      "const": "0.1.0"
+      "const": "0.2.0"
     },
     "base_package_tree_sha1": {
       "type": "string",
