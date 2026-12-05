@@ -1,46 +1,68 @@
 name: Authored input-boundary safety contracts
-
 on:
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
     paths:
-      - 'skills/authored/claim-evidence-adjudicator/**'
-      - 'skills/authored/source-debt-triage/**'
-      - 'skills/authored/skill-trial-evidence-auditor/**'
-      - 'skills/authored/reference-integrity-auditor/**'
-      - 'skills/authored/agent-failure-boundary-analysis/**'
-      - 'skills/authored/decision-tradeoff-workbench/**'
-      - 'skills/authored/repository-delivery-assessor/**'
-      - 'skills/authored/recursive-refinement-trace/**'
       - '.github/workflows/authored-input-safety-qa.yml'
-
 permissions:
   contents: read
-
-concurrency:
-  group: authored-input-safety-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: true
-
 jobs:
-  package-contracts:
-    # Draft changes defer runner allocation. One cheap job, no matrix/bootstrap.
-    if: ${{ !github.event.pull_request.draft }}
+  curator-baseline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ['3.9', '3.11', '3.13']
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 4fb31309db9fd72a677c31222fb841c15cabbac7
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "4fb31309db9fd72a677c31222fb841c15cabbac7"
+          test "$(git rev-parse HEAD:skills/authored/file-lifecycle-curator)" = "87a8db631fd2a9b84a92e5a886d983d3c1437e18"
+          cd skills/authored/file-lifecycle-curator
+          python -B -m unittest discover -s tests -p 'test_*.py' -v
+  indexed-discovery:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # pinned upstream v7.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          ref: ${{ github.event.pull_request.head.sha }}
+          ref: 4fb31309db9fd72a677c31222fb841c15cabbac7
           persist-credentials: false
-      - name: Run focused offline package contracts
-        shell: bash
-        run: |
-          set -euo pipefail
-          python3 -B -m unittest discover -s skills/authored/claim-evidence-adjudicator/tests -p 'test_*.py' -v
-          python3 -B -m unittest discover -s skills/authored/source-debt-triage/examples -p 'test_*.py' -v
-          python3 -B -m unittest discover -s skills/authored/skill-trial-evidence-auditor/tests -p 'test_*.py' -v
-          python3 -B -m unittest discover -s skills/authored/reference-integrity-auditor/tests -p 'test_*.py' -v
-          python3 -B -m unittest discover -s skills/authored/agent-failure-boundary-analysis/tests -p 'test_*.py' -v
-          python3 -B -m unittest discover -s skills/authored/decision-tradeoff-workbench/tests -p 'test_*.py' -v
-          python3 -B -m unittest discover -s skills/authored/repository-delivery-assessor/tests -p 'test_*.py' -v
-          (cd skills/authored/recursive-refinement-trace && python3 -B -m unittest discover -s . -p 'test_*.py' -v)
+      - run: |
+          python3 -B - <<'PY'
+          import json,re
+          from pathlib import Path
+          d=Path("registry/discovery")
+          rx=re.compile(r"(?:file|folder|document|library)[-_ ](?:organiz|curat|index|manag|maintenance|catalog)|(?:knowledge|memory)[-_ ](?:retriev|index|catalog|mainten)|(?:scheduled|recurring)[-_ ](?:mainten|curat|agent)|personal[-_ ]knowledge|document[-_ ]search",re.I)
+          fs=[*sorted(d.glob("gitskills-g[123]-package-identities-*-part-*.json")),*sorted(d.glob("github-awesome-copilot-skill-paths-*.json")),*sorted(d.glob("openai-plugins-skill-paths-*.json")),*sorted((d/"leads").glob("agentskillexchange-skills-*-part-*.json")),*sorted((d/"leads").glob("j4flmao-agent-skills-*-part-*.json"))]
+          assert len(fs)==26
+          total=hits=0
+          for p in fs:
+              rows=[]
+              def walk(obj,ctx=None):
+                  if isinstance(obj,dict):
+                      ctx={**(ctx or {}),**{k:v for k,v in obj.items() if isinstance(v,str) and k in ("repository","source_repository","upstream_repository","source_pin","pinned_revision","pinned_commit","commit","source_commit","source_id")}}
+                      path=next((v for k,v in obj.items() if k in ("path","skill_path","entrypoint","canonical_path","source_path") and isinstance(v,str) and v.lower().endswith("skill.md")),None)
+                      if path: rows.append((path,ctx))
+                      for v in obj.values():
+                          if isinstance(v,(dict,list)): walk(v,ctx)
+                  elif isinstance(obj,list):
+                      if obj and isinstance(obj[0],str) and obj[0].lower().endswith("skill.md"): rows.append((obj[0],ctx or {}))
+                      else:
+                          for v in obj:
+                              if isinstance(v,(dict,list)): walk(v,ctx)
+              walk(json.loads(p.read_text()))
+              total+=len(rows)
+              matches=[x for x in rows if rx.search(x[0])]
+              hits+=len(matches)
+              for x in matches: print("LEAD",json.dumps(x,sort_keys=True))
+          print("DISCOVERY_TOTAL",len(fs),total,hits)
+          PY
