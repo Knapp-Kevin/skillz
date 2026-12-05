@@ -28,6 +28,7 @@ body:
         - "ci-guard"
         - "claim-evidence-adjudicator"
         - "communication-style-assessment"
+        - "personality-assessment"
         - "connector-capability-risk-review"
         - "context-continuation-contract"
         - "decision-record-steward"

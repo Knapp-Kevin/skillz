@@ -1535,6 +1535,33 @@
       "rights_note": "Original informal reflection; no proprietary instrument items or scoring; no official equivalence or psychometric claim.",
       "package_version": "0.9.1",
       "review_note": "Independent exact v0.9.1 ACCEPT_SCOPE for stable portable source reference only: https://github.com/Knapp-Kevin/skillz/issues/1141#issuecomment-7429873717. Seven static regression suites (167 checks) passed; ten assessed host packaging profiles ready, two unassessed; three hosted workflows passed. Four single-run controlled emulation scripts reported successful, not native host tests. 92 behavioral definitions NOT_RUN as suite; 54 source anchors verified. Seven reviewer advisories, unrelated registry validation failures, vendor rights owner confirmation and contextual same-account independence limitations retained. Owner gate, integrated-head checks and actual delivery pending. No numeric rubric, professional, psychometric or production validation. See docs/reviews/2026-12-04-communication-style-assessment-v091-admission.md."
+    },
+    {
+      "id": "personality-assessment",
+      "display_name": "Personality Assessment",
+      "source_class": "first-party-authored",
+      "origin_issue": "https://github.com/Knapp-Kevin/skillz/issues/1153",
+      "package_path": "skills/authored/personality-assessment",
+      "entrypoint": "skills/authored/personality-assessment/SKILL.md",
+      "source_repository": "https://github.com/Knapp-Kevin/skillz",
+      "license_spdx": "MIT",
+      "license_file": "skills/authored/personality-assessment/LICENSE",
+      "license_inheritance": "Original Skillz instructions and code MIT; IPIP items and keys public domain, not relicensed as proprietary content.",
+      "copyright_holder": "Kevin Knapp",
+      "license_verified_at": "2026-12-04",
+      "provenance_path": "registry/skills/local-skills/personality-assessment.yaml",
+      "verification_path": "registry/verification/local-skills/personality-assessment.yaml",
+      "skill_blob_sha": "4c343230a761efe883f15bb049b7a3c089bafe5d",
+      "package_tree_sha": "98aa3f7c949de31f35db449a7abef03e6de2d63d",
+      "package_file_count": 8,
+      "review_status": "needs-re-review",
+      "review_score": "NOT_ASSESSED_NUMERIC_RUBRIC",
+      "behavioral_validation": "not-run",
+      "host_authority": "generate-only; no persistence or external actions",
+      "publication_status": "reference-only-not-production-qualified",
+      "rights_note": "Public-domain IPIP item text/keys from original sources; original qualitative scenarios, no proprietary items, official result or psychometric claim.",
+      "package_version": "0.1.0",
+      "review_note": "Author development candidate v0.1.0 (#1153), G0 bounded BUILD/REUSE public-domain IPIP disposition #7430975741. Two broad trait measures (70 item entries), two original qualitative lenses, optional offline arithmetic helper, 36 behavioral definitions NOT_RUN. Deep facet and additional personality modules pending. No independent review, admission, publication or psychometric validation of agent administration."
     }
   ]
 }

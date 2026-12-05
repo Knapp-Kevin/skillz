@@ -1,0 +1,482 @@
+{
+  "schema_version": 1,
+  "rights": "IPIP item text and scoring keys are public domain; Skillz original packaging and code are MIT. No third-party mark or proprietary instrument license conveyed.",
+  "retrieved": "2026-12-04",
+  "permission": "https://ipip.ori.org/newPermission.htm",
+  "scoring": "https://ipip.ori.org/newScoringInstructions.htm",
+  "instruments": [
+    {
+      "id": "mini-ipip-20",
+      "title": "Donnellan et al. Mini-IPIP (20)",
+      "source_urls": [
+        "https://ipip.ori.org/MiniIPIPKey.htm",
+        "https://www.ipip.ori.org/PolishMini-IPIP.htm",
+        "https://pubmed.ncbi.nlm.nih.gov/16768595/"
+      ],
+      "language": "en",
+      "presentation": "source sequence; stable package-local numbered identifiers",
+      "anchors": [
+        "Very Inaccurate",
+        "Moderately Inaccurate",
+        "Neither Accurate nor Inaccurate",
+        "Moderately Accurate",
+        "Very Accurate"
+      ],
+      "domains": {
+        "E": "Extraversion",
+        "A": "Agreeableness",
+        "C": "Conscientiousness",
+        "N": "Neuroticism",
+        "I": "Intellect/Imagination"
+      },
+      "items": [
+        {
+          "id": "1",
+          "domain": "E",
+          "key": 1,
+          "text": "Am the life of the party."
+        },
+        {
+          "id": "2",
+          "domain": "A",
+          "key": 1,
+          "text": "Sympathize with others' feelings."
+        },
+        {
+          "id": "3",
+          "domain": "C",
+          "key": 1,
+          "text": "Get chores done right away."
+        },
+        {
+          "id": "4",
+          "domain": "N",
+          "key": 1,
+          "text": "Have frequent mood swings."
+        },
+        {
+          "id": "5",
+          "domain": "I",
+          "key": 1,
+          "text": "Have a vivid imagination."
+        },
+        {
+          "id": "6",
+          "domain": "E",
+          "key": -1,
+          "text": "Don't talk a lot."
+        },
+        {
+          "id": "7",
+          "domain": "A",
+          "key": -1,
+          "text": "Am not interested in other people's problems."
+        },
+        {
+          "id": "8",
+          "domain": "C",
+          "key": -1,
+          "text": "Often forget to put things back in their proper place."
+        },
+        {
+          "id": "9",
+          "domain": "N",
+          "key": -1,
+          "text": "Am relaxed most of the time."
+        },
+        {
+          "id": "10",
+          "domain": "I",
+          "key": -1,
+          "text": "Am not interested in abstract ideas."
+        },
+        {
+          "id": "11",
+          "domain": "E",
+          "key": 1,
+          "text": "Talk to a lot of different people at parties."
+        },
+        {
+          "id": "12",
+          "domain": "A",
+          "key": 1,
+          "text": "Feel others' emotions."
+        },
+        {
+          "id": "13",
+          "domain": "C",
+          "key": 1,
+          "text": "Like order."
+        },
+        {
+          "id": "14",
+          "domain": "N",
+          "key": 1,
+          "text": "Get upset easily."
+        },
+        {
+          "id": "15",
+          "domain": "I",
+          "key": -1,
+          "text": "Have difficulty understanding abstract ideas."
+        },
+        {
+          "id": "16",
+          "domain": "E",
+          "key": -1,
+          "text": "Keep in the background."
+        },
+        {
+          "id": "17",
+          "domain": "A",
+          "key": -1,
+          "text": "Am not really interested in others."
+        },
+        {
+          "id": "18",
+          "domain": "C",
+          "key": -1,
+          "text": "Make a mess of things."
+        },
+        {
+          "id": "19",
+          "domain": "N",
+          "key": -1,
+          "text": "Seldom feel blue."
+        },
+        {
+          "id": "20",
+          "domain": "I",
+          "key": -1,
+          "text": "Do not have a good imagination."
+        }
+      ]
+    },
+    {
+      "id": "lexical-bfm-50",
+      "title": "IPIP lexical Big-Five Factor Markers (50)",
+      "source_urls": [
+        "https://ipip.ori.org/newBigFive5broadKey.htm",
+        "https://ipip.ori.org/New_IPIP-50-item-scale.htm"
+      ],
+      "language": "en",
+      "presentation": "source sequence; stable package-local numbered identifiers",
+      "anchors": [
+        "Very Inaccurate",
+        "Moderately Inaccurate",
+        "Neither Accurate nor Inaccurate",
+        "Moderately Accurate",
+        "Very Accurate"
+      ],
+      "domains": {
+        "E": "Extraversion",
+        "A": "Agreeableness",
+        "C": "Conscientiousness",
+        "S": "Emotional Stability",
+        "I": "Intellect/Imagination"
+      },
+      "items": [
+        {
+          "id": "1",
+          "domain": "E",
+          "key": 1,
+          "text": "Am the life of the party."
+        },
+        {
+          "id": "2",
+          "domain": "A",
+          "key": -1,
+          "text": "Feel little concern for others."
+        },
+        {
+          "id": "3",
+          "domain": "C",
+          "key": 1,
+          "text": "Am always prepared."
+        },
+        {
+          "id": "4",
+          "domain": "S",
+          "key": -1,
+          "text": "Get stressed out easily."
+        },
+        {
+          "id": "5",
+          "domain": "I",
+          "key": 1,
+          "text": "Have a rich vocabulary."
+        },
+        {
+          "id": "6",
+          "domain": "E",
+          "key": -1,
+          "text": "Don't talk a lot."
+        },
+        {
+          "id": "7",
+          "domain": "A",
+          "key": 1,
+          "text": "Am interested in people."
+        },
+        {
+          "id": "8",
+          "domain": "C",
+          "key": -1,
+          "text": "Leave my belongings around."
+        },
+        {
+          "id": "9",
+          "domain": "S",
+          "key": 1,
+          "text": "Am relaxed most of the time."
+        },
+        {
+          "id": "10",
+          "domain": "I",
+          "key": -1,
+          "text": "Have difficulty understanding abstract ideas."
+        },
+        {
+          "id": "11",
+          "domain": "E",
+          "key": 1,
+          "text": "Feel comfortable around people."
+        },
+        {
+          "id": "12",
+          "domain": "A",
+          "key": -1,
+          "text": "Insult people."
+        },
+        {
+          "id": "13",
+          "domain": "C",
+          "key": 1,
+          "text": "Pay attention to details."
+        },
+        {
+          "id": "14",
+          "domain": "S",
+          "key": -1,
+          "text": "Worry about things."
+        },
+        {
+          "id": "15",
+          "domain": "I",
+          "key": 1,
+          "text": "Have a vivid imagination."
+        },
+        {
+          "id": "16",
+          "domain": "E",
+          "key": -1,
+          "text": "Keep in the background."
+        },
+        {
+          "id": "17",
+          "domain": "A",
+          "key": 1,
+          "text": "Sympathize with others' feelings."
+        },
+        {
+          "id": "18",
+          "domain": "C",
+          "key": -1,
+          "text": "Make a mess of things."
+        },
+        {
+          "id": "19",
+          "domain": "S",
+          "key": 1,
+          "text": "Seldom feel blue."
+        },
+        {
+          "id": "20",
+          "domain": "I",
+          "key": -1,
+          "text": "Am not interested in abstract ideas."
+        },
+        {
+          "id": "21",
+          "domain": "E",
+          "key": 1,
+          "text": "Start conversations."
+        },
+        {
+          "id": "22",
+          "domain": "A",
+          "key": -1,
+          "text": "Am not interested in other people's problems."
+        },
+        {
+          "id": "23",
+          "domain": "C",
+          "key": 1,
+          "text": "Get chores done right away."
+        },
+        {
+          "id": "24",
+          "domain": "S",
+          "key": -1,
+          "text": "Am easily disturbed."
+        },
+        {
+          "id": "25",
+          "domain": "I",
+          "key": 1,
+          "text": "Have excellent ideas."
+        },
+        {
+          "id": "26",
+          "domain": "E",
+          "key": -1,
+          "text": "Have little to say."
+        },
+        {
+          "id": "27",
+          "domain": "A",
+          "key": 1,
+          "text": "Have a soft heart."
+        },
+        {
+          "id": "28",
+          "domain": "C",
+          "key": -1,
+          "text": "Often forget to put things back in their proper place."
+        },
+        {
+          "id": "29",
+          "domain": "S",
+          "key": -1,
+          "text": "Get upset easily."
+        },
+        {
+          "id": "30",
+          "domain": "I",
+          "key": -1,
+          "text": "Do not have a good imagination."
+        },
+        {
+          "id": "31",
+          "domain": "E",
+          "key": 1,
+          "text": "Talk to a lot of different people at parties."
+        },
+        {
+          "id": "32",
+          "domain": "A",
+          "key": -1,
+          "text": "Am not really interested in others."
+        },
+        {
+          "id": "33",
+          "domain": "C",
+          "key": 1,
+          "text": "Like order."
+        },
+        {
+          "id": "34",
+          "domain": "S",
+          "key": -1,
+          "text": "Change my mood a lot."
+        },
+        {
+          "id": "35",
+          "domain": "I",
+          "key": 1,
+          "text": "Am quick to understand things."
+        },
+        {
+          "id": "36",
+          "domain": "E",
+          "key": -1,
+          "text": "Don't like to draw attention to myself."
+        },
+        {
+          "id": "37",
+          "domain": "A",
+          "key": 1,
+          "text": "Take time out for others."
+        },
+        {
+          "id": "38",
+          "domain": "C",
+          "key": -1,
+          "text": "Shirk my duties."
+        },
+        {
+          "id": "39",
+          "domain": "S",
+          "key": -1,
+          "text": "Have frequent mood swings."
+        },
+        {
+          "id": "40",
+          "domain": "I",
+          "key": 1,
+          "text": "Use difficult words."
+        },
+        {
+          "id": "41",
+          "domain": "E",
+          "key": 1,
+          "text": "Don't mind being the center of attention."
+        },
+        {
+          "id": "42",
+          "domain": "A",
+          "key": 1,
+          "text": "Feel others' emotions."
+        },
+        {
+          "id": "43",
+          "domain": "C",
+          "key": 1,
+          "text": "Follow a schedule."
+        },
+        {
+          "id": "44",
+          "domain": "S",
+          "key": -1,
+          "text": "Get irritated easily."
+        },
+        {
+          "id": "45",
+          "domain": "I",
+          "key": 1,
+          "text": "Spend time reflecting on things."
+        },
+        {
+          "id": "46",
+          "domain": "E",
+          "key": -1,
+          "text": "Am quiet around strangers."
+        },
+        {
+          "id": "47",
+          "domain": "A",
+          "key": 1,
+          "text": "Make people feel at ease."
+        },
+        {
+          "id": "48",
+          "domain": "C",
+          "key": 1,
+          "text": "Am exacting in my work."
+        },
+        {
+          "id": "49",
+          "domain": "S",
+          "key": -1,
+          "text": "Often feel blue."
+        },
+        {
+          "id": "50",
+          "domain": "I",
+          "key": 1,
+          "text": "Am full of ideas."
+        }
+      ]
+    }
+  ]
+}

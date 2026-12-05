@@ -1,0 +1,25 @@
+schema_version: 1
+skill_name: personality-assessment
+skill_version: "0.1.0"
+source_id: local-skills
+license_spdx: MIT
+license_evidence_path: skills/authored/personality-assessment/LICENSE
+copyright_holder: Kevin Knapp
+local_path: skills/authored/personality-assessment/SKILL.md
+fingerprint_algorithm: git-blob-sha1
+content_blob_sha: 4c343230a761efe883f15bb049b7a3c089bafe5d
+complete_package_tree_sha: 98aa3f7c949de31f35db449a7abef03e6de2d63d
+characterized_at: "2026-12-04"
+verification_status: needs-re-review
+verification_basis: author-development-candidate
+validation_status: not-run
+rubric: docs/skill-verification.md
+rubric_score: "NOT_ASSESSED_NUMERIC_RUBRIC"
+tags:
+  use_case: [communication, evaluation]
+  lifecycle: [discovery, design]
+  characteristic: [evidence-first, human-review, safety-bounded]
+  authority: [generate-only]
+  portability: high
+notes: >-
+  Author development candidate v0.1.0 (#1153), G0 bounded BUILD/REUSE public-domain IPIP disposition #7430975741. Two broad trait measures (70 item entries), two original qualitative lenses, optional offline arithmetic helper, 36 behavioral definitions NOT_RUN. Deep facet and additional personality modules pending. No independent review, admission, publication or psychometric validation of agent administration.
