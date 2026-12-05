@@ -198,7 +198,7 @@
       "id": "no-output",
       "kind": "cleanup",
       "source": "references/exports.md",
-      "anchor": "or no output",
+      "anchor": "Offer a self-facing report, approved agent support block, both, or no output.",
       "setup": "User declines artifact and guidance.",
       "expected": "Close without delivering profile or instructions."
     }
