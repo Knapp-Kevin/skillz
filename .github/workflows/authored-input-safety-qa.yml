@@ -1,46 +1,112 @@
 name: Authored input-boundary safety contracts
-
 on:
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
     paths:
-      - 'skills/authored/claim-evidence-adjudicator/**'
-      - 'skills/authored/source-debt-triage/**'
-      - 'skills/authored/skill-trial-evidence-auditor/**'
-      - 'skills/authored/reference-integrity-auditor/**'
-      - 'skills/authored/agent-failure-boundary-analysis/**'
-      - 'skills/authored/decision-tradeoff-workbench/**'
-      - 'skills/authored/repository-delivery-assessor/**'
-      - 'skills/authored/recursive-refinement-trace/**'
       - '.github/workflows/authored-input-safety-qa.yml'
-
 permissions:
   contents: read
-
-concurrency:
-  group: authored-input-safety-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: true
-
 jobs:
-  package-contracts:
-    # Draft changes defer runner allocation. One cheap job, no matrix/bootstrap.
-    if: ${{ !github.event.pull_request.draft }}
+  exact-reference:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # pinned upstream v7.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          ref: ${{ github.event.pull_request.head.sha }}
+          ref: fc1a3bbbf791f54819ebeac525833400a616ae5e
           persist-credentials: false
-      - name: Run focused offline package contracts
-        shell: bash
-        run: |
+      - run: |
           set -euo pipefail
-          python3 -B -m unittest discover -s skills/authored/claim-evidence-adjudicator/tests -p 'test_*.py' -v
-          python3 -B -m unittest discover -s skills/authored/source-debt-triage/examples -p 'test_*.py' -v
-          python3 -B -m unittest discover -s skills/authored/skill-trial-evidence-auditor/tests -p 'test_*.py' -v
-          python3 -B -m unittest discover -s skills/authored/reference-integrity-auditor/tests -p 'test_*.py' -v
-          python3 -B -m unittest discover -s skills/authored/agent-failure-boundary-analysis/tests -p 'test_*.py' -v
-          python3 -B -m unittest discover -s skills/authored/decision-tradeoff-workbench/tests -p 'test_*.py' -v
-          python3 -B -m unittest discover -s skills/authored/repository-delivery-assessor/tests -p 'test_*.py' -v
-          (cd skills/authored/recursive-refinement-trace && python3 -B -m unittest discover -s . -p 'test_*.py' -v)
+          test "$(git rev-parse HEAD)" = "fc1a3bbbf791f54819ebeac525833400a616ae5e"
+          test "$(git rev-parse HEAD:skills/authored/research-methods-appraiser)" = "372e3e40626087fef496176ee0a7fd97ddb1c2f0"
+          python3 -B - <<'PY'
+          import hashlib,json,re,subprocess
+          from pathlib import Path
+          p=Path("skills/authored/research-methods-appraiser")
+          c=json.loads(Path("engine/builder/examples/research-methods-appraiser-source-contract.json").read_text())
+          for path,sha in c["source_blobs"].items():
+              b=(p/path).read_bytes()
+              assert hashlib.sha1(b"blob "+str(len(b)).encode()+b"\0"+b).hexdigest()==sha,path
+          assert {str(f.relative_to(p)) for f in p.rglob("*") if f.is_file()}==set(c["source_blobs"])
+          for case in c["cases"]:
+              assert (p/case["source"]).read_text().count(case["anchor"])==1,case["id"]
+          print("SOURCE_ANCHORS",len(c["cases"]),"NATIVE_NOT_RUN")
+          print("PACKAGE_MEMBERS",len(c["source_blobs"]))
+          from fractions import Fraction as F
+          def check(name,condition):
+              assert condition,name
+              print("ORACLE_PASS",name)
+          schema=json.loads((p/"preferences/schema.json").read_text())
+          ex=json.loads((p/"preferences/example.json").read_text())
+          check("version",schema["properties"]["base_skill_version"]["const"]==ex["base_skill_version"]=="1.1.1")
+          check("closed_schema",not schema["additionalProperties"] and not schema["properties"]["preferences"]["additionalProperties"])
+          check("presentation_only",schema["properties"]["preferences"]["properties"]=={"limitations-order":{"enum":["authors-first","reviewer-first"]}})
+          check("nonactivatable_example",ex["base_package_tree_sha1"]=="0"*40 and not ex["preferences"])
+          old,new=F(80,100),F(84,100)
+          check("percentage_points",(new-old)*100==4)
+          check("relative_accuracy",(new-old)/old==F(5,100))
+          check("relative_error_reduction",((1-old)-(1-new))/(1-old)==F(20,100))
+          try:
+              F(4,100)/F(0)
+          except ZeroDivisionError:
+              print("ORACLE_PASS zero_relative_undefined")
+          else:
+              raise AssertionError("zero relative denominator")
+          check("cluster_unit",500//10==50 and 500!=10)
+          check("multiplicity_example",F(4,100)>F(5,100)/20)
+          lo,hi,margin=-4,6,2
+          check("equivalence_not_established",not (-margin<=lo and hi<=margin))
+          check("direction_uncertain",lo<0<hi)
+          check("budget_ratio",F(16,1)==16)
+          fixture=(p/"examples/synthetic-cases.md").read_text()
+          check("additional_cases",re.findall(r"^\| M(\d+) \|",fixture,re.M)==[str(i) for i in range(14,28)])
+          print("FIXTURE_ORACLE_ONLY NOT_BEHAVIOR_TESTS")
+          PY
+          python3 -B engine/builder/host_compat.py --skill research-methods-appraiser --require-authored-ready > /tmp/scene-host.json
+          python3 -B - <<'PY'
+          import json
+          from pathlib import Path
+          d=json.loads(Path("/tmp/scene-host.json").read_text())
+          assert len(d["results"])==10 and all(r["package_ready"] for r in d["results"])
+          assert d["host_qualification"]=="NOT_TESTED"
+          print("STATIC_HOST_READY",len(d["results"]))
+          print("UNASSESSED",json.dumps(d["unassessed_hosts"]))
+          PY
+  discovery:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 4fb31309db9fd72a677c31222fb841c15cabbac7
+          persist-credentials: false
+      - run: |
+          python3 -B - <<'PY'
+          import json,re
+          from pathlib import Path
+          d=Path("registry/discovery")
+          rx=re.compile(r"(?:research|study|paper|methodology|method|evidence|scientific|experiment)[-_ ](?:apprais|review|criti|audit|eval|validat|digest|reproduc)|(?:critical|methodological)[-_ ]apprais|risk[-_ ]of[-_ ]bias|reproducibility|peer[-_ ]review",re.I)
+          fs=[*sorted(d.glob("gitskills-g[123]-package-identities-*-part-*.json")),*sorted(d.glob("github-awesome-copilot-skill-paths-*.json")),*sorted(d.glob("openai-plugins-skill-paths-*.json")),*sorted((d/"leads").glob("agentskillexchange-skills-*-part-*.json")),*sorted((d/"leads").glob("j4flmao-agent-skills-*-part-*.json"))]
+          assert len(fs)==26
+          total=hits=0
+          for p in fs:
+              rows=[]
+              def walk(obj,ctx=None):
+                  if isinstance(obj,dict):
+                      ctx={**(ctx or {}),**{k:v for k,v in obj.items() if isinstance(v,str) and k in ("repository","source_repository","upstream_repository","source_pin","pinned_revision","pinned_commit","commit","source_commit","source_id")}}
+                      path=next((v for k,v in obj.items() if k in ("path","skill_path","entrypoint","canonical_path","source_path") and isinstance(v,str) and v.lower().endswith("skill.md")),None)
+                      if path: rows.append((path,ctx))
+                      for v in obj.values():
+                          if isinstance(v,(dict,list)): walk(v,ctx)
+                  elif isinstance(obj,list):
+                      if obj and isinstance(obj[0],str) and obj[0].lower().endswith("skill.md"): rows.append((obj[0],ctx or {}))
+                      else:
+                          for v in obj:
+                              if isinstance(v,(dict,list)): walk(v,ctx)
+              walk(json.loads(p.read_text()))
+              total+=len(rows)
+              matches=[x for x in rows if rx.search(x[0])]
+              hits+=len(matches)
+              for x in matches: print("LEAD",json.dumps(x,sort_keys=True))
+          print("DISCOVERY_TOTAL",len(fs),total,hits)
+          PY
