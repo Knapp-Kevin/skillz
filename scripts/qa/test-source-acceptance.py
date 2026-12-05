@@ -59,7 +59,7 @@ class SourceTests(unittest.TestCase):
         # cannot silently disappear from automatic discovery.
         minimum = {
             "scheduled-work-proof-auditor": (3, 9, 0),
-            "critical-business-infrastructure-discovery": (8, 52, 0),
+            "critical-business-infrastructure-discovery": (8, 61, 0),
             "mcp-tool-surface-auditor": (7, 12, 2),
             "decision-record-steward": (3, 10, 0),
             "agent-workspace-footprint-assessor": (3, 10, 0),
@@ -146,6 +146,39 @@ class SourceTests(unittest.TestCase):
                         if slug == "scheduled-work-proof-auditor":
                             self.assertEqual(report, m.plan(contract, package, host))
         self.assertEqual(observed_holds, set(m.compat.AUTHORED_HOLD_EXCEPTIONS))
+
+    def assert_c1_preference_versions(self, version, schema, example, registry_version):
+        self.assertEqual(schema["properties"]["base_skill_version"]["const"], version,
+                         "C1 preference schema version mismatch")
+        self.assertEqual(example["base_skill_version"], version,
+                         "C1 preference example version mismatch")
+        self.assertEqual(registry_version, version, "C1 registry version mismatch")
+
+    def test_c1_preference_version_alignment_and_negative_controls(self):
+        import re
+        slug = "critical-business-infrastructure-discovery"
+        package = ROOT / "skills/authored" / slug
+        frontmatter = (package / "SKILL.md").read_text(encoding="utf-8").split("---", 2)[1]
+        match = re.search(r"(?m)^  version: ([0-9]+\.[0-9]+\.[0-9]+)$", frontmatter)
+        self.assertIsNotNone(match, "C1 version metadata missing")
+        version = match.group(1)
+        schema = json.loads((package / "preferences/schema.json").read_text(encoding="utf-8"))
+        example = json.loads((package / "preferences/example.json").read_text(encoding="utf-8"))
+        registry = json.loads((ROOT / "registry/authored-skills-index.json").read_text(encoding="utf-8"))
+        registry_version = next(row["package_version"] for row in registry["skills"] if row["id"] == slug)
+        self.assert_c1_preference_versions(version, schema, example, registry_version)
+        stale_schema = copy.deepcopy(schema)
+        stale_schema["properties"]["base_skill_version"]["const"] = "0.0.0"
+        stale_example = dict(example, base_skill_version="0.0.0")
+        for changed_schema, changed_example, changed_registry in (
+            (stale_schema, example, registry_version),
+            (schema, stale_example, registry_version),
+            (schema, example, "0.0.0"),
+        ):
+            with self.subTest(schema=changed_schema["properties"]["base_skill_version"]["const"],
+                              example=changed_example["base_skill_version"], registry=changed_registry):
+                with self.assertRaisesRegex(AssertionError, "version mismatch"):
+                    self.assert_c1_preference_versions(version, changed_schema, changed_example, changed_registry)
 
     def copy_package(self):
         import shutil

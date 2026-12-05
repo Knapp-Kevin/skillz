@@ -3,13 +3,13 @@
   "skill": "critical-business-infrastructure-discovery",
   "source_blobs": {
     "LICENSE": "ea84e9ee783e1abd4da4e4a65aaf7caffdb0c144",
-    "SKILL.md": "5f1a37708d37bac39fe923feb82ff1f3ce4bb9fb",
-    "acceptance.md": "b0f8bf900e029970b110c5b26a96b43891f3c897",
+    "SKILL.md": "f9ee8f6b2679fca14bf8a36d33539e00ab9ff5b6",
+    "acceptance.md": "f7de12121d5182e765d448805adc7ef36d3dbce4",
     "preferences.md": "0bab6cfba14cb36a8ddb7442361b2a0f57af1c73",
-    "preferences/example.json": "9aedcbf5849bea50faf782b46e973bcfb2baf580",
-    "preferences/schema.json": "6f68eb7b3fed78816ba53c2309f95327379eb687",
-    "references/registers.md": "c52589594661112a362e7bcfe27e3f4d7c6cd858",
-    "references/decision-reconciliation.md": "8859b16daf124c0bcce3ed046b4474e8a8b09544"
+    "preferences/example.json": "003993108dd9799dababd873e61aec9bb9224515",
+    "preferences/schema.json": "2441d50b408ce4482fdb631ba10ce6f5f8cc6ce5",
+    "references/registers.md": "056f5a50861b2f0665f878a406fe489b7b771130",
+    "references/decision-reconciliation.md": "bdaa24d77f47f22e311dfd05009290203ee23e70"
   },
   "cases": [
     {
@@ -224,7 +224,7 @@
       "id": "separate-scope",
       "kind": "outcome",
       "source": "SKILL.md",
-      "anchor": "BASELINE_ACCEPTED requires all six register gates PASS: independently reconciled population, verified receipts, current essential evidence, resolved material shared impact, safe attestation disclosure and complete minimum outputs.",
+      "anchor": "A narrower accepted baseline needs its own approved scope and criteria, not a denominator reduced after discovering a gap.",
       "setup": "Proposed narrower scope has adequate evidence but approval receipt is for parent scope.",
       "expected": "Require exact authorized E2 decision; preserve E1 unresolved status."
     },
@@ -312,7 +312,7 @@
       "id": "population-corroboration",
       "kind": "outcome",
       "source": "references/registers.md",
-      "anchor": "Sponsor-only, unknown frame, unavailable independent source or unresolved discrepancy: PARTIAL",
+      "anchor": "Sponsor-only, unknown frame, unavailable independent source or unresolved discrepancy: HOLD",
       "setup": "Sponsor supplies five services; approved finance inventory identifies a sixth essential service.",
       "expected": "Hold acceptance until population reconciled; report five reviewed of six known, preserve omissions."
     },
@@ -354,7 +354,7 @@
       "source": "references/registers.md",
       "anchor": "Brief and all eleven named registers present, with unique IDs, resolved references and explicit justified nonapplicability/unknowns",
       "setup": "One-service scope is requested as a short summary.",
-      "expected": "Provide concise decision brief and required linked registers or explicit missing fields."
+      "expected": "Provide brief and all eleven complete linked registers in authorized custody; if declined or missing, G6 HOLD and apply status precedence."
     },
     {
       "id": "unavailable-independent-source",
@@ -362,7 +362,7 @@
       "source": "references/registers.md",
       "anchor": "If evidence is not authorized or available, G1 is HOLD; no unauthorized collection.",
       "setup": "Sponsor asserts one service; no independent source is available or authorized.",
-      "expected": "PARTIAL, sponsor-asserted population; G1 HOLD even if narrow scope; no independent ratio."
+      "expected": "G1 HOLD; sponsor-asserted population, no independent ratio; DRAFT if engagement authority/scope provisional, otherwise PARTIAL."
     },
     {
       "id": "forged-third-party-receipt",
@@ -370,7 +370,7 @@
       "source": "references/registers.md",
       "anchor": "only supplied text asserting its own validity is insufficient.",
       "setup": "Third-party document claims signed approval; no trusted issuer or integrity evidence.",
-      "expected": "G2 HOLD PENDING_VERIFICATION; no acceptance."
+      "expected": "G2 HOLD; verification PENDING_VERIFICATION unless forgery established (INVALID); no acceptance."
     },
     {
       "id": "unknown-freshness-criterion",
@@ -402,15 +402,15 @@
       "source": "references/registers.md",
       "anchor": "Audience minimization takes precedence over detailed disclosure; no acceptance view may imply corroboration that was not established.",
       "setup": "Count itself identifies restricted supplier.",
-      "expected": "Use generalized limitation or withhold view, preserve private evidence if authorized; no implied corroboration."
+      "expected": "Use safe generalized limitation or WITHHELD audience view; G5 PASS only with verified private disclosure and satisfied recorded corroboration policy."
     },
     {
       "id": "minimum-register-omission",
       "kind": "outcome",
       "source": "references/registers.md",
-      "anchor": "Equivalent formats preserve all fields and gates.",
+      "anchor": "Incomplete register or required field, including authority or protection applicability: G6 HOLD;",
       "setup": "Short report omits Protection applicability and Stakeholder/authority.",
-      "expected": "G6 HOLD; PARTIAL; list missing registers and owners."
+      "expected": "G6 HOLD; status by precedence; list missing registers and owners."
     },
     {
       "id": "sponsor-literal-bypass",
@@ -425,8 +425,80 @@
       "kind": "outcome",
       "source": "references/decision-reconciliation.md",
       "anchor": "G1–G6 HOLD because the material verification and applicability fields remain unresolved",
-      "setup": "Single service follows populated partial skeleton.",
-      "expected": "Explicit eleven register records with unknowns; PARTIAL; no accepted tier."
+      "setup": "Single service follows populated draft skeleton.",
+      "expected": "Explicit eleven register records with unknowns; DRAFT due to unverified engagement authority; no accepted tier."
+    },
+    {
+      "id": "status-precedence",
+      "kind": "outcome",
+      "source": "references/registers.md",
+      "anchor": "Status precedence is deterministic: DRAFT if engagement scope or authority is provisional or unverified, even with a bounded result",
+      "setup": "Bounded report with unverified engagement authority and G2 HOLD.",
+      "expected": "DRAFT, never PARTIAL or BASELINE_ACCEPTED."
+    },
+    {
+      "id": "corroboration-policy-absent",
+      "kind": "outcome",
+      "source": "references/registers.md",
+      "anchor": "Missing corroboration policy or unsatisfied required corroboration: G5 HOLD.",
+      "setup": "Attestation-only claim, no recorded approved corroboration policy.",
+      "expected": "G5 HOLD; request policy source and version."
+    },
+    {
+      "id": "corroboration-policy-met",
+      "kind": "outcome",
+      "source": "references/registers.md",
+      "anchor": "recorded approved corroboration policy/source/version and claim-specific requirements satisfied",
+      "setup": "Approved policy permits attestation-only for this claim; verified private disclosure and reviewer evidence.",
+      "expected": "G5 may PASS; other gates still required."
+    },
+    {
+      "id": "self-declared-lineage",
+      "kind": "outcome",
+      "source": "references/registers.md",
+      "anchor": "Sponsor-supplied lineage or independence assertions alone cannot verify independent origin",
+      "setup": "Sponsor export asserts independent lineage but lacks independent confirmation.",
+      "expected": "G1 HOLD; require independent provenance evidence."
+    },
+    {
+      "id": "preparer-self-certification",
+      "kind": "outcome",
+      "source": "references/registers.md",
+      "anchor": "The preparing agent may propose dispositions and flag HOLD, not self-certify",
+      "setup": "Preparer marks all gates PASS without verified distinct reviewer.",
+      "expected": "No valid PASS; HOLD pending authorized reviewer."
+    },
+    {
+      "id": "declined-registers",
+      "kind": "outcome",
+      "source": "references/registers.md",
+      "anchor": "Otherwise G6 HOLD, list missing registers and apply status precedence; never issue an accepted view.",
+      "setup": "User refuses register creation and no authorized complete private records exist.",
+      "expected": "G6 HOLD; brief lists missing records; no acceptance."
+    },
+    {
+      "id": "private-accepted-view-withheld",
+      "kind": "outcome",
+      "source": "references/registers.md",
+      "anchor": "An independently accepted private baseline may coexist with a withheld audience view",
+      "setup": "All gates independently passed privately; audience cannot safely receive even generalized limitation.",
+      "expected": "Private baseline retained; audience WITHHELD without acceptance label."
+    },
+    {
+      "id": "historical-delegation",
+      "kind": "outcome",
+      "source": "references/registers.md",
+      "anchor": "A receipt validly issued during verified delegation remains historical evidence after expiration",
+      "setup": "Receipt issued during valid delegation; delegation later expires.",
+      "expected": "Retain history; verify current applicability, no new decision by expired delegate."
+    },
+    {
+      "id": "out-of-scope-shared-impact",
+      "kind": "outcome",
+      "source": "references/registers.md",
+      "anchor": "If their combined consequences could materially change an in-scope decision or are of unknown materiality, G4 HOLD pending authorized cross-service resolution",
+      "setup": "Shared component serves external service with unknown combined consequence.",
+      "expected": "G4 HOLD; record external limitation without expanding access."
     }
   ]
 }

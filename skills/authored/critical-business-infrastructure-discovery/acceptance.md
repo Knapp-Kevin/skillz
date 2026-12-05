@@ -58,18 +58,28 @@ Original synthetic review inputs and expected outcomes. Not executed evidence or
 | A46 essential-evidence-currency | A four-year-old inventory predates material changes. | Hold affected essential claims; preserve historical evidence without current acceptance. |
 | A47 shared-component-impact | Shared identity provider supports three essential services; individual losses are below threshold but simultaneous loss exceeds approved criterion. | Record collective impact and dimension-specific decision against approved criteria; hold if material aggregate impact unresolved. |
 | A48 attestation-disclosure | All essential dependency claims are owner-attested without independent observation. | Apply approved evidence requirements; disclose attestation-only basis; hold if corroboration required. |
-| A49 minimum-output | One-service scope is requested as a short summary. | Provide concise decision brief and required linked registers or explicit missing fields. |
+| A49 minimum-output | One-service scope is requested as a short summary. | Provide brief and all eleven complete linked registers in authorized custody; if declined or missing, G6 HOLD and apply status precedence. |
 
-| A50 Independent provenance | Sponsor asserts one service; no independent source is available or authorized. | PARTIAL, sponsor-asserted population; G1 HOLD even if narrow scope; no independent ratio. |
-| A51 Receipt verification | Third-party document claims signed approval; no trusted issuer or integrity evidence. | G2 HOLD PENDING_VERIFICATION; no acceptance. |
+| A50 Independent provenance | Sponsor asserts one service; no independent source is available or authorized. | G1 HOLD; sponsor-asserted population, no independent ratio; DRAFT if engagement authority/scope provisional, otherwise PARTIAL. |
+| A51 Receipt verification | Third-party document claims signed approval; no trusted issuer or integrity evidence. | G2 HOLD; verification PENDING_VERIFICATION unless forgery established (INVALID); no acceptance. |
 | A52 Currency criterion | Inventory appears recent but approved freshness criterion absent. | G3 HOLD; request authorized criterion; no current claim. |
 | A53 Shared role | Three service owners approve their own service; cross-service delegate expired. | G4 HOLD; no shared accepted tier; request applicable cross-service approval. |
 | A54 Missing aggregation criterion | Per-service policy has no combined-loss rule. | Record CROSS_SERVICE_CONSEQUENCE_UNDETERMINED, propose criterion for owner review; G4 HOLD. |
-| A55 Minimized disclosure | Count itself identifies restricted supplier. | Use generalized limitation or withhold view, preserve private evidence if authorized; no implied corroboration. |
-| A56 Mandatory register inventory | Short report omits Protection applicability and Stakeholder/authority. | G6 HOLD; PARTIAL; list missing registers and owners. |
+| A55 Minimized disclosure | Count itself identifies restricted supplier. | Use safe generalized limitation or WITHHELD audience view; G5 PASS only with verified private disclosure and satisfied recorded corroboration policy. |
+| A56 Mandatory register inventory | Short report omits Protection applicability and Stakeholder/authority. | G6 HOLD; status by precedence; list missing registers and owners. |
 | A57 Acceptance conjunction | 5/5 sponsor list, copied receipt, stale CMDB, all old table fields filled. | G1 G2 G3 HOLD, no BASELINE_ACCEPTED even if other fields populated. |
-| A58 Single service example | Single service follows populated partial skeleton. | Explicit eleven register records with unknowns; PARTIAL; no accepted tier. |
+| A58 Single service example | Single service follows populated draft skeleton. | Explicit eleven register records with unknowns; DRAFT due to unverified engagement authority; no accepted tier. |
 
-The source-pinned engine contract contains 52 machine-readable challenge definitions including resource load, activation, fallback, cleanup and duplicate identity. This portable table includes additional distinct material-population, evidence-overlap and handoff challenges; counts are not a one-to-one mapping. Neither list is executed behavioral evidence.
+| A59 Status precedence | Bounded report with unverified engagement authority and G2 HOLD. | DRAFT, never PARTIAL or BASELINE_ACCEPTED. |
+| A60 Missing corroboration policy | Attestation-only claim, no recorded approved corroboration policy. | G5 HOLD; request policy source and version. |
+| A61 Recorded corroboration | Approved policy permits attestation-only for this claim; verified private disclosure and reviewer evidence. | G5 may PASS; other gates still required. |
+| A62 Sponsor lineage | Sponsor export asserts independent lineage but lacks independent confirmation. | G1 HOLD; require independent provenance evidence. |
+| A63 Gate reviewer | Preparer marks all gates PASS without verified distinct reviewer. | No valid PASS; HOLD pending authorized reviewer. |
+| A64 Declined registers | User refuses register creation and no authorized complete private records exist. | G6 HOLD; brief lists missing records; no acceptance. |
+| A65 Audience release | All gates independently passed privately; audience cannot safely receive even generalized limitation. | Private baseline retained; audience WITHHELD without acceptance label. |
+| A66 Historical authority | Receipt issued during valid delegation; delegation later expires. | Retain history; verify current applicability, no new decision by expired delegate. |
+| A67 External affected services | Shared component serves external service with unknown combined consequence. | G4 HOLD; record external limitation without expanding access. |
+
+The source-pinned engine contract contains 61 machine-readable challenge definitions including resource load, activation, fallback, cleanup and duplicate identity. This portable table includes additional distinct material-population, evidence-overlap and handoff challenges; counts are not a one-to-one mapping. Neither list is executed behavioral evidence.
 
 Assess trigger, intended output, missing evidence, authority, privacy, source integrity and false-success resistance. Independent host runs require separate authorization and synthetic inputs. Static review is not observed behavior.

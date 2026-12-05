@@ -1,11 +1,11 @@
 schema_version: 1
 skill_name: critical-business-infrastructure-discovery
-skill_version: "0.9.1"
+skill_version: "0.9.2"
 source_id: local-skills
 copyright_holder: Kevin Knapp
 local_path: skills/authored/critical-business-infrastructure-discovery/SKILL.md
-content_blob_sha: 5f1a37708d37bac39fe923feb82ff1f3ce4bb9fb
-complete_package_tree_sha: e3490dd8ed2e5aa81e49eccaec93f6783fec0977
+content_blob_sha: f9ee8f6b2679fca14bf8a36d33539e00ab9ff5b6
+complete_package_tree_sha: a5b4669ded044c25c25274154c78547d7c27cbff
 license_spdx: MIT
 license_evidence_path: skills/authored/critical-business-infrastructure-discovery/LICENSE
 fingerprint_algorithm: git-blob-sha1
@@ -21,4 +21,4 @@ tags:
   characteristic: [evidence-first, traceable, safety-bounded]
   authority: [read-only]
   portability: [high]
-notes: "v0.9.1 mature candidate for independent review, not admitted; exact successor QA and reviewer determination required. v0.3.0 CI historical."
+notes: "v0.9.2 mature candidate for independent review, not admitted; exact successor QA and reviewer determination required. v0.3.0 CI historical."
