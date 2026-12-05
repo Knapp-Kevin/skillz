@@ -125,5 +125,9 @@ jobs:
           assert result.testsRun==len(names) and not result.skipped
           print("BASELINE_PASS_METHODS",sorted(set(names)-failed))
           assert len(failed)>=8,failed
-          assert set(names)-failed <= {"test_cli_excessive_integer_token_fails_cleanly"},failed
+          # Observed pinned baseline: 3.13 handles this depth already;
+          # 3.9 and 3.11 do not. Keep all successor checks mandatory.
+          import sys
+          expected_pass = {"test_cli_deeply_nested_json_fails_cleanly"} if sys.version_info[:2] == (3, 13) else set()
+          assert set(names)-failed == expected_pass,failed
           PY
