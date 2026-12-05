@@ -8,6 +8,8 @@ from __future__ import annotations
 import argparse
 from collections import deque
 import json
+import os
+import stat
 from pathlib import Path
 import re
 import sys
@@ -96,7 +98,7 @@ def parse(doc):
         for field in ("authorized", "complete", "absence_proven", "redirect_verified", "anchor_renderer_verified"):
             boolean(lookup.get(field), f"edges[{i}].{field}")
         for field in ("source_current", "target_current"):
-            require(lookup.get(field) is None or type(lookup[field]) is bool, f"edges[{i}].{field}: bool or null")
+            require(field in lookup and (lookup[field] is None or type(lookup[field]) is bool), f"edges[{i}].{field}: explicit bool or null required")
         require(isinstance(lookup.get("anchor"), str) and lookup.get("anchor") in ANCHORS, f"edges[{i}]: invalid anchor state")
         if lookup["state"] == "ABSENT":
             require(lookup["target_current"] is None, f"edges[{i}]: absent target cannot have a current target revision")
@@ -154,7 +156,7 @@ def edge_status(edge, nodes):
             if not lk["anchor_renderer_verified"]:
                 return "UNRESOLVED", "HEADING_RENDERER_NOT_VERIFIED"
             return "BROKEN_CONFIRMED", "CHECKED_ANCHOR_MISSING_AT_BOUND_REVISION"
-        if lk["anchor"] == "VALID" and edge["kind"] == "HEADING_ANCHOR" and not lk["anchor_renderer_verified"]:
+        if lk["anchor"] == "VALID" and not lk["anchor_renderer_verified"]:
             return "UNRESOLVED", "HEADING_RENDERER_NOT_VERIFIED"
         if lk["anchor"] == "NOT_CHECKED" and edge["kind"] == "HEADING_ANCHOR":
             return "UNRESOLVED", "ANCHOR_NOT_VALIDATED"
@@ -180,14 +182,14 @@ def audit(doc):
             row["target_id"] = edge["target"]
         findings.append(row)
         if target is not None and target["visible"]:
-            if status in {"VERIFIED_CURRENT", "STALE_VERSION", "MOVED_OR_REDIRECT"}:
+            if status == "VERIFIED_CURRENT":
                 reverse.setdefault(edge["target"], set()).add(edge["source"])
                 inbound[edge["target"]] += 1
-            elif status == "UNRESOLVED":
+            elif status in {"UNRESOLVED", "STALE_VERSION", "MOVED_OR_REDIRECT"}:
                 possible_reverse.setdefault(edge["target"], set()).add(edge["source"])
     # A bounded graph yields only within-scope candidates, never deletion permission.
     full_local = enum["sources_complete"] and enum["visibility_complete"] and not privacy_limited and all(n["visible"] for n in nodes.values())
-    unresolved_inbound = any(row["status"] in {"UNRESOLVED", "BLOCKED", "INACCESSIBLE"} for row in findings)
+    unresolved_inbound = any(row["status"] in {"UNRESOLVED", "BLOCKED", "INACCESSIBLE", "STALE_VERSION", "MOVED_OR_REDIRECT"} for row in findings)
     full_local = full_local and not unresolved_inbound
     orphans = sorted(k for k, value in inbound.items() if value == 0) if full_local else []
     impacts = []
@@ -205,9 +207,22 @@ def audit(doc):
                     seen.add(parent)
                     distance[parent] = distance[node] + 1
                     queue.append(parent)
-        possible = sorted(possible_reverse.get(root, set()) - seen)
+        # Reachability through any authorized unresolved relationship is
+        # possible, not established. Traverse both maps; exclude confirmed
+        # nodes and the root, and keep direct versus transitive distinct.
+        potential_distance = {root: 0}
+        queue = deque([root])
+        while queue:
+            node = queue.popleft()
+            for parent in sorted(reverse.get(node, set()) | possible_reverse.get(node, set())):
+                if parent not in potential_distance:
+                    potential_distance[parent] = potential_distance[node] + 1
+                    queue.append(parent)
+        possible = sorted(k for k, v in potential_distance.items() if v == 1 and k not in seen)
+        possible_transitive = sorted(k for k, v in potential_distance.items() if v > 1 and k not in seen)
         impacts.append({"change_id": change["id"], "operation": change["operation"], "direct_dependents": sorted(k for k, v in distance.items() if v == 1),
                         "unverified_direct_dependents": possible,
+                        "unverified_transitive_dependents": possible_transitive,
                         "transitive_dependents": sorted(k for k, v in distance.items() if v > 1),
                         "coverage": "BOUNDED_GRAPH_ONLY" if full_local else "PARTIAL_GRAPH_UNKNOWN_EXTERNAL_DEPENDENTS",
                         "status": "PROPOSED_ONLY_REVALIDATE_BEFORE_ANY_WRITE"})
@@ -232,7 +247,14 @@ def main(argv=None):
             raise InvalidInput("regular input file required")
         if args.input.stat().st_size > MAX_BYTES:
             raise InvalidInput("input exceeds 1 MiB")
-        with args.input.open("rb") as file:
+        # Check the opened object, not only the pre-open pathname.
+        # Optional nonblocking/no-follow flags are not a race-safe sandbox.
+        fd = os.open(args.input, os.O_RDONLY | getattr(os, "O_BINARY", 0)
+                     | getattr(os, "O_NONBLOCK", 0) | getattr(os, "O_NOFOLLOW", 0))
+        with os.fdopen(fd, "rb") as file:
+            info = os.fstat(file.fileno())
+            require(stat.S_ISREG(info.st_mode), "regular input descriptor required")
+            require(info.st_size <= MAX_BYTES, "input exceeds 1 MiB")
             raw = file.read(MAX_BYTES + 1)
             if len(raw) > MAX_BYTES:
                 raise InvalidInput("input exceeds 1 MiB")

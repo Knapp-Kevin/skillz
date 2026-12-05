@@ -1,24 +1,20 @@
 schema_version: 1
 skill_name: reference-integrity-auditor
-skill_version: 1.1.0
+skill_version: 1.2.0
 source_id: local-skills
 license_spdx: MIT
 license_evidence_path: skills/authored/reference-integrity-auditor/LICENSE
 copyright_holder: Kevin Knapp
 local_path: skills/authored/reference-integrity-auditor/SKILL.md
 fingerprint_algorithm: git-blob-sha1
-content_blob_sha: d5acaf61f86a1c5465d91fb708b8a60b0387018d
-complete_package_tree_sha: 0662ec9bc1d01ce77312c54966ee462be0b9f390
+content_blob_sha: 0f23819afe21af5f5b336acbdec4619d86d37616
+complete_package_tree_sha: 6a38cfacfc4402fabca771fa7f19b65728137ba8
 characterized_at: '2026-11-20'
 reviewed_at: '2026-11-20'
 verification_status: needs-re-review
-verification_basis: security-refinement-source-revision-pending-tests
+verification_basis: v120-boundary-candidate-pending-exact-tests
 validation_status: not-run
-validation_note: "Current SKILL has optional sanitized feedback and multi-turn continuity. Previous tests apply to previous source SHA only; current host behavioral validation NOT_RUN."
-  Local Python 3.13.5 executed 60/60 offline method regressions;
-  independently verified pinned real public GitHub package tree as
-  positive source control. Not model-host A/B, source authentication,
-  real user outcome or 1.5x improvement. docs/evals/receipts/2026-11-20-reference-integrity-v110-graph-check.json.
+validation_note: "v1.2.0 candidate #1150: five reproduced defect categories corrected in source, 71 defined regression methods, 21 designed source cases; exact successor tests pending. Explicit empty durable preference allowlist, optional categorical outcome feedback. No native behavior, provider authorization, comparative effectiveness or deletion claim."
 rubric: docs/skill-verification.md
 rubric_score: "NOT_ASSESSED_UPDATED_SOURCE"
 tags:
@@ -28,7 +24,7 @@ tags:
   authority: [read-only]
   portability: [high]
 notes: >-
-  v1.1 self-contained seven-file original package; 60/60 actual local
+  Historical v1.1 self-contained seven-file original package; 60/60 actual local
   Python graph consistency tests, with real public GitHub tree
   positive control. Prior 18/20 source review is historical, not
   independently rescored. Host-agent behavior, provider ACL isolation,

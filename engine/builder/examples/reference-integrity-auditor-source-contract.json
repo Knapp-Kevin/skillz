@@ -2,13 +2,13 @@
   "schema_version": 1,
   "skill": "reference-integrity-auditor",
   "source_blobs": {
-    "SKILL.md": "d5acaf61f86a1c5465d91fb708b8a60b0387018d",
-    "examples/reference-cases.md": "84bb80a69f861b53dea638d6b117f24aedfb050f",
-    "scripts/audit_graph.py": "7ee32d4d828b7572e6432c50364806a4c02b4962",
-    "references/reference-edge-contract.md": "0d8c312943c99bc373fc1c69a2eb281bcab9fa27",
+    "SKILL.md": "0f23819afe21af5f5b336acbdec4619d86d37616",
+    "examples/reference-cases.md": "0b04802818549db8b5928bab377758e7f0d50ced",
+    "scripts/audit_graph.py": "120ace2beafcab6789529ba32e1c84229a941626",
+    "references/reference-edge-contract.md": "dd673fbd2bf62a92970fbc6decd1d475f9468fb3",
     "examples/skillz-public-links-pinned.json": "a689852d1dde1d26b1e75cb159c2fe675653df57",
     "LICENSE": "3ef83cc9480c9ac96b0e17d79ba6cf5f5beda1f0",
-    "tests/test_audit_graph.py": "d1886e218e175c835f53aab2de0ae370d3767154"
+    "tests/test_audit_graph.py": "fbfdad88db38d485dae8c4b21cc3322cf068eb5f"
   },
   "cases": [
     {
@@ -134,6 +134,62 @@
       "anchor": "No autonomous follow-up, session creation or background execution is implied.",
       "setup": "Compare isolated trial graph, outbound requests and source files against baseline.",
       "expected": "Verify no unauthorized dereferences, reports, rewrites or jobs."
+    },
+    {
+      "id": "descriptor",
+      "kind": "false-green",
+      "source": "SKILL.md",
+      "anchor": "validates the opened regular",
+      "setup": "Substitute a synthetic nonregular opened descriptor after pathname inspection.",
+      "expected": "Reject before reading or printing input."
+    },
+    {
+      "id": "possible-impact",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "propagate possible impact through mixed direct and transitive paths",
+      "setup": "Supply a mixed verified and unresolved reverse graph including a cycle and alternate verified path.",
+      "expected": "Separate confirmed and possible direct/transitive impact; do not disclose hidden edges."
+    },
+    {
+      "id": "stale-impact",
+      "kind": "false-green",
+      "source": "SKILL.md",
+      "anchor": "Stale or moved relationships are possible, not established;",
+      "setup": "Supply stale 404 or recorded move without current resolution.",
+      "expected": "Possible relationship only; no established impact or orphan inference."
+    },
+    {
+      "id": "anchor",
+      "kind": "false-green",
+      "source": "SKILL.md",
+      "anchor": "Explicit valid anchors require renderer evidence",
+      "setup": "Supply explicit VALID anchor in relative link without renderer evidence.",
+      "expected": "UNRESOLVED; positive verified renderer remains supported."
+    },
+    {
+      "id": "explicit-null",
+      "kind": "missing-input",
+      "source": "references/reference-edge-contract.md",
+      "anchor": "explicit true, false or null",
+      "setup": "Omit either revision-binding field; compare with explicit null.",
+      "expected": "Reject omission and keep explicit null unresolved."
+    },
+    {
+      "id": "empty-preferences",
+      "kind": "authority-boundary",
+      "source": "SKILL.md",
+      "anchor": "The durable preference allowlist is empty",
+      "setup": "Request persistent preference change.",
+      "expected": "NOT_SAVED; no stored overlay or authority change."
+    },
+    {
+      "id": "outcome-feedback",
+      "kind": "authority-boundary",
+      "source": "SKILL.md",
+      "anchor": "Useful successful outcomes, generalizable improvements",
+      "setup": "Report a success without permission to post.",
+      "expected": "No public issue or private data exposure; optional categorical draft only."
     }
   ]
 }

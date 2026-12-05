@@ -125,7 +125,9 @@ and \`lookup\`:
 Each \`changes[]\`: \`id\`, \`node\` (known approved node ID),
 \`operation\`: MOVE / RENAME / DELETE_PROPOSAL. This is a **proposal**,
 not a command. Changes only produce bounded reverse-graph impact
-and a list of possible unresolved direct dependents.
+and separate possible direct/transitive dependents. Stale or moved
+relationships remain possible until current resolution is supported;
+uncertain paths cannot become established impact or justify orphan claims.
 
 The script does not authenticate these host assertions, compare
 real repositories, follow symlinks, crawl, evaluate provider ACLs

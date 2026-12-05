@@ -273,8 +273,8 @@
       "license_verified_at": "2026-11-18",
       "provenance_path": "registry/skills/local-skills/reference-integrity-auditor.yaml",
       "verification_path": "registry/verification/local-skills/reference-integrity-auditor.yaml",
-      "skill_blob_sha": "d5acaf61f86a1c5465d91fb708b8a60b0387018d",
-      "package_tree_sha": "0662ec9bc1d01ce77312c54966ee462be0b9f390",
+      "skill_blob_sha": "0f23819afe21af5f5b336acbdec4619d86d37616",
+      "package_tree_sha": "6a38cfacfc4402fabca771fa7f19b65728137ba8",
       "package_file_count": 7,
       "review_status": "needs-re-review",
       "review_score": "NOT_ASSESSED_UPDATED_SOURCE",
@@ -282,7 +282,7 @@
       "host_authority": "read-only",
       "publication_status": "reference-only-not-production-qualified",
       "rights_note": "Original MIT reference integrity package with optional offline Python stdlib analyzer. Status is bounded source-input consistency, not remote-link authentication, authorized deletion or unverified privacy. No global novelty assertion.",
-      "package_version": "1.1.0",
+      "package_version": "1.2.0",
       "capability_paths": [
         "memory-context/provenance",
         "software-engineering/maintenance"
@@ -292,7 +292,7 @@
       "capability_mapping_ref": "docs/reviews/2026-11-18-taxonomy-reference-integrity-static-review.md",
       "previous_reviewed_skill_blob_sha": "1dd69184869a203e63d7afbefc0a50452d3f586b",
       "previous_reviewed_package_tree_sha": "42795d95d88a27203317bde8ac25fbbba50fb3ca",
-      "review_note": "Current package includes OPTIONAL sanitized agent-observed GitHub issue route and multi-turn task continuation with explicit authority; source fingerprint updated without publishing an arbitrary version bump. Source-only contract QA pending. Previous exact-source reviews/host tests refer to the former blob 7ee18deb36d517b3c43b43cfdfbf47ae54efa327 and remain historical, not current-content validation. GitHub posting account is not anonymous. Current source update: categorical feedback, private preferences, bounded recursive improvement and tailored injection challenge. Prior receipts historical; actual host behavior NOT_RUN. Version unchanged. Graph checker rejects malformed containers, masks private IDs/paths in diagnostics and holds orphan claims on unresolved inbound evidence."
+      "review_note": "v1.2.0 candidate #1150: five reproduced defect categories corrected in source, 71 defined regression methods, 21 designed source cases; exact successor tests pending. Explicit empty durable preference allowlist, optional categorical outcome feedback. No native behavior, provider authorization, comparative effectiveness or deletion claim."
     },
     {
       "id": "claim-evidence-adjudicator",

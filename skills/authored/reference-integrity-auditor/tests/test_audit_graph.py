@@ -1,4 +1,8 @@
 import copy
+import contextlib
+import io
+import os
+from unittest.mock import patch
 import importlib.util
 import json
 from pathlib import Path
@@ -264,6 +268,71 @@ class ReferenceGraphTests(unittest.TestCase):
         d=original();d['nodes'][1]['visible']=False
         res=mod.audit(d)
         self.assertEqual(res['impacts'],[])
+
+    def test_substituted_nonregular_descriptor_rejected(self):
+        with tempfile.TemporaryDirectory() as td:
+            p=Path(td)/"valid.json"
+            payload=json.dumps(original()).encode()
+            p.write_bytes(payload)
+            r,w=os.pipe()
+            try:
+                os.write(w,payload)
+            finally:
+                os.close(w)
+            with os.fdopen(r,"rb") as pipe:
+                out,err=io.StringIO(),io.StringIO()
+                with patch.object(mod.os,"open",return_value=pipe.fileno()), patch.object(mod.os,"fdopen",return_value=pipe), contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+                    code=mod.main(["--input",str(p)])
+                self.assertEqual(code,2)
+                self.assertEqual(out.getvalue(),"")
+                self.assertIn("regular input descriptor",err.getvalue())
+
+    def test_mixed_uncertain_transitive_impact(self):
+        d=original()
+        d["nodes"].extend([{"id":"consumer","visible":True,"revision":"r1"},{"id":"top","visible":True,"revision":"r1"}])
+        edge=copy.deepcopy(d["edges"][0]);edge.update(id="upstream",source="consumer",target="entrypoint");edge["lookup"]["state"]="NOT_RUN";d["edges"].append(edge)
+        edge=copy.deepcopy(d["edges"][0]);edge.update(id="top-edge",source="top",target="consumer");d["edges"].append(edge)
+        impact=mod.audit(d)["impacts"][0]
+        self.assertEqual(impact["direct_dependents"],["entrypoint"])
+        self.assertEqual(impact["transitive_dependents"],[])
+        self.assertEqual(impact["unverified_transitive_dependents"],["consumer","top"])
+
+    def test_possible_chain_cycle_and_confirmed_path_precedence(self):
+        d=row("NOT_RUN")
+        d["nodes"].append({"id":"consumer","visible":True,"revision":"r1"})
+        edge=copy.deepcopy(d["edges"][0]);edge.update(id="upstream",source="consumer",target="entrypoint");d["edges"].append(edge)
+        edge=copy.deepcopy(d["edges"][0]);edge.update(id="cycle",source="contract",target="consumer");d["edges"].append(edge)
+        impact=mod.audit(d)["impacts"][0]
+        self.assertEqual(impact["unverified_direct_dependents"],["entrypoint"])
+        self.assertEqual(impact["unverified_transitive_dependents"],["consumer"])
+        edge=copy.deepcopy(original()["edges"][0]);edge.update(id="confirmed",source="consumer",target="contract");d["edges"].append(edge)
+        impact=mod.audit(d)["impacts"][0]
+        self.assertEqual(impact["direct_dependents"],["consumer"])
+        self.assertEqual(impact["unverified_transitive_dependents"],[])
+
+    def test_stale_unproven_edge_not_established_impact(self):
+        for state,extra in (("HTTP_404",{"source_current":False}),("FOUND",{"target_current":False}),("REDIRECT",{"redirect_verified":True})):
+            with self.subTest(state=state):
+                d=row(state,**extra);d["enumeration"]["sources_complete"]=True
+                a=mod.audit(d)
+                self.assertEqual(a["impacts"][0]["direct_dependents"],[])
+                self.assertEqual(a["impacts"][0]["unverified_direct_dependents"],["entrypoint"])
+                self.assertEqual(a["orphan_candidates_within_approved_scope"],[])
+
+    def test_explicit_valid_anchor_requires_renderer_for_every_kind(self):
+        for kind in mod.KINDS:
+            with self.subTest(kind=kind):
+                d=row(anchor="VALID",anchor_renderer_verified=False);d["edges"][0]["kind"]=kind
+                self.assertEqual(self.finding(d)["status"],"UNRESOLVED")
+                d["edges"][0]["lookup"]["anchor_renderer_verified"]=True
+                self.assertEqual(self.finding(d)["status"],"VERIFIED_CURRENT")
+
+    def test_nullable_revision_fields_must_be_explicit(self):
+        for field in ("source_current","target_current"):
+            with self.subTest(field=field):
+                self.reject(lambda d:d["edges"][0]["lookup"].pop(field))
+                d=row(**{field:None})
+                self.assertEqual(self.finding(d)["status"],"UNRESOLVED")
 
 
 if __name__=='__main__':unittest.main()

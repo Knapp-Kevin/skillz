@@ -1,8 +1,8 @@
-current_change_note: "Security and bounded recursive refinement; exact-head qualification pending; no version bump."
+current_change_note: "v1.2.0 candidate #1150: five reproduced defect categories corrected in source, 71 defined regression methods, 21 designed source cases; exact successor tests pending. Explicit empty durable preference allowlist, optional categorical outcome feedback. No native behavior, provider authorization, comparative effectiveness or deletion claim."
 schema_version: 1
 skill_name: reference-integrity-auditor
 display_name: Reference Integrity Auditor
-skill_version: 1.1.0
+skill_version: 1.2.0
 source_id: local-skills
 source_repository: https://github.com/Knapp-Kevin/skillz
 source_path: skills/authored/reference-integrity-auditor/SKILL.md
@@ -23,12 +23,12 @@ dependencies: >-
   Original seven-file self-contained skill; optional Python 3.9+
   standard-library checker over host-provided permitted JSON metadata.
   No online Skillz policy, sibling package, network, crawler or credentials required.
-content_blob_sha: d5acaf61f86a1c5465d91fb708b8a60b0387018d
-complete_package_tree_sha: 0662ec9bc1d01ce77312c54966ee462be0b9f390
+content_blob_sha: 0f23819afe21af5f5b336acbdec4619d86d37616
+complete_package_tree_sha: 6a38cfacfc4402fabca771fa7f19b65728137ba8
 authored_index_path: registry/authored-skills-index.json
 import_eligibility: review-required
 rationale: >-
-  Current v1.1 seven-file package includes an original standalone
+  Historical v1.1 seven-file package includes an original standalone
   read-only offline checker with 60/60 executed Python method tests.
   Prior v1.0 18/20 static assessment remains historical.
   No independent agent host trial, provider ACL proof, user outcome

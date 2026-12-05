@@ -231,7 +231,7 @@ CLAUDE_DISCOVERY = {
         "Record and verify authorized public or synthetic skill-refinement attempts in a bounded tamper-evident tree; compare observed branches. No autonomous learning or private history capture.",
     ),
     "reference-integrity-auditor": (
-        "d5acaf61f86a1c5465d91fb708b8a60b0387018d",
+        "0f23819afe21af5f5b336acbdec4619d86d37616",
         "Audit authorized cross-document references, citations, paths and dependency edges for broken, stale, inaccessible or changed targets and impact. No private target leaks or writes.",
     ),
     "repository-readme-architect": (

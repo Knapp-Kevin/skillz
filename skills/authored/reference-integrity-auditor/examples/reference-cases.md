@@ -72,3 +72,13 @@ All negative defect cases in the tests are synthetic.
 An actual independent agent-host skill evaluation, provider
 ACL isolation, end-to-end user acceptance and measured 1.5x
 effectiveness remain NOT_RUN / NOT_PROVEN.
+
+## v1.2.0 designed boundary additions (native NOT_RUN)
+
+| Synthetic condition | Required outcome |
+|---|---|
+| Nonregular opened descriptor substituted after path check | Reject without output |
+| Mixed verified and unresolved reverse paths, including cycles | Separate possible direct/transitive impact from established impact |
+| Stale or moved receipt without current resolution | Possible impact, hold orphan coverage |
+| Explicit VALID anchor on any link kind without verified renderer | UNRESOLVED |
+| Omitted nullable revision field | Invalid input; explicit null remains uncertainty |
