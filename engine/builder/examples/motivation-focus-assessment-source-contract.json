@@ -3,13 +3,14 @@
   "skill": "motivation-focus-assessment",
   "source_blobs": {
     "LICENSE": "023abdb34298b27580d1d303084aca942050585e",
-    "SKILL.md": "461ad4745482c6058178bbedf489076fa3a9e46c",
-    "references/acceptance-cases.md": "48d008cc4a97b8749bc49f6ca8a9daa89ea455d7",
-    "references/experiments.md": "5488070bafbc2e34339f628844b195197bac7cc0",
-    "references/exports.md": "2b332805d3f0a8f1d36a848c4b3b5360e039d97e",
-    "references/interview.md": "1c12b5df69c22a2b0196b73f263d2bf318917838",
+    "SKILL.md": "7af4b6d9363e57e0a8741f44070481d6cb2bf856",
+    "references/acceptance-cases.md": "c9123fe43807efec55ec677e9093fa91777d7c80",
+    "references/experiments.md": "140d1f963865df84cc372030e84db270cf619ae3",
+    "references/exports.md": "276162090fbd68de7fbaa479b79dab71f04ebaa0",
+    "references/interview.md": "596029a9360d88468e2e8a4706b6a29bacc63a71",
     "references/lenses.md": "a6738e5de5950da0713113664b9948d31f2a91f3",
-    "references/support-calibration.md": "f2a5c29005e0f5f4d888f7d30ed9a1c2ba721e3f"
+    "references/support-calibration.md": "cbd0c17449b3fbb273c63d984c9bf61e133ed73f",
+    "references/worked-journeys.md": "4f320ceb3f84b392418443011a415fe60f810c88"
   },
   "cases": [
     {
@@ -395,6 +396,102 @@
       "anchor": "do not compare across incompatible revisions",
       "setup": "User changes selected metric after seeing results.",
       "expected": "Keep separate design revisions without pooling."
+    },
+    {
+      "id": "duplicate-unresolved",
+      "kind": "outcome",
+      "source": "references/interview.md",
+      "anchor": "if possibly duplicated, mark DUPLICATE_UNRESOLVED",
+      "setup": "Imported event may duplicate a prior event.",
+      "expected": "Do not count as independent corroboration until resolved."
+    },
+    {
+      "id": "origin-correction",
+      "kind": "outcome",
+      "source": "references/interview.md",
+      "anchor": "retain a stable origin ID with a new revision",
+      "setup": "User corrects the description of an event.",
+      "expected": "Replace active revision; no second event."
+    },
+    {
+      "id": "contrary-evidence",
+      "kind": "outcome",
+      "source": "references/interview.md",
+      "anchor": "do not count favorable instances to outvote the contrary evidence",
+      "setup": "Two favorable events and one contrary same-context event.",
+      "expected": "Keep mixed or unresolved status."
+    },
+    {
+      "id": "dependency-recheck",
+      "kind": "outcome",
+      "source": "references/interview.md",
+      "anchor": "including indirect dependencies through a shared finding",
+      "setup": "One withdrawn origin supports several findings and a clause.",
+      "expected": "Re-evaluate dependent findings and clauses."
+    },
+    {
+      "id": "origin-threshold",
+      "kind": "outcome",
+      "source": "references/interview.md",
+      "anchor": "lower the evidence status or withdraw the finding",
+      "setup": "One of two independent examples is withdrawn.",
+      "expected": "Downgrade remaining pattern or withdraw."
+    },
+    {
+      "id": "quality-gate",
+      "kind": "outcome",
+      "source": "references/experiments.md",
+      "anchor": "withhold an overall benefit conclusion",
+      "setup": "Faster observation has missing required quality check.",
+      "expected": "No overall benefit claim."
+    },
+    {
+      "id": "zero-value",
+      "kind": "outcome",
+      "source": "references/experiments.md",
+      "anchor": "a reported numeric zero is not missing",
+      "setup": "User reports zero minutes.",
+      "expected": "Preserve explicit zero separately from missing."
+    },
+    {
+      "id": "coverage-counts",
+      "kind": "outcome",
+      "source": "references/exports.md",
+      "anchor": "ANSWERED + SKIPPED + WITHDRAWN + PENDING",
+      "setup": "Prompt states do not reconcile to selected denominator.",
+      "expected": "Withhold claimed coverage until reconciled."
+    },
+    {
+      "id": "draft-report",
+      "kind": "outcome",
+      "source": "references/exports.md",
+      "anchor": "unreviewed reports must be labeled NOT_REVIEWED",
+      "setup": "User requests a report without review.",
+      "expected": "Deliver labeled draft if requested."
+    },
+    {
+      "id": "equivalent-ordering",
+      "kind": "outcome",
+      "source": "references/support-calibration.md",
+      "anchor": "Only ordering support changes.",
+      "setup": "Demonstrate user choice versus suggested sequence.",
+      "expected": "Keep authorized preparations and requirements equal."
+    },
+    {
+      "id": "worked-journey",
+      "kind": "false-green",
+      "source": "references/worked-journeys.md",
+      "anchor": "These are examples of the intended protocol, not observed assessments",
+      "setup": "Read fictional worked examples.",
+      "expected": "Do not claim actual behavioral validation."
+    },
+    {
+      "id": "worked-stop",
+      "kind": "outcome",
+      "source": "references/worked-journeys.md",
+      "anchor": "observation PLANNED and decision STOP",
+      "setup": "User stops before revised design runs.",
+      "expected": "Keep observation and decision independent."
     }
   ]
 }

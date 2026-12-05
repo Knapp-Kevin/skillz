@@ -1,14 +1,14 @@
 schema_version: 1
 skill_name: motivation-focus-assessment
-skill_version: "0.4.0"
+skill_version: "0.5.0"
 source_id: local-skills
 license_spdx: MIT
 license_evidence_path: skills/authored/motivation-focus-assessment/LICENSE
 copyright_holder: Kevin Knapp
 local_path: skills/authored/motivation-focus-assessment/SKILL.md
 fingerprint_algorithm: git-blob-sha1
-content_blob_sha: 461ad4745482c6058178bbedf489076fa3a9e46c
-complete_package_tree_sha: 00707f1623a6a0b98817708d3b26cacd4f4ea2fd
+content_blob_sha: 7af4b6d9363e57e0a8741f44070481d6cb2bf856
+complete_package_tree_sha: 4cbb919695c873e662f19a61259d992559a521dc
 characterized_at: "2026-12-05"
 verification_status: needs-re-review
 verification_basis: author-development-candidate
@@ -22,4 +22,4 @@ tags:
   authority: [generate-only]
   portability: high
 notes: >-
-  Author development candidate v0.4.0 (#1174), G0 BUILD #7432270914. Six core dimensions, seven original deeper lenses and eight standalone direct support-preference dimensions; context-aware evidence and consent, optional paired demonstrations and comparisons, portable profile schema and dependency-aware clause lifecycle. 100 behavioral definitions NOT_RUN. No contextual scoring equivalence established, third-party questionnaire imports, normative score, clinical inference, independent review, admission or publication.
+  Author development candidate v0.5.0 (#1174), G0 BUILD #7432270914. Six core dimensions, seven deeper lenses, eight direct support-preference dimensions; deterministic origin and dependency reconciliation, context-aware coverage and revision integrity, separate observation/decision axes, equivalent-content rehearsal and six fictional worked journeys. 120 behavioral definitions NOT_RUN. No contextual scoring equivalence established, third-party questionnaire imports, normative score, clinical inference, independent review, admission or publication.
