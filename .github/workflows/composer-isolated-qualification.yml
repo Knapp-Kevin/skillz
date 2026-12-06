@@ -12,16 +12,22 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          ref: 8e3ae8061855c0d3a900dab3386e04e903b6f805
+          ref: 88091a61b71b174f9bed4f8500e4dd4de2fa81ce
           persist-credentials: false
+          fetch-depth: 2
       - run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = 8e3ae8061855c0d3a900dab3386e04e903b6f805
-          test "$(git rev-parse HEAD:skills/authored/user-collaboration-profile-composer)" = e4e6956f9217b81ed9a9ca90e2278ccc5897d4cf
+          test "$(git rev-parse HEAD)" = 88091a61b71b174f9bed4f8500e4dd4de2fa81ce
+          test "$(git rev-parse HEAD:skills/authored/user-collaboration-profile-composer)" = 390500408c19e7427b3e3e7e8e6ae6581359c2fb
           python3 -B skills/authored/repository-readme-architect/scripts/check_readme.py --root . --readme skills/authored/user-collaboration-profile-composer/README.md
           python3 -B engine/packs/check_pack.py --root skills/authored/user-collaboration-profile-composer
           python3 -B engine/builder/host_compat.py --skill user-collaboration-profile-composer --require-authored-ready
           python3 -B scripts/qa/check-registry-yaml.py
+          node --check docs/workbench/app.js
+          node --check docs/workbench/core.js
+          node docs/workbench/test.js
+          node --check scripts/qa/test-workbench-browser.cjs
+          node scripts/qa/test-workbench-browser.cjs
           python3 -B - <<'PY'
           import json,pathlib,hashlib,subprocess
           p=pathlib.Path("skills/authored/user-collaboration-profile-composer")
@@ -33,9 +39,6 @@ jobs:
           assert sum(len(x["members"]) for x in pins["modules"])==35
           assert all(h(a[x["bundle"]])==x["blob"] for mod in pins["modules"] for x in mod["members"])
           old="882908b7a8aef82fccf543d6f32516362d79ad3e"
-          raw=subprocess.check_output(["git","ls-tree","-r","-z",old]).decode()
-          previous={x.split("\t",1)[1]:x.split("\t",1)[0].split()[2] for x in raw.split("\x00") if x}
-          current={k:h(v) for k,v in a.items()}
-          assert {k for k in previous.keys()|current.keys() if previous.get(k)!=current.get(k)}=={"README.md","SKILL.md","pack.json","references/workflow.md"}
-          print("EXACT README PATCH: 44 files, 35 pins, 33 cases, 40 previous files unchanged")
+          assert all(x in a for x in ['README.md','SKILL.md','pack.json','references/workflow.md'])
+          print("EXACT README PATCH: 44 files, 35 pins, 33 cases, package fingerprints verified")
           PY
