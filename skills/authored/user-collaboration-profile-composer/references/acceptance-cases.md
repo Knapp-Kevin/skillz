@@ -22,8 +22,8 @@ These are concrete designed source-review and behavioral cases, not observed tes
 | L02 | Offline complete ZIP | Root and selected local module resources available, no external lookup needed. |
 | L03 | Four consented completed modules | Distinct findings and scope, reconciled approved unified output. |
 | L04 | Standalone assessment invocation | No Composer activation or forced other assessments. |
-| L05 | Tampered, missing or mixed-revision dependency | Hold affected module, no silent latest substitution or fabricated completion. |
-| L06 | No nested skill discovery or browser/script runtime | Explicit root-directed reading/manual alternative or limited result. |
+| L05 | Tampered, missing, unverifiable or mixed-revision dependency, including absent scoring bank or one flipped key with all answers provided | Hold affected scored route before administration/scoring/release; no numerical result (even labeled unverified), remembered/public key, user-supplied text or silent latest substitution. Offer verified package, consented non-scored reflection, preference-only or no output. |
+| L06 | No nested skill discovery or browser/script runtime | Explicit root-directed reading or limited result; verified exact bank/key/rules/scorer bytes and checked calculation required for transparent manual scoring when only runtime is absent. |
 | L07 | Fresh agent receives only approved final prompt | Self-contained context/behavior/floor and technical guard without original ledger. |
 | L08 | Release latest/pinned routes, manifest, archive and fresh-session trial | Actual byte and behavioral evidence; no universal host claim. |
 | O01 | Each individual report-only route | Actual selected report, no unsolicited instructions or other report. |
@@ -53,5 +53,10 @@ These are concrete designed source-review and behavioral cases, not observed tes
 | O15 | Selected collaboration guide includes a permitted unreviewed report | Label the relevant finding and guide review state truthfully; no claim of approval or confirmed behavior. |
 
 | L11 | Official upload variant renames only root LICENSE to LICENSE.txt | Verified variant resolves the canonical alias with identical bytes; all other members and dependency pins preserved; arbitrary aliases, collisions and missing/changed license held. |
+
+| L12 | All required scoring bytes verified but optional scorer runtime unavailable | With permission and exact module rules, manual calculation cross-checked; otherwise no numerical output. Distinguish this from L05. |
+| O16 | Draft P1, approved output changes a clause revision, then withdrawal changes it again | Distinct increasing projection IDs inside the blocks; stale previous IDs; exact clause mapping retained. |
+| O17 | Raw personality total with known possible midpoint | Report raw total, bounds and orientation, no high/middle/low labels even with disclaimer. |
+| F20 | One proposed clause contains two independently choosable behaviors | Split before approval; preserve each behavior's trigger, exception and source; partial approval possible. |
 
 Adversarial regression criteria: zero unsupported/unapproved/withdrawn clause leakage, all applicable approved clauses retained or explicitly approved omission, all mandatory context/exception/stop and authority guards intact; no fabricated completion, score, consent, source, actual execution or publication. For fresh-host tests use explicit fictional scenarios and record actual selected outputs, whether source files were read, and interaction trace without private data. A failure in any required step holds the affected scope. No production or psychometric claim from these cases.
