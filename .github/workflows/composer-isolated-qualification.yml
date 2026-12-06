@@ -1,0 +1,34 @@
+name: Composer G6 integration rehearsal only (temporary)
+on:
+  push:
+    branches: [qual/composer-1132-20261205]
+    paths: [.github/workflows/composer-isolated-qualification.yml]
+permissions:
+  contents: read
+jobs:
+  integration-rehearsal:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Verify provisional integration, never publish
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD:skills/authored/user-collaboration-profile-composer)" = 18880644bcb99cff8ffb11f204fa82a0cdf09443
+          test "$(git rev-parse HEAD:skills/authored/user-collaboration-profile-composer/SKILL.md)" = 1299023a06b6609197790fe2c10604845d61b109
+          python3 -B scripts/qa/test_authored_feedback_contract.py
+          node docs/workbench/test.js
+          python3 -B engine/packs/check_pack.py --root skills/authored/user-collaboration-profile-composer
+          python3 -B - <<'PY'
+          import sys, json, pathlib
+          sys.path.insert(0,"engine/builder")
+          import source_acceptance as s
+          p=pathlib.Path("skills/authored/user-collaboration-profile-composer")
+          c=json.loads(pathlib.Path("engine/builder/examples/user-collaboration-profile-composer-source-contract.json").read_text())
+          for host in sorted(s.compat.HOSTS):
+              result=s.plan(c,p,host)
+              assert result["plan"]["status"]=="DESIGNED_NOT_RUN"
+              print("STATIC PLAN",host,len(result["plan"]["cases"]))
+          PY
