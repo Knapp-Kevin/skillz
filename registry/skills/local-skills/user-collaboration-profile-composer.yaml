@@ -20,7 +20,7 @@ review_status: needs-re-review
 dependency_status: self-contained
 dependencies: "44-file pack; four included assessment packages and optional local standard-library scorer; exact resource pins required."
 content_blob_sha: 1b5f9900de63b00772506653420b4575d0e94697
-complete_package_tree_sha: e4e6956f9217b81ed9a9ca90e2278ccc5897d4cf
+complete_package_tree_sha: 390500408c19e7427b3e3e7e8e6ae6581359c2fb
 import_eligibility: review-required
 source_rights: "MIT root and bundled MIT packages with retained notices; public-domain IPIP material where applicable."
 rationale: >-

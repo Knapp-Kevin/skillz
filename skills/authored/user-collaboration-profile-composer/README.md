@@ -133,4 +133,4 @@ The root [SKILL.md](SKILL.md) coordinates the four complete, source-pinned asses
 
 The initial v1.0.0 release underwent [independent fictional behavioral challenge and targeted requalification](https://github.com/Knapp-Kevin/skillz/pull/1215#issuecomment-7461859000), exact-source packaging checks and [public delivery verification](https://github.com/Knapp-Kevin/skillz/issues/1132#issuecomment-7462477237). The library publishes this package as a stable reference, not a production-qualified or native-host-validated assessment. Check the manifest and current review evidence for the revision you select.
 
-[MIT license](LICENSE); bundled module notices and public-domain item rights are retained. [Browse other authored skills](../README.md) in the repository.
+[MIT license](LICENSE); bundled module notices and public-domain item rights are retained. [Browse other authored skills](https://github.com/Knapp-Kevin/skillz/tree/main/skills/authored) in the repository.

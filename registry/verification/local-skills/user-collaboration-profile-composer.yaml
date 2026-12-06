@@ -8,7 +8,7 @@ copyright_holder: Kevin Knapp
 local_path: skills/authored/user-collaboration-profile-composer/SKILL.md
 fingerprint_algorithm: git-blob-sha1
 content_blob_sha: 1b5f9900de63b00772506653420b4575d0e94697
-complete_package_tree_sha: e4e6956f9217b81ed9a9ca90e2278ccc5897d4cf
+complete_package_tree_sha: 390500408c19e7427b3e3e7e8e6ae6581359c2fb
 characterized_at: "2026-12-06"
 verification_status: needs-re-review
 verification_basis: author-development-candidate
