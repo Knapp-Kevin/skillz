@@ -1,4 +1,4 @@
-name: Workbench prepared snapshot regression (temporary)
+name: Verify deployed Workbench assets (temporary)
 on:
   push:
     branches: [qual/composer-1132-20261205]
@@ -6,26 +6,48 @@ on:
 permissions:
   contents: read
 jobs:
-  verify-catalog:
+  public-readback:
     runs-on: ubuntu-24.04
     timeout-minutes: 4
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-      - name: Verify current catalog without fabricating capability mappings
+      - name: Verify anonymous deployed assets against merged source
         run: |
           set -euo pipefail
-          cp .github/qualification/workbench-catalog-candidate.js "$RUNNER_TEMP/"
-          cp .github/qualification/workbench-test-candidate.js "$RUNNER_TEMP/"
-          cp .github/qualification/workbench-readme-candidate.md "$RUNNER_TEMP/"
-          git fetch --no-tags --depth=1 origin fdc840a15c57072a5e4fe202bf6b7370d7d840c1
-          git checkout --detach fdc840a15c57072a5e4fe202bf6b7370d7d840c1
-          test "$(git rev-parse HEAD)" = fdc840a15c57072a5e4fe202bf6b7370d7d840c1
-          cp "$RUNNER_TEMP/workbench-catalog-candidate.js" docs/workbench/catalog.js
-          cp "$RUNNER_TEMP/workbench-test-candidate.js" docs/workbench/test.js
-          cp "$RUNNER_TEMP/workbench-readme-candidate.md" docs/workbench/README.md
-          node --check docs/workbench/catalog.js
-          node --check docs/workbench/test.js
+          git fetch --no-tags --depth=1 origin 158bffaa75d9fac0aac588e9cdf4df514ae6f16a
+          git checkout --detach 158bffaa75d9fac0aac588e9cdf4df514ae6f16a
+          test "$(git rev-parse HEAD)" = 158bffaa75d9fac0aac588e9cdf4df514ae6f16a
+          python3 - <<'PY'
+          import hashlib, json, pathlib, time, urllib.request
+          root = pathlib.Path("docs/workbench")
+          url = "https://knapp-kevin.github.io/skillz/docs/workbench/"
+          for name in ("index.html", "catalog.js", "core.js", "app.js", "workbench.css"):
+              expected = (root / name).read_bytes()
+              for attempt in range(4):
+                  try:
+                      req = urllib.request.Request(url + name + "?verify=158bffaa75d9fac0aac588e9cdf4df514ae6f16a", headers={"Cache-Control":"no-cache"})
+                      with urllib.request.urlopen(req, timeout=12) as response:
+                          actual = response.read()
+                          assert response.status == 200
+                      assert actual == expected, f"byte mismatch: {name}"
+                      break
+                  except Exception:
+                      if attempt == 3: raise
+                      time.sleep(5)
+              print("PUBLIC BYTE PASS", name, len(actual), hashlib.sha256(actual).hexdigest())
+              (root / name).write_bytes(actual)
+          raw = (root / "catalog.js").read_text()
+          data = json.loads(raw.split("=", 1)[1].strip().removesuffix(";"))
+          rows = {x["id"]:x["package_version"] for x in data["authored"]["skills"]}
+          assert len(rows) == 47
+          wanted = {"technical-competency-calibration":"1.3.0","communication-style-assessment":"1.0.0","personality-assessment":"1.0.0","motivation-focus-assessment":"1.0.0"}
+          assert len(wanted) == 4
+          for id, version in wanted.items():
+              assert rows[id] == version
+              print("PUBLIC ASSESSMENT", id, version)
+          print("PUBLIC AUTHORED ROWS", len(rows))
+          PY
           node docs/workbench/test.js
           node scripts/qa/test-workbench-browser.cjs
