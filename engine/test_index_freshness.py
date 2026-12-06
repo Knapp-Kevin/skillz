@@ -245,5 +245,67 @@ class FreshnessTests(unittest.TestCase):
         self.assertEqual(rows[1]["evaluated_package_sha256"], "")
 
 
+    def accept_candidate(self):
+        raw, rows, summary = self.candidate()
+        (self.root / "registry/skills.csv").write_bytes(raw)
+        self.commit()
+        return rows, summary
+
+    def test_reconcile_reverted_rejected_content(self):
+        self.row["usage_eligibility"] = "rejected"
+        self.save([self.skill], [self.row])
+        self.write(self.package + "/reference.txt", "second\n")
+        self.commit()
+        self.skill["package_tree_sha"] = self.git("rev-parse", "HEAD:" + self.package)
+        self.save([self.skill], [self.row])
+        rows, _ = self.accept_candidate()
+        self.assertEqual(rows[-1]["usage_eligibility"], "reference-only")
+        self.write(self.package + "/reference.txt", "first\n")
+        self.commit()
+        self.skill["package_tree_sha"] = self.tree
+        self.save([self.skill], rows)
+        rows, _ = self.accept_candidate()
+        self.assertEqual(rows[-1]["package_sha256"], self.digest)
+        self.assertEqual(rows[-1]["usage_eligibility"], "rejected")
+        self.assertEqual(rows[-1]["evaluated_package_sha256"], "")
+        self.assertEqual(self.report()["reconciliation_required"], 0)
+
+    def test_reconcile_readded_rejected_content(self):
+        self.row["usage_eligibility"] = "rejected"
+        self.save([], [self.row])
+        archived, _ = self.accept_candidate()
+        self.assertEqual(archived[0]["usage_eligibility"], "historical-only")
+        self.save([self.skill], archived)
+        rows, _ = self.accept_candidate()
+        self.assertEqual(rows[-1]["usage_eligibility"], "rejected")
+        self.assertEqual(self.report()["reconciliation_required"], 0)
+
+    def test_reconcile_readded_retired_content_holds(self):
+        self.row["usage_eligibility"] = "retired"
+        self.save([], [self.row])
+        archived, _ = self.accept_candidate()
+        self.save([self.skill], archived)
+        with self.assertRaisesRegex(ValueError, "retired authored identity"):
+            self.candidate()
+
+    def test_reconcile_unresolved_archive_fails_closed(self):
+        self.row["usage_eligibility"] = "rejected"
+        self.save([], [self.row])
+        archived, _ = self.accept_candidate()
+        archived[0]["review_snapshot"] = "missing"
+        self.save([self.skill], archived)
+        with self.assertRaisesRegex(ValueError, "unresolved historical eligibility"):
+            self.candidate()
+
+    def test_reconcile_archive_identity_mismatch_fails_closed(self):
+        self.row["usage_eligibility"] = "rejected"
+        self.save([], [self.row])
+        archived, _ = self.accept_candidate()
+        archived[0]["package_sha256"] = "a" * 64
+        self.save([self.skill], archived)
+        with self.assertRaisesRegex(ValueError, "historical eligibility identity mismatch"):
+            self.candidate()
+
+
 if __name__ == "__main__":
     unittest.main()

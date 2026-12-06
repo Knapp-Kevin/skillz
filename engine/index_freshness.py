@@ -181,6 +181,44 @@ def serialize_row(fields, row):
     return ",".join(quote(row[k]) for k in fields) + "\n"
 
 
+RESTRICTION_RANK = {"unassessed": 0, "approved": 0, "conditional": 0,
+                    "reference-only": 1, "rejected": 2, "retired": 3}
+
+
+def exact_content_key(row):
+    return row["skill_id"], row["tree"], row["blob"]
+
+
+def archived_eligibility(root, commit, row, cache):
+    """Resolve the original restriction from the immutable pre-archive CSV."""
+    pointer = re.fullmatch(r"git:([0-9a-f]{40}):registry/skills\.csv#index_row_id=([0-9a-f]{64})",
+                           row["review_snapshot"])
+    if not pointer or pointer.group(2) != row["index_row_id"]:
+        raise ValueError("unresolved historical eligibility: " + row["index_row_id"])
+    source, rid = pointer.groups()
+    if source not in cache:
+        # A missing/shallow/unrelated history is a hold, never clearance.
+        git(root, "merge-base", "--is-ancestor", source, commit)
+        raw = git(root, "show", source + ":registry/skills.csv")
+        records = {}
+        for prior in csv.DictReader(io.StringIO(raw.decode("utf-8"), newline=""), strict=True):
+            if prior["origin"] == "authored" and prior["record_role"] == "candidate":
+                key = prior["index_row_id"]
+                if key in records:
+                    raise ValueError("duplicate historical candidate identity: " + key)
+                records[key] = prior
+        cache[source] = records
+    prior = cache[source].get(rid)
+    if (prior is None or exact_content_key(prior) != exact_content_key(row)
+            or prior["record_id"] != row["record_id"]
+            or prior["package_sha256"] != row["package_sha256"]
+            or prior["revision_id"] != row["revision_id"]):
+        raise ValueError("historical eligibility identity mismatch: " + rid)
+    if prior["usage_eligibility"] not in RESTRICTION_RANK:
+        raise ValueError("unknown historical eligibility: " + rid)
+    return prior["usage_eligibility"]
+
+
 def reconcile(root, commit):
     """Build a candidate from pinned input. No source mutations or approval."""
     report = audit(root, commit)
@@ -205,11 +243,22 @@ def reconcile(root, commit):
     output = [raw.decode("utf-8")[:header_end]]
     pos = header_end
     ids, previous = set(), {}
+    targets = {(v['skill_id'], v['tree'], v['blob']) for v in changes.values() if v['change'] != 'removed'}
+    restrictions, snapshot_cache = {}, {}
     archived = 0
     for row in reader:
         end = stream.tell()
         ids.add(row["index_row_id"])
         key = row["record_id"]
+        if row["origin"] == "authored" and exact_content_key(row) in targets:
+            content_key = exact_content_key(row)
+            state = row["usage_eligibility"]
+            if row["record_role"] == "evidence-only" and state == "historical-only":
+                state = archived_eligibility(root, commit, row, snapshot_cache)
+            if state not in RESTRICTION_RANK:
+                raise ValueError("unknown exact-content eligibility: " + row["index_row_id"])
+            if RESTRICTION_RANK[state] > RESTRICTION_RANK[restrictions.get(content_key, "unassessed")]:
+                restrictions[content_key] = state
         if row["origin"] == "authored" and row["record_role"] == "candidate" and key in changes:
             previous[key] = dict(row)
             row["record_role"] = "evidence-only"
@@ -244,11 +293,10 @@ def reconcile(root, commit):
                 row[field] = "unknown"
             row["evidence_maturity"] = "unassessed"
             row["usage_eligibility"] = "reference-only" if skill.get("publication_status", "").startswith("reference-only") else "unassessed"
-        # Preserve stronger exact-content exclusions even if other metadata changed.
-        if old and old["tree"] == change["tree"] and old["blob"] == change["blob"]:
-            rank = {"unassessed": 0, "approved": 0, "conditional": 0, "reference-only": 1, "rejected": 2, "retired": 3}
-            if rank.get(old["usage_eligibility"], 0) > rank.get(row["usage_eligibility"], 0):
-                row["usage_eligibility"] = old["usage_eligibility"]
+        # Recover the strongest exact-content restriction across current and historical rows.
+        prior_state = restrictions.get((change["skill_id"], change["tree"], change["blob"]), "unassessed")
+        if RESTRICTION_RANK[prior_state] > RESTRICTION_RANK[row["usage_eligibility"]]:
+            row["usage_eligibility"] = prior_state
         # Never create a selectable retired candidate. Retirement needs explicit
         # reconciliation of the authored source index, not an automatic revival.
         if row["usage_eligibility"] == "retired":
