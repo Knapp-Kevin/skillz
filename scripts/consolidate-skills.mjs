@@ -7,6 +7,38 @@ import { readFile, writeFile } from "node:fs/promises";
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 const stableId=(value)=>createHash("sha256").update(value,"utf8").digest("hex");
+// Parse the supported frontmatter scalar forms without executing source text.
+// Fail closed on unsupported/missing authored descriptions.
+function authoredDescription(body) {
+  const fm=body.match(/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/);
+  if(!fm)throw Error("Missing authored frontmatter");
+  const lines=fm[1].split(/\r?\n/);
+  const matches=lines.map((l,i)=>/^description:[ \t]*/.test(l)?i:-1).filter(i=>i>=0);
+  if(matches.length!==1)throw Error("Missing or duplicate authored description");
+  const i=matches[0],raw=lines[i].replace(/^description:[ \t]*/,"").trim();
+  if(/^[>|][+-]?$/.test(raw)){
+    const chunks=[];
+    for(let j=i+1;j<lines.length;j++){
+      if(lines[j].trim()&&!/^[ \t]/.test(lines[j]))break;
+      chunks.push(lines[j].trim());
+    }
+    const result=chunks.filter(Boolean).join(" ");
+    if(result)return result;
+  }else if(raw&&!/^[>|]/.test(raw)){
+    if(raw.startsWith('"'))return JSON.parse(raw);
+    if(raw.startsWith("'")&&raw.endsWith("'"))return raw.slice(1,-1).replace(/''/g,"'");
+    return raw;
+  }
+  throw Error("Unsupported or empty authored description");
+}
+function negativeEligibility(x) {
+  if(x.record_role==="evidence-only")return "historical-only";
+  const decisions=[x.decision,x.exact_negative_review,x.authored_publication_status,...(x.supplemental_receipts||[]).map(r=>r.decision)].map(v=>String(v||"").toUpperCase().replace(/[-_]/g," "));
+  if(decisions.some(v=>/\bREJECT(?:ED)?\b/.test(v)))return "rejected";
+  if(decisions.some(v=>/\bREFERENCE ONLY\b|\bRESEARCH ONLY\b|\bREFERENCE NOT FEATURED\b/.test(v)))return "reference-only";
+  return "unassessed";
+}
+
 async function build(read, sourceCommit) {
   const manifest=JSON.parse(await read("registry/exports/skill-mason-v1/discovery-manifests.json"));
   const v2Manifest=JSON.parse(await read("registry/exports/skill-mason-v2/discovery-manifests.json"));
@@ -194,6 +226,10 @@ async function build(read, sourceCommit) {
     x.fingerprint ||= g.identity.recorded_fingerprint;
     x.fingerprint_algorithm ||= g.identity.recorded_fingerprint_algorithm;
     if(!x.category){x.category=[...new Set([...(g.capability_mapping.evidence_linked_paths||[]),...(g.review.tags?.use_case||[])])].join(";");x.category_basis=x.category?"recorded-review":"";}
+    if(!separate&&exactReview){
+      x.evidence_linked_routes=[...new Set(g.capability_mapping.evidence_linked_paths||[])];
+      if(g.review.semantic_status==="rejected")x.exact_negative_review="rejected";
+    }
     x.license ||= g.rights.recorded_license||"";
     x.review_snapshot="registry/exports/skill-mason-v1/governed.ndjson#record="+g.record_id;
     if(!x.historical_evidence)x.historical_evidence=g.evidence.verification;
@@ -223,9 +259,8 @@ async function build(read, sourceCommit) {
   if(v2Added+v2Changed+v2Unchanged!==v2Reviews.length||v2Changed+v2Unchanged+v2Removed!==reviews.length)throw Error("Review snapshot accounting mismatch");
   for(const a of authored.skills){
     const body=await read(a.entrypoint);
-    const fm=body.match(/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/);
-    const description=fm?.[1].match(/^description:\s*([^\r\n]+)$/m)?.[1]||"";
-    const x=put({record_id:a.id,repository:"Knapp-Kevin/skillz",path:a.entrypoint,revision:sourceCommit,blob:a.skill_blob_sha,tree:a.package_tree_sha,kind:"authored",origin:"authored",name:a.display_name,description:/^[|>]/.test(description)?"":description.replace(/^["']|["']$/g,""),category:(a.capability_paths||[]).join(";"),category_basis:"authored-declared",status:a.review_status||"pending",inventory:"authored",version:a.package_version,license:a.license_spdx,evidence:a.verification_path,review_scope:"current-authored-index"});
+    const description=authoredDescription(body);
+    const x=put({record_id:a.id,repository:"Knapp-Kevin/skillz",path:a.entrypoint,revision:sourceCommit,blob:a.skill_blob_sha,tree:a.package_tree_sha,kind:"authored",origin:"authored",name:a.display_name,description,category:(a.capability_paths||[]).join(";"),category_basis:"authored-declared",status:a.review_status||"pending",inventory:"authored",version:a.package_version,license:a.license_spdx,evidence:a.verification_path,review_scope:"current-authored-index",authored_publication_status:a.publication_status});
     if(x.status==="verified"&&/^\d+\/20$/.test(a.review_score)&&validScore(a.review_score.split("/")[0])&&validHash(a.skill_blob_sha)&&validHash(a.package_tree_sha)&&a.verification_path)x.score=a.review_score.split("/")[0];
   }
   const list=[...rows.values()].sort((a,b)=>JSON.stringify([a.repository,a.path,a.revision,a.record_id]).localeCompare(JSON.stringify([b.repository,b.path,b.revision,b.record_id]),"en"));
@@ -247,10 +282,11 @@ async function build(read, sourceCommit) {
     x.record_role=x.status==="historical"||x.origin==="first-party-historical"||key.startsWith('["review-conflict"')||key.startsWith('["supplemental-conflict"')||key.startsWith('["standalone-conflict"')?"evidence-only":"candidate";
     x.classification_basis=x.category_basis||"unknown";
     // Preserve observed classifications, including explicitly heuristic labels.
-    const routes=String(x.category||"").split(";").map(v=>v.trim()).filter(Boolean);
+    const routes=x.evidence_linked_routes?.length?x.evidence_linked_routes:String(x.category||"").split(";").map(v=>v.trim()).filter(Boolean);
     const domains=[...new Set(routes.map(v=>v.split("/")[0]))];
     const subdomains=[...new Set(routes.filter(v=>v.includes("/")).map(v=>v.split("/").slice(1).join("/")))];
-    if(["heuristic","authored-declared","recorded-candidate-review"].includes(x.category_basis)){
+    if(x.evidence_linked_routes?.length||["heuristic","authored-declared","recorded-candidate-review"].includes(x.category_basis)){
+      if(x.evidence_linked_routes?.length)x.classification_basis="recorded-evidence-linked";
       x.capability_domain=domains;
       x.capability_subdomain=subdomains;
     }
@@ -261,7 +297,7 @@ async function build(read, sourceCommit) {
     x.license_evidence="";
     x.license_obligations="";
     x.availability_status=x.record_role==="evidence-only"?"historical-only":"unknown";
-    x.usage_eligibility=x.record_role==="evidence-only"?"historical-only":"unassessed";
+    x.usage_eligibility=negativeEligibility(x);
     x.evidence_maturity=x.evidence||x.historical_evidence||x.supplemental_receipts?.length?"historical-static-recorded":"unassessed";
     x.legacy_score=x.score??"";
     x.legacy_decision=x.decision??"";
