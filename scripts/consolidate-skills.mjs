@@ -18,7 +18,7 @@ async function build(read, sourceCommit) {
   const identity=(repo,path,pin)=>JSON.stringify([normalize(repo).toLowerCase(),path,pin||""]);
   const leaf=p=>p.split("/").slice(-2,-1)[0]||p;
   const validHash=h=>/^[0-9a-f]{40}$/.test(h||"");
-  const validScore=v=>/^\d+$/.test(String(v??""))&&Number(v)>=0&&Number(v)<=20;
+  const validScore=v=>/^\d+$/.test(String(Array.isArray(v)?JSON.stringify(v):v??""))&&Number(v)>=0&&Number(v)<=20;
   const lineage=(repo,path)=>JSON.stringify([normalize(repo).toLowerCase(),path]);
   let historicalFirstParty=0;
   const put=x=>{
@@ -90,6 +90,46 @@ async function build(read, sourceCommit) {
     }
   }
   if(familyCount!==familyKeys.size||familyCount!==familyTerminal+familyDeferred)throw Error("Family decision accounting mismatch");
+  // Recover supplemental static receipts without upgrading qualification or
+  // transferring grades between source identities or package boundaries.
+  const supplementalPaths=v2Manifest.all_discovery_artifacts.filter(p=>/\/q(?:6|8|10)-.*(?:static(?:-reviews)?|qualification-batch.*)-2026110[34]\.json$|\/q7-grant-proposal-cross-domain-reviews-20261103\.json$/.test(p)).sort();
+  let supplementalGraded=0,supplementalUngraded=0;
+  const supplementalKeys=new Set();
+  for(const p of supplementalPaths){
+    const j=JSON.parse(await read(p));
+    const records=j.records||[j];
+    for(const [i,d] of records.entries()){
+      const s=d.source||d.scope||{};
+      const repo=d.source_repository||d.repo||s.repository||s.source_repository;
+      const pin=d.source_pin||d.pin||s.pin||s.commit||s.source_pin;
+      const path=d.canonical_path||d.canonical_skill_path||d.skill_path||d.path||s.entrypoint||s.owned_skill_entrypoint||(s.package_path?s.package_path+"/SKILL.md":s.root_skill_blob?"SKILL.md":"");
+      const blob=d.skill_blob||d.skill_blob_sha||d.blob||s.entrypoint_blob_sha||s.owned_skill_blob||s.entrypoint_blob||s.root_skill_blob;
+      const tree=d.package_tree||d.complete_package_tree_sha||d.complete_source_package_tree_sha||d.complete_package_git_tree_sha||d.tree||s.package_tree_sha||s.package_tree||s.owned_package_tree||"";
+      const score=d.score_20??d.grade_20??d.rubric_score_20??d.grade;
+      const decision=d.candidate_decision||d.qualification_decision||d.static_disposition||d.disposition||d.final_decision||d.decision||d.status;
+      const rubric=d.rubric_scores||d.ten_axis_scores;
+      const axes=Array.isArray(rubric)?rubric:Object.values(rubric||{});
+      if(!repo||!path||!validHash(pin)||!validHash(blob)||tree&&!validHash(tree)||!decision)throw Error("Supplemental identity invalid: "+p+"#"+i);
+      const receipt=p+(j.records?"#/records/"+i:"#");
+      if(supplementalKeys.has(receipt))throw Error("Duplicate supplemental receipt: "+receipt);
+      supplementalKeys.add(receipt);
+      const graded=score!==undefined;
+      if(graded&&(!validScore(score)||axes.length!==10||axes.some(v=>!Number.isInteger(v)||v<0||v>2)||axes.reduce((a,b)=>a+b,0)!==score))throw Error("Supplemental rubric invalid: "+receipt);
+      if(!graded&&decision!=="DISCOVERY ONLY; ungraded")throw Error("Missing supplemental score: "+receipt);
+      if(graded)supplementalGraded++;else supplementalUngraded++;
+      const k=identity(repo,path,pin),old=rows.get(k);
+      // Preserve differing fingerprints separately, never merge their scores.
+      const conflict=old&&(old.blob&&old.blob!==blob||old.tree&&tree&&old.tree!==tree);
+      const record={repository:repo,path,revision:pin,blob,tree,kind:"supplemental-source",origin:"external",name:d.name||leaf(path),status:"pending",inventory:"Q6-Q10"};
+      let x;
+      if(conflict){x=record;rows.set(JSON.stringify(["supplemental-conflict",receipt]),x);}
+      else x=put(record);
+      const entry={receipt,score:graded?score:null,decision,scope:"recorded-static-review",date:j.date||j.as_of||"",blob,tree};
+      (x.supplemental_receipts||=[]).push(entry);
+      // Earlier candidate scores and separate qualification decisions remain
+      // distinct. Supplemental grades are historical receipts, not eligibility.
+    }
+  }
   for(const g of reviews){
     if(g.source_class==="first-party"){
       // Dated first-party export includes retired or relocated packages. Never
@@ -156,13 +196,13 @@ async function build(read, sourceCommit) {
   if(list.filter(x=>x.origin==="authored").length!==authored.skills.length)throw Error("Authored inventory mismatch");
   if(list.filter(x=>x.inventory.split(";").includes("frontier")).length!==frontierCount)throw Error("Frontier identity collision");
   for(const x of list)x.lineage_id=x.repository&&x.path?lineage(x.repository,x.path):"";
-  const fields=["lineage_id","record_id","name","description","repository","path","revision","origin","kind","category","category_basis","version","blob","tree","fingerprint","fingerprint_algorithm","status","score","decision","review_scope","evidence","license","reviewed","historical_score","historical_decision","historical_evidence","review_snapshot","inventory"];
+  const fields=["lineage_id","record_id","name","description","repository","path","revision","origin","kind","category","category_basis","version","blob","tree","fingerprint","fingerprint_algorithm","status","score","decision","review_scope","evidence","license","reviewed","historical_score","historical_decision","historical_evidence","review_snapshot","supplemental_receipts","inventory"];
   // Spreadsheet formula injection: preserve source values in archival evidence;
   // prefix formula-like text cells before CSV serialization. Scores are nonnegative.
   const escape=v=>{let s=String(v??"");if(/^[\s\uFEFF]*[=+\-@]|^[\t\r\n]/.test(s))s="'"+s;return /[",\r\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;};
   const csv=fields.join(",")+"\n"+list.map(x=>fields.map(f=>escape(x[f])).join(",")).join("\n")+"\n";
   const first=baseline.filter(x=>x.kind==="first-class-candidate");
-  return {csv,counts:{recorded_skill_paths:baseline.length,first_class_skill_paths:first.length,source_repositories:new Set(baseline.map(x=>x.repository)).size,authored_skills:authored.skills.length,historical_first_party_review_records:historicalFirstParty,family_evaluation_records:familyCount,family_terminal_evaluations:familyTerminal,family_deferred:familyDeferred,v2_added_receipts:v2Added,v2_changed_receipts:v2Changed,v2_unchanged_receipts:v2Unchanged,v2_removed_retained:v2Removed,union_rows:list.length,distinct_source_path_lineages:new Set(list.map(x=>x.lineage_id).filter(Boolean)).size,first_class_with_static_candidate_score:first.filter(x=>x.review_scope==="static-candidate"&&x.score!=="").length,first_class_with_entrypoint_only_score:first.filter(x=>x.review_scope==="recorded-entrypoint-review").length,first_class_with_tree_review_score:first.filter(x=>x.review_scope==="recorded-tree-review").length,first_class_with_recorded_score:first.filter(x=>x.score!==undefined&&x.score!=="").length,authored_with_recorded_score:list.filter(x=>x.origin==="authored"&&x.score!==undefined&&x.score!=="").length}};
+  return {csv,counts:{recorded_skill_paths:baseline.length,first_class_skill_paths:first.length,source_repositories:new Set(baseline.map(x=>x.repository)).size,authored_skills:authored.skills.length,historical_first_party_review_records:historicalFirstParty,family_evaluation_records:familyCount,family_terminal_evaluations:familyTerminal,family_deferred:familyDeferred,supplemental_graded_receipts:supplementalGraded,supplemental_ungraded_receipts:supplementalUngraded,v2_added_receipts:v2Added,v2_changed_receipts:v2Changed,v2_unchanged_receipts:v2Unchanged,v2_removed_retained:v2Removed,union_rows:list.length,distinct_source_path_lineages:new Set(list.map(x=>x.lineage_id).filter(Boolean)).size,first_class_with_static_candidate_score:first.filter(x=>x.review_scope==="static-candidate"&&x.score!=="").length,first_class_with_entrypoint_only_score:first.filter(x=>x.review_scope==="recorded-entrypoint-review").length,first_class_with_tree_review_score:first.filter(x=>x.review_scope==="recorded-tree-review").length,first_class_with_recorded_score:first.filter(x=>x.score!==undefined&&x.score!=="").length,authored_with_recorded_score:list.filter(x=>x.origin==="authored"&&x.score!==undefined&&x.score!=="").length}};
 }
 const commit=process.argv[2];
 if(!/^[0-9a-f]{40}$/.test(commit||"")||execFileSync("git",["rev-parse","HEAD"],{encoding:"utf8"}).trim()!==commit)throw Error("Supply the exact checked-out source commit");
