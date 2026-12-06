@@ -52,14 +52,14 @@ Share this repository URL with your agent and ask it to identify useful skills f
 | Your goal | Start here | What you get |
 | --- | --- | --- |
 | Solve a particular task | [Capability quickstart](docs/capability-quickstart.md) | Plain-language task examples and relevant skill routes |
-| Explore unfamiliar possibilities | [Capability directory](registry/capability-directory.json) | Domain → subdomain → evidence-linked candidates and explicit gaps |
+| Explore unfamiliar possibilities | [Canonical skill index](registry/skills.csv) | Filter by capability and evidence |
 | Search beyond the mapped examples | [Full-corpus discovery contract](docs/discovery/full-corpus-search-contract.md) | A source-neutral search across reviewed identities and wider pinned leads |
-| Find a known, reviewed skill | [Governed review name index](registry/governed-review-name-index.json) | Exact-version review identities, including rejected or reference-only entries |
+| Find a known, reviewed skill | [Canonical skill index](registry/skills.csv) | Exact identity, evidence and eligibility |
 | Build one custom skill for a task (when existing methods do not fit) | [Single-skill build workflow](engine/skills/skill-bootstrap/SKILL.md#single_skill_build-one-outcome-one-complete-package) | Compare relevant corpus methods, create a complete portable artifact, challenge it and report its evidence and installation state |
 | Use a selected first-party skill | [Authored skill packages](skills/authored/README.md) | Individual complete skill ZIPs, source and manual install guidance |
 | Work as an AI agent | [Agent start](AGENT_START_HERE.md) · [Host guidance](AGENTS.md) · [Claude guidance](CLAUDE.md) | Discover, evaluate and act only within the user's approved scope |
 
-Browse the [all-source capability directory](registry/capability-directory.json) and [review index](registry/governed-review-name-index.json) for planning, information management, writing, research, software, agent operations, monitoring, business and career work. The [local skill categories](skills/README.md) are a local shelf, not the discovery universe. The directory is intentionally incomplete; **no match does not mean no such skill exists**.
+Browse the [canonical skill index](registry/skills.csv) across all sources. Legacy navigation maps are supporting evidence, not competing catalogs. A missing match does not prove no skill exists.
 
 ## Explore methods across the ecosystem
 
@@ -121,7 +121,7 @@ New original skills belong under [`skills/authored/`](skills/authored/), with a 
 | [Authored skill release lifecycle](docs/authored-skill-release-lifecycle.md) | Ordered development, independent qualification, integration, publication and closeout |
 | [Governance index](docs/GOVERNANCE_INDEX.md) | Decision rights, source boundaries and controlled workflow rules |
 | [Candidate intake](docs/candidate-intake.md) · [Third-party provenance](docs/third-party-provenance.md) | Source admission, rights and reuse restrictions |
-| [Security policy](docs/security-scanning.md) · [Verification rubric](docs/skill-verification.md) | Independent evidence gates |
+| [Security policy](docs/security-scanning.md) · [Verification evidence](docs/skill-verification.md) | Independent evidence gates |
 | [System state](docs/SYSTEM_STATE.md) · [Curation queue](CURATION_QUEUE.md) | Detailed recorded inventory and unfinished work |
 | [Material changes](CHANGES.md) · [Maintainer workboard](MAINTAINER_WORKBOARD.md) | Dated delivery history and active issue-level priorities |
 | [Archived previous README](docs/history/readme-snapshot-2026-11-20.md) | Original historical progress reports and study-method shelf, preserved without cluttering this entry point |

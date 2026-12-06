@@ -370,7 +370,7 @@ compatible fixes and publish intentionally.
 - [ ] Authority for reads, external communications, changes, scheduling and costs is explicit; missing authority does not silently become approval.
 - [ ] Privacy, untrusted-input handling, failure behavior and output evidence are credible.
 - [ ] License/provenance and notices have been checked for the intended reuse or distribution.
-- [ ] A structured static review uses the ten-dimension rubric, includes credible adversarial cases and records the **exact reviewed source/package fingerprint and original review date**.
+- [ ] A structured static review uses the independent quality dimensions and qualification gates, includes credible adversarial cases and records the **exact reviewed source/package fingerprint and original review date**.
 - [ ] Changed current content receives a fresh review; prior scores are historical, not transferred by filename or title.
 - [ ] Scanner findings, if any, retain their true exact-version `passed`, `failed`, `incomplete` or `not-run` state. A hosted scan or agent-behavior test is optional, not a blanket static-content or merge requirement. Credible unresolved risks block recommending unchanged use.
 - [ ] Update public counts and navigation **only if actual admitted inventory changed**. Do not claim a generated index/chart was refreshed without verifying that work.

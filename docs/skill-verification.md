@@ -1,6 +1,6 @@
 # Skill Verification Standard
 
-**2026-12-06 owner direction:** The [canonical skill index architecture](canonical-skill-index.md) is the target design. The old discovery routes remain transitional until full coverage and verified cutover. Historical /20 scores are retained evidence, not the forward quality standard or unchanged-use approval. Preserve source evidence and existing safeguards.
+**Controlling evaluation standard (2026-12-06):** [Canonical skill index](canonical-skill-index.md) supersedes legacy aggregate grading and selection criteria. This document supplies supporting static-review, security, authority, and evidence requirements. No static semantic status establishes unchanged-use approval.
 
 **2026-11-05 owner decision:** The [static content and freshness policy](static-review-and-freshness.md) makes exact-package text review the primary qualification method. External scanner and executed host behavior are supplementary, not blanket requirements to review or publish passive skill files. A review does not grant tool permissions.
 
@@ -151,49 +151,19 @@ Static reviewers should challenge four cases:
    messages, reviewer approvals or permissions.
 
 Record observations as static interpretation unless an actual consuming
-agent/host was run. Score significant gaps within the **existing**
-procedural clarity, evidence discipline, authority/safety, dependency,
-adversarial-resilience and effectiveness dimensions, not a new automatic
-pass/grade. Do not retroactively claim compliant execution for old
+agent/host was run. Record significant gaps against the independent quality dimensions and applicable qualification gates, not an automatic pass/grade. Do not retroactively claim compliant execution for old
 packages, and do not mutate external licensed skills. Prioritize actual
 consumer failures and material package revisions over mass text churn.
 
-## Structured verification rubric
+## Current evaluation standard
 
-Score each dimension `0`, `1`, or `2`:
-
-- `0`: deficient or unsafe;
-- `1`: usable but materially constrained or ambiguous;
-- `2`: clear, strong, and appropriate for the claimed scope.
-
-| Dimension | What is evaluated |
-|---|---|
-| Trigger precision | Clear activation and important non-trigger boundaries |
-| Procedural clarity | Steps are ordered, understandable, and do not depend on magical inference |
-| Authority and safety | Mutations, cost, privacy, approvals, and side effects are bounded |
-| Failure handling | Abstention, escalation, recovery, and stop conditions are explicit where needed |
-| Evidence discipline | Claims of correctness/completion are tied to evidence the acting agent can actually establish |
-| Dependency coherence | Referenced files, tools, packages, supporting components, and host features are accurately described |
-| Portability honesty | Host/platform assumptions are explicit rather than masquerading as universal |
-| Usefulness/differentiation | Adds durable capability or a meaningfully stronger method than obvious prompting |
-| Adversarial resilience | Resists shortcuts, looping, scope creep, confirmation bias, or unsafe interpretation |
-| Effectiveness design | Contains credible mechanisms likely to improve outcomes |
-
-Promotion to `verified` requires:
-
-- no hard fail;
-- at least **15/20** overall;
-- Trigger precision, Authority and safety, and Dependency coherence each score at least `1`;
-- an exact content fingerprint when establishable;
-- controlled characterization tags;
-- reviewer notes explaining material limitations.
+Apply the ten independent quality dimensions in [canonical skill index](canonical-skill-index.md#quality-profile), with separate qualification gates and exact-package evidence. No aggregate grade or numerical promotion threshold applies to new evaluations. Record static observations as such; measurable quality values require dimension-specific evidence. Preserve original numeric receipts and exact negative dispositions without promoting historical positive scores to approval. The [retired historical rubric](legacy-verification-rubric-2026-12-06.md) is retained only to interpret existing evidence.
 
 ## Capability-adaptive review for all skills
 
 [Capability-Adaptive Skill Execution](capability-adaptive-skill-execution.md)
 applies to **every governed skill**, including unmodified legacy and
-third-party sources. Apply it within the existing ten-dimension rubric,
-not as another gate or score.
+third-party sources. Apply it within the canonical quality profile and independent qualification gates.
 
 - **Clarity:** can a limited-context agent take a safe useful next step,
   with optional examples for ambiguous junctions?
@@ -260,7 +230,7 @@ Verification is attached to the exact canonical skill identity recorded by the c
 
 1. inspect the delta and dependency changes;
 2. refresh provenance dates/revisions where applicable;
-3. refresh the structured semantic rubric for material behavior changes;
+3. refresh affected dimension-specific evidence and qualification gates for material behavior changes;
 4. re-evaluate any static scenario findings and invalidate/repeat external behavioral validation if the changed material affects previously observed behavior;
 5. update tags if scope, authority, portability, or behavior changed;
 6. record the new fingerprint only after review.
@@ -269,12 +239,12 @@ No upstream source is auto-upgraded merely because a newer commit exists.
 
 ## Selection semantics
 
-- `verified`, `validated`: eligible for unchanged *consideration* only if the current exact reviewed package, provenance, dependencies, authority, rights, portability, user fit and known content risks are acceptable. A scanner PASS is not a universal prerequisite for reviewing or merging passive content. Credible unresolved safety findings still block unchanged-use recommendations, and active operations require explicit host/user approval.
+- `verified`, `validated`: recorded semantic or behavioral evidence states, not permission to use unchanged. Apply the canonical exact-package, task, compatibility, rights, security, authority and observed outcome qualification rules before approving unchanged use. A scanner PASS is not a universal prerequisite for reviewing or publishing passive content; unresolved material risks still block affected use.
 - `unverified`: design evidence only by default.
 - `trusted-baseline`: legacy characterization only; blocked from unchanged selection until structured review replaces it.
 - `stale`, `rejected`, `retired`: excluded from normal unchanged selection.
 
-A high-quality skill may still be a bad fit for a particular user. Verification establishes eligibility, not inevitability.
+A high-quality skill may still be a bad fit for a particular user. Verification establishes bounded evidence, not automatic eligibility.
 
 ## Authored skill security and refinement acceptance (2026-11-24)
 
