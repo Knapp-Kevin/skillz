@@ -33,6 +33,8 @@ body:
         - "user-collaboration-profile-composer"
         - "connector-capability-risk-review"
         - "context-continuation-contract"
+        - "data-protection-architecture-assessment"
+        - "exposure-and-remediation-evidence-assurance"
         - "decision-record-steward"
         - "decision-tradeoff-workbench"
         - "develop-melodic-motif"
