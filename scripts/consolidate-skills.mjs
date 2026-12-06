@@ -36,7 +36,7 @@ function negativeEligibility(x) {
   if(x.record_role==="evidence-only")return "historical-only";
   const decisions=[x.decision,x.exact_negative_review,x.authored_publication_status,...(x.supplemental_receipts||[]).map(r=>r.decision)].map(v=>String(v||"").toUpperCase().replace(/[-_]/g," "));
   if(decisions.some(v=>/\bREJECT(?:ED)?\b/.test(v)))return "rejected";
-  if(decisions.some(v=>/\bREFERENCE ONLY\b|\bRESEARCH ONLY\b|\bREFERENCE NOT FEATURED\b/.test(v)))return "reference-only";
+  if(decisions.some(v=>/\bREFERENCE ONLY\b|\bRESEARCH ONLY\b|\bREFERENCE NOT FEATURED\b|\bVALUABLE REFERENCE\b/.test(v)))return "reference-only";
   return "unassessed";
 }
 
