@@ -1589,6 +1589,33 @@
       "rights_note": "Original concept-informed non-scored prompts and scenarios; no proprietary questionnaire or scoring, no validated measure claim.",
       "package_version": "1.0.0",
       "review_note": "Owner v1.0.0 promotion candidate; v0.9.1 independent acceptance and completed delivery retained as historical evidence in #1174 and prior review receipts. Only version labels changed; exact v1.0.0 independent delta acceptance, integrated checks, owner release authority and public delivery verification pending. Prior limitations preserved; no behavioral, native-host, professional or psychometric validation claim. Historical prior-version evidence: Independent exact v0.9.1 ACCEPT_SCOPE stable portable reference only: https://github.com/Knapp-Kevin/skillz/issues/1174#issuecomment-7444407674. All seven findings resolved; targeted host checker and engine QA pass; 152 behavioral definitions NOT_RUN, 86 anchors; ten static packaging profiles ready, ChatGPT and OpenClaude-other unassessed. Original non-scored prompts; BFAS source rights limitation verified; seven academic citations and SDT permission statement not retrieved by reviewer (advisory, no copied items). Contextual model reviewer independence; no numeric rubric, native, psychometric, consumer or professional validation. Owner gate and integration/publication verification pending."
+    },
+    {
+      "id": "user-collaboration-profile-composer",
+      "display_name": "User Collaboration Profile Composer",
+      "source_class": "first-party-authored",
+      "origin_issue": "https://github.com/Knapp-Kevin/skillz/issues/1132",
+      "package_path": "skills/authored/user-collaboration-profile-composer",
+      "entrypoint": "skills/authored/user-collaboration-profile-composer/SKILL.md",
+      "source_repository": "https://github.com/Knapp-Kevin/skillz",
+      "license_spdx": "MIT",
+      "license_file": "skills/authored/user-collaboration-profile-composer/LICENSE",
+      "license_inheritance": "Original MIT root orchestration and four source-pinned MIT-authored assessment packages; IPIP public-domain material where applicable; retain all license notices.",
+      "copyright_holder": "Kevin Knapp",
+      "license_verified_at": "2026-12-06",
+      "provenance_path": "registry/skills/local-skills/user-collaboration-profile-composer.yaml",
+      "verification_path": "registry/verification/local-skills/user-collaboration-profile-composer.yaml",
+      "skill_blob_sha": "1299023a06b6609197790fe2c10604845d61b109",
+      "package_tree_sha": "18880644bcb99cff8ffb11f204fa82a0cdf09443",
+      "package_file_count": 43,
+      "review_status": "needs-re-review",
+      "review_score": "NOT_ASSESSED_NUMERIC_RUBRIC",
+      "behavioral_validation": "not-run",
+      "host_authority": "read-only; no persistence or external actions",
+      "publication_status": "reference-only-not-production-qualified",
+      "rights_note": "Original orchestration, four unchanged bundled canonical assessment packages with preserved rights/pins; no proprietary questionnaire, psychometric or measured effectiveness claim.",
+      "package_version": "0.9.1",
+      "review_note": "TEMPORARY G6 integration rehearsal of v0.9.1 only; independent remediation requalification pending; not admitted, not publication-authorized. Prior Claude reviewer-authored fictional fresh-agent trial and actual findings on #1215 apply to predecessor only; current automated checks are static/offline; no native, consumer, psychometric or numeric rubric claim."
     }
   ]
 }

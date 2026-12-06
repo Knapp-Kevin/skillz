@@ -29,6 +29,20 @@ class OnboardingTests(unittest.TestCase):
         for phrase in ("SHA-256", "fictional", "manual installation", "First useful result"):
             self.assertIn(phrase.lower(), quick.lower())
 
+    def test_discovery_first_source_neutral_mission(self):
+        source = read("README.md")
+        agent = read("AGENT_START_HERE.md")
+        opening = source.split("## Quick start", 1)[0]
+        self.assertIn("A map and compass for agentic skill discovery", opening)
+        self.assertIn("Our authored skills are part of that ecosystem, not its destination", opening)
+        self.assertIn("Authorship is not a quality advantage", opening)
+        quick = source.split("## Quick start", 1)[1].split("## Contents", 1)[0]
+        self.assertLess(quick.index("Discover and compare skills first"), quick.index("For a selected authored skill only"))
+        self.assertIn("For an external selection", quick)
+        self.assertIn("No first-party download is necessary", quick)
+        self.assertIn("not a funnel into our authored shelf", agent)
+        self.assertIn("No preference, extra ranking weight or superiority claim", agent)
+
     def test_all_entrypoints_route_to_same_catalog_and_guide(self):
         for path in ("README.md", "AGENTS.md", "CLAUDE.md", "AGENT_START_HERE.md",
                      "engine/skills/skill-bootstrap/SKILL.md", "docs/consumer-discovery-and-installation.md"):

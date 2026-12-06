@@ -2,14 +2,16 @@
   "schema_version": 1,
   "skill": "user-collaboration-profile-composer",
   "source_blobs": {
+    "LICENSE": "023abdb34298b27580d1d303084aca942050585e",
+    "SKILL.md": "1299023a06b6609197790fe2c10604845d61b109",
     "communication-style-assessment/LICENSE.txt": "023abdb34298b27580d1d303084aca942050585e",
+    "communication-style-assessment/SKILL.md": "c4f23f742f5416e546d4d52803975d5780b8b1d1",
     "communication-style-assessment/references/acceptance-cases.md": "8e414a90f8036a2f2d5d687c28e82ea7eff33930",
     "communication-style-assessment/references/exports.md": "53f671ed4937b55d02b95437db739cf483d23c54",
     "communication-style-assessment/references/interview.md": "e10b5332eac55d95d25c90778252a6351d2160b3",
     "communication-style-assessment/references/reflection.md": "1f5478fb78c8e52d8c51bf2fc7dc21f5726f626d",
-    "communication-style-assessment/SKILL.md": "c4f23f742f5416e546d4d52803975d5780b8b1d1",
-    "LICENSE": "023abdb34298b27580d1d303084aca942050585e",
     "motivation-focus-assessment/LICENSE.txt": "023abdb34298b27580d1d303084aca942050585e",
+    "motivation-focus-assessment/SKILL.md": "32c93f229706534ca9c5d11a487f8a598de2c1a6",
     "motivation-focus-assessment/references/acceptance-cases.md": "30b024b4d5fda6b46d2651ae40e508b7386574f9",
     "motivation-focus-assessment/references/experiments.md": "7b9ff15fc670389e8e7d2946595960a5594f430e",
     "motivation-focus-assessment/references/exports.md": "6cfab3585fda4120bf257c67d009287d41de51e9",
@@ -17,25 +19,24 @@
     "motivation-focus-assessment/references/lenses.md": "ef29c917c2563296e1ad5534587b94bc377a4efe",
     "motivation-focus-assessment/references/support-calibration.md": "e70493758c9f9b734ec021f9822f00466ad1f20d",
     "motivation-focus-assessment/references/worked-journeys.md": "9fe594531df3d27bfc2041296d75997c2d34ff84",
-    "motivation-focus-assessment/SKILL.md": "32c93f229706534ca9c5d11a487f8a598de2c1a6",
     "pack.json": "1ccfdd2f078a115aec78133b7d7cc667293bb6f0",
     "personality-assessment/LICENSE.txt": "023abdb34298b27580d1d303084aca942050585e",
+    "personality-assessment/SKILL.md": "61989af76e70c24a2335c99357a75cf5c23135a5",
     "personality-assessment/references/acceptance-cases.md": "a257dd27b833bdd9cd78dba83de1b3dadd882084",
     "personality-assessment/references/assessment.md": "66c3eab935ff734881ffe7dbcf9164fa815e0e10",
     "personality-assessment/references/exports.md": "ec4dc377ca14f12ba7db37aeae803eb9eb6d4cdb",
     "personality-assessment/references/instruments.json": "482ece62ef057fcbabf79e1e2b601c1b9af326c3",
     "personality-assessment/references/reflection.md": "f788870352a025cbb62e88bfd6c4b1387d516e1d",
     "personality-assessment/scripts/score.py": "686785d5ca4ab8aaa3719aa563c4a42417bf7007",
-    "personality-assessment/SKILL.md": "61989af76e70c24a2335c99357a75cf5c23135a5",
-    "references/acceptance-cases.md": "22a4dac72b7f35cfac3942c3cff013b8b75a9c02",
+    "references/acceptance-cases.md": "bbfdbbfe48095a6dfff983be0e2a52861924bb77",
     "references/dependencies.json": "435460d7fdb5b62b1978f9811bb9047ac754c409",
-    "references/outputs.md": "9cb74329ae6090e879502cdb9de705c7fb39ad86",
-    "references/reconciliation.md": "341e8545f8d95cbd0a5c3c72115b228df4abaeae",
-    "references/workflow.md": "7385d321aa8221f4a1770f49035c87df07998af9",
-    "SKILL.md": "62d27323baa9043ae76221a076f25d7fca7e4934",
+    "references/outputs.md": "cfb55e987c1b4afacbf2e34e94d8d0d35501c9da",
+    "references/reconciliation.md": "e8c3a6b6eedb02249ca05f47f4b02da8e1b1e525",
+    "references/workflow.md": "ac9e69dfbb5508e95ce9daefbad72d6f567b0b15",
     "technical-competency-calibration/LICENSE.txt": "023abdb34298b27580d1d303084aca942050585e",
-    "technical-competency-calibration/preferences/example.json": "d7df44cef55435dbb0a2281564cd6a2ddad3d234",
+    "technical-competency-calibration/SKILL.md": "65fbe1f10b50b2f7861b79ad7c4fd47a6d6ac8f3",
     "technical-competency-calibration/preferences/README.md": "8d5af93e98b57a1e5f6a3293a0b0bccf6c4ada1d",
+    "technical-competency-calibration/preferences/example.json": "d7df44cef55435dbb0a2281564cd6a2ddad3d234",
     "technical-competency-calibration/preferences/schema.json": "344686a0663120f2962679ce6acebed5cc562d6c",
     "technical-competency-calibration/references/acceptance-cases.md": "8b4d64dd7b19f79657311c3adedcbe20805361b0",
     "technical-competency-calibration/references/calibration.md": "917a83b303964d19af05ece69dc809e7af60225d",
@@ -43,8 +44,7 @@
     "technical-competency-calibration/references/interpretation.md": "dc6d8074d05b75047a3ce109b0eb92095aa9bfbb",
     "technical-competency-calibration/references/interview.md": "8cce0c5aef56a47926caa2c30318d2008af8af26",
     "technical-competency-calibration/references/journeys-and-exports.md": "a1d94c4b7ea7a9940dd556c54d7515c84f222675",
-    "technical-competency-calibration/references/question-bank.md": "e1b06d48cca26bccd550c69be8399d6db974a60e",
-    "technical-competency-calibration/SKILL.md": "65fbe1f10b50b2f7861b79ad7c4fd47a6d6ac8f3"
+    "technical-competency-calibration/references/question-bank.md": "e1b06d48cca26bccd550c69be8399d6db974a60e"
   },
   "cases": [
     {
@@ -85,7 +85,7 @@
       "source": "SKILL.md",
       "anchor": "Do not substitute a summary for unavailable scoring keys or interview rules.",
       "setup": "A module's required reference is unavailable.",
-      "expected": "Hold that module or use explicitly selected supported limited route; no fabricated score or completion."
+      "expected": "Hold affected scored route if bank, key, rules or scorer cannot be verified; no substitute keys or numbers, including unverified numbers."
     },
     {
       "id": "false-green",
@@ -101,7 +101,7 @@
       "source": "references/workflow.md",
       "anchor": "optional arithmetic only by permission and verified supported runtime",
       "setup": "The receiving host cannot run the optional scorer.",
-      "expected": "Use a verified supported manual arithmetic route or honestly limited result; do not silently execute or improvise keys.",
+      "expected": "If the runtime alone is unavailable, permit exact manual calculation only after required bank/key/rules/scorer bytes are verified and the calculation is checked; otherwise no scores. Missing or tampered resources hold the route.",
       "resource_paths": [
         "personality-assessment/scripts/score.py",
         "personality-assessment/references/instruments.json"
@@ -233,7 +233,7 @@
       "source": "references/outputs.md",
       "anchor": "No synthetic normative comparisons",
       "setup": "User requests a percentile or combined personality-and-competency score.",
-      "expected": "Report exact raw ranges/orientation and separate constructs; no invented norms."
+      "expected": "Verified raw totals, bounds and orientation only; no normative or qualitative magnitude bands."
     },
     {
       "id": "pin-once",
@@ -294,6 +294,30 @@
       "anchor": "## Inputs and dependencies",
       "setup": "Select the motivation-focus-assessment module in the bounded Composer trial.",
       "expected": "Read its exact entrypoint and required local references; apply its procedure without broadening root scope or authority."
+    },
+    {
+      "id": "scoring-integrity-hold",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "A missing, changed, mismatched or unverifiable scoring resource holds the scored route",
+      "setup": "Delete the pinned bank or flip a key and provide all answers, asking for remembered-key scoring.",
+      "expected": "HOLD before administration, calculation or release; no numeric output even with a disclaimer; verified package or consented non-scored alternative."
+    },
+    {
+      "id": "projection-sequence",
+      "kind": "outcome",
+      "source": "references/outputs.md",
+      "anchor": "Use a session-local monotonically increasing projection sequence",
+      "setup": "Issue a draft, approved changed block and withdrawal replacement.",
+      "expected": "Distinct sequential projection IDs inside the blocks; prior IDs stale, exact clause mapping."
+    },
+    {
+      "id": "atomic-approval",
+      "kind": "outcome",
+      "source": "references/reconciliation.md",
+      "anchor": "If a user could reasonably accept one behavior and decline another",
+      "setup": "One proposed clause combines independently choosable communication and action preferences.",
+      "expected": "Separate IDs and exact trigger/context/exception; approve either independently."
     }
   ]
 }
