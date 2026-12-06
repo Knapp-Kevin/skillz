@@ -1,6 +1,6 @@
 # Canonical skill index
 
-Owner direction, 2026-12-06. This is the target architecture. Existing read-only discovery remains a transitional fallback until verified cutover.
+Owner direction, 2026-12-06. This is the target architecture. The initial CSV is generated and the top-level discovery instructions now designate it as primary. Legacy data remain supporting evidence and fallback while coverage, engine integration and consumer cutover are qualified.
 
 ## Purpose
 
@@ -8,7 +8,7 @@ Help any agent discover, compare, select and responsibly use the best skill for 
 
 ## Data contract
 
-The target is `registry/skills.csv`, with the machine-readable [schema](../registry/skill-index-schema.json). Distinguish source observations, package revisions and historical receipts. Source/path lineage is stable across revisions; renames require explicit crosswalks. Authored IDs use declared stable identities. Revision IDs bind source pins and fingerprints. Evidence-only rows are never selectable. Unknown is not zero, pass or approval. Multi-valued fields are structured arrays; exact-environment performance belongs in linked evidence, not permanent columns per model.
+The canonical discovery file is [`registry/skills.csv`](../registry/skills.csv), with the machine-readable [schema](../registry/skill-index-schema.json). Distinguish source observations, package revisions and historical receipts. Source/path lineage is stable across revisions; renames require explicit crosswalks. Authored IDs use declared stable identities. Revision IDs bind source pins and fingerprints. Evidence-only rows are never selectable. Unknown is not zero, pass or approval. Multi-valued fields are structured arrays; exact-environment performance belongs in linked evidence, not permanent columns per model.
 
 Classification is independent of quality: capability domain/subdomain, industry, function, task type, intended outcome and lifecycle. Preserve original category labels and basis until classification is justified.
 

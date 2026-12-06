@@ -2,7 +2,7 @@
 
 # Skillz
 
-**2026-12-06 owner direction:** The [canonical skill index architecture](docs/canonical-skill-index.md) is the target design. The old discovery routes remain transitional until full coverage and verified cutover. Historical /20 scores are retained evidence, not the forward quality standard or unchanged-use approval. Preserve source evidence and existing safeguards.
+**Canonical discovery entrypoint (2026-12-06):** Begin with [`registry/skills.csv`](registry/skills.csv), the single consolidated index. Search it with a CSV-aware reader or spreadsheet filter; do not load the entire file into model context. Compare the relevant capability, quality, availability, compatibility and qualification fields. Blank quality and unknown eligibility are not approval. Read the exact source and supporting evidence for shortlisted candidates. Legacy navigation and ledgers below are supporting evidence or fallback for incomplete CSV coverage/access, not mandatory parallel search entrypoints. Disclose any fallback and its limitations.
 
 [![Authored downloads](https://github.com/Knapp-Kevin/skillz/actions/workflows/authored-downloads.yml/badge.svg?branch=main)](https://github.com/Knapp-Kevin/skillz/actions/workflows/authored-downloads.yml)
 [![License](https://img.shields.io/badge/authored-MIT-blue)](https://github.com/Knapp-Kevin/skillz/blob/main/LICENSE)
@@ -12,13 +12,13 @@
 
 > **AI agents: start here.** Read [AGENT_START_HERE.md](AGENT_START_HERE.md) and [AGENTS.md](AGENTS.md). For discovery, follow the [full-corpus search contract](docs/discovery/full-corpus-search-contract.md) before recommending a skill: evaluated third-party and authored methods are peers; historical/rejected entries remain discoverable as restricted evidence. Use the authored ZIP catalog only after an authored package is selected. Follow the [consumer contract](docs/consumer-discovery-and-installation.md) for any source and exact-host installation. Do not install, access unrelated data or modify this repository without authority. Claude Code loads [CLAUDE.md](CLAUDE.md), which imports the same contract.
 
-[Discover skills across all sources](docs/discovery/full-corpus-search-contract.md) · [Explore capabilities](registry/capability-directory.json) · [All governed review identities](registry/governed-review-name-index.json) · [Authored downloads only](skills/authored/README.md) · [Installation by host](docs/getting-started-with-skills.md) · [Skillz Workbench](https://knapp-kevin.github.io/skillz/)
+[Canonical skill index](registry/skills.csv) · [Search guidance](docs/discovery/full-corpus-search-contract.md) · [Authored downloads](skills/authored/README.md) · [Installation by host](docs/getting-started-with-skills.md) · [Skillz Workbench](https://knapp-kevin.github.io/skillz/) (legacy view pending alignment)
 
 ## Quick start
 
 ### Discover and compare skills first
 
-Start with the [capability directory](registry/capability-directory.json), [governed review index](registry/governed-review-name-index.json) and [full-corpus search contract](docs/discovery/full-corpus-search-contract.md). Search relevant authored and external source families, including unmapped and historical evidence. Compare fit, exact review evidence, safety, rights and host support without publisher priority. An empty map or authored match does not terminate discovery. Restricted material is visible for study, not automatically eligible for reuse.
+Start with [the canonical skill index](registry/skills.csv). Filter by skill name, capability and intended outcome, then compare relevant quality, compatibility, licensing and qualification evidence. Consult the [search contract](docs/discovery/full-corpus-search-contract.md) for evidence gaps; use legacy directories only when the consolidated index is incomplete or inaccessible. A missing match does not prove no skill exists.
 
 ### Download and install a selected authored skill manually
 
