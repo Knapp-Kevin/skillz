@@ -130,6 +130,42 @@ async function build(read, sourceCommit) {
       // distinct. Supplemental grades are historical receipts, not eligibility.
     }
   }
+  // Standalone aviation and robotics reviews are separate from the frontier.
+  const standalonePaths=[
+    "registry/discovery/aviation-four-pinned-static-20261102.json",
+    "registry/discovery/robotics-two-complete-package-static-20261102.json",
+    "registry/discovery/robotics-two-remote-image-complete-static-20261102.json"
+  ];
+  let standaloneGraded=0;
+  for(const p of standalonePaths){
+    const j=JSON.parse(await read(p));
+    const aviation=p.includes("/aviation-"),remote=p.includes("-remote-image-");
+    const records=aviation?j.source_vetting_records:j.results;
+    if(!Array.isArray(records)||records.length!==(aviation?4:2))throw Error("Standalone ledger shape: "+p);
+    for(const [i,d] of records.entries()){
+      const repo=aviation?d.repository:remote?d.source_repo:j.source;
+      const pin=aviation||remote?d.source_commit:d.source_revision;
+      const path=aviation?d.skill_path:d.path+"/SKILL.md";
+      const blob=aviation?d.entrypoint_blob_sha:remote?d.entrypoint_git_blob_sha:d.entrypoint_sha;
+      const tree=d.package_tree_sha;
+      const score=aviation?d.rubric?.score:remote?d.total:d.score_total;
+      const axes=aviation?Object.values(d.rubric?.dimensions||{}):remote?Object.values(d.dimension_scores||{}).map(v=>v.score):d.scores;
+      const decision=aviation?d.static_candidate_disposition:remote?d.disposition:d.static_disposition;
+      const receipt=p+"#/"+(aviation?"source_vetting_records":"results")+"/"+i;
+      if(!repo||repo!==j.source||!path.endsWith("/SKILL.md")||!validHash(pin)||pin!==(j.source_revision||j.pin||j.source_pin)||!validHash(blob)||!validHash(tree)||!validScore(score)||!["REFERENCE-ONLY","REJECT_UNCHANGED"].includes(decision))throw Error("Standalone identity/grade invalid: "+receipt);
+      if(!Array.isArray(axes)||axes.length!==10||axes.some(v=>!Number.isInteger(v)||v<0||v>2)||axes.reduce((a,b)=>a+b,0)!==score)throw Error("Standalone rubric invalid: "+receipt);
+      const k=identity(repo,path,pin),old=rows.get(k);
+      const conflict=old&&(old.blob&&old.blob!==blob||old.tree&&old.tree!==tree);
+      const record={repository:repo,path,revision:pin,blob,tree,kind:"standalone-source",origin:"external",name:leaf(path),status:"pending",inventory:"standalone-reviews"};
+      let x;
+      if(conflict){x=record;rows.set(JSON.stringify(["standalone-conflict",receipt]),x);}
+      else x=put(record);
+      if(supplementalKeys.has(receipt))throw Error("Duplicate standalone receipt: "+receipt);
+      supplementalKeys.add(receipt);
+      (x.supplemental_receipts||=[]).push({receipt,score,decision,scope:"recorded-static-review",rubric_validation:"ten-axis-arithmetic",date:j.date||"",blob,tree});
+      standaloneGraded++;
+    }
+  }
   for(const g of reviews){
     if(g.source_class==="first-party"){
       // Dated first-party export includes retired or relocated packages. Never
@@ -202,7 +238,7 @@ async function build(read, sourceCommit) {
   const escape=v=>{let s=String(v??"");if(/^[\s\uFEFF]*[=+\-@]|^[\t\r\n]/.test(s))s="'"+s;return /[",\r\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;};
   const csv=fields.join(",")+"\n"+list.map(x=>fields.map(f=>escape(x[f])).join(",")).join("\n")+"\n";
   const first=baseline.filter(x=>x.kind==="first-class-candidate");
-  return {csv,counts:{recorded_skill_paths:baseline.length,first_class_skill_paths:first.length,source_repositories:new Set(baseline.map(x=>x.repository)).size,authored_skills:authored.skills.length,historical_first_party_review_records:historicalFirstParty,family_evaluation_records:familyCount,family_terminal_evaluations:familyTerminal,family_deferred:familyDeferred,supplemental_graded_receipts:supplementalGraded,supplemental_ungraded_receipts:supplementalUngraded,v2_added_receipts:v2Added,v2_changed_receipts:v2Changed,v2_unchanged_receipts:v2Unchanged,v2_removed_retained:v2Removed,union_rows:list.length,distinct_source_path_lineages:new Set(list.map(x=>x.lineage_id).filter(Boolean)).size,first_class_with_static_candidate_score:first.filter(x=>x.review_scope==="static-candidate"&&x.score!=="").length,first_class_with_entrypoint_only_score:first.filter(x=>x.review_scope==="recorded-entrypoint-review").length,first_class_with_tree_review_score:first.filter(x=>x.review_scope==="recorded-tree-review").length,first_class_with_recorded_score:first.filter(x=>x.score!==undefined&&x.score!=="").length,authored_with_recorded_score:list.filter(x=>x.origin==="authored"&&x.score!==undefined&&x.score!=="").length}};
+  return {csv,counts:{recorded_skill_paths:baseline.length,first_class_skill_paths:first.length,source_repositories:new Set(baseline.map(x=>x.repository)).size,authored_skills:authored.skills.length,historical_first_party_review_records:historicalFirstParty,family_evaluation_records:familyCount,family_terminal_evaluations:familyTerminal,family_deferred:familyDeferred,supplemental_graded_receipts:supplementalGraded,supplemental_ungraded_receipts:supplementalUngraded,standalone_graded_receipts:standaloneGraded,v2_added_receipts:v2Added,v2_changed_receipts:v2Changed,v2_unchanged_receipts:v2Unchanged,v2_removed_retained:v2Removed,union_rows:list.length,distinct_source_path_lineages:new Set(list.map(x=>x.lineage_id).filter(Boolean)).size,first_class_with_static_candidate_score:first.filter(x=>x.review_scope==="static-candidate"&&x.score!=="").length,first_class_with_entrypoint_only_score:first.filter(x=>x.review_scope==="recorded-entrypoint-review").length,first_class_with_tree_review_score:first.filter(x=>x.review_scope==="recorded-tree-review").length,first_class_with_recorded_score:first.filter(x=>x.score!==undefined&&x.score!=="").length,authored_with_recorded_score:list.filter(x=>x.origin==="authored"&&x.score!==undefined&&x.score!=="").length}};
 }
 const commit=process.argv[2];
 if(!/^[0-9a-f]{40}$/.test(commit||"")||execFileSync("git",["rev-parse","HEAD"],{encoding:"utf8"}).trim()!==commit)throw Error("Supply the exact checked-out source commit");
