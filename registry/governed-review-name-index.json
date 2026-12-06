@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
   "snapshot_date": "2026-12-05",
-  "purpose": "Searchable governed review companions: 47 current authored, 995 external, 44 retired historical. Listing is not approval; wider discovery and historic evaluation ledgers remain separate.",
+  "purpose": "Searchable governed review companions: 50 current authored, 995 external, 44 retired historical. Listing is not approval; wider discovery and historic evaluation ledgers remain separate.",
   "lookup": "For id source/skill, read registry/verification/source/skill.yaml and registry/skills/source/skill.yaml. Read complete exact source and license/notice evidence. Search retired_legacy_ids for historical context only; retirement or discovery is not reuse authority.",
-  "source_snapshot": "158bffaa75d9fac0aac588e9cdf4df514ae6f16a plus Composer v1.0.0 integration candidate",
+  "source_snapshot": "068a484a915c9eeeaca6bd33d5184be1714aadd5 plus exact C4/C5 v1.0.0 integration candidates; historical extension blocks retained.",
   "record_counts": {
-    "first_party": 48,
+    "first_party": 50,
     "third_party": 995,
-    "total": 1043
+    "total": 1045
   },
   "first_party_ids": [
     "local-skills/accounting-finance",
@@ -20,12 +20,14 @@
     "local-skills/communication-style-assessment",
     "local-skills/connector-capability-risk-review",
     "local-skills/context-continuation-contract",
+    "local-skills/data-protection-architecture-assessment",
     "local-skills/decision-record-steward",
     "local-skills/decision-tradeoff-workbench",
     "local-skills/develop-melodic-motif",
     "local-skills/effort-allocation-navigator",
     "local-skills/evidence-driven-refinement-loop",
     "local-skills/evidence-narrative-composer",
+    "local-skills/exposure-and-remediation-evidence-assurance",
     "local-skills/federated-source-catalog",
     "local-skills/file-lifecycle-curator",
     "local-skills/first-run-experience-validator",
@@ -56,8 +58,8 @@
     "local-skills/statement-variance-reviewer",
     "local-skills/technical-competency-calibration",
     "local-skills/technology-change-intelligence",
-    "local-skills/work-period-evidence-reporter",
-    "local-skills/user-collaboration-profile-composer"
+    "local-skills/user-collaboration-profile-composer",
+    "local-skills/work-period-evidence-reporter"
   ],
   "third_party_ids": [
     "addyosmani-agent-skills/api-and-interface-design",
@@ -1585,13 +1587,13 @@
     "corpus_wide_novelty_claim": false
   },
   "identity_reconciliation": {
-    "source_commit": "158bffaa75d9fac0aac588e9cdf4df514ae6f16a",
-    "paired_verification_and_provenance": 1087,
-    "current_list_identities": 1043,
+    "source_commit": "068a484a915c9eeeaca6bd33d5184be1714aadd5",
+    "paired_verification_and_provenance": 1089,
+    "current_list_identities": 1045,
     "retired_historical": 44,
-    "all_companion_identities": 1087,
+    "all_companion_identities": 1089,
     "capability_directory_note": "Dated partial capability crosswalk, not updated by identity reconciliation. Consult current companions.",
     "historical_evidence": "Migration, registry/reviews, registry/evaluation, historic issues and source snapshots remain searchable; census is not a count of every historical evaluation event.",
-    "scope_note": "Composer v1.0.0 integration candidate; verify at canonical integration. Independent predecessor acceptance retained, exact final-version admission pending."
+    "scope_note": "Candidate census; preserves Composer's recorded qualification limitations and adds C4/C5 candidates. Verify at canonical integration; no release authorization inferred."
   }
 }
