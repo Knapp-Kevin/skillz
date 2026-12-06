@@ -232,13 +232,31 @@ async function build(read, sourceCommit) {
   if(list.filter(x=>x.origin==="authored").length!==authored.skills.length)throw Error("Authored inventory mismatch");
   if(list.filter(x=>x.inventory.split(";").includes("frontier")).length!==frontierCount)throw Error("Frontier identity collision");
   for(const x of list)x.lineage_id=x.repository&&x.path?lineage(x.repository,x.path):"";
-  const fields=["lineage_id","record_id","name","description","repository","path","revision","origin","kind","category","category_basis","version","blob","tree","fingerprint","fingerprint_algorithm","status","score","decision","review_scope","evidence","license","reviewed","historical_score","historical_decision","historical_evidence","review_snapshot","supplemental_receipts","inventory"];
+  // Legacy evidence cannot establish new quality or eligibility.
+  const qualityDimensions=["effectiveness","completeness","reliability","activation_precision","efficiency","resilience","adaptability","usability","self_sufficiency","added_value"];
+  const classificationFields=["capability_domain","capability_subdomain","industry","function","task_type","intended_outcome","lifecycle_stage","classification_basis"];
+  const compatibilityFields=["target_model_family","target_model_version","target_agent_host","required_capabilities","reasoning_requirements","operating_system","dependencies","model_assumptions","portability","tested_environments","compatibility_evidence"];
+  const qualificationFields=["security_gate","authority_gate","privacy_gate","rights_gate","dependency_gate","host_gate","source_integrity_gate","originality","evidence_maturity","usage_eligibility","qualification_scope"];
+  for(const [key,x] of rows){
+    x.index_row_id=key;
+    x.skill_id=x.origin==="authored"?JSON.stringify(["authored",x.record_id]):x.lineage_id||key;
+    x.revision_id=JSON.stringify([x.skill_id,x.revision||"",x.blob||"",x.tree||""]);
+    x.record_role=x.status==="historical"||x.origin==="first-party-historical"||key.startsWith('["review-conflict"')||key.startsWith('["supplemental-conflict"')||key.startsWith('["standalone-conflict"')?"evidence-only":"candidate";
+    x.classification_basis=x.category_basis||"unknown";
+    for(const f of qualityDimensions)x[f]="";
+    for(const f of qualificationFields)x[f]="unknown";
+    x.usage_eligibility=x.record_role==="evidence-only"?"historical-only":"unassessed";
+    x.evidence_maturity=x.evidence||x.historical_evidence||x.supplemental_receipts?.length?"historical-static-recorded":"unassessed";
+    x.legacy_score=x.score??"";
+    x.legacy_decision=x.decision??"";
+  }
+  const fields=["skill_id","revision_id","index_row_id","record_role","name","description","version","repository","path","revision","origin","kind","blob","tree",...classificationFields,...qualityDimensions,...compatibilityFields,...qualificationFields,"quality_evidence","lineage_id","record_id","category","category_basis","fingerprint","fingerprint_algorithm","status","legacy_score","legacy_decision","review_scope","evidence","license","reviewed","historical_score","historical_decision","historical_evidence","review_snapshot","supplemental_receipts","inventory"];
   // Spreadsheet formula injection: preserve source values in archival evidence;
   // prefix formula-like text cells before CSV serialization. Scores are nonnegative.
-  const escape=v=>{let s=String(v??"");if(/^[\s\uFEFF]*[=+\-@]|^[\t\r\n]/.test(s))s="'"+s;return /[",\r\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;};
+  const escape=v=>{let s=String(Array.isArray(v)?JSON.stringify(v):v??"");if(/^[\s\uFEFF]*[=+\-@]|^[\t\r\n]/.test(s))s="'"+s;return /[",\r\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;};
   const csv=fields.join(",")+"\n"+list.map(x=>fields.map(f=>escape(x[f])).join(",")).join("\n")+"\n";
   const first=baseline.filter(x=>x.kind==="first-class-candidate");
-  return {csv,counts:{recorded_skill_paths:baseline.length,first_class_skill_paths:first.length,source_repositories:new Set(baseline.map(x=>x.repository)).size,authored_skills:authored.skills.length,historical_first_party_review_records:historicalFirstParty,family_evaluation_records:familyCount,family_terminal_evaluations:familyTerminal,family_deferred:familyDeferred,supplemental_graded_receipts:supplementalGraded,supplemental_ungraded_receipts:supplementalUngraded,standalone_graded_receipts:standaloneGraded,v2_added_receipts:v2Added,v2_changed_receipts:v2Changed,v2_unchanged_receipts:v2Unchanged,v2_removed_retained:v2Removed,union_rows:list.length,distinct_source_path_lineages:new Set(list.map(x=>x.lineage_id).filter(Boolean)).size,first_class_with_static_candidate_score:first.filter(x=>x.review_scope==="static-candidate"&&x.score!=="").length,first_class_with_entrypoint_only_score:first.filter(x=>x.review_scope==="recorded-entrypoint-review").length,first_class_with_tree_review_score:first.filter(x=>x.review_scope==="recorded-tree-review").length,first_class_with_recorded_score:first.filter(x=>x.score!==undefined&&x.score!=="").length,authored_with_recorded_score:list.filter(x=>x.origin==="authored"&&x.score!==undefined&&x.score!=="").length}};
+  return {csv,counts:{recorded_skill_paths:baseline.length,first_class_skill_paths:first.length,source_repositories:new Set(baseline.map(x=>x.repository)).size,authored_skills:authored.skills.length,historical_first_party_review_records:historicalFirstParty,family_evaluation_records:familyCount,family_terminal_evaluations:familyTerminal,family_deferred:familyDeferred,supplemental_graded_receipts:supplementalGraded,supplemental_ungraded_receipts:supplementalUngraded,standalone_graded_receipts:standaloneGraded,v2_added_receipts:v2Added,v2_changed_receipts:v2Changed,v2_unchanged_receipts:v2Unchanged,v2_removed_retained:v2Removed,union_rows:list.length,distinct_source_path_lineages:new Set(list.map(x=>x.lineage_id).filter(Boolean)).size,first_class_with_static_candidate_score:first.filter(x=>x.review_scope==="static-candidate"&&x.score!==undefined&&x.score!=="").length,first_class_with_entrypoint_only_score:first.filter(x=>x.review_scope==="recorded-entrypoint-review").length,first_class_with_tree_review_score:first.filter(x=>x.review_scope==="recorded-tree-review").length,first_class_with_recorded_score:first.filter(x=>x.score!==undefined&&x.score!=="").length,authored_with_recorded_score:list.filter(x=>x.origin==="authored"&&x.score!==undefined&&x.score!=="").length}};
 }
 const commit=process.argv[2];
 if(!/^[0-9a-f]{40}$/.test(commit||"")||execFileSync("git",["rev-parse","HEAD"],{encoding:"utf8"}).trim()!==commit)throw Error("Supply the exact checked-out source commit");
