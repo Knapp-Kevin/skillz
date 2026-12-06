@@ -1,4 +1,4 @@
-name: Composer final exact-head qualification complement (temporary)
+name: Composer public delivery readback (temporary)
 on:
   push:
     branches: [qual/composer-1132-20261205]
@@ -6,38 +6,78 @@ on:
 permissions:
   contents: read
 jobs:
-  final-exact-head:
+  anonymous-composer-delivery:
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 6
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          ref: 08eb378104ef6367bc5ba8665239d10511a718e3
+          ref: 068a484a915c9eeeaca6bd33d5184be1714aadd5
           persist-credentials: false
-      - name: Exact final package, Workbench and registry checks
+      - name: Verify public source, download routes and Workbench bytes
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = 08eb378104ef6367bc5ba8665239d10511a718e3
-          test "$(git rev-parse HEAD:skills/authored/user-collaboration-profile-composer)" = 882908b7a8aef82fccf543d6f32516362d79ad3e
-          test "$(git rev-parse HEAD:skills/authored/user-collaboration-profile-composer/SKILL.md)" = 9ec3bccc64b19f4da7a8fab681615fb1c5345cfc
-          python3 -B engine/packs/check_pack.py --root skills/authored/user-collaboration-profile-composer
-          python3 -B engine/builder/host_compat.py --skill user-collaboration-profile-composer --require-authored-ready
-          python3 -B skills/authored/user-collaboration-profile-composer/personality-assessment/scripts/score.py --self-test
-          python3 -B scripts/qa/check-registry-yaml.py
-          node --check docs/workbench/app.js
-          node --check docs/workbench/core.js
-          node docs/workbench/test.js
-          node --check scripts/qa/test-workbench-browser.cjs
-          node scripts/qa/test-workbench-browser.cjs
+          test "$(git rev-parse HEAD)" = 068a484a915c9eeeaca6bd33d5184be1714aadd5
           python3 -B - <<'PY'
-          import hashlib,json,pathlib
+          import hashlib, io, json, pathlib, time, urllib.request, zipfile
+          repo="Knapp-Kevin/skillz"
+          commit="068a484a915c9eeeaca6bd33d5184be1714aadd5"
+          slug="user-collaboration-profile-composer"
           p=pathlib.Path("skills/authored/user-collaboration-profile-composer")
-          c=json.loads(pathlib.Path("engine/builder/examples/user-collaboration-profile-composer-source-contract.json").read_text())
-          a={x.relative_to(p).as_posix():x.read_bytes() for x in p.rglob("*") if x.is_file()}
-          h=lambda b:hashlib.sha1(b"blob "+str(len(b)).encode()+b"\x00"+b).hexdigest()
-          assert len(a)==43 and c["source_blobs"]=={n:h(b) for n,b in a.items()}
-          pins=json.loads((p/"references/dependencies.json").read_text())
-          assert sum(len(x["members"]) for x in pins["modules"])==35
-          assert all(h(a[x["bundle"]])==x["blob"] for mod in pins["modules"] for x in mod["members"])
-          print("FINAL EXACT 43 source blobs, 35 dependency pins, 33 designed cases")
+          tree="882908b7a8aef82fccf543d6f32516362d79ad3e"
+          blob="9ec3bccc64b19f4da7a8fab681615fb1c5345cfc"
+          sha=lambda b:hashlib.sha256(b).hexdigest()
+          def get(url):
+              with urllib.request.urlopen(urllib.request.Request(url,headers={"User-Agent":"Skillz-public-readback/1.0","Cache-Control":"no-cache"}),timeout=15) as r:
+                  return r.read()
+          def check():
+              assert get(f"https://raw.githubusercontent.com/{repo}/main/{p}/SKILL.md")== (p/"SKILL.md").read_bytes()
+              print("PUBLIC MAIN SOURCE PASS",flush=True)
+              base=f"https://github.com/{repo}/releases"
+              pinned=f"{base}/download/authored-{commit}"
+              latest=f"{base}/latest/download"
+              manifest=get(pinned+"/authored-download-manifest.json")
+              j=json.loads(manifest)
+              assert j["source_commit"]==commit
+              assert get(latest+"/authored-download-manifest.json")==manifest
+              entry=next(x for x in j["skills"] if x["id"]==slug)
+              assert entry["package_tree_sha"]==tree and entry["skill_blob_sha"]==blob
+              expected={entry["canonical"]["asset"]:entry["canonical"]["sha256"]}
+              for k,v in entry["hosts"].items():
+                  assert v["behavior"]=="NOT_TESTED"
+                  if v["status"]=="PACKAGE_READY":
+                      assert v["asset"] and v["sha256"]
+                      if v["asset"] in expected: assert expected[v["asset"]]==v["sha256"]
+                      expected[v["asset"]]=v["sha256"]
+                  else: assert v["asset"] is None and v["sha256"] is None
+              assert len(expected)==3
+              assert sum(v["status"]=="PACKAGE_READY" for v in entry["hosts"].values())==10
+              actual={}
+              for name,digest in expected.items():
+                  a=get(pinned+"/"+name)
+                  assert sha(a)==digest and get(latest+"/"+name)==a
+                  actual[name]=a
+                  print("PUBLIC ASSET PASS",name,digest,flush=True)
+              files={slug+"/"+f.relative_to(p).as_posix():f.read_bytes() for f in p.rglob("*") if f.is_file()}
+              with zipfile.ZipFile(io.BytesIO(actual[entry["canonical"]["asset"]])) as z:
+                  assert len(files)==43 and set(z.namelist())==set(files) and z.testzip() is None
+                  assert all(z.read(n)==b for n,b in files.items())
+              print("PUBLIC CANONICAL ZIP 43/43",flush=True)
+              for name in ["index.html","catalog.js","core.js","app.js","workbench.css"]:
+                  url="https://knapp-kevin.github.io/skillz/docs/workbench/"+name
+                  data=get(url)
+                  assert data==pathlib.Path("docs/workbench",name).read_bytes(),name
+                  print("PUBLIC WORKBENCH BYTE PASS",name,sha(data),flush=True)
+              snapshot=json.loads(pathlib.Path("docs/workbench/catalog.js").read_text().strip().removeprefix("globalThis.SKILLZ_SNAPSHOT = ").removesuffix(";"))
+              row=next(x for x in snapshot["authored"]["skills"] if x["id"]==slug)
+              assert row["package_tree_sha"]==tree and row["skill_blob_sha"]==blob and row["package_version"]=="1.0.0"
+              print("PUBLIC COMPOSER DELIVERY VERIFIED",commit,flush=True)
+          for attempt in range(8):
+              try:
+                  check()
+                  break
+              except Exception as e:
+                  print("Readback not yet established:",type(e).__name__,str(e),flush=True)
+                  if attempt==7: raise
+                  time.sleep(12)
           PY
