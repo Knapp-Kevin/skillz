@@ -42,6 +42,33 @@ def package_digest(root, tree):
     return hashlib.sha256(payload.encode()).hexdigest()
 
 
+def csv_text(value):
+    """Match the migration serializer's protective text prefix."""
+    value = "" if value is None else str(value)
+    if re.match(r"^[\s\uFEFF]*[=+\-@]|^[\t\r\n]", value):
+        return "'" + value
+    return value
+
+
+def authored_metadata(skill):
+    """Project authored discovery fields with the consolidator's route normalization."""
+    paths = skill.get("capability_paths") or []
+    if not isinstance(paths, list) or any(not isinstance(p, str) for p in paths):
+        raise ValueError("invalid authored capability paths")
+    category = ";".join(paths)
+    routes = [v.strip() for v in category.split(";") if v.strip()]
+    domains = list(dict.fromkeys(v.split("/")[0] for v in routes))
+    subdomains = list(dict.fromkeys(v.split("/", 1)[1] for v in routes if "/" in v))
+    compact = lambda v: json.dumps(v, ensure_ascii=False, separators=(",", ":"))
+    return {k: csv_text(v) for k, v in {
+        "path": skill["entrypoint"], "name": skill["display_name"], "version": skill["package_version"],
+        "license": skill["license_spdx"], "status": skill.get("review_status") or "pending",
+        "category": category, "category_basis": "authored-declared", "classification_basis": "authored-declared",
+        "capability_domain": compact(domains), "capability_subdomain": compact(subdomains),
+        "evidence": skill.get("verification_path"),
+    }.items()}
+
+
 def audit(root, commit):
     if not HEX40.fullmatch(commit) or git(root, "rev-parse", commit + "^{commit}").decode().strip() != commit:
         raise ValueError("expected an exact existing commit SHA")
@@ -52,7 +79,8 @@ def audit(root, commit):
     reader = csv.DictReader(io.StringIO(raw.decode("utf-8"), newline=""))
     required = {"origin", "record_role", "record_id", "skill_id", "index_row_id", "tree", "blob",
                 "package_sha256", "evaluated_package_sha256", "path", "name", "version", "license",
-                "status", "usage_eligibility"} | set(schema["quality_dimensions"])
+                "status", "usage_eligibility", "category", "category_basis", "classification_basis",
+                "capability_domain", "capability_subdomain", "evidence"} | set(schema["quality_dimensions"])
     if not reader.fieldnames or len(set(reader.fieldnames)) != len(reader.fieldnames) or not required.issubset(reader.fieldnames):
         raise ValueError("invalid canonical CSV header")
     records, seen_rows = {}, set()
@@ -79,8 +107,7 @@ def audit(root, commit):
         if not HEX40.fullmatch(tree) or not HEX40.fullmatch(blob):
             raise ValueError("invalid authored Git identity")
         row = records.get(ident)
-        metadata = {"path": entry, "name": skill["display_name"], "version": skill["package_version"],
-                    "license": skill["license_spdx"], "status": skill["review_status"]}
+        metadata = authored_metadata(skill)
         metadata_drift = [] if row is None else [k for k, v in metadata.items() if row[k] != v]
         if row and skill.get("publication_status", "").startswith("reference-only") and row["usage_eligibility"] not in {"reference-only", "rejected", "retired"}:
             metadata_drift.append("usage_eligibility")

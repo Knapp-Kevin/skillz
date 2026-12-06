@@ -7,12 +7,13 @@ import subprocess
 import tempfile
 import unittest
 from pathlib import Path
-from index_freshness import audit, package_digest, stable_id
+from index_freshness import audit, authored_metadata, package_digest, stable_id
 
 QUALITY = ["effectiveness"]
 FIELDS = ["origin", "record_role", "record_id", "skill_id", "index_row_id", "tree", "blob",
           "package_sha256", "evaluated_package_sha256", "path", "name", "version", "license",
-          "status", "usage_eligibility"] + QUALITY
+          "status", "usage_eligibility", "category", "category_basis", "classification_basis",
+          "capability_domain", "capability_subdomain", "evidence"] + QUALITY
 
 
 class FreshnessTests(unittest.TestCase):
@@ -34,13 +35,16 @@ class FreshnessTests(unittest.TestCase):
         self.skill = {"id": "example", "package_path": self.package, "entrypoint": self.entry,
                       "display_name": "Example", "package_version": "1.0.0", "license_spdx": "MIT",
                       "review_status": "needs-re-review", "publication_status": "reference-only-not-production-qualified",
-                      "package_tree_sha": self.tree, "skill_blob_sha": self.blob}
+                      "package_tree_sha": self.tree, "skill_blob_sha": self.blob,
+                      "capability_paths": ["law/contracts", "finance/reporting"],
+                      "verification_path": "registry/verification/example.yaml"}
         self.row = {"origin": "authored", "record_role": "candidate", "record_id": "example",
                     "skill_id": stable_id(["authored", "example"]), "index_row_id": hashlib.sha256(b"row").hexdigest(),
                     "tree": self.tree, "blob": self.blob, "package_sha256": self.digest,
                     "evaluated_package_sha256": "", "path": self.entry, "name": "Example",
                     "version": "1.0.0", "license": "MIT", "status": "needs-re-review",
                     "usage_eligibility": "reference-only", "effectiveness": ""}
+        self.row.update(authored_metadata(self.skill))
         self.write("registry/skill-index-schema.json", json.dumps({"quality_dimensions": QUALITY}))
         self.save([self.skill], [self.row])
 
@@ -125,6 +129,42 @@ class FreshnessTests(unittest.TestCase):
         self.row["usage_eligibility"] = "unassessed"
         self.save([self.skill], [self.row])
         self.assertIn("usage_eligibility", self.report()["records"][0]["metadata_drift"])
+
+
+    def test_route_drift(self):
+        self.skill["capability_paths"] = ["law/contracts", "business/risk"]
+        self.save([self.skill], [self.row])
+        row = self.report()["records"][0]
+        self.assertEqual(row["change"], "metadata-changed")
+        self.assertEqual(set(row["metadata_drift"]), {"category", "capability_domain", "capability_subdomain"})
+
+    def test_evidence_path_drift(self):
+        self.skill["verification_path"] = "registry/verification/replacement.yaml"
+        self.save([self.skill], [self.row])
+        row = self.report()["records"][0]
+        self.assertEqual(row["change"], "metadata-changed")
+        self.assertEqual(row["metadata_drift"], ["evidence"])
+
+    def test_route_normalization_and_empty_classification(self):
+        self.skill["capability_paths"] = [" law/contracts ", "law/contracts", "law/a/b", "", "finance"]
+        self.row.update(authored_metadata(self.skill))
+        self.assertEqual(json.loads(self.row["capability_domain"]), ["law", "finance"])
+        self.assertEqual(json.loads(self.row["capability_subdomain"]), ["contracts", "a/b"])
+        self.save([self.skill], [self.row])
+        self.assertEqual(self.report()["reconciliation_required"], 0)
+        self.skill.pop("capability_paths")
+        self.row.update(authored_metadata(self.skill))
+        self.assertEqual(self.row["capability_domain"], "[]")
+        self.assertEqual(self.row["capability_subdomain"], "[]")
+        self.save([self.skill], [self.row])
+        self.assertEqual(self.report()["reconciliation_required"], 0)
+
+    def test_formula_like_metadata(self):
+        self.skill["display_name"] = "=not-a-formula"
+        self.row.update(authored_metadata(self.skill))
+        self.assertEqual(self.row["name"], "'=not-a-formula")
+        self.save([self.skill], [self.row])
+        self.assertEqual(self.report()["reconciliation_required"], 0)
 
 
 if __name__ == "__main__":
