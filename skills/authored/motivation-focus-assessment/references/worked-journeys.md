@@ -10,7 +10,7 @@ Context CTX-2: routine written work. E1: recent filing task where a written firs
 
 ## J3 — Preference-only and partial approval
 Context CTX-3: selected routine project tasks. P1 user requests one authorized first step; P5 user asks for actual progress and no unsolicited check-ins; P8 asks for no praise. Core and lenses NOT_SELECTED, support selected 3, answered 3. Show candidate K1 (one first action plus completion condition), K2 (actual outcome and blocker on request, no unsolicited check-ins), K3 (no praise). User explicitly approves K1 and K2 only; K3 remains unapproved. Portable output:
-> Motivation & Focus Assessment v0.9.1 | profile r1 | routine project tasks | clauses reviewed.
+> Motivation & Focus Assessment v1.0.0 | profile r1 | routine project tasks | clauses reviewed.
 > For routine tasks I explicitly select, suggest one authorized first action and the completion criteria. When I ask for status, state actual completed outcomes and blockers. Do not offer unsolicited check-ins. Stop on request; disclose material blockers and risks.
 > Apply only in the specified context and while I still endorse these preferences. Preserve factual accuracy, disagreement, material risk, mandatory checks, competing obligations and action-specific authorization. No implicit tracking, persistence, scheduling, external action or pressure.
 No native loading, persistent configuration, or productivity improvement claimed. If K1 is withdrawn, omit it and provide a new revision with K2 only if still authorized. K3 cannot be promoted from silence.

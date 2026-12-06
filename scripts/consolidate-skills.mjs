@@ -5,6 +5,8 @@
 // Review the output before publishing; the legacy export is a dated snapshot.
 import { readFile, writeFile } from "node:fs/promises";
 import { execFileSync } from "node:child_process";
+import { createHash } from "node:crypto";
+const stableId=(value)=>createHash("sha256").update(value,"utf8").digest("hex");
 async function build(read, sourceCommit) {
   const manifest=JSON.parse(await read("registry/exports/skill-mason-v1/discovery-manifests.json"));
   const v2Manifest=JSON.parse(await read("registry/exports/skill-mason-v2/discovery-manifests.json"));
@@ -239,9 +241,9 @@ async function build(read, sourceCommit) {
   const qualificationFields=["security_gate","authority_gate","privacy_gate","rights_gate","dependency_gate","host_gate","source_integrity_gate","originality","evidence_maturity","usage_eligibility","qualification_scope"];
   const availabilityFields=["source_access","acquisition_terms","license_scope","license_evidence","rights_use","rights_adapt","rights_redistribute","commercial_use","license_obligations","availability_status"];
   for(const [key,x] of rows){
-    x.index_row_id=key;
-    x.skill_id=x.origin==="authored"?JSON.stringify(["authored",x.record_id]):x.lineage_id||key;
-    x.revision_id=JSON.stringify([x.skill_id,x.revision||"",x.blob||"",x.tree||""]);
+    x.index_row_id=stableId(key);
+    x.skill_id=stableId(x.origin==="authored"?JSON.stringify(["authored",x.record_id]):x.lineage_id||key);
+    x.revision_id=stableId(JSON.stringify([x.skill_id,x.revision||"",x.blob||"",x.tree||""]));
     x.record_role=x.status==="historical"||x.origin==="first-party-historical"||key.startsWith('["review-conflict"')||key.startsWith('["supplemental-conflict"')||key.startsWith('["standalone-conflict"')?"evidence-only":"candidate";
     x.classification_basis=x.category_basis||"unknown";
     // Preserve observed classifications, including explicitly heuristic labels.
@@ -264,7 +266,7 @@ async function build(read, sourceCommit) {
     x.legacy_score=x.score??"";
     x.legacy_decision=x.decision??"";
   }
-  const fields=["skill_id","revision_id","index_row_id","record_role","name","description","version","repository","path","revision","origin","kind","blob","tree",...classificationFields,...qualityDimensions,...compatibilityFields,...availabilityFields,...qualificationFields,"quality_evidence","lineage_id","record_id","category","category_basis","fingerprint","fingerprint_algorithm","status","legacy_score","legacy_decision","review_scope","evidence","license","reviewed","historical_score","historical_decision","historical_evidence","review_snapshot","supplemental_receipts","inventory"];
+  const fields=["skill_id","revision_id","index_row_id","record_role","name","description","version","repository","path","revision","origin","kind","blob","tree",...classificationFields,...qualityDimensions,...compatibilityFields,...availabilityFields,...qualificationFields,"quality_evidence","record_id","category","category_basis","fingerprint","fingerprint_algorithm","status","legacy_score","legacy_decision","review_scope","evidence","license","reviewed","historical_score","historical_decision","historical_evidence","review_snapshot","supplemental_receipts","inventory"];
   // Spreadsheet formula injection: preserve source values in archival evidence;
   // prefix formula-like text cells before CSV serialization. Scores are nonnegative.
   const escape=v=>{let s=String(Array.isArray(v)?JSON.stringify(v):v??"");if(/^[\s\uFEFF]*[=+\-@]|^[\t\r\n]/.test(s))s="'"+s;return /[",\r\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;};
@@ -276,5 +278,5 @@ const commit=process.argv[2];
 if(!/^[0-9a-f]{40}$/.test(commit||"")||execFileSync("git",["rev-parse","HEAD"],{encoding:"utf8"}).trim()!==commit)throw Error("Supply the exact checked-out source commit");
 if(execFileSync("git",["status","--porcelain","--untracked-files=no"],{encoding:"utf8"}).trim())throw Error("Tracked input files must be clean");
 const result=await build(path=>readFile(path,"utf8"),commit);
-await writeFile("registry/skills.csv",result.csv,{encoding:"utf8",flag:"wx"});
+await writeFile(process.argv[3]||"registry/skills.csv",result.csv,{encoding:"utf8",flag:"wx"});
 console.log(JSON.stringify(result.counts,null,2));

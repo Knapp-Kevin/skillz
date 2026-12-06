@@ -105,5 +105,13 @@
       "historical-only"
     ],
     "rule": "Resolve availability for the requested action, recipient, commercial context and exact package. A recorded license name or public URL alone never clears rights or access. Preserve mixed-license assets and dependency restrictions. Availability is independent of quality, technical compatibility and usage eligibility."
+  },
+  "identifier_encoding": {
+    "algorithm": "sha256",
+    "format": "64 lowercase hex characters",
+    "skill_id": "SHA-256 of JSON [normalized repository, source path], or [authored, declared ID] for authored skills",
+    "revision_id": "SHA-256 of JSON [skill_id, source revision, entrypoint blob, package tree]",
+    "index_row_id": "SHA-256 of original identity or evidence-only isolation key",
+    "note": "Source repository, path, revision and fingerprints remain explicit; redundant legacy lineage serialization is not exported."
   }
 }

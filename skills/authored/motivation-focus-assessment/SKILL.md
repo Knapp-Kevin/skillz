@@ -3,7 +3,7 @@ name: motivation-focus-assessment
 description: Conduct a voluntary standalone assessment of task motivation, initiation, focus, recovery and follow-through; deliver reviewed support preferences.
 metadata:
   display-name: Motivation & Focus Assessment
-  version: 0.9.1
+  version: 1.0.0
   author: Skillz Maintainers
   category: Memory & Agent Operations
   license: MIT
