@@ -1606,7 +1606,7 @@
       "provenance_path": "registry/skills/local-skills/user-collaboration-profile-composer.yaml",
       "verification_path": "registry/verification/local-skills/user-collaboration-profile-composer.yaml",
       "skill_blob_sha": "1b5f9900de63b00772506653420b4575d0e94697",
-      "package_tree_sha": "390500408c19e7427b3e3e7e8e6ae6581359c2fb",
+      "package_tree_sha": "ddc4f8eeff36373e39ce907c6a3232fb05067e0e",
       "package_file_count": 44,
       "review_status": "needs-re-review",
       "review_score": "NOT_ASSESSED_NUMERIC_RUBRIC",

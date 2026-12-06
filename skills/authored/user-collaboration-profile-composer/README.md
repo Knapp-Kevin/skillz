@@ -22,9 +22,9 @@ It brings four optional assessments together into a single guided experience. Ea
 | Component | The question it helps answer |
 | --- | --- |
 | [Communication Style Assessment](#1-communication-style-assessment) | How do I want my AI to communicate with me? |
-| [AI & Technical Competency Calibration](#2-ai--technical-competency-calibration) | What should my AI explain, and what can it reasonably assume I understand? |
+| [AI & Technical Competency Calibration](#2-ai-and-technical-competency-calibration) | What should my AI explain, and what can it reasonably assume I understand? |
 | [Personality Assessment](#3-personality-assessment) | What patterns in my preferences and self-perception might be useful to reflect on? |
-| [Motivation & Focus Assessment](#4-motivation--focus-assessment) | What helps me start, stay engaged, recover and finish? |
+| [Motivation & Focus Assessment](#4-motivation-and-focus-assessment) | What helps me start, stay engaged, recover and finish? |
 
 Each assessment is optional and can also be used independently. You do not need to complete all four or take every available assessment route.
 
@@ -40,7 +40,7 @@ Each assessment is optional and can also be used independently. You do not need 
 
 [Communication Style Assessment instructions](communication-style-assessment/SKILL.md)
 
-### 2. AI & Technical Competency Calibration
+### 2. AI and Technical Competency Calibration
 
 **Why it exists:** An assistant should not make you sit through explanations of concepts you already know, nor assume you understand something simply because you use technical language.
 
@@ -64,7 +64,7 @@ Each assessment is optional and can also be used independently. You do not need 
 
 [Personality Assessment instructions](personality-assessment/SKILL.md)
 
-### 4. Motivation & Focus Assessment
+### 4. Motivation and Focus Assessment
 
 **Why it exists:** Knowing what to do does not always make it easy to begin or finish. The same reminder or accountability style can help one person and frustrate another.
 
