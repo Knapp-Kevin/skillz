@@ -1,4 +1,4 @@
-name: Composer release archive and handoff rehearsal (temporary)
+name: Composer final exact-head qualification complement (temporary)
 on:
   push:
     branches: [qual/composer-1132-20261205]
@@ -6,51 +6,38 @@ on:
 permissions:
   contents: read
 jobs:
-  release-rehearsal:
+  final-exact-head:
     runs-on: ubuntu-24.04
-    timeout-minutes: 6
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
+          ref: 08eb378104ef6367bc5ba8665239d10511a718e3
           persist-credentials: false
-      - name: Exercise canonical release pipeline locally, without publication
+      - name: Exact final package, Workbench and registry checks
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD:skills/authored/user-collaboration-profile-composer)" = 18880644bcb99cff8ffb11f204fa82a0cdf09443
-          test "$(git rev-parse HEAD:skills/authored/user-collaboration-profile-composer/SKILL.md)" = 1299023a06b6609197790fe2c10604845d61b109
-          python3 -B scripts/verify-authored-release.py --self-test
-          python3 -B scripts/build-authored-downloads.py --self-test
-          python3 -B scripts/build-authored-downloads.py --output "$RUNNER_TEMP/authored-downloads"
-          python3 -B scripts/qa/test-authored-release-handoff.py "$RUNNER_TEMP/authored-downloads"
+          test "$(git rev-parse HEAD)" = 08eb378104ef6367bc5ba8665239d10511a718e3
+          test "$(git rev-parse HEAD:skills/authored/user-collaboration-profile-composer)" = 882908b7a8aef82fccf543d6f32516362d79ad3e
+          test "$(git rev-parse HEAD:skills/authored/user-collaboration-profile-composer/SKILL.md)" = 9ec3bccc64b19f4da7a8fab681615fb1c5345cfc
+          python3 -B engine/packs/check_pack.py --root skills/authored/user-collaboration-profile-composer
+          python3 -B engine/builder/host_compat.py --skill user-collaboration-profile-composer --require-authored-ready
+          python3 -B skills/authored/user-collaboration-profile-composer/personality-assessment/scripts/score.py --self-test
+          python3 -B scripts/qa/check-registry-yaml.py
+          node --check docs/workbench/app.js
+          node --check docs/workbench/core.js
+          node docs/workbench/test.js
+          node --check scripts/qa/test-workbench-browser.cjs
+          node scripts/qa/test-workbench-browser.cjs
           python3 -B - <<'PY'
-          import hashlib,json,os,pathlib,subprocess,zipfile
-          d=pathlib.Path(os.environ["RUNNER_TEMP"])/"authored-downloads"
-          m=json.loads((d/"authored-download-manifest.json").read_text())
-          assert m["source_commit"]==subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip()
-          assert len(m["skills"])==48
-          row=next(x for x in m["skills"] if x["id"]=="user-collaboration-profile-composer")
-          assert row["package_tree_sha"]=="18880644bcb99cff8ffb11f204fa82a0cdf09443"
-          assert row["skill_blob_sha"]=="1299023a06b6609197790fe2c10604845d61b109"
+          import hashlib,json,pathlib
           p=pathlib.Path("skills/authored/user-collaboration-profile-composer")
-          files={x.relative_to(p).as_posix():x.read_bytes() for x in p.rglob("*") if x.is_file()}
-          assert len(files)==43
-          a=d/row["canonical"]["asset"]
-          assert hashlib.sha256(a.read_bytes()).hexdigest()==row["canonical"]["sha256"]
-          with zipfile.ZipFile(a) as z:
-              assert z.testzip() is None
-              assert set(z.namelist())=={p.name+"/"+n for n in files}
-              assert all(z.read(p.name+"/"+n)==b for n,b in files.items())
-          ready={k for k,v in row["hosts"].items() if v["status"]=="PACKAGE_READY"}
-          held={k for k,v in row["hosts"].items() if v["status"]=="HOLD"}
-          assert len(ready)==10 and held=={"chatgpt","openclaude-other"}
-          assert all(v["behavior"]=="NOT_TESTED" for v in row["hosts"].values())
-          assets={row["canonical"]["asset"]}|{row["hosts"][k]["asset"] for k in ready}
-          for name in sorted(assets):
-              f=d/name
-              assert all(v["sha256"]==hashlib.sha256(f.read_bytes()).hexdigest() for v in row["hosts"].values() if v["asset"]==name)
-              with zipfile.ZipFile(f) as z:
-                  assert z.testzip() is None and len(z.namelist())==43
-              print("COMPOSER LOCAL ARCHIVE",name,hashlib.sha256(f.read_bytes()).hexdigest())
-          print("COMPOSER EXACT CANONICAL MEMBERS",len(files),"READY",len(ready),"HELD",sorted(held),"LOCAL ONLY")
-          print("NO PUBLICATION OR NATIVE INSTALLATION EXECUTED")
+          c=json.loads(pathlib.Path("engine/builder/examples/user-collaboration-profile-composer-source-contract.json").read_text())
+          a={x.relative_to(p).as_posix():x.read_bytes() for x in p.rglob("*") if x.is_file()}
+          h=lambda b:hashlib.sha1(b"blob "+str(len(b)).encode()+b"\x00"+b).hexdigest()
+          assert len(a)==43 and c["source_blobs"]=={n:h(b) for n,b in a.items()}
+          pins=json.loads((p/"references/dependencies.json").read_text())
+          assert sum(len(x["members"]) for x in pins["modules"])==35
+          assert all(h(a[x["bundle"]])==x["blob"] for mod in pins["modules"] for x in mod["members"])
+          print("FINAL EXACT 43 source blobs, 35 dependency pins, 33 designed cases")
           PY
