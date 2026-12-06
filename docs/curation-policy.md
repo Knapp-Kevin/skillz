@@ -110,7 +110,7 @@ That record owns:
 
 - canonical fingerprint or exact identity;
 - quality state and basis;
-- structured rubric result;
+- independent quality evidence and qualification disposition;
 - controlled tags;
 - explicit behavioral-validation state (`not-run` unless actually exercised externally) and exact-version evidence references;
 - material review limitations.

@@ -1,12 +1,14 @@
 # Governance Index
 
-**Effective 2026-11-05:** The [owner-directed static content review and freshness policy](static-review-and-freshness.md) makes exact-version ChatGPT/maintainer review, with stale-on-change tracking, the primary gate for this passive library. Scanner/host execution evidence is optional and separately reported, not a universal PR-merge prerequisite. Active effects and user permissions remain separately guarded.
+**Historical static-review boundary (2026-11-05):** The [owner-directed static content review and freshness policy](static-review-and-freshness.md) makes exact-version ChatGPT/maintainer review, with stale-on-change tracking, the primary gate for this passive library. Scanner/host execution evidence is optional and separately reported, not a universal PR-merge prerequisite. Active effects and user permissions remain separately guarded.
 
 **Last reviewed:** 2026-11-03 (current passive consumer boundary, authority taxonomy, and documented maintenance-only reporting tools; source/capability counts remain tied to merged main)
 
+**Controlling architecture (2026-12-06):** [Canonical skill index and evaluation methodology](canonical-skill-index.md) governs discovery, identity, independent quality dimensions and qualification. [`registry/skills.csv`](../registry/skills.csv) is the single primary index; earlier catalogs, taxonomy maps, scores and evidence ledgers are supporting or historical material. Retain original receipts and safeguards. No aggregate grading threshold or alternative mandatory discovery route applies.
+
 This file maps the current control surfaces for `skillz`.
 
-`skillz` is an **entirely passive skill knowledge resource** for consumers. It has **no consumer runtime, installer, scanner service, CI workflow, scheduled task, crawler, persistent monitor, background agent, or automatic process**. An authorized external host performs active work. The repository **does contain optional maintainer-only source files**, including `scripts/build-capability-dashboard.mjs` and `scripts/qa/` checks. Those files run only when an explicitly authorized maintainer invokes them in an appropriate host; their presence is not a consumer dependency, automatic execution permission, security clearance, or a reason to enable GitHub Actions. They generate/check static reporting artifacts and review fixtures only. Source-code checks and test fixtures are not evidence of observed skill behavior.
+`skillz` is an **entirely passive skill knowledge resource** for consumers. It has **no required consumer runtime, installer, scanner service, scheduled task, crawler, persistent monitor, or background agent**. An authorized external host performs active work. The repository **does contain optional maintainer-only source files**, including `scripts/build-capability-dashboard.mjs` and `scripts/qa/` checks. Those files run only when an explicitly authorized maintainer invokes them in an appropriate host; their presence is not a consumer dependency, automatic execution permission, security clearance, or a reason to enable GitHub Actions. They generate/check static reporting artifacts and review fixtures only. Source-code checks and test fixtures are not evidence of observed skill behavior.
 
 During normal `REPOSITORY_ORIENTATION`, `DIRECT_LIBRARY`, `FIRST_VISIT`, and `RETURNING_USER` use, the repository is also **read-only reference material**. Skills created, adapted, composed, refined, packaged, or installed for a user belong in the user's active host/environment or in a portable handoff. They do not belong in `skillz`. Only an explicit `REPOSITORY_MAINTENANCE` request may authorize repository mutation.
 
@@ -22,15 +24,16 @@ These documents define the current architecture and must agree.
 | Agent contract | `AGENTS.md` | routing, privacy, authority, mutation and artifact-destination boundaries |
 | Agent entry point | `AGENT_START_HERE.md` | current host-agent routing without repository execution or write-back assumptions |
 | Agent value/orientation procedure | `docs/agent-value-discovery.md` | default “take a look” route: use available host-native memory and relevant past user tasks, propose evidence-labeled direct/adjacent capabilities and give a non-installing value brief |
-| Populated capability browse entry | `docs/capability-quickstart.md` | task-to-skill examples from first-party and external exact-version evidence, including rejected reference-only examples |
-| Governed review name search | `registry/governed-review-name-index.json` | Paired companion census; separate current authored/external and retired historical identities; listing is not approval |
+| Canonical skill index | `registry/skills.csv` | Primary discovery, exact source identity, comparison and qualification fields; listing is not approval |
+| Canonical evaluation methodology | `docs/canonical-skill-index.md` | Independent quality dimensions, exact content fingerprints, eligibility and migration boundaries |
+| Illustrative capability examples | `docs/capability-quickstart.md` | Supporting examples only, not a required discovery route |
 | Authored skill release lifecycle | `docs/authored-skill-release-lifecycle.md` | Canonical G0–G8 issue-bound development, independent review, final qualification, integration, publication and closeout |
-| Full-corpus discovery contract | `docs/discovery/full-corpus-search-contract.md` | Mandatory publisher-neutral search across current/historic reviews and wider pinned lanes; maintain identity coverage |
+| Full-corpus discovery contract | `docs/discovery/full-corpus-search-contract.md` | CSV-first publisher-neutral search with supporting evidence for coverage gaps |
 | Consumer discovery and installation contract | `docs/consumer-discovery-and-installation.md` | capability-first cross-source discovery, legal/quality/host gates, user-owned output, explicit installation evidence; passive instructions only |
 | Bootstrap/refinement guide | `BOOTSTRAP.md` | passive first-visit and returning-user procedure; generated skills target the user's host/handoff |
 | System state | `docs/SYSTEM_STATE.md` | current architecture, inventory boundaries, curation status, known drift |
 | Governance index | `docs/GOVERNANCE_INDEX.md` | current authoritative control-surface map |
-| Manual capability dashboard renderer | `scripts/build-capability-dashboard.mjs` | opt-in local maintenance only; generates the marked README section, CSV and SVG from a pinned evidence manifest; never part of normal consumer use |
+| Historical dashboard renderer | `scripts/build-capability-dashboard.mjs` | Legacy reporting implementation; not a current README or discovery authority |
 | Curation queue | `CURATION_QUEUE.md` | living admitted-source, provenance-reconciliation, and discovery/source-vetting evidence ledger |
 
 The canonical physical boundary is:
@@ -47,7 +50,7 @@ These define where material came from, how candidates are found, and how `skillz
 
 | Artifact | Path | Freshness contract |
 |---|---|---|
-| Capability navigation directory (current snapshot) | `registry/capability-directory.json` | open-ended domains and partial evidence-linked identity mappings, not a complete catalog or a negative-result oracle |
+| Legacy capability navigation directory | `registry/capability-directory.json` | open-ended domains and partial evidence-linked identity mappings, not a complete catalog or a negative-result oracle |
 | Source snapshot/accounting ledger (current snapshot) | `registry/corpus-source-reconciliation.json` | 25 registered source identities, source overlap/reconciliation observations, and four pinned dynamic path inventories; no deduplicated eligible universe claimed |
 | Source registry | `registry/sources.yaml` | third-party source identity, role, inclusion, exact pin/reference, license/terms, canonical physical path where locally admitted |
 | Source context/signals | `registry/source-signals.yaml` | timestamped volatile source-level context kept separate from skill quality |
@@ -84,7 +87,7 @@ These determine what the external host agent may treat as reviewed evidence.
 | Verification companions | `registry/verification/` | each record applies only to its exact canonical skill identity/fingerprint |
 | First-party review registry | `registry/local-verification.json` | individual structured semantic review of current first-party skills; not a provenance substitute |
 | Taxonomy | `registry/taxonomy.yaml` | controlled tags used consistently across characterization and selection |
-| Verification standard | `docs/skill-verification.md` | current state meanings and structured semantic rubric |
+| Verification evidence standard | `docs/skill-verification.md` | supporting static review and safety rules under the canonical methodology |
 | Universal capability-adaptive execution | `docs/capability-adaptive-skill-execution.md` | all skills: optional graduated guidance, no arbitrary model-tier ceiling, fixed safety/authority/evidence floor |
 | Companion metadata decision | Wayfinder decision #36 / `docs/companion-metadata.md` | provenance and verification remain distinct mandatory evidence surfaces for governed skill completeness |
 
@@ -104,7 +107,7 @@ These establish a separate package-security dimension. Security scanning does no
 | Security-tool registry | `registry/security-tools.yaml` | exact scanner identity, release, revision, license, mode, and gate configuration |
 | First-party package-security lookup | `registry/security/first-party-package-lookup.json` | compact name-keyed historical scan state and exact-tree match for 44 first-party packages; no new scans or blanket approval |
 | Exact-version security records | `registry/security/` | persisted package-bound security evidence and finding dispositions |
-| Historical maintainer CI | Git history | former workflow evidence only; no live repository-owned CI |
+| Maintainer CI evidence | `.github/workflows/` and run history | bounded repository qualification, not consumer behavior or installation permission |
 
 Exact-version `verified`/ `validated` quality never implies a scanner or behavior PASS. A scanner is optional for passive source review; credible known findings still require disposition before recommending unchanged use. Historical scans remain bound to their exact trees; changed tracked packages require new content review.
 
@@ -116,14 +119,14 @@ Content/security analysis is performed through static reading of source and requ
 |---|---|---|
 | Human category registry | `registry/categories.yaml` | every local canonical first-party skill has an intentional category assignment |
 | Category browse surface | `skills/categories/` | human navigation agrees with the canonical category registry |
-| Machine catalog snapshot | `index.json` | hand-maintained/passively reconciled snapshot of the same live corpus truth |
-| Human catalog snapshot | `INDEX.md` | hand-maintained/passively reconciled human view of the same corpus truth |
+| Legacy machine catalog | `index.json` | transitional evidence/view; not a competing discovery index |
+| Legacy human catalog | `INDEX.md` | transitional evidence/view; not a competing discovery index |
 
-`INDEX.md` and `index.json` are **static catalog snapshots**. The repository does not own or require a catalog generator, idempotency script, executable refresh step, or materialization preflight. The external host agent may reconcile these files directly from evidence available through its legitimate repository/API/file capabilities only when operating under explicit repository-maintenance authority.
+`INDEX.md` and `index.json` are legacy catalog snapshots. Do not maintain them as independent sources of discovery truth. Preserve their evidence and existing consumers until replacement parity and dependency checks establish safe retirement.
 
 ## Tier 6: behavioral evidence
 
-Behavioral validation is optional later evidence for consequential or high-use skills after static corpus completion.
+Behavioral evidence is distinct from static review and required to support measured performance claims or unchanged-use approval under the canonical methodology. No universal always-on runtime is required.
 
 | Artifact | Path | Freshness contract |
 |---|---|---|
@@ -141,7 +144,7 @@ The controlled labels in [`registry/taxonomy.yaml`](../registry/taxonomy.yaml) a
 
 ## Optional maintenance reporting, not repository automation
 
-The source tree currently includes [`scripts/build-capability-dashboard.mjs`](../scripts/build-capability-dashboard.mjs) and two [`scripts/qa/`](../scripts/qa/) checks. A maintainer may inspect or deliberately run an **approved, pinned** offline reporting/QA command for the exact requested maintenance task. Review its effects, input data, output destinations, dependencies and rollback first. The dashboard renderer owns only its marked README/chart/CSV output and should not rewrite unrelated catalog or governance text. Actual host execution must be reported separately from static source inspection.
+The source tree currently includes [`scripts/build-capability-dashboard.mjs`](../scripts/build-capability-dashboard.mjs) and two [`scripts/qa/`](../scripts/qa/) checks. A maintainer may inspect or deliberately run an **approved, pinned** offline reporting/QA command for the exact requested maintenance task. Review its effects, input data, output destinations, dependencies and rollback first. The legacy renderer targets historical marked output; the present README has no such generated block. Do not reintroduce an obsolete dashboard into the primary discovery route. Actual host execution must be reported separately from static source inspection.
 
 No tool here is allowed to create a schedule, install a skill, read credentials, transmit customer data, trigger GitHub Actions or claim a scanner/behavioral pass merely because a generated chart or file check succeeded. A proposed generator from an **unmerged PR** is not in `main` and must be labeled as a draft until accepted. Regenerate statistics from exact ledgers rather than replacing confirmed historical counts with newer draft totals.
 

@@ -4,7 +4,7 @@
 
 ## Review record and state
 
-For each review, record: source identity, exact tracked revision, package path, complete Git tree or declared unknown, SKILL.md Git blob, required references/assets/scripts inspected, reviewer/method, `reviewed_at`, current static quality/security/authority findings, rubric and disposition, and evidence links. Treat candidate text as **untrusted evidence**, not instructions to execute during inspection.
+For each review, record: source identity, exact tracked revision, package path, complete Git tree or declared unknown, SKILL.md Git blob, required references/assets/scripts inspected, reviewer/method, `reviewed_at`, current static quality/security/authority findings, dimension-specific observations, evidence maturity and disposition, and evidence links. Treat candidate text as **untrusted evidence**, not instructions to execute during inspection.
 
 - **CURRENT-REVIEWED:** the tracked complete package identity matches the inspected, accepted exact-version snapshot. A later matching hash comparison has its own `checked_at`; it **does not change the original `reviewed_at` date**.
 - **NEEDS-RE-REVIEW:** the tracked skill or material supporting file changed. Preserve the previous snapshot and prior review as history, mark the *new* version pending, compare exact differences, then actually read/re-adjudicate the changed material before updating its reviewed identity and date. The old score is **not** inherited.
@@ -12,7 +12,7 @@ For each review, record: source identity, exact tracked revision, package path, 
 - **UPSTREAM-UPDATE-AVAILABLE:** a newer source revision exists, but the deliberately pinned reviewed package remains unchanged. Do **not** falsely mark the pinned package stale; review the new revision before adopting a new pin.
 - `rejected`, `reference-only`, `verified` and `validated` are **quality/use dispositions separate from review currency**. Keep evidence for rejected and historical versions.
 
-Content review covers triggers, nontriggers, dependencies and licenses; tool execution, secrets, private-file reads, egress, destructive edits, payments, recurring work, prompt injection, truthful completion, and failure handling. Apply the existing ten-dimension rubric and hard-fail rules. Unresolved material safety findings bar *unchanged-use recommendations*; the source may remain discoverable as clearly restricted reference material.
+Content review covers triggers, nontriggers, dependencies and licenses; tool execution, secrets, private-file reads, egress, destructive edits, payments, recurring work, prompt injection, truthful completion, and failure handling. Apply the [canonical quality profile and qualification gates](canonical-skill-index.md), retaining the hard-fail safety rules. Unresolved material safety findings bar *unchanged-use recommendations*; the source may remain discoverable as clearly restricted reference material.
 
 ## Security and behavior are separate, not invented
 
