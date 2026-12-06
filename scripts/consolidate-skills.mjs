@@ -237,6 +237,7 @@ async function build(read, sourceCommit) {
   const classificationFields=["capability_domain","capability_subdomain","industry","function","task_type","intended_outcome","lifecycle_stage","classification_basis"];
   const compatibilityFields=["target_model_family","target_model_version","target_agent_host","required_capabilities","reasoning_requirements","operating_system","dependencies","model_assumptions","portability","tested_environments","compatibility_evidence"];
   const qualificationFields=["security_gate","authority_gate","privacy_gate","rights_gate","dependency_gate","host_gate","source_integrity_gate","originality","evidence_maturity","usage_eligibility","qualification_scope"];
+  const availabilityFields=["source_access","acquisition_terms","license_scope","license_evidence","rights_use","rights_adapt","rights_redistribute","commercial_use","license_obligations","availability_status"];
   for(const [key,x] of rows){
     x.index_row_id=key;
     x.skill_id=x.origin==="authored"?JSON.stringify(["authored",x.record_id]):x.lineage_id||key;
@@ -245,12 +246,17 @@ async function build(read, sourceCommit) {
     x.classification_basis=x.category_basis||"unknown";
     for(const f of qualityDimensions)x[f]="";
     for(const f of qualificationFields)x[f]="unknown";
+    // License labels are historical declarations, not permission or access receipts.
+    for(const f of availabilityFields)x[f]="unknown";
+    x.license_evidence="";
+    x.license_obligations="";
+    x.availability_status=x.record_role==="evidence-only"?"historical-only":"unknown";
     x.usage_eligibility=x.record_role==="evidence-only"?"historical-only":"unassessed";
     x.evidence_maturity=x.evidence||x.historical_evidence||x.supplemental_receipts?.length?"historical-static-recorded":"unassessed";
     x.legacy_score=x.score??"";
     x.legacy_decision=x.decision??"";
   }
-  const fields=["skill_id","revision_id","index_row_id","record_role","name","description","version","repository","path","revision","origin","kind","blob","tree",...classificationFields,...qualityDimensions,...compatibilityFields,...qualificationFields,"quality_evidence","lineage_id","record_id","category","category_basis","fingerprint","fingerprint_algorithm","status","legacy_score","legacy_decision","review_scope","evidence","license","reviewed","historical_score","historical_decision","historical_evidence","review_snapshot","supplemental_receipts","inventory"];
+  const fields=["skill_id","revision_id","index_row_id","record_role","name","description","version","repository","path","revision","origin","kind","blob","tree",...classificationFields,...qualityDimensions,...compatibilityFields,...availabilityFields,...qualificationFields,"quality_evidence","lineage_id","record_id","category","category_basis","fingerprint","fingerprint_algorithm","status","legacy_score","legacy_decision","review_scope","evidence","license","reviewed","historical_score","historical_decision","historical_evidence","review_snapshot","supplemental_receipts","inventory"];
   // Spreadsheet formula injection: preserve source values in archival evidence;
   // prefix formula-like text cells before CSV serialization. Scores are nonnegative.
   const escape=v=>{let s=String(Array.isArray(v)?JSON.stringify(v):v??"");if(/^[\s\uFEFF]*[=+\-@]|^[\t\r\n]/.test(s))s="'"+s;return /[",\r\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;};

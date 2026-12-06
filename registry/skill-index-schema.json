@@ -63,5 +63,47 @@
     "usage_eligibility",
     "qualification_scope"
   ],
-  "legacy_policy": "Preserve legacy scores and dispositions as evidence, not quality or eligibility. Unknown is never pass. Evidence-only rows not selectable."
+  "legacy_policy": "Preserve legacy scores and dispositions as evidence, not quality or eligibility. Unknown is never pass. Evidence-only rows not selectable.",
+  "availability": [
+    "source_access",
+    "acquisition_terms",
+    "license_scope",
+    "license_evidence",
+    "rights_use",
+    "rights_adapt",
+    "rights_redistribute",
+    "commercial_use",
+    "license_obligations",
+    "availability_status"
+  ],
+  "availability_policy": {
+    "rights_states": [
+      "permitted",
+      "conditional",
+      "prohibited",
+      "unknown"
+    ],
+    "access_states": [
+      "public",
+      "account-required",
+      "restricted",
+      "unavailable",
+      "unknown"
+    ],
+    "acquisition_states": [
+      "free",
+      "paid",
+      "subscription",
+      "negotiated",
+      "unknown"
+    ],
+    "availability_states": [
+      "available",
+      "conditional",
+      "unavailable",
+      "unknown",
+      "historical-only"
+    ],
+    "rule": "Resolve availability for the requested action, recipient, commercial context and exact package. A recorded license name or public URL alone never clears rights or access. Preserve mixed-license assets and dependency restrictions. Availability is independent of quality, technical compatibility and usage eligibility."
+  }
 }

@@ -37,9 +37,25 @@ Security, authority, privacy, rights, dependencies, host compatibility and sourc
 
 Unchanged-use approval requires exact package identity, applicable gates satisfied, task acceptance and sufficient observed reliability and value in the stated environment. Conditional use names constraints; reference-only means non-executable study; rejected excludes unchanged use; unassessed is not approval. No universal numerical threshold. Reuse rights and user authorization remain action-specific. Changed source or environment invalidates unsupported inherited claims. Passive publication is not permission to execute.
 
+## Licensing and availability
+
+A skill can be discoverable but legally or practically unavailable for the intended action. Licensing is an independent selection filter, not a quality penalty. Record the original license declaration, exact-package license evidence, scope (including mixed-license files and assets), obligations and action-specific rights. Separately record source access and acquisition terms.
+
+| Field | Meaning |
+| --- | --- |
+| license | Original recorded license or expression, not a clearance |
+| license_scope / license_evidence | Exact files and terms covered; evidence location |
+| rights_use / rights_adapt / rights_redistribute | Permitted, conditional, prohibited or unknown for the stated scope |
+| commercial_use | Whether the intended commercial action is permitted, conditional, prohibited or unknown |
+| license_obligations | Attribution, notices, source disclosure or other applicable conditions |
+| source_access / acquisition_terms | Public, restricted or account-required access; free, paid, subscription or negotiated terms |
+| availability_status | Available, conditional, unavailable, unknown or historical-only in the assessed scope |
+
+Filter by the actual requested action: reading a source, acquiring a package, executing it, adapting it, or redistributing it are not interchangeable. Commercial use and redistribution can have different conditions. Publicly readable does not mean freely reusable; paid does not mean prohibited; an open-source root license does not automatically cover all bundled assets, dependencies or hosted service terms. Do not infer permissions from a license label alone. Record unresolved scope and obligations; unknown rights block the affected reuse action until resolved. Retain discoverability of restricted records without redistributing protected contents. Access or license clearance does not establish security, observed effectiveness, technical compatibility or user authorization. Reassess rights against the exact revision and intended use; do not generalize one recipient's entitlement to all users.
+
 ## Discovery
 
-Identify intended outcome; filter classification, compatibility and applicable gates; compare relevant quality dimensions and confidence; select the best eligible candidate or report none established. No authored/publisher preference; unmapped skills remain searchable. Read original package and evidence before consequential action.
+Identify intended outcome; filter classification, licensing/availability for the intended action, compatibility and applicable gates; compare relevant quality dimensions and confidence; select the best eligible candidate or report none established. No authored/publisher preference; unmapped skills remain searchable. Read original package and evidence before consequential action.
 
 ## Replacement and cutover
 
