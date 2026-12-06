@@ -3,12 +3,12 @@
   "skill": "operational-resilience-and-recovery-feasibility",
   "source_blobs": {
     "LICENSE": "ea84e9ee783e1abd4da4e4a65aaf7caffdb0c144",
-    "SKILL.md": "0cb284871557bed06c06aecd1d845f9c2ef06544",
+    "SKILL.md": "4217fb72888b64f74840a862559a9dac80cc3f0e",
     "acceptance.md": "4fea6c2622a9384389b52f368a91c7dd56c37605",
     "capacity_model.py": "c25504f33e82794cbbfab951acc66dc28bc70b9b",
     "preferences.md": "0bab6cfba14cb36a8ddb7442361b2a0f57af1c73",
-    "preferences/example.json": "442f6fe1b41a1cb078c5158b5f9a29abb041dae8",
-    "preferences/schema.json": "fdaa5746de3bf9ff19969678a0d9f681b038d2e9",
+    "preferences/example.json": "a174c142ccccabeed729307579bf0ba144b8045b",
+    "preferences/schema.json": "02b4f4beb81d34a50f801e9dcc3bd7a3bf29c966",
     "registers.md": "351adbec371d6075a1604feee97268dfdd237934",
     "test_capacity_model.py": "d6b36e1b187370971e5942b6a2ea3a6d90518faf"
   },

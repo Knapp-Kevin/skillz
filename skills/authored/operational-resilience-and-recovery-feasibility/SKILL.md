@@ -2,7 +2,7 @@
 name: operational-resilience-and-recovery-feasibility
 description: "Assess whether essential services can safely sustain disruption and meet approved recovery targets using evidence of capacity, prerequisites and exercises."
 metadata:
-  version: 0.9.0
+  version: 1.0.0
 ---
 
 # Operational Resilience and Recovery Feasibility
