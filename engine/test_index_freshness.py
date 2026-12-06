@@ -7,13 +7,18 @@ import subprocess
 import tempfile
 import unittest
 from pathlib import Path
-from index_freshness import audit, authored_metadata, package_digest, stable_id
+from index_freshness import audit, authored_metadata, package_digest, reconcile, stable_id
 
 QUALITY = ["effectiveness"]
+QUALIFICATION = ["usage_eligibility", "security_gate", "evidence_maturity"]
+AVAILABILITY = ["availability_status", "rights_use"]
 FIELDS = ["origin", "record_role", "record_id", "skill_id", "index_row_id", "tree", "blob",
           "package_sha256", "evaluated_package_sha256", "path", "name", "version", "license",
           "status", "usage_eligibility", "category", "category_basis", "classification_basis",
-          "capability_domain", "capability_subdomain", "evidence"] + QUALITY
+          "capability_domain", "capability_subdomain", "evidence", "revision", "revision_id", "repository",
+          "kind", "description", "review_snapshot", "quality_evidence", "inventory", "review_scope",
+          "legacy_score", "legacy_decision", "security_gate", "evidence_maturity",
+          "availability_status", "rights_use"] + QUALITY
 
 
 class FreshnessTests(unittest.TestCase):
@@ -26,7 +31,7 @@ class FreshnessTests(unittest.TestCase):
         self.git("config", "user.name", "Fixture")
         self.package = "skills/authored/example"
         self.entry = self.package + "/SKILL.md"
-        self.write(self.entry, "# Example\n")
+        self.write(self.entry, "---\nname: example\ndescription: >-\n  Example package.\n---\n# Example\n")
         self.write(self.package + "/reference.txt", "first\n")
         self.commit()
         self.tree = self.git("rev-parse", "HEAD:" + self.package)
@@ -45,7 +50,7 @@ class FreshnessTests(unittest.TestCase):
                     "version": "1.0.0", "license": "MIT", "status": "needs-re-review",
                     "usage_eligibility": "reference-only", "effectiveness": ""}
         self.row.update(authored_metadata(self.skill))
-        self.write("registry/skill-index-schema.json", json.dumps({"quality_dimensions": QUALITY}))
+        self.write("registry/skill-index-schema.json", json.dumps({"quality_dimensions": QUALITY, "qualification": QUALIFICATION, "availability": AVAILABILITY}))
         self.save([self.skill], [self.row])
 
     def git(self, *args):
@@ -165,6 +170,79 @@ class FreshnessTests(unittest.TestCase):
         self.assertEqual(self.row["name"], "'=not-a-formula")
         self.save([self.skill], [self.row])
         self.assertEqual(self.report()["reconciliation_required"], 0)
+
+
+    def candidate(self):
+        raw, summary = reconcile(self.root, self.git("rev-parse", "HEAD"))
+        import io
+        return raw, list(csv.DictReader(io.StringIO(raw.decode(), newline=""))), summary
+
+    def test_reconcile_noop_exact_bytes(self):
+        raw, _, summary = self.candidate()
+        self.assertEqual(raw, (self.root / "registry/skills.csv").read_bytes())
+        self.assertEqual(summary["changed"], 0)
+
+    def test_reconcile_changed_support_archives_quality(self):
+        self.row.update(evaluated_package_sha256=self.digest, effectiveness="90",
+                        quality_evidence="old-receipt", usage_eligibility="approved")
+        self.save([self.skill], [self.row])
+        self.write(self.package + "/reference.txt", "changed\n")
+        self.commit()
+        with self.assertRaisesRegex(ValueError, "pins stale"):
+            self.candidate()
+        self.skill["package_tree_sha"] = self.git("rev-parse", "HEAD:" + self.package)
+        self.save([self.skill], [self.row])
+        _, rows, summary = self.candidate()
+        self.assertEqual(summary["archived"], 1)
+        self.assertEqual(summary["added"], 1)
+        old, new = rows
+        self.assertEqual(old["record_role"], "evidence-only")
+        self.assertEqual(old["effectiveness"], "90")
+        self.assertIn(self.row["index_row_id"], old["review_snapshot"])
+        self.assertEqual(new["skill_id"], old["skill_id"])
+        self.assertNotEqual(new["package_sha256"], old["package_sha256"])
+        self.assertEqual(new["evaluated_package_sha256"], "")
+        self.assertEqual(new["effectiveness"], "")
+        self.assertEqual(new["usage_eligibility"], "reference-only")
+        self.assertEqual(new["description"], "Example package.")
+
+    def test_reconcile_removed_preserves_evidence(self):
+        self.save([], [self.row])
+        _, rows, summary = self.candidate()
+        self.assertEqual(summary["archived"], 1)
+        self.assertEqual(summary["added"], 0)
+        self.assertEqual(rows[0]["record_role"], "evidence-only")
+
+    def test_reconcile_new_and_external_bytes(self):
+        external = dict(self.row, origin="external", record_id="foreign",
+                        index_row_id=hashlib.sha256(b"foreign").hexdigest(),
+                        name='Foreign, "quoted"')
+        self.save([self.skill], [external])
+        before = (self.root / "registry/skills.csv").read_bytes()
+        raw, rows, summary = self.candidate()
+        self.assertTrue(raw.startswith(before))
+        self.assertEqual(summary["added"], 1)
+        self.assertEqual(rows[1]["record_role"], "candidate")
+        self.assertEqual(rows[1]["usage_eligibility"], "reference-only")
+
+    def test_reconcile_route_change_retains_bound_quality(self):
+        self.row.update(evaluated_package_sha256=self.digest, effectiveness="90",
+                        quality_evidence="exact-receipt")
+        self.skill["capability_paths"] = ["business/risk"]
+        self.save([self.skill], [self.row])
+        _, rows, _ = self.candidate()
+        self.assertEqual(rows[1]["effectiveness"], "90")
+        self.assertEqual(rows[1]["evaluated_package_sha256"], self.digest)
+        self.assertEqual(rows[1]["category"], "business/risk")
+
+    def test_reconcile_stale_digest_no_inheritance(self):
+        self.row.update(evaluated_package_sha256="a" * 64, effectiveness="99",
+                        quality_evidence="old-receipt")
+        self.save([self.skill], [self.row])
+        _, rows, _ = self.candidate()
+        self.assertEqual(rows[0]["effectiveness"], "99")
+        self.assertEqual(rows[1]["effectiveness"], "")
+        self.assertEqual(rows[1]["evaluated_package_sha256"], "")
 
 
 if __name__ == "__main__":
