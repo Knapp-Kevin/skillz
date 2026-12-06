@@ -2,7 +2,7 @@
 name: cybersecurity-visibility-baseline-assurance
 description: "Compare an approved infrastructure baseline with authorized current evidence; identify changes, stale claims, missing observations and scoped revalidation needs."
 metadata:
-  version: 0.9.0
+  version: 1.0.0
 ---
 
 # Cybersecurity Visibility Baseline Assurance

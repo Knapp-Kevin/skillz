@@ -1521,8 +1521,8 @@
       "copyright_holder": "Kevin Knapp",
       "provenance_path": "registry/skills/local-skills/cybersecurity-visibility-baseline-assurance.yaml",
       "verification_path": "registry/verification/local-skills/cybersecurity-visibility-baseline-assurance.yaml",
-      "skill_blob_sha": "c78476b7686faa25616e8754567bdb94806b6df0",
-      "package_tree_sha": "c4a9e92faf11da03a346eaf324872d5b476cca4d",
+      "skill_blob_sha": "bbb2576ffde8b936f58ddba7fc58e9406b0e3289",
+      "package_tree_sha": "4cceedd47a5ab2e235eda8ca0f3e2c8b7affd381",
       "package_file_count": 9,
       "review_status": "needs-re-review",
       "review_score": "NOT_ASSESSED_UPDATED_SOURCE",
@@ -1530,11 +1530,11 @@
       "host_authority": "read-only",
       "publication_status": "reference-only-not-production-qualified",
       "rights_note": "Original development candidate; independent originality review pending.",
-      "package_version": "0.9.0",
+      "package_version": "1.0.0",
       "capability_paths": [
         "business/risk"
       ],
-      "review_note": "G4 REMEDIATE on predecessor; F1–F5 addressed in successor. 55 portable / 65 source-bound planned cases, eight regression methods; fresh independent determination and execution pending. Preference schema and fictional example rebound to 0.9.0; exact helper/test blobs passed 8/8 local Python 3.13.5. Independent successor and integrated CI still pending."
+      "review_note": "Staged version-only v1.0.0 candidate; exact v0.9.0 predecessor ACCEPT_SCOPE issue #1068 comment 7466448868. Current-standard final-version and integration review pending; 55 portable / 65 source-bound planned cases; eight helper tests on predecessor; unassessed ChatGPT and openclaude-other hosts remain HOLD. No native behavior claim."
     }
   ]
 }
