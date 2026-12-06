@@ -1,6 +1,6 @@
 # Canonical skill index
 
-Owner direction, 2026-12-06. This is the target architecture. The initial CSV is generated and the top-level discovery instructions now designate it as primary. Legacy data remain supporting evidence and fallback while coverage, engine integration and consumer cutover are qualified.
+Owner direction, 2026-12-06. This is the controlling architecture and forward evaluation standard. Implementation completeness is tracked separately. The initial CSV is generated and the top-level discovery instructions now designate it as primary. Legacy data remain supporting evidence and fallback while coverage, engine integration and consumer cutover are qualified.
 
 ## Purpose
 

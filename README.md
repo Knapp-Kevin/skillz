@@ -2,15 +2,15 @@
 
 # Skillz
 
-**Canonical discovery entrypoint (2026-12-06):** Begin with [`registry/skills.csv`](registry/skills.csv), the single consolidated index. Search it with a CSV-aware reader or spreadsheet filter; do not load the entire file into model context. Compare the relevant capability, quality, availability, compatibility and qualification fields. Blank quality and unknown eligibility are not approval. Read the exact source and supporting evidence for shortlisted candidates. Legacy navigation and ledgers below are supporting evidence or fallback for incomplete CSV coverage/access, not mandatory parallel search entrypoints. Disclose any fallback and its limitations.
-
 [![Authored downloads](https://github.com/Knapp-Kevin/skillz/actions/workflows/authored-downloads.yml/badge.svg?branch=main)](https://github.com/Knapp-Kevin/skillz/actions/workflows/authored-downloads.yml)
 [![License](https://img.shields.io/badge/authored-MIT-blue)](https://github.com/Knapp-Kevin/skillz/blob/main/LICENSE)
 [![Downloads](https://img.shields.io/badge/complete%20skill%20ZIPs-releases-blue)](https://github.com/Knapp-Kevin/skillz/releases/latest)
 
-**A map and compass for agentic skill discovery.** Skillz helps AI agents navigate the open ecosystem of skills and methods across GitHub and elsewhere: discovered source leads, documented packages, evaluated and graded references, and our own original alternatives. Discover by capability, compare actual evidence and fit, and choose the best eligible method for the user's work. Our authored skills are part of that ecosystem, not its destination. Authorship is not a quality advantage; no skill is inherently better because we wrote it, host it or distribute a ZIP. A listing is not proof of safety, reuse rights or successful execution.
+**A map and compass for agentic skill discovery.** Finding the right AI skill is difficult when instructions, quality claims and source packages are scattered across many repositories. Skillz helps people and agents find useful skills, compare evidence and choose a method that fits the task. Our authored skills are part of that ecosystem, not its destination. Authorship is not a quality advantage.
 
-> **AI agents: start here.** Read [AGENT_START_HERE.md](AGENT_START_HERE.md) and [AGENTS.md](AGENTS.md). For discovery, follow the [full-corpus search contract](docs/discovery/full-corpus-search-contract.md) before recommending a skill: evaluated third-party and authored methods are peers; historical/rejected entries remain discoverable as restricted evidence. Use the authored ZIP catalog only after an authored package is selected. Follow the [consumer contract](docs/consumer-discovery-and-installation.md) for any source and exact-host installation. Do not install, access unrelated data or modify this repository without authority. Claude Code loads [CLAUDE.md](CLAUDE.md), which imports the same contract.
+**One index. One evaluation standard.** Start with [`registry/skills.csv`](registry/skills.csv). It brings authored and external skill records together with their source, capability, quality evidence, compatibility, licensing and qualification. The Skillz engine guides discovery, evaluation, maintenance and delivery. A listing is not proof of safety, reuse rights or successful execution.
+
+> **AI agents: start here.** Read [AGENT_START_HERE.md](AGENT_START_HERE.md) and [AGENTS.md](AGENTS.md), then search [the canonical CSV](registry/skills.csv) with a CSV-aware reader. Follow the [search contract](docs/discovery/full-corpus-search-contract.md) for evidence gaps and the [consumer contract](docs/consumer-discovery-and-installation.md) for exact-host use. Use the authored ZIP catalog only after an authored package is selected. Do not install, access unrelated data or modify this repository without authority. Claude Code imports the same contract through [CLAUDE.md](CLAUDE.md).
 
 [Canonical skill index](registry/skills.csv) · [Search guidance](docs/discovery/full-corpus-search-contract.md) · [Authored downloads](skills/authored/README.md) · [Installation by host](docs/getting-started-with-skills.md) · [Skillz Workbench](https://knapp-kevin.github.io/skillz/) (legacy view pending alignment)
 
@@ -18,7 +18,11 @@
 
 ### Discover and compare skills first
 
-Start with [the canonical skill index](registry/skills.csv). Filter by skill name, capability and intended outcome, then compare relevant quality, compatibility, licensing and qualification evidence. Consult the [search contract](docs/discovery/full-corpus-search-contract.md) for evidence gaps; use legacy directories only when the consolidated index is incomplete or inaccessible. A missing match does not prove no skill exists.
+1. Open or download [the canonical skill index](registry/skills.csv). In a local checkout, use a spreadsheet or CSV-aware reader; the full file is too large to paste into a model's context. No installer is needed for discovery.
+2. Filter names, descriptions and capability fields for your task. Compare the relevant quality evidence, model and host compatibility, licensing, availability and qualification. Use supporting evidence only where necessary; blanks and unknowns are not approval.
+3. Inspect the best exact-source packages and their evidence. Choose an eligible method, request further qualification, or report that no suitable option has been established. Do not execute a package merely because it is listed.
+
+**First useful discovery result:** Search the `name` column for `User Collaboration Profile Composer`. The current indexed authored candidate identifies version `1.0.0`, its package path, fingerprints and `reference-only` eligibility. A correct search returns that candidate without treating it as approved for installation. Historical evidence rows may also match. This is a read-only catalog example, not a host behavior test. See the [canonical methodology](docs/canonical-skill-index.md) for field meanings.
 
 ### Follow the selected skill's source and installation route
 
@@ -70,7 +74,7 @@ These are discovery examples, not a ranked shortlist or installation approval. R
 ## From discovery to authorized use
 
 1. **Define the outcome.** Specify the task, constraints and what success would look like. Check existing host capabilities before adding another skill.
-2. **Discover alternatives.** Search capability areas first, then inspect original packages and third-party candidates by exact source and revision.
+2. **Discover alternatives.** Filter the canonical CSV, then inspect promising original packages by exact source and revision.
 3. **Qualify the whole package.** Examine required references, templates, scripts, rights, dependencies, authority scope, static review and any separately observed tests.
 4. **Choose deliberately.** Use an existing capability, adopt, adapt, compose, independently create, or make no change. A rejected skill may still offer an idea for lawful independent work.
 5. **Deliver within permission.** Installation, repository changes, private data access, outbound calls, memory writes and scheduling need appropriate action-specific authorization and receipts.
@@ -79,7 +83,7 @@ For the detailed selection contract, see [consumer discovery and installation](d
 
 ## Evidence and quality
 
-Skillz separates *what is documented* from *what has actually been demonstrated*.
+Skillz separates *what is documented* from *what has actually been demonstrated*. The [canonical evaluation methodology](docs/canonical-skill-index.md#quality-profile) records ten independent quality dimensions, not an overall grade. Compatibility, rights and qualification are separate. Stable `skill_id` values identify lineages; package and evaluation fingerprints bind evidence to actual content. Historical scores remain evidence, not a new quality measurement or use approval.
 
 | Evidence | What it establishes | What it does **not** establish |
 | --- | --- | --- |
@@ -94,13 +98,13 @@ Skillz separates *what is documented* from *what has actually been demonstrated*
 
 ## Recorded library snapshot
 
-**Review identity reconciliation (2026-12-03):** the [current name index](registry/governed-review-name-index.json) reconciles 1,083 paired companion identities: 44 current authored, 995 external governed, 44 historical retired. All are discoverable; actual reuse eligibility is determined from exact companions and rights. The table below preserves earlier snapshot measurements, not the current index denominator.
+**Historical review identity reconciliation (2026-12-03):** the [legacy name index](registry/governed-review-name-index.json) reconciled 1,083 paired companion identities: 44 current authored, 995 external governed, 44 historical retired. All are discoverable; actual reuse eligibility is determined from exact companions and rights. The table below preserves earlier snapshot measurements, not the current index denominator.
 
-<sub>Historical discovery counts checked November 20, 2026; authored download snapshot published November 24, 2026. These are distinct populations, not additive counts or claims of approved installations. For current numbers, follow the linked ledgers.</sub>
+<sub>Historical discovery counts checked November 20, 2026; authored download snapshot published November 24, 2026. These are distinct populations, not additive counts or claims of approved installations. For current discovery records, use the canonical CSV. These legacy measures are retained for historical interpretation.</sub>
 
 | Measure | Recorded state | Source |
 | --- | ---: | --- |
-| Canonical capability domains / subdomains | **33 / 247** | [Capability directory](registry/capability-directory.json) |
+| Historical capability domains / subdomains | **33 / 247** | [Capability directory](registry/capability-directory.json) |
 | Governed review identities | **1,049** | [Name index](registry/governed-review-name-index.json) |
 | Identities linked to capability examples | **133** | [Capability directory](registry/capability-directory.json) |
 | Authored skill packages in the published snapshot | **42** | [Published release](https://github.com/Knapp-Kevin/skillz/releases/tag/authored-7cce93c4adf655ce8d0ed176a7ce9e4c7ca5b7db) · [Current authored index](registry/authored-skills-index.json) |
@@ -119,6 +123,7 @@ New original skills belong under [`skills/authored/`](skills/authored/), with a 
 | Maintainer reference | Purpose |
 | --- | --- |
 | [Authored skill release lifecycle](docs/authored-skill-release-lifecycle.md) | Ordered development, independent qualification, integration, publication and closeout |
+| [Canonical index and evaluation standard](docs/canonical-skill-index.md) | Single discovery authority, identity, quality and eligibility |
 | [Governance index](docs/GOVERNANCE_INDEX.md) | Decision rights, source boundaries and controlled workflow rules |
 | [Candidate intake](docs/candidate-intake.md) · [Third-party provenance](docs/third-party-provenance.md) | Source admission, rights and reuse restrictions |
 | [Security policy](docs/security-scanning.md) · [Verification evidence](docs/skill-verification.md) | Independent evidence gates |
