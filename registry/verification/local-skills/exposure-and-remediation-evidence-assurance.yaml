@@ -1,0 +1,24 @@
+schema_version: 1
+skill_name: exposure-and-remediation-evidence-assurance
+skill_version: "1.0.0"
+source_id: local-skills
+copyright_holder: Kevin Knapp
+local_path: skills/authored/exposure-and-remediation-evidence-assurance/SKILL.md
+content_blob_sha: 073332bfd70f9809a8fa9056619cfa41ab962d38
+complete_package_tree_sha: 8c66d63e342b913ec05c7a60dc2b8a3bfa050d6b
+license_spdx: MIT
+license_evidence_path: skills/authored/exposure-and-remediation-evidence-assurance/LICENSE
+fingerprint_algorithm: git-blob-sha1
+characterized_at: "2026-12-04"
+verification_status: needs-re-review
+verification_basis: final-version-delta-review-pending
+validation_status: not-run
+rubric: docs/skill-verification.md
+rubric_score: "NOT_ASSESSED_UPDATED_SOURCE"
+tags:
+  use_case: [business-operations, verification]
+  lifecycle: [discovery, verification]
+  characteristic: [evidence-first, traceable, safety-bounded]
+  authority: [read-only]
+  portability: [high]
+notes: "v1.0.0 G5 candidate; prior independent ACCEPT_SCOPE at 75c94c27859a25d7a10d973147b261d2e38e595e (#1075 comment 7428679619) retained as historical. Only version metadata, preference schema and fictional example changed. N1-N5 deferred, not resolved. Final independent delta, integration, and owner release authority pending; native behavior NOT_RUN."

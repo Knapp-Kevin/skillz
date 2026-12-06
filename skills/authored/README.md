@@ -128,6 +128,13 @@ packages or historical repo-bound procedures that we do not own.
 | [Sandler-aligned Conversation Strategist](sandler-conversation-strategist/SKILL.md) | Prepare and improve evidence-grounded sales conversations | [ZIP](https://github.com/Knapp-Kevin/skillz/releases/latest/download/sandler-conversation-strategist.zip) |
 | [MEDDPICC Opportunity Assurance](meddpicc-opportunity-assurance/SKILL.md) | Assess complex B2B opportunity evidence and qualification gaps | [ZIP](https://github.com/Knapp-Kevin/skillz/releases/latest/download/meddpicc-opportunity-assurance.zip) |
 
+## Cybersecurity & Resilience
+
+| Skill | What it helps you accomplish | Download |
+| --- | --- | --- |
+| [Data Protection Architecture Assessment](data-protection-architecture-assessment/SKILL.md) | Assess existing protection evidence against approved criterion-object requirements | [ZIP](https://github.com/Knapp-Kevin/skillz/releases/latest/download/data-protection-architecture-assessment.zip) |
+| [Exposure and Remediation Evidence Assurance](exposure-and-remediation-evidence-assurance/SKILL.md) | Adjudicate supplied technical findings and remediation retest evidence | [ZIP](https://github.com/Knapp-Kevin/skillz/releases/latest/download/exposure-and-remediation-evidence-assurance.zip) |
+
 ## Use responsibly
 
 - **Read first.** Inspect the complete package, scope, dependencies, source/license and your host's actual tool permissions. Reading a package never authorizes private-data access, installation, sending messages, spending money, repository writes or scheduling.
