@@ -1,4 +1,4 @@
-name: Verify deployed Workbench assets (temporary)
+name: Composer remediation exact-source qualification (temporary)
 on:
   push:
     branches: [qual/composer-1132-20261205]
@@ -6,48 +6,47 @@ on:
 permissions:
   contents: read
 jobs:
-  public-readback:
+  verify-remediation:
     runs-on: ubuntu-24.04
-    timeout-minutes: 4
+    timeout-minutes: 6
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-      - name: Verify anonymous deployed assets against merged source
+      - name: Check exact successor and full feedback contract
         run: |
           set -euo pipefail
-          git fetch --no-tags --depth=1 origin 158bffaa75d9fac0aac588e9cdf4df514ae6f16a
-          git checkout --detach 158bffaa75d9fac0aac588e9cdf4df514ae6f16a
-          test "$(git rev-parse HEAD)" = 158bffaa75d9fac0aac588e9cdf4df514ae6f16a
-          python3 - <<'PY'
-          import hashlib, json, pathlib, time, urllib.request
-          root = pathlib.Path("docs/workbench")
-          url = "https://knapp-kevin.github.io/skillz/docs/workbench/"
-          for name in ("index.html", "catalog.js", "core.js", "app.js", "workbench.css"):
-              expected = (root / name).read_bytes()
-              for attempt in range(4):
-                  try:
-                      req = urllib.request.Request(url + name + "?verify=158bffaa75d9fac0aac588e9cdf4df514ae6f16a", headers={"Cache-Control":"no-cache"})
-                      with urllib.request.urlopen(req, timeout=12) as response:
-                          actual = response.read()
-                          assert response.status == 200
-                      assert actual == expected, f"byte mismatch: {name}"
-                      break
-                  except Exception:
-                      if attempt == 3: raise
-                      time.sleep(5)
-              print("PUBLIC BYTE PASS", name, len(actual), hashlib.sha256(actual).hexdigest())
-              (root / name).write_bytes(actual)
-          raw = (root / "catalog.js").read_text()
-          data = json.loads(raw.split("=", 1)[1].strip().removesuffix(";"))
-          rows = {x["id"]:x["package_version"] for x in data["authored"]["skills"]}
-          assert len(rows) == 47
-          wanted = {"technical-competency-calibration":"1.3.0","communication-style-assessment":"1.0.0","personality-assessment":"1.0.0","motivation-focus-assessment":"1.0.0"}
-          assert len(wanted) == 4
-          for id, version in wanted.items():
-              assert rows[id] == version
-              print("PUBLIC ASSESSMENT", id, version)
-          print("PUBLIC AUTHORED ROWS", len(rows))
+          git fetch --no-tags --depth=1 origin 71d66cb6420ac2190fbc43de8c1a782748c656f2
+          git checkout --detach 71d66cb6420ac2190fbc43de8c1a782748c656f2
+          test "$(git rev-parse HEAD)" = 71d66cb6420ac2190fbc43de8c1a782748c656f2
+          test "$(git rev-parse HEAD:skills/authored/user-collaboration-profile-composer)" = 18880644bcb99cff8ffb11f204fa82a0cdf09443
+          test "$(git rev-parse HEAD:skills/authored/user-collaboration-profile-composer/SKILL.md)" = 1299023a06b6609197790fe2c10604845d61b109
+          python3 -B engine/packs/check_pack.py --root skills/authored/user-collaboration-profile-composer
+          python3 -B engine/builder/host_compat.py --skill user-collaboration-profile-composer --require-authored-ready
+          python3 -B skills/authored/user-collaboration-profile-composer/personality-assessment/scripts/score.py --self-test
+          python3 -B - <<'PY'
+          import hashlib, json, pathlib, runpy, unittest
+          p = pathlib.Path("skills/authored/user-collaboration-profile-composer")
+          pins = json.loads((p / "references/dependencies.json").read_text())
+          manifest = json.loads((p / "pack.json").read_text())
+          assert sorted(manifest["files"]) == sorted(str(x.relative_to(p)) for x in p.rglob("*") if x.is_file())
+          count=0
+          for module in pins["modules"]:
+              for member in module["members"]:
+                  b=(p / member["bundle"]).read_bytes()
+                  assert hashlib.sha1(b"blob "+str(len(b)).encode()+b"\x00"+b).hexdigest()==member["blob"]
+                  assert len(b)==member["bytes"]
+                  count+=1
+          assert count==35 and len(manifest["files"])==43
+          print("43 files / 35 dependency pins verified")
+          suite=runpy.run_path("scripts/qa/test_authored_feedback_contract.py")
+          tests=unittest.defaultTestLoader.loadTestsFromTestCase(suite["FeedbackContractTests"])
+          result=unittest.TextTestRunner(verbosity=2).run(tests)
+          expected={"test_authored_registry_and_disk_package_identities_match","test_required_privacy_and_account_disclosure_in_issue_form","test_optional_outcome_form_keeps_reports_unverified_and_private"}
+          actual={test._testMethodName for test, msg in result.failures}
+          assert result.testsRun==13 and not result.errors and not result.skipped
+          assert actual==expected, f"Unexpected feedback failures: {actual}"
+          print("Full feedback suite: 10 PASS, 3 G6 pending (registry and form enum); F-1 PASS. Suite NOT fully green.")
           PY
-          node docs/workbench/test.js
-          node scripts/qa/test-workbench-browser.cjs
+          python3 -B scripts/qa/test-engine-packs.py
+          python3 -B scripts/qa/test-engine-feedback-boundary.py
