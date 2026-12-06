@@ -72,6 +72,16 @@ separates canonical corrections from private, opt-in consumer preferences.
 It reuses Bootstrap, Forge, Eval and the refinement handoff, **not** a
 second engine, automatic updater, hosted runtime or new release cadence.
 
+## Canonical index freshness (maintainer-only)
+
+The [canonical skill index](../registry/skills.csv) is the discovery authority. From a trusted repository checkout, an authorized maintainer can run:
+
+```sh
+python3 -B engine/index_freshness.py --root .
+```
+
+The read-only JSON report binds the exact checked-out commit (not uncommitted files), CSV SHA-256, and current authored package identities. It detects new, removed, changed and metadata-drifted authored records (including capability routes and review-evidence references), stale authored source-index pins, and mismatched or unbound evaluation fingerprints. Matching Git trees avoid recalculating unchanged content hashes. The command never writes a CSV, installs or executes a skill, or grants approval. Add `--check` for exit 3 when reconciliation is required; exit 2 indicates invalid/unavailable input. Unassessed quality alone is not content drift. Changes within an unchanged companion path and external source freshness remain not assessed; a local audit cannot establish current upstream bytes. This report is an incremental maintenance input, not a second catalog, scheduled process, or automatic update service.
+
 ## Repository-maintenance procedures
 
 Other procedures support occasional curation or maintenance, such as:
