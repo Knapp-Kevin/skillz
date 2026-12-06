@@ -318,7 +318,12 @@ class FreshnessTests(unittest.TestCase):
         self.commit()
         raw, rows, summary = self.candidate()
         self.assertTrue(raw.startswith(before + b"\n"))
-        self.assertEqual(rows[0], external)
+        # DictWriter supplies empty cells for fields absent from the fixture.
+        # Compare the full decoded original record, not the sparse input dict.
+        import io
+        original = list(csv.DictReader(io.StringIO(before.decode("utf-8"), newline=""), strict=True))
+        self.assertEqual(len(original), 1)
+        self.assertEqual(rows[0], original[0])
         self.assertEqual(len(rows), 2)
         self.assertEqual(summary["added"], 1)
         self.accept_candidate()
