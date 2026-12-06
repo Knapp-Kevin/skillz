@@ -55,6 +55,9 @@ jobs:
           set -euo pipefail
           python3 -B scripts/qa/test-readme-onboarding.py
           python3 -B scripts/qa/test-engine-contracts.py
+          python3 -B engine/test_index_freshness.py
+          python3 -B engine/index_freshness.py --root . > /tmp/skill-index-freshness.json
+          python3 -c 'import json; x=json.load(open("/tmp/skill-index-freshness.json")); print({k:v for k,v in x.items() if k!="records"})'
           python3 -B scripts/qa/test-engine-refinement-cases.py
           python3 -B scripts/qa/test-engine-packs.py
           python3 -B engine/packs/check_pack.py --root skills/authored/accounting-finance
