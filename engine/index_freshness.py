@@ -313,9 +313,32 @@ def reconcile(root, commit):
         if row["index_row_id"] in ids:
             raise ValueError("reconciliation row identity collision")
         ids.add(row["index_row_id"])
+        # A valid input may end with an unterminated record. Add a separator
+        # only when appending, never modify byte-identical no-change output.
+        if not output[-1].endswith(("\n", "\r")):
+            output.append("\n")
         output.append(serialize_row(fields, row))
         added += 1
     candidate = "".join(output).encode("utf-8")
+    # Validate the complete output before the CLI can write any candidate.
+    check = csv.DictReader(io.StringIO(candidate.decode("utf-8"), newline=""), strict=True)
+    if check.fieldnames != fields:
+        raise ValueError("candidate CSV header mismatch")
+    observed_ids, current_authored = set(), set()
+    for row in check:
+        if None in row or any(v is None for v in row.values()):
+            raise ValueError("candidate CSV width mismatch")
+        rid = row["index_row_id"]
+        if rid in observed_ids:
+            raise ValueError("duplicate candidate row identity")
+        observed_ids.add(rid)
+        if row["origin"] == "authored" and row["record_role"] == "candidate":
+            ident = row["record_id"]
+            if ident in current_authored:
+                raise ValueError("duplicate current authored candidate")
+            current_authored.add(ident)
+    if observed_ids != ids or current_authored != set(skills):
+        raise ValueError("candidate CSV identity coverage mismatch")
     return candidate, {"changed": len(changes), "archived": archived, "added": added,
                        "source_commit": commit, "input_sha256": report["csv_sha256"],
                        "candidate_sha256": hashlib.sha256(candidate).hexdigest()}

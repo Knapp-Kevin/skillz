@@ -307,5 +307,44 @@ class FreshnessTests(unittest.TestCase):
             self.candidate()
 
 
+    def test_reconcile_append_after_unterminated_external_row(self):
+        external = dict(self.row, origin="external", record_id="foreign",
+                        index_row_id=hashlib.sha256(b"foreign").hexdigest(),
+                        name='Foreign, "quoted"\nmultiline')
+        self.save([self.skill], [external])
+        path = self.root / "registry/skills.csv"
+        before = path.read_bytes().rstrip(b"\r\n")
+        path.write_bytes(before)
+        self.commit()
+        raw, rows, summary = self.candidate()
+        self.assertTrue(raw.startswith(before + b"\n"))
+        self.assertEqual(rows[0], external)
+        self.assertEqual(len(rows), 2)
+        self.assertEqual(summary["added"], 1)
+        self.accept_candidate()
+        self.assertEqual(self.report()["reconciliation_required"], 0)
+
+    def test_reconcile_unterminated_noop_preserves_bytes(self):
+        path = self.root / "registry/skills.csv"
+        before = path.read_bytes().rstrip(b"\r\n")
+        path.write_bytes(before)
+        self.commit()
+        raw, rows, summary = self.candidate()
+        self.assertEqual(raw, before)
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(summary["changed"], 0)
+
+    def test_reconcile_append_after_unterminated_header(self):
+        self.save([self.skill], [])
+        path = self.root / "registry/skills.csv"
+        before = path.read_bytes().rstrip(b"\r\n")
+        path.write_bytes(before)
+        self.commit()
+        raw, rows, summary = self.candidate()
+        self.assertTrue(raw.startswith(before + b"\n"))
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(summary["added"], 1)
+
+
 if __name__ == "__main__":
     unittest.main()
