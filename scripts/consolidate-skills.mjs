@@ -18,7 +18,7 @@ async function build(read, sourceCommit) {
   const identity=(repo,path,pin)=>JSON.stringify([normalize(repo).toLowerCase(),path,pin||""]);
   const leaf=p=>p.split("/").slice(-2,-1)[0]||p;
   const validHash=h=>/^[0-9a-f]{40}$/.test(h||"");
-  const validScore=v=>/^\d+$/.test(String(Array.isArray(v)?JSON.stringify(v):v??""))&&Number(v)>=0&&Number(v)<=20;
+  const validScore=v=>/^\d+$/.test(String(v??""))&&Number(v)>=0&&Number(v)<=20;
   const lineage=(repo,path)=>JSON.stringify([normalize(repo).toLowerCase(),path]);
   let historicalFirstParty=0;
   const put=x=>{
@@ -244,6 +244,14 @@ async function build(read, sourceCommit) {
     x.revision_id=JSON.stringify([x.skill_id,x.revision||"",x.blob||"",x.tree||""]);
     x.record_role=x.status==="historical"||x.origin==="first-party-historical"||key.startsWith('["review-conflict"')||key.startsWith('["supplemental-conflict"')||key.startsWith('["standalone-conflict"')?"evidence-only":"candidate";
     x.classification_basis=x.category_basis||"unknown";
+    // Preserve observed classifications, including explicitly heuristic labels.
+    const routes=String(x.category||"").split(";").map(v=>v.trim()).filter(Boolean);
+    const domains=[...new Set(routes.map(v=>v.split("/")[0]))];
+    const subdomains=[...new Set(routes.filter(v=>v.includes("/")).map(v=>v.split("/").slice(1).join("/")))];
+    if(["heuristic","authored-declared","recorded-candidate-review"].includes(x.category_basis)){
+      x.capability_domain=domains;
+      x.capability_subdomain=subdomains;
+    }
     for(const f of qualityDimensions)x[f]="";
     for(const f of qualificationFields)x[f]="unknown";
     // License labels are historical declarations, not permission or access receipts.
