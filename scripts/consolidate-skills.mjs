@@ -32,6 +32,7 @@ function authoredDescription(body) {
   throw Error("Unsupported or empty authored description");
 }
 function negativeEligibility(x) {
+  if(x.exact_negative_review==="retired")return "retired";
   if(x.record_role==="evidence-only")return "historical-only";
   const decisions=[x.decision,x.exact_negative_review,x.authored_publication_status,...(x.supplemental_receipts||[]).map(r=>r.decision)].map(v=>String(v||"").toUpperCase().replace(/[-_]/g," "));
   if(decisions.some(v=>/\bREJECT(?:ED)?\b/.test(v)))return "rejected";
@@ -228,7 +229,7 @@ async function build(read, sourceCommit) {
     if(!x.category){x.category=[...new Set([...(g.capability_mapping.evidence_linked_paths||[]),...(g.review.tags?.use_case||[])])].join(";");x.category_basis=x.category?"recorded-review":"";}
     if(!separate&&exactReview){
       x.evidence_linked_routes=[...new Set(g.capability_mapping.evidence_linked_paths||[])];
-      if(g.review.semantic_status==="rejected")x.exact_negative_review="rejected";
+      if(["rejected","retired"].includes(g.review.semantic_status))x.exact_negative_review=g.review.semantic_status;
     }
     x.license ||= g.rights.recorded_license||"";
     x.review_snapshot="registry/exports/skill-mason-v1/governed.ndjson#record="+g.record_id;
@@ -279,7 +280,7 @@ async function build(read, sourceCommit) {
     x.index_row_id=stableId(key);
     x.skill_id=stableId(x.origin==="authored"?JSON.stringify(["authored",x.record_id]):x.lineage_id||key);
     x.revision_id=stableId(JSON.stringify([x.skill_id,x.revision||"",x.blob||"",x.tree||""]));
-    x.record_role=x.status==="historical"||x.origin==="first-party-historical"||key.startsWith('["review-conflict"')||key.startsWith('["supplemental-conflict"')||key.startsWith('["standalone-conflict"')?"evidence-only":"candidate";
+    x.record_role=x.exact_negative_review==="retired"||x.status==="historical"||x.origin==="first-party-historical"||key.startsWith('["review-conflict"')||key.startsWith('["supplemental-conflict"')||key.startsWith('["standalone-conflict"')?"evidence-only":"candidate";
     x.classification_basis=x.category_basis||"unknown";
     // Preserve observed classifications, including explicitly heuristic labels.
     const routes=x.evidence_linked_routes?.length?x.evidence_linked_routes:String(x.category||"").split(";").map(v=>v.trim()).filter(Boolean);

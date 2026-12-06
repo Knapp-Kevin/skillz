@@ -35,7 +35,7 @@ Record raw measures, sample size, task suite, exact package, model/version, host
 
 Security, authority, privacy, rights, dependencies, host compatibility and source integrity are independent gates. Originality is separate. Gates are pass/fail/unknown or justified not-applicable; rights may be cleared/restricted/unknown. No averaging. Evidence maturity distinguishes unassessed, static, executed, comparative and operational evidence.
 
-Unchanged-use approval requires exact package identity, applicable gates satisfied, task acceptance and sufficient observed reliability and value in the stated environment. Conditional use names constraints; reference-only means non-executable study; rejected excludes unchanged use; unassessed is not approval. No universal numerical threshold. Reuse rights and user authorization remain action-specific. Changed source or environment invalidates unsupported inherited claims. Passive publication is not permission to execute.
+Unchanged-use approval requires exact package identity, applicable gates satisfied, task acceptance and sufficient observed reliability and value in the stated environment. Conditional use names constraints; reference-only means non-executable study; rejected excludes unchanged use; retired exact revisions are evidence-only and explicitly excluded; unassessed is not approval. No universal numerical threshold. Reuse rights and user authorization remain action-specific. Changed source or environment invalidates unsupported inherited claims. Passive publication is not permission to execute.
 
 ## Licensing and availability
 

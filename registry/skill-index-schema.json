@@ -63,7 +63,7 @@
     "usage_eligibility",
     "qualification_scope"
   ],
-  "legacy_policy": "Preserve legacy scores and dispositions as evidence, not quality or eligibility. Unknown is never pass. Evidence-only rows not selectable.",
+  "legacy_policy": "Preserve legacy scores as evidence, not forward quality. Exact negative dispositions carry forward as exclusions only; historical positive reviews never grant approval. Retired exact rows and historical evidence-only rows are not selectable. Unknown is never pass.",
   "availability": [
     "source_access",
     "acquisition_terms",
@@ -113,5 +113,14 @@
     "revision_id": "SHA-256 of JSON [skill_id, source revision, entrypoint blob, package tree]",
     "index_row_id": "SHA-256 of original identity or evidence-only isolation key",
     "note": "Source repository, path, revision and fingerprints remain explicit; redundant legacy lineage serialization is not exported."
-  }
+  },
+  "usage_eligibility_states": [
+    "approved",
+    "conditional",
+    "reference-only",
+    "rejected",
+    "retired",
+    "unassessed",
+    "historical-only"
+  ]
 }
