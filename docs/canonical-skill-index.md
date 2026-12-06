@@ -12,6 +12,12 @@ The canonical discovery file is [`registry/skills.csv`](../registry/skills.csv),
 
 Classification is independent of quality: capability domain/subdomain, industry, function, task type, intended outcome and lifecycle. Preserve original category labels and basis until classification is justified.
 
+## Stable identity and content fingerprints
+
+The `skill_id` identifies a skill across edits. The `revision_id` identifies its pinned revision. Neither is a substitute for a content digest. `blob` and `tree` retain the original Git SHA-1 entrypoint and package fingerprints. `package_sha256` is the independent strong content fingerprint, calculated over exact package-owned Git blob bytes, relative paths and file modes; it excludes unrelated repository commits. All current authored packages must have this digest. For external packages where only pinned Git fingerprints are available, retain those fingerprints and leave the SHA-256 blank until the package bytes are verified.
+
+`evaluated_package_sha256` binds forward quality evidence to the specific package digest assessed. A change to any owned file, path or mode invalidates a mismatched evaluation. Preserve older receipts with their original fingerprint and scope; never silently transfer an evaluation to changed content. Empty evaluation fingerprints and quality fields mean unassessed, not failed or approved. A source pin changing without package changes does not by itself establish content drift; environment or rights changes can still require requalification.
+
 ## Quality profile
 
 No aggregate grade or fixed weighted ranking. Each dimension has an outcome-based measurement, method, evidence and limits. Use normalized 0–100 values only when a defined test or calibrated measure supports them; otherwise leave blank.

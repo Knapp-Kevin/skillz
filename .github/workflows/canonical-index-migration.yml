@@ -28,14 +28,15 @@ jobs:
           node scripts/consolidate-skills.mjs "$GITHUB_SHA" "$RUNNER_TEMP/skills.csv" > "$RUNNER_TEMP/skill-index-counts.json"
           mv "$RUNNER_TEMP/skills.csv" registry/skills.csv
           python3 - <<'PY'
-          import csv, json, os, pathlib, re
+          import csv, json, os, pathlib, re, hashlib, subprocess
           csv.field_size_limit(16 * 1024 * 1024)
           p = pathlib.Path("registry/skills.csv")
           schema = json.loads(pathlib.Path("registry/skill-index-schema.json").read_text())
           counts = json.loads(pathlib.Path(os.environ["RUNNER_TEMP"], "skill-index-counts.json").read_text())
           assert 0 < p.stat().st_size < 95 * 1024 * 1024, "CSV exceeds bounded Git delivery size"
-          required = set(schema["identity"] + schema["quality_dimensions"] + schema["classification"] + schema["compatibility"] + schema["availability"] + schema["qualification"])
+          required = set(schema["identity"] + schema["quality_dimensions"] + schema["classification"] + schema["compatibility"] + schema["availability"] + schema["qualification"] + schema["fingerprints"]["columns"])
           seen = set()
+          digests = 0
           total = baseline = first = authored = 0
           composer = []
           retired = set()
@@ -55,8 +56,22 @@ jobs:
                       baseline += 1
                       first += row["kind"] == "first-class-candidate"
                   authored += row["origin"] == "authored"
+                  assert not row["evaluated_package_sha256"], "invented evaluation fingerprint"
                   if row["origin"] == "authored":
                       assert row["description"].strip(), row["record_id"]
+                      assert re.fullmatch(r"[0-9a-f]{64}", row["package_sha256"])
+                      entries = subprocess.check_output(["git", "ls-tree", "-r", "-z", row["tree"]]).decode("utf-8").split("\0")
+                      manifest = []
+                      for entry in filter(None, entries):
+                          info, path = entry.split("\t", 1)
+                          mode, kind, blob = info.split()
+                          assert kind == "blob"
+                          raw = subprocess.check_output(["git", "cat-file", "blob", blob])
+                          manifest.append([mode, path, hashlib.sha256(raw).hexdigest()])
+                      payload = "skillz-package-manifest-v1\n" + json.dumps(manifest, ensure_ascii=False, separators=(",", ":"))
+                      assert hashlib.sha256(payload.encode()).hexdigest() == row["package_sha256"], row["record_id"]
+                      assert hashlib.sha256((payload + "changed").encode()).hexdigest() != row["package_sha256"]
+                      digests += 1
                       if row["record_id"] == "user-collaboration-profile-composer": composer.append(row)
                   if row["record_role"] == "candidate" and row["record_id"] in {"mattpocock-skills/implement", "addyosmani-agent-skills/browser-testing-with-devtools", "anthropic-knowledge-work-plugins/review-contract", "accounting-finance"}: examples[row["record_id"]] = row
                   assert all(row[d] == "" for d in schema["quality_dimensions"]), "invented migrated quality"
@@ -79,6 +94,8 @@ jobs:
           expected_retired = {g["record_id"] for g in map(json.loads, pathlib.Path("registry/exports/skill-mason-v1/governed.ndjson").read_text().splitlines()) if g["source_class"] == "third-party" and g["review"]["semantic_status"] == "retired"}
           assert retired == expected_retired, (retired, expected_retired)
           print(f"All {len(retired)} exact retired dispositions excluded from selection")
+          assert digests == authored
+          print(f"All {digests} authored SHA-256 package manifests independently recomputed")
           assert len(composer) == 1
           c = composer[0]
           assert (c["version"], c["blob"], c["tree"], c["path"], c["usage_eligibility"]) == ("1.0.0", "9ec3bccc64b19f4da7a8fab681615fb1c5345cfc", "882908b7a8aef82fccf543d6f32516362d79ad3e", "skills/authored/user-collaboration-profile-composer/SKILL.md", "reference-only")

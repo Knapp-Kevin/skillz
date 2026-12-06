@@ -122,5 +122,21 @@
     "retired",
     "unassessed",
     "historical-only"
-  ]
+  ],
+  "fingerprints": {
+    "columns": [
+      "blob",
+      "tree",
+      "package_sha256",
+      "evaluated_package_sha256",
+      "fingerprint",
+      "fingerprint_algorithm"
+    ],
+    "blob": "Git entrypoint blob SHA-1 at recorded source pin; does not cover support files.",
+    "tree": "Git complete package tree SHA-1 at recorded source pin; independent of unrelated repository commits. Blank if not established.",
+    "package_sha256": "SHA-256 of UTF-8 prefix skillz-package-manifest-v1 plus newline and compact JSON array of [Git file mode, package-relative path, SHA-256 of exact Git blob bytes] in recursive git ls-tree order. Symlinks hash link text, not targets. Computed for authored packages; external blank until bytes are available and verified. Do not hash an old SHA-1 and call it a content SHA-256.",
+    "evaluated_package_sha256": "Exact package_sha256 bound by new quality evaluation receipts; blank until matching full-package evidence exists. A mismatch invalidates current evaluation claims. Legacy evidence retains its original scope.",
+    "fingerprint": "Original recorded historical review fingerprint, not inferred current content.",
+    "fingerprint_algorithm": "Algorithm of original recorded review fingerprint. Distinguish entrypoint and package review scopes."
+  }
 }

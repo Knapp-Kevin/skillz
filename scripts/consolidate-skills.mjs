@@ -40,6 +40,26 @@ function negativeEligibility(x) {
   return "unassessed";
 }
 
+// Content digest independent of repository commit, version label and package location.
+// Hash canonical Git object bytes, including file paths and executable/symlink modes.
+// Never download, execute or follow symlinks in an authored package.
+function authoredPackageSha256(a, sourceCommit) {
+  const root=a.package_path;
+  if(typeof root!=="string"||!root.startsWith("skills/authored/")||root.includes("..")||a.entrypoint!==root+"/SKILL.md")throw Error("Invalid authored package path: "+a.id);
+  const tree=execFileSync("git",["rev-parse",sourceCommit+":"+root],{encoding:"utf8"}).trim();
+  const blob=execFileSync("git",["rev-parse",sourceCommit+":"+a.entrypoint],{encoding:"utf8"}).trim();
+  if(tree!==a.package_tree_sha||blob!==a.skill_blob_sha)throw Error("Authored fingerprint drift: "+a.id);
+  const listing=execFileSync("git",["ls-tree","-r","-z",tree],{encoding:"utf8",maxBuffer:32*1024*1024});
+  const manifest=listing.split("\0").filter(Boolean).map(line=>{
+    const m=line.match(/^(100644|100755|120000) blob ([0-9a-f]{40})\t(.+)$/s);
+    if(!m)throw Error("Unsupported authored tree entry: "+a.id);
+    const data=execFileSync("git",["cat-file","blob",m[2]],{maxBuffer:32*1024*1024});
+    return [m[1],m[3],createHash("sha256").update(data).digest("hex")];
+  });
+  if(!manifest.length)throw Error("Empty authored package: "+a.id);
+  return stableId("skillz-package-manifest-v1\n"+JSON.stringify(manifest));
+}
+
 async function build(read, sourceCommit) {
   const manifest=JSON.parse(await read("registry/exports/skill-mason-v1/discovery-manifests.json"));
   const v2Manifest=JSON.parse(await read("registry/exports/skill-mason-v2/discovery-manifests.json"));
@@ -261,7 +281,8 @@ async function build(read, sourceCommit) {
   for(const a of authored.skills){
     const body=await read(a.entrypoint);
     const description=authoredDescription(body);
-    const x=put({record_id:a.id,repository:"Knapp-Kevin/skillz",path:a.entrypoint,revision:sourceCommit,blob:a.skill_blob_sha,tree:a.package_tree_sha,kind:"authored",origin:"authored",name:a.display_name,description,category:(a.capability_paths||[]).join(";"),category_basis:"authored-declared",status:a.review_status||"pending",inventory:"authored",version:a.package_version,license:a.license_spdx,evidence:a.verification_path,review_scope:"current-authored-index",authored_publication_status:a.publication_status});
+    const package_sha256=authoredPackageSha256(a,sourceCommit);
+    const x=put({record_id:a.id,repository:"Knapp-Kevin/skillz",path:a.entrypoint,revision:sourceCommit,blob:a.skill_blob_sha,tree:a.package_tree_sha,kind:"authored",origin:"authored",name:a.display_name,description,category:(a.capability_paths||[]).join(";"),category_basis:"authored-declared",status:a.review_status||"pending",inventory:"authored",version:a.package_version,license:a.license_spdx,evidence:a.verification_path,review_scope:"current-authored-index",package_sha256,authored_publication_status:a.publication_status});
     if(x.status==="verified"&&/^\d+\/20$/.test(a.review_score)&&validScore(a.review_score.split("/")[0])&&validHash(a.skill_blob_sha)&&validHash(a.package_tree_sha)&&a.verification_path)x.score=a.review_score.split("/")[0];
   }
   const list=[...rows.values()].sort((a,b)=>JSON.stringify([a.repository,a.path,a.revision,a.record_id]).localeCompare(JSON.stringify([b.repository,b.path,b.revision,b.record_id]),"en"));
@@ -303,7 +324,7 @@ async function build(read, sourceCommit) {
     x.legacy_score=x.score??"";
     x.legacy_decision=x.decision??"";
   }
-  const fields=["skill_id","revision_id","index_row_id","record_role","name","description","version","repository","path","revision","origin","kind","blob","tree",...classificationFields,...qualityDimensions,...compatibilityFields,...availabilityFields,...qualificationFields,"quality_evidence","record_id","category","category_basis","fingerprint","fingerprint_algorithm","status","legacy_score","legacy_decision","review_scope","evidence","license","reviewed","historical_score","historical_decision","historical_evidence","review_snapshot","supplemental_receipts","inventory"];
+  const fields=["skill_id","revision_id","index_row_id","record_role","name","description","version","repository","path","revision","origin","kind","blob","tree","package_sha256","evaluated_package_sha256",...classificationFields,...qualityDimensions,...compatibilityFields,...availabilityFields,...qualificationFields,"quality_evidence","record_id","category","category_basis","fingerprint","fingerprint_algorithm","status","legacy_score","legacy_decision","review_scope","evidence","license","reviewed","historical_score","historical_decision","historical_evidence","review_snapshot","supplemental_receipts","inventory"];
   // Spreadsheet formula injection: preserve source values in archival evidence;
   // prefix formula-like text cells before CSV serialization. Scores are nonnegative.
   const escape=v=>{let s=String(Array.isArray(v)?JSON.stringify(v):v??"");if(/^[\s\uFEFF]*[=+\-@]|^[\t\r\n]/.test(s))s="'"+s;return /[",\r\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;};
