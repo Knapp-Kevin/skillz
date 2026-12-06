@@ -30,6 +30,7 @@ body:
         - "communication-style-assessment"
         - "personality-assessment"
         - "motivation-focus-assessment"
+        - "user-collaboration-profile-composer"
         - "connector-capability-risk-review"
         - "context-continuation-contract"
         - "decision-record-steward"

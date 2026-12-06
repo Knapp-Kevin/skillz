@@ -3,7 +3,7 @@ name: user-collaboration-profile-composer
 description: Guide voluntary assessments of communication, technical competency, personality and working support; produce selected reports and unified user-approved agent instructions.
 metadata:
   display-name: User Collaboration Profile Composer
-  version: 0.9.1
+  version: 1.0.0
   author: Skillz Maintainers
   category: Memory & Agent Operations
   license: MIT
