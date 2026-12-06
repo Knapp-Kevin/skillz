@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "authority": "target-canonical-index",
+  "path": "registry/skills.csv",
+  "row_model": "one candidate per exact source revision; distinct evidence-only rows during migration",
+  "identity": [
+    "skill_id",
+    "revision_id",
+    "index_row_id",
+    "record_role"
+  ],
+  "quality_dimensions": [
+    "effectiveness",
+    "completeness",
+    "reliability",
+    "activation_precision",
+    "efficiency",
+    "resilience",
+    "adaptability",
+    "usability",
+    "self_sufficiency",
+    "added_value"
+  ],
+  "quality_scale": {
+    "minimum": 0,
+    "maximum": 100,
+    "missing": "empty",
+    "rule": "Only dimension-specific measured values with exact evidence. No conversion of legacy scores."
+  },
+  "classification": [
+    "capability_domain",
+    "capability_subdomain",
+    "industry",
+    "function",
+    "task_type",
+    "intended_outcome",
+    "lifecycle_stage",
+    "classification_basis"
+  ],
+  "compatibility": [
+    "target_model_family",
+    "target_model_version",
+    "target_agent_host",
+    "required_capabilities",
+    "reasoning_requirements",
+    "operating_system",
+    "dependencies",
+    "model_assumptions",
+    "portability",
+    "tested_environments",
+    "compatibility_evidence"
+  ],
+  "qualification": [
+    "security_gate",
+    "authority_gate",
+    "privacy_gate",
+    "rights_gate",
+    "dependency_gate",
+    "host_gate",
+    "source_integrity_gate",
+    "originality",
+    "evidence_maturity",
+    "usage_eligibility",
+    "qualification_scope"
+  ],
+  "legacy_policy": "Preserve legacy scores and dispositions as evidence, not quality or eligibility. Unknown is never pass. Evidence-only rows not selectable.",
+  "availability": [
+    "source_access",
+    "acquisition_terms",
+    "license_scope",
+    "license_evidence",
+    "rights_use",
+    "rights_adapt",
+    "rights_redistribute",
+    "commercial_use",
+    "license_obligations",
+    "availability_status"
+  ],
+  "availability_policy": {
+    "rights_states": [
+      "permitted",
+      "conditional",
+      "prohibited",
+      "unknown"
+    ],
+    "access_states": [
+      "public",
+      "account-required",
+      "restricted",
+      "unavailable",
+      "unknown"
+    ],
+    "acquisition_states": [
+      "free",
+      "paid",
+      "subscription",
+      "negotiated",
+      "unknown"
+    ],
+    "availability_states": [
+      "available",
+      "conditional",
+      "unavailable",
+      "unknown",
+      "historical-only"
+    ],
+    "rule": "Resolve availability for the requested action, recipient, commercial context and exact package. A recorded license name or public URL alone never clears rights or access. Preserve mixed-license assets and dependency restrictions. Availability is independent of quality, technical compatibility and usage eligibility."
+  }
+}

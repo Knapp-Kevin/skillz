@@ -1,5 +1,7 @@
 # Skill Verification Standard
 
+**2026-12-06 owner direction:** The [canonical skill index architecture](canonical-skill-index.md) is the target design. The old discovery routes remain transitional until full coverage and verified cutover. Historical /20 scores are retained evidence, not the forward quality standard or unchanged-use approval. Preserve source evidence and existing safeguards.
+
 **2026-11-05 owner decision:** The [static content and freshness policy](static-review-and-freshness.md) makes exact-package text review the primary qualification method. External scanner and executed host behavior are supplementary, not blanket requirements to review or publish passive skill files. A review does not grant tool permissions.
 
 Source reputation and skill quality are separate facts.

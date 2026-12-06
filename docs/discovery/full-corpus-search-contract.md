@@ -1,5 +1,7 @@
 # Full-corpus capability discovery contract
 
+**2026-12-06 owner direction:** The [canonical skill index architecture](../canonical-skill-index.md) is the target design. The old discovery routes remain transitional until full coverage and verified cutover. Historical /20 scores are retained evidence, not the forward quality standard or unchanged-use approval. Preserve source evidence and existing safeguards.
+
 **Owner correction: 2026-11-06 (issue #714).** The 1,039-entry governed review-name index is **a review-ledger lookup, not the size of the Skillz corpus and never a stop condition**. Selecting from those names alone is incomplete capability discovery. This rule controls every skill search, candidate gap claim, and decision to CREATE, ADAPT, or recommend a skill.
 
 ## Understand the inventory units (dated observations; do not add them)

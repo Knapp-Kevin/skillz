@@ -2,6 +2,8 @@
 
 # Skillz
 
+**2026-12-06 owner direction:** The [canonical skill index architecture](docs/canonical-skill-index.md) is the target design. The old discovery routes remain transitional until full coverage and verified cutover. Historical /20 scores are retained evidence, not the forward quality standard or unchanged-use approval. Preserve source evidence and existing safeguards.
+
 [![Authored downloads](https://github.com/Knapp-Kevin/skillz/actions/workflows/authored-downloads.yml/badge.svg?branch=main)](https://github.com/Knapp-Kevin/skillz/actions/workflows/authored-downloads.yml)
 [![License](https://img.shields.io/badge/authored-MIT-blue)](https://github.com/Knapp-Kevin/skillz/blob/main/LICENSE)
 [![Downloads](https://img.shields.io/badge/complete%20skill%20ZIPs-releases-blue)](https://github.com/Knapp-Kevin/skillz/releases/latest)
