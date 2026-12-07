@@ -64,7 +64,7 @@ jobs:
                       assert all(z.read(n.removeprefix('skills/authored/')) == git('show',commit+':'+n) for n in names)
               print('Verified anonymous pinned/latest bytes:', name, sha)
           print('Canonical ZIP members: 36/36 exact source bytes; static ready: 10; native NOT_TESTED')
-          site = 'https://knapp-kevin.github.io/skillz/workbench/'
+          site = 'https://knapp-kevin.github.io/skillz/docs/workbench/'
           for name in ('index.html','app.js','core.js','catalog.js','workbench.css'):
               live = get(site+name)
               source = git('show',commit+':docs/workbench/'+name)
