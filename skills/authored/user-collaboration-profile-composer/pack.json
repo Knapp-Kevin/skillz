@@ -8,6 +8,7 @@
   "license": "MIT",
   "files": [
     "LICENSE",
+    "README.md",
     "SKILL.md",
     "communication-style-assessment/LICENSE.txt",
     "communication-style-assessment/SKILL.md",
