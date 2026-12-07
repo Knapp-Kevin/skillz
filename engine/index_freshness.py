@@ -219,6 +219,26 @@ def archived_eligibility(root, commit, row, cache):
     return prior["usage_eligibility"]
 
 
+class CapturedLines:
+    """Capture physical lines consumed by csv without full-buffer copies or seeks."""
+    def __init__(self, text):
+        self.source = io.StringIO(text, newline="")
+        self.pending = []
+
+    def __iter__(self):
+        return self
+
+    def __next__(self):
+        line = next(self.source)
+        self.pending.append(line)
+        return line
+
+    def take(self):
+        text = "".join(self.pending)
+        self.pending.clear()
+        return text
+
+
 def reconcile(root, commit):
     """Build a candidate from pinned input. No source mutations or approval."""
     report = audit(root, commit)
@@ -231,23 +251,22 @@ def reconcile(root, commit):
                      "input_sha256": report["csv_sha256"], "candidate_sha256": report["csv_sha256"]}
     schema = json.loads(git(root, "show", commit + ":registry/skill-index-schema.json"))
     skills = {a["id"]: a for a in json.loads(git(root, "show", commit + ":registry/authored-skills-index.json"))["skills"]}
-    stream = io.StringIO(raw.decode("utf-8"), newline="")
+    stream = CapturedLines(raw.decode("utf-8"))
     reader = csv.DictReader(stream, strict=True)
     fields = reader.fieldnames
-    header_end = stream.tell()
+    header_text = stream.take()
     required = {"revision", "revision_id", "repository", "kind", "description", "review_snapshot",
                 "availability_status", "quality_evidence", "inventory", "review_scope",
                 "legacy_score", "legacy_decision"} | set(schema["qualification"]) | set(schema["availability"])
     if not required.issubset(fields):
         raise ValueError("missing reconciliation columns")
-    output = [raw.decode("utf-8")[:header_end]]
-    pos = header_end
+    output = [header_text]
     ids, previous = set(), {}
     targets = {(v['skill_id'], v['tree'], v['blob']) for v in changes.values() if v['change'] != 'removed'}
     restrictions, snapshot_cache = {}, {}
     archived = 0
     for row in reader:
-        end = stream.tell()
+        record_text = stream.take()
         ids.add(row["index_row_id"])
         key = row["record_id"]
         if row["origin"] == "authored" and exact_content_key(row) in targets:
@@ -267,12 +286,17 @@ def reconcile(root, commit):
             # The exact prior row, including old eligibility and evidence links,
             # remains recoverable from this immutable input commit and row ID.
             row["review_snapshot"] = "git:" + commit + ":registry/skills.csv#index_row_id=" + row["index_row_id"]
-            output.append(serialize_row(fields, row))
+            # DictReader skips blank physical records before a nonempty row.
+            # Retain those separators even when the associated row is archived.
+            leading = re.match(r"(?:\r\n|\r|\n)*", record_text).group()
+            output.append(leading + serialize_row(fields, row))
             archived += 1
         else:
             # Preserve original text/quoting of every unrelated record.
-            output.append(stream.getvalue()[pos:end])
-        pos = end
+            output.append(record_text)
+    trailing = stream.take()
+    if trailing:
+        output.append(trailing)
     added = 0
     discovery_only = {"name", "category", "category_basis", "classification_basis",
                       "capability_domain", "capability_subdomain"}

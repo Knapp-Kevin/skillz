@@ -1454,8 +1454,8 @@
       "license_verified_at": "2026-12-01",
       "provenance_path": "registry/skills/local-skills/accounting-finance.yaml",
       "verification_path": "registry/verification/local-skills/accounting-finance.yaml",
-      "skill_blob_sha": "67c8ef0fd51e3de883efab15a1a2712d64f3a155",
-      "package_tree_sha": "4eaac7099ef9b2a87f657441eca6041974a67b20",
+      "skill_blob_sha": "079d3d39b61e17f0186cbdf0dec382639d04a362",
+      "package_tree_sha": "de4a7d6324e6dba596570746a0d9e99d89f1707b",
       "package_file_count": 36,
       "review_status": "needs-re-review",
       "review_score": "NOT_ASSESSED_UPDATED_SOURCE",
@@ -1463,14 +1463,14 @@
       "host_authority": "external-side-effect",
       "publication_status": "reference-only-not-production-qualified",
       "rights_note": "Independent ACCEPT_SCOPE_ORIGINALITY at frozen 0.9.1: 15 changed files compared across 28,585 upstream files, previously unexamined openaccountants included; no substantive overlap reported. MIT unchanged; stable version/doc delta pending exact review. No legal clearance. https://github.com/Knapp-Kevin/skillz/issues/1050#issuecomment-7365295283",
-      "source_pr": "https://github.com/Knapp-Kevin/skillz/pull/1032",
-      "package_version": "1.0.0",
+      "source_pr": "https://github.com/Knapp-Kevin/skillz/pull/1224",
+      "package_version": "1.0.1",
       "capability_paths": [
         "finance/reporting",
         "finance/budgeting",
         "finance/financial-literacy"
       ],
-      "review_note": "Stable reference contract candidate; independent frozen-tree ACCEPT_SCOPE, no high/medium findings, two advisory notes dispositioned. Exact successor checks and review pending; no native, paired or professional validation or promotion. https://github.com/Knapp-Kevin/skillz/issues/1050#issuecomment-7365295283",
+      "review_note": "Combined #1216/#1218/#1219 correction; prior #1216 qualification retained as historical. Exact successor review and qualification pending. No native, paired or professional validation. Prior source evidence retained in Git history and archived CSV row.",
       "previous_reviewed_skill_blob_sha": "d0a0e7b0d74f485cb232d2726fe22d697f2e6f7b",
       "previous_reviewed_package_tree_sha": "90186e5a61040cc6630a946e3c1257c7784308cf"
     },
