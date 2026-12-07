@@ -1,0 +1,49 @@
+name: Bounded accounting journal candidate qualification
+on:
+  push:
+    branches:
+      - 'fix/1216-journal-duplicate-detection'
+    paths:
+      - '.github/workflows/accounting-journal-candidate-qualification.yml'
+permissions:
+  contents: read
+jobs:
+  qualify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Red-first and full package qualification
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = 'refs/heads/fix/1216-journal-duplicate-detection'
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD:skills/authored/accounting-finance)" = d90315e27ef8124d821024dfb601e2f2f7c91ca9
+          export PACKAGE="$GITHUB_WORKSPACE/skills/authored/accounting-finance"
+          export BASELINE="bf5cbbbaa54a39ef797efec69a36eae712e739ed"
+          python3 -B - <<'PY'
+          import os, pathlib, subprocess, sys, tempfile
+          package = pathlib.Path(os.environ["PACKAGE"])
+          with tempfile.TemporaryDirectory() as directory:
+              temp = pathlib.Path(directory)
+              baseline = subprocess.check_output(["git", "show", os.environ["BASELINE"] + ":skills/authored/accounting-finance/scripts/accounting_checks.py"])
+              (temp / "accounting_checks.py").write_bytes(baseline)
+              tests = temp / "test_accounting_checks.py"
+              tests.write_bytes((package / "tests/test_accounting_checks.py").read_bytes())
+              case = "AccountingChecks.test_journal_balanced_double_import_holds"
+              result = subprocess.run([sys.executable, "-B", str(tests), case], capture_output=True, text=True)
+              print(result.stdout, result.stderr)
+              assert result.returncode == 1 and "FAIL: test_journal_balanced_double_import_holds" in result.stderr and "AssertionError" in result.stderr, "Expected actual red assertion, not crash"
+              print("RED-FIRST: original helper fails duplicate import regression by assertion")
+          PY
+          python3 -B skills/authored/accounting-finance/tests/test_accounting_checks.py -v
+          python3 -B engine/packs/check_pack.py --root skills/authored/accounting-finance
+          python3 -B engine/builder/host_compat.py --skill accounting-finance --require-authored-ready
+          echo "Exact candidate: $GITHUB_SHA"
+          git ls-tree HEAD skills/authored/accounting-finance
+          test -z "$(git status --porcelain --untracked-files=no)"
