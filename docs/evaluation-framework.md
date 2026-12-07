@@ -21,7 +21,7 @@ The sole forward quality and selection standard is [canonical skill index](canon
 - useful adversarial reading of likely failure modes;
 - decisive curation state.
 
-`skillz` does **not** own or guarantee the capability of the model that later reads the material. Multi-model benchmarks, weaker-model targets, success-rate thresholds, token-cost comparisons, CI, sandbox execution, or baseline-versus-treatment experiments are not repository completion requirements.
+`skillz` does **not** own or guarantee the capability of the model that later reads the material. Passive publication and complete static review do not require a universal benchmark, fixed score threshold, always-on model fleet or CI execution. Measured quality claims require actual dimension-specific evidence; comparative value requires an appropriate unassisted baseline under comparable conditions. Unchanged-use qualification requires sufficient observed reliability and value in the stated environment as well as applicable independent gates. Absence of suitable authorized execution leaves observed measurements blank and eligibility unassessed or appropriately restricted, never implicitly approved.
 
 ## Source review and individual skill review are separate
 
@@ -43,7 +43,7 @@ discovered
   -> independent quality profile + separate qualification gates
   -> decisive state/disposition
   -> optional stronger static scenario/adversarial reading
-  -> optional actual external behavioral/adversarial validation (separate evidence)
+  -> authorized actual behavioral/adversarial and comparative evidence when qualifying measured quality or unchanged use
 ```
 
 Do not bulk-promote an upstream repository merely because it was admitted as a tracked source.

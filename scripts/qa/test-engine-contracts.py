@@ -381,6 +381,23 @@ class EngineStaticContracts(unittest.TestCase):
             with self.subTest(fragment=value):
                 self.assertIn(value, report)
 
+    def test_eval_uses_canonical_independent_quality_and_eligibility(self):
+        report = read(SKILLS["eval"])
+        for value in ("canonical evaluation methodology", "ten independent quality dimensions",
+                      "Never assign an aggregate grade", "Leave unmeasured dimensions blank",
+                      "comparative improvement", "appropriate unassisted baseline",
+                      "package_sha256", "evaluated_package_sha256", "model family and version",
+                      "host and version", "unknown never means pass", "Unchanged-use approval",
+                      "trial preparation and custody", "Synthetic emulation qualifies mechanics only"):
+            with self.subTest(fragment=value):
+                self.assertIn(value, report)
+        self.assertNotIn("Assign a rubric score", report)
+        self.assertNotIn("rubric thresholds met", report)
+        self.assertNotIn("Rubric score:", report)
+        framework = read("docs/evaluation-framework.md")
+        self.assertIn("comparative value requires an appropriate unassisted baseline", framework)
+        self.assertIn("observed measurements blank", framework)
+
     def test_discovery_requires_false_positive_and_false_negative_probes(self):
         bootstrap = read(SKILLS["bootstrap"])
         for value in ("False positive probe", "False negative probe",
