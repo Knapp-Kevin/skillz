@@ -252,18 +252,32 @@ def evaluate(data):
            "evidence": "ARITHMETIC_ONLY"}
     if op == "journal":
         shape(data, base + ("lines",))
-        groups = {}
+        groups, seen, duplicates = {}, set(), {}
         for row in rows(data["lines"], True):
             shape(row, ("journal_id", "account", "debit", "credit"))
             jid = identifier(row["journal_id"])
-            identifier(row["account"])
+            account = identifier(row["account"])
             debit, credit = amount(row["debit"], True), amount(row["credit"], True)
             require((debit > 0) != (credit > 0), "INVALID_JOURNAL_SIDE")
+            key = (jid, account, debit, credit)
+            # Decimal equality detects equivalent representations such as 1 and 1.00.
+            # Repeated tuples are candidates for review, not proof of double posting.
+            if key in seen:
+                duplicates[jid] = duplicates.get(jid, 0) + 1
+            seen.add(key)
             a, b = groups.get(jid, (D(0), D(0)))
             groups[jid] = (a + debit, b + credit)
         out["journals"] = [{"id": k, "debit": fmt(a), "credit": fmt(b),
                             "difference": fmt(a-b)} for k,(a,b) in sorted(groups.items())]
         out["status"] = "ARITHMETIC_TIED" if all(a == b for a,b in groups.values()) else "NOT_RECONCILED"
+        if duplicates:
+            out["duplicate_line_candidates"] = [
+                {"journal_id": jid, "repeated_rows": count}
+                for jid, count in sorted(duplicates.items())]
+            # Preserve all amounts and any independent imbalance. Do not delete,
+            # net away, or silently accept legitimate-looking repeated lines.
+            if out["status"] == "ARITHMETIC_TIED":
+                out["status"] = "HOLD"
     elif op == "reconciliation":
         shape(data, base + ("statement_open", "statement_close", "statement_activity",
                            "book_open", "book_close", "book_activity",

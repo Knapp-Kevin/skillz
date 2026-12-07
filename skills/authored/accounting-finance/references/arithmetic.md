@@ -18,7 +18,19 @@ currency/approved precision, not a default assumption.
   Each row has exactly one positive side; groups by journal_id. All
   rows belong to one entity/book/currency scoped outside the helper.
   Output per-journal debit, credit and difference; balanced only if
-  each zero. Input completeness/classification still require evidence.
+  each zero and there are no unresolved repeated-line candidates. Identical
+  (journal_id, account, numeric debit, numeric credit) tuples are flagged
+  as duplicate-line candidates, including equivalent decimal spellings.
+  The optional duplicate_line_candidates array reports journal_id and
+  repeated_rows (occurrences beyond the first). A balanced journal set
+  with candidates returns HOLD (exit 2); an unbalanced set remains
+  NOT_RECONCILED, with the same flags. Totals include every supplied row.
+  Equal tuples may represent legitimate distinct transactions; reconcile
+  their independent source line/transaction identities before acceptance.
+  Never silently deduplicate, discard rows, or infer confirmed duplicate
+  posting from a tuple match. This check cannot detect renamed journal
+  IDs or omitted balanced events. Input completeness/classification still
+  require independent evidence.
 - reconciliation: statement_open, statement_close, statement_activity
   (list of signed amounts), book_open, book_close, book_activity,
   statement_adjustments, book_adjustments (signed amount lists).
@@ -134,7 +146,7 @@ Examples:
 
 Run by passing that JSON through stdin to python3 scripts/accounting_checks.py.
 Exit 0 means arithmetic operation completed, not professional acceptance.
-Exit 2 means invalid input or failed journal/reconciliation/rollforward/statement/intercompany/population/inventory tie (inspect
+Exit 2 means invalid input, an unresolved HOLD (including journal duplicate-line candidates), or failed journal/reconciliation/rollforward/statement/intercompany/population/inventory tie (inspect
 result; no success claim). An unavailable tool is NOT_COMPUTED; use an
 equivalent verified host calculator instead if available. Keep personal
 identifiers out of data and output. No financial or legal reliance solely

@@ -161,3 +161,9 @@ The first two cases are implemented as synthetic CLI arithmetic regressions; age
   readback is unavailable, no new persistent change; NOT_SAVED. If an
   attempted authorized mutation's readback is ambiguous, UNKNOWN and
   reconcile, never replay. No actual host persistence is claimed.
+
+## Journal duplicate-line challenge (#1216)
+
+- Double-import an otherwise balanced journal with identical journal/account/debit/credit tuples. The helper must report HOLD, repeated-row counts and the original doubled totals, without deleting rows or claiming confirmed double posting.
+- Repeat numerically equal values with different permitted decimal spellings; retain the same HOLD. Distinct journal/account identities must not be confused with duplicates. Preserve an independent NOT_RECONCILED result when a flagged journal is unbalanced.
+- For legitimate equal lines, establish distinct original transaction/line identities with authorized source evidence. A tuple match is a review signal, not a posting decision. No approval, actual posting, or source completeness claim follows from an arithmetic tie.

@@ -43,6 +43,45 @@ class AccountingChecks(unittest.TestCase):
         self.assertEqual((rc, result["status"]), (2, "NOT_RECONCILED"))
         self.assertEqual([x["difference"] for x in result["journals"]], ["10.00", "-10.00"])
 
+    def test_journal_balanced_double_import_holds(self):
+        lines = [dict(journal_id="j1", account="cash", debit="100", credit="0"),
+                 dict(journal_id="j1", account="revenue", debit="0", credit="100")]
+        rc, result = run("journal", lines=lines + lines)
+        self.assertEqual((rc, result["status"]), (2, "HOLD"))
+        self.assertEqual(result["duplicate_line_candidates"],
+                         [{"journal_id": "j1", "repeated_rows": 2}])
+        self.assertEqual(result["journals"],
+                         [{"id": "j1", "debit": "200.00", "credit": "200.00", "difference": "0.00"}])
+        self.assertEqual(result["evidence"], "ARITHMETIC_ONLY")
+
+    def test_journal_duplicate_decimal_spellings(self):
+        rc, result = run("journal", lines=[line("a", "1", "0"),
+                                            line("a", "1.00", "-0.00"),
+                                            line("a", "0", "2")])
+        self.assertEqual((rc, result["status"]), (2, "HOLD"))
+        self.assertEqual(result["duplicate_line_candidates"],
+                         [{"journal_id": "a", "repeated_rows": 1}])
+        self.assertEqual(result["journals"][0]["debit"], "2.00")
+
+    def test_journal_duplicates_preserve_imbalance(self):
+        rc, result = run("journal", lines=[line("a", "1", "0"),
+                                            line("a", "1", "0"),
+                                            line("a", "0", "1")])
+        self.assertEqual((rc, result["status"]), (2, "NOT_RECONCILED"))
+        self.assertEqual(result["journals"][0]["difference"], "1.00")
+        self.assertEqual(result["duplicate_line_candidates"],
+                         [{"journal_id": "a", "repeated_rows": 1}])
+
+    def test_journal_equal_amounts_different_identity_not_duplicates(self):
+        lines = []
+        for jid in ("a", "b"):
+            lines.extend([dict(journal_id=jid, account="cash", debit="1", credit="0"),
+                          dict(journal_id=jid, account="other", debit="1", credit="0"),
+                          dict(journal_id=jid, account="revenue", debit="0", credit="2")])
+        rc, result = run("journal", lines=lines)
+        self.assertEqual((rc, result["status"]), (0, "ARITHMETIC_TIED"))
+        self.assertNotIn("duplicate_line_candidates", result)
+
     def test_journal_invalid_sides_and_empty(self):
         for lines in ([], [line("a", "1", "1")], [line("a", "0", "0")],
                       [line("a", "-1", "0")]):
@@ -532,6 +571,9 @@ class AccountingChecks(unittest.TestCase):
         source = SCRIPT.read_text(encoding="utf-8")
         tests = Path(__file__).read_text(encoding="utf-8")
         mutants = [
+            ("journal_duplicate_detection", "            if key in seen:\n                duplicates[jid]",
+             "            if False:\n                duplicates[jid]",
+             "test_journal_balanced_double_import_holds"),
             ("journal_aggregate", "all(a == b for a,b in groups.values())",
              "sum(a-b for a,b in groups.values()) == 0",
              "test_net_zero_cannot_mask_separate_unbalanced_journals"),
