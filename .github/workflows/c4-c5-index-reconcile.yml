@@ -1,0 +1,77 @@
+name: C4 C5 exact incremental index qualification
+on:
+  push:
+    branches: ['qual/c4-c5-1115-index']
+    paths: ['.github/workflows/c4-c5-index-reconcile.yml']
+permissions:
+  contents: write
+jobs:
+  reconcile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+      - name: Verify source and reconcile only new authored identities
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = 'refs/heads/qual/c4-c5-1115-index'
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^)" = '4910902364f378eb3503d5940c549917f5721931'
+          test "$(git rev-parse HEAD:registry/skills.csv)" = '02e6813d26cc8ce6b032c53fd1638015c09114e7'
+          test "$(git rev-parse HEAD:skills/authored/data-protection-architecture-assessment)" = '0b096848bf1dc00d433f97ca855205483456c049'
+          test "$(git rev-parse HEAD:skills/authored/exposure-and-remediation-evidence-assurance)" = '8c66d63e342b913ec05c7a60dc2b8a3bfa050d6b'
+          test "$(git rev-parse HEAD:skills/authored/accounting-finance)" = 'de4a7d6324e6dba596570746a0d9e99d89f1707b'
+          python3 -B engine/test_index_freshness.py
+          python3 -B engine/index_freshness.py --root . > "$RUNNER_TEMP/audit.json"
+          time python3 -B engine/index_freshness.py --root . --candidate "$RUNNER_TEMP/skills.csv" > "$RUNNER_TEMP/receipt.json"
+          python3 -B - <<'PY'
+          import csv, hashlib, json, os, pathlib
+          tmp = pathlib.Path(os.environ["RUNNER_TEMP"])
+          old, new = pathlib.Path("registry/skills.csv"), tmp/"skills.csv"
+          audit = json.loads((tmp/"audit.json").read_text())
+          receipt = json.loads((tmp/"receipt.json").read_text())
+          expected = {"data-protection-architecture-assessment":("0b096848bf1dc00d433f97ca855205483456c049","26f19bf9eae2747f650d9603b38fa504c113d599"),"exposure-and-remediation-evidence-assurance":("8c66d63e342b913ec05c7a60dc2b8a3bfa050d6b","073332bfd70f9809a8fa9056619cfa41ab962d38")}
+          changed = [r for r in audit["records"] if r["requires_reconciliation"]]
+          assert {r["record_id"] for r in changed} == set(expected) and len(changed)==2, changed
+          assert all(not r["source_index_stale"] for r in changed)
+          assert (receipt["changed"],receipt["archived"],receipt["added"]) == (2,0,2), receipt
+          assert hashlib.sha256(old.read_bytes()).hexdigest() == receipt["input_sha256"] == "075c25910d69539aa1c760cfce404eaef9dc7787511da17eebf71da7d87df859"
+          assert hashlib.sha256(new.read_bytes()).hexdigest() == receipt["candidate_sha256"]
+          csv.field_size_limit(16*1024*1024)
+          schema = json.loads(pathlib.Path("registry/skill-index-schema.json").read_text())
+          with old.open(encoding="utf-8",newline="") as f,new.open(encoding="utf-8",newline="") as g:
+              before,after = csv.DictReader(f,strict=True),csv.DictReader(g,strict=True)
+              assert before.fieldnames==after.fieldnames
+              count=0
+              for row in before:
+                  assert row==next(after)
+                  count+=1
+              assert count==67349,count
+              added=list(after)
+          assert len(added)==2 and {r["record_id"] for r in added}==set(expected)
+          for r in added:
+              assert (r["tree"],r["blob"])==expected[r["record_id"]]
+              assert r["version"]=="1.0.0" and r["usage_eligibility"]=="reference-only" and r["origin"]=="authored" and r["record_role"]=="candidate"
+              assert not r["evaluated_package_sha256"] and all(not r[d] for d in schema["quality_dimensions"])
+          print("Preserved 67349 exact input rows; appended two reference-only records")
+          print(json.dumps(receipt,indent=2))
+          PY
+          cp "$RUNNER_TEMP/skills.csv" registry/skills.csv
+          python3 -B scripts/qa/test-source-acceptance.py | tee "$RUNNER_TEMP/helper.log"
+          grep -F 'HELPER_LOCAL_TEST data-protection-architecture-assessment: 13 tests passed' "$RUNNER_TEMP/helper.log"
+          python3 -B engine/builder/host_compat.py --skill data-protection-architecture-assessment --require-authored-ready > "$RUNNER_TEMP/c4.json"
+          python3 -B engine/builder/host_compat.py --skill exposure-and-remediation-evidence-assurance --require-authored-ready > "$RUNNER_TEMP/c5.json"
+          python3 -B scripts/qa/test_authored_feedback_contract.py
+          node docs/workbench/test.js
+          git add -- registry/skills.csv
+          test "$(git diff --cached --name-only)" = registry/skills.csv
+          test "$(git ls-remote origin "$GITHUB_REF" | cut -f1)" = "$GITHUB_SHA"
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Append exact C4 C5 reference-only candidate rows'
+          python3 -B engine/index_freshness.py --root . --check > "$RUNNER_TEMP/final-audit.json"
+          python3 -c 'import json,sys; a=json.load(open(sys.argv[1])); assert a["current_authored"]==a["indexed_authored"]==50 and a["reconciliation_required"]==0; print({k:v for k,v in a.items() if k!="records"})' "$RUNNER_TEMP/final-audit.json"
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = 'c0ed3b06b4fae3f319e3d28550cef816d0a98a92'
+          git push origin "HEAD:$GITHUB_REF"
