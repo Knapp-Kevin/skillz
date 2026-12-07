@@ -1,0 +1,100 @@
+name: Accounting patch canonical index reconciliation
+on:
+  push:
+    branches:
+      - 'fix/1216-journal-duplicate-detection'
+    paths:
+      - '.github/workflows/accounting-index-reconcile.yml'
+permissions:
+  contents: write
+concurrency:
+  group: accounting-index-reconcile
+  cancel-in-progress: false
+jobs:
+  reconcile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+      - name: Reconcile only the changed accounting identity
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = 'refs/heads/fix/1216-journal-duplicate-detection'
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD:skills/authored/accounting-finance)" = 'de4a7d6324e6dba596570746a0d9e99d89f1707b'
+          test "$(git rev-parse HEAD:registry/skills.csv)" = '2e4a8c63f71ea1ad058cd52d52e3fd65c27e6728'
+          echo 'Reproduce currency precision defect at prior exact candidate'
+          git show 43284acc0ace87985ca40ecadd36466ce0185297:skills/authored/accounting-finance/scripts/accounting_checks.py > "$RUNNER_TEMP/old-accounting.py"
+          python3 -B - <<'PY'
+          import json, os, pathlib, subprocess, sys
+          sample = dict(operation='journal', currency='JPY', scale=2, lines=[dict(journal_id='j1', account='a', debit='1', credit='0'), dict(journal_id='j1', account='b', debit='0', credit='1')])
+          old = subprocess.run([sys.executable, str(pathlib.Path(os.environ['RUNNER_TEMP']) / 'old-accounting.py')], input=json.dumps(sample), text=True, capture_output=True)
+          assert old.returncode == 0 and json.loads(old.stdout)['status'] == 'ARITHMETIC_TIED'
+          new = subprocess.run([sys.executable, 'skills/authored/accounting-finance/scripts/accounting_checks.py'], input=json.dumps(sample), text=True, capture_output=True)
+          assert new.returncode == 2 and json.loads(new.stdout)['status'] == 'INVALID_INPUT'
+          print('Prior false green reproduced; corrected candidate rejects it')
+          PY
+          echo 'Audit pinned corpus'
+          time python3 -B engine/index_freshness.py --root . > "$RUNNER_TEMP/audit.json"
+          echo 'Reconcile changed record (linear traversal)'
+          time python3 -B engine/index_freshness.py --root . --candidate "$RUNNER_TEMP/skills.csv" > "$RUNNER_TEMP/reconciliation.json"
+          cat "$RUNNER_TEMP/reconciliation.json"
+          python3 -B engine/test_index_freshness.py
+          echo 'Validate exact record delta'
+          python3 -B - <<'PY'
+          import csv, json, os, pathlib, hashlib
+          tmp = pathlib.Path(os.environ["RUNNER_TEMP"])
+          report = json.loads((tmp / "audit.json").read_text())
+          changed = [r for r in report["records"] if r["requires_reconciliation"]]
+          assert len(changed) == 1 and changed[0]["record_id"] == "accounting-finance", changed
+          assert changed[0]["change"] == "package-changed" and not changed[0]["source_index_stale"]
+          receipt = json.loads((tmp / "reconciliation.json").read_text())
+          assert (receipt["changed"], receipt["archived"], receipt["added"]) == (1, 1, 1), receipt
+          old = pathlib.Path("registry/skills.csv")
+          new = tmp / "skills.csv"
+          assert hashlib.sha256(old.read_bytes()).hexdigest() == receipt["input_sha256"]
+          assert hashlib.sha256(new.read_bytes()).hexdigest() == receipt["candidate_sha256"]
+          csv.field_size_limit(16 * 1024 * 1024)
+          original = archive = None
+          n = 0
+          with old.open(encoding="utf-8", newline="") as f, new.open(encoding="utf-8", newline="") as g:
+              before, after = csv.DictReader(f, strict=True), csv.DictReader(g, strict=True)
+              assert before.fieldnames == after.fieldnames
+              for row in before:
+                  candidate = next(after)
+                  n += 1
+                  assert row["index_row_id"] == candidate["index_row_id"]
+                  if row["origin"] == "authored" and row["record_role"] == "candidate" and row["record_id"] == "accounting-finance":
+                      assert original is None
+                      original, archive = row, candidate
+                      assert archive["record_role"] == "evidence-only" and archive["usage_eligibility"] == "historical-only"
+                      assert all(archive[k] == v for k,v in original.items() if k not in {"record_role", "usage_eligibility", "availability_status", "review_snapshot"})
+                  else:
+                      assert candidate == row
+              added = next(after)
+              assert next(after, None) is None
+              assert original is not None and archive is not None
+              assert added["index_row_id"] != original["index_row_id"]
+          print("Preserved original row count:", n)
+          assert added["skill_id"] == original["skill_id"] and added["package_sha256"] != original["package_sha256"]
+          assert (added["version"], added["tree"], added["blob"], added["usage_eligibility"]) == ("1.0.1", "de4a7d6324e6dba596570746a0d9e99d89f1707b", "079d3d39b61e17f0186cbdf0dec382639d04a362", "reference-only")
+          schema = json.loads(pathlib.Path("registry/skill-index-schema.json").read_text())
+          assert not added["evaluated_package_sha256"] and all(not added[d] for d in schema["quality_dimensions"])
+          print(json.dumps(receipt, indent=2))
+          print("All unrelated records preserved; one archived, one new reference-only candidate")
+          PY
+          cp "$RUNNER_TEMP/skills.csv" registry/skills.csv
+          python3 -B skills/authored/accounting-finance/tests/test_accounting_checks.py
+          python3 -B engine/builder/host_compat.py --skill accounting-finance --require-authored-ready
+          python3 -B scripts/qa/test-source-acceptance.py
+          git add -- registry/skills.csv
+          test "$(git diff --cached --name-only)" = registry/skills.csv
+          test "$(git ls-remote origin "$GITHUB_REF" | cut -f1)" = "$GITHUB_SHA"
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Reconcile exact accounting patch into canonical CSV'
+          python3 -B engine/index_freshness.py --root . --check > "$RUNNER_TEMP/final-audit.json"
+          python3 -c 'import json,sys; x=json.load(open(sys.argv[1])); print({k:v for k,v in x.items() if k!="records"})' "$RUNNER_TEMP/final-audit.json"
+          git push origin "HEAD:$GITHUB_REF"

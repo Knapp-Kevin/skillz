@@ -8,7 +8,7 @@ copyright_holder: Kevin Knapp
 local_path: skills/authored/accounting-finance/SKILL.md
 fingerprint_algorithm: git-blob-sha1
 content_blob_sha: 079d3d39b61e17f0186cbdf0dec382639d04a362
-complete_package_tree_sha: c293c63b68528ec0f37cfd116c898a968d5962e4
+complete_package_tree_sha: de4a7d6324e6dba596570746a0d9e99d89f1707b
 characterized_at: "2026-12-07"
 verification_status: needs-re-review
 verification_basis: successor-source-review-pending
@@ -25,5 +25,5 @@ tags:
 notes: >-
   Historical frozen-tree acceptance: https://github.com/Knapp-Kevin/skillz/issues/1050#issuecomment-7365295283.
   #1216 correction exact provisional code review: https://github.com/Knapp-Kevin/skillz/pull/1224#issuecomment-7489330811.
-  Final 1.0.1 exact identity qualification and review pending; no inherited
+  Combined #1216/#1218/#1219 exact identity qualification and review pending; no inherited
   quality score, native host, statutory engine, professional or comparative validation.

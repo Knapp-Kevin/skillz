@@ -1455,7 +1455,7 @@
       "provenance_path": "registry/skills/local-skills/accounting-finance.yaml",
       "verification_path": "registry/verification/local-skills/accounting-finance.yaml",
       "skill_blob_sha": "079d3d39b61e17f0186cbdf0dec382639d04a362",
-      "package_tree_sha": "c293c63b68528ec0f37cfd116c898a968d5962e4",
+      "package_tree_sha": "de4a7d6324e6dba596570746a0d9e99d89f1707b",
       "package_file_count": 36,
       "review_status": "needs-re-review",
       "review_score": "NOT_ASSESSED_UPDATED_SOURCE",
@@ -1470,7 +1470,7 @@
         "finance/budgeting",
         "finance/financial-literacy"
       ],
-      "review_note": "#1216 duplicate journal line HOLD correction; exact provisional source passed 44/44 tests and 10 assessed static packaging profiles, clean independent code review https://github.com/Knapp-Kevin/skillz/pull/1224#issuecomment-7489330811. Final version identity and integration review pending. No native, paired or professional validation. Prior source evidence retained in Git history and archived CSV row.",
+      "review_note": "Combined #1216/#1218/#1219 correction; prior #1216 qualification retained as historical. Exact successor review and qualification pending. No native, paired or professional validation. Prior source evidence retained in Git history and archived CSV row.",
       "previous_reviewed_skill_blob_sha": "d0a0e7b0d74f485cb232d2726fe22d697f2e6f7b",
       "previous_reviewed_package_tree_sha": "90186e5a61040cc6630a946e3c1257c7784308cf"
     },

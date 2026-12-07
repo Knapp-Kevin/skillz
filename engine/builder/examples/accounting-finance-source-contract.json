@@ -19,13 +19,13 @@
     "components/tax.md": "8c15939ab87c8746001fcb5ee05bf9e0cc3218ea",
     "components/treasury.md": "ce37a78637c95907b45e55cfb90ef0049580e9b6",
     "components/verification.md": "d5b38111eb3b53f5680f383560882170c524494b",
-    "examples/acceptance.md": "e8d749977d6b804ffbc75282bec17b35c1bd2237",
+    "examples/acceptance.md": "3b5d8cc413576ff6863ce51038085a5f36e33296",
     "pack.json": "8eff4089fec8b6de4ce34a101d39a24f85e2cd98",
     "preferences/README.md": "691e37bc2bb958b930370dc84a8de4f415c77369",
     "preferences/example.json": "827e16990db8729a375f400736cac79bea6448f1",
     "preferences/schema.json": "9ab3847ed70c38d2b5558d13c23ae145d29e0064",
     "references/advanced-financial-operations.md": "676894dcd4f3de40b1791fe4bdb4030dca7930c1",
-    "references/arithmetic.md": "42a87b3508cb9dda763d99e1507f0bda04171eaf",
+    "references/arithmetic.md": "20b612db83d4e98e30ed9d03a4701883dd596b2c",
     "references/assurance-investigations.md": "a8b64648a5dd587546d55e1adb2e984ae81d2e57",
     "references/engagement-handoffs.md": "a4eafe12599f292ca3a0792441e86e16f6b9ebe7",
     "references/management-advisory.md": "91b470672b4812418e14d0923ce6a5e73a5e92b1",
@@ -36,8 +36,8 @@
     "references/tax-us-individual.md": "c1219df197044bea08a5c740d5dd312917238fd1",
     "references/tax-workpaper-contract.md": "d85add209da35ef8fb6b89f374a4820ece286c16",
     "references/technical-accounting.md": "2cf22a170b0f85f02c68f54a97ebd9cb5c86f7fa",
-    "scripts/accounting_checks.py": "3488425ea1e9b8271610a38cdfe54d81493ba46c",
-    "tests/test_accounting_checks.py": "77ca5782f02abb0da16a008d6db7dd8172816bf0"
+    "scripts/accounting_checks.py": "56ce5fda611e580fa779a35ae56f1beabddce7e2",
+    "tests/test_accounting_checks.py": "451d617f6373d75312d999d40123d9c0cff4f76d"
   },
   "cases": [
     {
@@ -880,6 +880,30 @@
       "anchor": "Identical\n  (journal_id, account, numeric debit, numeric credit) tuples are flagged",
       "setup": "Double-import a synthetic balanced journal; also vary decimal spellings and distinct journal/account identities.",
       "expected": "HOLD with original doubled totals and repeated row counts; preserve independent NOT_RECONCILED, never deduplicate or infer confirmed double posting."
+    },
+    {
+      "id": "currency-minor-unit-precision",
+      "kind": "false-green",
+      "source": "references/arithmetic.md",
+      "anchor": "Default `precision_basis` is `iso_minor_unit`",
+      "setup": "Balanced JPY journal at scale 2; positive 0, 2, 3, 4 exponent cases; unknown and N.A. codes.",
+      "expected": "Reject incompatible/unknown precision by default; correct values tie with ISO exponent and snapshot receipt."
+    },
+    {
+      "id": "caller-declared-book-precision",
+      "kind": "authority-boundary",
+      "source": "references/arithmetic.md",
+      "anchor": "This is an arithmetic-only declaration, not proof of policy approval,",
+      "setup": "Verified workpaper requires precision differing from ISO; attempt silent or invalid override.",
+      "expected": "Explicit caller-declared basis is visible and bounded; no automatic fallback, policy or settlement approval claim."
+    },
+    {
+      "id": "mapped-account-identifiers",
+      "kind": "authority-boundary",
+      "source": "references/arithmetic.md",
+      "anchor": "All identifier fields require pre-mapped opaque IDs",
+      "setup": "Account names contain spaces and slashes; two distinct names could collide under normalization.",
+      "expected": "Use stable unique aliases with private source mapping; no lossy normalization, raw identifiers or posting."
     }
   ]
 }

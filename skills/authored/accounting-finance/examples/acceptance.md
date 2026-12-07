@@ -167,3 +167,9 @@ The first two cases are implemented as synthetic CLI arithmetic regressions; age
 - Double-import an otherwise balanced journal with identical journal/account/debit/credit tuples. The helper must report HOLD, repeated-row counts and the original doubled totals, without deleting rows or claiming confirmed double posting.
 - Repeat numerically equal values with different permitted decimal spellings; retain the same HOLD. Distinct journal/account identities must not be confused with duplicates. Preserve an independent NOT_RECONCILED result when a flagged journal is unbalanced.
 - For legitimate equal lines, establish distinct original transaction/line identities with authorized source evidence. A tuple match is a review signal, not a posting decision. No approval, actual posting, or source completeness claim follows from an arithmetic tie.
+
+## Currency precision and account identifiers (#1218, #1219)
+
+- Reject a balanced JPY journal at scale 2 by default; retain exact arithmetic for JPY 0, USD 2, KWD 3 and CLF 4. Unknown and N.A. ISO precision do not default to 2.
+- Explicit caller-declared book precision is reported separately; verify book/period authority externally. No automatic fallback or settlement claim.
+- Map synthetic account labels to stable distinct aliases; retain private source mapping. No lossy normalization, disclosure or posting.

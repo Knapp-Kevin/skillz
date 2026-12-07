@@ -20,8 +20,8 @@ review_status: needs-re-review
 dependency_status: standalone-optional-python-stdlib
 dependencies: "36-file original skill pack; optional Python 3.9+ local arithmetic; authoritative jurisdiction rules and approved host systems as needed; no bundled tax or payroll engine."
 content_blob_sha: 079d3d39b61e17f0186cbdf0dec382639d04a362
-complete_package_tree_sha: c293c63b68528ec0f37cfd116c898a968d5962e4
+complete_package_tree_sha: de4a7d6324e6dba596570746a0d9e99d89f1707b
 historical_origin_status: "Original independently authored; external discovery #1031 comparison only"
 rights_resolution: "MIT for original content; no external corpus incorporated"
 import_eligibility: review-required
-rationale: "Patch candidate #1216; clean provisional code review https://github.com/Knapp-Kevin/skillz/pull/1224#issuecomment-7489330811; final exact-version qualification pending. Reference-only; no production or native-host admission."
+rationale: "Combined patch candidate #1216/#1218/#1219; prior provisional review historical; exact successor qualification pending. Reference-only; no production or native-host admission."

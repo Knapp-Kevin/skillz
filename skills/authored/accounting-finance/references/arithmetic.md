@@ -14,6 +14,33 @@ decimal places, absolute value <= 10^12. Input amounts requiring rounding are re
 named output allocation policies below perform rounding. Use the entity's actual
 currency/approved precision, not a default assumption.
 
+Default `precision_basis` is `iso_minor_unit`: the supplied scale must
+match the bundled numeric ISO 4217 minor-unit exponent. No guessing for
+unlisted or N.A. codes. Receipts report scale, precision_basis,
+iso_minor_unit (null when unavailable) and iso_minor_unit_snapshot.
+For verified entity/book/period precision that differs from the ISO
+minor unit, explicitly supply `precision_basis: "caller_declared_book"`.
+This is an arithmetic-only declaration, not proof of policy approval,
+current currency validity, or settlement precision. Never switch modes
+automatically after rejection; verify the applicable precision and record
+its authority outside the helper. XTS and XXX are not accepted in either
+mode. The same amount bounds and precision checks apply in both.
+The embedded numeric facts cover 165 codes with numeric exponents from
+SIX List One dated 2026-09-17; no live freshness is implied. Verify the
+applicable historical/current list for the actual engagement. Source:
+https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html
+Pinned source snapshot read from
+https://github.com/unitsml/iso4217/blob/397e056924921e48e7d9cab56b4bbad1158adf5d/raw/list-one.xml
+(blob 1b8df1bec436592b955286d4e39c72518be9e444); only numeric code/exponent
+facts extracted, no upstream program or explanatory text incorporated.
+
+All identifier fields require pre-mapped opaque IDs of 1–80 ASCII
+characters from `[A-Za-z0-9_.:-]`. Map real account labels such as
+`1000 Cash` or `4000/Revenue` to stable, unique IDs (e.g. `acct:1000`)
+in the authorized workpaper before invoking the helper. Preserve the
+private mapping and source identity; never strip characters or merge
+accounts in a way that creates collisions.
+
 - journal: lines array of objects {journal_id, account, debit, credit}.
   Each row has exactly one positive side; groups by journal_id. All
   rows belong to one entity/book/currency scoped outside the helper.
