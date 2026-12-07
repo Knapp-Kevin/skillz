@@ -13,6 +13,34 @@ MAX_BYTES = 262144
 MAX_ROWS = 2000
 MAX_AMOUNT = D("1000000000000")
 
+# Numeric ISO 4217 code/exponent facts from SIX List One, 2026-09-17.
+# Source provenance and limitations: references/arithmetic.md.
+ISO_MINOR_UNIT_SNAPSHOT = "2026-09-17"
+ISO_MINOR_UNITS = {code: scale for scale, codes in {
+    0: (
+        "BIF CLP DJF GNF ISK JPY KMF KRW PYG RWF UGX UYI VND VUV XAF "
+        "XOF XPF"
+    ).split(),
+    2: (
+        "AED AFN ALL AMD AOA ARS AUD AWG AZN BAM BBD BDT BMD BND BOB "
+        "BOV BRL BSD BTN BWP BYN BZD CAD CDF CHE CHF CHW CNY COP COU "
+        "CRC CUP CVE CZK DKK DOP DZD EGP ERN ETB EUR FJD FKP GBP GEL "
+        "GHS GIP GMD GTQ GYD HKD HNL HTG HUF IDR ILS INR IRR JMD KES "
+        "KGS KHR KPW KYD KZT LAK LBP LKR LRD LSL MAD MDL MGA MKD MMK "
+        "MNT MOP MRU MUR MVR MWK MXN MXV MYR MZN NAD NGN NIO NOK NPR "
+        "NZD PAB PEN PGK PHP PKR PLN QAR RON RSD RUB SAR SBD SCR SDG "
+        "SEK SGD SHP SLE SOS SRD SSP STN SVC SYP SZL THB TJS TMT TOP "
+        "TRY TTD TWD TZS UAH USD USN UYU UZS VED VES WST XAD XCD XCG "
+        "YER ZAR ZMW ZWG"
+    ).split(),
+    3: (
+        "BHD IQD JOD KWD LYD OMR TND"
+    ).split(),
+    4: (
+        "CLF UYW"
+    ).split(),
+}.items() for code in codes}
+
 
 def require(condition, message):
     if not condition:
@@ -231,7 +259,15 @@ def evaluate(data):
     require(type(currency) is str and re.fullmatch(r"[A-Z]{3}", currency) is not None,
             "INVALID_CURRENCY")
     require(type(scale) is int and 0 <= scale <= 4, "INVALID_SCALE")
+    basis = data.get("precision_basis", "iso_minor_unit")
+    require(basis in ("iso_minor_unit", "caller_declared_book"), "INVALID_PRECISION_BASIS")
+    iso_scale = ISO_MINOR_UNITS.get(currency)
+    require(currency not in ("XTS", "XXX"), "NON_MONETARY_CURRENCY_CODE")
+    if basis == "iso_minor_unit":
+        require(iso_scale is not None and scale == iso_scale, "CURRENCY_PRECISION_MISMATCH")
     base = ("operation", "currency", "scale")
+    if "precision_basis" in data:
+        base += ("precision_basis",)
 
     def amount(value, nonnegative=False):
         require(type(value) is str and re.fullmatch(r"-?\d{1,13}(?:\.\d{1,4})?", value) is not None,
@@ -249,21 +285,37 @@ def evaluate(data):
         return sum((amount(v) for v in rows(values)), D(0))
 
     out = {"operation": op, "currency": currency, "scale": scale,
+           "precision_basis": basis, "iso_minor_unit": iso_scale,
+           "iso_minor_unit_snapshot": ISO_MINOR_UNIT_SNAPSHOT,
            "evidence": "ARITHMETIC_ONLY"}
     if op == "journal":
         shape(data, base + ("lines",))
-        groups = {}
+        groups, seen, duplicates = {}, set(), {}
         for row in rows(data["lines"], True):
             shape(row, ("journal_id", "account", "debit", "credit"))
             jid = identifier(row["journal_id"])
-            identifier(row["account"])
+            account = identifier(row["account"])
             debit, credit = amount(row["debit"], True), amount(row["credit"], True)
             require((debit > 0) != (credit > 0), "INVALID_JOURNAL_SIDE")
+            key = (jid, account, debit, credit)
+            # Decimal equality detects equivalent representations such as 1 and 1.00.
+            # Repeated tuples are candidates for review, not proof of double posting.
+            if key in seen:
+                duplicates[jid] = duplicates.get(jid, 0) + 1
+            seen.add(key)
             a, b = groups.get(jid, (D(0), D(0)))
             groups[jid] = (a + debit, b + credit)
         out["journals"] = [{"id": k, "debit": fmt(a), "credit": fmt(b),
                             "difference": fmt(a-b)} for k,(a,b) in sorted(groups.items())]
         out["status"] = "ARITHMETIC_TIED" if all(a == b for a,b in groups.values()) else "NOT_RECONCILED"
+        if duplicates:
+            out["duplicate_line_candidates"] = [
+                {"journal_id": jid, "repeated_rows": count}
+                for jid, count in sorted(duplicates.items())]
+            # Preserve all amounts and any independent imbalance. Do not delete,
+            # net away, or silently accept legitimate-looking repeated lines.
+            if out["status"] == "ARITHMETIC_TIED":
+                out["status"] = "HOLD"
     elif op == "reconciliation":
         shape(data, base + ("statement_open", "statement_close", "statement_activity",
                            "book_open", "book_close", "book_activity",
