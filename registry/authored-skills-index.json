@@ -1605,17 +1605,17 @@
       "license_verified_at": "2026-12-06",
       "provenance_path": "registry/skills/local-skills/user-collaboration-profile-composer.yaml",
       "verification_path": "registry/verification/local-skills/user-collaboration-profile-composer.yaml",
-      "skill_blob_sha": "9ec3bccc64b19f4da7a8fab681615fb1c5345cfc",
-      "package_tree_sha": "882908b7a8aef82fccf543d6f32516362d79ad3e",
-      "package_file_count": 43,
+      "skill_blob_sha": "1b5f9900de63b00772506653420b4575d0e94697",
+      "package_tree_sha": "ddc4f8eeff36373e39ce907c6a3232fb05067e0e",
+      "package_file_count": 44,
       "review_status": "needs-re-review",
       "review_score": "NOT_ASSESSED_NUMERIC_RUBRIC",
       "behavioral_validation": "not-run",
       "host_authority": "read-only; no persistence or external actions",
       "publication_status": "reference-only-not-production-qualified",
       "rights_note": "Original orchestration, four unchanged bundled canonical assessment packages with preserved rights/pins; no proprietary questionnaire, psychometric or measured effectiveness claim.",
-      "package_version": "1.0.0",
-      "review_note": "G4 independent ACCEPT_SCOPE for exact v0.9.1 predecessor: https://github.com/Knapp-Kevin/skillz/pull/1215#issuecomment-7461859000. Five findings closed, six targeted fictional fresh-agent scenarios passed (L12 harness-emulated runtime absence/verified custody); 38-turn predecessor walkthrough and protected safeguards retained where applicable. Same-harness, reviewer-scripted, single-run samples; no native-host, psychometric, professional or consumer validation, no numeric rubric. Nonblocking floor-wording advisory retained. v1.0.0 candidate changes only root version metadata, 42/43 members and all 35 pins unchanged. Final exact-version independent delta adjudication, integrated qualification and public verification pending. Reference-only; no production qualification claim."
+      "package_version": "1.0.1",
+      "review_note": "Documentation-only v1.0.1 candidate: new human-facing README, version metadata, manifest README member, canonical inventory count (44). All 40 other original members and all 35 dependency pins unchanged; no assessment behavior changed. Delivered v1.0.0 predecessor exact package tree 882908b7a8aef82fccf543d6f32516362d79ad3e; independent G4 https://github.com/Knapp-Kevin/skillz/pull/1215#issuecomment-7461859000; final acceptance/owner decision https://github.com/Knapp-Kevin/skillz/pull/1215#issuecomment-7462370625; public verification https://github.com/Knapp-Kevin/skillz/issues/1132#issuecomment-7462477237. Prior limits and floor-wording advisory retained; no new numeric rubric, professional/psychometric/native host or consumer efficacy claim. Final changed-byte review and public delivery pending."
     },
     {
       "id": "data-protection-architecture-assessment",
