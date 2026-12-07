@@ -195,7 +195,7 @@ class EngineStaticContracts(unittest.TestCase):
         for shape in ("single", "phased", "pack"):
             self.assertIn(shape, builder)
         for name, version in (("bootstrap", "0.11.2"),
-                              ("forge", "2.1.0"), ("eval", "2.1.0")):
+                              ("forge", "2.1.0"), ("eval", "2.2.0")):
             actual = read(SKILLS[name])
             self.assertIn("version: " + version, actual)
             self.assertEqual(markdown_local_links(SKILLS[name], actual), [])
@@ -245,7 +245,7 @@ class EngineStaticContracts(unittest.TestCase):
         evaluator = read(SKILLS["eval"])
         self.assertIn("  version: 0.11.2", bootstrap)
         self.assertIn("  version: 2.1.0", forge)
-        self.assertIn("  version: 2.1.0", evaluator)
+        self.assertIn("  version: 2.2.0", evaluator)
 
     def test_preference_manager_is_actually_wired_to_skill(self):
         root = "skills/authored/evidence-driven-refinement-loop/"
@@ -380,6 +380,23 @@ class EngineStaticContracts(unittest.TestCase):
                       "A score cannot average away"):
             with self.subTest(fragment=value):
                 self.assertIn(value, report)
+
+    def test_eval_uses_canonical_independent_quality_and_eligibility(self):
+        report = read(SKILLS["eval"])
+        for value in ("canonical evaluation methodology", "ten independent quality dimensions",
+                      "Never assign an aggregate grade", "Leave unmeasured dimensions blank",
+                      "comparative improvement", "appropriate unassisted baseline",
+                      "package_sha256", "evaluated_package_sha256", "model family and version",
+                      "host and version", "unknown never means pass", "Unchanged-use approval",
+                      "trial preparation and custody", "Synthetic emulation qualifies mechanics only"):
+            with self.subTest(fragment=value):
+                self.assertIn(value, report)
+        self.assertNotIn("Assign a rubric score", report)
+        self.assertNotIn("rubric thresholds met", report)
+        self.assertNotIn("Rubric score:", report)
+        framework = read("docs/evaluation-framework.md")
+        self.assertIn("comparative value requires an appropriate unassisted baseline", framework)
+        self.assertIn("observed measurements blank", framework)
 
     def test_discovery_requires_false_positive_and_false_negative_probes(self):
         bootstrap = read(SKILLS["bootstrap"])
