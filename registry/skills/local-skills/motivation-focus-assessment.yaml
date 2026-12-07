@@ -1,0 +1,28 @@
+schema_version: 1
+skill_name: motivation-focus-assessment
+display_name: "Motivation & Focus Assessment"
+skill_version: "1.0.0"
+source_id: local-skills
+source_repository: https://github.com/Knapp-Kevin/skillz
+source_path: skills/authored/motivation-focus-assessment/SKILL.md
+source_class: first-party-authored
+license: MIT
+relationship: newly-authored-original
+copyright_holder: Kevin Knapp
+license_evidence_path: skills/authored/motivation-focus-assessment/LICENSE
+curated_at: "2026-12-05"
+last_checked_at: "2026-12-05"
+availability: in-repo
+local_path: skills/authored/motivation-focus-assessment/SKILL.md
+permission_tier: generate-only; no persistence or external actions
+portability: high
+review_status: needs-re-review
+dependency_status: self-contained
+dependencies: "Nine-file standalone development candidate; no external runtime or network."
+content_blob_sha: 32c93f229706534ca9c5d11a487f8a598de2c1a6
+complete_package_tree_sha: 718ba89556395b75a497051ca37d9d07e10451a7
+import_eligibility: review-required
+source_rights: "Original MIT-authored non-scored material; no proprietary questionnaire or scoring."
+rationale: >-
+  Owner v1.0.0 promotion candidate; v0.9.1 independent acceptance and completed delivery retained as historical evidence in #1174 and prior review receipts. Only version labels changed; exact v1.0.0 independent delta acceptance, integrated checks, owner release authority and public delivery verification pending. Prior limitations preserved; no behavioral, native-host, professional or psychometric validation claim. Historical prior-version evidence follows: 
+  Independent exact v0.9.1 ACCEPT_SCOPE stable portable reference only: https://github.com/Knapp-Kevin/skillz/issues/1174#issuecomment-7444407674. Seven findings resolved; targeted checker and engine QA pass; 152 behavioral definitions NOT_RUN, 86 source anchors. Ten static packaging profiles ready; ChatGPT and OpenClaude-other unassessed. BFAS source rights limitation verified; seven academic citations and SDT permission statement not retrieved by reviewer (advisory; no copied items). Contextual model reviewer independence; no numeric rubric, native, psychometric, consumer or professional validation. Owner gate and integration/publication verification pending.

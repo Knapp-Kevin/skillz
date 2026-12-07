@@ -1,0 +1,28 @@
+schema_version: 1
+skill_name: communication-style-assessment
+display_name: "Communication Style Assessment"
+skill_version: "1.0.0"
+source_id: local-skills
+source_repository: https://github.com/Knapp-Kevin/skillz
+source_path: skills/authored/communication-style-assessment/SKILL.md
+source_class: first-party-authored
+license: MIT
+relationship: newly-authored-original
+copyright_holder: Kevin Knapp
+license_evidence_path: skills/authored/communication-style-assessment/LICENSE
+curated_at: "2026-12-04"
+last_checked_at: "2026-12-04"
+availability: in-repo
+local_path: skills/authored/communication-style-assessment/SKILL.md
+permission_tier: generate-only; no persistence or external actions
+portability: high
+review_status: needs-re-review
+dependency_status: self-contained
+dependencies: "Six-file standalone reference candidate; no external runtime or network."
+content_blob_sha: c4f23f742f5416e546d4d52803975d5780b8b1d1
+complete_package_tree_sha: 12629b8da81d601c8c95b4c9e8ae72b29be071e4
+import_eligibility: review-required
+source_rights: "Original MIT-authored material; no copied proprietary questionnaire or scoring."
+rationale: >-
+  Owner v1.0.0 promotion candidate; v0.9.1 independent acceptance and completed delivery retained as historical evidence in #1141 and prior review receipts. Only version labels changed; exact v1.0.0 independent delta acceptance, integrated checks, owner release authority and public delivery verification pending. Prior limitations preserved; no behavioral, native-host, professional or psychometric validation claim. Historical prior-version evidence follows: 
+  Independent exact v0.9.1 ACCEPT_SCOPE for stable portable source reference only: https://github.com/Knapp-Kevin/skillz/issues/1141#issuecomment-7429873717. Seven static regression suites (167 checks) passed; ten assessed host packaging profiles ready, two unassessed; three hosted workflows passed. Four single-run controlled emulation scripts reported successful, not native host tests. 92 behavioral definitions NOT_RUN as suite; 54 source anchors verified. Seven reviewer advisories, unrelated registry validation failures, vendor rights owner confirmation and contextual same-account independence limitations retained. Owner gate, integrated-head checks and actual delivery pending. No numeric rubric, professional, psychometric or production validation. See docs/reviews/2026-12-04-communication-style-assessment-v091-admission.md.

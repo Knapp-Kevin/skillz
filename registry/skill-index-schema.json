@@ -1,0 +1,142 @@
+{
+  "schema_version": 1,
+  "authority": "target-canonical-index",
+  "path": "registry/skills.csv",
+  "row_model": "one candidate per exact source revision; distinct evidence-only rows during migration",
+  "identity": [
+    "skill_id",
+    "revision_id",
+    "index_row_id",
+    "record_role"
+  ],
+  "quality_dimensions": [
+    "effectiveness",
+    "completeness",
+    "reliability",
+    "activation_precision",
+    "efficiency",
+    "resilience",
+    "adaptability",
+    "usability",
+    "self_sufficiency",
+    "added_value"
+  ],
+  "quality_scale": {
+    "minimum": 0,
+    "maximum": 100,
+    "missing": "empty",
+    "rule": "Only dimension-specific measured values with exact evidence. No conversion of legacy scores."
+  },
+  "classification": [
+    "capability_domain",
+    "capability_subdomain",
+    "industry",
+    "function",
+    "task_type",
+    "intended_outcome",
+    "lifecycle_stage",
+    "classification_basis"
+  ],
+  "compatibility": [
+    "target_model_family",
+    "target_model_version",
+    "target_agent_host",
+    "required_capabilities",
+    "reasoning_requirements",
+    "operating_system",
+    "dependencies",
+    "model_assumptions",
+    "portability",
+    "tested_environments",
+    "compatibility_evidence"
+  ],
+  "qualification": [
+    "security_gate",
+    "authority_gate",
+    "privacy_gate",
+    "rights_gate",
+    "dependency_gate",
+    "host_gate",
+    "source_integrity_gate",
+    "originality",
+    "evidence_maturity",
+    "usage_eligibility",
+    "qualification_scope"
+  ],
+  "legacy_policy": "Preserve legacy scores as evidence, not forward quality. Exact negative dispositions carry forward as exclusions only; historical positive reviews never grant approval. Retired exact rows and historical evidence-only rows are not selectable. Unknown is never pass.",
+  "availability": [
+    "source_access",
+    "acquisition_terms",
+    "license_scope",
+    "license_evidence",
+    "rights_use",
+    "rights_adapt",
+    "rights_redistribute",
+    "commercial_use",
+    "license_obligations",
+    "availability_status"
+  ],
+  "availability_policy": {
+    "rights_states": [
+      "permitted",
+      "conditional",
+      "prohibited",
+      "unknown"
+    ],
+    "access_states": [
+      "public",
+      "account-required",
+      "restricted",
+      "unavailable",
+      "unknown"
+    ],
+    "acquisition_states": [
+      "free",
+      "paid",
+      "subscription",
+      "negotiated",
+      "unknown"
+    ],
+    "availability_states": [
+      "available",
+      "conditional",
+      "unavailable",
+      "unknown",
+      "historical-only"
+    ],
+    "rule": "Resolve availability for the requested action, recipient, commercial context and exact package. A recorded license name or public URL alone never clears rights or access. Preserve mixed-license assets and dependency restrictions. Availability is independent of quality, technical compatibility and usage eligibility."
+  },
+  "identifier_encoding": {
+    "algorithm": "sha256",
+    "format": "64 lowercase hex characters",
+    "skill_id": "SHA-256 of JSON [normalized repository, source path], or [authored, declared ID] for authored skills",
+    "revision_id": "SHA-256 of JSON [skill_id, source revision, entrypoint blob, package tree]",
+    "index_row_id": "SHA-256 of original identity or evidence-only isolation key",
+    "note": "Source repository, path, revision and fingerprints remain explicit; redundant legacy lineage serialization is not exported."
+  },
+  "usage_eligibility_states": [
+    "approved",
+    "conditional",
+    "reference-only",
+    "rejected",
+    "retired",
+    "unassessed",
+    "historical-only"
+  ],
+  "fingerprints": {
+    "columns": [
+      "blob",
+      "tree",
+      "package_sha256",
+      "evaluated_package_sha256",
+      "fingerprint",
+      "fingerprint_algorithm"
+    ],
+    "blob": "Git entrypoint blob SHA-1 at recorded source pin; does not cover support files.",
+    "tree": "Git complete package tree SHA-1 at recorded source pin; independent of unrelated repository commits. Blank if not established.",
+    "package_sha256": "SHA-256 of UTF-8 prefix skillz-package-manifest-v1 plus newline and compact JSON array of [Git file mode, package-relative path, SHA-256 of exact Git blob bytes] in recursive git ls-tree order. Symlinks hash link text, not targets. Computed for authored packages; external blank until bytes are available and verified. Do not hash an old SHA-1 and call it a content SHA-256.",
+    "evaluated_package_sha256": "Exact package_sha256 bound by new quality evaluation receipts; blank until matching full-package evidence exists. A mismatch invalidates current evaluation claims. Legacy evidence retains its original scope.",
+    "fingerprint": "Original recorded historical review fingerprint, not inferred current content.",
+    "fingerprint_algorithm": "Algorithm of original recorded review fingerprint. Distinguish entrypoint and package review scopes."
+  }
+}

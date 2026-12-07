@@ -30,7 +30,7 @@ Then:
 
 1. inspect the minimum relevant, appropriately authorized evidence needed to identify durable working patterns: recurring user requests, meaningful corrections, repeated workflows, operational constraints and existing skills, not just frequently mentioned topics;
 2. distinguish observed needs, supported inferences and provisional adjacent opportunities; translate stable workflows and consequential gaps into capability requirements before searching by skill name;
-3. start from the capability directory, then compare existing user/project skills, governed third-party records, pinned and tracked external references, discovery leads, and first-party records without source priority. The directory is sparse; expand by capability search when unassessed;
+3. start from `registry/skills.csv` after checking existing user/project skills and host capabilities; compare authored and external candidates without source priority. Resolve missing metadata or coverage from supporting ledgers only as necessary;
 4. inspect both whole-skill fit and reusable components, including required scripts, templates, references, fixtures, or other package material;
 5. gate unchanged third-party reuse on exact-version semantic quality, applicable package-security evidence, provenance, licensing, dependencies, authority, portability, identity confidence, and user fit;
 6. choose explicitly among reuse, refinement, adaptation, supplementation, composition, custom creation, helper/checklist, dynamic handling, or no skill;

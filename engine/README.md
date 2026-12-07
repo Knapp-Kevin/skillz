@@ -72,6 +72,20 @@ separates canonical corrections from private, opt-in consumer preferences.
 It reuses Bootstrap, Forge, Eval and the refinement handoff, **not** a
 second engine, automatic updater, hosted runtime or new release cadence.
 
+## Canonical index freshness (maintainer-only)
+
+The [canonical skill index](../registry/skills.csv) is the discovery authority. From a trusted repository checkout, an authorized maintainer can run:
+
+```sh
+python3 -B engine/index_freshness.py --root .
+```
+
+The read-only JSON report binds the exact checked-out commit (not uncommitted files), CSV SHA-256, and current authored package identities. It detects new, removed, changed and metadata-drifted authored records (including capability routes and review-evidence references), stale authored source-index pins, and mismatched or unbound evaluation fingerprints. Matching Git trees avoid recalculating unchanged content hashes. The command never writes a CSV, installs or executes a skill, or grants approval. Add `--check` for exit 3 when reconciliation is required; exit 2 indicates invalid/unavailable input. Unassessed quality alone is not content drift. Changes within an unchanged companion path and external source freshness remain not assessed; a local audit cannot establish current upstream bytes. This report is an incremental maintenance input, not a second catalog, scheduled process, or automatic update service.
+
+### Controlled authored reconciliation
+
+After an authorized maintainer reconciles the authored source index's exact tree/blob pins, use `python3 -B engine/index_freshness.py --root . --candidate /approved/new/skills.csv` to generate a **new, non-overwriting** candidate CSV from committed inputs. Do not target the canonical file directly. Review the input/candidate hashes and delta before adopting it in a governed PR. Unchanged records retain their original serialized text; removed and superseded authored records become nonselectable evidence-only rows, with immutable prior CSV/row references. New or substantively changed packages get no inherited quality or positive qualification; only pure discovery metadata changes with matching digest and recorded quality evidence may retain existing claims, without new approval. Same-content stronger negative dispositions persist across all prior authored revisions, including reverts and removal/re-addition. The audit resolves matching historical restrictions from their immutable pre-archive CSV references; missing, mismatched or unavailable history blocks affected reconciliation. Retired content cannot be automatically revived. Stale authored source-index pins block generation. A no-change candidate is byte-identical. This is not external-source synchronization or approval, and no automatic write to the canonical index occurs.
+
 ## Repository-maintenance procedures
 
 Other procedures support occasional curation or maintenance, such as:

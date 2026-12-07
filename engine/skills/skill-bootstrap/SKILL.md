@@ -232,18 +232,18 @@ If the behavior is too volatile, trivial, or rare for a skill, classify it `DYNA
 
 ## S4 — Discover skills and components
 
-Search by capability and controlled metadata, not filename resemblance alone. Use `registry/capability-directory.json` as the **navigation map**, not as an exhaustive identity database: most domain slots are still unassessed and only a subset of reviews have individual links. See [consumer discovery and installation](../../../docs/consumer-discovery-and-installation.md).
+Search by capability and controlled metadata, not filename resemblance alone. Use `registry/skills.csv` as the single canonical discovery index. See [consumer discovery and installation](../../../docs/consumer-discovery-and-installation.md).
 
 Search in this order when available:
 
 1. user's existing skills/instructions and current project/repository skills, to establish actual needs and avoid duplication;
 2. built-in host capabilities, to determine whether an additional skill is needed;
-3. **capability-matched candidates across the entire indexed ecosystem together**: individually governed third-party records in `registry/skills/` and `registry/verification/`, tracked and pinned upstream reference sources in `registry/sources.yaml` and `skills/sources/`, and first-party `skills/` records. These are parallel discovery surfaces, **not a ranking**. Use capability fit, evidence and licensing, not source ownership, to determine which candidate to inspect first;
+3. **capability-matched candidates across the entire indexed ecosystem together**: filter the canonical CSV across both authored and external records; consult exact-source companions or legacy ledgers only for evidence/coverage gaps. Use capability fit, evidence and licensing, not source ownership;
 4. live external discovery for meaningful capability gaps or missing alternatives, including beyond the registered corpus when the user's task warrants it.
 
-When the capability directory has no linked candidate, **continue** by searching the governed verification/provenance companions and pinned/tracked upstream packages with capability terms, synonyms and mechanism clues, then accessible discovery-only leads. An empty map entry is not a negative search result. State which surfaces were inaccessible or did not have a machine-readable index. Never assume a fixed corpus denominator or stop discovering because a historical review count was reached.
+When the CSV lacks relevant metadata or credible candidates, search applicable supporting ledgers and exact-source records. Disclose inaccessible scope. Do not treat missing classification as absence or claim exhaustive discovery from an incomplete search.
 
-For additional discovered-only candidates, inspect the [pinned dynamic discovery frontier](../../../registry/discovery/dynamic-four-source-frontier-20261101.json) and follow each indexed source manifest (including chunked `parts[]` inventories). Path/blob/shape listings are leads only. Inspect whole packages, license text, authority and evidence before an unchanged-reuse recommendation. These observed source snapshots may grow; do not treat their path counts as a target.
+For unresolved coverage gaps, the [pinned dynamic discovery frontier](../../../registry/discovery/dynamic-four-source-frontier-20261101.json) is supporting evidence, not a separate mandatory entrypoint. Inspect whole packages, license text, authority and evidence before unchanged-use approval.
 
 
 ### Discovery precision, recall and coverage checks

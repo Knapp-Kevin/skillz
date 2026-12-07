@@ -55,6 +55,13 @@ jobs:
           set -euo pipefail
           python3 -B scripts/qa/test-readme-onboarding.py
           python3 -B scripts/qa/test-engine-contracts.py
+          python3 -B engine/test_index_freshness.py
+          python3 -B engine/index_freshness.py --root . > /tmp/skill-index-freshness.json
+          candidate_dir="$(mktemp -d)"
+          python3 -B engine/index_freshness.py --root . --candidate "$candidate_dir/skills.csv" > "$candidate_dir/receipt.json"
+          python3 -c 'import hashlib,json,pathlib,sys; x=json.load(open(sys.argv[1])); p=pathlib.Path(sys.argv[2]); assert hashlib.sha256(p.read_bytes()).hexdigest()==x["candidate_sha256"]; print(x)' "$candidate_dir/receipt.json" "$candidate_dir/skills.csv"
+          if cmp -s registry/skills.csv "$candidate_dir/skills.csv"; then echo "Canonical CSV candidate byte-identical"; fi
+          python3 -c 'import json; x=json.load(open("/tmp/skill-index-freshness.json")); print({k:v for k,v in x.items() if k!="records"})'
           python3 -B scripts/qa/test-engine-refinement-cases.py
           python3 -B scripts/qa/test-engine-packs.py
           python3 -B engine/packs/check_pack.py --root skills/authored/accounting-finance
@@ -72,6 +79,7 @@ jobs:
           python3 -B scripts/qa/test-acceptance-plan.py
           python3 -B scripts/qa/test-acceptance-ledger.py
           python3 -B scripts/qa/test-source-acceptance.py
+          python3 -B skills/authored/personality-assessment/scripts/score.py --self-test
           python3 -B -m unittest discover -s engine/builder -p 'test_trial*.py' -v
           python3 -B scripts/qa/test_sales_methodology_contract.py
       - name: Full authored host packaging matrix and admission gate

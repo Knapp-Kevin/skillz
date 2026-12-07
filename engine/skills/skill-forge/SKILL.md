@@ -45,7 +45,7 @@ instructions** tell the consuming agent to examine the delivered result
 at every meaningful execution and surface only evidence-backed improvement
 signals. Include a clean-success `NO_ACTION` example and a failure case in
 which the proposed self-improvement must be held for independent qualification.
-8. Bind first-party provenance under `registry/skills/local-skills/<slug>.yaml` and the paired exact-version verification under `registry/verification/local-skills/<slug>.yaml` to **both** the actual SKILL.md blob and complete package tree. Record the controlled taxonomy, rubric score, disposition, dependency closure, rights, authority, package-security state and behavioral-validation state honestly. Recheck all local references and bundled files. A changed file invalidates the previous package-specific verdict until re-reviewed; never import an old version's passing tests or grade into a new version. Static scenarios do not establish behavioral `validated`.
+8. Bind first-party provenance under `registry/skills/local-skills/<slug>.yaml` and the paired exact-version verification under `registry/verification/local-skills/<slug>.yaml` to **both** the actual SKILL.md blob and complete package tree. Record the capability classification, independent quality evidence, disposition, dependency closure, rights, authority, package-security state and behavioral-validation state honestly. Recheck all local references and bundled files. A changed file invalidates the previous package-specific verdict until re-reviewed; never import an old version's passing tests or grade into a new version. Static scenarios do not establish behavioral `validated`.
 9. For new or materially revised user-facing packages, record the **separate** exact-package security evidence state under `docs/security-scanning.md`. Static source review is the primary qualification method; an external scanner is optional supplementary evidence, not a universal admission or merge prerequisite. Missing, incomplete, failed, or stale scanner evidence must retain its truthful status, and credible unresolved security findings must be remediated or held before recommending unchanged use. Any scanner execution requires separate host authorization.
 10. Do not publish/count a new governed user-facing skill as admitted until the required provenance, semantic, security, licensing, and authorization decisions are satisfied. If blocked, keep the candidate explicitly unadmitted; preserve useful draft/reference material without inflating inventory.
 11. After a material admitted tranche, update only the **affected** human-navigation and canonical index surfaces that actually derive from the live repository state. Keep the root `README.md` a durable public-facing introduction, **not a running maintenance log**. Use appropriate workboard, issue, review or historical records for provenance and progress. Do not mechanically update every index file, invent counts, or count an unmerged draft as published.
@@ -179,7 +179,7 @@ actual package** instead of collecting an unlimited series of suggestions:
 Repeat only while material defects remain, expected improvement exceeds
 cost and authorized checks remain available. Stop on a supported good
 result, no real improvement, regression, a hard unknown or exhausted
-authority/budget. Never water down the rubric, ignore older tests or
+authority/budget. Never water down the quality or qualification standard, ignore older tests or
 promote a source merely because it has been edited many times.
 
 This complete algorithm must remain in this engine source; no consumer
@@ -232,4 +232,4 @@ or arbitrary model benchmarks for static skill admission.
 - Never delete a skill-owned script/reference/template/component merely because the repository engine is passive.
 - Never overwrite an existing skill without first understanding the existing package and why the change is justified.
 - Never claim semantic review, scanner execution, behavioral validation, provenance, or metadata were updated if they were not.
-- Do not equate a ready PR or a high rubric score with authorized admission.
+- Do not equate a ready PR or a high quality measurement with authorized admission.

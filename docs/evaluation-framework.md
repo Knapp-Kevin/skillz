@@ -2,9 +2,9 @@
 
 `skillz` evaluates skills as **instruction artifacts and skill packages**, not as software deployed by this repository.
 
-The repository is passive. It does not own a runtime, CI system, benchmark harness, model fleet, or behavioral-success metric. The evaluation goal is to give the acting agent the best available information about what a skill does, where it came from, what it requires, what authority it assumes, how portable it is, and whether its instructions are clear enough to be useful.
+The repository is passive. It does not require an always-on runtime, model fleet or universal benchmark harness. Authorized agents can run bounded tests and record dimension-specific outcomes. The evaluation goal is to give the acting agent the best available information about what a skill does, where it came from, what it requires, what authority it assumes, how portable it is, and whether its instructions are clear enough to be useful.
 
-The normative scoring standard is [`skill-verification.md`](skill-verification.md).
+The sole forward quality and selection standard is [canonical skill index](canonical-skill-index.md). [Skill verification](skill-verification.md) supplies supporting evidence and safety procedures.
 
 ## Responsibility boundary
 
@@ -40,7 +40,7 @@ discovered
   -> source vetting when the source is new
   -> selective individual skill review
   -> provenance + exact identity
-  -> structured semantic score
+  -> independent quality profile + separate qualification gates
   -> decisive state/disposition
   -> optional stronger static scenario/adversarial reading
   -> optional actual external behavioral/adversarial validation (separate evidence)
@@ -133,7 +133,7 @@ The stronger `validated` state requires **actual representative external host-ex
 - `stale`: prior judgment should not be inherited silently after material change.
 - `rejected` / `retired`: excluded from normal unchanged selection.
 
-See [`skill-verification.md`](skill-verification.md) for the rubric and thresholds.
+See [canonical skill index](canonical-skill-index.md) for the ten dimensions, evidence requirements and selection criteria. Historical semantic labels are not current approval; no overall score or threshold applies.
 
 ## Curation principle
 

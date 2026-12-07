@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "snapshot_date": "2026-12-03",
-  "purpose": "Searchable governed review companions: 44 current authored, 995 external, 44 retired historical. Listing is not approval; wider discovery and historic evaluation ledgers remain separate.",
+  "snapshot_date": "2026-12-05",
+  "purpose": "Searchable governed review companions: 47 current authored, 995 external, 44 retired historical. Listing is not approval; wider discovery and historic evaluation ledgers remain separate.",
   "lookup": "For id source/skill, read registry/verification/source/skill.yaml and registry/skills/source/skill.yaml. Read complete exact source and license/notice evidence. Search retired_legacy_ids for historical context only; retirement or discovery is not reuse authority.",
-  "source_snapshot": "8cdb6d018f3bce19e651c4abc11377b34e41f539 plus exact TCC v1.0.0 admission companions in this change; historical extension blocks retain their original source-era evidence.",
+  "source_snapshot": "158bffaa75d9fac0aac588e9cdf4df514ae6f16a plus Composer v1.0.0 integration candidate",
   "record_counts": {
-    "first_party": 44,
+    "first_party": 48,
     "third_party": 995,
-    "total": 1039
+    "total": 1043
   },
   "first_party_ids": [
     "local-skills/accounting-finance",
@@ -17,6 +17,7 @@
     "local-skills/character-motivation-interview",
     "local-skills/ci-guard",
     "local-skills/claim-evidence-adjudicator",
+    "local-skills/communication-style-assessment",
     "local-skills/connector-capability-risk-review",
     "local-skills/context-continuation-contract",
     "local-skills/decision-record-steward",
@@ -33,9 +34,11 @@
     "local-skills/mcp-tool-surface-auditor",
     "local-skills/meddpicc-opportunity-assurance",
     "local-skills/metadata-taxonomy-steward",
+    "local-skills/motivation-focus-assessment",
     "local-skills/narrative-scene-gap-audit",
     "local-skills/offline-hyperv-qual-vm",
     "local-skills/personal-operations-control-board",
+    "local-skills/personality-assessment",
     "local-skills/pr-integration-surgeon",
     "local-skills/privilege-exposure-mapper",
     "local-skills/professional-market-evidence-scout",
@@ -53,7 +56,8 @@
     "local-skills/statement-variance-reviewer",
     "local-skills/technical-competency-calibration",
     "local-skills/technology-change-intelligence",
-    "local-skills/work-period-evidence-reporter"
+    "local-skills/work-period-evidence-reporter",
+    "local-skills/user-collaboration-profile-composer"
   ],
   "third_party_ids": [
     "addyosmani-agent-skills/api-and-interface-design",
@@ -1581,13 +1585,13 @@
     "corpus_wide_novelty_claim": false
   },
   "identity_reconciliation": {
-    "source_commit": "8cdb6d018f3bce19e651c4abc11377b34e41f539",
-    "paired_verification_and_provenance": 1083,
-    "current_list_identities": 1039,
+    "source_commit": "158bffaa75d9fac0aac588e9cdf4df514ae6f16a",
+    "paired_verification_and_provenance": 1087,
+    "current_list_identities": 1043,
     "retired_historical": 44,
-    "all_companion_identities": 1083,
+    "all_companion_identities": 1087,
     "capability_directory_note": "Dated partial capability crosswalk, not updated by identity reconciliation. Consult current companions.",
     "historical_evidence": "Migration, registry/reviews, registry/evaluation, historic issues and source snapshots remain searchable; census is not a count of every historical evaluation event.",
-    "scope_note": "Current base census plus one exact authored package and matching companion pair; verify at integration tree."
+    "scope_note": "Composer v1.0.0 integration candidate; verify at canonical integration. Independent predecessor acceptance retained, exact final-version admission pending."
   }
 }

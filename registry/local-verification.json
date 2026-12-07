@@ -1021,8 +1021,8 @@
       "skill_name": "technical-competency-calibration",
       "local_path": "skills/authored/technical-competency-calibration/SKILL.md",
       "fingerprint_algorithm": "git-blob-sha1",
-      "content_blob_sha": "b4cb6b94e4089d371cce12014111d6cbe8f8ab55",
-      "complete_package_tree_sha": "9c4f40c4316b6fe49a51096bc3153e3b294ef2dd",
+      "content_blob_sha": "65fbe1f10b50b2f7861b79ad7c4fd47a6d6ac8f3",
+      "complete_package_tree_sha": "4ded519e8e50b051a0618b1f52381d5098942473",
       "verification_status": "unverified",
       "validation_status": "not-run",
       "rubric_score": "NOT_ASSESSED_NUMERIC_RUBRIC",
@@ -1048,10 +1048,10 @@
           "high"
         ]
       },
-      "notes": "Independent exact v1.2.0 ACCEPT_SCOPE for stable portable reference, source only: https://github.com/Knapp-Kevin/skillz/issues/1112#issuecomment-7422365995. F1–F4 resolved; 10/10 assessed hosts ready, 2 unassessed; six applicable independent test scripts passed, three hosted workflows passed. 32 A12 definitions and 33 source cases NOT_RUN as behavioral trials. Same-account contextual independence disclosed; owner gate and canonical delivery pending. No native, comparative, professional or PDF behavior claim or numeric rubric promotion. See docs/reviews/2026-12-04-technical-competency-calibration-v120-admission.md.",
+      "notes": "Independent exact v1.3.0 ACCEPT_SCOPE for stable portable reference, source only: https://github.com/Knapp-Kevin/skillz/issues/1129#issuecomment-7426876032. No material findings; N1/N2 retained as non-blocking advisories, N3 addressed by staged admission metadata. Targeted checker 10/10 assessed package-ready, 2 unassessed; 12 independent regression scripts and 3 exact-head hosted workflows passed. 31 A13 definitions and 59 source cases NOT_RUN as behavioral trials. Contextual same-account independence disclosed; owner gate, integrated-head checks and canonical delivery pending. No native, comparative, professional or psychometric validation or numeric rubric promotion. See docs/reviews/2026-12-04-technical-competency-calibration-v130-admission.md.",
       "reviewed_at": "2026-12-04",
-      "previous_content_blob_sha": "7e8622920687393146a317bc28f2b00415b9a17c",
-      "previous_package_tree_sha": "9d3b55b476f9aad9635da4f114f9046b7a3fb7c6"
+      "previous_content_blob_sha": "b4cb6b94e4089d371cce12014111d6cbe8f8ab55",
+      "previous_package_tree_sha": "9c4f40c4316b6fe49a51096bc3153e3b294ef2dd"
     },
     {
       "skill_name": "mcp-tool-surface-auditor",
@@ -1125,6 +1125,105 @@
       },
       "notes": "Exact v1.0.0 independent G5 ACCEPT_SCOPE for stable portable reference, source only: https://github.com/Knapp-Kevin/skillz/issues/1101#issuecomment-7423040135; separate receipt 7422714130. Carried 19/20 static rubric, no material findings; 10/10 assessed profiles ready, 2 unassessed HOLD, 82 fictional scenarios and 70 source cases NOT_RUN. Context-only reviewer separation disclosed; owner admission/publication decision pending. Native, installation, professional, comparative and consumer outcomes NOT_RUN.",
       "reviewed_at": "2026-12-04"
+    },
+    {
+      "skill_name": "communication-style-assessment",
+      "local_path": "skills/authored/communication-style-assessment/SKILL.md",
+      "fingerprint_algorithm": "git-blob-sha1",
+      "content_blob_sha": "c4f23f742f5416e546d4d52803975d5780b8b1d1",
+      "complete_package_tree_sha": "12629b8da81d601c8c95b4c9e8ae72b29be071e4",
+      "verification_status": "unverified",
+      "validation_status": "not-run",
+      "rubric_score": "NOT_ASSESSED_NUMERIC_RUBRIC",
+      "tags": {
+        "use_case": [
+          "communication",
+          "evaluation"
+        ],
+        "lifecycle": [
+          "discovery",
+          "design"
+        ],
+        "characteristic": [
+          "evidence-first",
+          "human-review",
+          "safety-bounded"
+        ],
+        "authority": [
+          "generate-only"
+        ],
+        "portability": [
+          "high"
+        ]
+      },
+      "notes": "Owner v1.0.0 promotion candidate; v0.9.1 independent acceptance and completed delivery retained as historical evidence in #1141 and prior review receipts. Only version labels changed; exact v1.0.0 independent delta acceptance, integrated checks, owner release authority and public delivery verification pending. Prior limitations preserved; no behavioral, native-host, professional or psychometric validation claim. Historical prior-version evidence: Independent exact v0.9.1 ACCEPT_SCOPE for stable portable source reference only: https://github.com/Knapp-Kevin/skillz/issues/1141#issuecomment-7429873717. Seven static regression suites (167 checks) passed; ten assessed host packaging profiles ready, two unassessed; three hosted workflows passed. Four single-run controlled emulation scripts reported successful, not native host tests. 92 behavioral definitions NOT_RUN as suite; 54 source anchors verified. Seven reviewer advisories, unrelated registry validation failures, vendor rights owner confirmation and contextual same-account independence limitations retained. Owner gate, integrated-head checks and actual delivery pending. No numeric rubric, professional, psychometric or production validation. See docs/reviews/2026-12-04-communication-style-assessment-v091-admission.md.",
+      "reviewed_at": "2026-12-04"
+    },
+    {
+      "skill_name": "personality-assessment",
+      "local_path": "skills/authored/personality-assessment/SKILL.md",
+      "fingerprint_algorithm": "git-blob-sha1",
+      "content_blob_sha": "61989af76e70c24a2335c99357a75cf5c23135a5",
+      "complete_package_tree_sha": "0b9e2685daa650be72971fbc03dcf7dc94ae663f",
+      "verification_status": "unverified",
+      "validation_status": "not-run",
+      "rubric_score": "NOT_ASSESSED_NUMERIC_RUBRIC",
+      "tags": {
+        "use_case": [
+          "evaluation",
+          "communication"
+        ],
+        "lifecycle": [
+          "discovery",
+          "design"
+        ],
+        "characteristic": [
+          "evidence-first",
+          "human-review",
+          "safety-bounded"
+        ],
+        "authority": [
+          "generate-only"
+        ],
+        "portability": [
+          "high"
+        ]
+      },
+      "notes": "Owner v1.0.0 promotion candidate; v0.9.2 independent acceptance and completed delivery retained as historical evidence in #1153 and prior review receipts. Only version labels changed; exact v1.0.0 independent delta acceptance, integrated checks, owner release authority and public delivery verification pending. Prior limitations preserved; no behavioral, native-host, professional or psychometric validation claim. Historical prior-version evidence: Independent exact v0.9.2 ACCEPT_SCOPE stable portable reference only: https://github.com/Knapp-Kevin/skillz/issues/1153#issuecomment-7444407510. All eight findings resolved; 4269 scorer assertions on Python 3.11/3.12/3.13, 2100 equivalence vectors zero differences, earlier 39200 comparisons preserved; 550/550 primary-source machine comparisons, declared exclusions O6/O:Inqu/SPI; no executable wording oracle, long-route anchors and adapted interleaving not independently verified against original administration. 162 behavioral definitions NOT_RUN; 74 anchors. Ten static packaging profiles ready; ChatGPT and OpenClaude-other unassessed. Contextual model reviewer independence; no numeric rubric, native, psychometric, consumer or professional validation. Owner gate and integration/publication verification pending.",
+      "reviewed_at": "2026-12-05"
+    },
+    {
+      "skill_name": "motivation-focus-assessment",
+      "local_path": "skills/authored/motivation-focus-assessment/SKILL.md",
+      "fingerprint_algorithm": "git-blob-sha1",
+      "content_blob_sha": "32c93f229706534ca9c5d11a487f8a598de2c1a6",
+      "complete_package_tree_sha": "718ba89556395b75a497051ca37d9d07e10451a7",
+      "verification_status": "unverified",
+      "validation_status": "not-run",
+      "rubric_score": "NOT_ASSESSED_NUMERIC_RUBRIC",
+      "tags": {
+        "use_case": [
+          "communication",
+          "evaluation"
+        ],
+        "lifecycle": [
+          "discovery",
+          "design"
+        ],
+        "characteristic": [
+          "evidence-first",
+          "human-review",
+          "safety-bounded"
+        ],
+        "authority": [
+          "generate-only"
+        ],
+        "portability": [
+          "high"
+        ]
+      },
+      "notes": "Owner v1.0.0 promotion candidate; v0.9.1 independent acceptance and completed delivery retained as historical evidence in #1174 and prior review receipts. Only version labels changed; exact v1.0.0 independent delta acceptance, integrated checks, owner release authority and public delivery verification pending. Prior limitations preserved; no behavioral, native-host, professional or psychometric validation claim. Historical prior-version evidence: Independent exact v0.9.1 ACCEPT_SCOPE stable portable reference only: https://github.com/Knapp-Kevin/skillz/issues/1174#issuecomment-7444407674. All seven findings resolved; targeted host checker and engine QA pass; 152 behavioral definitions NOT_RUN, 86 anchors; ten static packaging profiles ready, ChatGPT and OpenClaude-other unassessed. Original non-scored prompts; BFAS source rights limitation verified; seven academic citations and SDT permission statement not retrieved by reviewer (advisory, no copied items). Contextual model reviewer independence; no numeric rubric, native, psychometric, consumer or professional validation. Owner gate and integration/publication verification pending.",
+      "reviewed_at": "2026-12-05"
     }
   ],
   "retired_legacy_records": [

@@ -14,7 +14,8 @@ reviewed_at: '2026-11-17'
 verification_status: needs-re-review
 verification_basis: updated-feedback-and-multiturn-text-pending-exact-source-review
 validation_status: not-run
-validation_note: "Current SKILL has optional sanitized feedback and multi-turn continuity. Previous tests apply to previous source SHA only; current host behavioral validation NOT_RUN."
+validation_note: >-
+  Current SKILL has optional sanitized feedback and multi-turn continuity. Previous tests apply to previous source SHA only; current host behavioral validation NOT_RUN.
   Incomplete is not validated.
 behavioral_evidence_path: docs/evals/2026-11-17-melody-motif-bounded-pilot.md
 rubric: docs/skill-verification.md
