@@ -1,14 +1,14 @@
 schema_version: 1
 skill_name: user-collaboration-profile-composer
-skill_version: "1.0.0"
+skill_version: "1.0.1"
 source_id: local-skills
 license_spdx: MIT
 license_evidence_path: skills/authored/user-collaboration-profile-composer/LICENSE
 copyright_holder: Kevin Knapp
 local_path: skills/authored/user-collaboration-profile-composer/SKILL.md
 fingerprint_algorithm: git-blob-sha1
-content_blob_sha: 9ec3bccc64b19f4da7a8fab681615fb1c5345cfc
-complete_package_tree_sha: 882908b7a8aef82fccf543d6f32516362d79ad3e
+content_blob_sha: 1b5f9900de63b00772506653420b4575d0e94697
+complete_package_tree_sha: ddc4f8eeff36373e39ce907c6a3232fb05067e0e
 characterized_at: "2026-12-06"
 verification_status: needs-re-review
 verification_basis: author-development-candidate
@@ -22,4 +22,4 @@ tags:
   authority: [read-only]
   portability: high
 notes: >-
-  G4 independent ACCEPT_SCOPE for exact v0.9.1 predecessor: https://github.com/Knapp-Kevin/skillz/pull/1215#issuecomment-7461859000. Five findings closed, six targeted fictional fresh-agent scenarios passed (L12 harness-emulated runtime absence/verified custody); 38-turn predecessor walkthrough and protected safeguards retained where applicable. Same-harness, reviewer-scripted, single-run samples; no native-host, psychometric, professional or consumer validation, no numeric rubric. Nonblocking floor-wording advisory retained. v1.0.0 candidate changes only root version metadata, 42/43 members and all 35 pins unchanged. Final exact-version independent delta adjudication, integrated qualification and public verification pending. Reference-only; no production qualification claim.
+  Documentation-only v1.0.1 candidate: new human-facing README, version metadata, manifest README member, canonical inventory count (44). All 40 other original members and all 35 dependency pins unchanged; no assessment behavior changed. Delivered v1.0.0 predecessor exact package tree 882908b7a8aef82fccf543d6f32516362d79ad3e; independent G4 https://github.com/Knapp-Kevin/skillz/pull/1215#issuecomment-7461859000; final acceptance/owner decision https://github.com/Knapp-Kevin/skillz/pull/1215#issuecomment-7462370625; public verification https://github.com/Knapp-Kevin/skillz/issues/1132#issuecomment-7462477237. Prior limits and floor-wording advisory retained; no new numeric rubric, professional/psychometric/native host or consumer efficacy claim. Final changed-byte review and public delivery pending.
