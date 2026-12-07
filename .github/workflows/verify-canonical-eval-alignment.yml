@@ -1,7 +1,7 @@
 name: Canonical evaluation alignment verification
 on:
-  push:
-    branches: [qual/588-evaluation-alignment]
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
     paths: ['docs/evaluation-framework.md','engine/skills/skill-eval/SKILL.md','scripts/qa/test-engine-contracts.py','.github/workflows/verify-canonical-eval-alignment.yml']
 permissions:
   contents: read
