@@ -1,0 +1,78 @@
+name: Accounting v1.0.1 public delivery readback
+on:
+  push:
+    branches: [qual/accounting-1224-public-readback]
+    paths: ['.github/workflows/accounting-public-readback.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 0c52d1ae4102fc44533e07389bd26ab21f70dd0b
+          persist-credentials: false
+      - name: Verify anonymous accounting delivery and served Workbench
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = '0c52d1ae4102fc44533e07389bd26ab21f70dd0b'
+          test "$(git rev-parse HEAD:skills/authored/accounting-finance)" = 'de4a7d6324e6dba596570746a0d9e99d89f1707b'
+          python3 -B - <<'PY'
+          import hashlib, io, json, pathlib, subprocess, urllib.request, zipfile
+          commit = '0c52d1ae4102fc44533e07389bd26ab21f70dd0b'
+          tree = 'de4a7d6324e6dba596570746a0d9e99d89f1707b'
+          blob = '079d3d39b61e17f0186cbdf0dec382639d04a362'
+          prefix = 'skills/authored/accounting-finance'
+          base = 'https://github.com/Knapp-Kevin/skillz/releases'
+          pinned = base + '/download/authored-' + commit
+          latest = base + '/latest/download'
+          def get(url):
+              with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'Skillz-public-delivery-check'}), timeout=30) as response:
+                  assert response.status == 200, url
+                  return response.read()
+          def digest(data):
+              return hashlib.sha256(data).hexdigest()
+          def git(*args):
+              return subprocess.check_output(['git', *args])
+          manifest = get(pinned + '/authored-download-manifest.json')
+          assert manifest == get(latest + '/authored-download-manifest.json')
+          assert digest(manifest) == '22dace31312e27bc47be29cac2a26ba258a7b596b0bd84baa48f27fae7711258'
+          m = json.loads(manifest)
+          assert m['source_commit'] == commit
+          a = next(s for s in m['skills'] if s['id'] == 'accounting-finance')
+          assert (a['package_tree_sha'], a['skill_blob_sha']) == (tree, blob)
+          ready = [v for v in a['hosts'].values() if v['status'] == 'PACKAGE_READY']
+          assert len(ready) == 10 and all(v['behavior'] == 'NOT_TESTED' for v in ready)
+          expected = {'accounting-finance.zip':'8018e5a19aa175c6107993192cca2fd55df33241768ae9140e04e9f7bc450a1d',
+                      'accounting-finance-gemini.zip':'cceef761c39be210fc6411105f1a9fc8d35c233a15192bb05fe42e845d741e2e',
+                      'accounting-finance-m365.zip':'cceef761c39be210fc6411105f1a9fc8d35c233a15192bb05fe42e845d741e2e'}
+          assert {v['asset']:v['sha256'] for v in [a['canonical'], *ready]} == expected
+          names = git('ls-tree','-r','--name-only',commit,prefix).decode().splitlines()
+          assert len(names) == 36
+          for name, sha in expected.items():
+              data = get(pinned + '/' + name)
+              assert data == get(latest + '/' + name)
+              assert digest(data) == sha
+              with zipfile.ZipFile(io.BytesIO(data)) as z:
+                  assert z.testzip() is None
+                  if name == 'accounting-finance.zip':
+                      expected_names = {n.removeprefix('skills/authored/') for n in names}
+                      assert set(z.namelist()) == expected_names and len(z.namelist()) == 36
+                      assert all(z.read(n.removeprefix('skills/authored/')) == git('show',commit+':'+n) for n in names)
+              print('Verified anonymous pinned/latest bytes:', name, sha)
+          print('Canonical ZIP members: 36/36 exact source bytes; static ready: 10; native NOT_TESTED')
+          site = 'https://knapp-kevin.github.io/skillz/workbench/'
+          for name in ('index.html','app.js','core.js','catalog.js','workbench.css'):
+              live = get(site+name)
+              source = git('show',commit+':docs/workbench/'+name)
+              assert live == source, 'Served bytes mismatch: '+name
+              print('Verified served Workbench:',name,digest(live))
+          catalog = git('show',commit+':docs/workbench/catalog.js').decode()
+          catalog = json.loads(catalog.removeprefix('globalThis.SKILLZ_SNAPSHOT = ').strip().removesuffix(';'))
+          entry = next(s for s in catalog['authored']['skills'] if s['id']=='accounting-finance')
+          assert (entry['package_version'],entry['package_tree_sha'],entry['skill_blob_sha']) == ('1.0.1',tree,blob)
+          print('Served accounting catalog version/tree/blob verified:',entry['package_version'],tree,blob)
+          PY
