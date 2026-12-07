@@ -351,5 +351,38 @@ class FreshnessTests(unittest.TestCase):
         self.assertEqual(summary["added"], 1)
 
 
+    def test_reconcile_preserves_physical_separators_and_unicode(self):
+        external = dict(self.row, origin="external", record_id="foreign",
+                        index_row_id=hashlib.sha256(b"foreign").hexdigest(),
+                        name='Foreign, "quoted"\r\nline\u2028separator')
+        self.save([self.skill], [external, self.row])
+        path = self.root / "registry/skills.csv"
+        original = path.read_bytes()
+        import io
+        stream = io.StringIO(original.decode(), newline="")
+        reader = csv.DictReader(stream, strict=True)
+        fields = reader.fieldnames
+        header_end = stream.tell()
+        next(reader)
+        external_end = stream.tell()
+        text = original.decode()
+        source = text[:header_end] + "\r\n" + text[header_end:external_end] + "\n" + text[external_end:] + "\r\n"
+        path.write_bytes(source.encode())
+        self.commit()
+        self.write(self.package + "/reference.txt", "changed\n")
+        self.commit()
+        self.skill["package_tree_sha"] = self.git("rev-parse", "HEAD:" + self.package)
+        # Update the manifest without reserializing the original CSV.
+        self.write("registry/authored-skills-index.json", json.dumps({"skills": [self.skill]}))
+        self.commit()
+        raw, rows, summary = self.candidate()
+        self.assertTrue(raw.startswith((text[:header_end] + "\r\n" + text[header_end:external_end] + "\n").encode()))
+        self.assertEqual(rows[0]["name"], external["name"])
+        self.assertEqual(rows[1]["record_role"], "evidence-only")
+        self.assertEqual(summary["added"], 1)
+        self.accept_candidate()
+        self.assertEqual(self.report()["reconciliation_required"], 0)
+
+
 if __name__ == "__main__":
     unittest.main()
