@@ -1,0 +1,17 @@
+name: Canonical evaluation alignment verification
+on:
+  push:
+    branches: [qual/588-evaluation-alignment]
+    paths: ['docs/evaluation-framework.md','engine/skills/skill-eval/SKILL.md','scripts/qa/test-engine-contracts.py','.github/workflows/verify-canonical-eval-alignment.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - run: python3 -B scripts/qa/test-engine-contracts.py
