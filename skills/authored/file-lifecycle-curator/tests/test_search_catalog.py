@@ -88,6 +88,25 @@ class SearchCatalogTests(unittest.TestCase):
                         event="accept",key="inventory-page-000000",receipt="receipt-bypass")
         self.assertEqual(self.query()["results"],[])
 
+    def test_independent_subset_survives_unavailable_peer(self):
+        first=copy.deepcopy(self.fresh)
+        first["records"]=first["records"][:1]
+        out=self.write(current=first,cards=self.cards[:1],allow_partial=True)
+        self.assertEqual(out["status"],"INDEX_SUBSET_COMMITTED")
+        ledger=self.f.life()["ledger"]
+        self.assertEqual(ledger["units"]["inventory-page-000000"]["status"],"pending")
+        self.assertEqual(self.query()["results"][0]["title"],"IMG_0842.pdf")
+        with self.assertRaises(state.Refused):
+            self.f.life(commit=True,expected_generation=ledger["generation"],
+                        event="gate",key="index",receipt="receipt-bypass")
+        self.assertEqual(self.write(current=first,cards=self.cards[:1],
+                                    allow_partial=True)["status"],"ALREADY_APPLIED")
+        second=copy.deepcopy(self.fresh)
+        second["records"]=second["records"][1:]
+        out=self.write(current=second,cards=self.cards[1:],allow_partial=True)
+        self.assertEqual(out["status"],"INDEX_PAGE_COMMITTED")
+        self.assertEqual(self.f.life()["ledger"]["units"]["inventory-page-000000"]["status"],"accepted")
+
     def test_atomic_rollback(self):
         with patch.object(life,"save_candidate",side_effect=state.Refused("INJECTED")):
             with self.assertRaisesRegex(state.Refused,"INJECTED"):
