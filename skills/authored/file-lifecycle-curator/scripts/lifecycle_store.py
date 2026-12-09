@@ -31,6 +31,19 @@ def read(conn):
         raise state.Refused("LIFECYCLE_INTEGRITY_HOLD") from exc
     return ledger
 
+def save_candidate(conn, ledger, expected_generation):
+    """Internal transaction helper; caller owns the transaction and authority."""
+    lifecycle.validate(ledger)
+    state.refuse(ledger["generation"] > expected_generation, "GENERATION_CONFLICT")
+    raw = state.canonical(ledger)
+    state.refuse(len(raw.encode("utf-8")) <= MAX_BYTES, "LIFECYCLE_SIZE_HOLD")
+    cur = conn.execute("UPDATE curator_lifecycle SET generation=?,payload=?,digest=? "
+                       "WHERE singleton=1 AND generation=?",
+                       (ledger["generation"],raw,state.digest(ledger),expected_generation))
+    state.refuse(cur.rowcount == 1, "GENERATION_CONFLICT")
+    state.refuse(read(conn) == ledger, "LIFECYCLE_READBACK_HOLD")
+
+
 def process(store, *, scope, setup_id, current_authority, ack_private_store=False,
             commit=False, initialize=False, expected_generation=None,
             event=None, key=None, receipt=None):
@@ -63,8 +76,12 @@ def process(store, *, scope, setup_id, current_authority, ack_private_store=Fals
         names = {r[0] for r in conn.execute(
             "SELECT name FROM sqlite_master WHERE type='table'")}
         # Never attach lifecycle data to an unrelated or half-created database.
-        state.refuse(names <= {"curator_state","accepted_runs","curator_lifecycle"},
+        from inventory_pages import TABLES as INVENTORY_TABLES
+        state.refuse(names <= {"curator_state","accepted_runs","curator_lifecycle"} | INVENTORY_TABLES,
                      "LIFECYCLE_SCHEMA_HOLD")
+        present = names & INVENTORY_TABLES
+        state.refuse(not present or present == INVENTORY_TABLES, "INVENTORY_SCHEMA_HOLD")
+        state.refuse(not present or "curator_lifecycle" in names, "INVENTORY_SCHEMA_HOLD")
         source_tables = {"curator_state","accepted_runs"}
         state.refuse(not names.intersection(source_tables) or source_tables <= names,
                      "LIFECYCLE_SCHEMA_HOLD")
@@ -94,18 +111,17 @@ def process(store, *, scope, setup_id, current_authority, ack_private_store=Fals
                 return {"status":"RECOVERED_CALLER_ASSERTED","written":False,
                         "phase":lifecycle.phase(ledger),"ledger":ledger}
             state.refuse(event is not None, "EVENT_REQUIRED")
+            if event == "add" and isinstance(key, str):
+                state.refuse(not key.startswith("inventory-page-"), "RESERVED_WORK_UNIT")
+            if present and event == "seal":
+                raise state.Refused("INVENTORY_SEAL_REQUIRED")
             result = lifecycle.advance(ledger,scope=scope,setup_id=setup_id,
                       expected_generation=expected_generation,current_authority=True,
                       event=event,key=key,receipt=receipt)
             if "ledger" not in result:
                 return result
             ledger = result["ledger"]
-            raw = state.canonical(ledger)
-            state.refuse(len(raw.encode("utf-8")) <= MAX_BYTES, "LIFECYCLE_SIZE_HOLD")
-            cur = conn.execute("UPDATE curator_lifecycle SET generation=?,payload=?,digest=? "
-                               "WHERE singleton=1 AND generation=?",
-                               (ledger["generation"],raw,state.digest(ledger),expected_generation))
-            state.refuse(cur.rowcount == 1, "GENERATION_CONFLICT")
+            save_candidate(conn, ledger, expected_generation)
         state.refuse(read(conn) == ledger, "LIFECYCLE_READBACK_HOLD")
         conn.commit()
         return {"status":"LIFECYCLE_COMMITTED","written":True,
