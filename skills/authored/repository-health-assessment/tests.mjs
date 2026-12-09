@@ -1,6 +1,8 @@
 import {rubric,assess,compare,render,timeline} from "./core.mjs";
-function tests(rubric,assess,compare,render,timeline){
- const fixture=(status="PASS",digit="1",at="2030-01-01T00:00:00.000Z")=>({revision:digit.repeat(40),at,scope:"synthetic scope",profile:"generic",rubric:"0.6.0",inventory:"COMPLETE",included:1,evidence:[{id:"E1",locator:"invented fixture",revision:digit.repeat(40),observed:at,confidence:"HIGH",origin:"synthetic source",kind:"PROVIDER",scope:"synthetic scope",claims:Object.fromEntries(Object.entries(rubric).flatMap(([d,rows])=>rows.map(([k])=>[d+"."+k,status])))}],controls:Object.entries(rubric).flatMap(([d,rows])=>rows.map(([k])=>({id:d+"."+k,status,reason:"Synthetic observation",evidence:status==="UNKNOWN"?[]:["E1"]}))),findings:[]});
+import {htmlReport} from "./report.mjs";
+import {publishBundle} from "./bundle.mjs";
+function tests(rubric,assess,compare,render,timeline,htmlReport,publishBundle){
+ const fixture=(status="PASS",digit="1",at="2030-01-01T00:00:00.000Z")=>({revision:digit.repeat(40),at,scope:"synthetic scope",profile:"generic",rubric:"0.7.0",inventory:"COMPLETE",included:1,evidence:[{id:"E1",locator:"invented fixture",revision:digit.repeat(40),observed:at,confidence:"HIGH",origin:"synthetic source",kind:"PROVIDER",scope:"synthetic scope",claims:Object.fromEntries(Object.entries(rubric).flatMap(([d,rows])=>rows.map(([k])=>[d+"."+k,status])))}],controls:Object.entries(rubric).flatMap(([d,rows])=>rows.map(([k])=>({id:d+"."+k,status,reason:"Synthetic observation",evidence:status==="UNKNOWN"?[]:["E1"]}))),findings:[]});
  const eq=(a,b)=>{if(a!==b)throw Error(`expected ${b}, received ${a}`)};
  const reject=f=>{let caught=false;try{f()}catch(e){caught=true}if(!caught)throw Error("expected rejection")};
  const change=(s,id,status)=>{const c=s.controls.find(c=>c.id===id);c.status=status;s.evidence[0].claims[id]=status;c.evidence=status==="UNKNOWN"?[]:["E1"];return s};
@@ -54,6 +56,16 @@ function tests(rubric,assess,compare,render,timeline){
  ["no summed changing denominators",()=>{const b=change(snap(1),"ci.efficiency","UNKNOWN"),m=change(snap(2),"ci.efficiency","FAIL"),a=snap(3);const h=timeline([b,m,a],rubric);eq(h.endpoint.delta,0);if(!(h.segments[1].delta>0))throw Error("missing pair change")}],
  ["manifest retains historical evidence",()=>{const b=finding(change(snap(1),"ci.efficiency","FAIL")),a=finding(snap(2),"RESOLVED");const r=render(a,rubric,[b]);eq(r.manifest.historicalLedgers[0].evidence[0].id,"E1");if(!r.report.includes("RESOLUTION_EVIDENCED"))throw Error("missing milestone")}],
  ["contrary finding verification rejected",()=>{const s=finding(snap(1),"RESOLVED");s.evidence.push({...s.evidence[0],id:"E2",findingClaims:{F1:{criterion:"synthetic criterion",result:"UNSATISFIED"}}});reject(()=>assess(s,rubric))}],
+ ["HTML grade matches manifest",()=>{const r=render(snap(1),rubric);const h=htmlReport(r.manifest,rubric);if(!h.includes("Overall grade A")||!h.includes("Chapter grading matrix"))throw Error("summary mismatch")}],
+ ["HTML injection inert",()=>{const s=snap(1);s.controls[0].reason='<img src=x onerror=alert(1)>';s.evidence[0].locator='javascript:alert(1)';const h=htmlReport(render(s,rubric).manifest,rubric);if(h.includes("<img src")||h.includes('href="javascript:')||!h.includes("&lt;img"))throw Error("unsafe markup")}],
+ ["HTML evidence anchors unique and valid",()=>{const r=render(snap(2),rubric,[snap(1)]),h=htmlReport(r.manifest,rubric);const ids=[...h.matchAll(/ id="([^"]+)"/g)].map(x=>x[1]);eq(new Set(ids).size,ids.length);for(const m of h.matchAll(/href="#([^"]+)"/g))if(!ids.includes(m[1]))throw Error("dangling link "+m[1])}],
+ ["HTML all chapters",()=>{const h=htmlReport(render(snap(1),rubric).manifest,rubric);eq([...h.matchAll(/class="chapter" id="chapter-/g)].length,12)}],
+ ["HTML historical finding",()=>{const b=finding(change(snap(1),"ci.efficiency","FAIL")),a=finding(snap(2),"RESOLVED");const h=htmlReport(render(a,rubric,[b]).manifest,rubric);if(!h.includes("RESOLUTION_EVIDENCED")||!h.includes('href="#ev-0-0"')||!h.includes('href="#ev-1-0"'))throw Error("history missing")}],
+ ["HTML all NA",()=>{const h=htmlReport(render(fixture("NA"),rubric).manifest,rubric);if(!h.includes("Overall grade N/A")||h.includes("NaN"))throw Error("not applicable rendering")}],
+ ["HTML deterministic",()=>{const r=render(snap(1),rubric);eq(htmlReport(r.manifest,rubric),htmlReport(r.manifest,rubric))}],
+ ["bundle completion marker last",()=>{const calls=[];publishBundle({mkdir:p=>calls.push(p),write:(p,n,v)=>calls.push(n)},"new",{"report.txt":"x","report.html":"y","manifest.json":"z"});eq(calls.join(","),"new,report.txt,report.html,manifest.json,COMPLETE")}],
+ ["bundle failure no marker",()=>{const calls=[];reject(()=>publishBundle({mkdir:()=>{},write:(p,n)=>{calls.push(n);if(n==="manifest.json")throw Error("synthetic failure")}},"new",{"report.txt":"x","report.html":"y","manifest.json":"z"}));eq(calls.includes("COMPLETE"),false)}],
+ ["existing output rejected before write",()=>{let writes=0;reject(()=>publishBundle({mkdir:()=>{throw Error("exists")},write:()=>writes++},"existing",{"report.txt":"x","report.html":"y","manifest.json":"z"}));eq(writes,0)}],
  ["invalid critical finding",()=>{const s=fixture();s.findings.push({id:"F1",primary:"ci.efficiency",secondary:[],severity:"CRITICAL",state:"OPEN",observation:"Synthetic",action:"Investigate",evidence:["E1"]});reject(()=>assess(s,rubric))}]
  ];
  return run.map(([name,fn])=>{try{fn();return {name,pass:true}}catch(e){return {name,pass:false,error:String(e)}}});

@@ -1,4 +1,11 @@
-import {readFileSync,writeFileSync} from "node:fs";
+import {readFileSync,mkdirSync,writeFileSync} from "node:fs";
+import {join} from "node:path";
 import {rubric,render} from "./core.mjs";
-const [input,report,manifest,previous]=process.argv.slice(2); if(!input||!report||!manifest||new Set([input,report,manifest,previous].filter(Boolean)).size!==[input,report,manifest,previous].filter(Boolean).length)throw Error("Provide distinct input, report, manifest and optional history paths");
-const read=p=>JSON.parse(readFileSync(p,"utf8")); const out=render(read(input),rubric,previous?read(previous):null);writeFileSync(report,out.report,{flag:"wx"});writeFileSync(manifest,JSON.stringify(out.manifest,null,2)+"\n",{flag:"wx"});
+import {htmlReport} from "./report.mjs";
+import {publishBundle} from "./bundle.mjs";
+const args=process.argv.slice(2); if(args.length<2||args.length>3)throw Error("Usage: node cli.mjs snapshot.json NEW-output-dir [history.json]");
+const [input,dir,history]=args;
+const read=p=>JSON.parse(readFileSync(p,"utf8"));
+const out=render(read(input),rubric,history?read(history):null);
+const outputs={"report.txt":out.report,"report.html":htmlReport(out.manifest,rubric),"manifest.json":JSON.stringify(out.manifest,null,2)+"\n"};
+publishBundle({mkdir:p=>mkdirSync(p,{mode:0o700}),write:(p,n,data)=>writeFileSync(join(p,n),data,{flag:"wx",mode:0o600})},dir,outputs);
