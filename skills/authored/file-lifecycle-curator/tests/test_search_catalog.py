@@ -174,6 +174,98 @@ class SearchCatalogTests(unittest.TestCase):
         self.assertEqual(search.discover_and_search(self.path,**{**self.args,**args}),
                          {"status":"HOST_AUTHORIZATION_HOLD","results":[]})
 
+    def baseline(self):
+        self.write()
+        for key in ("index","retrieval","cold_walk"):
+            gen=self.f.life()["ledger"]["generation"]
+            self.f.life(commit=True,expected_generation=gen,event="gate",
+                        key=key,receipt="receipt-"+key)
+
+    def refresh(self,current,cards=(),**kw):
+        args=dict(current=current,cards=list(cards),trusted_host=True,
+                  expected_generation=self.f.life()["ledger"]["generation"],
+                  current_observation_verified=True)
+        return search.refresh_existing(self.path,**{**self.args,**args,**kw})
+
+    def changed(self):
+        current=copy.deepcopy(self.fresh)
+        current["snapshot_id"]="snapshot-changed"
+        current["observed_at"]="2026-12-08T12:02:00+00:00"
+        current["records"][0]["source_revision"]="r2"
+        return current
+
+    def current_query(self,current,**kw):
+        return self.query(current=current,observed_snapshot_id=current["snapshot_id"],**kw)
+
+    def test_selective_refresh_and_historical_baseline(self):
+        self.baseline()
+        baseline=self.f.life()["ledger"]
+        current=self.changed()
+        current["records"]=current["records"][:1]
+        with sqlite3.connect(self.path) as conn:
+            initial=conn.execute("SELECT * FROM curator_inventory_rows ORDER BY record_id").fetchall()
+            peer=conn.execute("SELECT * FROM curator_search WHERE record_id='record-1'").fetchone()
+        self.assertEqual(self.refresh(current)["status"],"REFRESH_COMMITTED")
+        self.assertEqual(self.query()["results"],[])
+        self.assertEqual(self.current_query(current)["results"],[])
+        self.assertEqual(self.query(query="budget")["results"][0]["title"],"Budget.xlsx")
+        # Rebuild only the affected card from later fresh evidence.
+        current["snapshot_id"]="snapshot-refreshed"
+        current["observed_at"]="2026-12-08T12:03:00+00:00"
+        card=copy.deepcopy(self.cards[0])
+        card.update(source_revision="r2",summary="Refrigerator warranty renewed.")
+        self.assertEqual(self.refresh(current,[card])["status"],"REFRESH_COMMITTED")
+        self.assertEqual(self.current_query(current)["results"],[card])
+        self.assertEqual(self.query()["results"],[])
+        self.assertEqual(self.refresh(current,[card])["status"],"NO_DERIVED_CHANGE")
+        with sqlite3.connect(self.path) as conn:
+            self.assertEqual(conn.execute("SELECT * FROM curator_inventory_rows ORDER BY record_id").fetchall(),initial)
+            self.assertEqual(conn.execute("SELECT * FROM curator_search WHERE record_id='record-1'").fetchone(),peer)
+        ledger=self.f.life()
+        self.assertEqual(ledger["ledger"]["gates"],baseline["gates"])
+        self.assertEqual(ledger["operational_status"],"CURRENT_SOURCE_REVALIDATION_REQUIRED")
+
+    def test_revocation_and_no_implicit_reactivation(self):
+        self.baseline()
+        current=self.changed()
+        current["records"]=current["records"][:1]
+        current["records"][0]["viewer_check"]="denied"
+        self.assertEqual(self.refresh(current)["status"],"REFRESH_COMMITTED")
+        self.assertEqual(self.query()["results"],[])
+        with self.assertRaisesRegex(state.Refused,"STALE_OBSERVATION_HOLD"):
+            self.refresh(self.fresh,self.cards)
+        restored=copy.deepcopy(self.fresh)
+        restored["snapshot_id"]="snapshot-restored"
+        restored["observed_at"]="2026-12-08T12:03:00+00:00"
+        restored["records"]=restored["records"][:1]
+        self.refresh(restored)
+        self.assertEqual(self.current_query(restored)["results"],[])
+        restored["observed_at"]="2026-12-08T12:04:00+00:00"
+        restored["snapshot_id"]="snapshot-reindexed"
+        self.refresh(restored,self.cards[:1])
+        self.assertEqual(self.current_query(restored)["results"],self.cards[:1])
+
+    def test_refresh_stale_writer_and_rollback(self):
+        self.baseline()
+        current=self.changed()
+        before=self.f.life()["ledger"]
+        with self.assertRaisesRegex(state.Refused,"GENERATION_CONFLICT"):
+            self.refresh(current,expected_generation=0)
+        with patch.object(life,"save_candidate",side_effect=state.Refused("INJECTED")):
+            with self.assertRaisesRegex(state.Refused,"INJECTED"):
+                self.refresh(current)
+        self.assertEqual(self.f.life()["ledger"],before)
+        self.assertEqual(self.query()["results"],self.cards[:1])
+        self.assertEqual(self.refresh(current,trusted_host=False),
+                         {"status":"ACCESS_HOLD","written":False})
+
+    def test_refresh_new_membership_is_not_complete(self):
+        self.baseline()
+        current=self.changed()
+        current["records"][0]["record_id"]="new-record"
+        self.assertEqual(self.refresh(current)["status"],"MEMBERSHIP_RECONCILIATION_REQUIRED")
+        self.assertEqual(self.query()["results"],self.cards[:1])
+
     def test_corrupted_card_fails_closed(self):
         self.write()
         with sqlite3.connect(self.path) as conn:

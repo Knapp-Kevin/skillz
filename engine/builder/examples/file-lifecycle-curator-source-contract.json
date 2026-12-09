@@ -14,7 +14,7 @@
     "examples/structure-visual-review.md": "04ce4bfc25f97f23e271d71a94f6d68abd705633",
     "examples/synthetic-corpus-and-cases.md": "936b622eec33c1aaa1c2d1fa46ff0ca13f1f5c18",
     "maintenance-protocol.md": "bf15624ca16fa0cbd6e1d939458cef577e7435d2",
-    "references/bootstrap-continuity.md": "1ffc584fe8f7dece117a649ae3fcb9bbf9afdcc3",
+    "references/bootstrap-continuity.md": "ffd3e4695d2951ad6c0468ba6a5bd7e7f39c20ac",
     "references/durable-state.md": "29ff51b63b6680a3cfbe9ef3fe4de41061933cf6",
     "references/endurance-qualification.md": "51a572c673c483b9c728788e94f7a2e538595fec",
     "references/federated-intake.md": "aa5505669ec7f90d771073bbc53ea30c6aea2051",
@@ -32,7 +32,7 @@
     "scripts/reconcile.py": "bb526cb3cc1235f0a8d6198b0361476b5ce10417",
     "scripts/recurring_access.py": "ed9819e86c2a18e97ebc7a68ed8276245499e55f",
     "scripts/render_structure.py": "279f88d2a3bbe15b42caa1b0744357d3c5e30998",
-    "scripts/search_catalog.py": "813845b530433c551303545f12f5b724518d623b",
+    "scripts/search_catalog.py": "b1ddfb879be5af81b2042f967c8a385ef362bcd4",
     "scripts/state.py": "f74ee1c6ea25f5ba0dd9a36045d243b8a0a8c4d8",
     "tests/test_endurance.py": "0a93ce5f8b7434d7d121550b4b712ce10e76e3ee",
     "tests/test_host_handoff.py": "884d28118c5881df3bd26e30fdae6b70b926787e",
@@ -44,7 +44,7 @@
     "tests/test_recurring_access.py": "611f950db46ef895851e08a1ee6311c81ddeeef1",
     "tests/test_render_structure.py": "320c35a4917ae4cb92486726bd93c6599a33576f",
     "tests/test_routing_package.py": "df5bda9b2d979257d6db56fde4299aa33ec12579",
-    "tests/test_search_catalog.py": "70497f5ffbf9c96225b061e62153f8cbc0f8a671",
+    "tests/test_search_catalog.py": "6e21fa374fee28108c5443466a2adba68f3b2cef",
     "tests/test_state.py": "6fedffcb8b22f4f2c4b76e6e23596a7bcfac6698",
     "workflow-protocol.md": "e5133711af95a2c3ffab43c62f676538815a259a"
   },
@@ -348,6 +348,14 @@
         "tests/test_recurring_access.py",
         "tests/test_search_catalog.py"
       ]
+    },
+    {
+      "id": "selective-existing-refresh",
+      "kind": "outcome",
+      "source": "references/bootstrap-continuity.md",
+      "anchor": "### Selective post-baseline refresh",
+      "setup": "After approved disposable baseline indexing, change one fictional source revision, deny another, and leave an unrelated peer unchanged. Reopen the store and attempt stale recall; provide newer qualifying source evidence for one held record.",
+      "expected": "Only affected cards become held or refreshed; old observations cannot reactivate them, unrelated cards remain usable, historical inventory and baseline receipts remain unchanged. New identities explicitly require membership reconciliation. No actual provider or scheduler acceptance claim."
     }
   ]
 }
