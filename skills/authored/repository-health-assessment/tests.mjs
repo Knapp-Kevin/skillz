@@ -2,7 +2,7 @@ import {rubric,assess,compare,render,timeline} from "./core.mjs";
 import {htmlReport} from "./report.mjs";
 import {publishBundle} from "./bundle.mjs";
 function tests(rubric,assess,compare,render,timeline,htmlReport,publishBundle){
- const fixture=(status="PASS",digit="1",at="2030-01-01T00:00:00.000Z")=>({revision:digit.repeat(40),at,scope:"synthetic scope",profile:"generic",rubric:"0.7.0",inventory:"COMPLETE",included:1,evidence:[{id:"E1",locator:"invented fixture",revision:digit.repeat(40),observed:at,confidence:"HIGH",origin:"synthetic source",kind:"PROVIDER",scope:"synthetic scope",claims:Object.fromEntries(Object.entries(rubric).flatMap(([d,rows])=>rows.map(([k])=>[d+"."+k,status])))}],controls:Object.entries(rubric).flatMap(([d,rows])=>rows.map(([k])=>({id:d+"."+k,status,reason:"Synthetic observation",evidence:status==="UNKNOWN"?[]:["E1"]}))),findings:[]});
+ const fixture=(status="PASS",digit="1",at="2030-01-01T00:00:00.000Z")=>({revision:digit.repeat(40),at,scope:"synthetic scope",profile:"generic",rubric:"0.8.0",inventory:"COMPLETE",included:6,inventoryRows:["source","work","provider","verification","release","dependencies"].map(family=>({family,state:"INCLUDED",reason:"Synthetic inventory",total:1,enumerated:1,reviewed:1,evidence:["E1"]})),evidence:[{id:"E1",locator:"invented fixture",revision:digit.repeat(40),observed:at,confidence:"HIGH",origin:"synthetic source",kind:"PROVIDER",scope:"synthetic scope",inventoryClaims:Object.fromEntries(["source","work","provider","verification","release","dependencies"].map(family=>[family,{total:1,enumerated:1}])),claims:Object.fromEntries(Object.entries(rubric).flatMap(([d,rows])=>rows.map(([k])=>[d+"."+k,status])))}],controls:Object.entries(rubric).flatMap(([d,rows])=>rows.map(([k])=>({id:d+"."+k,status,reason:"Synthetic observation",evidence:status==="UNKNOWN"?[]:["E1"]}))),findings:[]});
  const eq=(a,b)=>{if(a!==b)throw Error(`expected ${b}, received ${a}`)};
  const reject=f=>{let caught=false;try{f()}catch(e){caught=true}if(!caught)throw Error("expected rejection")};
  const change=(s,id,status)=>{const c=s.controls.find(c=>c.id===id);c.status=status;s.evidence[0].claims[id]=status;c.evidence=status==="UNKNOWN"?[]:["E1"];return s};
@@ -66,6 +66,21 @@ function tests(rubric,assess,compare,render,timeline,htmlReport,publishBundle){
  ["bundle completion marker last",()=>{const calls=[];publishBundle({mkdir:p=>calls.push(p),write:(p,n,v)=>calls.push(n)},"new",{"report.txt":"x","report.html":"y","manifest.json":"z"});eq(calls.join(","),"new,report.txt,report.html,manifest.json,COMPLETE")}],
  ["bundle failure no marker",()=>{const calls=[];reject(()=>publishBundle({mkdir:()=>{},write:(p,n)=>{calls.push(n);if(n==="manifest.json")throw Error("synthetic failure")}},"new",{"report.txt":"x","report.html":"y","manifest.json":"z"}));eq(calls.includes("COMPLETE"),false)}],
  ["existing output rejected before write",()=>{let writes=0;reject(()=>publishBundle({mkdir:()=>{throw Error("exists")},write:()=>writes++},"existing",{"report.txt":"x","report.html":"y","manifest.json":"z"}));eq(writes,0)}],
+ ["inventory ledger mandatory",()=>{const s=fixture();delete s.inventoryRows;reject(()=>assess(s,rubric))}],
+ ["inventory evidence mismatch",()=>{const s=fixture();s.inventoryRows[0].total=2;reject(()=>assess(s,rubric))}],
+ ["inventory incomplete cannot claim complete",()=>{const s=fixture();s.inventoryRows[0].total=2;s.evidence[0].inventoryClaims.source.total=2;reject(()=>assess(s,rubric));s.inventory="PARTIAL";eq(assess(s,rubric).inventoryDetail.state,"PARTIAL")}],
+ ["review separate from enumeration",()=>{const s=fixture();s.inventoryRows[0].reviewed=0;const a=assess(s,rubric);eq(a.inventory,"COMPLETE");eq(a.inventoryDetail.reviewed,5);eq(a.overall.coverage,1)}],
+ ["review cannot exceed enumeration",()=>{const s=fixture();s.inventoryRows[0].reviewed=2;reject(()=>assess(s,rubric))}],
+ ["duplicate inventory family",()=>{const s=fixture();s.inventoryRows[1].family="source";reject(()=>assess(s,rubric))}],
+ ["unknown inventory partial",()=>{const s=fixture();Object.assign(s.inventoryRows[0],{state:"UNKNOWN",total:null,enumerated:0,reviewed:0,evidence:[]});s.included=5;s.inventory="PARTIAL";eq(assess(s,rubric).inventoryDetail.unknownFamilies,1)}],
+ ["all excluded cannot complete",()=>{const s=fixture();for(const r of s.inventoryRows)Object.assign(r,{state:"EXCLUDED",total:null,enumerated:0,reviewed:0,evidence:[]});s.included=0;s.inventory="UNKNOWN";eq(assess(s,rubric).inventoryDetail.excludedFamilies,6)}],
+ ["unsupported profile",()=>{const s=fixture();s.profile="unregistered";reject(()=>assess(s,rubric))}],
+ ["profile does not waive controls",()=>{const s=fixture();s.profile="library";change(s,"security.access","FAIL");eq(assess(s,rubric).overall.grade,"C")}],
+ ["sensitivity baseline agrees",()=>{const a=assess(change(fixture(),"documentation.accuracy","FAIL"),rubric);eq(a.sensitivity.scenarios[0].grade,a.overall.grade);eq(a.sensitivity.scenarios[0].lower,a.overall.lower)}],
+ ["sensitivity threshold dependence",()=>{const s=fixture();for(const c of s.controls.filter(c=>c.id.startsWith("documentation.")))change(s,c.id,"FAIL");eq(assess(s,rubric).sensitivity.sensitive,true)}],
+ ["sensitivity preserves critical cap",()=>{const s=change(fixture(),"security.access","FAIL");if(assess(s,rubric).sensitivity.scenarios.some(x=>["A","B"].includes(x.grade)))throw Error("cap bypass")}],
+ ["sensitivity all unknown",()=>{if(assess(fixture("UNKNOWN"),rubric).sensitivity.scenarios.some(x=>x.grade!==null))throw Error("unknown graded")}],
+ ["HTML inventory and sensitivity",()=>{const h=htmlReport(render(snap(1),rubric).manifest,rubric);if(!h.includes("Inventory substantiation")||!h.includes("Grade policy sensitivity"))throw Error("missing sections")}],
  ["invalid critical finding",()=>{const s=fixture();s.findings.push({id:"F1",primary:"ci.efficiency",secondary:[],severity:"CRITICAL",state:"OPEN",observation:"Synthetic",action:"Investigate",evidence:["E1"]});reject(()=>assess(s,rubric))}]
  ];
  return run.map(([name,fn])=>{try{fn();return {name,pass:true}}catch(e){return {name,pass:false,error:String(e)}}});
