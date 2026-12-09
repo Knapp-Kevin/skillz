@@ -1,8 +1,8 @@
-current_change_note: "Security and bounded recursive refinement; exact-head qualification pending; no version bump."
+current_change_note: "Qualification-only v1.2.0 candidate; host and release acceptance held."
 schema_version: 1
 skill_name: file-lifecycle-curator
 display_name: File Lifecycle Curator
-skill_version: 1.1.1
+skill_version: 1.2.0
 source_id: local-skills
 source_repository: https://github.com/Knapp-Kevin/skillz
 source_path: skills/authored/file-lifecycle-curator/SKILL.md
@@ -25,12 +25,12 @@ dependencies: >-
   Durable private checkpoint writes optionally use bundled Python sqlite3
   with user-approved local private storage. No scheduler, connector, network
   account, source file mutation or automatic retention/deletion included.
-content_blob_sha: 5a8dd109c88b118e6ccb6371901ba0b316de58fd
-complete_package_tree_sha: 87a8db631fd2a9b84a92e5a886d983d3c1437e18
+content_blob_sha: a8d0cea6065b1448523868e4179c6debf65c1021
+complete_package_tree_sha: 6cfb318b674a87c31e1fc611924c2cf7711a30cc
 authored_index_path: registry/authored-skills-index.json
 import_eligibility: review-required
 rationale: >-
-  Original first-party 29-file v1.1.1 curation skill supports
+  Historical v1.1.1 evidence: the original first-party 29-file curation skill supports
   opt-in private SQLite checkpoints and long-lived agent
   organization state, without creating schedules or source-file
   mutations. PR #904 source head 176eb8e4c226c8542a695eebdaabf7ac734ba9d6
@@ -60,3 +60,6 @@ rationale: >-
 # workflow-protocol.md and maintenance-protocol.md. Entry route and closeout unchanged.
 # Prior blob 9849a98323956fe8ad6cd01fba5fab0c54dd0ffa, tree 57a5f84e5a2ff1c44e8c848408b1a2903958abb9 are historical.
 # Skill version unchanged; exact source re-review pending; host behavior NOT TESTED.
+
+# Qualification-only successor: 45 files; v1.2.0; source assertions are not host validation.
+# Prior review/test evidence is historical. Independent acceptance and canonical CSV publication held.

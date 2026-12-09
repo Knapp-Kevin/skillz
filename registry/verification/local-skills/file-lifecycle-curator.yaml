@@ -1,20 +1,21 @@
 schema_version: 1
 skill_name: file-lifecycle-curator
-skill_version: 1.1.1
+skill_version: 1.2.0
 source_id: local-skills
 license_spdx: MIT
 license_evidence_path: skills/authored/file-lifecycle-curator/LICENSE
 copyright_holder: Kevin Knapp
 local_path: skills/authored/file-lifecycle-curator/SKILL.md
 fingerprint_algorithm: git-blob-sha1
-content_blob_sha: 5a8dd109c88b118e6ccb6371901ba0b316de58fd
-complete_package_tree_sha: 87a8db631fd2a9b84a92e5a886d983d3c1437e18
+content_blob_sha: a8d0cea6065b1448523868e4179c6debf65c1021
+complete_package_tree_sha: 6cfb318b674a87c31e1fc611924c2cf7711a30cc
 characterized_at: '2026-11-18'
 reviewed_at: '2026-11-24'
 verification_status: needs-re-review
-verification_basis: security-refinement-source-revision-pending-tests
+verification_basis: successor-remediation-source-revision-pending-tests
 validation_status: not-run
 validation_note: >-
+  Historical evidence only; not current v1.2.0 qualification.
   Exact PR #904 head 176eb8e4c226c8542a695eebdaabf7ac734ba9d6
   118/118 source/adversarial tests PASS (run #45289252920),
   including 37 new durable local SQLite tests and 81 prior
@@ -49,7 +50,7 @@ tags:
   portability:
   - high
 notes: >-
-  Current 29-file package adds optional private checkpoint writes; v1.1 optional federated intake remains preserved and prior package inspections are historical. Permission changes,
+  Historical 29-file package added optional private checkpoint writes; v1.1 optional federated intake remains preserved and prior package inspections are historical. Permission changes,
   relocation, indexing persistence, external egress and deletions require fresh
   action-specific authority. Host behavioral validation, security scanner, restore
   and production utility NOT RUN. See docs/reviews/2026-11-18-file-pack-v1-1-static-review.md.
@@ -90,3 +91,6 @@ notes: >-
 # workflow-protocol.md and maintenance-protocol.md. Entry route and closeout unchanged.
 # Prior blob 9849a98323956fe8ad6cd01fba5fab0c54dd0ffa, tree 57a5f84e5a2ff1c44e8c848408b1a2903958abb9 are historical.
 # Skill version unchanged; exact source re-review pending; host behavior NOT TESTED.
+
+# Qualification-only successor: 45 files; v1.2.0; source assertions are not host validation.
+# Prior review/test evidence is historical. Independent acceptance and canonical CSV publication held.

@@ -195,7 +195,7 @@ CLAUDE_DISCOVERY = {
         "Discover, inventory, reconcile, search and cite authorized local, cloud and repository sources using native identities, tags, freshness and permission boundaries. Read-only by default.",
     ),
     "file-lifecycle-curator": (
-        "5a8dd109c88b118e6ccb6371901ba0b316de58fd",
+        "a8d0cea6065b1448523868e4179c6debf65c1021",
         "Organize authorized files, classify, summarize, index, tag, deduplicate and plan reversible archives; visualize progress and maintain opt-in checkpoints. Read-only by default.",
     ),
     "first-run-experience-validator": (
