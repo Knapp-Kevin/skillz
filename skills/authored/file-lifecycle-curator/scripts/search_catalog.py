@@ -22,6 +22,9 @@ SCHEMA = ("CREATE TABLE curator_search (record_id TEXT PRIMARY KEY, "
 FIELDS = {"record_id", "source_revision", "locator_token", "coverage",
           "title", "keywords", "summary", "citation_locator"}
 MAX_PAGE_BYTES = 2 * 1024 * 1024
+# Initial inventory page ordinals are nonnegative. Derived post-seal membership
+# never changes the historical inventory or its accepted page receipts.
+POST_BASELINE_ORDINAL = -1
 
 def validate_card(card, source):
     state.refuse(type(card) is dict and set(card) == FIELDS, "INVALID_CARD")
@@ -378,13 +381,14 @@ def discover_and_search(store, *, scope, setup_id, query, query_id, authorize,
 def refresh_existing(store, *, scope, setup_id, current, cards,
                      expected_generation, current_authority, ack_private_store,
                      current_observation_verified, trusted_host):
-    """Refresh already indexed identities; no source or baseline mutation.
+    """Reconcile observed catalog identities; no source or baseline mutation.
 
     Only the trusted private host may consume the status. An omitted item is
     not deleted or held. A verified denied/unknown observation can hold an
     existing derived card without reading its private payload. The historical
     initial inventory/gates remain historical, not current coverage evidence.
-    New identities require the separate inventory reconciliation path.
+    Newly authorized identities enter the same bounded catalog after the initial
+    index gate. Without a grounded card they remain held, with no searchable text.
     """
     for flag in (current_authority,ack_private_store,current_observation_verified,trusted_host):
         state.refuse(type(flag) is bool)
@@ -419,21 +423,50 @@ def refresh_existing(store, *, scope, setup_id, current, cards,
             return {"status":"NO_DERIVED_CHANGE","written":False,
                     "operational_status":"CURRENT_SOURCE_REVALIDATION_REQUIRED"}
         placeholders = ",".join("?" for _ in sources)
-        metadata = {rid:(observed_at,status) for rid,observed_at,status in conn.execute(
-            "SELECT record_id,observed_at,status FROM curator_search WHERE record_id IN (" +
+        metadata = {rid:(observed_at,status,ordinal) for rid,observed_at,status,ordinal in conn.execute(
+            "SELECT record_id,observed_at,status,ordinal FROM curator_search WHERE record_id IN (" +
             placeholders + ")",tuple(sources))}
         eligible = {rid for rid,source in sources.items()
                     if source["viewer_check"] == "current-authorized"
                     and source["source_revision"] is not None}
         payloads = {rid:(raw,checksum,source_raw,source_checksum)
                     for rid,raw,checksum,source_raw,source_checksum in authorized_rows(conn,eligible)}
-        new_identity = False
+        unresolved_membership = False
+        additions = [rid for rid in sources if rid not in metadata
+                     and sources[rid]["viewer_check"] == "current-authorized"]
+        if additions:
+            sealed = conn.execute("SELECT sealed,last_time FROM curator_inventory "
+                                  "WHERE singleton=1").fetchone()
+            state.refuse(sealed is not None and sealed[0] == 1 and sealed[1] is not None,
+                         "BASELINE_REQUIRED")
+            state.refuse(stamp > reconcile.timestamp(sealed[1]),"STALE_OBSERVATION_HOLD")
+            count = conn.execute("SELECT COUNT(*) FROM curator_search").fetchone()[0]
+            state.refuse(count + len(additions) <= inventory_pages.MAX_ROWS,
+                         "INVENTORY_LIMIT_HOLD")
         for rid,source in sources.items():
             prior = metadata.get(rid)
             if prior is None:
-                new_identity = True
+                if source["viewer_check"] != "current-authorized":
+                    unresolved_membership = True
+                    continue
+                card = indexed.get(rid)
+                next_status = "current" if card is not None else "held"
+                # A held, newly observed identity has no generated card. Its
+                # authorized source observation and watermark support resumption.
+                expected = (POST_BASELINE_ORDINAL,state.canonical(card),state.digest(card),
+                            state.canonical(source),state.digest(source),
+                            current["observed_at"],next_status)
+                conn.execute("INSERT INTO curator_search VALUES(?,?,?,?,?,?,?,?)",
+                             (rid,*expected))
+                check = conn.execute("SELECT ordinal,payload,digest,source_payload,"
+                                     "source_digest,observed_at,status FROM curator_search "
+                                     "WHERE record_id=?",(rid,)).fetchone()
+                state.refuse(check == expected,"INDEX_READBACK_HOLD")
+                changed = True
+                derived_changed = True
+                unresolved_membership = unresolved_membership or card is None
                 continue
-            previous_time,status = prior
+            previous_time,status,ordinal = prior
             state.refuse(stamp >= reconcile.timestamp(previous_time),"STALE_OBSERVATION_HOLD")
             next_status = "held"
             replacement = None
@@ -441,22 +474,28 @@ def refresh_existing(store, *, scope, setup_id, current, cards,
                 row = payloads[rid]
                 old_card = decode(row[0],row[1])
                 old_source = decode(row[2],row[3])
-                validate_card(old_card,old_source)
+                pending = old_card is None
+                state.refuse(not pending or (ordinal == POST_BASELINE_ORDINAL and status == "held"),
+                             "INDEX_INTEGRITY_HOLD")
+                if not pending:
+                    validate_card(old_card,old_source)
                 conflict = (old_source["source_revision"] == source["source_revision"]
                             and old_source["digest_basis"] == source["digest_basis"] == "observed-full-bytes"
                             and old_source["digest"] != source["digest"])
-                regression = reconcile.ORDER[source["extraction"]] < reconcile.ORDER[old_card["coverage"]]
+                regression = not pending and reconcile.ORDER[source["extraction"]] < reconcile.ORDER[old_card["coverage"]]
                 same = same_source(old_source,source)
                 if not conflict and not regression:
                     if rid in indexed:
                         candidate = indexed[rid]
-                        if reconcile.ORDER[candidate["coverage"]] >= reconcile.ORDER[old_card["coverage"]]:
+                        if pending or reconcile.ORDER[candidate["coverage"]] >= reconcile.ORDER[old_card["coverage"]]:
                             replacement = candidate
                             next_status = "current"
                     elif same and status == "current":
                         next_status = "current"
                 if replacement == old_card and source == old_source and status == "current":
                     replacement = None
+            if ordinal == POST_BASELINE_ORDINAL and next_status != "current":
+                unresolved_membership = True
             if stamp == reconcile.timestamp(previous_time):
                 state.refuse(replacement is None and next_status == status,
                              "OBSERVATION_CONFLICT_HOLD")
@@ -485,7 +524,7 @@ def refresh_existing(store, *, scope, setup_id, current, cards,
             ledger["generation"] += 1
             lifecycle_store.save_candidate(conn,ledger,expected_generation)
             conn.commit()
-        return {"status":"MEMBERSHIP_RECONCILIATION_REQUIRED" if new_identity else
+        return {"status":"MEMBERSHIP_RECONCILIATION_REQUIRED" if unresolved_membership else
                          "REFRESH_COMMITTED" if derived_changed else
                          "OBSERVATION_CHECKPOINTED" if changed else "NO_DERIVED_CHANGE",
                 "written":changed,"operational_status":"CURRENT_SOURCE_REVALIDATION_REQUIRED"}

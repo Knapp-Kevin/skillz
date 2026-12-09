@@ -266,6 +266,68 @@ class SearchCatalogTests(unittest.TestCase):
         self.assertEqual(self.refresh(current)["status"],"MEMBERSHIP_RECONCILIATION_REQUIRED")
         self.assertEqual(self.query()["results"],self.cards[:1])
 
+    def new_member(self):
+        current=self.changed()
+        current["records"]=current["records"][:1]
+        current["records"][0]["record_id"]="new-record"
+        card=copy.deepcopy(self.cards[0])
+        card.update(record_id="new-record",source_revision="r2",
+                    title="New appliance receipt",summary="Refrigerator warranty added.")
+        return current,card
+
+    def test_new_membership_persists_and_resolves_after_restart(self):
+        self.baseline()
+        current,card=self.new_member()
+        with sqlite3.connect(self.path) as conn:
+            initial=conn.execute("SELECT * FROM curator_inventory_rows ORDER BY record_id").fetchall()
+        out=self.refresh(current)
+        self.assertEqual(out["status"],"MEMBERSHIP_RECONCILIATION_REQUIRED")
+        self.assertTrue(out["written"])
+        self.assertEqual(self.current_query(current)["results"],[])
+        with sqlite3.connect(self.path) as conn:
+            self.assertEqual(conn.execute("SELECT ordinal,payload,status FROM curator_search "
+                "WHERE record_id='new-record'").fetchone(),(-1,"null","held"))
+        current["snapshot_id"]="snapshot-new-card"
+        current["observed_at"]="2026-12-08T12:03:00+00:00"
+        self.assertEqual(self.refresh(current,[card])["status"],"REFRESH_COMMITTED")
+        self.assertEqual(self.current_query(current)["results"],[card])
+        self.assertEqual(self.refresh(current,[card])["status"],"NO_DERIVED_CHANGE")
+        with sqlite3.connect(self.path) as conn:
+            self.assertEqual(conn.execute("SELECT * FROM curator_inventory_rows ORDER BY record_id").fetchall(),initial)
+        self.assertEqual(self.f.life()["operational_status"],"CURRENT_SOURCE_REVALIDATION_REQUIRED")
+
+    def test_new_membership_with_card_is_atomic_and_idempotent(self):
+        self.baseline()
+        current,card=self.new_member()
+        before=self.f.life()["ledger"]
+        with patch.object(life,"save_candidate",side_effect=state.Refused("INJECTED")):
+            with self.assertRaisesRegex(state.Refused,"INJECTED"):
+                self.refresh(current,[card])
+        self.assertEqual(self.f.life()["ledger"],before)
+        self.assertEqual(self.current_query(current)["results"],[])
+        self.assertEqual(self.refresh(current,[card])["status"],"REFRESH_COMMITTED")
+        self.assertEqual(self.current_query(current)["results"],[card])
+        self.assertEqual(self.refresh(current,[card])["status"],"NO_DERIVED_CHANGE")
+        with sqlite3.connect(self.path) as conn:
+            self.assertEqual(conn.execute("SELECT COUNT(*) FROM curator_search").fetchone()[0],3)
+
+    def test_new_membership_denied_stale_or_capacity_held(self):
+        self.baseline()
+        current,card=self.new_member()
+        denied=copy.deepcopy(current)
+        denied["records"][0]["viewer_check"]="denied"
+        self.assertFalse(self.refresh(denied)["written"])
+        self.assertEqual(self.current_query(denied)["results"],[])
+        old=copy.deepcopy(current)
+        old["observed_at"]=self.snapshot["observed_at"]
+        with self.assertRaisesRegex(state.Refused,"STALE_OBSERVATION_HOLD"):
+            self.refresh(old,[card])
+        with patch.object(search.inventory_pages,"MAX_ROWS",2):
+            with self.assertRaisesRegex(state.Refused,"INVENTORY_LIMIT_HOLD"):
+                self.refresh(current,[card])
+        with sqlite3.connect(self.path) as conn:
+            self.assertEqual(conn.execute("SELECT COUNT(*) FROM curator_search").fetchone()[0],2)
+
     def test_corrupted_card_fails_closed(self):
         self.write()
         with sqlite3.connect(self.path) as conn:
