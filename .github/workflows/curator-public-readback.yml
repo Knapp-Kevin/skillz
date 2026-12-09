@@ -1,0 +1,103 @@
+name: Curator v1.2.0 public delivery readback
+on:
+  push:
+    branches: [qual/curator-1227-public-readback]
+    paths: ['.github/workflows/curator-public-readback.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 53b1b2ff80f2047609bdbb944a3628988474b8e6
+          persist-credentials: false
+      - name: Verify public Curator manifest, archives and served Workbench
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = '53b1b2ff80f2047609bdbb944a3628988474b8e6'
+          test "$(git rev-parse HEAD:skills/authored/file-lifecycle-curator)" = '33a4f27a47a11008ed2c8e686a8936e9571e5c39'
+          python3 -B - <<'PY'
+          import hashlib, io, json, subprocess, time, urllib.request, urllib.error, zipfile
+          commit = '53b1b2ff80f2047609bdbb944a3628988474b8e6'
+          tree = '33a4f27a47a11008ed2c8e686a8936e9571e5c39'
+          blob = 'f604aae1b7cc80bc2c284b004eeb79664e2a1773'
+          slug = 'file-lifecycle-curator'
+          prefix = 'skills/authored/' + slug
+          base = 'https://github.com/Knapp-Kevin/skillz/releases'
+          pinned = base + '/download/authored-' + commit
+          latest = base + '/latest/download'
+          def get(url):
+              with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'Skillz-public-delivery-check'}), timeout=20) as response:
+                  assert response.status == 200, url
+                  return response.read()
+          def digest(data):
+              return hashlib.sha256(data).hexdigest()
+          def git(*args):
+              return subprocess.check_output(['git', *args])
+          # Publication may still be running. Retry only read-only public manifest observation,
+          # bounded by 90 seconds of sleep plus request time, never publish or modify anything.
+          for attempt in range(10):
+              try:
+                  manifest = get(pinned + '/authored-download-manifest.json')
+                  assert json.loads(manifest)['source_commit'] == commit
+                  assert manifest == get(latest + '/authored-download-manifest.json')
+                  break
+              except (urllib.error.URLError, AssertionError) as exc:
+                  print('Public manifest not yet matched:', str(exc), flush=True)
+                  if attempt == 9:
+                      raise
+                  time.sleep(10)
+          print('Verified anonymous pinned/latest manifest:', digest(manifest))
+          tag_info = json.loads(get('https://api.github.com/repos/Knapp-Kevin/skillz/git/ref/tags/authored-' + commit))
+          tag_object = tag_info['object']
+          if tag_object['type'] == 'tag':
+              tag_object = json.loads(get('https://api.github.com/repos/Knapp-Kevin/skillz/git/tags/' + tag_object['sha']))['object']
+          assert tag_object['type'] == 'commit' and tag_object['sha'] == commit
+          release = json.loads(get('https://api.github.com/repos/Knapp-Kevin/skillz/releases/tags/authored-' + commit))
+          assert not release['draft'] and release['tag_name'] == 'authored-' + commit
+          assets = {v['name']:v for v in release['assets']}
+          assert assets['authored-download-manifest.json']['digest'] == 'sha256:' + digest(manifest)
+          print('Verified public release tag:', release['tag_name'], 'assets:', len(assets))
+          a = next(s for s in json.loads(manifest)['skills'] if s['id'] == slug)
+          assert (a['package_tree_sha'], a['skill_blob_sha']) == (tree, blob)
+          ready = [v for v in a['hosts'].values() if v['status'] == 'PACKAGE_READY']
+          assert len(ready) == 10 and all(v['behavior'] == 'NOT_TESTED' for v in ready)
+          expected = {v['asset']:v['sha256'] for v in [a['canonical'], *ready]}
+          assert set(expected) == {slug+'.zip',slug+'-claude.zip',slug+'-gemini.zip',slug+'-m365.zip'}
+          names = git('ls-tree','-r','--name-only',commit,prefix).decode().splitlines()
+          assert len(names) == 46
+          readme = git('show',commit+':'+prefix+'/README.md')
+          for name, sha in expected.items():
+              data = get(pinned + '/' + name)
+              assert data == get(latest + '/' + name)
+              assert digest(data) == sha and assets[name]['digest'] == 'sha256:' + sha
+              with zipfile.ZipFile(io.BytesIO(data)) as z:
+                  assert z.testzip() is None
+                  candidates = [n for n in z.namelist() if n == 'README.md' or n.endswith('/README.md')]
+                  assert len(candidates) == 1 and z.read(candidates[0]) == readme
+                  if name == slug+'.zip':
+                      expected_names = {n.removeprefix('skills/authored/') for n in names}
+                      assert set(z.namelist()) == expected_names and len(z.namelist()) == 46
+                      assert all(z.read(n.removeprefix('skills/authored/')) == git('show',commit+':'+n) for n in names)
+              print('Verified anonymous pinned/latest bytes and README:', name, sha)
+          print('Canonical ZIP members: 46/46 exact source bytes; static ready: 10; native NOT_TESTED')
+          site = 'https://knapp-kevin.github.io/skillz/docs/workbench/'
+          for name in ('index.html','app.js','core.js','catalog.js','workbench.css'):
+              live = get(site+name)
+              source = git('show',commit+':docs/workbench/'+name)
+              assert live == source, 'Served bytes mismatch: '+name
+              print('Verified served Workbench:',name,digest(live))
+          catalog = json.loads(get(site+'catalog.js').decode().removeprefix('globalThis.SKILLZ_SNAPSHOT = ').strip().removesuffix(';'))
+          entry = next(s for s in catalog['authored']['skills'] if s['id']==slug)
+          expected_identity = ('1.2.0',tree,blob)
+          actual_identity = (entry['package_version'],entry['package_tree_sha'],entry['skill_blob_sha'])
+          print('Served Curator catalog identity:',actual_identity)
+          if actual_identity != expected_identity:
+              print('G7 SITE HOLD: legacy Workbench identity differs; public archive verification above remains valid.')
+              raise SystemExit(1)
+          print('G7 public delivery and served identity verified')
+          PY
