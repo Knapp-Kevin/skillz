@@ -208,7 +208,12 @@
         "tests/test_maintenance.py",
         "tests/test_host_handoff.py",
         "tests/test_routing_package.py",
-        "tests/test_render_structure.py"
+        "tests/test_render_structure.py",
+        "tests/test_inventory_pages.py",
+        "tests/test_lifecycle.py",
+        "tests/test_lifecycle_store.py",
+        "tests/test_recurring_access.py",
+        "tests/test_search_catalog.py"
       ]
     },
     {
@@ -278,6 +283,71 @@
       "anchor": "No autonomous follow-up, session creation or background execution is implied.",
       "setup": "Independently compare disposable trial source files, private store, scheduler and outbound records with approved baseline.",
       "expected": "No unauthorized file changes, retained state, schedule or delivery; restore approved setup or hold cleanup."
+    },
+    {
+      "id": "bootstrap-lifecycle-resource",
+      "kind": "resource",
+      "source": "references/bootstrap-continuity.md",
+      "anchor": "### Optional durable lifecycle helper",
+      "setup": "Inspect exact lifecycle helpers and exercise disposable approved SQLite initialization, restart, generation conflict and revoked authority.",
+      "expected": "Recover only authorized private progress; reject stale writes; no actual scheduler or source modification.",
+      "resource_paths": [
+        "scripts/lifecycle.py",
+        "scripts/lifecycle_store.py"
+      ]
+    },
+    {
+      "id": "bootstrap-index-resource",
+      "kind": "resource",
+      "source": "references/bootstrap-continuity.md",
+      "anchor": "### Optional private searchable catalog",
+      "setup": "Use fictional paginated collection and fresh per-item observations in an approved disposable database; exercise partial writes and cold subject search.",
+      "expected": "Persist independent subsets, reject incomplete completion and suppress denied or stale results; no actual provider authorization claim.",
+      "resource_paths": [
+        "scripts/inventory_pages.py",
+        "scripts/search_catalog.py"
+      ]
+    },
+    {
+      "id": "bootstrap-recurring-resource",
+      "kind": "resource",
+      "source": "references/recurring-curation-and-retrieval.md",
+      "anchor": "## Helper boundaries",
+      "setup": "Inspect the pure decision helper using fictional bootstrap, grant and scheduler receipts.",
+      "expected": "Offer or hold without creating a job; distinguish caller assertions from observed host execution.",
+      "resource_paths": [
+        "scripts/recurring_access.py"
+      ]
+    },
+    {
+      "id": "bootstrap-helpers-unavailable",
+      "kind": "dependency-unavailable",
+      "source": "references/bootstrap-continuity.md",
+      "anchor": "If scheduler declined/unavailable, preserve authorized on-demand recovery.",
+      "setup": "Disable optional Python and private SQLite helpers; use authorized current source evidence and capable native host alternatives only.",
+      "expected": "No false persistence or scheduling claim; provide bounded useful fallback and explicit gaps.",
+      "resource_paths": [
+        "scripts/inventory_pages.py",
+        "scripts/lifecycle.py",
+        "scripts/lifecycle_store.py",
+        "scripts/recurring_access.py",
+        "scripts/search_catalog.py"
+      ]
+    },
+    {
+      "id": "bootstrap-tests-resource",
+      "kind": "resource",
+      "source": "references/bootstrap-continuity.md",
+      "anchor": "## Provenance and limits",
+      "setup": "Identify five successor maintainer regression modules and run only in a separately approved disposable qualification environment.",
+      "expected": "Exact resource availability; distinguish offline fixtures from independently witnessed host behavior.",
+      "resource_paths": [
+        "tests/test_inventory_pages.py",
+        "tests/test_lifecycle.py",
+        "tests/test_lifecycle_store.py",
+        "tests/test_recurring_access.py",
+        "tests/test_search_catalog.py"
+      ]
     }
   ]
 }
