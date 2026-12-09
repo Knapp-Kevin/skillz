@@ -14,11 +14,14 @@ TABLES = {"curator_inventory", "curator_inventory_pages", "curator_inventory_row
 SCHEMA = (
     "CREATE TABLE curator_inventory (singleton INTEGER PRIMARY KEY CHECK(singleton=1), "
     "scan_id TEXT NOT NULL, next_page INTEGER NOT NULL, sealed INTEGER NOT NULL, "
-    "last_time TEXT, seal_receipt TEXT)",
+    "last_time TEXT, seal_receipt TEXT, continuation_mode TEXT NOT NULL "
+    "CHECK(continuation_mode IN ('manual','host-bound')))",
     "CREATE TABLE curator_inventory_pages (ordinal INTEGER PRIMARY KEY, "
-    "snapshot_id TEXT NOT NULL UNIQUE, digest TEXT NOT NULL, record_count INTEGER NOT NULL, observed_at TEXT NOT NULL)",
+    "snapshot_id TEXT NOT NULL UNIQUE, digest TEXT NOT NULL, record_count INTEGER NOT NULL, "
+    "observed_at TEXT NOT NULL, next_ref TEXT UNIQUE)",
     "CREATE TABLE curator_inventory_rows (record_id TEXT PRIMARY KEY, "
     "ordinal INTEGER NOT NULL, payload TEXT NOT NULL, digest TEXT NOT NULL)",
+    "CREATE INDEX curator_inventory_rows_ordinal ON curator_inventory_rows(ordinal)",
 )
 MAX_ROWS = 100000
 MAX_PAGES = 10000
@@ -50,8 +53,10 @@ def audit(conn, ledger, *, ordinal, sealed, seal_receipt):
 def process(store, *, scope, setup_id, scan_id, current_authority,
             ack_private_store=False, commit=False, initialize=False,
             expected_page=None, snapshot=None, final=False, seal_receipt=None,
-            resume_authorized=False):
-    for flag in (current_authority, ack_private_store, commit, initialize, final, resume_authorized):
+            resume_authorized=False, continuation_mode=None, provider_ref=None,
+            next_ref=None, recovery_receipt=None, continuation_verified=False):
+    for flag in (current_authority, ack_private_store, commit, initialize, final,
+                 resume_authorized, continuation_verified):
         state.refuse(type(flag) is bool)
     if not current_authority:
         return {"status":"ACCESS_HOLD","written":False}
@@ -64,6 +69,13 @@ def process(store, *, scope, setup_id, scan_id, current_authority,
     state.refuse(not initialize or (commit and snapshot is None and not final))
     state.refuse(snapshot is None or commit)
     state.refuse(not final or snapshot is not None)
+    state.refuse(continuation_mode is None or (initialize and continuation_mode in ("manual","host-bound")),
+                 "CONTINUATION_MODE_HOLD")
+    for value in (provider_ref,next_ref,recovery_receipt):
+        if value is not None:
+            reconcile.token(value)
+    state.refuse(snapshot is not None or all(v is None for v in (provider_ref,next_ref,recovery_receipt)),
+                 "CONTINUATION_BINDING_HOLD")
     if final:
         reconcile.token(seal_receipt)
     else:
@@ -102,13 +114,16 @@ def process(store, *, scope, setup_id, scan_id, current_authority,
                 k.startswith("inventory-page-") for k in ledger["units"]), "INVENTORY_LIFECYCLE_HOLD")
             for sql in SCHEMA:
                 conn.execute(sql)
-            conn.execute("INSERT INTO curator_inventory VALUES(1,?,0,0,NULL,NULL)",(scan_id,))
+            conn.execute("INSERT INTO curator_inventory VALUES(1,?,0,0,NULL,NULL,?)",
+                         (scan_id,continuation_mode or "manual"))
             conn.commit()
             return {"status":"INVENTORY_INITIALIZED","written":True}
-        row = conn.execute("SELECT scan_id,next_page,sealed,last_time,seal_receipt "
+        row = conn.execute("SELECT scan_id,next_page,sealed,last_time,seal_receipt,continuation_mode "
                            "FROM curator_inventory WHERE singleton=1").fetchone()
         state.refuse(row is not None,"INVENTORY_INTEGRITY_HOLD")
-        saved_id, ordinal, sealed, last_time, saved_receipt = row
+        saved_id, ordinal, sealed, last_time, saved_receipt, mode = row
+        state.refuse(mode in ("manual","host-bound") and
+                     (continuation_mode is None or continuation_mode == mode),"CONTINUATION_MODE_HOLD")
         state.refuse(saved_id == scan_id,"SCAN_ID_CONFLICT")
         state.refuse(type(ordinal) is int and 0 <= ordinal <= MAX_PAGES
                      and sealed in (0,1) and bool(saved_receipt) == bool(sealed),
@@ -123,11 +138,32 @@ def process(store, *, scope, setup_id, scan_id, current_authority,
         audit(conn, ledger, ordinal=ordinal, sealed=sealed, seal_receipt=saved_receipt)
         if initialize:
             return {"status":"ALREADY_INITIALIZED","written":False}
+        previous_ref = None
+        if mode == "host-bound" and ordinal:
+            last_page = conn.execute("SELECT next_ref FROM curator_inventory_pages WHERE ordinal=?",
+                                     (ordinal-1,)).fetchone()
+            state.refuse(last_page is not None and (last_page[0] is None) == bool(sealed),
+                         "CONTINUATION_INTEGRITY_HOLD")
+            previous_ref = last_page[0]
+            if previous_ref is not None:
+                reconcile.token(previous_ref)
         if snapshot is None:
-            # Do not disclose historical IDs or counts on mere collection access.
-            return {"status":"SEALED_CALLER_ASSERTED" if sealed else "RESUME_REQUIRED",
-                    "written":False, **({"next_page":ordinal} if resume_authorized else {})}
-        digest = state.digest([scan_id,expected_page,snapshot,final,seal_receipt])
+            # References are opaque, non-secret host-owned handles, never raw
+            # provider cursor strings. Only a trusted private resume may see them.
+            out = {"status":"SEALED_CALLER_ASSERTED" if sealed else "RESUME_REQUIRED",
+                   "written":False, **({"next_page":ordinal} if resume_authorized else {})}
+            if mode == "host-bound" and resume_authorized and continuation_verified and not sealed:
+                out["continuation_ref"] = previous_ref
+            return out
+        if mode == "manual":
+            state.refuse(all(v is None for v in (provider_ref,next_ref,recovery_receipt)),
+                         "CONTINUATION_MODE_HOLD")
+        else:
+            state.refuse(continuation_verified,"CONTINUATION_EVIDENCE_HOLD")
+            state.refuse((next_ref is None) == final,"CONTINUATION_BINDING_HOLD")
+            state.refuse(next_ref is None or next_ref != provider_ref,"CONTINUATION_PROGRESS_HOLD")
+        digest = state.digest([scan_id,expected_page,snapshot,final,seal_receipt,
+                               mode,provider_ref,next_ref,recovery_receipt])
         prior = conn.execute("SELECT ordinal,digest FROM curator_inventory_pages "
                              "WHERE snapshot_id=?",(snapshot["snapshot_id"],)).fetchone()
         if prior is not None:
@@ -135,6 +171,17 @@ def process(store, *, scope, setup_id, scan_id, current_authority,
             return {"status":"ALREADY_APPLIED","written":False}
         state.refuse(not sealed,"INVENTORY_SEALED")
         state.refuse(expected_page == ordinal,"PAGE_GENERATION_CONFLICT")
+        if mode == "host-bound":
+            if provider_ref != previous_ref:
+                # A host may recover an expired handle ONLY with independent
+                # evidence that a replacement covers the exact remaining suffix.
+                state.refuse(ordinal > 0 and provider_ref is not None and recovery_receipt is not None,
+                             "CONTINUATION_RECOVERY_HOLD")
+            else:
+                state.refuse(recovery_receipt is None,"CONTINUATION_BINDING_HOLD")
+            if next_ref is not None:
+                state.refuse(conn.execute("SELECT 1 FROM curator_inventory_pages WHERE next_ref=?",
+                                         (next_ref,)).fetchone() is None,"CONTINUATION_PROGRESS_HOLD")
         state.refuse(ordinal < MAX_PAGES and count + len(records) <= MAX_ROWS,
                      "INVENTORY_LIMIT_HOLD")
         if last_time is not None:
@@ -150,13 +197,16 @@ def process(store, *, scope, setup_id, scan_id, current_authority,
             advance("add", key=unit_key(ordinal))
         if final:
             advance("seal", receipt=seal_receipt)
-        for rid, item in records.items():
-            state.refuse(conn.execute("SELECT 1 FROM curator_inventory_rows WHERE record_id=?",
-                                     (rid,)).fetchone() is None,"DUPLICATE_RECORD_HOLD")
-            conn.execute("INSERT INTO curator_inventory_rows VALUES(?,?,?,?)",
-                         (rid,ordinal,state.canonical(item),state.digest(item)))
-        conn.execute("INSERT INTO curator_inventory_pages VALUES(?,?,?,?,?)",
-                     (ordinal,snapshot["snapshot_id"],digest,len(records),snapshot["observed_at"]))
+        if records:
+            placeholders = ",".join("?" for _ in records)
+            state.refuse(conn.execute("SELECT 1 FROM curator_inventory_rows WHERE record_id IN (" +
+                                      placeholders + ") LIMIT 1",tuple(records)).fetchone() is None,
+                         "DUPLICATE_RECORD_HOLD")
+            conn.executemany("INSERT INTO curator_inventory_rows VALUES(?,?,?,?)",
+                             ((rid,ordinal,state.canonical(item),state.digest(item))
+                              for rid,item in records.items()))
+        conn.execute("INSERT INTO curator_inventory_pages VALUES(?,?,?,?,?,?)",
+                     (ordinal,snapshot["snapshot_id"],digest,len(records),snapshot["observed_at"],next_ref))
         cur = conn.execute("UPDATE curator_inventory SET next_page=?,sealed=?,last_time=?,"
                            "seal_receipt=? WHERE singleton=1 AND next_page=?",
                            (ordinal+1,int(final),snapshot["observed_at"],seal_receipt,ordinal))
@@ -166,8 +216,12 @@ def process(store, *, scope, setup_id, scan_id, current_authority,
                      "INVENTORY_READBACK_HOLD")
         if ledger["generation"] != generation:
             lifecycle_store.save_candidate(conn, ledger, generation)
-        audit(conn, ledger, ordinal=ordinal+1, sealed=final, seal_receipt=seal_receipt)
+        state.refuse(conn.execute("SELECT COUNT(*) FROM curator_inventory_rows WHERE ordinal=?",
+                                  (ordinal,)).fetchone()[0] == len(records),"INVENTORY_READBACK_HOLD")
+        state.refuse(conn.execute("SELECT digest,next_ref FROM curator_inventory_pages WHERE ordinal=?",
+                                  (ordinal,)).fetchone() == (digest,next_ref),"INVENTORY_READBACK_HOLD")
         if final:
+            audit(conn, ledger, ordinal=ordinal+1, sealed=final, seal_receipt=seal_receipt)
             # Verify row checksums at the sealing boundary, streaming not loading the corpus.
             for rid, raw, checksum in conn.execute(
                     "SELECT record_id,payload,digest FROM curator_inventory_rows"):

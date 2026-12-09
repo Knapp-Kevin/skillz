@@ -26,7 +26,7 @@ class InventoryPagesTests(unittest.TestCase):
                   key="installation",receipt="receipt-install")
         self.life(commit=True,expected_generation=1,event="gate",
                   key="recovery",receipt="receipt-recovery")
-        self.page(commit=True,initialize=True)
+        self.page(commit=True,initialize=True,continuation_mode=getattr(self,"mode",None))
 
     def life(self, **kw):
         return lifecycle.process(self.path, **{**self.args, **kw})
@@ -106,6 +106,89 @@ class InventoryPagesTests(unittest.TestCase):
                       final=True,seal_receipt="receipt-seal")
         self.assertFalse(self.life()["ledger"]["sealed"])
         self.assertEqual(self.page(resume_authorized=True)["next_page"],1)
+
+    def host_bound_fixture(self):
+        f=InventoryPagesTests()
+        f.mode="host-bound"
+        f.setUp()
+        self.addCleanup(f.doCleanups)
+        return f
+
+    def test_host_bound_resume_and_exact_replay(self):
+        f=self.host_bound_fixture()
+        first=dict(commit=True,expected_page=0,snapshot=f.snapshot(0,0,2),
+                   next_ref="handle-one",continuation_verified=True)
+        self.assertTrue(f.page(**first)["written"])
+        self.assertEqual(f.page(**first)["status"],"ALREADY_APPLIED")
+        self.assertNotIn("continuation_ref",f.page())
+        self.assertNotIn("continuation_ref",f.page(resume_authorized=True))
+        self.assertEqual(f.page(resume_authorized=True,continuation_verified=True)["continuation_ref"],
+                         "handle-one")
+        self.assertEqual(f.page(current_authority=False,resume_authorized=True,
+                                continuation_verified=True),{"status":"ACCESS_HOLD","written":False})
+        with self.assertRaisesRegex(state.Refused,"CONTINUATION_EVIDENCE_HOLD"):
+            f.page(commit=True,expected_page=1,snapshot=f.snapshot(1,2,1),
+                   provider_ref="handle-one",next_ref="handle-two")
+        self.assertTrue(f.page(commit=True,expected_page=1,snapshot=f.snapshot(1,2,1),
+                     provider_ref="handle-one",continuation_verified=True,
+                     final=True,seal_receipt="receipt-seal")["written"])
+        self.assertNotIn("continuation_ref",f.page(resume_authorized=True,continuation_verified=True))
+
+    def test_expired_continuation_recovery_and_overlap_hold(self):
+        f=self.host_bound_fixture()
+        f.page(commit=True,expected_page=0,snapshot=f.snapshot(0,0,2),
+               next_ref="handle-one",continuation_verified=True)
+        before=f.life()["ledger"]
+        args=dict(commit=True,expected_page=1,snapshot=f.snapshot(1,2,2),
+                  provider_ref="replacement-handle",next_ref="handle-two",
+                  continuation_verified=True)
+        with self.assertRaisesRegex(state.Refused,"CONTINUATION_RECOVERY_HOLD"):
+            f.page(**args)
+        with self.assertRaisesRegex(state.Refused,"DUPLICATE_RECORD_HOLD"):
+            f.page(**{**args,"snapshot":f.snapshot(1,1,2),"recovery_receipt":"suffix-proof"})
+        with self.assertRaisesRegex(state.Refused,"CONTINUATION_PROGRESS_HOLD"):
+            f.page(**{**args,"next_ref":"handle-one","recovery_receipt":"suffix-proof"})
+        self.assertEqual(f.life()["ledger"],before)
+        self.assertTrue(f.page(**args,recovery_receipt="suffix-proof")["written"])
+        self.assertEqual(f.page(resume_authorized=True,continuation_verified=True)["continuation_ref"],
+                         "handle-two")
+        self.assertEqual(f.page(**args,recovery_receipt="suffix-proof")["status"],"ALREADY_APPLIED")
+        with self.assertRaisesRegex(state.Refused,"PAGE_REPLAY_CONFLICT"):
+            f.page(**args,recovery_receipt="different-proof")
+
+    def test_continuation_mode_immutable_and_atomic_rollback(self):
+        f=self.host_bound_fixture()
+        with self.assertRaisesRegex(state.Refused,"CONTINUATION_MODE_HOLD"):
+            f.page(commit=True,initialize=True,continuation_mode="manual")
+        with self.assertRaisesRegex(state.Refused,"CONTINUATION_MODE_HOLD"):
+            self.page(commit=True,expected_page=0,snapshot=self.snapshot(0,0,1),
+                      next_ref="handle-one",continuation_verified=True)
+        with patch.object(lifecycle,"save_candidate",side_effect=state.Refused("INJECTED")):
+            with self.assertRaisesRegex(state.Refused,"INJECTED"):
+                f.page(commit=True,expected_page=0,snapshot=f.snapshot(0,0,2),
+                       next_ref="handle-one",continuation_verified=True)
+        status=f.page(resume_authorized=True,continuation_verified=True)
+        self.assertEqual(status["next_page"],0)
+        self.assertIsNone(status["continuation_ref"])
+
+    def test_batch_membership_select_count_and_index(self):
+        statements=[]
+        connect=state.connect
+        def traced(*args,**kwargs):
+            conn=connect(*args,**kwargs)
+            conn.set_trace_callback(statements.append)
+            return conn
+        with patch.object(state,"connect",side_effect=traced):
+            self.page(commit=True,expected_page=0,snapshot=self.snapshot(0,0,500))
+        lookups=[sql for sql in statements if sql.startswith(
+            "SELECT 1 FROM curator_inventory_rows WHERE record_id")]
+        self.assertEqual(len(lookups),1)
+        self.assertIn(" IN (",lookups[0])
+        with sqlite3.connect(self.path) as conn:
+            plan=conn.execute("EXPLAIN QUERY PLAN SELECT COUNT(*) FROM curator_inventory_rows "
+                              "WHERE ordinal=?",(0,)).fetchall()
+            self.assertIn("curator_inventory_rows_ordinal",str(plan))
+
 
 
 if __name__ == "__main__":
