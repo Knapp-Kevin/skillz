@@ -100,8 +100,8 @@ def initialize(store, *, scope, setup_id, current_authority, ack_private_store):
 
 def write_page(store, *, scope, setup_id, current, cards, ordinal, receipt,
                expected_generation, current_authority, ack_private_store,
-               current_observation_verified):
-    for flag in (current_authority,ack_private_store,current_observation_verified):
+               current_observation_verified, allow_partial=False):
+    for flag in (current_authority,ack_private_store,current_observation_verified,allow_partial):
         state.refuse(type(flag) is bool)
     if not current_authority or not current_observation_verified:
         return {"status":"ACCESS_HOLD","written":False}
@@ -133,8 +133,11 @@ def write_page(store, *, scope, setup_id, current, cards, ordinal, receipt,
             "SELECT record_id,payload,digest FROM curator_inventory_rows WHERE ordinal=?",
             (ordinal,)):
             stored[rid] = decode(raw,checksum)
-        state.refuse(set(stored) == set(indexed) == set(sources),"INDEX_MEMBERSHIP_HOLD")
-        for rid, old in stored.items():
+        state.refuse(set(indexed) == set(sources) and set(indexed) <= set(stored),
+                     "INDEX_MEMBERSHIP_HOLD")
+        state.refuse(allow_partial or set(stored) == set(indexed),"INDEX_MEMBERSHIP_HOLD")
+        for rid in indexed:
+            old = stored[rid]
             source = sources[rid]
             state.refuse(old["record_id"] == rid and all(old[k] == source[k]
                 for k in ("source_revision","locator_token")),"INDEX_SOURCE_DRIFT_HOLD")
@@ -143,19 +146,48 @@ def write_page(store, *, scope, setup_id, current, cards, ordinal, receipt,
             if old["digest_basis"] == source["digest_basis"] == "observed-full-bytes":
                 state.refuse(old["digest"] == source["digest"],"INDEX_SOURCE_DRIFT_HOLD")
         row = ledger["units"][key]
+        # Existing accepted cards may be reused only when exact stored evidence
+        # matches. Read only IDs whose access was freshly checked above.
+        existing = {}
+        for rid,raw,checksum,source_raw,source_checksum in authorized_rows(conn,indexed):
+            existing[rid] = (decode(raw,checksum),decode(source_raw,source_checksum))
+        for rid,(old_card,old_source) in existing.items():
+            state.refuse(old_card == indexed[rid] and old_source == sources[rid],
+                         "INDEX_REPLAY_CONFLICT")
+        missing = set(indexed) - set(existing)
         if row["status"] == "accepted":
-            state.refuse(row["receipt"] == receipt,"INDEX_REPLAY_CONFLICT")
-            verify_page(conn, ordinal, indexed, sources, "INDEX_REPLAY_CONFLICT")
+            state.refuse(not missing and (allow_partial or row["receipt"] == receipt),
+                         "INDEX_REPLAY_CONFLICT")
             return {"status":"ALREADY_APPLIED","written":False}
         state.refuse(row["status"] == "pending","INDEX_UNIT_HOLD")
+        state.refuse(ledger["generation"] == expected_generation,"GENERATION_CONFLICT")
+        if missing:
+            conn.executemany("INSERT INTO curator_search VALUES(?,?,?,?,?,?)",
+                             ((rid,ordinal,state.canonical(indexed[rid]),state.digest(indexed[rid]),
+                               state.canonical(sources[rid]),state.digest(sources[rid]))
+                              for rid in sorted(missing)))
+        readback = authorized_rows(conn,indexed)
+        for rid,raw,checksum,source_raw,source_checksum in readback:
+            state.refuse(decode(raw,checksum) == indexed[rid] and
+                         decode(source_raw,source_checksum) == sources[rid],"INDEX_READBACK_HOLD")
+        state.refuse(len(readback) == len(indexed),"INDEX_READBACK_HOLD")
+        incomplete = conn.execute(
+            "SELECT 1 FROM curator_inventory_rows r LEFT JOIN curator_search s "
+            "ON r.record_id=s.record_id AND r.ordinal=s.ordinal "
+            "WHERE r.ordinal=? AND s.record_id IS NULL LIMIT 1",(ordinal,)).fetchone()
+        if incomplete:
+            if not missing:
+                return {"status":"ALREADY_APPLIED","written":False}
+            # Preserve useful partial work without accepting its page.
+            # Advance the lifecycle CAS generation on each actual write.
+            ledger["generation"] += 1
+            lifecycle_store.save_candidate(conn,ledger,expected_generation)
+            conn.commit()
+            return {"status":"INDEX_SUBSET_COMMITTED","written":True,
+                    "generation":ledger["generation"],"coverage":"PARTIAL"}
         result = lifecycle.advance(ledger,scope=scope,setup_id=setup_id,
             expected_generation=expected_generation,current_authority=True,
             event="accept",key=key,receipt=receipt)
-        conn.executemany("INSERT INTO curator_search VALUES(?,?,?,?,?,?)",
-                         ((rid,ordinal,state.canonical(card),state.digest(card),
-                           state.canonical(sources[rid]),state.digest(sources[rid]))
-                          for rid,card in indexed.items()))
-        verify_page(conn, ordinal, indexed, sources, "INDEX_READBACK_HOLD")
         lifecycle_store.save_candidate(conn,result["ledger"],expected_generation)
         conn.commit()
         return {"status":"INDEX_PAGE_COMMITTED","written":True,
