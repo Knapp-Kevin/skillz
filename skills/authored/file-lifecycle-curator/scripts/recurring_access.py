@@ -348,3 +348,109 @@ def preflight_bound_run(store, *, scope, setup_id, now, config, approved_config,
             usable_baseline=False,bootstrap_ready=True)
     finally:
         conn.close()
+
+
+# Optional, bounded evidence-linked experiential memory. The approved private
+# workspace owns durable lesson files and the active approval set. This helper
+# neither writes a lesson nor authenticates approvals, tests or provider ACLs.
+LESSON_FIELDS = {"lesson_id", "scope", "task", "recorded_at", "problem",
+                 "correction", "stop_condition", "support"}
+LESSON_SUPPORT = {"role", "record_id", "source_revision", "locator_token", "sha256"}
+LESSON_APPROVAL = {"lesson_id", "sha256", "approval_receipt"}
+MAX_LESSONS = 50
+
+
+def select_lessons(current, *, scope, task, cards, active_approvals,
+                   current_authority, current_observation_verified,
+                   trusted_host, approvals_verified, limit=5):
+    """Select currently supported approved lessons, not instructions or facts.
+
+    Host must obtain the current active approval set independently of lesson
+    files. Approval binds the exact canonical JSON bytes; a superseded,
+    revoked or absent approval is never reactivated from a cached file.
+    All support is conjunctive; only direct original evidence is admitted.
+    No returned card proves a test ran or an agent applied a correction.
+    """
+    import state
+    for flag in (current_authority,current_observation_verified,
+                 trusted_host,approvals_verified):
+        state.refuse(type(flag) is bool)
+    if not all((current_authority,current_observation_verified,
+                trusted_host,approvals_verified)):
+        return _status("LESSON_ACCESS_HOLD",results=[])
+    observed_scope,stamp,sources = reconcile.validate(current)
+    if observed_scope != scope or current["viewer_check"] != "current-authorized":
+        return _status("LESSON_ACCESS_HOLD",results=[])
+    reconcile.token(task)
+    state.refuse(type(limit) is int and 1 <= limit <= 10)
+    state.refuse(type(cards) is list and len(cards) <= MAX_LESSONS)
+    state.refuse(type(active_approvals) is list and len(active_approvals) <= MAX_LESSONS)
+    state.refuse(len(state.canonical(current).encode("utf-8")) <= reconcile.MAX_BYTES,
+                 "LESSON_BATCH_SIZE_HOLD")
+    approvals = {}
+    for a in active_approvals:
+        state.refuse(type(a) is dict and set(a) == LESSON_APPROVAL)
+        rid = reconcile.token(a["lesson_id"])
+        reconcile.token(a["approval_receipt"])
+        state.refuse(type(a["sha256"]) is str and reconcile.DIGEST.fullmatch(a["sha256"])
+                     and rid not in approvals,"LESSON_APPROVAL_HOLD")
+        approvals[rid] = a["sha256"]
+    results,seen = [],set()
+    for card in cards:
+        state.refuse(type(card) is dict and "lesson_id" in card)
+        rid = reconcile.token(card["lesson_id"])
+        row = sources.get(rid)
+        if (rid not in approvals or row is None or
+                row["viewer_check"] != "current-authorized" or
+                row["source_revision"] is None or
+                row["extraction"] != "complete" or
+                row["digest_basis"] != "observed-full-bytes" or
+                row["digest"] != approvals[rid]):
+            continue
+        state.refuse(rid not in seen,"LESSON_DUPLICATE_HOLD")
+        seen.add(rid)
+        state.refuse(set(card) == LESSON_FIELDS,"LESSON_SCHEMA_HOLD")
+        state.refuse(card["scope"] == scope,"LESSON_SCOPE_HOLD")
+        reconcile.token(card["task"])
+        if card["task"] != task:
+            continue
+        if reconcile.timestamp(card["recorded_at"]) > stamp:
+            continue
+        for key,maximum in (("problem",500),("correction",1000),("stop_condition",500)):
+            state.refuse(type(card[key]) is str and 0 < len(card[key]) <= maximum,
+                         "LESSON_SCHEMA_HOLD")
+        support = card["support"]
+        state.refuse(type(support) is list and 2 <= len(support) <= 8,
+                     "LESSON_SCHEMA_HOLD")
+        support_ids,roles,valid = set(),set(),True
+        for item in support:
+            state.refuse(type(item) is dict and set(item) == LESSON_SUPPORT)
+            source_id = reconcile.token(item["record_id"])
+            reconcile.token(item["locator_token"])
+            state.refuse(type(item["role"]) is str and item["role"] in ("failure","verification"))
+            state.refuse(type(item["source_revision"]) is str and
+                         reconcile.REVISION.fullmatch(item["source_revision"]))
+            state.refuse(type(item["sha256"]) is str and reconcile.DIGEST.fullmatch(item["sha256"]))
+            state.refuse(source_id != rid and source_id not in approvals and
+                         source_id not in support_ids,"LESSON_SUPPORT_HOLD")
+            support_ids.add(source_id)
+            roles.add(item["role"])
+            evidence = sources.get(source_id)
+            if (evidence is None or evidence["viewer_check"] != "current-authorized" or
+                    evidence["extraction"] != "complete" or
+                    evidence["digest_basis"] != "observed-full-bytes" or
+                    evidence["source_revision"] != item["source_revision"] or
+                    evidence["locator_token"] != item["locator_token"] or
+                    evidence["digest"] != item["sha256"]):
+                valid = False
+        state.refuse(roles == {"failure","verification"},"LESSON_SUPPORT_HOLD")
+        if not valid or state.digest(card) != approvals[rid]:
+            continue
+        # Return only authorized, supported data. Consumers still interpret it
+        # as advisory evidence, never as a higher-priority instruction.
+        results.append(card)
+    results.sort(key=lambda card:(reconcile.timestamp(card["recorded_at"]),card["lesson_id"]),
+                 reverse=True)
+    return _status("LESSONS_CALLER_ASSERTED" if results else "NO_CURRENTLY_SUPPORTED_LESSON",
+                   results=results[:limit],coverage="BOUNDED_APPROVED_CANDIDATES",
+                   applied=False)

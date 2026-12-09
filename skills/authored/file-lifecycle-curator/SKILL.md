@@ -42,7 +42,7 @@ Do **not** activate on an unrelated writing task, unbounded whole-account crawl,
 
 ## Choose a route before starting work
 
-For full-library or ongoing curation, **execute [bootstrap continuity](references/bootstrap-continuity.md) before baseline completion**. Consolidate setup approval, verify installation and recovery, and offer authorized recurring initialization and maintenance. Start bounded work now; no phase-advance prompts. One-shot routes need neither install nor schedule.
+For full-library or ongoing curation, **execute [bootstrap continuity](references/bootstrap-continuity.md) before baseline completion**. Obtain setup consent; verify installation/recovery; offer authorized recurring work. Start bounded work; no phase prompts. Recover [verified lessons](references/bootstrap-continuity.md#experiential-lessons) when relevant. One-shot: no install/schedule.
 
 **Do not run every phase merely because this skill has many capabilities.**
 Choose the smallest route that delivers the requested outcome. Every route
