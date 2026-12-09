@@ -53,20 +53,23 @@ def _same_config(left, right):
 
 def setup_decision(scope, now, *, usable_baseline, choice, scheduler_available,
                    current_authority, offer_already_seen, config=None, approved_config=None,
-                   lookup="unknown", expected_scheduler_id=None, receipt=None):
+                   lookup="unknown", expected_scheduler_id=None, receipt=None,
+                   bootstrap_ready=False):
     """Evaluate a host's reported evidence, not approval or actual job creation."""
     reconcile.check(type(scope) is dict and set(scope) == reconcile.SCOPE)
     for value in scope.values():
         reconcile.token(value)
     now = reconcile.timestamp(now)
-    for value in (usable_baseline, scheduler_available, current_authority, offer_already_seen):
+    for value in (usable_baseline, scheduler_available, current_authority, offer_already_seen, bootstrap_ready):
         reconcile.check(type(value) is bool)
     reconcile.check(type(choice) is str and choice in CHOICES and lookup in ("unknown", "none", "existing"))
     if not current_authority:
         return _status("ACCESS_HOLD")
     if choice in ("one-time", "declined"):
         return _status("ON_DEMAND_ONLY")
-    if not usable_baseline:
+    if not usable_baseline and not bootstrap_ready:
+        # Preserve existing callers; bootstrap_ready is an assertion of verified
+        # installation, durable recovery and execution-host preflight, not consent.
         return _status("BASELINE_HOLD")
     if choice == "undecided":
         if offer_already_seen:
