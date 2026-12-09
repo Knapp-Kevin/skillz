@@ -21,7 +21,9 @@ jobs:
           test "$(git rev-parse HEAD)" = '53b1b2ff80f2047609bdbb944a3628988474b8e6'
           test "$(git rev-parse HEAD:skills/authored/file-lifecycle-curator)" = '33a4f27a47a11008ed2c8e686a8936e9571e5c39'
           python3 -B - <<'PY'
-          import hashlib, io, json, subprocess, time, urllib.request, urllib.error, zipfile
+          import hashlib, io, json, subprocess, time, urllib.request, urllib.error, zipfile, sys, pathlib
+          sys.path.insert(0, 'engine/builder')
+          import host_compat
           commit = '53b1b2ff80f2047609bdbb944a3628988474b8e6'
           tree = '33a4f27a47a11008ed2c8e686a8936e9571e5c39'
           blob = 'f604aae1b7cc80bc2c284b004eeb79664e2a1773'
@@ -78,11 +80,26 @@ jobs:
               with zipfile.ZipFile(io.BytesIO(data)) as z:
                   assert z.testzip() is None
                   candidates = [n for n in z.namelist() if n == 'README.md' or n.endswith('/README.md')]
-                  assert len(candidates) == 1 and z.read(candidates[0]) == readme
+                  assert len(candidates) == 1, (name, candidates)
                   if name == slug+'.zip':
-                      expected_names = {n.removeprefix('skills/authored/') for n in names}
-                      assert set(z.namelist()) == expected_names and len(z.namelist()) == 46
-                      assert all(z.read(n.removeprefix('skills/authored/')) == git('show',commit+':'+n) for n in names)
+                      expected_files = {n.removeprefix('skills/authored/'): git('show',commit+':'+n) for n in names}
+                      assert z.read(candidates[0]) == readme
+                  else:
+                      host = {slug+'-claude.zip':'claude-apps', slug+'-gemini.zip':'gemini-apps', slug+'-m365.zip':'m365-copilot-chat'}[name]
+                      folder = pathlib.Path(prefix).resolve()
+                      profile = host_compat.HOSTS[host]
+                      report = host_compat.inspect(folder, host)
+                      assert report['package_ready'] and len(report['manifest']) == 46
+                      expected_files = {}
+                      for member in report['manifest']:
+                          out = (slug+'/' if profile.get('folder_wrapped') else '') + member['output']
+                          rendered = host_compat.render_package_bytes(folder, member['source'], profile)
+                          assert digest(rendered) == member['output_sha256']
+                          expected_files[out] = rendered
+                      assert z.read(candidates[0]) == host_compat.render_package_bytes(folder, 'README.md', profile)
+                  assert set(z.namelist()) == set(expected_files) and len(z.namelist()) == 46, name
+                  assert all(z.read(n) == v for n,v in expected_files.items()), name
+                  print('Verified all 46 member bytes for',name)
               print('Verified anonymous pinned/latest bytes and README:', name, sha)
           print('Canonical ZIP members: 46/46 exact source bytes; static ready: 10; native NOT_TESTED')
           site = 'https://knapp-kevin.github.io/skillz/docs/workbench/'
@@ -93,6 +110,10 @@ jobs:
               print('Verified served Workbench:',name,digest(live))
           catalog = json.loads(get(site+'catalog.js').decode().removeprefix('globalThis.SKILLZ_SNAPSHOT = ').strip().removesuffix(';'))
           entry = next(s for s in catalog['authored']['skills'] if s['id']==slug)
+          current = json.loads(get('https://raw.githubusercontent.com/Knapp-Kevin/skillz/main/registry/authored-skills-index.json'))
+          live_entry = next(s for s in current['skills'] if s['id']==slug)
+          assert (live_entry['package_version'],live_entry['package_tree_sha'],live_entry['skill_blob_sha']) == ('1.2.0',tree,blob)
+          print('Verified anonymous live registry identity for Workbench Refresh; browser interaction NOT_RUN')
           expected_identity = ('1.2.0',tree,blob)
           actual_identity = (entry['package_version'],entry['package_tree_sha'],entry['skill_blob_sha'])
           print('Served Curator catalog identity:',actual_identity)
