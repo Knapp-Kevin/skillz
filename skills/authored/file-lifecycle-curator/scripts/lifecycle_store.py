@@ -46,8 +46,8 @@ def save_candidate(conn, ledger, expected_generation):
 
 def process(store, *, scope, setup_id, current_authority, ack_private_store=False,
             commit=False, initialize=False, expected_generation=None,
-            event=None, key=None, receipt=None):
-    for flag in (current_authority, ack_private_store, commit, initialize):
+            event=None, key=None, receipt=None, trusted_host=False):
+    for flag in (current_authority, ack_private_store, commit, initialize, trusted_host):
         state.refuse(type(flag) is bool)
     if not current_authority:
         return {"status":"ACCESS_HOLD", "written":False}
@@ -110,7 +110,11 @@ def process(store, *, scope, setup_id, current_authority, ack_private_store=Fals
             if initialize:
                 return {"status":"ALREADY_INITIALIZED","written":False}
             if not commit:
-                # Host must revalidate all private references before displaying them.
+                # The phase and ledger can disclose historical work membership.
+                # Only a separately authorized private execution boundary can
+                # receive them. A Boolean is not a sandbox or provider ACL.
+                if not trusted_host:
+                    return {"status":"STATE_AVAILABLE","written":False}
                 return {"status":"RECOVERED_CALLER_ASSERTED","written":False,
                         "phase":lifecycle.phase(ledger),"ledger":ledger}
             state.refuse(event is not None, "EVENT_REQUIRED")
