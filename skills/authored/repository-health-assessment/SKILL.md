@@ -6,7 +6,7 @@ metadata:
   author: Skillz Maintainers
   category: Software Engineering
   display-name: Repository Health Assessment
-  version: 0.8.3
+  version: 0.8.4
   license: MIT
 ---
 # Repository Health Assessment

@@ -456,7 +456,7 @@ export function assess(snapshot, rubric) {
  const revision=x=>typeof x==="string"&&/^(?:[0-9a-f]{40}|[0-9a-f]{64})$/.test(x);
  const date=x=>typeof x==="string"&&/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString()===x;
  check(snapshot&&revision(snapshot.revision)&&date(snapshot.at)&&nonempty(snapshot.scope)&&nonempty(snapshot.profile),"Invalid snapshot identity");
- check(snapshot.rubric==="0.8.3","Invalid rubric identity");
+ check(snapshot.rubric==="0.8.4","Invalid rubric identity");
  check(Object.hasOwn(profiles,snapshot.profile),"Unsupported repository profile");
  check(["COMPLETE","PARTIAL","UNKNOWN"].includes(snapshot.inventory)&&Number.isSafeInteger(snapshot.included)&&snapshot.included>=0,"Invalid inventory");
  check(snapshot.inventory!=="COMPLETE"||snapshot.included>0,"Complete inventory without included items");
