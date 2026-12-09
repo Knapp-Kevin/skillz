@@ -8,7 +8,7 @@ copyright_holder: Kevin Knapp
 local_path: skills/authored/file-lifecycle-curator/SKILL.md
 fingerprint_algorithm: git-blob-sha1
 content_blob_sha: 76b8f936e0981130e206b6f646be801834015c3b
-complete_package_tree_sha: 7bd1c3e55ba0f7ff512689fc53f936dab37a76a0
+complete_package_tree_sha: ce50d5514dbe7abedc14acb54aff7446988950ac
 characterized_at: '2026-11-18'
 reviewed_at: '2026-11-24'
 verification_status: needs-re-review

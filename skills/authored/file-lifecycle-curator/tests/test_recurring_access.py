@@ -224,5 +224,95 @@ class RecurringAccessTests(unittest.TestCase):
         self.assertIsNone(self.query(candidates=candidates)["results"][0]["summary"])
 
 
+class PersistentRecurringBindingTests(unittest.TestCase):
+    def setUp(self):
+        RecurringAccessTests.setUp(self)
+        import tempfile
+        import lifecycle_store
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.store = Path(self.tmp.name) / "private.sqlite"
+        self.setup_id = "setup-one"
+        self.package = "a" * 64
+        self.now = "2026-12-04T12:00:00-05:00"
+        self.common = dict(scope=self.scope,setup_id=self.setup_id,now=self.now,
+                           config=self.config,approved_config=copy.deepcopy(self.config),
+                           approval_id="approval-one",store_id="private-store",
+                           current_authority=True,grant_state="active",
+                           ack_private_store=True,trusted_host=True)
+        self.receipt = dict(scheduler_id="schedule-one",config=self.config,
+                            enabled=True,readback_verified=True)
+        args = dict(scope=self.scope,setup_id=self.setup_id,current_authority=True,
+                    ack_private_store=True,commit=True)
+        lifecycle_store.process(self.store,**args,initialize=True,expected_generation=0)
+        lifecycle_store.process(self.store,**args,event="gate",key="installation",
+                                receipt="installed",expected_generation=0)
+        lifecycle_store.process(self.store,**args,event="gate",key="recovery",
+                                receipt="recovered",expected_generation=1)
+
+    def bind(self, **changes):
+        kwargs = dict(**self.common,approved_package_sha256=self.package,
+                      observed_package_sha256=self.package,scheduler_id="schedule-one",
+                      receipt=self.receipt,expected_generation=2)
+        return access.bind_recurring(self.store,**{**kwargs,**changes})
+
+    def preflight(self, **changes):
+        kwargs = dict(**self.common,observed_package_sha256=self.package,
+                      receipt=self.receipt,invocation_scheduler_id="schedule-one",
+                      run_id="run-one",run_state="new",expected_generation=3,
+                      planned_depth=3,planned_files=10,planned_seconds=30,
+                      planned_cost_units=0,derived_write_requested=True)
+        return access.preflight_bound_run(self.store,**{**kwargs,**changes})
+
+    def test_binding_restart_before_baseline_and_idempotence(self):
+        import lifecycle_store
+        self.assertEqual(self.preflight()["status"],"BINDING_REQUIRED")
+        self.assertEqual(self.bind()["status"],"BINDING_COMMITTED_CALLER_ASSERTED")
+        self.assertEqual(self.bind()["status"],"BINDING_ALREADY_RECORDED")
+        out=self.preflight()
+        self.assertEqual(out["status"],"PREFLIGHT_CALLER_ASSERTED_NOT_EXECUTED")
+        self.assertFalse(out["source_operations_executed"])
+        recovered=lifecycle_store.process(self.store,scope=self.scope,setup_id=self.setup_id,
+                    current_authority=True,ack_private_store=True,trusted_host=True)
+        self.assertEqual(recovered["ledger"]["generation"],3)
+        self.assertIsNone(recovered["ledger"]["gates"]["inventory"])
+
+    def test_bound_run_refuses_drift_and_stale_generation(self):
+        import state
+        self.bind()
+        for changes in ({"observed_package_sha256":"b"*64},{"approval_id":"other-approval"},
+                        {"invocation_scheduler_id":"other-job"},
+                        {"config":{**self.config,"max_files":49},
+                         "approved_config":{**self.config,"max_files":49}}):
+            self.assertEqual(self.preflight(**changes)["status"],"BINDING_CHANGE_HOLD")
+        self.assertEqual(self.preflight(expected_generation=2)["status"],"GENERATION_CONFLICT")
+        self.assertEqual(self.preflight(grant_state="revoked")["status"],"GRANT_INACTIVE_HOLD")
+        self.assertEqual(self.preflight(now="2027-01-01T00:00:00-05:00")["status"],"EXPIRED_GRANT_HOLD")
+        self.assertEqual(self.preflight(current_authority=False)["status"],"ACCESS_HOLD")
+        self.assertEqual(self.preflight(trusted_host=False)["status"],"ACCESS_HOLD")
+        self.assertEqual(self.preflight(receipt={**self.receipt,"enabled":False})["status"],
+                         "SCHEDULER_READBACK_HOLD")
+        with self.assertRaises(state.Refused):
+            self.bind(approval_id="different-approval")
+
+    def test_binding_requires_exact_approval_and_current_generation(self):
+        import state
+        self.assertEqual(self.bind(observed_package_sha256="b"*64)["status"],"PACKAGE_PIN_HOLD")
+        self.assertEqual(self.bind(approved_config=None)["status"],"NOT_CONFIGURED_APPROVAL_REQUIRED")
+        with self.assertRaises(state.Refused):
+            self.bind(expected_generation=1)
+        self.assertEqual(self.preflight()["status"],"BINDING_REQUIRED")
+
+    def test_binding_corruption_and_unauthorized_read(self):
+        import sqlite3
+        import state
+        self.bind()
+        with sqlite3.connect(self.store) as conn:
+            conn.execute("UPDATE curator_recurring_binding SET digest='bad'")
+        self.assertEqual(self.preflight(current_authority=False)["status"],"ACCESS_HOLD")
+        with self.assertRaises(state.Refused):
+            self.preflight()
+
+
 if __name__ == "__main__":
     unittest.main()

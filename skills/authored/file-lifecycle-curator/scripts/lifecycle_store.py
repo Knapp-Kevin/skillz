@@ -78,8 +78,11 @@ def process(store, *, scope, setup_id, current_authority, ack_private_store=Fals
         # Never attach lifecycle data to an unrelated or half-created database.
         from inventory_pages import TABLES as INVENTORY_TABLES
         from search_catalog import TABLE as SEARCH_TABLE
-        state.refuse(names <= {"curator_state","accepted_runs","curator_lifecycle",SEARCH_TABLE} | INVENTORY_TABLES,
+        from recurring_access import BINDING_TABLE
+        state.refuse(names <= {"curator_state","accepted_runs","curator_lifecycle",SEARCH_TABLE,BINDING_TABLE} | INVENTORY_TABLES,
                      "LIFECYCLE_SCHEMA_HOLD")
+        state.refuse(BINDING_TABLE not in names or "curator_lifecycle" in names,
+                     "BINDING_SCHEMA_HOLD")
         present = names & INVENTORY_TABLES
         state.refuse(not present or present == INVENTORY_TABLES, "INVENTORY_SCHEMA_HOLD")
         state.refuse(not present or "curator_lifecycle" in names, "INVENTORY_SCHEMA_HOLD")

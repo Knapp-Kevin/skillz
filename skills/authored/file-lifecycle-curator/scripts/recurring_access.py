@@ -108,7 +108,7 @@ def run_decision(scope, now, *, config, approved_config, expected_scheduler_id,
                  invocation_scheduler_id, receipt, current_authority, grant_state,
                  run_id, run_state, expected_generation, observed_generation,
                  planned_depth, planned_files, planned_seconds, planned_cost_units,
-                 derived_write_requested):
+                 derived_write_requested, usable_baseline=True, bootstrap_ready=False):
     """Preflight only: host must enforce budget, run reservation and CAS."""
     reconcile.token(run_id)
     reconcile.token(invocation_scheduler_id)
@@ -118,7 +118,7 @@ def run_decision(scope, now, *, config, approved_config, expected_scheduler_id,
     if grant_state != "active":
         return _status("GRANT_INACTIVE_HOLD")
     setup = setup_decision(
-        scope, now, usable_baseline=True, choice="accept",
+        scope, now, usable_baseline=usable_baseline, bootstrap_ready=bootstrap_ready, choice="accept",
         scheduler_available=True, current_authority=current_authority,
         offer_already_seen=True, config=config, approved_config=approved_config,
         lookup="existing", expected_scheduler_id=expected_scheduler_id, receipt=receipt)
@@ -193,3 +193,158 @@ def retrieve(current, *, query_id, observed_snapshot_id, index_scope,
                             "confidence": "NOT_INDEPENDENTLY_ASSESSED"})
     return _status("MATCHES_CALLER_ASSERTED" if results else "NO_CURRENTLY_DISCLOSABLE_RESULT",
                    results=results, search_coverage="BOUNDED_CANDIDATES_NOT_EXHAUSTIVE")
+
+
+# Optional private binding. Persist digests/opaque identities, never credentials
+# or scheduler prompts. This is not a provider ACL or a host run reservation.
+BINDING_TABLE = "curator_recurring_binding"
+BINDING_SCHEMA = ("CREATE TABLE curator_recurring_binding (singleton INTEGER PRIMARY KEY "
+                  "CHECK(singleton=1), payload TEXT NOT NULL, digest TEXT NOT NULL)")
+
+
+def _binding(scope, setup_id, config, package_sha256, scheduler_id, approval_id, store_id):
+    import state
+    for value in (setup_id,scheduler_id,approval_id,store_id):
+        reconcile.token(value)
+    state.refuse(type(package_sha256) is str and len(package_sha256) == 64 and
+                 all(c in "0123456789abcdef" for c in package_sha256),"PACKAGE_PIN_HOLD")
+    state.refuse(config["store_id"] == store_id,"STORE_BINDING_HOLD")
+    return {"scope":scope,"setup_id":setup_id,"config_digest":state.digest(config),
+            "package_sha256":package_sha256,"scheduler_id":scheduler_id,
+            "approval_id":approval_id,"store_id":store_id}
+
+
+def _read_binding(conn):
+    import state
+    row = conn.execute("SELECT payload,digest FROM curator_recurring_binding "
+                       "WHERE singleton=1").fetchone()
+    state.refuse(row is not None,"BINDING_INTEGRITY_HOLD")
+    try:
+        raw,checksum = row
+        state.refuse(type(raw) is str and len(raw.encode("utf-8")) <= 16384)
+        value = json.loads(raw,object_pairs_hook=reconcile.unique_pairs)
+        state.refuse(state.digest(value) == checksum and type(value) is dict and set(value) ==
+                     {"scope","setup_id","config_digest","package_sha256","scheduler_id",
+                      "approval_id","store_id"})
+        return value
+    except (ValueError,TypeError,KeyError,RecursionError,UnicodeError,
+            reconcile.Invalid,state.Refused) as exc:
+        raise state.Refused("BINDING_INTEGRITY_HOLD") from exc
+
+
+def _open_binding(store, scope, setup_id, *, write):
+    import state
+    import lifecycle_store
+    path = state.private_file_path(store)
+    state.refuse(path.exists(),"LIFECYCLE_REQUIRED")
+    conn = state.connect(path,read_only=not write)
+    try:
+        conn.execute("BEGIN IMMEDIATE" if write else "BEGIN")
+        ledger = lifecycle_store.read(conn)
+        state.refuse(ledger["scope"] == scope and ledger["setup_id"] == setup_id,
+                     "CROSS_SCOPE_HOLD")
+        state.refuse(all(ledger["gates"][k] is not None for k in ("installation","recovery")),
+                     "BOOTSTRAP_REQUIRED")
+        exists = conn.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name=?",
+                              (BINDING_TABLE,)).fetchone() is not None
+        return conn,ledger,exists
+    except BaseException:
+        conn.close()
+        raise
+
+
+def bind_recurring(store, *, scope, setup_id, now, config, approved_config,
+                   approved_package_sha256, observed_package_sha256, scheduler_id,
+                   receipt, approval_id, store_id, current_authority, grant_state,
+                   ack_private_store, trusted_host, expected_generation):
+    """Record exact approved/read-back evidence after host verification.
+
+    No scheduler creation, migration, renewal or overwrite. Host must persist
+    setup intent before scheduler creation, verify actual package and approval,
+    and independently reconcile any uncertain creation. Binding is not authority.
+    """
+    import state
+    import lifecycle_store
+    import sqlite3
+    for flag in (current_authority,ack_private_store,trusted_host):
+        state.refuse(type(flag) is bool)
+    if not current_authority or not trusted_host:
+        return _status("ACCESS_HOLD")
+    if grant_state != "active":
+        return _status("GRANT_INACTIVE_HOLD")
+    state.refuse(ack_private_store,"PRIVATE_STORAGE_APPROVAL_REQUIRED")
+    if approved_package_sha256 != observed_package_sha256:
+        return _status("PACKAGE_PIN_HOLD")
+    setup = setup_decision(scope,now,usable_baseline=False,bootstrap_ready=True,
+                           choice="accept",scheduler_available=True,current_authority=True,
+                           offer_already_seen=True,config=config,approved_config=approved_config,
+                           lookup="existing",expected_scheduler_id=scheduler_id,receipt=receipt)
+    if setup["status"] != "MATCHING_SCHEDULER_READBACK_CALLER_ASSERTED":
+        return _status(setup["status"])
+    candidate = _binding(scope,setup_id,config,approved_package_sha256,
+                         scheduler_id,approval_id,store_id)
+    state.refuse(type(expected_generation) is int and expected_generation >= 0)
+    conn,ledger,exists = _open_binding(store,scope,setup_id,write=True)
+    try:
+        if exists:
+            state.refuse(_read_binding(conn) == candidate,"BINDING_CHANGE_HOLD")
+            return _status("BINDING_ALREADY_RECORDED")
+        state.refuse(ledger["generation"] == expected_generation,"GENERATION_CONFLICT")
+        conn.execute(BINDING_SCHEMA)
+        conn.execute("INSERT INTO curator_recurring_binding VALUES(1,?,?)",
+                     (state.canonical(candidate),state.digest(candidate)))
+        state.refuse(_read_binding(conn) == candidate,"BINDING_READBACK_HOLD")
+        ledger["generation"] += 1
+        lifecycle_store.save_candidate(conn,ledger,expected_generation)
+        conn.commit()
+        return _status("BINDING_COMMITTED_CALLER_ASSERTED",binding_written=True,
+                       generation=ledger["generation"])
+    except sqlite3.DatabaseError as exc:
+        raise state.Refused("BINDING_IO_OR_INTEGRITY_HOLD") from exc
+    finally:
+        conn.close()
+
+
+def preflight_bound_run(store, *, scope, setup_id, now, config, approved_config,
+                        observed_package_sha256, approval_id, store_id, receipt,
+                        invocation_scheduler_id, current_authority, grant_state,
+                        ack_private_store, trusted_host, run_id, run_state,
+                        expected_generation, planned_depth, planned_files,
+                        planned_seconds, planned_cost_units, derived_write_requested):
+    """Read-only preflight against persisted setup and actual ledger generation.
+
+    Must be called after fresh host checks and before source operations.
+    The host still owns atomic reservation, runtime limits and effect receipts.
+    """
+    import state
+    for flag in (current_authority,ack_private_store,trusted_host):
+        state.refuse(type(flag) is bool)
+    if not current_authority or not trusted_host:
+        return _status("ACCESS_HOLD")
+    if grant_state != "active":
+        return _status("GRANT_INACTIVE_HOLD")
+    state.refuse(ack_private_store,"PRIVATE_STORAGE_APPROVAL_REQUIRED")
+    # Validate the fresh grant before opening private state.
+    if not _same_config(config,approved_config):
+        return _status("NOT_CONFIGURED_APPROVAL_REQUIRED")
+    if not _config(config,scope,reconcile.timestamp(now)):
+        return _status("EXPIRED_GRANT_HOLD")
+    conn,ledger,exists = _open_binding(store,scope,setup_id,write=False)
+    try:
+        if not exists:
+            return _status("BINDING_REQUIRED")
+        saved = _read_binding(conn)
+        candidate = _binding(scope,setup_id,config,observed_package_sha256,
+                             invocation_scheduler_id,approval_id,store_id)
+        if saved != candidate:
+            return _status("BINDING_CHANGE_HOLD")
+        return run_decision(scope,now,config=config,approved_config=approved_config,
+            expected_scheduler_id=saved["scheduler_id"],invocation_scheduler_id=invocation_scheduler_id,
+            receipt=receipt,current_authority=True,grant_state=grant_state,run_id=run_id,
+            run_state=run_state,expected_generation=expected_generation,
+            observed_generation=ledger["generation"],planned_depth=planned_depth,
+            planned_files=planned_files,planned_seconds=planned_seconds,
+            planned_cost_units=planned_cost_units,derived_write_requested=derived_write_requested,
+            usable_baseline=False,bootstrap_ready=True)
+    finally:
+        conn.close()
