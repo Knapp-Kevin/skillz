@@ -250,6 +250,12 @@ def evaluate(conn, current, plan, run_id, cadence, commit, expected_generation,
                "EXPECTED_GENERATION_REQUIRED")
         conn.execute("BEGIN IMMEDIATE")
     try:
+        # A lifecycle-first store binds the source checkpoint to the same scope.
+        if conn.execute("SELECT 1 FROM sqlite_master WHERE type='table' "
+                        "AND name='curator_lifecycle'").fetchone():
+            import lifecycle_store
+            lifecycle_ledger = lifecycle_store.read(conn)
+            refuse(lifecycle_ledger["scope"] == current["scope"], "CROSS_SCOPE_HOLD")
         state = read_state(conn)
         generation = state["generation"] if state is not None else 0
         if state is None:
