@@ -8,14 +8,14 @@ copyright_holder: Kevin Knapp
 local_path: skills/authored/file-lifecycle-curator/SKILL.md
 fingerprint_algorithm: git-blob-sha1
 content_blob_sha: f604aae1b7cc80bc2c284b004eeb79664e2a1773
-complete_package_tree_sha: 10110e87f38be785adf0c272797d462bfcc6af08
+complete_package_tree_sha: 33a4f27a47a11008ed2c8e686a8936e9571e5c39
 characterized_at: '2026-11-18'
 reviewed_at: '2026-12-09'
 verification_status: needs-re-review
 verification_basis: readme-only-successor-pending-independent-delta-review
 validation_status: not-run
 validation_note: >-
-  Native behavior NOT_RUN. Independent exact-source tests: 234/234 on both
+  Native behavior NOT_RUN. Historical independently reviewed 45-file source: 234/234 on both
   Python 3.11 and 3.13, ten static profiles ready, synthetic concurrency,
   migration and retrieval checks passed. Prior evidence remains historical.
 rubric: docs/skill-verification.md

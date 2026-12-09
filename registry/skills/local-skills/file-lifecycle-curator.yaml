@@ -26,7 +26,7 @@ dependencies: >-
   with user-approved local private storage. No scheduler, connector, network
   account, source file mutation or automatic retention/deletion included.
 content_blob_sha: f604aae1b7cc80bc2c284b004eeb79664e2a1773
-complete_package_tree_sha: 10110e87f38be785adf0c272797d462bfcc6af08
+complete_package_tree_sha: 33a4f27a47a11008ed2c8e686a8936e9571e5c39
 authored_index_path: registry/authored-skills-index.json
 import_eligibility: review-required
 rationale: >-
