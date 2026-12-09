@@ -9,7 +9,7 @@ description: >-
   knowledge-base intake, visual before/after folder structures with
   evidence-based progress, durable opt-in private checkpoints across
   hourly/daily/weekly agent runs, and repeatable incremental maintenance
-  with approved durable installation and optional recurring bootstrap and maintenance. Default read-only; never
+  with approved durable installation and recurring bootstrap. Default read-only; never
   silently move, overwrite, export, delete, or change access permissions.
 metadata:
   author: MythologIQ-Labs / Skillz
@@ -21,7 +21,7 @@ metadata:
 
 # File Lifecycle Curator
 
-Make an authorized collection of files easier to **find, understand, maintain and recover** without sacrificing source identity, privacy, evidence or user control. A file inventory, index, summary, keyword/tag taxonomy, metadata deck and archive plan are distinct deliverables. Do not treat any of them as proof that file operations ran.
+Make authorized files easier to **find, understand, maintain and recover**, preserving identity, privacy, evidence and control. Inventory, index, summaries, tags, decks and archive plans are distinct deliverables, not proof of file operations.
 
 **Optional federated intake (v1.1):** When selected records arrive from a separately packaged **Federated Source Catalog** capability (only when independently installed, available and authorized), enforce the [identity and authorization handoff](references/federated-intake.md) *before* processing private content. Retain original catalog ID, native resource ID, principal/root, source revision kind/value, current viewer authority and extraction coverage. The [synthetic intake cases](examples/federated-intake-cases.md) are acceptance definitions, not observed host tests. Standalone work requires no connector, persistent index or sibling directory.
 
@@ -42,7 +42,7 @@ Do **not** activate on an unrelated writing task, unbounded whole-account crawl,
 
 ## Choose a route before starting work
 
-For full-library or ongoing curation, **read and execute the [bootstrap and recoverable execution contract](references/bootstrap-continuity.md) before baseline completion**. Offer one consolidated setup decision, install the approved complete skill and establish durable recovery, and offer a real authorized recurring job that resumes initial curation as well as maintenance. Execute available bounded work without waiting for phase-advance prompts. Narrow one-time routes do not require installation or scheduling.
+For full-library or ongoing curation, **execute [bootstrap continuity](references/bootstrap-continuity.md) before baseline completion**. Consolidate setup approval, verify installation and recovery, and offer authorized recurring initialization and maintenance. Start bounded work now; no phase-advance prompts. One-shot routes need neither install nor schedule.
 
 **Do not run every phase merely because this skill has many capabilities.**
 Choose the smallest route that delivers the requested outcome. Every route
@@ -59,7 +59,7 @@ more sources, persist results, move files or schedule future runs.
 | Investigate duplicates | Bound and inventory (1-2), verify duplicate basis (6), closeout (8) | Never delete or pick a canonical source automatically |
 | Evaluate old files for archiving | Bound and inventory (1-2), assess retention and recovery (7), closeout (8) | Creation, restore or disposal needs separate operation approval |
 | Refresh or continue an existing library | Recheck current source/viewer authority and compare a fresh scoped snapshot with a truly accepted checkpoint through [incremental maintenance](references/incremental-maintenance.md); closeout (8) | Optional private checkpoint or [host handoff](references/host-handoff.md) only when genuinely available and authorized |
-| Full-library or ongoing curation | [Bootstrap continuity](references/bootstrap-continuity.md), then resume bounded initial work or maintenance | Configure a real recurring job only with explicit scoped approval; preserve on-demand fallback |
+| Full-library or keep a library organized on a cadence | [Bootstrap continuity](references/bootstrap-continuity.md), then resume bounded initial work or maintenance | Configure a real recurring job only with explicit scoped approval; preserve on-demand fallback |
 
 If the request spans several outcomes, combine **only their necessary phases**.
 For a complete-library curation request, cover all requested deliverables
@@ -114,7 +114,7 @@ states separate with a text fallback; show no complete-scope percentage
 for partial coverage. For incremental work, identify the last **accepted**
 checkpoint, changed and unresolved evidence, safe continuation, actual
 persistence and delivery status. For a full library pack, include all requested artifacts and explicit gaps.
-For full-library or ongoing work, report bootstrap, baseline coverage, retrieval and scheduler status separately under the [bootstrap contract](references/bootstrap-continuity.md). Offer recurring execution at bootstrap, not after the baseline; no offer is consent.
+For full-library work, report bootstrap, coverage, retrieval and scheduler status separately. Offer scheduling before baseline completion; an offer is not consent.
 
 If the operator authorizes a precise batch and the host truly has the required file tools, revalidate current version/size/hash and destination state immediately before action; stop on drift, ambiguous identity, symlink escape, permission change, collision or unsafe restore assumptions. Execute the minimum approved operations, verify read-back and references, record successes and failures per file, and never overstate rollback. Where those tools or approvals are absent, finish with a complete proposal rather than manufacturing side effects.
 
@@ -141,7 +141,7 @@ If the operator authorizes a precise batch and the host truly has the required f
 
 ## Multi-turn continuity when the work is not one-shot
 
-Treat follow-up messages as continuation of the active task unless the user explicitly changes its objective. Before the next substantive action, recover from available conversation or authorized artifacts: **objective, confirmed decisions, completed and uncompleted work, protected checks, blockers, and next acceptance step**. Do not invent unavailable history or claim persistent storage. Reconcile new instructions with this state; current user direction may change scope, but never silently remove safety, approval, source integrity or verification gates. Execute the next concrete step rather than repeatedly restating a plan. For longer work, provide a compact progress/handoff note showing what is done, what remains, and what evidence supports completion. Do not equate a drafted artifact, open PR, proposed test or green isolated check with the user's actual finished outcome. No autonomous follow-up, session creation or background execution is implied by the skill alone; a separately approved and verified host-native recurring job may resume authorized work.
+Treat follow-up messages as continuation of the active task unless the user explicitly changes its objective. Before the next substantive action, recover from available conversation or authorized artifacts: **objective, confirmed decisions, completed and uncompleted work, protected checks, blockers, and next acceptance step**. Do not invent unavailable history or claim persistent storage. Reconcile new instructions with this state; current user direction may change scope, but never silently remove safety, approval, source integrity or verification gates. Execute the next concrete step rather than repeatedly restating a plan. For longer work, provide a compact progress/handoff note showing what is done, what remains, and what evidence supports completion. Do not equate a drafted artifact, open PR, proposed test or green isolated check with the user's actual finished outcome. Only a separately approved, verified host-native job may resume work without a user turn; the skill alone implies no background execution.
 
 ## Bounded recursive improvement and input security
 
