@@ -21,7 +21,7 @@ class StoreTests(unittest.TestCase):
             row["viewer_check"] = "current-authorized"
         self.scope = self.snapshot["scope"]
         self.args = dict(scope=self.scope,setup_id="setup-one",
-                         current_authority=True,ack_private_store=True)
+                         current_authority=True,ack_private_store=True,trusted_host=True)
 
     def call(self, **kw):
         return store.process(self.path, **{**self.args, **kw})
@@ -40,6 +40,11 @@ class StoreTests(unittest.TestCase):
         self.assertEqual(out["ledger"]["gates"]["installation"],"receipt-install")
         self.assertEqual(self.call(commit=True,initialize=True,
                                    expected_generation=0)["status"],"ALREADY_INITIALIZED")
+
+    def test_default_recovery_suppresses_private_ledger(self):
+        self.init()
+        self.assertEqual(self.call(trusted_host=False),
+                         {"status":"STATE_AVAILABLE","written":False})
 
     def test_stale_scope_and_revocation(self):
         self.init()
