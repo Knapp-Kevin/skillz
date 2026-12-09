@@ -12,13 +12,14 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          ref: 53b1b2ff80f2047609bdbb944a3628988474b8e6
+          ref: cfa709a343e81ffe8392de53734644f4e846116d
           persist-credentials: false
+          fetch-depth: 2
       - name: Verify public Curator manifest, archives and served Workbench
         shell: bash
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = '53b1b2ff80f2047609bdbb944a3628988474b8e6'
+          test "$(git rev-parse HEAD)" = 'cfa709a343e81ffe8392de53734644f4e846116d'
           test "$(git rev-parse HEAD:skills/authored/file-lifecycle-curator)" = '33a4f27a47a11008ed2c8e686a8936e9571e5c39'
           python3 -B - <<'PY'
           import hashlib, io, json, subprocess, time, urllib.request, urllib.error, zipfile, sys, pathlib
@@ -98,15 +99,28 @@ jobs:
                   print('Verified all 46 member bytes for',name)
               print('Verified anonymous pinned/latest bytes and README:', name, sha)
           print('Canonical ZIP members: 46/46 exact source bytes; static ready: 10; native NOT_TESTED')
+          site_commit = 'cfa709a343e81ffe8392de53734644f4e846116d'
           site = 'https://knapp-kevin.github.io/skillz/docs/workbench/'
           for name in ('index.html','app.js','core.js','catalog.js','workbench.css'):
               live = get(site+name)
-              source = git('show',commit+':docs/workbench/'+name)
+              source = git('show',site_commit+':docs/workbench/'+name)
+              if name == 'catalog.js':
+                  for attempt in range(10):
+                      if live == source:
+                          break
+                      print('Awaiting correct deployed catalog bytes', flush=True)
+                      time.sleep(10)
+                      live = get(site+name+'?revision='+site_commit)
               assert live == source, 'Served bytes mismatch: '+name
               print('Verified served Workbench:',name,digest(live))
           catalog = json.loads(get(site+'catalog.js').decode().removeprefix('globalThis.SKILLZ_SNAPSHOT = ').strip().removesuffix(';'))
+          assert len(catalog['authored']['skills']) == 50
+          assert catalog['index_revision'] == commit
           entry = next(s for s in catalog['authored']['skills'] if s['id']==slug)
           current = json.loads(get('https://raw.githubusercontent.com/Knapp-Kevin/skillz/main/registry/authored-skills-index.json'))
+          assert len(current['skills']) == 50
+          assert {s['id']:(s['package_version'],s['package_tree_sha'],s['skill_blob_sha']) for s in catalog['authored']['skills']} == {s['id']:(s['package_version'],s['package_tree_sha'],s['skill_blob_sha']) for s in current['skills']}
+          print('Verified 50/50 served authored identities against current public registry')
           live_entry = next(s for s in current['skills'] if s['id']==slug)
           assert (live_entry['package_version'],live_entry['package_tree_sha'],live_entry['skill_blob_sha']) == ('1.2.0',tree,blob)
           print('Verified anonymous live registry identity for Workbench Refresh; browser interaction NOT_RUN')
