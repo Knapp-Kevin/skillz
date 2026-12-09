@@ -128,14 +128,21 @@ def write_page(store, *, scope, setup_id, current, cards, ordinal, receipt,
         state.refuse(TABLE in names,"INDEX_NOT_INITIALIZED")
         key = inventory_pages.unit_key(ordinal)
         state.refuse(key in ledger["units"],"INDEX_MEMBERSHIP_HOLD")
+        # Do not decode inaccessible peers in a partial page. A corrupt
+        # or denied unrelated row must not block an authorized independent unit.
+        placeholders = ",".join("?" for _ in indexed)
         stored = {}
         for rid,raw,checksum in conn.execute(
-            "SELECT record_id,payload,digest FROM curator_inventory_rows WHERE ordinal=?",
-            (ordinal,)):
+            "SELECT record_id,payload,digest FROM curator_inventory_rows "
+            "WHERE ordinal=? AND record_id IN (" + placeholders + ")",
+            (ordinal,*indexed)):
             stored[rid] = decode(raw,checksum)
-        state.refuse(set(indexed) == set(sources) and set(indexed) <= set(stored),
+        state.refuse(set(indexed) == set(sources) == set(stored),
                      "INDEX_MEMBERSHIP_HOLD")
-        state.refuse(allow_partial or set(stored) == set(indexed),"INDEX_MEMBERSHIP_HOLD")
+        if not allow_partial:
+            total = conn.execute("SELECT COUNT(*) FROM curator_inventory_rows WHERE ordinal=?",
+                                 (ordinal,)).fetchone()[0]
+            state.refuse(total == len(indexed),"INDEX_MEMBERSHIP_HOLD")
         for rid in indexed:
             old = stored[rid]
             source = sources[rid]
@@ -176,6 +183,7 @@ def write_page(store, *, scope, setup_id, current, cards, ordinal, receipt,
             "ON r.record_id=s.record_id AND r.ordinal=s.ordinal "
             "WHERE r.ordinal=? AND s.record_id IS NULL LIMIT 1",(ordinal,)).fetchone()
         if incomplete:
+            state.refuse(allow_partial,"INDEX_COVERAGE_HOLD")
             if not missing:
                 return {"status":"ALREADY_APPLIED","written":False}
             # Preserve useful partial work without accepting its page.
@@ -196,16 +204,6 @@ def write_page(store, *, scope, setup_id, current, cards, ordinal, receipt,
         raise state.Refused("INDEX_IO_OR_INTEGRITY_HOLD") from exc
     finally:
         conn.close()
-
-def verify_page(conn, ordinal, cards, sources, failure):
-    rows = conn.execute(
-        "SELECT record_id,payload,digest,source_payload,source_digest "
-        "FROM curator_search WHERE ordinal=?",(ordinal,)).fetchall()
-    state.refuse({r[0] for r in rows} == set(cards),failure)
-    for rid,raw,checksum,source_raw,source_checksum in rows:
-        state.refuse(decode(raw,checksum) == cards[rid] and
-                     decode(source_raw,source_checksum) == sources[rid],failure)
-
 
 def verify_coverage(conn):
     """Internal index gate: no missing, extra or wrong-page records."""
