@@ -1,3 +1,18 @@
+function assertLedgerShape(s){
+ const check=(ok)=>{if(!ok)throw Error("Unexpected, malformed or oversized ledger field")};
+ const record=(v,fields)=>{check(v!==null&&typeof v==="object"&&!Array.isArray(v)&&Object.keys(v).every(k=>fields.includes(k)));for(const x of Object.values(v))if(typeof x==="string")check(x.length<=8192)};
+ const array=(v,limit)=>{check(Array.isArray(v)&&v.length<=limit);return v};
+ record(s,["revision","at","scope","profile","rubric","inventory","included","inventoryRows","evidence","controls","findings"]);
+ for(const r of array(s.inventoryRows,6))record(r,["family","state","reason","total","enumerated","reviewed","evidence"]);
+ for(const e of array(s.evidence,4096)){
+  record(e,["id","locator","revision","observed","confidence","origin","scope","kind","claims","environment","inventoryClaims","findingClaims"]);
+  if(e.environment!==undefined)check(typeof e.environment==="string");
+  if(e.inventoryClaims!==undefined){check(e.inventoryClaims!==null&&typeof e.inventoryClaims==="object"&&!Array.isArray(e.inventoryClaims)&&Object.keys(e.inventoryClaims).length<=6);for(const c of Object.values(e.inventoryClaims))record(c,["state","total","enumerated","reviewed"])}
+  if(e.findingClaims!==undefined){check(e.findingClaims!==null&&typeof e.findingClaims==="object"&&!Array.isArray(e.findingClaims)&&Object.keys(e.findingClaims).length<=1024);for(const c of Object.values(e.findingClaims))record(c,["criterion","result"])}
+ }
+ for(const c of array(s.controls,60))record(c,["id","status","reason","evidence"]);
+ for(const x of array(s.findings,1024))record(x,["id","primary","secondary","severity","state","observation","action","criterion","evidence"]);
+}
 const families=["source","work","provider","verification","release","dependencies"];
 const profiles={"generic":"No repository-type assumptions","library":"Public API, compatibility, packaging and dependency rights","service":"Effective access, deployment, observability, recovery and service outcomes","tool":"Supported environments, installation, user workflow and safe failure"};
 function inventory(snapshot,evidence,usableEvidence){
@@ -435,12 +450,13 @@ export const rubric = {
   ]
 };
 export function assess(snapshot, rubric) {
+ assertLedgerShape(snapshot);
  const check=(ok,msg)=>{if(!ok)throw Error(msg)};
  const nonempty=x=>typeof x==="string"&&x.trim().length>0;
  const revision=x=>typeof x==="string"&&/^(?:[0-9a-f]{40}|[0-9a-f]{64})$/.test(x);
  const date=x=>typeof x==="string"&&/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString()===x;
  check(snapshot&&revision(snapshot.revision)&&date(snapshot.at)&&nonempty(snapshot.scope)&&nonempty(snapshot.profile),"Invalid snapshot identity");
- check(snapshot.rubric==="0.8.2","Invalid rubric identity");
+ check(snapshot.rubric==="0.8.3","Invalid rubric identity");
  check(Object.hasOwn(profiles,snapshot.profile),"Unsupported repository profile");
  check(["COMPLETE","PARTIAL","UNKNOWN"].includes(snapshot.inventory)&&Number.isSafeInteger(snapshot.included)&&snapshot.included>=0,"Invalid inventory");
  check(snapshot.inventory!=="COMPLETE"||snapshot.included>0,"Complete inventory without included items");
