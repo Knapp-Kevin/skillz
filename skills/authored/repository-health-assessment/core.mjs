@@ -1,0 +1,460 @@
+export const rubric = {
+  "architecture": [
+    [
+      "contract",
+      3,
+      1,
+      "Architecture and implementation alignment"
+    ],
+    [
+      "boundaries",
+      3,
+      1,
+      "Trust and dependency boundaries"
+    ],
+    [
+      "decisions",
+      2,
+      0,
+      "Decision provenance and supersession"
+    ],
+    [
+      "modularity",
+      2,
+      0,
+      "Coupling and extensibility"
+    ],
+    [
+      "evolution",
+      2,
+      0,
+      "Migration and compatibility"
+    ]
+  ],
+  "governance": [
+    [
+      "authority",
+      3,
+      1,
+      "Decision and exception authority"
+    ],
+    [
+      "enforcement",
+      3,
+      1,
+      "Effective provider policy"
+    ],
+    [
+      "review",
+      3,
+      0,
+      "Independent approval and stale review"
+    ],
+    [
+      "intake",
+      2,
+      0,
+      "Work admission"
+    ],
+    [
+      "audit",
+      2,
+      0,
+      "Accountability and policy lifecycle"
+    ]
+  ],
+  "hygiene": [
+    [
+      "inventory",
+      2,
+      0,
+      "Accurate issue and PR inventory"
+    ],
+    [
+      "duplication",
+      2,
+      0,
+      "Duplicate and superseded obligations"
+    ],
+    [
+      "ancestry",
+      3,
+      0,
+      "Branch and integration ancestry"
+    ],
+    [
+      "ratchet",
+      2,
+      0,
+      "Work in progress and delivery"
+    ],
+    [
+      "generated",
+      2,
+      0,
+      "Generated and canonical source consistency"
+    ]
+  ],
+  "implementation": [
+    [
+      "correctness",
+      3,
+      1,
+      "Behavioral contract"
+    ],
+    [
+      "maintainability",
+      2,
+      0,
+      "Maintainability and complexity"
+    ],
+    [
+      "errors",
+      2,
+      0,
+      "Failure handling"
+    ],
+    [
+      "portability",
+      2,
+      0,
+      "Supported environments"
+    ],
+    [
+      "integrity",
+      3,
+      0,
+      "Data and concurrency invariants"
+    ]
+  ],
+  "verification": [
+    [
+      "coverage",
+      3,
+      1,
+      "Acceptance and risk coverage"
+    ],
+    [
+      "identity",
+      3,
+      1,
+      "Exact tested source and environment"
+    ],
+    [
+      "negative",
+      2,
+      0,
+      "Negative and adversarial checks"
+    ],
+    [
+      "repeatability",
+      2,
+      0,
+      "Repeatability and flakiness"
+    ],
+    [
+      "evidence",
+      2,
+      0,
+      "Evidence independence and limitations"
+    ]
+  ],
+  "security": [
+    [
+      "access",
+      3,
+      1,
+      "Effective authorization and authentication"
+    ],
+    [
+      "secrets",
+      3,
+      1,
+      "Secrets and trust boundaries"
+    ],
+    [
+      "vulnerabilities",
+      3,
+      0,
+      "Vulnerability identification and response"
+    ],
+    [
+      "supply",
+      2,
+      0,
+      "Supply chain controls"
+    ],
+    [
+      "incident",
+      2,
+      0,
+      "Security incident readiness"
+    ]
+  ],
+  "ci": [
+    [
+      "qualification",
+      3,
+      1,
+      "Required exact-source checks"
+    ],
+    [
+      "routing",
+      3,
+      1,
+      "Impact classification and fail-closed routing"
+    ],
+    [
+      "reliability",
+      2,
+      0,
+      "Reliability and actionable failures"
+    ],
+    [
+      "efficiency",
+      2,
+      0,
+      "Matched resource and latency evidence"
+    ],
+    [
+      "delivery",
+      3,
+      0,
+      "Deployment and rollback safeguards"
+    ]
+  ],
+  "release": [
+    [
+      "identity",
+      3,
+      1,
+      "Version source and qualification correspondence"
+    ],
+    [
+      "provenance",
+      3,
+      1,
+      "Artifact identity and provenance"
+    ],
+    [
+      "publication",
+      2,
+      0,
+      "Publication failure containment"
+    ],
+    [
+      "consumer",
+      2,
+      0,
+      "Install and first-use acceptance"
+    ],
+    [
+      "support",
+      2,
+      0,
+      "Release notes and rollback"
+    ]
+  ],
+  "documentation": [
+    [
+      "accuracy",
+      3,
+      0,
+      "Documentation matches behavior"
+    ],
+    [
+      "onboarding",
+      2,
+      0,
+      "Onboarding and usage"
+    ],
+    [
+      "architecture",
+      2,
+      0,
+      "Architecture and decisions discoverable"
+    ],
+    [
+      "operations",
+      2,
+      0,
+      "Operational instructions"
+    ],
+    [
+      "maintenance",
+      2,
+      0,
+      "Documentation freshness"
+    ]
+  ],
+  "dependencies": [
+    [
+      "inventory",
+      3,
+      0,
+      "Dependency and lockfile inventory"
+    ],
+    [
+      "licenses",
+      3,
+      1,
+      "Rights and license obligations"
+    ],
+    [
+      "security",
+      3,
+      1,
+      "Dependency risk and remediation"
+    ],
+    [
+      "updates",
+      2,
+      0,
+      "Update and compatibility policy"
+    ],
+    [
+      "reproduce",
+      2,
+      0,
+      "Reproducible dependency resolution"
+    ]
+  ],
+  "operations": [
+    [
+      "observability",
+      3,
+      0,
+      "Observable outcomes and alerts"
+    ],
+    [
+      "recovery",
+      3,
+      1,
+      "Recovery and restoration"
+    ],
+    [
+      "capacity",
+      2,
+      0,
+      "Resource and capacity limits"
+    ],
+    [
+      "incidents",
+      2,
+      0,
+      "Incident response and ownership"
+    ],
+    [
+      "service",
+      2,
+      0,
+      "Service outcome evidence"
+    ]
+  ],
+  "coordination": [
+    [
+      "ownership",
+      3,
+      0,
+      "Work ownership and dependencies"
+    ],
+    [
+      "review",
+      3,
+      0,
+      "Review routing and bottlenecks"
+    ],
+    [
+      "handoff",
+      2,
+      0,
+      "Handoff and continuity"
+    ],
+    [
+      "decisions",
+      2,
+      0,
+      "Decision communication"
+    ],
+    [
+      "outcomes",
+      2,
+      0,
+      "Contributor coordination outcomes"
+    ]
+  ]
+};
+export function assess(snapshot, rubric) {
+ const check=(ok,msg)=>{if(!ok)throw Error(msg)};
+ const nonempty=x=>typeof x==="string"&&x.trim().length>0;
+ const revision=x=>typeof x==="string"&&/^(?:[0-9a-f]{40}|[0-9a-f]{64})$/.test(x);
+ const date=x=>typeof x==="string"&&/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString()===x;
+ check(snapshot&&revision(snapshot.revision)&&date(snapshot.at)&&nonempty(snapshot.scope)&&nonempty(snapshot.profile),"Invalid snapshot identity");
+ check(snapshot.rubric==="0.4.0","Invalid rubric identity");
+ check(["COMPLETE","PARTIAL","UNKNOWN"].includes(snapshot.inventory)&&Number.isSafeInteger(snapshot.included)&&snapshot.included>=0,"Invalid inventory");
+ check(snapshot.inventory!=="COMPLETE"||snapshot.included>0,"Complete inventory without included items");
+ check(Array.isArray(snapshot.evidence)&&Array.isArray(snapshot.controls)&&Array.isArray(snapshot.findings),"Missing ledger");
+ const evidence=new Map();
+ for(const e of snapshot.evidence){check(e&&nonempty(e.id)&&!evidence.has(e.id)&&nonempty(e.locator)&&revision(e.revision)&&e.revision===snapshot.revision&&date(e.observed)&&e.observed<=snapshot.at&&["HIGH","MEDIUM","LOW"].includes(e.confidence),"Invalid or duplicate evidence");evidence.set(e.id,e)}
+ const catalog=new Map(Object.entries(rubric).flatMap(([d,rows])=>rows.map(([id,w,critical,label])=>[d+"."+id,{d,w,critical,label}])));
+ const controls=new Map();
+ for(const c of snapshot.controls){check(c&&catalog.has(c.id)&&!controls.has(c.id)&&["PASS","PARTIAL","FAIL","UNKNOWN","NA"].includes(c.status)&&nonempty(c.reason)&&Array.isArray(c.evidence)&&new Set(c.evidence).size===c.evidence.length&&c.evidence.every(id=>evidence.has(id)),"Invalid control");
+ if(c.status!=="UNKNOWN")check(c.evidence.some(id=>evidence.get(id).confidence!=="LOW"),"Unsupported control assertion");
+ controls.set(c.id,c)}
+ check(controls.size===catalog.size,"Incomplete control inventory");
+ const findings=new Set();
+ for(const f of snapshot.findings){check(f&&nonempty(f.id)&&!findings.has(f.id)&&catalog.has(f.primary)&&Array.isArray(f.secondary)&&new Set(f.secondary).size===f.secondary.length&&f.secondary.every(d=>Object.hasOwn(rubric,d)&&d!==catalog.get(f.primary).d)&&["CRITICAL","HIGH","MEDIUM","LOW"].includes(f.severity)&&["OPEN","RESOLVED","CONDITIONAL"].includes(f.state)&&nonempty(f.observation)&&nonempty(f.action)&&Array.isArray(f.evidence)&&new Set(f.evidence).size===f.evidence.length&&f.evidence.length>0&&f.evidence.every(id=>evidence.has(id)),"Invalid finding");
+ if(f.state==="RESOLVED")check(controls.get(f.primary).status==="PASS","Resolution contradicts primary control");
+ if(f.state==="OPEN"&&f.severity==="CRITICAL")check(["FAIL","PARTIAL"].includes(controls.get(f.primary).status)&&catalog.get(f.primary).critical,"Critical finding lacks critical failing control");
+ findings.add(f.id)}
+ const grade=(points,total)=>[90,80,70,60].findIndex(t=>100*points>=2*total*t);
+ const rank=(p,t)=>{const i=grade(p,t);return i===-1?4:i};
+ const summary=ids=>{
+  let total=0,known=0,points=0,cap=0,potential=0;
+  for(const id of ids){const {w,critical}=catalog.get(id),{status}=controls.get(id);
+   if(status==="NA")continue;
+   total+=w;
+   if(status==="UNKNOWN"){if(critical)potential=2;continue}
+   known+=w;points+=w*({PASS:2,PARTIAL:1,FAIL:0}[status]);
+   if(critical&&status!=="PASS")cap=2;
+  }
+  if(!total)return {grade:null,state:"NOT_APPLICABLE",total,known,coverage:null,lower:null,upper:null};
+  const lowerRank=Math.max(rank(points,total),cap,potential),upperRank=Math.max(rank(points+2*(total-known),total),cap);
+  const lower=100*points/(2*total),upper=100*(points+2*(total-known))/(2*total),coverage=known/total;
+  const state=known===0?"UNGRADED":lowerRank===upperRank?"DETERMINATE":5*known>=3*total?"PROVISIONAL":"UNGRADED";
+  return {grade:state==="UNGRADED"?null:"ABCDF"[lowerRank],state,total,known,coverage,lower,upper,gradeRange:["ABCDF"[lowerRank],"ABCDF"[upperRank]],ceiling:"ABCDF"[cap],assessedOnly:known?100*points/(2*known):null};
+ };
+ const domains=Object.fromEntries(Object.keys(rubric).map(d=>[d,summary([...catalog.keys()].filter(id=>catalog.get(id).d===d))]));
+ return {revision:snapshot.revision,at:snapshot.at,scope:snapshot.scope,profile:snapshot.profile,rubric:snapshot.rubric,inventory:snapshot.inventory,overall:summary([...catalog.keys()]),domains,findings:snapshot.findings};
+}
+export function compare(before,after,rubric){
+ assess(before,rubric);assess(after,rubric);
+ if(before.scope!==after.scope||before.profile!==after.profile||before.rubric!==after.rubric||before.at>=after.at||before.revision===after.revision)return {state:"INCOMPARABLE",delta:null,domains:{}};
+ const value={PASS:2,PARTIAL:1,FAIL:0}, b=new Map(before.controls.map(c=>[c.id,c])),a=new Map(after.controls.map(c=>[c.id,c]));
+ let matched=0,change=0,acquired=0,lost=0,applicabilityChanged=0;
+ const domains={};
+ for(const [d,rows] of Object.entries(rubric)){
+  let wsum=0,delta=0;const transitions=[];
+  for(const [k,w] of rows){const id=d+"."+k,x=b.get(id).status,y=a.get(id).status;
+   if((x==="NA")!==(y==="NA")){applicabilityChanged++;continue}
+   if(x==="UNKNOWN"&&Object.hasOwn(value,y)){acquired++;continue}
+   if(y==="UNKNOWN"&&Object.hasOwn(value,x)){lost++;continue}
+   if(!Object.hasOwn(value,x)||!Object.hasOwn(value,y))continue;
+   wsum+=w;delta+=w*(value[y]-value[x]);if(x!==y)transitions.push({id,from:x,to:y});
+  }
+  matched+=wsum;change+=delta;domains[d]={matchedWeight:wsum,delta:wsum?50*delta/wsum:null,transitions};
+ }
+ return {state:matched?(applicabilityChanged||acquired||lost?"MATCHED_SUBSET":"MATCHED"):"NO_MATCHED_EVIDENCE",matchedWeight:matched,delta:matched?50*change/matched:null,acquired,lost,applicabilityChanged,domains};
+}
+export function render(snapshot,rubric,previous=null){
+ const result=assess(snapshot,rubric),trend=previous?compare(previous,snapshot,rubric):null;
+ const fmt=x=>x===null?"not established":x.toFixed(1);
+ const line=(d,s)=>`${d}: ${s.grade??"ungraded"} (${s.state}); range ${fmt(s.lower)}–${fmt(s.upper)}; assessed weight ${s.known}/${s.total}; coverage ${fmt(s.coverage===null?null:s.coverage*100)}%`;
+ const clean=x=>String(x).replace(/[\u0000-\u001f\u007f-\u009f\u202a-\u202e\u2066-\u2069]/g," ");
+ const lines=["REPOSITORY HEALTH ASSESSMENT",`Revision: ${result.revision} | ${result.at}`,`Scope: ${clean(result.scope)} | Profile: ${clean(result.profile)} | Inventory: ${result.inventory}`,line("Overall",result.overall),"Grade bounds reflect evidence uncertainty, not probability. Supplied evidence is not authenticated by this calculator.","Chapter grading matrix",...Object.entries(result.domains).map(([d,s])=>line(d,s)),`Open findings: ${result.findings.filter(f=>f.state==="OPEN").length}`,"Major risks:"];
+ for(const f of result.findings.filter(f=>f.state==="OPEN"&&["CRITICAL","HIGH"].includes(f.severity)))lines.push(`${clean(f.id)} | ${f.severity} | ${clean(f.observation)} | ${clean(f.action)}`);
+ lines.push("Timeline",trend?`${trend.state}: matched change ${fmt(trend.delta)} points; newly assessed ${trend.acquired??0}; lost ${trend.lost??0}; applicability changes ${trend.applicabilityChanged??0}`:"No comparison supplied");
+ for(const [d,s] of Object.entries(result.domains)){lines.push("",line(d,s));for(const c of snapshot.controls.filter(c=>c.id.startsWith(d+".")))lines.push(`${c.id}: ${c.status} | ${clean(c.reason)} | evidence ${c.evidence.map(clean).join(", ")||"none"}`);for(const f of result.findings.filter(f=>f.primary.startsWith(d+".")||f.secondary.includes(d)))lines.push(`${clean(f.id)} | ${f.state} | ${f.severity} | ${clean(f.observation)} | ${clean(f.action)}`);for(const t of trend?.domains[d]?.transitions??[])lines.push(`Matched transition: ${t.id} ${t.from} -> ${t.to}`)}
+ lines.push("Evidence appendix",...snapshot.evidence.map(e=>`${clean(e.id)} | ${clean(e.locator)} | ${e.revision} | ${e.observed} | ${e.confidence}`));
+ return {report:lines.join("\n")+"\n",manifest:{...result,trend,evidence:snapshot.evidence,controls:snapshot.controls}};
+}
