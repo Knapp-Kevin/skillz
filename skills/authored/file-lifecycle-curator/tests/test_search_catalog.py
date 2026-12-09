@@ -389,6 +389,97 @@ class SearchCatalogTests(unittest.TestCase):
             self.write(current=current,cards=[card,self.cards[1]],receipt="receipt-stale")
         self.assertEqual(self.query()["results"],self.cards[:1])
 
+    def adjudicate(self,current,**kw):
+        args=dict(current=current,ordinal=0,reason="unsupported-format",
+                  approval_receipt="approved-exception",receipt="receipt-exception",
+                  expected_generation=self.f.life()["ledger"]["generation"],
+                  current_observation_verified=True,trusted_host=True,exception_approved=True)
+        return search.adjudicate_initial_exception(self.path,**{**self.args,**args,**kw})
+
+    def exception_observation(self):
+        current=copy.deepcopy(self.fresh)
+        current["snapshot_id"]="snapshot-exception"
+        current["observed_at"]="2026-12-08T12:02:00+00:00"
+        current["records"]=current["records"][1:]
+        current["records"][0]["extraction"]="metadata"
+        return current
+
+    def test_approved_exception_settles_page_without_false_full_coverage(self):
+        first=copy.deepcopy(self.fresh)
+        first["records"]=first["records"][:1]
+        self.write(current=first,cards=self.cards[:1],allow_partial=True)
+        current=self.exception_observation()
+        out=self.adjudicate(current)
+        self.assertEqual(out["coverage"],"ADJUDICATED_PARTIAL")
+        self.assertEqual(self.adjudicate(current)["status"],"ALREADY_APPLIED")
+        self.assertEqual(self.current_query(current,query="budget")["results"],[])
+        for key in ("index","retrieval","cold_walk"):
+            self.f.life(commit=True,expected_generation=self.f.life()["ledger"]["generation"],
+                        event="gate",key=key,receipt="receipt-"+key)
+        self.assertEqual(self.f.life()["phase"],"MAINTAINING_PARTIAL")
+        self.assertEqual(self.query()["results"],self.cards[:1])
+        later=copy.deepcopy(current)
+        later["observed_at"]="2026-12-08T12:03:00+00:00"
+        later["snapshot_id"]="snapshot-later"
+        self.refresh(later)
+        self.assertEqual(self.f.life()["phase"],"MAINTAINING_PARTIAL")
+        self.assertEqual(self.current_query(later,query="budget")["results"],[])
+        later["observed_at"]="2026-12-08T12:04:00+00:00"
+        later["snapshot_id"]="snapshot-resolved"
+        later["records"][0]["extraction"]="excerpt"
+        self.refresh(later,self.cards[1:])
+        self.assertEqual(self.current_query(later,query="budget")["results"],self.cards[1:])
+        self.assertEqual(self.f.life()["phase"],"MAINTAINING")
+
+    def test_exception_requires_authority_and_approval_and_rolls_back(self):
+        current=self.exception_observation()
+        before=self.f.life()["ledger"]
+        self.assertEqual(self.adjudicate(current,exception_approved=False)["status"],
+                         "EXCEPTION_APPROVAL_REQUIRED")
+        denied=copy.deepcopy(current)
+        denied["records"][0]["viewer_check"]="denied"
+        self.assertEqual(self.adjudicate(denied)["status"],"ACCESS_HOLD")
+        self.assertEqual(self.adjudicate(current,trusted_host=False)["status"],"ACCESS_HOLD")
+        invalid=copy.deepcopy(current)
+        invalid["records"][0]["extraction"]="complete"
+        with self.assertRaisesRegex(state.Refused,"EXCEPTION_EVIDENCE_HOLD"):
+            self.adjudicate(invalid)
+        with patch.object(life,"save_candidate",side_effect=state.Refused("INJECTED")):
+            with self.assertRaisesRegex(state.Refused,"INJECTED"):
+                self.adjudicate(current)
+        self.assertEqual(self.f.life()["ledger"],before)
+        with sqlite3.connect(self.path) as conn:
+            self.assertEqual(conn.execute("SELECT COUNT(*) FROM curator_search").fetchone()[0],0)
+
+    def test_all_exceptions_cannot_pass_retrieval_gate(self):
+        second=self.exception_observation()
+        first=copy.deepcopy(second)
+        first["records"]=copy.deepcopy(self.fresh["records"][:1])
+        first["records"][0]["extraction"]="metadata"
+        self.adjudicate(first,receipt="receipt-first")
+        self.adjudicate(second)
+        self.f.life(commit=True,expected_generation=self.f.life()["ledger"]["generation"],
+                    event="gate",key="index",receipt="receipt-index")
+        with self.assertRaisesRegex(state.Refused,"NO_SEARCHABLE_COVERAGE_HOLD"):
+            self.f.life(commit=True,expected_generation=self.f.life()["ledger"]["generation"],
+                        event="gate",key="retrieval",receipt="receipt-retrieval")
+
+    def test_pre_index_exception_replacement_requires_new_evidence(self):
+        current=self.exception_observation()
+        self.adjudicate(current)
+        first=copy.deepcopy(self.fresh)
+        first["records"]=first["records"][:1]
+        self.write(current=first,cards=self.cards[:1],allow_partial=True)
+        later=copy.deepcopy(current)
+        later["observed_at"]="2026-12-08T12:03:00+00:00"
+        later["snapshot_id"]="snapshot-recovered"
+        later["records"][0]["extraction"]="excerpt"
+        self.assertEqual(self.write(current=later,cards=self.cards[1:],allow_partial=True,
+                                   receipt="receipt-resolved")["coverage"],"INDEXED_PAGE")
+        self.assertEqual(self.current_query(later,query="budget")["results"],self.cards[1:])
+        self.f.life(commit=True,expected_generation=self.f.life()["ledger"]["generation"],
+                    event="gate",key="index",receipt="receipt-index")
+
     def test_corrupted_card_fails_closed(self):
         self.write()
         with sqlite3.connect(self.path) as conn:

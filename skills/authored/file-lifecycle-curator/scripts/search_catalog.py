@@ -18,13 +18,15 @@ TABLE = "curator_search"
 SCHEMA = ("CREATE TABLE curator_search (record_id TEXT PRIMARY KEY, "
           "ordinal INTEGER NOT NULL, payload TEXT NOT NULL, digest TEXT NOT NULL, "
           "source_payload TEXT NOT NULL, source_digest TEXT NOT NULL, "
-          "observed_at TEXT NOT NULL, status TEXT NOT NULL CHECK(status IN ('current','held')))")
+          "observed_at TEXT NOT NULL, status TEXT NOT NULL CHECK(status IN ('current','held','excepted')))")
 FIELDS = {"record_id", "source_revision", "locator_token", "coverage",
           "title", "keywords", "summary", "citation_locator"}
 MAX_PAGE_BYTES = 2 * 1024 * 1024
 # Initial inventory page ordinals are nonnegative. Derived post-seal membership
 # never changes the historical inventory or its accepted page receipts.
 POST_BASELINE_ORDINAL = -1
+EXCEPTION_REASONS = {"unsupported-format", "encrypted", "extraction-unavailable"}
+EXCEPTION_FIELDS = {"reason", "approval_receipt"}
 
 def validate_card(card, source):
     state.refuse(type(card) is dict and set(card) == FIELDS, "INVALID_CARD")
@@ -64,7 +66,7 @@ def same_source(old, current):
                  and old["digest"] != current["digest"]))
 
 
-def verify_initial_binding(old, source, inventory_time, observation_time):
+def verify_initial_binding(old, source, inventory_time, observation_time, *, exception=False):
     """Accept newer evidence for the same stable ID, not a new denominator."""
     stamp = reconcile.timestamp(observation_time)
     previous = reconcile.timestamp(inventory_time)
@@ -72,7 +74,7 @@ def verify_initial_binding(old, source, inventory_time, observation_time):
                  source["viewer_check"] == "current-authorized",
                  "INDEX_MEMBERSHIP_HOLD")
     state.refuse(stamp >= previous,"STALE_OBSERVATION_HOLD")
-    state.refuse(reconcile.ORDER[source["extraction"]] >= reconcile.ORDER[old["extraction"]],
+    state.refuse(exception or reconcile.ORDER[source["extraction"]] >= reconcile.ORDER[old["extraction"]],
                  "INDEX_COVERAGE_HOLD")
     conflict = (old["source_revision"] == source["source_revision"] and
                 old["digest_basis"] == source["digest_basis"] == "observed-full-bytes" and
@@ -80,6 +82,15 @@ def verify_initial_binding(old, source, inventory_time, observation_time):
     state.refuse(not conflict,"INDEX_SOURCE_DRIFT_HOLD")
     if not same_source(old,source):
         state.refuse(stamp > previous,"INDEX_SOURCE_DRIFT_HOLD")
+
+
+def validate_exception(value):
+    state.refuse(type(value) is dict and set(value) == EXCEPTION_FIELDS,
+                 "INDEX_EXCEPTION_INTEGRITY_HOLD")
+    state.refuse(type(value["reason"]) is str and value["reason"] in EXCEPTION_REASONS,
+                 "INDEX_EXCEPTION_INTEGRITY_HOLD")
+    reconcile.token(value["approval_receipt"])
+    return value
 
 
 def opened(store, scope, setup_id, *, write):
@@ -176,9 +187,12 @@ def write_page(store, *, scope, setup_id, current, cards, ordinal, receipt,
         existing = {}
         replacements = set()
         for rid,raw,checksum,source_raw,source_checksum,observed_at,status in authorized_rows(conn,indexed,with_state=True):
-            state.refuse(status == "current", "INDEX_REFRESH_REQUIRED")
+            state.refuse(status in ("current","excepted"), "INDEX_REFRESH_REQUIRED")
             old_card,old_source = decode(raw,checksum),decode(source_raw,source_checksum)
-            validate_card(old_card,old_source)
+            if status == "excepted":
+                validate_exception(old_card)
+            else:
+                validate_card(old_card,old_source)
             existing[rid] = (old_card,old_source)
             verify_initial_binding(old_source,sources[rid],observed_at,current["observed_at"])
             if old_card != indexed[rid] or old_source != sources[rid]:
@@ -203,7 +217,7 @@ def write_page(store, *, scope, setup_id, current, cards, ordinal, receipt,
                               for rid in sorted(missing)))
         if replacements:
             conn.executemany("UPDATE curator_search SET payload=?,digest=?,source_payload=?,"
-                             "source_digest=?,observed_at=? WHERE record_id=? AND ordinal=?",
+                             "source_digest=?,observed_at=?,status='current' WHERE record_id=? AND ordinal=?",
                              ((state.canonical(indexed[rid]),state.digest(indexed[rid]),
                                state.canonical(sources[rid]),state.digest(sources[rid]),
                                current["observed_at"],rid,ordinal) for rid in sorted(replacements)))
@@ -212,62 +226,148 @@ def write_page(store, *, scope, setup_id, current, cards, ordinal, receipt,
             state.refuse(decode(raw,checksum) == indexed[rid] and
                          decode(source_raw,source_checksum) == sources[rid],"INDEX_READBACK_HOLD")
         state.refuse(len(readback) == len(indexed),"INDEX_READBACK_HOLD")
-        incomplete = conn.execute(
-            "SELECT 1 FROM curator_inventory_rows r LEFT JOIN curator_search s "
-            "ON r.record_id=s.record_id AND r.ordinal=s.ordinal "
-            "WHERE r.ordinal=? AND (s.record_id IS NULL OR s.status!='current') LIMIT 1",(ordinal,)).fetchone()
-        if incomplete:
-            state.refuse(allow_partial,"INDEX_COVERAGE_HOLD")
-            if not missing and not replacements:
-                return {"status":"ALREADY_APPLIED","written":False}
-            # Preserve useful partial work without accepting its page.
-            # Advance the lifecycle CAS generation on each actual write.
-            ledger["generation"] += 1
-            lifecycle_store.save_candidate(conn,ledger,expected_generation)
-            conn.commit()
-            return {"status":"INDEX_SUBSET_COMMITTED","written":True,
-                    "generation":ledger["generation"],"coverage":"PARTIAL"}
-        if row["status"] == "accepted":
-            # Only before the index gate. Supersede the page receipt with an
-            # explicitly verified replacement receipt; old inventory stays intact.
-            ledger["units"][key]["receipt"] = receipt
-            ledger["generation"] += 1
-            candidate = ledger
-        else:
-            result = lifecycle.advance(ledger,scope=scope,setup_id=setup_id,
-                expected_generation=expected_generation,current_authority=True,
-                event="accept",key=key,receipt=receipt)
-            candidate = result["ledger"]
-        lifecycle_store.save_candidate(conn,candidate,expected_generation)
-        conn.commit()
-        return {"status":"INDEX_PAGE_COMMITTED","written":True,
-                "generation":candidate["generation"]}
+        return finish_initial_page(conn,ledger,ordinal,receipt,expected_generation,
+                                   allow_partial=allow_partial,changed=bool(missing or replacements))
     except sqlite3.DatabaseError as exc:
         raise state.Refused("INDEX_IO_OR_INTEGRITY_HOLD") from exc
     finally:
         conn.close()
 
+def finish_initial_page(conn, ledger, ordinal, receipt, expected_generation, *, allow_partial, changed):
+    """Commit one page/subset, with exceptions never counted as searchable."""
+    key = inventory_pages.unit_key(ordinal)
+    row = ledger["units"][key]
+    incomplete = conn.execute(
+        "SELECT 1 FROM curator_inventory_rows r LEFT JOIN curator_search s "
+        "ON r.record_id=s.record_id AND r.ordinal=s.ordinal "
+        "WHERE r.ordinal=? AND (s.record_id IS NULL OR s.status NOT IN ('current','excepted')) LIMIT 1",
+        (ordinal,)).fetchone()
+    if incomplete:
+        state.refuse(allow_partial and row["status"] == "pending","INDEX_COVERAGE_HOLD")
+        if not changed:
+            return {"status":"ALREADY_APPLIED","written":False}
+        ledger["generation"] += 1
+        lifecycle_store.save_candidate(conn,ledger,expected_generation)
+        conn.commit()
+        return {"status":"INDEX_SUBSET_COMMITTED","written":True,
+                "generation":ledger["generation"],"coverage":"PARTIAL"}
+    if row["status"] == "accepted":
+        state.refuse(receipt != row["receipt"],"INDEX_UNIT_HOLD")
+        ledger["units"][key]["receipt"] = receipt
+        ledger["generation"] += 1
+        candidate = ledger
+    else:
+        result = lifecycle.advance(ledger,scope=ledger["scope"],setup_id=ledger["setup_id"],
+            expected_generation=expected_generation,current_authority=True,
+            event="accept",key=key,receipt=receipt)
+        candidate = result["ledger"]
+    excepted = conn.execute("SELECT 1 FROM curator_search WHERE ordinal=? AND status='excepted' LIMIT 1",
+                            (ordinal,)).fetchone() is not None
+    lifecycle_store.save_candidate(conn,candidate,expected_generation)
+    conn.commit()
+    return {"status":"INDEX_PAGE_COMMITTED","written":True,
+            "generation":candidate["generation"],
+            "coverage":"ADJUDICATED_PARTIAL" if excepted else "INDEXED_PAGE"}
+
+
+def adjudicate_initial_exception(store, *, scope, setup_id, current, ordinal, reason,
+                                approval_receipt, receipt, expected_generation,
+                                current_authority, ack_private_store,
+                                current_observation_verified, trusted_host, exception_approved):
+    """Settle one authorized initial identity as non-searchable; no ACL bypass.
+
+    The host verifies a specific terminal extraction outcome and explicit
+    scope-appropriate exception approval. Denied/unverified access is not an
+    approved extraction exception. No raw document content is stored here.
+    """
+    for flag in (current_authority,ack_private_store,current_observation_verified,
+                 trusted_host,exception_approved):
+        state.refuse(type(flag) is bool)
+    if not current_authority or not current_observation_verified or not trusted_host:
+        return {"status":"ACCESS_HOLD","written":False}
+    if not exception_approved:
+        return {"status":"EXCEPTION_APPROVAL_REQUIRED","written":False}
+    state.refuse(ack_private_store,"PRIVATE_STORAGE_APPROVAL_REQUIRED")
+    value = validate_exception({"reason":reason,"approval_receipt":approval_receipt})
+    reconcile.token(receipt)
+    observed_scope,stamp,sources = reconcile.validate(current)
+    state.refuse(scope == observed_scope and len(sources) == 1,"INDEX_MEMBERSHIP_HOLD")
+    rid,source = next(iter(sources.items()))
+    if current["viewer_check"] != "current-authorized" or source["viewer_check"] != "current-authorized":
+        return {"status":"ACCESS_HOLD","written":False}
+    state.refuse(source["extraction"] in ("none","metadata"),"EXCEPTION_EVIDENCE_HOLD")
+    state.refuse(type(ordinal) is int and 0 <= ordinal < inventory_pages.MAX_PAGES)
+    state.refuse(type(expected_generation) is int and expected_generation >= 0)
+    conn,ledger,names = opened(store,scope,setup_id,write=True)
+    try:
+        state.refuse(TABLE in names and ledger["gates"]["index"] is None,"INDEX_GATE_CLOSED")
+        key = inventory_pages.unit_key(ordinal)
+        state.refuse(key in ledger["units"],"INDEX_MEMBERSHIP_HOLD")
+        old = conn.execute("SELECT r.payload,r.digest,p.observed_at FROM curator_inventory_rows r "
+                           "JOIN curator_inventory_pages p ON r.ordinal=p.ordinal "
+                           "WHERE r.record_id=? AND r.ordinal=?",(rid,ordinal)).fetchone()
+        state.refuse(old is not None,"INDEX_MEMBERSHIP_HOLD")
+        verify_initial_binding(decode(old[0],old[1]),source,old[2],current["observed_at"],exception=True)
+        prior = conn.execute("SELECT ordinal,payload,digest,source_payload,source_digest,observed_at,status "
+                             "FROM curator_search WHERE record_id=?",(rid,)).fetchone()
+        expected = (ordinal,state.canonical(value),state.digest(value),
+                    state.canonical(source),state.digest(source),current["observed_at"],"excepted")
+        row = ledger["units"][key]
+        if prior == expected:
+            return {"status":"ALREADY_APPLIED","written":False}
+        if prior is not None:
+            state.refuse(prior[0] == ordinal,"INDEX_MEMBERSHIP_HOLD")
+            old_value,old_source = decode(prior[1],prior[2]),decode(prior[3],prior[4])
+            if prior[6] == "excepted":
+                validate_exception(old_value)
+            else:
+                validate_card(old_value,old_source)
+            verify_initial_binding(old_source,source,prior[5],current["observed_at"],exception=True)
+            state.refuse(stamp > reconcile.timestamp(prior[5]),"OBSERVATION_CONFLICT_HOLD")
+        state.refuse(row["status"] == "pending" or
+                     (row["status"] == "accepted" and prior is not None and receipt != row["receipt"]),
+                     "INDEX_UNIT_HOLD")
+        state.refuse(ledger["generation"] == expected_generation,"GENERATION_CONFLICT")
+        if prior is None:
+            conn.execute("INSERT INTO curator_search VALUES(?,?,?,?,?,?,?,?)",(rid,*expected))
+        else:
+            conn.execute("UPDATE curator_search SET ordinal=?,payload=?,digest=?,source_payload=?,"
+                         "source_digest=?,observed_at=?,status=? WHERE record_id=?",(*expected,rid))
+        check = conn.execute("SELECT ordinal,payload,digest,source_payload,source_digest,observed_at,status "
+                             "FROM curator_search WHERE record_id=?",(rid,)).fetchone()
+        state.refuse(check == expected,"INDEX_READBACK_HOLD")
+        return finish_initial_page(conn,ledger,ordinal,receipt,expected_generation,
+                                   allow_partial=True,changed=True)
+    except sqlite3.DatabaseError as exc:
+        raise state.Refused("INDEX_IO_OR_INTEGRITY_HOLD") from exc
+    finally:
+        conn.close()
+
+
 def verify_coverage(conn):
-    """Internal index gate: no missing, extra or wrong-page records."""
+    """Internal index gate: complete disposition, not complete extraction."""
     state.refuse(not conn.execute(
         "SELECT 1 FROM curator_inventory_rows r LEFT JOIN curator_search s "
         "ON r.record_id=s.record_id AND r.ordinal=s.ordinal "
-        "WHERE s.record_id IS NULL OR s.status!='current' LIMIT 1").fetchone(),"INDEX_COVERAGE_HOLD")
+        "WHERE s.record_id IS NULL OR s.status NOT IN ('current','excepted') LIMIT 1").fetchone(),"INDEX_COVERAGE_HOLD")
     state.refuse(not conn.execute(
         "SELECT 1 FROM curator_search s LEFT JOIN curator_inventory_rows r "
         "ON r.record_id=s.record_id AND r.ordinal=s.ordinal "
         "WHERE r.record_id IS NULL LIMIT 1").fetchone(),"INDEX_COVERAGE_HOLD")
-    for rid,raw,checksum,source_raw,source_checksum,read_raw,read_checksum,inventory_time,observation_time in conn.execute(
+    for rid,raw,checksum,source_raw,source_checksum,read_raw,read_checksum,inventory_time,observation_time,status in conn.execute(
         "SELECT s.record_id,s.payload,s.digest,r.payload,r.digest,s.source_payload,s.source_digest,"
-        "p.observed_at,s.observed_at FROM curator_search s "
+        "p.observed_at,s.observed_at,s.status FROM curator_search s "
         "JOIN curator_inventory_rows r ON r.record_id=s.record_id "
         "JOIN curator_inventory_pages p ON r.ordinal=p.ordinal"):
         card = decode(raw,checksum)
         source = decode(source_raw,source_checksum)
-        state.refuse(card["record_id"] == source["record_id"] == rid,"INDEX_INTEGRITY_HOLD")
         observed = decode(read_raw,read_checksum)
-        verify_initial_binding(source,observed,inventory_time,observation_time)
-        validate_card(card,observed)
+        state.refuse(source["record_id"] == observed["record_id"] == rid,"INDEX_INTEGRITY_HOLD")
+        verify_initial_binding(source,observed,inventory_time,observation_time,exception=status == "excepted")
+        if status == "excepted":
+            validate_exception(card)
+        else:
+            validate_card(card,observed)
 
 def authorized_rows(conn, ids, *, with_state=False):
     """One bounded, parameterized read; never fetch unauthorized IDs."""
@@ -512,8 +612,13 @@ def refresh_existing(store, *, scope, setup_id, current, cards,
                 row = payloads[rid]
                 old_card = decode(row[0],row[1])
                 old_source = decode(row[2],row[3])
-                pending = old_card is None
-                state.refuse(not pending or (ordinal == POST_BASELINE_ORDINAL and status == "held"),
+                exception = type(old_card) is dict and set(old_card) == EXCEPTION_FIELDS
+                if exception:
+                    validate_exception(old_card)
+                    state.refuse(status in ("excepted","held"),"INDEX_INTEGRITY_HOLD")
+                pending = old_card is None or exception
+                state.refuse(not pending or exception or
+                             (ordinal == POST_BASELINE_ORDINAL and status == "held"),
                              "INDEX_INTEGRITY_HOLD")
                 if not pending:
                     validate_card(old_card,old_source)
@@ -528,8 +633,8 @@ def refresh_existing(store, *, scope, setup_id, current, cards,
                         if pending or reconcile.ORDER[candidate["coverage"]] >= reconcile.ORDER[old_card["coverage"]]:
                             replacement = candidate
                             next_status = "current"
-                    elif same and status == "current":
-                        next_status = "current"
+                    elif same and status in ("current","excepted"):
+                        next_status = status
                 if replacement == old_card and source == old_source and status == "current":
                     replacement = None
             if ordinal == POST_BASELINE_ORDINAL and next_status != "current":

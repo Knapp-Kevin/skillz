@@ -39,7 +39,9 @@ Your recurring trigger does not add permissions or waive safety rules.
    If initial curation is unfinished, execute the next authorized bounded
    unit, checkpoint and verify progress before yielding. Do not treat an
    unchanged source snapshot as proof that pending index work is complete.
-   Transition to incremental steps only after baseline verification.
+   Transition to incremental steps only after baseline verification. Explicitly
+   approved extraction exceptions permit MAINTAINING_PARTIAL, never full
+   extraction; skip unchanged adjudicated exceptions until evidence changes.
    No phase-advance prompt is required.
 2. Recover only the last **actually saved and read-back-verified** private
    checkpoint matching the same scope, principal and audience. When the

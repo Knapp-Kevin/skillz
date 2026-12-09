@@ -44,6 +44,14 @@ def save_candidate(conn, ledger, expected_generation):
     state.refuse(read(conn) == ledger, "LIFECYCLE_READBACK_HOLD")
 
 
+def reported_phase(conn,ledger,names):
+    phase = lifecycle.phase(ledger)
+    if phase == "MAINTAINING" and "curator_search" in names and conn.execute(
+            "SELECT 1 FROM curator_search WHERE status!='current' LIMIT 1").fetchone():
+        return "MAINTAINING_PARTIAL"
+    return phase
+
+
 def process(store, *, scope, setup_id, current_authority, ack_private_store=False,
             commit=False, initialize=False, expected_generation=None,
             event=None, key=None, receipt=None, trusted_host=False):
@@ -119,7 +127,7 @@ def process(store, *, scope, setup_id, current_authority, ack_private_store=Fals
                 if not trusted_host:
                     return {"status":"STATE_AVAILABLE","written":False}
                 return {"status":"RECOVERED_CALLER_ASSERTED","written":False,
-                        "phase":lifecycle.phase(ledger),"phase_evidence":"HISTORICAL_CHECKPOINT",
+                        "phase":reported_phase(conn,ledger,names),"phase_evidence":"HISTORICAL_CHECKPOINT",
                         "operational_status":"CURRENT_SOURCE_REVALIDATION_REQUIRED","ledger":ledger}
             state.refuse(event is not None, "EVENT_REQUIRED")
             if event == "add" and isinstance(key, str):
@@ -132,6 +140,11 @@ def process(store, *, scope, setup_id, current_authority, ack_private_store=Fals
                 if event == "gate" and key == "index":
                     from search_catalog import verify_coverage
                     verify_coverage(conn)
+                if event == "gate" and key in ("retrieval","cold_walk"):
+                    if conn.execute("SELECT 1 FROM curator_inventory_rows LIMIT 1").fetchone():
+                        state.refuse(conn.execute(
+                            "SELECT 1 FROM curator_search WHERE status='current' LIMIT 1").fetchone(),
+                            "NO_SEARCHABLE_COVERAGE_HOLD")
             result = lifecycle.advance(ledger,scope=scope,setup_id=setup_id,
                       expected_generation=expected_generation,current_authority=True,
                       event=event,key=key,receipt=receipt)
@@ -142,7 +155,7 @@ def process(store, *, scope, setup_id, current_authority, ack_private_store=Fals
         state.refuse(read(conn) == ledger, "LIFECYCLE_READBACK_HOLD")
         conn.commit()
         return {"status":"LIFECYCLE_COMMITTED","written":True,
-                "generation":ledger["generation"],"phase":lifecycle.phase(ledger),
+                "generation":ledger["generation"],"phase":reported_phase(conn,ledger,names),
                 "operational_status":"CURRENT_SOURCE_REVALIDATION_REQUIRED"}
     except sqlite3.DatabaseError as exc:
         raise state.Refused("LIFECYCLE_IO_OR_INTEGRITY_HOLD") from exc
