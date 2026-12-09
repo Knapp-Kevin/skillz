@@ -20,7 +20,7 @@ class InventoryPagesTests(unittest.TestCase):
         self.scope = dict(collection_id="collection-one",root_id="root-one",
                           principal_id="principal-one",audience_id="audience-one")
         self.args = dict(scope=self.scope,setup_id="setup-one",
-                         current_authority=True,ack_private_store=True)
+                         current_authority=True,ack_private_store=True,trusted_host=True)
         self.life(commit=True,initialize=True,expected_generation=0)
         self.life(commit=True,expected_generation=0,event="gate",
                   key="installation",receipt="receipt-install")
@@ -32,7 +32,7 @@ class InventoryPagesTests(unittest.TestCase):
         return lifecycle.process(self.path, **{**self.args, **kw})
 
     def page(self, **kw):
-        return pages.process(self.path, **{**self.args,"scan_id":"scan-one", **kw})
+        return pages.process(self.path, **{**{k:v for k,v in self.args.items() if k != "trusted_host"},"scan_id":"scan-one", **kw})
 
     def snapshot(self, n, start, count):
         return dict(schema_version=1,snapshot_id="snapshot-%d" % n,
