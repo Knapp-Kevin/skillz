@@ -110,6 +110,51 @@ class SearchCatalogTests(unittest.TestCase):
             self.assertEqual([row[0] for row in rows], ["record-0"])
             self.assertEqual(len(statements), 1)
 
+    def test_cold_discovery_without_filename_or_record_id(self):
+        self.write()
+        calls = []
+        def authorize(ids, query_id):
+            calls.append((ids,query_id))
+            current = copy.deepcopy(self.fresh)
+            current["records"] = [r for r in current["records"] if r["record_id"] in ids]
+            return dict(query_id=query_id,snapshot=current,current_observation_verified=True)
+        args = dict(query="refrigerator warranty",query_id="query-one",
+                    authorize=authorize,trusted_host=True)
+        out = search.discover_and_search(self.path,**{**self.args,**args})
+        self.assertEqual([r["title"] for r in out["results"]],["IMG_0842.pdf"])
+        self.assertEqual(len(calls),1)
+        self.assertNotIn("candidate_ids",out)
+        calls.clear()
+        self.assertEqual(search.discover_and_search(self.path,
+            **{**self.args,**args,"trusted_host":False})["status"],"ACCESS_HOLD")
+        self.assertEqual(calls,[])
+
+    def test_discovery_denied_and_out_of_batch_authority(self):
+        self.write()
+        def authorize(ids, query_id):
+            current = copy.deepcopy(self.fresh)
+            current["records"][0]["viewer_check"] = "denied"
+            return dict(query_id=query_id,snapshot=current,current_observation_verified=True)
+        args = dict(query="refrigerator warranty",query_id="query-one",
+                    authorize=authorize,trusted_host=True)
+        self.assertEqual(search.discover_and_search(self.path,**{**self.args,**args})["results"],[])
+        def wrong(ids, query_id):
+            obs = authorize(ids,query_id)
+            obs["snapshot"]["records"][0]["record_id"] = "outside-record"
+            return obs
+        self.assertEqual(search.discover_and_search(self.path,
+            **{**self.args,**args,"authorize":wrong}),
+            {"status":"HOST_AUTHORIZATION_HOLD","results":[]})
+
+    def test_discovery_callback_failure_does_not_disclose(self):
+        self.write()
+        def fail(ids, query_id):
+            raise RuntimeError("private source identity")
+        args = dict(query="refrigerator warranty",query_id="query-one",
+                    authorize=fail,trusted_host=True)
+        self.assertEqual(search.discover_and_search(self.path,**{**self.args,**args}),
+                         {"status":"HOST_AUTHORIZATION_HOLD","results":[]})
+
     def test_corrupted_card_fails_closed(self):
         self.write()
         with sqlite3.connect(self.path) as conn:
