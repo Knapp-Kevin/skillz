@@ -1,8 +1,8 @@
-current_change_note: "Security and bounded recursive refinement; exact-head qualification pending; no version bump."
+current_change_note: "Owner-requested README-only v1.2.0 successor; exact independent delta review pending."
 schema_version: 1
 skill_name: file-lifecycle-curator
 display_name: File Lifecycle Curator
-skill_version: 1.1.1
+skill_version: 1.2.0
 source_id: local-skills
 source_repository: https://github.com/Knapp-Kevin/skillz
 source_path: skills/authored/file-lifecycle-curator/SKILL.md
@@ -25,12 +25,12 @@ dependencies: >-
   Durable private checkpoint writes optionally use bundled Python sqlite3
   with user-approved local private storage. No scheduler, connector, network
   account, source file mutation or automatic retention/deletion included.
-content_blob_sha: 5a8dd109c88b118e6ccb6371901ba0b316de58fd
-complete_package_tree_sha: 87a8db631fd2a9b84a92e5a886d983d3c1437e18
+content_blob_sha: f604aae1b7cc80bc2c284b004eeb79664e2a1773
+complete_package_tree_sha: 33a4f27a47a11008ed2c8e686a8936e9571e5c39
 authored_index_path: registry/authored-skills-index.json
 import_eligibility: review-required
 rationale: >-
-  Original first-party 29-file v1.1.1 curation skill supports
+  Historical v1.1.1 evidence: the original first-party 29-file curation skill supports
   opt-in private SQLite checkpoints and long-lived agent
   organization state, without creating schedules or source-file
   mutations. PR #904 source head 176eb8e4c226c8542a695eebdaabf7ac734ba9d6
@@ -60,3 +60,10 @@ rationale: >-
 # workflow-protocol.md and maintenance-protocol.md. Entry route and closeout unchanged.
 # Prior blob 9849a98323956fe8ad6cd01fba5fab0c54dd0ffa, tree 57a5f84e5a2ff1c44e8c848408b1a2903958abb9 are historical.
 # Skill version unchanged; exact source re-review pending; host behavior NOT TESTED.
+
+# Qualification-only successor: 45 files; v1.2.0; source assertions are not host validation.
+# Prior review/test evidence is historical. Independent acceptance and canonical CSV publication held.
+
+# 2026-12-09: Independent exact v1.2.0 ACCEPT_SCOPE for stable portable source reference only: https://github.com/Knapp-Kevin/skillz/issues/1146#issuecomment-7543812313. No material findings; F1/F2/F4/F5/F7 retained as advisories, F3 restricts verified Python runtime evidence to 3.11 and 3.13 (use numeric UTC offsets on older runtimes; 3.9/3.10 NOT_RUN), F6 requires G6 capability/CSV reconciliation. 234/234 on each of Python 3.11 and 3.13, 10/10 assessed static profiles ready, two unassessed, disposable legacy checkpoint compatibility and synthetic CAS/scale/retrieval tests passed. Native installation, scheduler, first-run acceptance, production migration and external scanner NOT_RUN. Contextual same-account independence disclosed. Owner merge/publication GO and integrated qualification pending. See docs/reviews/2026-12-09-file-lifecycle-curator-v120-admission.md.
+
+# README successor: Owner-requested README-only successor to independently accepted v1.2.0 source. Prior ACCEPT_SCOPE applies to 45-file tree 5536f9fefff803a12ac3b6682f01317eceb11b50; all prior members unchanged. Current 46-file package requires exact successor qualification and independent README delta adjudication. Native acceptance NOT_RUN. See docs/reviews/2026-12-09-file-lifecycle-curator-v120-readme-delta.md.

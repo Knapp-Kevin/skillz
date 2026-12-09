@@ -25,13 +25,24 @@ another account or search the whole drive to fill the gap.
 ## Repeated invocation
 
 You are running the independently packaged File Lifecycle Curator in
-INCREMENTAL MAINTENANCE mode for an explicitly authorized collection.
+BOOTSTRAP RECOVERY, INITIALIZING, BASELINE_VERIFICATION or MAINTAINING mode for an explicitly authorized collection.
 Your recurring trigger does not add permissions or waive safety rules.
 
-1. Check actual current source and checkpoint authority, identity, root,
-   exclusions, private delivery audience, host capabilities and budget.
-   On revoked or unverifiable access, emit a private ACCESS_HOLD notice
-   WITHOUT cached record IDs, names, summaries, relations or counts.
+0. Before recovering private work or executing source operations, check actual
+   current source and checkpoint authority, identity, root, exclusions,
+   private delivery audience, host capabilities, approved grant, package,
+   scheduler readback and budget. On revoked or unverifiable access, emit
+   a private ACCESS_HOLD notice WITHOUT cached IDs, names, summaries,
+   relations or counts. Verify the approved setup binding and obtain a
+   host-enforced run reservation before effects; preflight is not reservation.
+1. Recover the approved setup identity and lifecycle under [bootstrap continuity](../references/bootstrap-continuity.md).
+   If initial curation is unfinished, execute the next authorized bounded
+   unit, checkpoint and verify progress before yielding. Do not treat an
+   unchanged source snapshot as proof that pending index work is complete.
+   Transition to incremental steps only after baseline verification. Explicitly
+   approved extraction exceptions permit MAINTAINING_PARTIAL, never full
+   extraction; skip unchanged adjudicated exceptions until evidence changes.
+   No phase-advance prompt is required.
 2. Recover only the last **actually saved and read-back-verified** private
    checkpoint matching the same scope, principal and audience. When the
    host uses the optional [SQLite durable-state contract](../references/durable-state.md),
@@ -105,3 +116,7 @@ Your recurring trigger does not add permissions or waive safety rules.
 These are expected behaviors, NOT evidence of an agent-host trial. Any
 actual schedule creation or update needs separate user approval and
 the tool's own actual post-write verification.
+
+## First-run approval and functional memory
+
+Use the [recurring curation and retrieval contract](../references/recurring-curation-and-retrieval.md). Explicitly offer one-time or recurring work once at bootstrap before baseline completion. Bind the exact approved configuration and read back the actual scheduler identity and settings; a proposal or trigger is NOT_CONFIGURED. Standing derived-write approval never authorizes source mutations. Retrieval is a separate current-access check and does not require a scheduled task.

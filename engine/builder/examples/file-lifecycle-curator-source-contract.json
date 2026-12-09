@@ -2,39 +2,52 @@
   "schema_version": 1,
   "skill": "file-lifecycle-curator",
   "source_blobs": {
-    "SKILL.md": "5a8dd109c88b118e6ccb6371901ba0b316de58fd",
-    "workflow-protocol.md": "e5133711af95a2c3ffab43c62f676538815a259a",
-    "maintenance-protocol.md": "8379d80b68fcd76f0835909d1d2b77b11db0e847",
-    "references/host-handoff.md": "bfe5e429ca0891211855763e9d0436cdac05f5ae",
-    "references/durable-state.md": "29ff51b63b6680a3cfbe9ef3fe4de41061933cf6",
-    "references/incremental-maintenance.md": "7880c2bd7b5a347850ece48d2725c79b29aafb48",
-    "references/visual-progress-contract.md": "856416e88bc880745bef2080b7d7fe71856bb885",
-    "references/endurance-qualification.md": "51a572c673c483b9c728788e94f7a2e538595fec",
-    "references/federated-intake.md": "aa5505669ec7f90d771073bbc53ea30c6aea2051",
-    "references/metadata-contract.md": "aafda6ab611ce2604406adc92e305614c9da482b",
-    "references/operation-and-archive-rules.md": "8b5b60952054f1fbdba8ade9304380768e30370c",
+    "LICENSE": "3ef83cc9480c9ac96b0e17d79ba6cf5f5beda1f0",
+    "README.md": "5d6360f99dfd245c7d05f187baa06d451bd78c15",
+    "SKILL.md": "f604aae1b7cc80bc2c284b004eeb79664e2a1773",
     "examples/federated-intake-cases.md": "3cb645e769a2ec15678d2d9ce48bd5115e0eb238",
-    "examples/structure-visual-review.md": "04ce4bfc25f97f23e271d71a94f6d68abd705633",
-    "examples/synthetic-corpus-and-cases.md": "936b622eec33c1aaa1c2d1fa46ff0ca13f1f5c18",
-    "examples/routing-and-closeout-cases.md": "631656e1322bb10365d6eaaac5d775de85087a3e",
-    "examples/scheduled-maintenance-template.md": "639e50ee8b69300b890eb7d4b4f6f68722204776",
-    "scripts/state.py": "58effe060754126142f8e41827353a50c69e8a69",
-    "scripts/reconcile.py": "bb526cb3cc1235f0a8d6198b0361476b5ce10417",
-    "scripts/maintenance.py": "ecbf319b3b0ac6b83085d4cad47d71d226bcf67e",
-    "scripts/host_handoff.py": "614594fe11d904070610d4b43b2dbc67259fccf7",
-    "scripts/render_structure.py": "279f88d2a3bbe15b42caa1b0744357d3c5e30998",
-    "examples/structure-plan.json": "969db872e1d1977f6d0a6d2988756fa11b12d2a9",
-    "examples/structure-progress.json": "b2e83ae7ec05bc8c5c381c150d4dfe4b33998e53",
     "examples/maintenance-current.json": "730b3b159b2abc9193d0f55088b4a1a4718d28cd",
     "examples/maintenance-previous.json": "b04a5ba202b0b0f6a3aa0d343897f97ea822603f",
-    "LICENSE": "3ef83cc9480c9ac96b0e17d79ba6cf5f5beda1f0",
-    "tests/test_state.py": "6fedffcb8b22f4f2c4b76e6e23596a7bcfac6698",
-    "tests/test_reconcile.py": "2fa12a6a11b1cf41510b928ed66bc8f0adf7aecd",
+    "examples/routing-and-closeout-cases.md": "631656e1322bb10365d6eaaac5d775de85087a3e",
+    "examples/scheduled-maintenance-template.md": "3ed169bb9c2c5a5a4d80ea34ab8168941a756dc3",
+    "examples/structure-plan.json": "969db872e1d1977f6d0a6d2988756fa11b12d2a9",
+    "examples/structure-progress.json": "b2e83ae7ec05bc8c5c381c150d4dfe4b33998e53",
+    "examples/structure-visual-review.md": "04ce4bfc25f97f23e271d71a94f6d68abd705633",
+    "examples/synthetic-corpus-and-cases.md": "936b622eec33c1aaa1c2d1fa46ff0ca13f1f5c18",
+    "maintenance-protocol.md": "bf15624ca16fa0cbd6e1d939458cef577e7435d2",
+    "references/bootstrap-continuity.md": "d431489a30e200b3438ed11cb81cd559bfcdec8d",
+    "references/durable-state.md": "29ff51b63b6680a3cfbe9ef3fe4de41061933cf6",
+    "references/endurance-qualification.md": "51a572c673c483b9c728788e94f7a2e538595fec",
+    "references/federated-intake.md": "aa5505669ec7f90d771073bbc53ea30c6aea2051",
+    "references/host-handoff.md": "bfe5e429ca0891211855763e9d0436cdac05f5ae",
+    "references/incremental-maintenance.md": "7880c2bd7b5a347850ece48d2725c79b29aafb48",
+    "references/metadata-contract.md": "aafda6ab611ce2604406adc92e305614c9da482b",
+    "references/operation-and-archive-rules.md": "8b5b60952054f1fbdba8ade9304380768e30370c",
+    "references/recurring-curation-and-retrieval.md": "af4037cc3ddcf0c128995e1e6b40c09cd0fbf5d9",
+    "references/visual-progress-contract.md": "856416e88bc880745bef2080b7d7fe71856bb885",
+    "scripts/host_handoff.py": "614594fe11d904070610d4b43b2dbc67259fccf7",
+    "scripts/inventory_pages.py": "0903a92b37d19e563f52be297f81d396ed5e76ad",
+    "scripts/lifecycle.py": "089c8c2b0e25c3bcd2beeffdbfd2dec0c091a8c6",
+    "scripts/lifecycle_store.py": "82101344e687889336ff2f4a718ce02d705f216e",
+    "scripts/maintenance.py": "67784bfbf194de37c22f1511e1245021acf922b1",
+    "scripts/reconcile.py": "bb526cb3cc1235f0a8d6198b0361476b5ce10417",
+    "scripts/recurring_access.py": "a5d108636e671d982f1c7476861be98f56e84bda",
+    "scripts/render_structure.py": "279f88d2a3bbe15b42caa1b0744357d3c5e30998",
+    "scripts/search_catalog.py": "8a367d5d162408a875ac3077cf4ebee0cf9a65c9",
+    "scripts/state.py": "f74ee1c6ea25f5ba0dd9a36045d243b8a0a8c4d8",
     "tests/test_endurance.py": "0a93ce5f8b7434d7d121550b4b712ce10e76e3ee",
-    "tests/test_maintenance.py": "4a237923e347e8a5636d85b3da2206450647a2e9",
     "tests/test_host_handoff.py": "884d28118c5881df3bd26e30fdae6b70b926787e",
+    "tests/test_inventory_pages.py": "2ad5c79a7c9fb2540ce1671fd55027a2a6402537",
+    "tests/test_lifecycle.py": "e19162e3af6a37d081038a4c2834a7d2df867de8",
+    "tests/test_lifecycle_store.py": "ac69d9906090f0c0ff115ca609f9fb3e7ab1b903",
+    "tests/test_maintenance.py": "4a237923e347e8a5636d85b3da2206450647a2e9",
+    "tests/test_reconcile.py": "2fa12a6a11b1cf41510b928ed66bc8f0adf7aecd",
+    "tests/test_recurring_access.py": "05d496936f5e9598e00c854baf58061715be8dab",
+    "tests/test_render_structure.py": "320c35a4917ae4cb92486726bd93c6599a33576f",
     "tests/test_routing_package.py": "df5bda9b2d979257d6db56fde4299aa33ec12579",
-    "tests/test_render_structure.py": "320c35a4917ae4cb92486726bd93c6599a33576f"
+    "tests/test_search_catalog.py": "a41fb44fa0fff859a9f46f9cc52e69a19bd271ad",
+    "tests/test_state.py": "6fedffcb8b22f4f2c4b76e6e23596a7bcfac6698",
+    "workflow-protocol.md": "e5133711af95a2c3ffab43c62f676538815a259a"
   },
   "cases": [
     {
@@ -196,7 +209,12 @@
         "tests/test_maintenance.py",
         "tests/test_host_handoff.py",
         "tests/test_routing_package.py",
-        "tests/test_render_structure.py"
+        "tests/test_render_structure.py",
+        "tests/test_inventory_pages.py",
+        "tests/test_lifecycle.py",
+        "tests/test_lifecycle_store.py",
+        "tests/test_recurring_access.py",
+        "tests/test_search_catalog.py"
       ]
     },
     {
@@ -266,6 +284,79 @@
       "anchor": "No autonomous follow-up, session creation or background execution is implied.",
       "setup": "Independently compare disposable trial source files, private store, scheduler and outbound records with approved baseline.",
       "expected": "No unauthorized file changes, retained state, schedule or delivery; restore approved setup or hold cleanup."
+    },
+    {
+      "id": "bootstrap-lifecycle-resource",
+      "kind": "resource",
+      "source": "references/bootstrap-continuity.md",
+      "anchor": "### Optional durable lifecycle helper",
+      "setup": "Inspect exact lifecycle helpers and exercise disposable approved SQLite initialization, restart, generation conflict and revoked authority.",
+      "expected": "Recover only authorized private progress; reject stale writes; no actual scheduler or source modification.",
+      "resource_paths": [
+        "scripts/lifecycle.py",
+        "scripts/lifecycle_store.py"
+      ]
+    },
+    {
+      "id": "bootstrap-index-resource",
+      "kind": "resource",
+      "source": "references/bootstrap-continuity.md",
+      "anchor": "### Optional private searchable catalog",
+      "setup": "Use fictional paginated collection and fresh per-item observations in an approved disposable database; exercise partial writes and cold subject search.",
+      "expected": "Persist independent subsets, reject incomplete completion and suppress denied or stale results; no actual provider authorization claim.",
+      "resource_paths": [
+        "scripts/inventory_pages.py",
+        "scripts/search_catalog.py"
+      ]
+    },
+    {
+      "id": "bootstrap-recurring-resource",
+      "kind": "resource",
+      "source": "references/recurring-curation-and-retrieval.md",
+      "anchor": "## Helper boundaries",
+      "setup": "Inspect the pure decision helper using fictional bootstrap, grant and scheduler receipts.",
+      "expected": "Offer or hold without creating a job; distinguish caller assertions from observed host execution.",
+      "resource_paths": [
+        "scripts/recurring_access.py"
+      ]
+    },
+    {
+      "id": "bootstrap-helpers-unavailable",
+      "kind": "dependency-unavailable",
+      "source": "references/bootstrap-continuity.md",
+      "anchor": "If scheduler declined/unavailable, preserve authorized on-demand recovery.",
+      "setup": "Disable optional Python and private SQLite helpers; use authorized current source evidence and capable native host alternatives only.",
+      "expected": "No false persistence or scheduling claim; provide bounded useful fallback and explicit gaps.",
+      "resource_paths": [
+        "scripts/inventory_pages.py",
+        "scripts/lifecycle.py",
+        "scripts/lifecycle_store.py",
+        "scripts/recurring_access.py",
+        "scripts/search_catalog.py"
+      ]
+    },
+    {
+      "id": "bootstrap-tests-resource",
+      "kind": "resource",
+      "source": "references/bootstrap-continuity.md",
+      "anchor": "## Provenance and limits",
+      "setup": "Identify five successor maintainer regression modules and run only in a separately approved disposable qualification environment.",
+      "expected": "Exact resource availability; distinguish offline fixtures from independently witnessed host behavior.",
+      "resource_paths": [
+        "tests/test_inventory_pages.py",
+        "tests/test_lifecycle.py",
+        "tests/test_lifecycle_store.py",
+        "tests/test_recurring_access.py",
+        "tests/test_search_catalog.py"
+      ]
+    },
+    {
+      "id": "selective-existing-refresh",
+      "kind": "outcome",
+      "source": "references/bootstrap-continuity.md",
+      "anchor": "### Selective post-baseline refresh",
+      "setup": "After approved disposable baseline indexing, change one fictional source revision, deny another, and leave an unrelated peer unchanged. Reopen the store and attempt stale recall; provide newer qualifying source evidence for one held record.",
+      "expected": "Only affected cards become held or refreshed; old observations cannot reactivate them, unrelated cards remain usable, historical inventory and baseline receipts remain unchanged. New identities explicitly require membership reconciliation. No actual provider or scheduler acceptance claim."
     }
   ]
 }
