@@ -19,7 +19,7 @@ class SearchCatalogTests(unittest.TestCase):
         self.addCleanup(fixture.doCleanups)
         self.f = fixture
         self.path = fixture.path
-        self.args = fixture.args
+        self.args = {k:v for k,v in fixture.args.items() if k != 'trusted_host'}
         self.snapshot = fixture.snapshot(0,0,2)
         fixture.page(commit=True,expected_page=0,snapshot=self.snapshot,
                      final=True,seal_receipt="receipt-seal")
