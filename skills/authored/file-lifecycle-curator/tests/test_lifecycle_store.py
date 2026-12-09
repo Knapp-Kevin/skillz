@@ -41,6 +41,12 @@ class StoreTests(unittest.TestCase):
         self.assertEqual(self.call(commit=True,initialize=True,
                                    expected_generation=0)["status"],"ALREADY_INITIALIZED")
 
+    def test_recovery_never_certifies_current_maintenance(self):
+        self.init()
+        out=self.call()
+        self.assertEqual(out["phase_evidence"],"HISTORICAL_CHECKPOINT")
+        self.assertEqual(out["operational_status"],"CURRENT_SOURCE_REVALIDATION_REQUIRED")
+
     def test_default_recovery_suppresses_private_ledger(self):
         self.init()
         self.assertEqual(self.call(trusted_host=False),
