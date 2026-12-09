@@ -16,7 +16,8 @@ import inventory_pages
 
 TABLE = "curator_search"
 SCHEMA = ("CREATE TABLE curator_search (record_id TEXT PRIMARY KEY, "
-          "ordinal INTEGER NOT NULL, payload TEXT NOT NULL, digest TEXT NOT NULL)")
+          "ordinal INTEGER NOT NULL, payload TEXT NOT NULL, digest TEXT NOT NULL, "
+          "source_payload TEXT NOT NULL, source_digest TEXT NOT NULL)")
 FIELDS = {"record_id", "source_revision", "locator_token", "coverage",
           "title", "keywords", "summary", "citation_locator"}
 MAX_PAGE_BYTES = 2 * 1024 * 1024
@@ -44,13 +45,20 @@ def validate_card(card, source):
 
 def decode(raw, checksum):
     try:
-        state.refuse(type(raw) is str and len(raw.encode("utf-8")) <= 16384)
+        state.refuse(type(raw) is str and len(raw.encode("utf-8")) <= 65536)
         value = json.loads(raw, object_pairs_hook=reconcile.unique_pairs)
         state.refuse(state.digest(value) == checksum)
         return value
     except (ValueError, TypeError, KeyError, UnicodeError, RecursionError,
             reconcile.Invalid, state.Refused) as exc:
         raise state.Refused("INDEX_INTEGRITY_HOLD") from exc
+
+def same_source(old, current):
+    return (all(old[k] == current[k] for k in
+                ("record_id","source_revision","locator_token")) and
+            not (old["digest_basis"] == current["digest_basis"] == "observed-full-bytes"
+                 and old["digest"] != current["digest"]))
+
 
 def opened(store, scope, setup_id, *, write):
     path = state.private_file_path(store)
@@ -137,22 +145,26 @@ def write_page(store, *, scope, setup_id, current, cards, ordinal, receipt,
         if row["status"] == "accepted":
             state.refuse(row["receipt"] == receipt,"INDEX_REPLAY_CONFLICT")
             for rid,card in indexed.items():
-                prior = conn.execute("SELECT ordinal,payload,digest FROM curator_search "
+                prior = conn.execute("SELECT ordinal,payload,digest,source_payload,source_digest FROM curator_search "
                                      "WHERE record_id=?",(rid,)).fetchone()
                 state.refuse(prior is not None and prior[0] == ordinal and
-                             decode(prior[1],prior[2]) == card,"INDEX_REPLAY_CONFLICT")
+                             decode(prior[1],prior[2]) == card and
+                             decode(prior[3],prior[4]) == sources[rid],"INDEX_REPLAY_CONFLICT")
             return {"status":"ALREADY_APPLIED","written":False}
         state.refuse(row["status"] == "pending","INDEX_UNIT_HOLD")
         result = lifecycle.advance(ledger,scope=scope,setup_id=setup_id,
             expected_generation=expected_generation,current_authority=True,
             event="accept",key=key,receipt=receipt)
         for rid,card in indexed.items():
-            conn.execute("INSERT INTO curator_search VALUES(?,?,?,?)",
-                         (rid,ordinal,state.canonical(card),state.digest(card)))
+            conn.execute("INSERT INTO curator_search VALUES(?,?,?,?,?,?)",
+                         (rid,ordinal,state.canonical(card),state.digest(card),
+                          state.canonical(sources[rid]),state.digest(sources[rid])))
         for rid,card in indexed.items():
-            raw,checksum = conn.execute("SELECT payload,digest FROM curator_search "
+            raw,checksum,source_raw,source_checksum = conn.execute(
+                "SELECT payload,digest,source_payload,source_digest FROM curator_search "
                                         "WHERE record_id=?",(rid,)).fetchone()
-            state.refuse(decode(raw,checksum) == card,"INDEX_READBACK_HOLD")
+            state.refuse(decode(raw,checksum) == card and
+                         decode(source_raw,source_checksum) == sources[rid],"INDEX_READBACK_HOLD")
         lifecycle_store.save_candidate(conn,result["ledger"],expected_generation)
         conn.commit()
         return {"status":"INDEX_PAGE_COMMITTED","written":True,
@@ -172,16 +184,15 @@ def verify_coverage(conn):
         "SELECT 1 FROM curator_search s LEFT JOIN curator_inventory_rows r "
         "ON r.record_id=s.record_id AND r.ordinal=s.ordinal "
         "WHERE r.record_id IS NULL LIMIT 1").fetchone(),"INDEX_COVERAGE_HOLD")
-    for rid,raw,checksum,source_raw,source_checksum in conn.execute(
-        "SELECT s.record_id,s.payload,s.digest,r.payload,r.digest FROM curator_search s "
+    for rid,raw,checksum,source_raw,source_checksum,read_raw,read_checksum in conn.execute(
+        "SELECT s.record_id,s.payload,s.digest,r.payload,r.digest,s.source_payload,s.source_digest FROM curator_search s "
         "JOIN curator_inventory_rows r ON r.record_id=s.record_id"):
         card = decode(raw,checksum)
         source = decode(source_raw,source_checksum)
         state.refuse(card["record_id"] == source["record_id"] == rid,"INDEX_INTEGRITY_HOLD")
-        # Inventory extraction may be metadata-only before later extraction.
-        # Check identity here; coverage was validated against fresh read on write.
-        for key in ("source_revision","locator_token"):
-            state.refuse(card[key] == source[key],"INDEX_SOURCE_DRIFT_HOLD")
+        observed = decode(read_raw,read_checksum)
+        state.refuse(same_source(source,observed),"INDEX_SOURCE_DRIFT_HOLD")
+        validate_card(card,observed)
 
 def terms(text):
     return set(re.findall(r"[^\W_]+",unicodedata.normalize("NFKC",text).casefold()))
@@ -212,12 +223,15 @@ def search(store, *, scope, setup_id, current, query, query_id,
         for rid,source in sources.items():
             if source["viewer_check"] != "current-authorized" or source["source_revision"] is None:
                 continue
-            prior = conn.execute("SELECT payload,digest FROM curator_search WHERE record_id=?",
+            prior = conn.execute("SELECT payload,digest,source_payload,source_digest FROM curator_search WHERE record_id=?",
                                  (rid,)).fetchone()
             if prior is None:
                 continue
-            card = decode(*prior)
-            if any(card[k] != source[k] for k in ("source_revision","locator_token")):
+            card = decode(prior[0],prior[1])
+            observed = decode(prior[2],prior[3])
+            if not same_source(observed,source):
+                continue
+            if any(card[k] != source[k] for k in ("record_id","source_revision","locator_token")):
                 continue
             if reconcile.ORDER.get(card["coverage"],99) > reconcile.ORDER[source["extraction"]]:
                 continue
