@@ -92,6 +92,7 @@ def initialize(store, *, scope, setup_id, current_authority, ack_private_store):
             k.startswith("inventory-page-") and v["status"] == "accepted"
             for k,v in ledger["units"].items()), "INDEX_MODE_CHANGE_HOLD")
         conn.execute(SCHEMA)
+        conn.execute("CREATE INDEX curator_search_ordinal ON curator_search(ordinal)")
         conn.commit()
         return {"status":"INDEX_INITIALIZED","written":True}
     finally:
@@ -144,27 +145,17 @@ def write_page(store, *, scope, setup_id, current, cards, ordinal, receipt,
         row = ledger["units"][key]
         if row["status"] == "accepted":
             state.refuse(row["receipt"] == receipt,"INDEX_REPLAY_CONFLICT")
-            for rid,card in indexed.items():
-                prior = conn.execute("SELECT ordinal,payload,digest,source_payload,source_digest FROM curator_search "
-                                     "WHERE record_id=?",(rid,)).fetchone()
-                state.refuse(prior is not None and prior[0] == ordinal and
-                             decode(prior[1],prior[2]) == card and
-                             decode(prior[3],prior[4]) == sources[rid],"INDEX_REPLAY_CONFLICT")
+            verify_page(conn, ordinal, indexed, sources, "INDEX_REPLAY_CONFLICT")
             return {"status":"ALREADY_APPLIED","written":False}
         state.refuse(row["status"] == "pending","INDEX_UNIT_HOLD")
         result = lifecycle.advance(ledger,scope=scope,setup_id=setup_id,
             expected_generation=expected_generation,current_authority=True,
             event="accept",key=key,receipt=receipt)
-        for rid,card in indexed.items():
-            conn.execute("INSERT INTO curator_search VALUES(?,?,?,?,?,?)",
-                         (rid,ordinal,state.canonical(card),state.digest(card),
-                          state.canonical(sources[rid]),state.digest(sources[rid])))
-        for rid,card in indexed.items():
-            raw,checksum,source_raw,source_checksum = conn.execute(
-                "SELECT payload,digest,source_payload,source_digest FROM curator_search "
-                                        "WHERE record_id=?",(rid,)).fetchone()
-            state.refuse(decode(raw,checksum) == card and
-                         decode(source_raw,source_checksum) == sources[rid],"INDEX_READBACK_HOLD")
+        conn.executemany("INSERT INTO curator_search VALUES(?,?,?,?,?,?)",
+                         ((rid,ordinal,state.canonical(card),state.digest(card),
+                           state.canonical(sources[rid]),state.digest(sources[rid]))
+                          for rid,card in indexed.items()))
+        verify_page(conn, ordinal, indexed, sources, "INDEX_READBACK_HOLD")
         lifecycle_store.save_candidate(conn,result["ledger"],expected_generation)
         conn.commit()
         return {"status":"INDEX_PAGE_COMMITTED","written":True,
@@ -173,6 +164,16 @@ def write_page(store, *, scope, setup_id, current, cards, ordinal, receipt,
         raise state.Refused("INDEX_IO_OR_INTEGRITY_HOLD") from exc
     finally:
         conn.close()
+
+def verify_page(conn, ordinal, cards, sources, failure):
+    rows = conn.execute(
+        "SELECT record_id,payload,digest,source_payload,source_digest "
+        "FROM curator_search WHERE ordinal=?",(ordinal,)).fetchall()
+    state.refuse({r[0] for r in rows} == set(cards),failure)
+    for rid,raw,checksum,source_raw,source_checksum in rows:
+        state.refuse(decode(raw,checksum) == cards[rid] and
+                     decode(source_raw,source_checksum) == sources[rid],failure)
+
 
 def verify_coverage(conn):
     """Internal index gate: no missing, extra or wrong-page records."""
@@ -193,6 +194,18 @@ def verify_coverage(conn):
         observed = decode(read_raw,read_checksum)
         state.refuse(same_source(source,observed),"INDEX_SOURCE_DRIFT_HOLD")
         validate_card(card,observed)
+
+def authorized_rows(conn, ids):
+    """One bounded, parameterized read; never fetch unauthorized IDs."""
+    state.refuse(len(ids) <= reconcile.MAX_RECORDS)
+    if not ids:
+        return []
+    placeholders = ",".join("?" for _ in ids)
+    return conn.execute(
+        "SELECT record_id,payload,digest,source_payload,source_digest "
+        "FROM curator_search WHERE record_id IN (" + placeholders + ")", tuple(ids)
+    ).fetchall()
+
 
 def terms(text):
     return set(re.findall(r"[^\W_]+",unicodedata.normalize("NFKC",text).casefold()))
@@ -220,15 +233,13 @@ def search(store, *, scope, setup_id, current, query, query_id,
         if TABLE not in names:
             return {"status":"NOT_AVAILABLE","results":[]}
         ranked = []
-        for rid,source in sources.items():
-            if source["viewer_check"] != "current-authorized" or source["source_revision"] is None:
-                continue
-            prior = conn.execute("SELECT payload,digest,source_payload,source_digest FROM curator_search WHERE record_id=?",
-                                 (rid,)).fetchone()
-            if prior is None:
-                continue
-            card = decode(prior[0],prior[1])
-            observed = decode(prior[2],prior[3])
+        eligible = {rid:source for rid,source in sources.items()
+                    if source["viewer_check"] == "current-authorized"
+                    and source["source_revision"] is not None}
+        for rid,raw,checksum,source_raw,source_checksum in authorized_rows(conn, eligible):
+            source = eligible[rid]
+            card = decode(raw,checksum)
+            observed = decode(source_raw,source_checksum)
             if not same_source(observed,source):
                 continue
             if any(card[k] != source[k] for k in ("record_id","source_revision","locator_token")):
