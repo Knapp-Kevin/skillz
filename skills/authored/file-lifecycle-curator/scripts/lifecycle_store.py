@@ -116,7 +116,8 @@ def process(store, *, scope, setup_id, current_authority, ack_private_store=Fals
                 if not trusted_host:
                     return {"status":"STATE_AVAILABLE","written":False}
                 return {"status":"RECOVERED_CALLER_ASSERTED","written":False,
-                        "phase":lifecycle.phase(ledger),"ledger":ledger}
+                        "phase":lifecycle.phase(ledger),"phase_evidence":"HISTORICAL_CHECKPOINT",
+                        "operational_status":"CURRENT_SOURCE_REVALIDATION_REQUIRED","ledger":ledger}
             state.refuse(event is not None, "EVENT_REQUIRED")
             if event == "add" and isinstance(key, str):
                 state.refuse(not key.startswith("inventory-page-"), "RESERVED_WORK_UNIT")
@@ -138,7 +139,8 @@ def process(store, *, scope, setup_id, current_authority, ack_private_store=Fals
         state.refuse(read(conn) == ledger, "LIFECYCLE_READBACK_HOLD")
         conn.commit()
         return {"status":"LIFECYCLE_COMMITTED","written":True,
-                "generation":ledger["generation"],"phase":lifecycle.phase(ledger)}
+                "generation":ledger["generation"],"phase":lifecycle.phase(ledger),
+                "operational_status":"CURRENT_SOURCE_REVALIDATION_REQUIRED"}
     except sqlite3.DatabaseError as exc:
         raise state.Refused("LIFECYCLE_IO_OR_INTEGRITY_HOLD") from exc
     finally:
