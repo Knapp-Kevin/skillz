@@ -1,0 +1,236 @@
+"""Private bounded lexical catalog over current authorized source evidence.
+
+No source crawler, embedding service, provider ACL authentication or scheduler.
+Host supplies fresh observations and grounded derived cards; original files
+remain authoritative. Query only the currently authorized candidate set.
+"""
+import json
+import re
+import sqlite3
+import unicodedata
+import reconcile
+import state
+import lifecycle
+import lifecycle_store
+import inventory_pages
+
+TABLE = "curator_search"
+SCHEMA = ("CREATE TABLE curator_search (record_id TEXT PRIMARY KEY, "
+          "ordinal INTEGER NOT NULL, payload TEXT NOT NULL, digest TEXT NOT NULL)")
+FIELDS = {"record_id", "source_revision", "locator_token", "coverage",
+          "title", "keywords", "summary", "citation_locator"}
+MAX_PAGE_BYTES = 2 * 1024 * 1024
+
+def validate_card(card, source):
+    state.refuse(type(card) is dict and set(card) == FIELDS, "INVALID_CARD")
+    for key in ("record_id", "source_revision", "locator_token"):
+        state.refuse(card[key] == source[key], "INDEX_SOURCE_DRIFT_HOLD")
+    state.refuse(source["source_revision"] is not None, "INDEX_REVISION_HOLD")
+    coverage = card["coverage"]
+    state.refuse(type(coverage) is str and coverage in ("metadata", "excerpt", "complete"))
+    state.refuse(reconcile.ORDER[coverage] <= reconcile.ORDER[source["extraction"]],
+                 "INDEX_COVERAGE_HOLD")
+    state.refuse(type(card["title"]) is str and 0 < len(card["title"]) <= 512)
+    keywords = card["keywords"]
+    state.refuse(type(keywords) is list and len(keywords) <= 32)
+    state.refuse(all(type(k) is str and 0 < len(k) <= 80 for k in keywords))
+    if coverage == "metadata":
+        state.refuse(card["summary"] is None and card["citation_locator"] is None)
+    else:
+        state.refuse(type(card["summary"]) is str and 0 < len(card["summary"]) <= 2000)
+        state.refuse(type(card["citation_locator"]) is str and
+                     0 < len(card["citation_locator"]) <= 256)
+    return card
+
+def decode(raw, checksum):
+    try:
+        state.refuse(type(raw) is str and len(raw.encode("utf-8")) <= 16384)
+        value = json.loads(raw, object_pairs_hook=reconcile.unique_pairs)
+        state.refuse(state.digest(value) == checksum)
+        return value
+    except (ValueError, TypeError, KeyError, UnicodeError, RecursionError,
+            reconcile.Invalid, state.Refused) as exc:
+        raise state.Refused("INDEX_INTEGRITY_HOLD") from exc
+
+def opened(store, scope, setup_id, *, write):
+    path = state.private_file_path(store)
+    state.refuse(path.exists(), "LIFECYCLE_REQUIRED")
+    conn = state.connect(path, read_only=not write)
+    try:
+        conn.execute("BEGIN IMMEDIATE" if write else "BEGIN")
+        ledger = lifecycle_store.read(conn)
+        state.refuse(ledger["scope"] == scope and ledger["setup_id"] == setup_id,
+                     "CROSS_SCOPE_HOLD")
+        state.refuse(all(ledger["gates"][k] for k in ("installation","recovery")),
+                     "BOOTSTRAP_REQUIRED")
+        names = {r[0] for r in conn.execute(
+            "SELECT name FROM sqlite_master WHERE type='table'")}
+        state.refuse(inventory_pages.TABLES <= names, "INVENTORY_REQUIRED")
+        return conn, ledger, names
+    except BaseException:
+        conn.close()
+        raise
+
+def initialize(store, *, scope, setup_id, current_authority, ack_private_store):
+    state.refuse(type(current_authority) is bool and type(ack_private_store) is bool)
+    if not current_authority:
+        return {"status":"ACCESS_HOLD","written":False}
+    state.refuse(ack_private_store,"PRIVATE_STORAGE_APPROVAL_REQUIRED")
+    conn, ledger, names = opened(store,scope,setup_id,write=True)
+    try:
+        if TABLE in names:
+            return {"status":"ALREADY_INITIALIZED","written":False}
+        state.refuse(not ledger["gates"]["index"] and not any(
+            k.startswith("inventory-page-") and v["status"] == "accepted"
+            for k,v in ledger["units"].items()), "INDEX_MODE_CHANGE_HOLD")
+        conn.execute(SCHEMA)
+        conn.commit()
+        return {"status":"INDEX_INITIALIZED","written":True}
+    finally:
+        conn.close()
+
+def write_page(store, *, scope, setup_id, current, cards, ordinal, receipt,
+               expected_generation, current_authority, ack_private_store,
+               current_observation_verified):
+    for flag in (current_authority,ack_private_store,current_observation_verified):
+        state.refuse(type(flag) is bool)
+    if not current_authority or not current_observation_verified:
+        return {"status":"ACCESS_HOLD","written":False}
+    state.refuse(ack_private_store,"PRIVATE_STORAGE_APPROVAL_REQUIRED")
+    observed_scope, _, sources = reconcile.validate(current)
+    state.refuse(scope == observed_scope,"CROSS_SCOPE_HOLD")
+    if current["viewer_check"] != "current-authorized" or any(
+        r["viewer_check"] != "current-authorized" for r in sources.values()):
+        return {"status":"ACCESS_HOLD","written":False}
+    state.refuse(type(ordinal) is int and 0 <= ordinal < inventory_pages.MAX_PAGES)
+    reconcile.token(receipt)
+    state.refuse(type(expected_generation) is int and expected_generation >= 0)
+    state.refuse(type(cards) is list and 0 < len(cards) <= reconcile.MAX_RECORDS)
+    indexed = {}
+    for card in cards:
+        state.refuse(type(card) is dict and "record_id" in card)
+        rid = reconcile.token(card["record_id"])
+        state.refuse(rid in sources and rid not in indexed,"INDEX_MEMBERSHIP_HOLD")
+        indexed[rid] = validate_card(card,sources[rid])
+    state.refuse(len(state.canonical(cards).encode("utf-8")) <= MAX_PAGE_BYTES,
+                 "INDEX_BATCH_SIZE_HOLD")
+    conn, ledger, names = opened(store,scope,setup_id,write=True)
+    try:
+        state.refuse(TABLE in names,"INDEX_NOT_INITIALIZED")
+        key = inventory_pages.unit_key(ordinal)
+        state.refuse(key in ledger["units"],"INDEX_MEMBERSHIP_HOLD")
+        stored = {}
+        for rid,raw,checksum in conn.execute(
+            "SELECT record_id,payload,digest FROM curator_inventory_rows WHERE ordinal=?",
+            (ordinal,)):
+            stored[rid] = decode(raw,checksum)
+        state.refuse(set(stored) == set(indexed) == set(sources),"INDEX_MEMBERSHIP_HOLD")
+        for rid, old in stored.items():
+            source = sources[rid]
+            state.refuse(old["record_id"] == rid and all(old[k] == source[k]
+                for k in ("source_revision","locator_token")),"INDEX_SOURCE_DRIFT_HOLD")
+            state.refuse(reconcile.ORDER[source["extraction"]] >= reconcile.ORDER[old["extraction"]],
+                         "INDEX_COVERAGE_HOLD")
+            if old["digest_basis"] == source["digest_basis"] == "observed-full-bytes":
+                state.refuse(old["digest"] == source["digest"],"INDEX_SOURCE_DRIFT_HOLD")
+        row = ledger["units"][key]
+        if row["status"] == "accepted":
+            state.refuse(row["receipt"] == receipt,"INDEX_REPLAY_CONFLICT")
+            for rid,card in indexed.items():
+                prior = conn.execute("SELECT ordinal,payload,digest FROM curator_search "
+                                     "WHERE record_id=?",(rid,)).fetchone()
+                state.refuse(prior is not None and prior[0] == ordinal and
+                             decode(prior[1],prior[2]) == card,"INDEX_REPLAY_CONFLICT")
+            return {"status":"ALREADY_APPLIED","written":False}
+        state.refuse(row["status"] == "pending","INDEX_UNIT_HOLD")
+        result = lifecycle.advance(ledger,scope=scope,setup_id=setup_id,
+            expected_generation=expected_generation,current_authority=True,
+            event="accept",key=key,receipt=receipt)
+        for rid,card in indexed.items():
+            conn.execute("INSERT INTO curator_search VALUES(?,?,?,?)",
+                         (rid,ordinal,state.canonical(card),state.digest(card)))
+        for rid,card in indexed.items():
+            raw,checksum = conn.execute("SELECT payload,digest FROM curator_search "
+                                        "WHERE record_id=?",(rid,)).fetchone()
+            state.refuse(decode(raw,checksum) == card,"INDEX_READBACK_HOLD")
+        lifecycle_store.save_candidate(conn,result["ledger"],expected_generation)
+        conn.commit()
+        return {"status":"INDEX_PAGE_COMMITTED","written":True,
+                "generation":result["ledger"]["generation"]}
+    except sqlite3.DatabaseError as exc:
+        raise state.Refused("INDEX_IO_OR_INTEGRITY_HOLD") from exc
+    finally:
+        conn.close()
+
+def verify_coverage(conn):
+    """Internal index gate: no missing, extra or wrong-page records."""
+    state.refuse(not conn.execute(
+        "SELECT 1 FROM curator_inventory_rows r LEFT JOIN curator_search s "
+        "ON r.record_id=s.record_id AND r.ordinal=s.ordinal "
+        "WHERE s.record_id IS NULL LIMIT 1").fetchone(),"INDEX_COVERAGE_HOLD")
+    state.refuse(not conn.execute(
+        "SELECT 1 FROM curator_search s LEFT JOIN curator_inventory_rows r "
+        "ON r.record_id=s.record_id AND r.ordinal=s.ordinal "
+        "WHERE r.record_id IS NULL LIMIT 1").fetchone(),"INDEX_COVERAGE_HOLD")
+    for rid,raw,checksum,source_raw,source_checksum in conn.execute(
+        "SELECT s.record_id,s.payload,s.digest,r.payload,r.digest FROM curator_search s "
+        "JOIN curator_inventory_rows r ON r.record_id=s.record_id"):
+        card = decode(raw,checksum)
+        source = decode(source_raw,source_checksum)
+        state.refuse(card["record_id"] == source["record_id"] == rid,"INDEX_INTEGRITY_HOLD")
+        # Inventory extraction may be metadata-only before later extraction.
+        # Check identity here; coverage was validated against fresh read on write.
+        for key in ("source_revision","locator_token"):
+            state.refuse(card[key] == source[key],"INDEX_SOURCE_DRIFT_HOLD")
+
+def terms(text):
+    return set(re.findall(r"[^\W_]+",unicodedata.normalize("NFKC",text).casefold()))
+
+def search(store, *, scope, setup_id, current, query, query_id,
+           candidate_query_id, observed_snapshot_id, current_authority,
+           ack_private_store,current_observation_verified, limit=10):
+    """Rank only currently authorized rows. No raw candidates or hidden counts."""
+    for flag in (current_authority,ack_private_store,current_observation_verified):
+        state.refuse(type(flag) is bool)
+    if not current_authority or not current_observation_verified:
+        return {"status":"ACCESS_HOLD","results":[]}
+    state.refuse(ack_private_store,"PRIVATE_STORAGE_APPROVAL_REQUIRED")
+    observed_scope,_,sources = reconcile.validate(current)
+    if (scope != observed_scope or current["viewer_check"] != "current-authorized"
+            or current["snapshot_id"] != observed_snapshot_id or query_id != candidate_query_id):
+        return {"status":"ACCESS_HOLD","results":[]}
+    reconcile.token(query_id)
+    state.refuse(type(query) is str and 0 < len(query) <= 512)
+    state.refuse(type(limit) is int and 1 <= limit <= 50)
+    wanted = terms(query)
+    state.refuse(wanted and len(wanted) <= 64,"INVALID_QUERY")
+    conn,ledger,names = opened(store,scope,setup_id,write=False)
+    try:
+        if TABLE not in names:
+            return {"status":"NOT_AVAILABLE","results":[]}
+        ranked = []
+        for rid,source in sources.items():
+            if source["viewer_check"] != "current-authorized" or source["source_revision"] is None:
+                continue
+            prior = conn.execute("SELECT payload,digest FROM curator_search WHERE record_id=?",
+                                 (rid,)).fetchone()
+            if prior is None:
+                continue
+            card = decode(*prior)
+            if any(card[k] != source[k] for k in ("source_revision","locator_token")):
+                continue
+            if reconcile.ORDER.get(card["coverage"],99) > reconcile.ORDER[source["extraction"]]:
+                continue
+            validate_card(card,source)
+            score = (3*len(wanted & terms(card["title"])) +
+                     2*len(wanted & terms(" ".join(card["keywords"]))) +
+                     len(wanted & terms(card["summary"] or "")))
+            if score:
+                ranked.append((score,rid,card))
+        ranked.sort(key=lambda row:(-row[0],row[1]))
+        return {"status":"MATCHES_CALLER_ASSERTED" if ranked else "NO_CURRENTLY_DISCLOSABLE_RESULT",
+                "results":[row[2] for row in ranked[:limit]],
+                "search_coverage":"CURRENT_AUTHORIZED_BATCH_NOT_EXHAUSTIVE",
+                "ranking":"LEXICAL_TITLE_KEYWORD_SUMMARY"}
+    finally:
+        conn.close()
