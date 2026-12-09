@@ -7,8 +7,7 @@ The original detailed procedure below is normative. [SKILL.md](SKILL.md) determi
 Use [incremental-maintenance.md](references/incremental-maintenance.md) whenever
 the user wants repeatable curation, source freshness, change-only updates,
 periodic quality checks, resumable work, recall from an earlier run, or
-integration with an actual authorized scheduler. **This is a separately
-invoked phase of the same skill**, not a mandatory external memory/scheduler
+integration with an actual authorized scheduler. **For full-library or ongoing work, start with [bootstrap continuity](references/bootstrap-continuity.md) before baseline completion. This is a phase of the same skill**, not a mandatory external memory/scheduler
 service or an assumed persistent index.
 
 1. **Recover evidence, never invent memory.** Identify the prior
@@ -121,4 +120,4 @@ private store, never turn it into global correctness policy.
 
 ## First-run setup and independent functional-memory retrieval
 
-Apply [recurring curation and retrieval](references/recurring-curation-and-retrieval.md) after a usable initial collection-curation run or for an explicit request to retrieve maintained information. The offer does not create a task. An affirmative scoped schedule grant can cover derived index/checkpoint writes only; every actual host invocation revalidates source, store, audience, budget, expiry and revocation. Retrieval is separate, read-only, and never depends on accepting scheduling. Reuse the existing index and checkpoint responsibilities; no new storage service.
+Apply [recurring curation and retrieval](references/recurring-curation-and-retrieval.md) at bootstrap before initial collection completion or for an explicit request to retrieve maintained information. The offer does not create a task. An affirmative scoped schedule grant can cover derived index/checkpoint writes only; every actual host invocation revalidates source, store, audience, budget, expiry and revocation. Retrieval is separate, read-only, and never depends on accepting scheduling. Reuse the existing index and checkpoint responsibilities; no new storage service.
