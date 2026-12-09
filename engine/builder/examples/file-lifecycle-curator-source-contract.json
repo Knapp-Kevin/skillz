@@ -3,7 +3,7 @@
   "skill": "file-lifecycle-curator",
   "source_blobs": {
     "LICENSE": "3ef83cc9480c9ac96b0e17d79ba6cf5f5beda1f0",
-    "SKILL.md": "a8d0cea6065b1448523868e4179c6debf65c1021",
+    "SKILL.md": "76b8f936e0981130e206b6f646be801834015c3b",
     "examples/federated-intake-cases.md": "3cb645e769a2ec15678d2d9ce48bd5115e0eb238",
     "examples/maintenance-current.json": "730b3b159b2abc9193d0f55088b4a1a4718d28cd",
     "examples/maintenance-previous.json": "b04a5ba202b0b0f6a3aa0d343897f97ea822603f",
