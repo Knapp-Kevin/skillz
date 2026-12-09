@@ -25,9 +25,10 @@ another account or search the whole drive to fill the gap.
 ## Repeated invocation
 
 You are running the independently packaged File Lifecycle Curator in
-INCREMENTAL MAINTENANCE mode for an explicitly authorized collection.
+BOOTSTRAP RECOVERY, INITIALIZING, BASELINE_VERIFICATION or MAINTAINING mode for an explicitly authorized collection.
 Your recurring trigger does not add permissions or waive safety rules.
 
+0. Recover the approved setup identity and lifecycle under [bootstrap continuity](../references/bootstrap-continuity.md). If initial curation is unfinished, execute the next authorized bounded unit, checkpoint and verify progress before yielding; do not treat an unchanged source snapshot as proof that pending index work is complete. Transition to incremental steps below only after baseline verification. No phase-advance prompt is required.
 1. Check actual current source and checkpoint authority, identity, root,
    exclusions, private delivery audience, host capabilities and budget.
    On revoked or unverifiable access, emit a private ACCESS_HOLD notice
@@ -108,4 +109,4 @@ the tool's own actual post-write verification.
 
 ## First-run approval and functional memory
 
-Use the [recurring curation and retrieval contract](../references/recurring-curation-and-retrieval.md). Explicitly offer one-time or recurring work once after a usable baseline. Bind the exact approved configuration and read back the actual scheduler identity and settings; a proposal or trigger is NOT_CONFIGURED. Standing derived-write approval never authorizes source mutations. Retrieval is a separate current-access check and does not require a scheduled task.
+Use the [recurring curation and retrieval contract](../references/recurring-curation-and-retrieval.md). Explicitly offer one-time or recurring work once at bootstrap before baseline completion. Bind the exact approved configuration and read back the actual scheduler identity and settings; a proposal or trigger is NOT_CONFIGURED. Standing derived-write approval never authorizes source mutations. Retrieval is a separate current-access check and does not require a scheduled task.
