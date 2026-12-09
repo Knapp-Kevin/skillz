@@ -328,6 +328,67 @@ class SearchCatalogTests(unittest.TestCase):
         with sqlite3.connect(self.path) as conn:
             self.assertEqual(conn.execute("SELECT COUNT(*) FROM curator_search").fetchone()[0],2)
 
+    def test_initial_revision_drift_rebinds_without_rewriting_inventory(self):
+        current=self.changed()
+        current["records"]=current["records"][:1]
+        card=copy.deepcopy(self.cards[0])
+        card.update(source_revision="r2",summary="Refrigerator warranty renewed.")
+        with sqlite3.connect(self.path) as conn:
+            original=conn.execute("SELECT * FROM curator_inventory_rows ORDER BY record_id").fetchall()
+        self.assertEqual(self.write(current=current,cards=[card],allow_partial=True)["status"],
+                         "INDEX_SUBSET_COMMITTED")
+        self.assertEqual(self.current_query(current)["results"],[card])
+        self.assertEqual(self.query()["results"],[])
+        other=copy.deepcopy(self.fresh)
+        other["records"]=other["records"][1:]
+        self.assertEqual(self.write(current=other,cards=self.cards[1:],allow_partial=True)["status"],
+                         "INDEX_PAGE_COMMITTED")
+        gen=self.f.life()["ledger"]["generation"]
+        self.f.life(commit=True,expected_generation=gen,event="gate",key="index",receipt="receipt-index")
+        with sqlite3.connect(self.path) as conn:
+            self.assertEqual(conn.execute("SELECT * FROM curator_inventory_rows ORDER BY record_id").fetchall(),original)
+
+    def test_initial_accepted_page_rebind_requires_new_receipt_and_fresh_evidence(self):
+        self.write()
+        current=self.changed()
+        current["records"]=current["records"][:1]
+        card=copy.deepcopy(self.cards[0])
+        card.update(source_revision="r2",summary="Refrigerator warranty renewed.")
+        with self.assertRaisesRegex(state.Refused,"INDEX_UNIT_HOLD"):
+            self.write(current=current,cards=[card],allow_partial=True)
+        self.assertEqual(self.write(current=current,cards=[card],allow_partial=True,
+                                   receipt="receipt-rebound")["status"],"INDEX_PAGE_COMMITTED")
+        self.assertEqual(self.f.life()["ledger"]["units"]["inventory-page-000000"]["receipt"],
+                         "receipt-rebound")
+        self.assertEqual(self.current_query(current)["results"],[card])
+        with self.assertRaisesRegex(state.Refused,"STALE_OBSERVATION_HOLD"):
+            self.write(allow_partial=True)
+        gen=self.f.life()["ledger"]["generation"]
+        self.f.life(commit=True,expected_generation=gen,event="gate",key="index",receipt="receipt-index")
+        newer=copy.deepcopy(current)
+        newer["observed_at"]="2026-12-08T12:03:00+00:00"
+        newer["snapshot_id"]="snapshot-later"
+        newer["records"][0]["source_revision"]="r3"
+        latest={**card,"source_revision":"r3"}
+        with self.assertRaisesRegex(state.Refused,"INDEX_REPLAY_CONFLICT"):
+            self.write(current=newer,cards=[latest],allow_partial=True,receipt="receipt-later")
+
+    def test_initial_rebind_same_revision_digest_conflict_and_stale_time_hold(self):
+        self.fresh["records"][0].update(digest="a"*64,digest_basis="observed-full-bytes")
+        self.write()
+        current=copy.deepcopy(self.fresh)
+        current["observed_at"]="2026-12-08T12:02:00+00:00"
+        current["snapshot_id"]="snapshot-conflict"
+        current["records"][0]["digest"]="b"*64
+        with self.assertRaisesRegex(state.Refused,"INDEX_SOURCE_DRIFT_HOLD"):
+            self.write(current=current,receipt="receipt-conflict")
+        current=self.changed()
+        current["observed_at"]=self.snapshot["observed_at"]
+        card={**self.cards[0],"source_revision":"r2"}
+        with self.assertRaisesRegex(state.Refused,"INDEX_SOURCE_DRIFT_HOLD"):
+            self.write(current=current,cards=[card,self.cards[1]],receipt="receipt-stale")
+        self.assertEqual(self.query()["results"],self.cards[:1])
+
     def test_corrupted_card_fails_closed(self):
         self.write()
         with sqlite3.connect(self.path) as conn:

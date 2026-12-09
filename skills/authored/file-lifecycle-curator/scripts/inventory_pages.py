@@ -16,7 +16,7 @@ SCHEMA = (
     "scan_id TEXT NOT NULL, next_page INTEGER NOT NULL, sealed INTEGER NOT NULL, "
     "last_time TEXT, seal_receipt TEXT)",
     "CREATE TABLE curator_inventory_pages (ordinal INTEGER PRIMARY KEY, "
-    "snapshot_id TEXT NOT NULL UNIQUE, digest TEXT NOT NULL, record_count INTEGER NOT NULL)",
+    "snapshot_id TEXT NOT NULL UNIQUE, digest TEXT NOT NULL, record_count INTEGER NOT NULL, observed_at TEXT NOT NULL)",
     "CREATE TABLE curator_inventory_rows (record_id TEXT PRIMARY KEY, "
     "ordinal INTEGER NOT NULL, payload TEXT NOT NULL, digest TEXT NOT NULL)",
 )
@@ -155,8 +155,8 @@ def process(store, *, scope, setup_id, scan_id, current_authority,
                                      (rid,)).fetchone() is None,"DUPLICATE_RECORD_HOLD")
             conn.execute("INSERT INTO curator_inventory_rows VALUES(?,?,?,?)",
                          (rid,ordinal,state.canonical(item),state.digest(item)))
-        conn.execute("INSERT INTO curator_inventory_pages VALUES(?,?,?,?)",
-                     (ordinal,snapshot["snapshot_id"],digest,len(records)))
+        conn.execute("INSERT INTO curator_inventory_pages VALUES(?,?,?,?,?)",
+                     (ordinal,snapshot["snapshot_id"],digest,len(records),snapshot["observed_at"]))
         cur = conn.execute("UPDATE curator_inventory SET next_page=?,sealed=?,last_time=?,"
                            "seal_receipt=? WHERE singleton=1 AND next_page=?",
                            (ordinal+1,int(final),snapshot["observed_at"],seal_receipt,ordinal))
