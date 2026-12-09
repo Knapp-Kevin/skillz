@@ -17,7 +17,8 @@ import inventory_pages
 TABLE = "curator_search"
 SCHEMA = ("CREATE TABLE curator_search (record_id TEXT PRIMARY KEY, "
           "ordinal INTEGER NOT NULL, payload TEXT NOT NULL, digest TEXT NOT NULL, "
-          "source_payload TEXT NOT NULL, source_digest TEXT NOT NULL)")
+          "source_payload TEXT NOT NULL, source_digest TEXT NOT NULL, "
+          "observed_at TEXT NOT NULL, status TEXT NOT NULL CHECK(status IN ('current','held')))")
 FIELDS = {"record_id", "source_revision", "locator_token", "coverage",
           "title", "keywords", "summary", "citation_locator"}
 MAX_PAGE_BYTES = 2 * 1024 * 1024
@@ -156,7 +157,8 @@ def write_page(store, *, scope, setup_id, current, cards, ordinal, receipt,
         # Existing accepted cards may be reused only when exact stored evidence
         # matches. Read only IDs whose access was freshly checked above.
         existing = {}
-        for rid,raw,checksum,source_raw,source_checksum in authorized_rows(conn,indexed):
+        for rid,raw,checksum,source_raw,source_checksum,observed_at,status in authorized_rows(conn,indexed,with_state=True):
+            state.refuse(status == "current", "INDEX_REFRESH_REQUIRED")
             existing[rid] = (decode(raw,checksum),decode(source_raw,source_checksum))
         for rid,(old_card,old_source) in existing.items():
             state.refuse(old_card == indexed[rid] and old_source == sources[rid],
@@ -169,9 +171,10 @@ def write_page(store, *, scope, setup_id, current, cards, ordinal, receipt,
         state.refuse(row["status"] == "pending","INDEX_UNIT_HOLD")
         state.refuse(ledger["generation"] == expected_generation,"GENERATION_CONFLICT")
         if missing:
-            conn.executemany("INSERT INTO curator_search VALUES(?,?,?,?,?,?)",
+            conn.executemany("INSERT INTO curator_search VALUES(?,?,?,?,?,?,?,?)",
                              ((rid,ordinal,state.canonical(indexed[rid]),state.digest(indexed[rid]),
-                               state.canonical(sources[rid]),state.digest(sources[rid]))
+                               state.canonical(sources[rid]),state.digest(sources[rid]),
+                               current["observed_at"],"current")
                               for rid in sorted(missing)))
         readback = authorized_rows(conn,indexed)
         for rid,raw,checksum,source_raw,source_checksum in readback:
@@ -181,7 +184,7 @@ def write_page(store, *, scope, setup_id, current, cards, ordinal, receipt,
         incomplete = conn.execute(
             "SELECT 1 FROM curator_inventory_rows r LEFT JOIN curator_search s "
             "ON r.record_id=s.record_id AND r.ordinal=s.ordinal "
-            "WHERE r.ordinal=? AND s.record_id IS NULL LIMIT 1",(ordinal,)).fetchone()
+            "WHERE r.ordinal=? AND (s.record_id IS NULL OR s.status!='current') LIMIT 1",(ordinal,)).fetchone()
         if incomplete:
             state.refuse(allow_partial,"INDEX_COVERAGE_HOLD")
             if not missing:
@@ -210,7 +213,7 @@ def verify_coverage(conn):
     state.refuse(not conn.execute(
         "SELECT 1 FROM curator_inventory_rows r LEFT JOIN curator_search s "
         "ON r.record_id=s.record_id AND r.ordinal=s.ordinal "
-        "WHERE s.record_id IS NULL LIMIT 1").fetchone(),"INDEX_COVERAGE_HOLD")
+        "WHERE s.record_id IS NULL OR s.status!='current' LIMIT 1").fetchone(),"INDEX_COVERAGE_HOLD")
     state.refuse(not conn.execute(
         "SELECT 1 FROM curator_search s LEFT JOIN curator_inventory_rows r "
         "ON r.record_id=s.record_id AND r.ordinal=s.ordinal "
@@ -225,15 +228,16 @@ def verify_coverage(conn):
         state.refuse(same_source(source,observed),"INDEX_SOURCE_DRIFT_HOLD")
         validate_card(card,observed)
 
-def authorized_rows(conn, ids):
+def authorized_rows(conn, ids, *, with_state=False):
     """One bounded, parameterized read; never fetch unauthorized IDs."""
     state.refuse(len(ids) <= reconcile.MAX_RECORDS)
     if not ids:
         return []
     placeholders = ",".join("?" for _ in ids)
     return conn.execute(
-        "SELECT record_id,payload,digest,source_payload,source_digest "
-        "FROM curator_search WHERE record_id IN (" + placeholders + ")", tuple(ids)
+        "SELECT record_id,payload,digest,source_payload,source_digest" +
+        (",observed_at,status" if with_state else "") +
+        " FROM curator_search WHERE record_id IN (" + placeholders + ")", tuple(ids)
     ).fetchall()
 
 
@@ -262,7 +266,7 @@ def search(store, *, scope, setup_id, current, query, query_id,
     try:
         if TABLE not in names:
             return {"status":"NOT_AVAILABLE","results":[]}
-        ranked = rank_authorized(conn, sources, wanted)
+        ranked = rank_authorized(conn, sources, wanted, current["observed_at"])
         return {"status":"MATCHES_CALLER_ASSERTED" if ranked else "NO_CURRENTLY_DISCLOSABLE_RESULT",
                 "results":[row[2] for row in ranked[:limit]],
                 "search_coverage":"CURRENT_AUTHORIZED_BATCH_NOT_EXHAUSTIVE",
@@ -271,13 +275,15 @@ def search(store, *, scope, setup_id, current, query, query_id,
         conn.close()
 
 
-def rank_authorized(conn, sources, wanted):
+def rank_authorized(conn, sources, wanted, observed_at):
     """Rank only fresh authorized candidates; private cache is not authority."""
     eligible = {rid:source for rid,source in sources.items()
                 if source["viewer_check"] == "current-authorized"
                 and source["source_revision"] is not None}
     ranked = []
-    for rid,raw,checksum,source_raw,source_checksum in authorized_rows(conn, eligible):
+    for rid,raw,checksum,source_raw,source_checksum,stamp,status in authorized_rows(conn, eligible, with_state=True):
+        if status != "current" or reconcile.timestamp(observed_at) < reconcile.timestamp(stamp):
+            continue
         source = eligible[rid]
         card = decode(raw,checksum)
         observed = decode(source_raw,source_checksum)
@@ -353,11 +359,10 @@ def discover_and_search(store, *, scope, setup_id, query, query_id, authorize,
                     return {"status":"HOST_AUTHORIZATION_HOLD","results":[]}
             except (reconcile.Invalid,TypeError,KeyError,ValueError):
                 return {"status":"HOST_AUTHORIZATION_HOLD","results":[]}
-            best = sorted(best + rank_authorized(conn,sources,wanted),
+            best = sorted(best + rank_authorized(conn,sources,wanted,current["observed_at"]),
                           key=lambda row:(-row[0],row[1]))[:limit]
             after = ids[-1]
             if len(ids) < reconcile.MAX_RECORDS:
-                complete = True
                 break
         # No stored-candidate counts or raw IDs escape the trusted boundary.
         # The budget flag concerns the search operation, not collection completeness.
@@ -366,5 +371,114 @@ def discover_and_search(store, *, scope, setup_id, query, query_id, authorize,
                 "results":[row[2] for row in best],
                 "search_coverage":"BOUNDED_CURRENT_AUTHORIZED_INDEX_NOT_SOURCE_EXHAUSTIVE",
                 "ranking":"LEXICAL_TITLE_KEYWORD_SUMMARY"}
+    finally:
+        conn.close()
+
+
+def refresh_existing(store, *, scope, setup_id, current, cards,
+                     expected_generation, current_authority, ack_private_store,
+                     current_observation_verified, trusted_host):
+    """Refresh already indexed identities; no source or baseline mutation.
+
+    Only the trusted private host may consume the status. An omitted item is
+    not deleted or held. A verified denied/unknown observation can hold an
+    existing derived card without reading its private payload. The historical
+    initial inventory/gates remain historical, not current coverage evidence.
+    New identities require the separate inventory reconciliation path.
+    """
+    for flag in (current_authority,ack_private_store,current_observation_verified,trusted_host):
+        state.refuse(type(flag) is bool)
+    if not current_authority or not current_observation_verified or not trusted_host:
+        return {"status":"ACCESS_HOLD","written":False}
+    state.refuse(ack_private_store,"PRIVATE_STORAGE_APPROVAL_REQUIRED")
+    observed_scope,stamp,sources = reconcile.validate(current)
+    state.refuse(scope == observed_scope,"CROSS_SCOPE_HOLD")
+    if current["viewer_check"] != "current-authorized":
+        return {"status":"ACCESS_HOLD","written":False}
+    state.refuse(type(expected_generation) is int and expected_generation >= 0)
+    state.refuse(type(cards) is list and len(cards) <= reconcile.MAX_RECORDS)
+    state.refuse(len(state.canonical(current).encode("utf-8")) <= reconcile.MAX_BYTES,
+                 "PAGE_SIZE_HOLD")
+    indexed = {}
+    for card in cards:
+        state.refuse(type(card) is dict and "record_id" in card)
+        rid = reconcile.token(card["record_id"])
+        state.refuse(rid in sources and rid not in indexed,"INDEX_MEMBERSHIP_HOLD")
+        state.refuse(sources[rid]["viewer_check"] == "current-authorized","ACCESS_HOLD")
+        indexed[rid] = validate_card(card,sources[rid])
+    state.refuse(len(state.canonical(cards).encode("utf-8")) <= MAX_PAGE_BYTES,
+                 "INDEX_BATCH_SIZE_HOLD")
+    conn,ledger,names = opened(store,scope,setup_id,write=True)
+    try:
+        state.refuse(TABLE in names and ledger["gates"]["index"] is not None,
+                     "BASELINE_REQUIRED")
+        state.refuse(ledger["generation"] == expected_generation,"GENERATION_CONFLICT")
+        changed = False
+        new_identity = False
+        for rid,source in sources.items():
+            prior = conn.execute("SELECT observed_at,status FROM curator_search WHERE record_id=?",
+                                 (rid,)).fetchone()
+            if prior is None:
+                new_identity = True
+                continue
+            previous_time,status = prior
+            state.refuse(stamp >= reconcile.timestamp(previous_time),"STALE_OBSERVATION_HOLD")
+            next_status = "held"
+            replacement = None
+            if source["viewer_check"] == "current-authorized" and source["source_revision"] is not None:
+                row = conn.execute("SELECT payload,digest,source_payload,source_digest "
+                                   "FROM curator_search WHERE record_id=?",(rid,)).fetchone()
+                old_card = decode(row[0],row[1])
+                old_source = decode(row[2],row[3])
+                validate_card(old_card,old_source)
+                conflict = (old_source["source_revision"] == source["source_revision"]
+                            and old_source["digest_basis"] == source["digest_basis"] == "observed-full-bytes"
+                            and old_source["digest"] != source["digest"])
+                regression = reconcile.ORDER[source["extraction"]] < reconcile.ORDER[old_card["coverage"]]
+                same = same_source(old_source,source)
+                if not conflict and not regression:
+                    if rid in indexed:
+                        replacement = indexed[rid]
+                        state.refuse(reconcile.ORDER[replacement["coverage"]] >=
+                                     reconcile.ORDER[old_card["coverage"]],"INDEX_COVERAGE_HOLD")
+                        next_status = "current"
+                    elif same and status == "current":
+                        next_status = "current"
+                if next_status == "current" and replacement is not None:
+                    if replacement == old_card and source == old_source and status == "current":
+                        continue
+                elif next_status == status:
+                    continue
+            elif status == "held":
+                continue
+            state.refuse(stamp > reconcile.timestamp(previous_time),"OBSERVATION_CONFLICT_HOLD")
+            if replacement is not None and next_status == "current":
+                cur = conn.execute("UPDATE curator_search SET payload=?,digest=?,source_payload=?,"
+                                   "source_digest=?,observed_at=?,status=? WHERE record_id=?",
+                                   (state.canonical(replacement),state.digest(replacement),
+                                    state.canonical(source),state.digest(source),
+                                    current["observed_at"],next_status,rid))
+                check = conn.execute("SELECT payload,digest,source_payload,source_digest,observed_at,status "
+                                     "FROM curator_search WHERE record_id=?",(rid,)).fetchone()
+                state.refuse(decode(check[0],check[1]) == replacement and
+                             decode(check[2],check[3]) == source and
+                             check[4:] == (current["observed_at"],next_status),"INDEX_READBACK_HOLD")
+            else:
+                cur = conn.execute("UPDATE curator_search SET observed_at=?,status=? WHERE record_id=?",
+                                   (current["observed_at"],next_status,rid))
+                state.refuse(conn.execute("SELECT observed_at,status FROM curator_search WHERE record_id=?",
+                                          (rid,)).fetchone() == (current["observed_at"],next_status),
+                             "INDEX_READBACK_HOLD")
+            state.refuse(cur.rowcount == 1,"INDEX_READBACK_HOLD")
+            changed = True
+        if changed:
+            ledger["generation"] += 1
+            lifecycle_store.save_candidate(conn,ledger,expected_generation)
+            conn.commit()
+        return {"status":"MEMBERSHIP_RECONCILIATION_REQUIRED" if new_identity else
+                         "REFRESH_COMMITTED" if changed else "NO_DERIVED_CHANGE",
+                "written":changed,"operational_status":"CURRENT_SOURCE_REVALIDATION_REQUIRED"}
+    except sqlite3.DatabaseError as exc:
+        raise state.Refused("INDEX_IO_OR_INTEGRITY_HOLD") from exc
     finally:
         conn.close()
