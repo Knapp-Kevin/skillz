@@ -414,10 +414,22 @@ def refresh_existing(store, *, scope, setup_id, current, cards,
                      "BASELINE_REQUIRED")
         state.refuse(ledger["generation"] == expected_generation,"GENERATION_CONFLICT")
         changed = False
+        derived_changed = False
+        if not sources:
+            return {"status":"NO_DERIVED_CHANGE","written":False,
+                    "operational_status":"CURRENT_SOURCE_REVALIDATION_REQUIRED"}
+        placeholders = ",".join("?" for _ in sources)
+        metadata = {rid:(observed_at,status) for rid,observed_at,status in conn.execute(
+            "SELECT record_id,observed_at,status FROM curator_search WHERE record_id IN (" +
+            placeholders + ")",tuple(sources))}
+        eligible = {rid for rid,source in sources.items()
+                    if source["viewer_check"] == "current-authorized"
+                    and source["source_revision"] is not None}
+        payloads = {rid:(raw,checksum,source_raw,source_checksum)
+                    for rid,raw,checksum,source_raw,source_checksum in authorized_rows(conn,eligible)}
         new_identity = False
         for rid,source in sources.items():
-            prior = conn.execute("SELECT observed_at,status FROM curator_search WHERE record_id=?",
-                                 (rid,)).fetchone()
+            prior = metadata.get(rid)
             if prior is None:
                 new_identity = True
                 continue
@@ -426,8 +438,7 @@ def refresh_existing(store, *, scope, setup_id, current, cards,
             next_status = "held"
             replacement = None
             if source["viewer_check"] == "current-authorized" and source["source_revision"] is not None:
-                row = conn.execute("SELECT payload,digest,source_payload,source_digest "
-                                   "FROM curator_search WHERE record_id=?",(rid,)).fetchone()
+                row = payloads[rid]
                 old_card = decode(row[0],row[1])
                 old_source = decode(row[2],row[3])
                 validate_card(old_card,old_source)
@@ -438,20 +449,19 @@ def refresh_existing(store, *, scope, setup_id, current, cards,
                 same = same_source(old_source,source)
                 if not conflict and not regression:
                     if rid in indexed:
-                        replacement = indexed[rid]
-                        state.refuse(reconcile.ORDER[replacement["coverage"]] >=
-                                     reconcile.ORDER[old_card["coverage"]],"INDEX_COVERAGE_HOLD")
-                        next_status = "current"
+                        candidate = indexed[rid]
+                        if reconcile.ORDER[candidate["coverage"]] >= reconcile.ORDER[old_card["coverage"]]:
+                            replacement = candidate
+                            next_status = "current"
                     elif same and status == "current":
                         next_status = "current"
-                if next_status == "current" and replacement is not None:
-                    if replacement == old_card and source == old_source and status == "current":
-                        continue
-                elif next_status == status:
-                    continue
-            elif status == "held":
+                if replacement == old_card and source == old_source and status == "current":
+                    replacement = None
+            if stamp == reconcile.timestamp(previous_time):
+                state.refuse(replacement is None and next_status == status,
+                             "OBSERVATION_CONFLICT_HOLD")
                 continue
-            state.refuse(stamp > reconcile.timestamp(previous_time),"OBSERVATION_CONFLICT_HOLD")
+            derived_changed = derived_changed or replacement is not None or next_status != status
             if replacement is not None and next_status == "current":
                 cur = conn.execute("UPDATE curator_search SET payload=?,digest=?,source_payload=?,"
                                    "source_digest=?,observed_at=?,status=? WHERE record_id=?",
@@ -476,7 +486,8 @@ def refresh_existing(store, *, scope, setup_id, current, cards,
             lifecycle_store.save_candidate(conn,ledger,expected_generation)
             conn.commit()
         return {"status":"MEMBERSHIP_RECONCILIATION_REQUIRED" if new_identity else
-                         "REFRESH_COMMITTED" if changed else "NO_DERIVED_CHANGE",
+                         "REFRESH_COMMITTED" if derived_changed else
+                         "OBSERVATION_CHECKPOINTED" if changed else "NO_DERIVED_CHANGE",
                 "written":changed,"operational_status":"CURRENT_SOURCE_REVALIDATION_REQUIRED"}
     except sqlite3.DatabaseError as exc:
         raise state.Refused("INDEX_IO_OR_INTEGRITY_HOLD") from exc
