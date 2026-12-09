@@ -1,4 +1,4 @@
-current_change_note: "Qualification-only v1.2.0 candidate; host and release acceptance held."
+current_change_note: "Independent exact v1.2.0 ACCEPT_SCOPE for portable reference only; native acceptance and delivery held."
 schema_version: 1
 skill_name: file-lifecycle-curator
 display_name: File Lifecycle Curator
@@ -63,3 +63,5 @@ rationale: >-
 
 # Qualification-only successor: 45 files; v1.2.0; source assertions are not host validation.
 # Prior review/test evidence is historical. Independent acceptance and canonical CSV publication held.
+
+# 2026-12-09: Independent exact v1.2.0 ACCEPT_SCOPE for stable portable source reference only: https://github.com/Knapp-Kevin/skillz/issues/1146#issuecomment-7543812313. No material findings; F1/F2/F4/F5/F7 retained as advisories, F3 restricts verified Python runtime evidence to 3.11 and 3.13 (use numeric UTC offsets on older runtimes; 3.9/3.10 NOT_RUN), F6 requires G6 capability/CSV reconciliation. 234/234 on each of Python 3.11 and 3.13, 10/10 assessed static profiles ready, two unassessed, disposable legacy checkpoint compatibility and synthetic CAS/scale/retrieval tests passed. Native installation, scheduler, first-run acceptance, production migration and external scanner NOT_RUN. Contextual same-account independence disclosed. Owner merge/publication GO and integrated qualification pending. See docs/reviews/2026-12-09-file-lifecycle-curator-v120-admission.md.

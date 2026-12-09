@@ -169,7 +169,7 @@
       "package_tree_sha": "5536f9fefff803a12ac3b6682f01317eceb11b50",
       "package_file_count": 45,
       "review_status": "needs-re-review",
-      "review_score": "NOT_ASSESSED_UPDATED_SOURCE",
+      "review_score": "NOT_ASSESSED_NUMERIC_RUBRIC",
       "behavioral_validation": "not-run",
       "host_authority": "read-only",
       "publication_status": "reference-only-not-production-qualified",
@@ -183,7 +183,7 @@
       "proposed_capability_domain": "file-information-management",
       "proposed_capability_mapping_ref": "registry/discovery/file-information-management-domain-proposal-20261118.json",
       "capability_mapping_ref": "docs/reviews/2026-11-18-file-pack-v1-1-static-review.md",
-      "review_note": "Qualification-only v1.2.0 candidate; needs independent re-review. Prior v1.1.1 evidence is historical. Actual consumer installation, provider ACL, scheduling, incremental scale, and production admission remain held. See issue #1146.",
+      "review_note": "Independent exact v1.2.0 ACCEPT_SCOPE for stable portable source reference only: https://github.com/Knapp-Kevin/skillz/issues/1146#issuecomment-7543812313. No material findings; F1/F2/F4/F5/F7 retained as advisories, F3 restricts verified Python runtime evidence to 3.11 and 3.13 (use numeric UTC offsets on older runtimes; 3.9/3.10 NOT_RUN), F6 requires G6 capability/CSV reconciliation. 234/234 on each of Python 3.11 and 3.13, 10/10 assessed static profiles ready, two unassessed, disposable legacy checkpoint compatibility and synthetic CAS/scale/retrieval tests passed. Native installation, scheduler, first-run acceptance, production migration and external scanner NOT_RUN. Contextual same-account independence disclosed. Owner merge/publication GO and integrated qualification pending. See docs/reviews/2026-12-09-file-lifecycle-curator-v120-admission.md.",
       "previous_reviewed_skill_blob_sha": "3e35bdf625b617fea62d9758501d5fc61c444dca",
       "previous_reviewed_package_tree_sha": "33a8e598e64478a763e335a2dea9f6eef34a7528"
     },

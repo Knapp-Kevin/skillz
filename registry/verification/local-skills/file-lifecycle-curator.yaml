@@ -10,24 +10,16 @@ fingerprint_algorithm: git-blob-sha1
 content_blob_sha: f604aae1b7cc80bc2c284b004eeb79664e2a1773
 complete_package_tree_sha: 5536f9fefff803a12ac3b6682f01317eceb11b50
 characterized_at: '2026-11-18'
-reviewed_at: '2026-11-24'
+reviewed_at: '2026-12-09'
 verification_status: needs-re-review
-verification_basis: successor-remediation-source-revision-pending-tests
+verification_basis: independent-exact-stable-portable-reference-accept-scope
 validation_status: not-run
 validation_note: >-
-  Historical evidence only; not current v1.2.0 qualification.
-  Exact PR #904 head 176eb8e4c226c8542a695eebdaabf7ac734ba9d6
-  118/118 source/adversarial tests PASS (run #45289252920),
-  including 37 new durable local SQLite tests and 81 prior
-  maintenance/visual cases. Authored registry tests 11/11 PASS
-  (run #45289253087). Socket PR and Project Report SUCCESS.
-  Cold-start cadence and historical snapshot-ID reuse reviewer
-  findings fixed and review threads resolved. Source tests
-  exercise real temporary local SQLite transactions, not actual
-  source-host permission, persistent user account, scheduler,
-  file mutation or production disaster recovery.
+  Native behavior NOT_RUN. Independent exact-source tests: 234/234 on both
+  Python 3.11 and 3.13, ten static profiles ready, synthetic concurrency,
+  migration and retrieval checks passed. Prior evidence remains historical.
 rubric: docs/skill-verification.md
-rubric_score: "NOT_ASSESSED_UPDATED_SOURCE"
+rubric_score: "NOT_ASSESSED_NUMERIC_RUBRIC"
 tags:
   use_case:
   - file-information-management
@@ -94,3 +86,5 @@ notes: >-
 
 # Qualification-only successor: 45 files; v1.2.0; source assertions are not host validation.
 # Prior review/test evidence is historical. Independent acceptance and canonical CSV publication held.
+
+# 2026-12-09: Independent exact v1.2.0 ACCEPT_SCOPE for stable portable source reference only: https://github.com/Knapp-Kevin/skillz/issues/1146#issuecomment-7543812313. No material findings; F1/F2/F4/F5/F7 retained as advisories, F3 restricts verified Python runtime evidence to 3.11 and 3.13 (use numeric UTC offsets on older runtimes; 3.9/3.10 NOT_RUN), F6 requires G6 capability/CSV reconciliation. 234/234 on each of Python 3.11 and 3.13, 10/10 assessed static profiles ready, two unassessed, disposable legacy checkpoint compatibility and synthetic CAS/scale/retrieval tests passed. Native installation, scheduler, first-run acceptance, production migration and external scanner NOT_RUN. Contextual same-account independence disclosed. Owner merge/publication GO and integrated qualification pending. See docs/reviews/2026-12-09-file-lifecycle-curator-v120-admission.md.
