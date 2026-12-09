@@ -60,6 +60,22 @@ class RecurringAccessTests(unittest.TestCase):
     def test_blocked_baseline_and_unavailable_scheduler(self):
         self.assertEqual(self.setup_status(usable_baseline=False),"BASELINE_HOLD")
         self.assertEqual(self.setup_status(scheduler_available=False),"ON_DEMAND_SCHEDULER_UNAVAILABLE")
+    def test_bootstrap_before_baseline(self):
+        for choice, expected in (("undecided", "OFFER_ONE_TIME_OR_RECURRING"),
+                                 ("accept", "APPROVED_PROPOSAL_NOT_CONFIGURED")):
+            self.assertEqual(self.setup_status(usable_baseline=False, bootstrap_ready=True,
+                                              choice=choice), expected)
+        self.assertEqual(self.setup_status(usable_baseline=False, bootstrap_ready=True,
+                                          approved_config=None), "NOT_CONFIGURED_APPROVAL_REQUIRED")
+        self.assertEqual(self.setup_status(usable_baseline=False, bootstrap_ready=True,
+                                          current_authority=False), "ACCESS_HOLD")
+        self.assertEqual(self.setup_status(usable_baseline=False, bootstrap_ready=True,
+                                          lookup="unknown"), "SCHEDULER_LOOKUP_HOLD")
+        self.assertEqual(self.setup_status(usable_baseline=False, bootstrap_ready=True,
+                                          scheduler_available=False), "ON_DEMAND_SCHEDULER_UNAVAILABLE")
+        with self.assertRaises(reconcile.Invalid):
+            self.setup_status(bootstrap_ready=1)
+
     def test_exact_approval_required(self):
         altered={**self.config,"cadence":"hourly"}
         self.assertEqual(self.setup_status(approved_config=altered),"NOT_CONFIGURED_APPROVAL_REQUIRED")
