@@ -3,7 +3,9 @@
 A page is caller-asserted evidence, not an authenticated provider listing.
 This module does not scan, disclose cached rows, index text, or mutate sources.
 """
+import json
 import sqlite3
+import lifecycle
 import reconcile
 import state
 import lifecycle_store
@@ -21,10 +23,35 @@ SCHEMA = (
 MAX_ROWS = 100000
 MAX_PAGES = 10000
 
+def unit_key(ordinal):
+    return "inventory-page-%06d" % ordinal
+
+
+def audit(conn, ledger, *, ordinal, sealed, seal_receipt):
+    """Internal consistency only, never provider completeness or authenticity."""
+    pages = conn.execute("SELECT p.ordinal,p.record_count,COUNT(r.record_id) "
+                         "FROM curator_inventory_pages p LEFT JOIN curator_inventory_rows r "
+                         "ON r.ordinal=p.ordinal GROUP BY p.ordinal ORDER BY p.ordinal")
+    expected = set()
+    for number, declared, actual in pages:
+        state.refuse(declared == actual, "INVENTORY_INTEGRITY_HOLD")
+        if actual:
+            expected.add(unit_key(number))
+    state.refuse(expected == {k for k in ledger["units"] if k.startswith("inventory-page-")},
+                 "INVENTORY_LIFECYCLE_HOLD")
+    state.refuse(bool(sealed) == ledger["sealed"] and
+                 seal_receipt == ledger["gates"]["inventory"], "INVENTORY_LIFECYCLE_HOLD")
+    state.refuse(not conn.execute(
+        "SELECT 1 FROM curator_inventory_rows r LEFT JOIN curator_inventory_pages p "
+        "ON r.ordinal=p.ordinal WHERE p.ordinal IS NULL LIMIT 1").fetchone(),
+        "INVENTORY_INTEGRITY_HOLD")
+
+
 def process(store, *, scope, setup_id, scan_id, current_authority,
             ack_private_store=False, commit=False, initialize=False,
-            expected_page=None, snapshot=None, final=False, seal_receipt=None):
-    for flag in (current_authority, ack_private_store, commit, initialize, final):
+            expected_page=None, snapshot=None, final=False, seal_receipt=None,
+            resume_authorized=False):
+    for flag in (current_authority, ack_private_store, commit, initialize, final, resume_authorized):
         state.refuse(type(flag) is bool)
     if not current_authority:
         return {"status":"ACCESS_HOLD","written":False}
@@ -71,6 +98,8 @@ def process(store, *, scope, setup_id, scan_id, current_authority,
         state.refuse(not present or present == TABLES,"INVENTORY_SCHEMA_HOLD")
         if not present:
             state.refuse(initialize,"INVENTORY_NOT_INITIALIZED")
+            state.refuse(not ledger["sealed"] and not any(
+                k.startswith("inventory-page-") for k in ledger["units"]), "INVENTORY_LIFECYCLE_HOLD")
             for sql in SCHEMA:
                 conn.execute(sql)
             conn.execute("INSERT INTO curator_inventory VALUES(1,?,0,0,NULL,NULL)",(scan_id,))
@@ -91,12 +120,13 @@ def process(store, *, scope, setup_id, scan_id, current_authority,
         state.refuse(pages == ordinal and total == count and
                      (pages == 0 or (first == 0 and last == pages-1)),
                      "INVENTORY_INTEGRITY_HOLD")
+        audit(conn, ledger, ordinal=ordinal, sealed=sealed, seal_receipt=saved_receipt)
         if initialize:
             return {"status":"ALREADY_INITIALIZED","written":False}
         if snapshot is None:
             # Do not disclose historical IDs or counts on mere collection access.
             return {"status":"SEALED_CALLER_ASSERTED" if sealed else "RESUME_REQUIRED",
-                    "written":False}
+                    "written":False, **({"next_page":ordinal} if resume_authorized else {})}
         digest = state.digest([scan_id,expected_page,snapshot,final,seal_receipt])
         prior = conn.execute("SELECT ordinal,digest FROM curator_inventory_pages "
                              "WHERE snapshot_id=?",(snapshot["snapshot_id"],)).fetchone()
@@ -109,6 +139,17 @@ def process(store, *, scope, setup_id, scan_id, current_authority,
                      "INVENTORY_LIMIT_HOLD")
         if last_time is not None:
             state.refuse(stamp > reconcile.timestamp(last_time),"PAGE_TIME_CONFLICT")
+        generation = ledger["generation"]
+        def advance(event, key=None, receipt=None):
+            nonlocal ledger
+            result = lifecycle.advance(ledger, scope=scope, setup_id=setup_id,
+                expected_generation=ledger["generation"], current_authority=True,
+                event=event, key=key, receipt=receipt)
+            ledger = result["ledger"]
+        if records:
+            advance("add", key=unit_key(ordinal))
+        if final:
+            advance("seal", receipt=seal_receipt)
         for rid, item in records.items():
             state.refuse(conn.execute("SELECT 1 FROM curator_inventory_rows WHERE record_id=?",
                                      (rid,)).fetchone() is None,"DUPLICATE_RECORD_HOLD")
@@ -123,6 +164,19 @@ def process(store, *, scope, setup_id, scan_id, current_authority,
         state.refuse(conn.execute("SELECT next_page,sealed FROM curator_inventory "
                                   "WHERE singleton=1").fetchone() == (ordinal+1,int(final)),
                      "INVENTORY_READBACK_HOLD")
+        if ledger["generation"] != generation:
+            lifecycle_store.save_candidate(conn, ledger, generation)
+        audit(conn, ledger, ordinal=ordinal+1, sealed=final, seal_receipt=seal_receipt)
+        if final:
+            # Verify row checksums at the sealing boundary, streaming not loading the corpus.
+            for rid, raw, checksum in conn.execute(
+                    "SELECT record_id,payload,digest FROM curator_inventory_rows"):
+                try:
+                    item = json.loads(raw, object_pairs_hook=reconcile.unique_pairs)
+                    state.refuse(item["record_id"] == rid and state.digest(item) == checksum,
+                                 "INVENTORY_INTEGRITY_HOLD")
+                except (ValueError, TypeError, KeyError, reconcile.Invalid) as exc:
+                    raise state.Refused("INVENTORY_INTEGRITY_HOLD") from exc
         conn.commit()
         return {"status":"PAGE_COMMITTED","written":True,
                 "coverage":"CALLER_ASSERTED_SEALED" if final else "PARTIAL"}
