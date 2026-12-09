@@ -232,30 +232,109 @@ def search(store, *, scope, setup_id, current, query, query_id,
     try:
         if TABLE not in names:
             return {"status":"NOT_AVAILABLE","results":[]}
-        ranked = []
-        eligible = {rid:source for rid,source in sources.items()
-                    if source["viewer_check"] == "current-authorized"
-                    and source["source_revision"] is not None}
-        for rid,raw,checksum,source_raw,source_checksum in authorized_rows(conn, eligible):
-            source = eligible[rid]
-            card = decode(raw,checksum)
-            observed = decode(source_raw,source_checksum)
-            if not same_source(observed,source):
-                continue
-            if any(card[k] != source[k] for k in ("record_id","source_revision","locator_token")):
-                continue
-            if reconcile.ORDER.get(card["coverage"],99) > reconcile.ORDER[source["extraction"]]:
-                continue
-            validate_card(card,source)
-            score = (3*len(wanted & terms(card["title"])) +
-                     2*len(wanted & terms(" ".join(card["keywords"]))) +
-                     len(wanted & terms(card["summary"] or "")))
-            if score:
-                ranked.append((score,rid,card))
-        ranked.sort(key=lambda row:(-row[0],row[1]))
+        ranked = rank_authorized(conn, sources, wanted)
         return {"status":"MATCHES_CALLER_ASSERTED" if ranked else "NO_CURRENTLY_DISCLOSABLE_RESULT",
                 "results":[row[2] for row in ranked[:limit]],
                 "search_coverage":"CURRENT_AUTHORIZED_BATCH_NOT_EXHAUSTIVE",
+                "ranking":"LEXICAL_TITLE_KEYWORD_SUMMARY"}
+    finally:
+        conn.close()
+
+
+def rank_authorized(conn, sources, wanted):
+    """Rank only fresh authorized candidates; private cache is not authority."""
+    eligible = {rid:source for rid,source in sources.items()
+                if source["viewer_check"] == "current-authorized"
+                and source["source_revision"] is not None}
+    ranked = []
+    for rid,raw,checksum,source_raw,source_checksum in authorized_rows(conn, eligible):
+        source = eligible[rid]
+        card = decode(raw,checksum)
+        observed = decode(source_raw,source_checksum)
+        if not same_source(observed,source):
+            continue
+        if any(card[k] != source[k] for k in ("record_id","source_revision","locator_token")):
+            continue
+        if reconcile.ORDER.get(card["coverage"],99) > reconcile.ORDER[source["extraction"]]:
+            continue
+        validate_card(card,source)
+        score = (3*len(wanted & terms(card["title"])) +
+                 2*len(wanted & terms(" ".join(card["keywords"]))) +
+                 len(wanted & terms(card["summary"] or "")))
+        if score:
+            ranked.append((score,rid,card))
+    ranked.sort(key=lambda row:(-row[0],row[1]))
+    return ranked
+
+
+def discover_and_search(store, *, scope, setup_id, query, query_id, authorize,
+                        current_authority, ack_private_store, trusted_host,
+                        limit=10, max_batches=20):
+    """Host-only adapter: no candidate IDs, stale content, or counts returned.
+
+    The trusted callback receives opaque stored IDs, not private cards. It must
+    obtain fresh per-item access, revision, locator and extraction evidence
+    from the approved provider, bound to this query. It may omit denied IDs.
+    It must not log, disclose, mutate or infer permission from these IDs.
+    This is a Python trust boundary, not an ACL enforcement mechanism.
+    """
+    for flag in (current_authority,ack_private_store,trusted_host):
+        state.refuse(type(flag) is bool)
+    if not current_authority or not trusted_host:
+        return {"status":"ACCESS_HOLD","results":[]}
+    state.refuse(ack_private_store,"PRIVATE_STORAGE_APPROVAL_REQUIRED")
+    state.refuse(callable(authorize),"HOST_AUTHORIZATION_REQUIRED")
+    reconcile.token(query_id)
+    state.refuse(type(query) is str and 0 < len(query) <= 512)
+    state.refuse(type(limit) is int and 1 <= limit <= 50)
+    state.refuse(type(max_batches) is int and 1 <= max_batches <= 200)
+    wanted = terms(query)
+    state.refuse(wanted and len(wanted) <= 64,"INVALID_QUERY")
+    conn,ledger,names = opened(store,scope,setup_id,write=False)
+    try:
+        if TABLE not in names:
+            return {"status":"NOT_AVAILABLE","results":[]}
+        best = []
+        after = ""
+        for _ in range(max_batches):
+            ids = [row[0] for row in conn.execute(
+                "SELECT record_id FROM curator_search WHERE record_id>? "
+                "ORDER BY record_id LIMIT ?",(after,reconcile.MAX_RECORDS))]
+            if not ids:
+                break
+            for rid in ids:
+                reconcile.token(rid)
+            # Never use cached text to rank or prefilter these candidates.
+            # The host must reauthorize before any payload is read.
+            try:
+                observation = authorize(tuple(ids),query_id)
+            except Exception:
+                return {"status":"HOST_AUTHORIZATION_HOLD","results":[]}
+            if (type(observation) is not dict or
+                    set(observation) != {"query_id","snapshot","current_observation_verified"} or
+                    observation["query_id"] != query_id or
+                    observation["current_observation_verified"] is not True):
+                return {"status":"HOST_AUTHORIZATION_HOLD","results":[]}
+            try:
+                current = observation["snapshot"]
+                observed_scope,_,sources = reconcile.validate(current)
+                if (observed_scope != scope or current["viewer_check"] != "current-authorized"
+                        or not set(sources) <= set(ids)):
+                    return {"status":"HOST_AUTHORIZATION_HOLD","results":[]}
+            except (reconcile.Invalid,TypeError,KeyError,ValueError):
+                return {"status":"HOST_AUTHORIZATION_HOLD","results":[]}
+            best = sorted(best + rank_authorized(conn,sources,wanted),
+                          key=lambda row:(-row[0],row[1]))[:limit]
+            after = ids[-1]
+            if len(ids) < reconcile.MAX_RECORDS:
+                complete = True
+                break
+        # No stored-candidate counts or raw IDs escape the trusted boundary.
+        # The budget flag concerns the search operation, not collection completeness.
+        # Avoid exposing whether an undisclosed batch remains.
+        return {"status":"MATCHES_CALLER_ASSERTED" if best else "NO_CURRENTLY_DISCLOSABLE_RESULT",
+                "results":[row[2] for row in best],
+                "search_coverage":"BOUNDED_CURRENT_AUTHORIZED_INDEX_NOT_SOURCE_EXHAUSTIVE",
                 "ranking":"LEXICAL_TITLE_KEYWORD_SUMMARY"}
     finally:
         conn.close()
