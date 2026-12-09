@@ -1,9 +1,11 @@
-import {rubric,assess,compare,render} from "./core.mjs";
-function tests(rubric,assess,compare,render){
- const fixture=(status="PASS",digit="1",at="2030-01-01T00:00:00.000Z")=>({revision:digit.repeat(40),at,scope:"synthetic scope",profile:"generic",rubric:"0.5.0",inventory:"COMPLETE",included:1,evidence:[{id:"E1",locator:"invented fixture",revision:digit.repeat(40),observed:at,confidence:"HIGH",origin:"synthetic source",kind:"PROVIDER",scope:"synthetic scope",claims:Object.fromEntries(Object.entries(rubric).flatMap(([d,rows])=>rows.map(([k])=>[d+"."+k,status])))}],controls:Object.entries(rubric).flatMap(([d,rows])=>rows.map(([k])=>({id:d+"."+k,status,reason:"Synthetic observation",evidence:status==="UNKNOWN"?[]:["E1"]}))),findings:[]});
+import {rubric,assess,compare,render,timeline} from "./core.mjs";
+function tests(rubric,assess,compare,render,timeline){
+ const fixture=(status="PASS",digit="1",at="2030-01-01T00:00:00.000Z")=>({revision:digit.repeat(40),at,scope:"synthetic scope",profile:"generic",rubric:"0.6.0",inventory:"COMPLETE",included:1,evidence:[{id:"E1",locator:"invented fixture",revision:digit.repeat(40),observed:at,confidence:"HIGH",origin:"synthetic source",kind:"PROVIDER",scope:"synthetic scope",claims:Object.fromEntries(Object.entries(rubric).flatMap(([d,rows])=>rows.map(([k])=>[d+"."+k,status])))}],controls:Object.entries(rubric).flatMap(([d,rows])=>rows.map(([k])=>({id:d+"."+k,status,reason:"Synthetic observation",evidence:status==="UNKNOWN"?[]:["E1"]}))),findings:[]});
  const eq=(a,b)=>{if(a!==b)throw Error(`expected ${b}, received ${a}`)};
  const reject=f=>{let caught=false;try{f()}catch(e){caught=true}if(!caught)throw Error("expected rejection")};
  const change=(s,id,status)=>{const c=s.controls.find(c=>c.id===id);c.status=status;s.evidence[0].claims[id]=status;c.evidence=status==="UNKNOWN"?[]:["E1"];return s};
+ const finding=(s,state="OPEN",criterion="synthetic criterion")=>{const f={id:"F1",primary:"ci.efficiency",secondary:[],severity:"HIGH",state,observation:"Synthetic finding",action:"Synthetic action",criterion,evidence:["E1"]};s.findings.push(f);s.evidence[0].findingClaims={F1:{criterion,result:state==="RESOLVED"?"SATISFIED":"OBSERVED"}};return s};
+ const snap=(n)=>fixture("PASS",String(n),`2030-0${n}-01T00:00:00.000Z`);
  const run=[
  ["all pass",()=>eq(assess(fixture(),rubric).overall.grade,"A")],
  ["all fail",()=>eq(assess(fixture("FAIL"),rubric).overall.grade,"F")],
@@ -37,6 +39,21 @@ function tests(rubric,assess,compare,render){
  ["freshness boundary",()=>{const s=fixture();s.evidence[0].observed="2029-12-31T00:00:00.000Z";eq(assess(s,rubric).overall.grade,"A");s.evidence[0].observed="2029-12-30T23:59:59.999Z";reject(()=>assess(s,rubric))}],
  ["two opposed evidence roots",()=>{const s=fixture();s.evidence.push({...s.evidence[0],id:"E2",claims:{"security.access":"FAIL"}});s.controls.find(c=>c.id==="security.access").evidence.push("E2");reject(()=>assess(s,rubric))}],
  ["equal domain historical change",()=>{const b=fixture(),a=fixture("PASS","2","2030-02-01T00:00:00.000Z");for(const c of a.controls.filter(c=>c.id.startsWith("documentation.")))change(a,c.id,"FAIL");if(Math.abs(compare(b,a,rubric).delta+100/12)>1e-9)throw Error("historical weighting")}],
+ ["shared unknown not full match",()=>{const b=change(snap(1),"ci.efficiency","UNKNOWN"),a=change(snap(2),"ci.efficiency","UNKNOWN");const t=compare(b,a,rubric);eq(t.state,"MATCHED_SUBSET");eq(t.sharedUnknown,1)}],
+ ["unreferenced contrary evidence",()=>{const s=snap(1);s.evidence.push({...s.evidence[0],id:"E2",claims:{"security.access":"FAIL"}});reject(()=>assess(s,rubric))}],
+ ["generic pass not finding resolution",()=>{const s=finding(snap(1),"RESOLVED");delete s.evidence[0].findingClaims;reject(()=>assess(s,rubric))}],
+ ["unrelated finding evidence",()=>{const s=finding(change(snap(1),"ci.efficiency","FAIL"));s.evidence.push({...s.evidence[0],id:"E2",claims:{"architecture.contract":"PASS"}});s.findings[0].evidence=["E2"];reject(()=>assess(s,rubric))}],
+ ["three snapshot resolution and reopening",()=>{const b=finding(change(snap(1),"ci.efficiency","FAIL")),m=finding(snap(2),"RESOLVED"),a=finding(change(snap(3),"ci.efficiency","FAIL"));const h=timeline([b,m,a],rubric);eq(h.segments.length,2);eq(h.events.map(e=>e.kind).join(","),"FIRST_OBSERVED,RESOLUTION_EVIDENCED,REOPENED");eq(h.endpoint.delta,0)}],
+ ["missing finding remains unresolved",()=>{const b=finding(change(snap(1),"ci.efficiency","FAIL")),a=snap(2);const h=timeline([b,a],rubric);eq(h.events.at(-1).kind,"NOT_REOBSERVED");eq(h.unresolvedPrior.length,1)}],
+ ["resolution after gap not continuous",()=>{const b=finding(change(snap(1),"ci.efficiency","FAIL")),a=finding(snap(3),"RESOLVED");eq(timeline([b,snap(2),a],rubric).events.at(-1).kind,"REAPPEARED_AFTER_GAP")}],
+ ["resolved first observation no remediation",()=>eq(timeline([finding(snap(1),"RESOLVED")],rubric).events[0].kind,"RESOLVED_AT_FIRST_OBSERVATION")],
+ ["changed criterion rejects",()=>{const b=finding(change(snap(1),"ci.efficiency","FAIL")),a=finding(snap(2),"RESOLVED","different");reject(()=>timeline([b,a],rubric))}],
+ ["changed primary rejects",()=>{const b=finding(change(snap(1),"ci.efficiency","FAIL")),a=finding(snap(2),"RESOLVED");a.findings[0].primary="architecture.contract";reject(()=>timeline([b,a],rubric))}],
+ ["reverse timeline rejects",()=>reject(()=>timeline([snap(2),snap(1)],rubric))],
+ ["history scope mismatch rejects",()=>{const a=snap(2);a.scope="different";a.evidence[0].scope="different";reject(()=>timeline([snap(1),a],rubric))}],
+ ["no summed changing denominators",()=>{const b=change(snap(1),"ci.efficiency","UNKNOWN"),m=change(snap(2),"ci.efficiency","FAIL"),a=snap(3);const h=timeline([b,m,a],rubric);eq(h.endpoint.delta,0);if(!(h.segments[1].delta>0))throw Error("missing pair change")}],
+ ["manifest retains historical evidence",()=>{const b=finding(change(snap(1),"ci.efficiency","FAIL")),a=finding(snap(2),"RESOLVED");const r=render(a,rubric,[b]);eq(r.manifest.historicalLedgers[0].evidence[0].id,"E1");if(!r.report.includes("RESOLUTION_EVIDENCED"))throw Error("missing milestone")}],
+ ["contrary finding verification rejected",()=>{const s=finding(snap(1),"RESOLVED");s.evidence.push({...s.evidence[0],id:"E2",findingClaims:{F1:{criterion:"synthetic criterion",result:"UNSATISFIED"}}});reject(()=>assess(s,rubric))}],
  ["invalid critical finding",()=>{const s=fixture();s.findings.push({id:"F1",primary:"ci.efficiency",secondary:[],severity:"CRITICAL",state:"OPEN",observation:"Synthetic",action:"Investigate",evidence:["E1"]});reject(()=>assess(s,rubric))}]
  ];
  return run.map(([name,fn])=>{try{fn();return {name,pass:true}}catch(e){return {name,pass:false,error:String(e)}}});
