@@ -3,18 +3,20 @@ const profiles={"generic":"No repository-type assumptions","library":"Public API
 function inventory(snapshot,evidence,usableEvidence){
  const check=(ok,msg)=>{if(!ok)throw Error(msg)}, rows=snapshot.inventoryRows, nonempty=x=>typeof x==="string"&&x.trim().length>0, count=n=>Number.isSafeInteger(n)&&n>=0;
  check(Array.isArray(rows)&&rows.length===families.length,"Inventory family ledger required");
- for(const e of evidence.values())if(e.inventoryClaims!==undefined)check(e.inventoryClaims&&typeof e.inventoryClaims==="object"&&!Array.isArray(e.inventoryClaims)&&Object.entries(e.inventoryClaims).every(([id,v])=>families.includes(id)&&v&&count(v.enumerated)&&(v.total===null||count(v.total)&&v.total>=v.enumerated)),"Invalid inventory evidence claim");
+ for(const e of evidence.values())if(e.inventoryClaims!==undefined)check(e.inventoryClaims&&typeof e.inventoryClaims==="object"&&!Array.isArray(e.inventoryClaims)&&Object.entries(e.inventoryClaims).every(([id,v])=>families.includes(id)&&v&&["INCLUDED","EXCLUDED"].includes(v.state)&&count(v.enumerated)&&count(v.reviewed)&&v.reviewed<=v.enumerated&&(v.total===null||count(v.total)&&v.total>=v.enumerated)&&(v.state!=="EXCLUDED"||v.total===null&&v.enumerated===0&&v.reviewed===0)),"Invalid inventory evidence claim");
  const seen=new Set();let enumerated=0,reviewed=0,full=true,applicable=0,unknown=0;
  for(const row of rows){
   check(row&&families.includes(row.family)&&!seen.has(row.family)&&["INCLUDED","EXCLUDED","UNKNOWN"].includes(row.state)&&nonempty(row.reason)&&count(row.enumerated)&&count(row.reviewed)&&row.reviewed<=row.enumerated&&(row.total===null||count(row.total)&&row.total>=row.enumerated)&&Array.isArray(row.evidence)&&new Set(row.evidence).size===row.evidence.length&&row.evidence.every(id=>evidence.has(id)),"Invalid inventory family");
   seen.add(row.family);
+  const matching=e=>usableEvidence(e)&&Object.hasOwn(e.inventoryClaims??{},row.family);
+  const agrees=e=>{const v=e.inventoryClaims[row.family];return v.state===row.state&&v.total===row.total&&v.enumerated===row.enumerated&&v.reviewed===row.reviewed;};
   if(row.state==="EXCLUDED"||row.state==="UNKNOWN"){
    check(row.total===null&&row.enumerated===0&&row.reviewed===0,"Excluded/unknown inventory cannot assert counts");
    if(row.state==="UNKNOWN"){unknown++;applicable++;full=false}
+   else {check(row.evidence.map(id=>evidence.get(id)).filter(matching).some(agrees),"Exclusion lacks bound evidence");check([...evidence.values()].filter(matching).every(agrees),"Contrary exclusion claims");}
    continue;
   }
   applicable++;
-  const matching=e=>usableEvidence(e)&&Object.hasOwn(e.inventoryClaims??{},row.family), agrees=e=>e.inventoryClaims[row.family].total===row.total&&e.inventoryClaims[row.family].enumerated===row.enumerated;
   check(row.evidence.map(id=>evidence.get(id)).filter(matching).some(agrees),"Inventory counts lack bound evidence");
   check([...evidence.values()].filter(matching).every(agrees),"Contrary inventory claims");
   if(row.total===null||row.total!==row.enumerated)full=false;
@@ -23,7 +25,7 @@ function inventory(snapshot,evidence,usableEvidence){
  check(count(enumerated)&&count(reviewed)&&snapshot.included===enumerated,"Inventory included count mismatch");
  const state=applicable>0&&full&&enumerated>0?"COMPLETE":enumerated>0?"PARTIAL":"UNKNOWN";
  check(snapshot.inventory===state,"Inventory status contradicts family ledger");
- return {state,enumerated,reviewed,reviewFraction:enumerated?reviewed/enumerated:null,applicableFamilies:applicable,unknownFamilies:unknown,excludedFamilies:rows.filter(r=>r.state==="EXCLUDED").length,rows,nonClaim:"Enumeration and declared substantive inspection differ from scored control coverage; counts and exclusion authority require analyst authentication."};
+ return {state,enumerated,reviewed,reviewFraction:enumerated?reviewed/enumerated:null,applicableFamilies:applicable,unknownFamilies:unknown,excludedFamilies:rows.filter(r=>r.state==="EXCLUDED").length,rows,nonClaim:"Enumeration and declared substantive inspection differ from scored control coverage; counts, review claims and exclusion authority require analyst authentication."};
 }
 export function gradeSensitivity(domains){
  const applicable=Object.entries(domains).filter(([,d])=>d.total>0);
@@ -438,7 +440,7 @@ export function assess(snapshot, rubric) {
  const revision=x=>typeof x==="string"&&/^(?:[0-9a-f]{40}|[0-9a-f]{64})$/.test(x);
  const date=x=>typeof x==="string"&&/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString()===x;
  check(snapshot&&revision(snapshot.revision)&&date(snapshot.at)&&nonempty(snapshot.scope)&&nonempty(snapshot.profile),"Invalid snapshot identity");
- check(snapshot.rubric==="0.8.0","Invalid rubric identity");
+ check(snapshot.rubric==="0.8.1","Invalid rubric identity");
  check(Object.hasOwn(profiles,snapshot.profile),"Unsupported repository profile");
  check(["COMPLETE","PARTIAL","UNKNOWN"].includes(snapshot.inventory)&&Number.isSafeInteger(snapshot.included)&&snapshot.included>=0,"Invalid inventory");
  check(snapshot.inventory!=="COMPLETE"||snapshot.included>0,"Complete inventory without included items");
