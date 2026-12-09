@@ -390,71 +390,96 @@ export function assess(snapshot, rubric) {
  const revision=x=>typeof x==="string"&&/^(?:[0-9a-f]{40}|[0-9a-f]{64})$/.test(x);
  const date=x=>typeof x==="string"&&/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString()===x;
  check(snapshot&&revision(snapshot.revision)&&date(snapshot.at)&&nonempty(snapshot.scope)&&nonempty(snapshot.profile),"Invalid snapshot identity");
- check(snapshot.rubric==="0.4.0","Invalid rubric identity");
+ check(snapshot.rubric==="0.5.0","Invalid rubric identity");
  check(["COMPLETE","PARTIAL","UNKNOWN"].includes(snapshot.inventory)&&Number.isSafeInteger(snapshot.included)&&snapshot.included>=0,"Invalid inventory");
  check(snapshot.inventory!=="COMPLETE"||snapshot.included>0,"Complete inventory without included items");
  check(Array.isArray(snapshot.evidence)&&Array.isArray(snapshot.controls)&&Array.isArray(snapshot.findings),"Missing ledger");
  const evidence=new Map();
  for(const e of snapshot.evidence){check(e&&nonempty(e.id)&&!evidence.has(e.id)&&nonempty(e.locator)&&revision(e.revision)&&e.revision===snapshot.revision&&date(e.observed)&&e.observed<=snapshot.at&&["HIGH","MEDIUM","LOW"].includes(e.confidence),"Invalid or duplicate evidence");evidence.set(e.id,e)}
  const catalog=new Map(Object.entries(rubric).flatMap(([d,rows])=>rows.map(([id,w,critical,label])=>[d+"."+id,{d,w,critical,label}])));
+ for(const e of evidence.values()){
+  check(nonempty(e.origin)&&e.scope===snapshot.scope&&["SOURCE","PROVIDER","TEST","REPORTED"].includes(e.kind)&&e.claims&&typeof e.claims==="object"&&!Array.isArray(e.claims)&&Object.keys(e.claims).length>0&&Object.entries(e.claims).every(([id,status])=>catalog.has(id)&&["PASS","PARTIAL","FAIL","NA","UNKNOWN"].includes(status)),"Invalid evidence provenance or control binding");
+  if(e.kind==="TEST")check(nonempty(e.environment),"Test environment missing");
+ }
  const controls=new Map();
  for(const c of snapshot.controls){check(c&&catalog.has(c.id)&&!controls.has(c.id)&&["PASS","PARTIAL","FAIL","UNKNOWN","NA"].includes(c.status)&&nonempty(c.reason)&&Array.isArray(c.evidence)&&new Set(c.evidence).size===c.evidence.length&&c.evidence.every(id=>evidence.has(id)),"Invalid control");
- if(c.status!=="UNKNOWN")check(c.evidence.some(id=>evidence.get(id).confidence!=="LOW"),"Unsupported control assertion");
+ const usable=c.evidence.map(id=>evidence.get(id)).filter(e=>e.kind!=="REPORTED"&&e.confidence!=="LOW"&&(e.kind!=="PROVIDER"||Date.parse(snapshot.at)-Date.parse(e.observed)<=86400000)&&Object.hasOwn(e.claims,c.id));
+ if(c.status!=="UNKNOWN"){
+  check(usable.some(e=>e.claims[c.id]===c.status),"Unsupported control assertion");
+  check(usable.every(e=>e.claims[c.id]===c.status||e.claims[c.id]==="UNKNOWN"),"Unresolved contrary evidence");
+  if(c.status==="PASS"&&["governance.enforcement","security.access"].includes(c.id))check(usable.some(e=>e.kind==="PROVIDER"&&e.claims[c.id]==="PASS"),"Live provider evidence required");
+ }
  controls.set(c.id,c)}
  check(controls.size===catalog.size,"Incomplete control inventory");
  const findings=new Set();
  for(const f of snapshot.findings){check(f&&nonempty(f.id)&&!findings.has(f.id)&&catalog.has(f.primary)&&Array.isArray(f.secondary)&&new Set(f.secondary).size===f.secondary.length&&f.secondary.every(d=>Object.hasOwn(rubric,d)&&d!==catalog.get(f.primary).d)&&["CRITICAL","HIGH","MEDIUM","LOW"].includes(f.severity)&&["OPEN","RESOLVED","CONDITIONAL"].includes(f.state)&&nonempty(f.observation)&&nonempty(f.action)&&Array.isArray(f.evidence)&&new Set(f.evidence).size===f.evidence.length&&f.evidence.length>0&&f.evidence.every(id=>evidence.has(id)),"Invalid finding");
+ if(f.state==="OPEN")check(["FAIL","PARTIAL"].includes(controls.get(f.primary).status),"Open defect contradicts primary control");
  if(f.state==="RESOLVED")check(controls.get(f.primary).status==="PASS","Resolution contradicts primary control");
  if(f.state==="OPEN"&&f.severity==="CRITICAL")check(["FAIL","PARTIAL"].includes(controls.get(f.primary).status)&&catalog.get(f.primary).critical,"Critical finding lacks critical failing control");
  findings.add(f.id)}
  const grade=(points,total)=>[90,80,70,60].findIndex(t=>100*points>=2*total*t);
  const rank=(p,t)=>{const i=grade(p,t);return i===-1?4:i};
  const summary=ids=>{
-  let total=0,known=0,points=0,cap=0,potential=0;
+  let total=0,known=0,points=0,cap=0,potential=0; const confidence={HIGH:0,MEDIUM:0};
   for(const id of ids){const {w,critical}=catalog.get(id),{status}=controls.get(id);
    if(status==="NA")continue;
    total+=w;
    if(status==="UNKNOWN"){if(critical)potential=2;continue}
    known+=w;points+=w*({PASS:2,PARTIAL:1,FAIL:0}[status]);
+   const refs=controls.get(id).evidence.map(eid=>evidence.get(eid)).filter(e=>e.kind!=="REPORTED"&&e.confidence!=="LOW"&&Object.hasOwn(e.claims,id)&&e.claims[id]===status&&(e.kind!=="PROVIDER"||Date.parse(snapshot.at)-Date.parse(e.observed)<=86400000));
+   confidence[refs.some(e=>e.confidence==="HIGH")?"HIGH":"MEDIUM"]+=w;
    if(critical&&status!=="PASS")cap=2;
   }
   if(!total)return {grade:null,state:"NOT_APPLICABLE",total,known,coverage:null,lower:null,upper:null};
   const lowerRank=Math.max(rank(points,total),cap,potential),upperRank=Math.max(rank(points+2*(total-known),total),cap);
   const lower=100*points/(2*total),upper=100*(points+2*(total-known))/(2*total),coverage=known/total;
   const state=known===0?"UNGRADED":lowerRank===upperRank?"DETERMINATE":5*known>=3*total?"PROVISIONAL":"UNGRADED";
-  return {grade:state==="UNGRADED"?null:"ABCDF"[lowerRank],state,total,known,coverage,lower,upper,gradeRange:["ABCDF"[lowerRank],"ABCDF"[upperRank]],ceiling:"ABCDF"[cap],assessedOnly:known?100*points/(2*known):null};
+  return {grade:state==="UNGRADED"?null:"ABCDF"[lowerRank],state,total,known,points,confidence,potentialCeiling:"ABCDF"[potential],coverage,lower,upper,gradeRange:["ABCDF"[lowerRank],"ABCDF"[upperRank]],ceiling:"ABCDF"[cap],assessedOnly:known?100*points/(2*known):null};
  };
  const domains=Object.fromEntries(Object.keys(rubric).map(d=>[d,summary([...catalog.keys()].filter(id=>catalog.get(id).d===d))]));
- return {revision:snapshot.revision,at:snapshot.at,scope:snapshot.scope,profile:snapshot.profile,rubric:snapshot.rubric,inventory:snapshot.inventory,overall:summary([...catalog.keys()]),domains,findings:snapshot.findings};
+ const applicable=Object.values(domains).filter(d=>d.total>0);
+ let overall=summary([...catalog.keys()]);
+ if(applicable.length){
+  const scale=applicable.reduce((n,d)=>n*BigInt(d.total),1n);
+  const sum=(field)=>applicable.reduce((n,d)=>n+BigInt(d[field])*(scale/BigInt(d.total)),0n);
+  const p=sum("points"),k=sum("known"),t=scale*BigInt(applicable.length);
+  const exactRank=(v)=>{const i=[90n,80n,70n,60n].findIndex(x=>100n*v>=2n*t*x);return i<0?4:i};
+  const cap=Math.max(...applicable.map(d=>"ABCDF".indexOf(d.ceiling))),potential=Math.max(...applicable.map(d=>"ABCDF".indexOf(d.potentialCeiling)));
+  const lo=Math.max(exactRank(p),cap,potential),hi=Math.max(exactRank(p+2n*(t-k)),cap);
+  const state=k===0n?"UNGRADED":lo===hi?"DETERMINATE":5n*k>=3n*t?"PROVISIONAL":"UNGRADED";
+  overall={...overall,aggregation:"EQUAL_APPLICABLE_DOMAINS",applicableDomains:applicable.length,state,grade:state==="UNGRADED"?null:"ABCDF"[lo],gradeRange:["ABCDF"[lo],"ABCDF"[hi]],coverage:Number(k)/Number(t),lower:50*Number(p)/Number(t),upper:50*Number(p+2n*(t-k))/Number(t),assessedOnly:k?50*Number(p)/Number(k):null};
+ }
+ return {revision:snapshot.revision,at:snapshot.at,scope:snapshot.scope,profile:snapshot.profile,rubric:snapshot.rubric,inventory:snapshot.inventory,overall,domains,findings:snapshot.findings};
 }
 export function compare(before,after,rubric){
  assess(before,rubric);assess(after,rubric);
  if(before.scope!==after.scope||before.profile!==after.profile||before.rubric!==after.rubric||before.at>=after.at||before.revision===after.revision)return {state:"INCOMPARABLE",delta:null,domains:{}};
  const value={PASS:2,PARTIAL:1,FAIL:0}, b=new Map(before.controls.map(c=>[c.id,c])),a=new Map(after.controls.map(c=>[c.id,c]));
- let matched=0,change=0,acquired=0,lost=0,applicabilityChanged=0;
+ let matched=0,normalizedMatched=0,normalizedChange=0,acquired=0,lost=0,applicabilityChanged=0;
  const domains={};
  for(const [d,rows] of Object.entries(rubric)){
-  let wsum=0,delta=0;const transitions=[];
+  let wsum=0,delta=0,unionWeight=0;const transitions=[];
   for(const [k,w] of rows){const id=d+"."+k,x=b.get(id).status,y=a.get(id).status;
+   if(x!=="NA"||y!=="NA")unionWeight+=w;
    if((x==="NA")!==(y==="NA")){applicabilityChanged++;continue}
    if(x==="UNKNOWN"&&Object.hasOwn(value,y)){acquired++;continue}
    if(y==="UNKNOWN"&&Object.hasOwn(value,x)){lost++;continue}
    if(!Object.hasOwn(value,x)||!Object.hasOwn(value,y))continue;
    wsum+=w;delta+=w*(value[y]-value[x]);if(x!==y)transitions.push({id,from:x,to:y});
   }
-  matched+=wsum;change+=delta;domains[d]={matchedWeight:wsum,delta:wsum?50*delta/wsum:null,transitions};
+  matched+=wsum;if(unionWeight){normalizedMatched+=wsum/unionWeight;normalizedChange+=delta/unionWeight;}domains[d]={matchedWeight:wsum,unionWeight,delta:wsum?50*delta/wsum:null,transitions};
  }
- return {state:matched?(applicabilityChanged||acquired||lost?"MATCHED_SUBSET":"MATCHED"):"NO_MATCHED_EVIDENCE",matchedWeight:matched,delta:matched?50*change/matched:null,acquired,lost,applicabilityChanged,domains};
+ return {state:matched?(applicabilityChanged||acquired||lost?"MATCHED_SUBSET":"MATCHED"):"NO_MATCHED_EVIDENCE",matchedWeight:matched,matchedDomainEquivalents:normalizedMatched,delta:normalizedMatched?50*normalizedChange/normalizedMatched:null,acquired,lost,applicabilityChanged,domains};
 }
 export function render(snapshot,rubric,previous=null){
  const result=assess(snapshot,rubric),trend=previous?compare(previous,snapshot,rubric):null;
  const fmt=x=>x===null?"not established":x.toFixed(1);
  const line=(d,s)=>`${d}: ${s.grade??"ungraded"} (${s.state}); range ${fmt(s.lower)}–${fmt(s.upper)}; assessed weight ${s.known}/${s.total}; coverage ${fmt(s.coverage===null?null:s.coverage*100)}%`;
  const clean=x=>String(x).replace(/[\u0000-\u001f\u007f-\u009f\u202a-\u202e\u2066-\u2069]/g," ");
- const lines=["REPOSITORY HEALTH ASSESSMENT",`Revision: ${result.revision} | ${result.at}`,`Scope: ${clean(result.scope)} | Profile: ${clean(result.profile)} | Inventory: ${result.inventory}`,line("Overall",result.overall),"Grade bounds reflect evidence uncertainty, not probability. Supplied evidence is not authenticated by this calculator.","Chapter grading matrix",...Object.entries(result.domains).map(([d,s])=>line(d,s)),`Open findings: ${result.findings.filter(f=>f.state==="OPEN").length}`,"Major risks:"];
+ const lines=["REPOSITORY HEALTH ASSESSMENT",`Revision: ${result.revision} | ${result.at}`,`Scope: ${clean(result.scope)} | Profile: ${clean(result.profile)} | Inventory: ${result.inventory}`,line("Overall",result.overall),"Grade bounds reflect evidence uncertainty, not probability. Overall weights normalize equally across applicable domains; raw assessed weights are shown separately. Supplied evidence is not authenticated by this calculator.","Chapter grading matrix",...Object.entries(result.domains).map(([d,s])=>line(d,s)),`Open findings: ${result.findings.filter(f=>f.state==="OPEN").length}`,"Major risks:"];
  for(const f of result.findings.filter(f=>f.state==="OPEN"&&["CRITICAL","HIGH"].includes(f.severity)))lines.push(`${clean(f.id)} | ${f.severity} | ${clean(f.observation)} | ${clean(f.action)}`);
  lines.push("Timeline",trend?`${trend.state}: matched change ${fmt(trend.delta)} points; newly assessed ${trend.acquired??0}; lost ${trend.lost??0}; applicability changes ${trend.applicabilityChanged??0}`:"No comparison supplied");
  for(const [d,s] of Object.entries(result.domains)){lines.push("",line(d,s));for(const c of snapshot.controls.filter(c=>c.id.startsWith(d+".")))lines.push(`${c.id}: ${c.status} | ${clean(c.reason)} | evidence ${c.evidence.map(clean).join(", ")||"none"}`);for(const f of result.findings.filter(f=>f.primary.startsWith(d+".")||f.secondary.includes(d)))lines.push(`${clean(f.id)} | ${f.state} | ${f.severity} | ${clean(f.observation)} | ${clean(f.action)}`);for(const t of trend?.domains[d]?.transitions??[])lines.push(`Matched transition: ${t.id} ${t.from} -> ${t.to}`)}
- lines.push("Evidence appendix",...snapshot.evidence.map(e=>`${clean(e.id)} | ${clean(e.locator)} | ${e.revision} | ${e.observed} | ${e.confidence}`));
+ lines.push("Evidence appendix",...snapshot.evidence.map(e=>`${clean(e.id)} | ${clean(e.locator)} | ${e.revision} | ${e.observed} | ${e.confidence} | ${e.kind} | ${clean(e.origin)}`));
  return {report:lines.join("\n")+"\n",manifest:{...result,trend,evidence:snapshot.evidence,controls:snapshot.controls}};
 }
