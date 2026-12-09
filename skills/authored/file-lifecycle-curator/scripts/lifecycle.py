@@ -34,6 +34,14 @@ def validate(ledger):
             check(row["receipt"] is None)
         else:
             reconcile.token(row["receipt"])
+    gates = ledger["gates"]
+    check(ledger["sealed"] == (gates["inventory"] is not None))
+    if gates["recovery"] is not None:
+        check(gates["installation"] is not None)
+    for i in range(3, len(GATES)):
+        if gates[GATES[i]] is not None:
+            check(all(gates[k] is not None for k in GATES[:i]))
+            check(all(row["status"] == "accepted" for row in units.values()))
     return ledger
 
 def phase(ledger):
@@ -41,12 +49,14 @@ def phase(ledger):
     gates = ledger["gates"]
     if not all(gates[k] for k in GATES[:2]):
         return "BOOTSTRAP"
-    if not ledger["sealed"] or not all(gates[k] for k in GATES[2:4]) or any(
+    if not ledger["sealed"] or any(
         row["status"] == "pending" for row in ledger["units"].values()
     ):
         return "INITIALIZING"
     if any(row["status"] == "held" for row in ledger["units"].values()):
         return "HOLD"
+    if gates["index"] is None:
+        return "INITIALIZING"
     if not all(gates[k] for k in GATES[4:]):
         return "BASELINE_VERIFICATION"
     return "MAINTAINING"
@@ -63,6 +73,8 @@ def advance(ledger, *, scope, setup_id, expected_generation, current_authority,
           "GENERATION_CONFLICT")
     out = copy.deepcopy(ledger)
     units, gates = out["units"], out["gates"]
+    if event in ("add", "accept", "hold", "retry", "seal"):
+        check(all(gates[k] for k in GATES[:2]), "BOOTSTRAP_REQUIRED")
     if event == "add":
         reconcile.token(key)
         check(not out["sealed"] and key not in units and receipt is None)
