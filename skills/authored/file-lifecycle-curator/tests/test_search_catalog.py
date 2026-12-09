@@ -95,6 +95,21 @@ class SearchCatalogTests(unittest.TestCase):
         self.assertEqual(self.query()["results"],[])
         self.assertEqual(self.f.life()["ledger"]["units"]["inventory-page-000000"]["status"],"pending")
 
+    def test_authorized_rows_one_statement_and_empty_no_read(self):
+        self.write()
+        with sqlite3.connect(self.path) as conn:
+            statements = []
+            conn.set_trace_callback(statements.append)
+            self.assertEqual(search.authorized_rows(conn, []), [])
+            self.assertEqual(statements, [])
+            rows = search.authorized_rows(conn, ["record-0", "record-1"])
+            self.assertEqual(len(rows), 2)
+            self.assertEqual(len(statements), 1)
+            statements.clear()
+            rows = search.authorized_rows(conn, ["record-0"])
+            self.assertEqual([row[0] for row in rows], ["record-0"])
+            self.assertEqual(len(statements), 1)
+
     def test_corrupted_card_fails_closed(self):
         self.write()
         with sqlite3.connect(self.path) as conn:
