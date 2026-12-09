@@ -77,11 +77,14 @@ def process(store, *, scope, setup_id, current_authority, ack_private_store=Fals
             "SELECT name FROM sqlite_master WHERE type='table'")}
         # Never attach lifecycle data to an unrelated or half-created database.
         from inventory_pages import TABLES as INVENTORY_TABLES
-        state.refuse(names <= {"curator_state","accepted_runs","curator_lifecycle"} | INVENTORY_TABLES,
+        from search_catalog import TABLE as SEARCH_TABLE
+        state.refuse(names <= {"curator_state","accepted_runs","curator_lifecycle",SEARCH_TABLE} | INVENTORY_TABLES,
                      "LIFECYCLE_SCHEMA_HOLD")
         present = names & INVENTORY_TABLES
         state.refuse(not present or present == INVENTORY_TABLES, "INVENTORY_SCHEMA_HOLD")
         state.refuse(not present or "curator_lifecycle" in names, "INVENTORY_SCHEMA_HOLD")
+        state.refuse(SEARCH_TABLE not in names or present == INVENTORY_TABLES,
+                     "INDEX_SCHEMA_HOLD")
         source_tables = {"curator_state","accepted_runs"}
         state.refuse(not names.intersection(source_tables) or source_tables <= names,
                      "LIFECYCLE_SCHEMA_HOLD")
@@ -115,6 +118,12 @@ def process(store, *, scope, setup_id, current_authority, ack_private_store=Fals
                 state.refuse(not key.startswith("inventory-page-"), "RESERVED_WORK_UNIT")
             if present and event == "seal":
                 raise state.Refused("INVENTORY_SEAL_REQUIRED")
+            if SEARCH_TABLE in names:
+                if event == "accept" and isinstance(key, str) and key.startswith("inventory-page-"):
+                    raise state.Refused("INDEX_PAGE_COMMIT_REQUIRED")
+                if event == "gate" and key == "index":
+                    from search_catalog import verify_coverage
+                    verify_coverage(conn)
             result = lifecycle.advance(ledger,scope=scope,setup_id=setup_id,
                       expected_generation=expected_generation,current_authority=True,
                       event=event,key=key,receipt=receipt)
