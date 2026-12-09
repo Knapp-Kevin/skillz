@@ -17,3 +17,7 @@ F1: preserve non-exhaustive batch status and host-visible coverage contract; no 
 ## Gates
 
 G0–G3 receipts retained. G4 accepted. G5 final version is the identical independently reviewed v1.2.0 source package; fresh exact-source checker and regressions independently executed, prior same-head hosted handoff independently read back by author. No additional version or package change. G6 staged metadata only; canonical CSV, capability reconciliation, integrated checks and independent delta adjudication pending. Owner GO for merge and automatic publication required. G7 public bytes and G8 closure pending. No actual release or installation claimed.
+
+## Superseding owner direction
+
+A package-level README was explicitly required after this acceptance. This receipt is historical for the 45-file tree; the README-only successor is not independently admitted until its delta is adjudicated. See [README delta receipt](2026-12-09-file-lifecycle-curator-v120-readme-delta.md).
