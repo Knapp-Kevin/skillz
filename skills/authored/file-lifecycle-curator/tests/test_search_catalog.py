@@ -9,12 +9,12 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
 import search_catalog as search
 import lifecycle_store as life
 import state
-from test_inventory_pages import InventoryPagesTests
+import test_inventory_pages
 
 
 class SearchCatalogTests(unittest.TestCase):
     def setUp(self):
-        fixture = InventoryPagesTests()
+        fixture = test_inventory_pages.InventoryPagesTests()
         fixture.setUp()
         self.addCleanup(fixture.doCleanups)
         self.f = fixture
@@ -72,6 +72,13 @@ class SearchCatalogTests(unittest.TestCase):
             self.assertEqual(self.query(current=current)["results"],[])
         self.assertEqual(self.query(candidate_query_id="other-query")["results"],[])
         self.assertEqual(self.query(current_authority=False)["results"],[])
+
+    def test_same_revision_conflicting_full_digest_suppressed(self):
+        self.fresh["records"][0].update(digest="a"*64,digest_basis="observed-full-bytes")
+        self.write()
+        current=copy.deepcopy(self.fresh)
+        current["records"][0]["digest"]="b"*64
+        self.assertEqual(self.query(current=current)["results"],[])
 
     def test_partial_page_and_direct_accept_refused(self):
         with self.assertRaises(state.Refused):
