@@ -177,7 +177,7 @@ def retrieve(current, *, query_id, observed_snapshot_id, index_scope,
         seen.add(rid)
         coverage = candidate["coverage"]
         reconcile.check(type(coverage) is str and coverage in reconcile.EXTRACTIONS)
-        if coverage == "none":
+        if coverage == "none" or reconcile.ORDER[coverage] > reconcile.ORDER[row["extraction"]]:
             continue
         summary, citation = candidate["summary"], candidate["citation_locator"]
         if coverage == "metadata":

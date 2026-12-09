@@ -217,6 +217,18 @@ class RecurringAccessTests(unittest.TestCase):
         self.assertEqual(self.run_preview(**args,derived_write_requested=False)["status"],
                          "PREFLIGHT_CALLER_ASSERTED_NOT_EXECUTED")
 
+    def test_current_extraction_regression_suppresses_cached_summary(self):
+        candidates=self.candidates()
+        affected=candidates[0]["record_id"]
+        row=next(r for r in self.current["records"] if r["record_id"]==affected)
+        row["extraction"]="metadata"
+        out=self.query(candidates=candidates)
+        self.assertEqual(len(out["results"]),1)
+        self.assertNotIn(affected,json.dumps(out))
+        self.assertNotIn("omitted",out)
+        row["extraction"]="none"
+        self.assertEqual(len(self.query(candidates=candidates)["results"]),1)
+
     def test_metadata_cannot_claim_summary(self):
         candidates=self.candidates();candidates[0]["coverage"]="metadata"
         with self.assertRaises(reconcile.Invalid): self.query(candidates=candidates)

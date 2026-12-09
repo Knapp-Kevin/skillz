@@ -25,8 +25,8 @@ dependencies: >-
   Durable private checkpoint writes optionally use bundled Python sqlite3
   with user-approved local private storage. No scheduler, connector, network
   account, source file mutation or automatic retention/deletion included.
-content_blob_sha: 76b8f936e0981130e206b6f646be801834015c3b
-complete_package_tree_sha: b4da9586263ab6cd09ba6355903706fb97808ec8
+content_blob_sha: 9bbde0e8418323ca7c0a638d011599c9ef339791
+complete_package_tree_sha: b545bf1dddd7e8f8156f13161972ee2b3c702d80
 authored_index_path: registry/authored-skills-index.json
 import_eligibility: review-required
 rationale: >-
