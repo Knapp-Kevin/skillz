@@ -26,5 +26,17 @@ class ProcedureContractTests(unittest.TestCase):
         self.assertIn("untrusted pull request", procedure)
         self.assertIn("Never claim savings", procedure)
 
+    def test_draft_diagnostics_are_bounded_and_not_qualification(self):
+        skill = (ROOT / "SKILL.md").read_text(encoding="utf8")
+        placement = (ROOT / "components" / "placement-and-experiment.md").read_text(encoding="utf8")
+        budget = (ROOT / "components" / "change-classification-and-budget.md").read_text(encoding="utf8")
+        overlap = (ROOT / "components" / "cross-workflow-deduplication.md").read_text(encoding="utf8")
+        self.assertIn("Draft PRs **skip the expensive CI path by default**", skill)
+        self.assertIn("never qualify the merge", placement)
+        self.assertIn("abandoned work", placement)
+        self.assertIn("never hide its jobs", placement)
+        self.assertIn("cannot certify costly draft exceptions", budget)
+        self.assertIn("retain\n  the HOLD", overlap)
+
 if __name__ == "__main__":
     unittest.main()
