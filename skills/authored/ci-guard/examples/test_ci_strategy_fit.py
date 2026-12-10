@@ -131,5 +131,66 @@ class StrategyFit(unittest.TestCase):
             self.assertEqual(json.loads(result.stdout)["decision"], "HOLD")
 
 
+    def assert_cli_invalid(self, path):
+        script = ROOT.parent / "scripts" / "ci_strategy_fit.py"
+        result = subprocess.run([sys.executable, str(script), "--input", str(path)],
+                                capture_output=True, text=True, timeout=3)
+        self.assertEqual(result.returncode, 2, result.stderr)
+        self.assertEqual(json.loads(result.stdout)["decision"], "HOLD")
+        self.assertEqual(result.stderr, "")
+
+    def test_cli_rejects_numeric_overflow(self):
+        for case in ("integer", "horizon", "ratio"):
+            with self.subTest(case=case), tempfile.TemporaryDirectory() as temp:
+                data = copy.deepcopy(FIXTURE)
+                if case == "integer":
+                    data["baseline"]["job_minutes"] = 10 ** 400
+                elif case == "horizon":
+                    data["baseline"]["job_minutes"] = 1e308
+                    data["objective"]["comparison_horizon_runs"] = 1e308
+                else:
+                    data["alternatives"][2]["maintenance_hours"] = 1e-308
+                p = Path(temp) / "fixture.json"
+                p.write_text(json.dumps(data), encoding="utf-8")
+                self.assert_cli_invalid(p)
+
+    def test_cli_rejects_excessive_json_nesting(self):
+        with tempfile.TemporaryDirectory() as temp:
+            p = Path(temp) / "fixture.json"
+            p.write_text("[" * 50000 + "0" + "]" * 50000, encoding="utf-8")
+            self.assert_cli_invalid(p)
+
+    def test_cli_rejects_nonregular_input(self):
+        import os
+        with tempfile.TemporaryDirectory() as temp:
+            self.assert_cli_invalid(Path(temp))
+            if hasattr(os, "mkfifo"):
+                p = Path(temp) / "fixture.fifo"
+                os.mkfifo(p)
+                self.assert_cli_invalid(p)
+
+    def test_cli_rejects_oversized_file(self):
+        with tempfile.TemporaryDirectory() as temp:
+            p = Path(temp) / "fixture.json"
+            p.write_bytes(b" " * (ci.MAX_BYTES + 1))
+            self.assert_cli_invalid(p)
+
+    def test_coarse_requires_proven_impact_and_consumer_coverage(self):
+        coarse = self.data["alternatives"][2]
+        coarse["kind"] = "coarse"
+        for field, blocker in (("source_impact_complete", "SOURCE_IMPACT_INCOMPLETE"),
+                               ("transitive_dependencies_complete", "TRANSITIVE_DEPENDENCIES_INCOMPLETE")):
+            for status in (False, None):
+                with self.subTest(field=field, status=status):
+                    coarse[field] = status
+                    report = ci.evaluate(self.data)
+                    self.assertIn(blocker, self.find(report, coarse["id"])["blockers"])
+                    self.assertNotIn(coarse["id"], report["ranking_for_experiment"])
+            coarse[field] = True
+        report = ci.evaluate(self.data)
+        self.assertIn(coarse["id"], report["ranking_for_experiment"])
+        self.assertEqual(report["qualification"], "NOT_QUALIFIED")
+
+
 if __name__ == "__main__":
     unittest.main()
