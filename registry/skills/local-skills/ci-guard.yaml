@@ -1,4 +1,4 @@
-current_change_note: "v1.7.1 author-frozen corrective candidate; independent review and exact-head qualification pending."
+current_change_note: "v1.7.1 corrective candidate; consumer-routing clarification, independent review and exact-head qualification pending."
 schema_version: 1
 skill_name: ci-guard
 display_name: "CI Guard"
@@ -20,8 +20,8 @@ portability: high
 review_status: needs-re-review
 dependency_status: standalone-optional-python-stdlib-git-and-trusted-consumer-checks
 dependencies: "61-file first-party MIT CI Guard package; optional stdlib source/scenario, overlap, self-repair and strategy-fit diagnostics and advisory prequalification readiness. Unverified semantics HOLD."
-content_blob_sha: a6177ceb87d4a24a74d0df53a68dbfdfe05999e7
-complete_package_tree_sha: 47814b4cc390ced385af46e3e05a4c74fffd9ab3
+content_blob_sha: 085fd95ce476a876812a95f91fdd31849651501b
+complete_package_tree_sha: 3f56d304b93ea9ffe8ca506a3ad7f558d1d2a5f2
 historical_origin_status: "Independently authored original first-party method; no historical external skill imported"
 rights_resolution: "MIT for original material only; no other source rights claimed"
 import_eligibility: review-required

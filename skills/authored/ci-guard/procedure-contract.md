@@ -602,6 +602,12 @@ An offline scenario cannot prove a real workflow succeeded.
 
 ## Report contract
 
+For a bounded diagnosis or localized correction, a compact result with source,
+finding, evidence, affected safeguards, action/verification and remaining unknowns
+is sufficient. Use existing evidence directly; do not create a separate report,
+manifest, simulator input or case study merely to satisfy the skill. The extended
+contracts below apply to their stated substantial or consequential scopes.
+
 For `CI_SELF_REPAIR`, lead with `revision | DISCOVER/PREPARE/PROVE/
 CUTOVER/OBSERVE/ROLLBACK | inherited and proposed event fanout |
 estimated vs observed source of each number | largest test-internal

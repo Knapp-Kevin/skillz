@@ -47,6 +47,9 @@ class ProcedureContractTests(unittest.TestCase):
         self.assertIn("a proven\n   conservative full gate or coarse rule", procedure)
         self.assertIn("For whole-pipeline or dispatch optimization: Map entire terminal execution graph", skill)
         self.assertIn("For whole-pipeline or dispatch optimization, expand **every** workflow", procedure)
+        self.assertIn("Load only\napplicable guidance", skill)
+        self.assertIn("Do not run them as part of ordinary CI work.", skill)
+        self.assertIn("a compact result with source", procedure)
 
     def test_preference_lifecycle_has_empty_allowlist(self):
         skill = (ROOT / "SKILL.md").read_text(encoding="utf8")

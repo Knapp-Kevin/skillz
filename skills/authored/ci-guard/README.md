@@ -8,7 +8,7 @@ procedure; other providers require verified semantics.
 
 ## Getting started
 
-1. Read [SKILL.md](SKILL.md) and the required
+1. Read [SKILL.md](SKILL.md) and only the applicable sections of the
    [procedure contract](procedure-contract.md).
 2. Supply the repository, exact source revision, objective, applicable
    required checks, authorized scope and available evidence.
@@ -17,8 +17,10 @@ procedure; other providers require verified semantics.
 4. Review the proposed disposition and verification plan before authorizing
    any workflow or policy change. Unknown evidence remains HOLD.
 
-The first useful outcome is a source-grounded, obligation-specific decision
-and next verification action, not an automatically changed pipeline.
+The first useful outcome is a source-grounded decision or authorized fix.
+A localized diagnosis needs only relevant evidence and verification. A consequential
+routing or assurance change needs broader proof. Bundled maintainer tests and
+optional diagnostic helpers are not prerequisites for ordinary consumption.
 
 ## Package navigation
 
