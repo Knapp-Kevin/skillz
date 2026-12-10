@@ -62,7 +62,7 @@
     "scripts/ci_strategy_fit.py": "26d53462657a79350c2e9654f145fc661a25024c",
     "scripts/classify_change.py": "1cafd9d5c9ffe5f3c79676baf4ec567831ef77a9",
     "scripts/compare_ci_runs.py": "48be1cdd53da4047b1cbab604138875f588530f5",
-    "SKILL.md": "085fd95ce476a876812a95f91fdd31849651501b"
+    "SKILL.md": "b0f7dab003112458928931f34a9d67eabe457dfc"
   },
   "cases": [
     {

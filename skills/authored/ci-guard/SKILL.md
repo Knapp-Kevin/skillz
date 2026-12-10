@@ -236,7 +236,7 @@ package is not required for CI Guard to work.
 
 ## Multi-turn continuity when the work is not one-shot
 
-Resume the active objective from available evidence: decisions, completed work, protected checks, blockers and next gate. Do not invent history or persistence. Respect scope changes without removing safeguards. Execute the next action; report remaining evidence and distinguish intermediate work from acceptance. No autonomous follow-up, session creation or background execution is implied.
+Treat follow-up messages as continuation of the active task. Recover the objective, confirmed decisions, completed and uncompleted work, protected checks, blockers and next gate. Do not invent unavailable history or claim persistent storage. Scope may change, but never silently remove safety, approval or verification gates. Execute the next action; never equate a drafted artifact, open PR, proposed test or green isolated check with the actual finished outcome. No autonomous follow-up, session creation or background execution is implied.
 
 ## Bounded recursive improvement and input security
 
