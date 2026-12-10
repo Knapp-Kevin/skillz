@@ -2,6 +2,8 @@
 
 Mandatory bundled procedure. Read applicable sections before deciding or changing CI. Relative links resolve from this package root. Missing or inaccessible required guidance is HOLD, not permission to omit a safeguard.
 
+**Applicability:** bind work to the actual requested outcome and potential blast radius. For a bounded read-only diagnosis or localized correction with unchanged routing and assurance, inspect the affected source, consumers, required checks, trust and failure boundary; expand scope when a dependency or uncertainty demands it. For a whole-pipeline, dispatch, selective-execution or required-gate redesign, retain the complete applicable inventory, comparison, negative controls and cutover evidence below. Do not use a narrow label to conceal broader effects; report uninspected scope and never infer whole-repository assurance from a bounded result. Use equivalent verified methods; no mandatory simulator, new dependency graph or empirical optimization profile for unrelated routine work.
+
 ## P0: closed-loop selective execution
 
 **Apply this closed-loop graph contract when a source-backed strategy-fit
@@ -514,7 +516,7 @@ silent waiver of the optimization or its protected checks.
    effective branch requirements if readable, observed check/runs window,
    code change types and any unavailable sources. A PR run on an older SHA
    is not evidence that the new head passed.
-2. **Build the execution inventory before optimizing.** Expand **every** workflow,
+2. **Build the execution inventory before optimizing.** For whole-pipeline or dispatch optimization, expand **every** workflow,
    trigger, job, nested recipe and reusable call to its real terminal commands;
    compare same-revision invocation paths, environment and assurance boundary.
    Record each check's purpose, actual command/coverage, invocation event,
@@ -536,9 +538,11 @@ silent waiver of the optimization or its protected checks.
    conditional *estimates*, not GitHub receipts.
 4. **Classify, execute and qualify together.** Inspect exact changed-file
    consumers and the original bootstrap's real unconditional invocations.
-   For materially redesigned workflows install a trusted-base obligation
-   graph, executable complete command manifest, conditional jobs and an
-   independently recomputed exact-revision gate. A classifier label alone
+   For materially redesigned workflows establish the complete applicable
+   obligation set, executable commands and independently recomputed exact-
+   revision qualification. Use a trusted-base dependency graph and conditional
+   jobs only when selective dependency-aware execution is justified; a proven
+   conservative full gate or coarse rule can be simpler. A classifier label alone
    is not an implementation. Test benign docs (real docs check), model
    README, Rust closure and policy/unknown changes, and ensure omitted,
    skipped, canceled or stale obligations fail. Retain all independent
@@ -554,29 +558,29 @@ silent waiver of the optimization or its protected checks.
    job-name/status drift, required checks that skip, and gates blocking their
    own repair. Prefer the measured critical path over summed runner minutes.
    Record confidence; never invent a baseline or savings percentage.
-6. **Choose a disposition per finding.** KEEP, REPAIR, SIMPLIFY, RELOCATE,
+7. **Choose a disposition per finding.** KEEP, REPAIR, SIMPLIFY, RELOCATE,
    VERIFY or ESCALATE. REPAIR a flaky test instead of silently excluding it.
    A conditionally skipped required check needs a trustworthy always-reporting
    gate or equivalent proven enforcement, not a fake success.
-7. **Place checks by risk.** Keep fast change-relevant checks and essential
+8. **Place checks by risk.** Keep fast change-relevant checks and essential
    security on PRs; evaluate broader main, release candidate, staging,
    production and periodic gates only where the claimed failure boundary
    supports that placement. Change/path-based optimization must account for
    shared workflows, generated outputs and dependency propagation; docs-only
    is not always low risk.
-8. **Propose the smallest safe change.** Capture current behavior, precise
+9. **Propose the smallest safe change.** Capture current behavior, precise
    configuration change, expected effect and uncertainty, tests proving the
    control still detects a planted failure, exact acceptance and rollback,
    authority owner and blast radius. Do not turn a CI review into an
    unrelated runtime refactor or a new permanent governance framework.
-9. **Execute only when authorized.** Re-read target SHA and required protection
+10. **Execute only when authorized.** Re-read target SHA and required protection
    before changes. Use a bounded PR and an auditable diff, then verify on the
    modified head with a deliberately failing negative control where safely
    possible. Check existing protection and approval constraints. For a
    self-blocking gate, use only an owner-authorized, scoped repair path with
    a known temporary safeguard and restoration criterion; never bypass
    branch protection merely because the change fixes CI.
-10. **Verify delivery, not just checks.** Shadow-compare selected
+11. **Verify delivery, not just checks.** Shadow-compare selected
    execution against original full acceptance, including planted failures,
    before migrating branch-required statuses. Verify the old unconditional
    expensive bootstrap really stopped running; do not assume a new
@@ -617,7 +621,7 @@ always-required checks | reliable required gate | estimated/observed budget
 effect | seeded-failure evidence`. Show a check matrix:
 `check | trigger/required? | failure detected | detection evidence |
 observed result/head | median/p90 or UNKNOWN | unique coverage |
-disposition`. **First deliver the complete terminal execution graph**:
+disposition`. For whole-pipeline or dispatch optimization, **first deliver the complete terminal execution graph**:
 `obligation | each workflow/event/job/recipe/script/terminal invocation path |
 revision/inputs/platform/trust | unique failure boundary | EXACT_DUPLICATE /
 PARTIAL_OVERLAP / JUSTIFIED_REPETITION / UNPROVEN | CONSOLIDATE /
