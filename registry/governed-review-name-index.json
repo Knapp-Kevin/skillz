@@ -5,9 +5,9 @@
   "lookup": "For id source/skill, read registry/verification/source/skill.yaml and registry/skills/source/skill.yaml. Read complete exact source and license/notice evidence. Search retired_legacy_ids for historical context only; retirement or discovery is not reuse authority.",
   "source_snapshot": "068a484a915c9eeeaca6bd33d5184be1714aadd5 plus exact C4/C5 v1.0.0 integration candidates; historical extension blocks retained.",
   "record_counts": {
-    "first_party": 50,
+    "first_party": 51,
     "third_party": 995,
-    "total": 1045
+    "total": 1046
   },
   "first_party_ids": [
     "local-skills/accounting-finance",
@@ -48,6 +48,7 @@
     "local-skills/reference-integrity-auditor",
     "local-skills/release-evidence-reconciler",
     "local-skills/repository-delivery-assessor",
+    "local-skills/repository-health-assessment",
     "local-skills/repository-readme-architect",
     "local-skills/research-methods-appraiser",
     "local-skills/research-question-dossier",
@@ -1594,6 +1595,12 @@
     "all_companion_identities": 1089,
     "capability_directory_note": "Dated partial capability crosswalk, not updated by identity reconciliation. Consult current companions.",
     "historical_evidence": "Migration, registry/reviews, registry/evaluation, historic issues and source snapshots remain searchable; census is not a count of every historical evaluation event.",
-    "scope_note": "Candidate census; preserves Composer's recorded qualification limitations and adds C4/C5 candidates. Verify at canonical integration; no release authorization inferred."
+    "scope_note": "Candidate census; preserves Composer's recorded qualification limitations and adds C4/C5 candidates. Verify at canonical integration; no release authorization inferred.",
+    "repository_health_assessment_20261210": {
+      "added": "local-skills/repository-health-assessment",
+      "source_commit": "0cecf003a2ef40c93bd0afe44814b2d9222e6ad1",
+      "receipt": "docs/reviews/2026-12-10-repository-health-assessment-v100-admission.md",
+      "scope": "Incremental one-skill addition; historic census snapshot retained."
+    }
   }
 }

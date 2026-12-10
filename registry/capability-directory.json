@@ -16,7 +16,7 @@
     {
       "domain": "software-engineering",
       "display_name": "Software engineering",
-      "linked_reviewed_examples": 23,
+      "linked_reviewed_examples": 24,
       "subdomains_with_linked_examples": 6,
       "name_only_candidate_count": 28,
       "evidence_preview": [
@@ -201,6 +201,18 @@
           "unchanged_use_approved": false,
           "restriction": "Verify actual interface behavior and compatibility.",
           "review_evidence_scope": "Historical pinned source review; current upstream not assessed."
+        },
+        {
+          "id": "local-skills/repository-health-assessment",
+          "verification_status": "needs-re-review",
+          "validation_status": "not-run",
+          "static_score": null,
+          "review_evidence_path": "registry/verification/local-skills/repository-health-assessment.yaml",
+          "source_class": "local-provenance",
+          "path": "software-engineering/maintenance",
+          "capability_example": "Assess repository health across twelve domains with evidence-bound grades, uncertainty, history and read-only reports.",
+          "unchanged_use_approved": false,
+          "restriction": "Scoped stable reference only; actual host behavior NOT_RUN."
         }
       ],
       "name_only_preview": [
@@ -5977,7 +5989,7 @@
     "registry/verification/"
   ],
   "first_party_evidence": "registry/local-verification.json",
-  "governed_identity_denominator": 1042,
+  "governed_identity_denominator": 1046,
   "third_party_identity_denominator": 995,
   "domains": [
     {
@@ -13414,7 +13426,8 @@
             "Evidence-bound triage of code maintenance markers, risk and partial search coverage.",
             "Scoped storage review with protected agent artifacts, reversible maintenance and measured completion.",
             "Audit repository and portfolio delivery by user-facing acceptance, not issue count.",
-            "Focus CI control effectiveness without duplicating repository delivery and issue acceptance."
+            "Focus CI control effectiveness without duplicating repository delivery and issue acceptance.",
+            "Assess repository health across twelve domains with evidence-bound grades, uncertainty, history and read-only reports."
           ],
           "matched_skill_ids": [
             "addyosmani-agent-skills/code-review-and-quality",
@@ -13429,7 +13442,8 @@
             "local-skills/pr-integration-surgeon",
             "local-skills/release-evidence-reconciler",
             "local-skills/first-run-experience-validator",
-            "local-skills/offline-hyperv-qual-vm"
+            "local-skills/offline-hyperv-qual-vm",
+            "local-skills/repository-health-assessment"
           ],
           "coverage_status": "partial-linked-evidence",
           "search_hints": [
@@ -36644,15 +36658,41 @@
       "route_evidence_freshness": "CURRENT_SOURCE_IDENTITY_RECONCILED_NOT_REQUALIFIED",
       "source_snapshot_revision": "31fbc5310a0f5f962b85c5ee1c062a3df5ab7ba3",
       "verification_companion_blob_sha": "4df1ceba0fe1045537f8ff9ffb3f0b6bb9fedc98"
+    },
+    {
+      "id": "local-skills/repository-health-assessment",
+      "source_id": "local-skills",
+      "skill_name": "repository-health-assessment",
+      "content_blob_sha": "ce1576e6cee76c01b09b03615c506cc3761bfbc2",
+      "complete_package_tree_sha": "20ba0fbce56a5e20f94ed58023b9ff35627400db",
+      "verification_status": "needs-re-review",
+      "validation_status": "not-run",
+      "static_score": null,
+      "capability_paths": [
+        "software-engineering/maintenance"
+      ],
+      "evidence_path": "registry/verification/local-skills/repository-health-assessment.yaml",
+      "skill_path": "skills/authored/repository-health-assessment/SKILL.md",
+      "provenance_path": "registry/skills/local-skills/repository-health-assessment.yaml",
+      "source_license": "Original first-party MIT eleven-file package",
+      "source_role": "first-party",
+      "source_class": "first-party-authored",
+      "authority_tags": [
+        "read-only"
+      ],
+      "link_basis": "Independent exact G5 scoped stable-reference review and owner ratification; docs/reviews/2026-12-10-repository-health-assessment-v100-admission.md",
+      "restriction": "Reference only; no native host behavior, production or unchanged-use approval.",
+      "unchanged_use_approved": false,
+      "source_snapshot_revision": "0cecf003a2ef40c93bd0afe44814b2d9222e6ad1"
     }
   ],
-  "identity_level_capability_links_mapped": 137,
+  "identity_level_capability_links_mapped": 138,
   "third_party_identity_links_remaining": 899,
   "population_accounting": {
     "owner_target": "Continuous expansion: discover, index and individually review every distinct eligible skill in each declared snapshot, while adding new sources, skills and revisions",
     "known_persisted_third_party_exact_version_review_records": 995,
-    "known_first_party_skill_records": 47,
-    "known_total_governed_review_records": 1042,
+    "known_first_party_skill_records": 51,
+    "known_total_governed_review_records": 1046,
     "discovered_distinct_skill_denominator": null,
     "eligible_distinct_skill_denominator": null,
     "source_overlap_deduplication_status": "not-reconciled",
@@ -36709,13 +36749,13 @@
     "openai_plugins_capability_index_20261102": "registry/discovery/openai-plugins-capability-index-20261102.json",
     "j4flmao_agent_skills_capability_index_20261102": "registry/discovery/j4flmao-agent-skills-capability-index-20261102.json"
   },
-  "first_party_identity_links_mapped": 41,
+  "first_party_identity_links_mapped": 42,
   "third_party_identity_links_mapped": 96,
-  "unmapped_review_identity_count": 905,
+  "unmapped_review_identity_count": 908,
   "navigation_population": {
-    "mapped_first_party_distinct": 41,
+    "mapped_first_party_distinct": 42,
     "mapped_third_party_distinct": 96,
-    "mapped_total_distinct": 137,
+    "mapped_total_distinct": 138,
     "subdomains_with_evidence_linked_examples": 103,
     "total_subdomains": 247,
     "status": "Partial identity-level navigation from the dated evidence snapshot; current source freshness and eligibility require exact companion/package inspection.",
@@ -38726,5 +38766,11 @@
       },
       "remaining_stale": 8
     }
-  ]
+  ],
+  "repository_health_assessment_20261210": {
+    "id": "local-skills/repository-health-assessment",
+    "source_commit": "0cecf003a2ef40c93bd0afe44814b2d9222e6ad1",
+    "receipt": "docs/reviews/2026-12-10-repository-health-assessment-v100-admission.md",
+    "scope": "Incremental one-skill route and current identity denominator; pre-existing missing or stale other routes not requalified."
+  }
 }
