@@ -1,4 +1,4 @@
-import {lstatSync,openSync,closeSync,fstatSync,readSync,constants,mkdirSync,writeFileSync} from "node:fs";
+import {lstatSync,openSync,closeSync,fstatSync,readSync,constants,mkdirSync,writeFileSync,readdirSync} from "node:fs";
 import {resolve,dirname,join} from "node:path";
 import {createHash} from "node:crypto";
 
@@ -35,6 +35,7 @@ export function readLedger(path){
 export const bundleIO={
  mkdir:path=>{const p=resolve(path);checkedPath(dirname(p));mkdirSync(p,{mode:0o700})},
  write:(p,n,data)=>writeFileSync(join(checkedPath(p),n),data,{flag:"wx",mode:0o600}),
+ list:p=>readdirSync(checkedPath(p)),
  read:(p,n)=>readBounded(join(checkedPath(p),n),n==="COMPLETE"?4096:128*1024*1024),
  digest:data=>createHash("sha256").update(data).digest("hex")
 };
