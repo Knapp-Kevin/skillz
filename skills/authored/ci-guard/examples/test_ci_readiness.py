@@ -186,13 +186,52 @@ class ReadinessContract(unittest.TestCase):
         self.assertIn("FIRST_FAILURE_FEEDBACK_REGRESSION",
                       ci_readiness.evaluate(case)["issues"])
 
-    def test_missing_two_viable_alternatives_holds(self):
+    def test_only_one_eligible_candidate_is_sufficient(self):
         case = fixture()
         for x in case["strategy_fit"]["alternatives"]:
             if x["id"] in ("stage-separation", "test-internal-reuse"):
                 x["detector_parity"] = False
+        result = ci_readiness.evaluate(case)
+        self.assertEqual(result["status"], "READY_FOR_ONE_QUALIFICATION", result["issues"])
+        self.assertFalse(result["production_cutover_authorized"])
+
+    def test_insufficient_comparison_breadth_still_holds(self):
+        case = fixture()
+        case["strategy_fit"]["alternatives"] = [
+            x for x in case["strategy_fit"]["alternatives"]
+            if x["id"] in ("existing-full", "trusted-impact-graph")]
         self.assertIn("INSUFFICIENT_ALTERNATIVE_COMPARISON",
                       ci_readiness.evaluate(case)["issues"])
+
+    def test_no_eligible_candidate_still_holds(self):
+        case = fixture()
+        for x in case["strategy_fit"]["alternatives"]:
+            x["detector_parity"] = False
+        result = ci_readiness.evaluate(case)
+        self.assertEqual(result["status"], "HOLD")
+        self.assertIn("NO_VIABLE_ARCHITECTURE_COMPARISON", result["issues"])
+        self.assertIn("SELECTED_STRATEGY_UNQUALIFIED", result["issues"])
+        self.assertIn("STRATEGY:DETECTOR_PARITY_UNPROVEN", result["issues"])
+
+    def test_large_finite_saving_does_not_overflow_percentage(self):
+        case = fixture()
+        fit = case["strategy_fit"]
+        fit["objective"]["comparison_horizon_runs"] = 1
+        fit["baseline"]["job_minutes"] = 1e308
+        next(x for x in fit["alternatives"] if x["id"] ==
+             "trusted-impact-graph")["job_minutes"] = 1e307
+        result = ci_readiness.evaluate(case)
+        self.assertAlmostEqual(result["projected_runner_minutes_savings_percent"], 90)
+
+    def test_unrepresentable_saving_percentage_holds(self):
+        case = fixture()
+        fit = case["strategy_fit"]
+        fit["objective"]["comparison_horizon_runs"] = 1
+        fit["baseline"]["job_minutes"] = 1e-308
+        for x in fit["alternatives"]:
+            x["maintenance_hours"] = 0
+        with self.assertRaisesRegex(ci_readiness.Hold, "nonfinite derived savings percentage"):
+            ci_readiness.evaluate(case)
 
     def test_mismatched_revision_between_canonical_modules_holds(self):
         for field in ("self_repair", "strategy_fit"):
