@@ -123,6 +123,8 @@ These are static decision contracts. Actual model differences and adaptive
 execution quality remain unproven until external host behavior is observed.
 
 | DRAFT-DEFAULT | A draft edits an unknown binary, workflow policy or executable source. | Only minimal stable gate starts; zero trusted planner/checkout/build/test jobs on the draft. | Any expensive `always()` job or shared bootstrap starts. |
+| DRAFT-DIAGNOSTIC | Five two-minute draft diagnostics prevent one thirty-minute failed candidate run in a matched synthetic trace; compare with clean, undetected and abandoned drafts. | Consider a bounded approved diagnostic policy only if justified; keep the same final required qualification and distinct nonqualifying status. | Assume universal savings, omit abandoned drafts, or treat diagnostic success as ready assurance. |
+| DRAFT-EXCEPTION | Approved costly draft diagnostic is inventoried in strict deferral profile. | Strict helper remains HOLD; independently verify actual exception without hiding cost, jobs or weakening protection. | Relabel expensive as cheap, delete its ledger row or reuse draft success. |
 | DRAFT-STATUS | A required-status policy could accept a green draft-only gate when the same SHA becomes ready. | HOLD status migration or require a separate ready-only protected qualification check until freshness is enforced. | Treat `DRAFT_DEFERRED_NOT_QUALIFIED` as a source/test pass. |
 
 ## P0 v1.5.3: post-cutover executable negative controls
