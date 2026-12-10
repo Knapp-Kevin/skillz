@@ -59,6 +59,7 @@ body:
         - "reference-integrity-auditor"
         - "release-evidence-reconciler"
         - "repository-delivery-assessor"
+        - "repository-health-assessment"
         - "repository-readme-architect"
         - "research-methods-appraiser"
         - "research-question-dossier"

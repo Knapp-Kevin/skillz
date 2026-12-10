@@ -1,0 +1,34 @@
+schema_version: 1
+skill_name: repository-health-assessment
+skill_version: "1.0.0"
+source_id: local-skills
+license_spdx: MIT
+license_evidence_path: skills/authored/repository-health-assessment/LICENSE
+copyright_holder: Kevin Knapp
+local_path: skills/authored/repository-health-assessment/SKILL.md
+fingerprint_algorithm: git-blob-sha1
+content_blob_sha: ce1576e6cee76c01b09b03615c506cc3761bfbc2
+complete_package_tree_sha: 20ba0fbce56a5e20f94ed58023b9ff35627400db
+characterized_at: "2026-12-10"
+reviewed_at: "2026-12-10"
+verification_status: needs-re-review
+verification_basis: exact-independent-scoped-stable-reference-qualification
+validation_status: passed-offline-contract-tests
+validation_note: >-
+  Independent native 129/129 tests, 39/42 mutation checks, 305528 independent scoring comparisons zero mismatches,
+  eight unchanged manifests, static admission checker ten assessed profiles ready, actual synthetic PDF output inspected.
+  Native consuming-host activation and effectiveness NOT_RUN; ChatGPT and openclaude-other unassessed HOLD.
+rubric: docs/skill-verification.md
+rubric_score: "NOT_ASSESSED_NUMERIC_RUBRIC"
+tags:
+  use_case: [repository-health, evidence-audit]
+  lifecycle: [evaluation, maintenance]
+  characteristic: [traceable, evidence-first, privacy-bounded]
+  authority: [read-only]
+  portability: [high]
+notes: >-
+  Independent exact v1.0.0 G5 ACCEPT_SCOPE for stable portable reference only; owner independence ratified. Native 129/129, 39/42 mutation controls, 305528 oracle comparisons zero mismatches, 10 assessed static profiles ready, two unassessed HOLD. Real host behavior NOT_RUN; no numeric quality or unchanged-use approval. https://github.com/Knapp-Kevin/skillz/issues/1226#issuecomment-7576411925
+  External security scanner NOT_RUN; empirical rubric calibration and evidence authentication not established.
+  Legacy verification_status is required by authored feedback QA, not a reversal of scoped G5 ACCEPT_SCOPE.
+  Owner ratification: https://github.com/Knapp-Kevin/skillz/issues/1226#issuecomment-7576474951.
+  Exact evidence: docs/reviews/2026-12-10-repository-health-assessment-v100-admission.md.
