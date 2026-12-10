@@ -18,14 +18,14 @@ permission_tier: read-only
 portability: high
 review_status: needs-re-review
 dependency_status: self-contained-node-stdlib
-dependencies: "Node 18+ declared; independent tests on Node 22.23.5 only. No external packages. PDF requires separate renderer."
-content_blob_sha: ce1576e6cee76c01b09b03615c506cc3761bfbc2
-complete_package_tree_sha: 20ba0fbce56a5e20f94ed58023b9ff35627400db
+dependencies: "Node 18+ declared; tests run on Node 22.23.5 only (independent for predecessor tree 20ba0fbc, author-lane for the current tree). No external packages. PDF requires separate renderer."
+content_blob_sha: 99f049af87b22ca02cc03a485197a2498d7923e2
+complete_package_tree_sha: c03ed540f57d17a17912282f6b0a4eebdf3cb739
 authored_index_path: registry/authored-skills-index.json
 import_eligibility: review-required
 rationale: >-
-  Independent exact v1.0.0 G5 ACCEPT_SCOPE for stable portable reference only; owner independence ratified. Native 129/129, 39/42 mutation controls, 305528 oracle comparisons zero mismatches, 10 assessed static profiles ready, two unassessed HOLD. Real host behavior NOT_RUN; no numeric quality or unchanged-use approval. https://github.com/Knapp-Kevin/skillz/issues/1226#issuecomment-7576411925
+  Identity reconciliation only for the current 12-file tree c03ed540 (#1231 scripts/ and references/ layout, README, adversarial-review section), integrated by owner direction and NOT independently requalified; version decision pending. Author-lane local run, Node 22.23.5: native 129/129, synthetic example bundle verified, 10 assessed static profiles ready, two unassessed HOLD. The independent G5 ACCEPT_SCOPE covers only predecessor tree 20ba0fbc and is historical, not inherited: https://github.com/Knapp-Kevin/skillz/issues/1226#issuecomment-7576411925 Real host behavior NOT_RUN; no numeric quality or unchanged-use approval.
   Legacy review_status retained by authored registry QA; the separate lifecycle verdict is not a numeric or consuming-host validation.
   External security scanner NOT_RUN. Scope and evidence authority must be independently verified.
-  Owner ratification: https://github.com/Knapp-Kevin/skillz/issues/1226#issuecomment-7576474951.
-  See docs/reviews/2026-12-10-repository-health-assessment-v100-admission.md.
+  Owner ratification of the predecessor review: https://github.com/Knapp-Kevin/skillz/issues/1226#issuecomment-7576474951.
+  Predecessor-tree evidence: docs/reviews/2026-12-10-repository-health-assessment-v100-admission.md.
