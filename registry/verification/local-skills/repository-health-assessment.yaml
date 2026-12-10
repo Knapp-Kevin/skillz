@@ -13,9 +13,11 @@ characterized_at: "2026-12-10"
 reviewed_at: "2026-12-10"
 verification_status: needs-re-review
 verification_basis: layout-and-adversarial-review-successor-pending-independent-requalification
-validation_status: pending
+validation_status: passed-offline-contract-tests
 validation_note: >-
-  Current v1.1.0 exact-tree executable qualification pending. Prior 129/129 native tests and ten assessed static profiles ready apply to predecessor c03ed540 only.
+  Current v1.1.0 tree 3c044805, author-lane local run only (Node 22.23.5): native 129/129 tests through npm test and through the root
+  forwarding entrypoint; synthetic example bundle generated and digest-verified through both root and scripts/ CLI paths; static admission
+  checker ten assessed profiles ready. Independent requalification, mutation checks, independent scoring comparisons and PDF inspection NOT_RUN on this tree.
   Native consuming-host activation and effectiveness NOT_RUN; ChatGPT and openclaude-other unassessed HOLD.
 rubric: docs/skill-verification.md
 rubric_score: "NOT_ASSESSED_NUMERIC_RUBRIC"

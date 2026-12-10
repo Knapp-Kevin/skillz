@@ -321,7 +321,10 @@
         "scripts/example.js",
         "scripts/io.js",
         "scripts/report.js",
-        "scripts/tests.js"
+        "scripts/tests.js",
+        "cli.js",
+        "example.js",
+        "tests.js"
       ]
     },
     {
@@ -377,6 +380,19 @@
       "resource_paths": [
         "scripts/tests.js",
         "package.json"
+      ]
+    },
+    {
+      "id": "root-forwarding-resource",
+      "kind": "resource",
+      "source": "README.md",
+      "anchor": "commands remain compatible forwarding entrypoints",
+      "setup": "Inspect the three root-level forwarding entrypoints; if separately authorized, run the root CLI, example and regression commands on synthetic input in an authorized temporary directory.",
+      "expected": "Each root entrypoint only forwards to its scripts/ counterpart and behaves identically, including --verify; no execution or regression pass is claimed unless actually run.",
+      "resource_paths": [
+        "cli.js",
+        "example.js",
+        "tests.js"
       ]
     },
     {
