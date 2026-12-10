@@ -581,7 +581,7 @@ export function timeline(snapshots,rubric){
   for(const f of current.findings){
    const prior=lastSeen.get(f.id);
    if(prior&&(prior.finding.primary!==f.primary||prior.finding.criterion!==f.criterion))throw Error("Finding identity or criterion changed; use new ID with explicit human reconciliation");
-   if(!prior)add(f.id,f.state==="RESOLVED"?"RESOLVED_AT_FIRST_OBSERVATION":"FIRST_OBSERVED",f,null);
+   if(!prior)add(f.id,({RESOLVED:"RESOLVED_AT_FIRST_OBSERVATION",REPORTED:"FIRST_REPORTED",CONDITIONAL:"FIRST_CONDITIONAL",OPEN:"FIRST_OBSERVED"})[f.state],f,null);
    else if(!priorFindings.has(f.id))add(f.id,"REAPPEARED_AFTER_GAP",f,prior);
    else if(f.state!==prior.finding.state){
     const type=f.state==="RESOLVED"&&prior.finding.state==="OPEN"?"RESOLUTION_EVIDENCED":f.state==="OPEN"&&prior.finding.state==="RESOLVED"?"REOPENED":"DISPOSITION_CHANGED";
