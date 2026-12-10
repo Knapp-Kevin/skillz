@@ -88,23 +88,32 @@ safeguard with unknown status is not PASS.
 
 A graph is `HOLD` if its source/consumer closure is incomplete, it lacks
 fresh assurance receipts, it exceeds the owner's critical-path tolerance,
-or it cannot justify its complexity over the declared horizon. Coarse selection also holds on incomplete or unknown source/consumer
-coverage; the graph-specific payback threshold does not apply to coarse
+or it cannot justify its complexity over the declared horizon. Coarse
+selection also holds on incomplete or unknown source/consumer coverage; the graph-specific payback threshold does not apply to coarse
 selection. Other strategies remain eligible where their source obligations
 are proven.
-The output `OPTIONS_FOR_EXPERIMENT` only ranks *declared* candidates.
+The output `OPTIONS_FOR_EXPERIMENT` only ranks *declared* candidates by
+ascending job minutes, then critical-path minutes, maintenance hours and ID.
+The objective name is descriptive; it does not change this ordering.
+Do not select the first entry automatically. Apply the actual owner objective,
+including latency or early failure feedback when relevant, and compare
+lifecycle allocation, validation, maintenance and migration costs for every
+strategy, not only dependency graphs. A graph-specific payback threshold is
+not a general return-on-investment decision. Keep the incumbent if no
+candidate justifies its total cost.
 `CANDIDATE_FOR_VALIDATION` does **not** mean deployable, approved or
 economically proved. The tool does not inspect GitHub, evaluate workflow YAML,
 authenticate supplied evidence, execute tests, change required checks or
 measure actual provider billing. Inputs must be trusted local regular files;
 invalid or excessive input and nonfinite arithmetic produce a structured HOLD.
-The loader is not a race-proof filesystem custody mechanism. The exact source/oracle and simulator
-checks elsewhere in CI Guard remain mandatory for consequential changes.
+The loader is not a race-proof filesystem custody mechanism. The exact
+source/oracle and simulator checks elsewhere in CI Guard remain mandatory
+for consequential changes.
 
 ## Decision record and rollout
 
 Record: source revision | owner's objective | incumbent obligations and
-measured baseline | two or more viable alternatives | graph need or reason
+measured baseline | two or more investigated alternatives with rejection reasons | graph need or reason
 against it | modeled vs observed costs | independent detectors | critical
 path and first failure | unknowns | rollback | selected next experiment.
 Use DISCOVER → JUSTIFY → SIMULATE → OPTIMIZE → PREPARE → PROVE → CUT OVER
