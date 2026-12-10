@@ -17,7 +17,7 @@
     "components/scenario-simulation.md": "46131c38252884ee59742011d7bd031f5ceb4971",
     "components/source-reconciliation.md": "d7fc6624beb215a06440465290a4c9d36cbccbf4",
     "components/strategy-fit.md": "0709470b71e110f46c10f95dae1419424684caed",
-    "examples/acceptance.md": "9501b71faac7f2cf037cd5c66d6fe28e7d23ffdf",
+    "examples/acceptance.md": "0ea6eefea751b18934b501b58c7a10cdd02e1b4f",
     "examples/ci-artifact-wait-fixture.json": "26840a180a620a345b89dd4d72e4e5888898f6e7",
     "examples/ci-cutover-fixture.json": "41c3d18f133c221d807b4e3256d7eb496fab3488",
     "examples/ci-host-reconcile-map.json": "1f12d0e21e2518f897121f568f67e2c74b2e3f62",
