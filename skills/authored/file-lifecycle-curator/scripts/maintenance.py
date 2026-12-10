@@ -86,6 +86,12 @@ def inspect_checkpoint(store, deep=False):
         with state.connect(path, read_only=True) as conn:
             checkpoint = state.read_state(conn)
             if checkpoint is None:
+                # A lifecycle-first store may precede the first source scan.
+                if conn.execute("SELECT 1 FROM sqlite_master WHERE type='table' "
+                                "AND name='curator_lifecycle'").fetchone():
+                    import lifecycle_store
+                    lifecycle_store.read(conn)
+                    return None
                 raise state.Refused("STATE_SCHEMA_HOLD")
             receipt = journal_health(conn, checkpoint, deep=deep)
             return checkpoint, receipt
