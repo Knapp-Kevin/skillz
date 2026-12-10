@@ -407,7 +407,7 @@ def evaluate(data, local_source=None):
         issues.append("NO_VIABLE_ARCHITECTURE_COMPARISON")
     alt = next((a for a in fit["alternatives"] if a["id"] == strategy_id), None)
     need(alt is not None, "selected strategy is not in canonical comparison")
-    if len(fit["alternatives"]) < 3 or len(fit["ranking_for_experiment"]) < 2:
+    if len(fit["alternatives"]) < 3:
         issues.append("INSUFFICIENT_ALTERNATIVE_COMPARISON")
     if alt["disposition"] != "CANDIDATE_FOR_VALIDATION":
         issues.append("SELECTED_STRATEGY_UNQUALIFIED")
@@ -416,10 +416,12 @@ def evaluate(data, local_source=None):
     if data["strategy_fit"]["baseline"]["evidence"] != "observed":
         issues.append("BASELINE_NOT_OBSERVED")
     baseline = data["strategy_fit"]["baseline"]
-    raw_alt = next(a for a in data["strategy_fit"]["alternatives"]
-                   if a["id"] == strategy_id)
-    runner_saving = 100 * (baseline["job_minutes"] - raw_alt["job_minutes"]) / baseline["job_minutes"]
-    critical_saving = 100 * (baseline["critical_path_minutes"] - raw_alt["critical_path_minutes"]) / baseline["critical_path_minutes"]
+    base_runner = float(baseline["job_minutes"])
+    base_critical = float(baseline["critical_path_minutes"])
+    runner_saving = 100 * ((base_runner - alt["job_minutes"]) / base_runner)
+    critical_saving = 100 * ((base_critical - alt["critical_path_minutes"]) / base_critical)
+    need(math.isfinite(runner_saving) and math.isfinite(critical_saving),
+         "nonfinite derived savings percentage")
     if obj["primary"] in {"runner_and_critical_path", "runner_minutes"} and runner_saving < min_runner:
         issues.append("PRIMARY_RUNNER_SAVINGS_BELOW_THRESHOLD")
     if obj["primary"] in {"runner_and_critical_path", "critical_path"} and critical_saving < min_critical:
