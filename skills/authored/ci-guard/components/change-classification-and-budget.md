@@ -7,7 +7,7 @@ contract; this file is bundled technical guidance, not a central dependency.
 
 ## Draft PR dispatch: default is no expensive jobs
 
-The reference and any newly generated PR workflow **skip classifier,
+The reference and the default generated qualification path **skip classifier,
 bootstrap, verifier and matrix jobs on drafts before checkout**. This
 includes unknown files, workflow policy edits and all `always()` jobs.
 A lightweight stable `CI policy gate` may run solely to preserve a
@@ -28,7 +28,11 @@ protected ready-only gate. Draft-mandatory legal/security checks require
 a separate explicit owner exception and actual enforced dispatch.
 Other consuming workflows with unconditional bootstrap can erase these
 savings; audit them independently. CLI `--stage draft` is optional
-manual diagnostic feedback and not this workflow's default.
+manual diagnostic feedback and not this workflow's default. A separately
+approved diagnostic workflow may provide bounded, nonqualifying early
+feedback under the [placement experiment](placement-and-experiment.md).
+Do not weaken protected ready checks, trust isolation or receipt freshness.
+The default-profile strict helpers cannot certify costly draft exceptions.
 
 ## Non-negotiable design gate for GENERATED workflows
 
@@ -145,9 +149,11 @@ labels do not alter real selected execution, or a monolithic bootstrap that
 keeps running for all paths, is a **failed optimization**.
 
 **Stage and evidence requirements:** Default workflow dispatch skips all
-expensive draft checks, irrespective of impact. A separately invoked
-manual draft diagnostic may conservatively choose targeted or full tests,
-but cannot qualify merging. Ready candidates must run the required
+expensive draft qualification checks, irrespective of impact. Separately
+approved manual or automated diagnostics may choose targeted checks (or
+full checks only with specifically justified cost and scope), but cannot
+qualify merging. The bundled default workflow and strict deferral checks
+remain unchanged. Ready candidates must run the required
 full/transitive closure, including trust/governance and unknown-impact work. Final consequential candidates and releases
 must pass the complete applicable suites on their exact commit, including
 negative controls, platform-specific tests, proof/model verification, signed

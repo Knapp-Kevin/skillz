@@ -6,6 +6,7 @@ Evaluates declared alternatives. Does not authenticate inputs or qualify CI.
 import argparse
 import json
 import math
+import stat
 import sys
 from pathlib import Path
 
@@ -42,10 +43,14 @@ def unique_object(pairs):
 def load(path):
     p = Path(path).absolute()
     require(not any(q.is_symlink() for q in (p, *p.parents)), "symlink input refused")
-    require(p.stat().st_size <= MAX_BYTES, "input too large")
-    with p.open(encoding="utf-8") as fh:
-        return json.load(fh, object_pairs_hook=unique_object,
-                         parse_constant=lambda x: (_ for _ in ()).throw(ValueError("nonfinite JSON")))
+    info = p.stat()
+    require(stat.S_ISREG(info.st_mode), "non-regular input refused")
+    require(info.st_size <= MAX_BYTES, "input too large")
+    with p.open("rb") as fh:
+        raw = fh.read(MAX_BYTES + 1)
+    require(len(raw) <= MAX_BYTES, "input too large")
+    return json.loads(raw.decode("utf-8"), object_pairs_hook=unique_object,
+                      parse_constant=lambda x: (_ for _ in ()).throw(ValueError("nonfinite JSON")))
 
 
 def evaluate(data):
@@ -106,7 +111,7 @@ def evaluate(data):
             require(type(item[field]) is bool or item[field] is None, field + " must be true/false/null")
             if item[field] is not True:
                 blockers.append(reason)
-        if kind == "dependency":
+        if kind in {"coarse", "dependency"}:
             for field, reason in [
                 ("source_impact_complete", "SOURCE_IMPACT_INCOMPLETE"),
                 ("transitive_dependencies_complete", "TRANSITIVE_DEPENDENCIES_INCOMPLETE"),
@@ -130,7 +135,9 @@ def evaluate(data):
         if critical - base_time > max_delay:
             blockers.append("CRITICAL_PATH_REGRESSION_EXCEEDS_POLICY")
         horizon_saved_runner_hours = (saving / 60) * horizon
+        require(math.isfinite(horizon_saved_runner_hours), "derived horizon saving is nonfinite")
         payback_ratio = None if maintenance == 0 else horizon_saved_runner_hours / maintenance
+        require(payback_ratio is None or math.isfinite(payback_ratio), "derived payback ratio is nonfinite")
         if kind == "dependency" and (saving <= 0 or (maintenance > 0 and payback_ratio < ratio_floor)):
             blockers.append("DEPENDENCY_COMPLEXITY_NOT_JUSTIFIED")
         output.append({"id": identifier, "kind": kind, "proof_reference": proof,
@@ -161,10 +168,10 @@ def main(argv=None):
     args = parser.parse_args(argv)
     try:
         result = evaluate(load(args.input))
-    except (OSError, ValueError, TypeError, KeyError) as exc:
-        print(json.dumps({"decision": "HOLD", "error": str(exc)}, sort_keys=True))
+    except (OSError, ValueError, TypeError, KeyError, OverflowError, RecursionError) as exc:
+        print(json.dumps({"decision": "HOLD", "error": str(exc)}, sort_keys=True, allow_nan=False))
         return 2
-    print(json.dumps(result, indent=2, sort_keys=True))
+    print(json.dumps(result, indent=2, sort_keys=True, allow_nan=False))
     return 0 if result["decision"] == "OPTIONS_FOR_EXPERIMENT" else 1
 
 

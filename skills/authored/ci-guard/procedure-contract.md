@@ -2,6 +2,8 @@
 
 Mandatory bundled procedure. Read applicable sections before deciding or changing CI. Relative links resolve from this package root. Missing or inaccessible required guidance is HOLD, not permission to omit a safeguard.
 
+**Applicability:** bind work to the actual requested outcome and potential blast radius. For a bounded read-only diagnosis or localized correction with unchanged routing and assurance, inspect the affected source, consumers, required checks, trust and failure boundary; expand scope when a dependency or uncertainty demands it. For a whole-pipeline, dispatch, selective-execution or required-gate redesign, retain the complete applicable inventory, comparison, negative controls and cutover evidence below. Do not use a narrow label to conceal broader effects; report uninspected scope and never infer whole-repository assurance from a bounded result. Use equivalent verified methods; no mandatory simulator, new dependency graph or empirical optimization profile for unrelated routine work.
+
 ## P0: closed-loop selective execution
 
 **Apply this closed-loop graph contract when a source-backed strategy-fit
@@ -12,7 +14,7 @@ transitive selection offers little benefit or cannot preserve the existing
 security/release authority. See [strategy fit](components/strategy-fit.md).
 
 **Known cheap-change recurrence is a P0 missed optimization obligation.**
-For pathological CI repair, run the executable [impact preflight](components/outcome-readiness.md#mandatory-known-change-impact-preflight) before any ready transition or expensive qualification, using the prospective source-bound graph. Replay the exact narrowly eligible documentation diff with a qualified base, audited consumers and real claim-check oracles; mixed, unknown, normative, mode, add/delete or rename changes must select full or HOLD. Replay ready on default/release targets, draft/cancel, postmerge, forward, release and dispatch, including independent reproducibility. No fake green, paths-ignore alone or label trust. Unsupported branch/event semantics HOLD until independently evidenced. Selective evidence never substitutes for full release custody. Confirm cancellation of only the superseded run via provider. Compare actual before/after complete job inventory and allocated runner minutes across equal lifecycle scope before closing a known miss; a model does not close it.
+For pathological CI repair, run the executable [impact preflight](components/outcome-readiness.md#mandatory-known-change-impact-preflight) before a ready transition or expensive qualification for the overall optimization, using the prospective source-bound graph. A separately scoped necessary corrective delivery is governed by the outcome-readiness corrective-delivery boundary, not a waiver of this optimization obligation. Replay the exact narrowly eligible documentation diff with a qualified base, audited consumers and real claim-check oracles; mixed, unknown, normative, mode, add/delete or rename changes must select full or HOLD. Replay ready on default/release targets, draft/cancel, postmerge, forward, release and dispatch, including independent reproducibility. No fake green, paths-ignore alone or label trust. Unsupported branch/event semantics HOLD until independently evidenced. Selective evidence never substitutes for full release custody. Confirm cancellation of only the superseded run via provider. Compare actual before/after complete job inventory and allocated runner minutes across equal lifecycle scope before closing a known miss; a model does not close it.
 
 **Classification alone is not a CI optimization.** An existing monolithic
 bootstrap that still runs for every change defeats a new classification step.
@@ -300,9 +302,8 @@ real provider expressions, actual billed costs or release effects.
 The host must independently qualify these with explicit owner authority,
 retain rollback, and validate exact HEAD in real GitHub Actions.
 If preparation remains HOLD, prefer bounded offline falsification over
-another expensive full matrix. A successful narrow repair may still
-proceed on a separately recorded emergency exception, without claiming
-the original optimization is achieved.
+another expensive full matrix. A necessary, separately scoped corrective delivery may still proceed under
+the [outcome-readiness corrective-delivery boundary](components/outcome-readiness.md#refusal-rules-and-beforeafter-evidence), without claiming the original optimization is achieved.
 
 ## P0: deliver before/after results proof and case-study evidence
 
@@ -373,7 +374,9 @@ running without a documented independent-detection rationale.
 `--verify-cutover` mode must fail if the old path still executes,
 a required candidate/release terminal or exact-revision success receipt
 is absent, a skipped/stale/failed receipt is counted, or draft work
-runs expensive checks. Disabled old paths require explicit revision-bound
+runs expensive checks under the strict default deferral profile. The helper
+cannot certify costly approved draft exceptions; preserve its HOLD and use
+independent equivalent verification of the actual exception. Disabled old paths require explicit revision-bound
 retirement evidence; unknown triggers, conditions, matrices or inventory
 completeness are blockers. The strict gate only checks an
 analyst-supplied graph. Even a structural PASS does **not** certify
@@ -443,7 +446,9 @@ matching data, not commands.
 
 The **optional manually invoked** draft analysis route can offer
 targeted feedback after explicit host authorization; default draft
-workflow dispatch skips it. Within that opt-in classifier, the draft
+workflow dispatch skips it. Separately approved diagnostic workflows may
+provide bounded nonqualifying feedback under the placement experiment;
+this does not change the bundled default route or authorize dispatch. Within that opt-in classifier, the draft
 route provides targeted feedback only for established impact:
 ordinary executable/model/dependency changes can defer costly full acceptance
 until candidate review, without a merge-ready claim. Workflow, governance,
@@ -483,8 +488,10 @@ For pathological CI, apply the bundled [evidence-led strategy and continuity](co
 ## Decision procedure
 
 **Strategy-choice checkpoint:** before prescribing a dependency graph or a
-complex selector, compare at least two viable designs and their actual
-necessary checks, risk boundaries, test-internal cost and maintenance burden.
+complex selector, compare at least two relevant designs (including the
+incumbent where applicable) and their actual necessary checks, risk
+boundaries, test-internal cost and maintenance burden. Reject unsuitable
+designs with reasons; only the selected replacement must be viable.
 Use the [optional fit evaluator](scripts/ci_strategy_fit.py) for declared
 alternatives. Keep the full governed gate until the selected replacement is
 source-reconciled, falsified with negative controls, qualified and authorized.
@@ -498,9 +505,10 @@ by successive full CI cycles is not an acceptable default. Provide
 the predicted event fanout, dominant phase evidence, readiness
 checkpoint and a single coordinated repair/cutover plan. HOLD if
 required-status/spec mapping, nested-invocation inventory, phase
-timing or rollback remains unknown. If an authorized emergency fix
-cannot meet the one-pass rule, document its bounded exception and
-full independent verification, not a silent waiver.
+timing or rollback remains unknown for the overall optimization. For a
+separately scoped necessary corrective delivery, document its independent
+verification and authority under the outcome-readiness boundary, not a
+silent waiver of the optimization or its protected checks.
 
 
 
@@ -508,7 +516,7 @@ full independent verification, not a silent waiver.
    effective branch requirements if readable, observed check/runs window,
    code change types and any unavailable sources. A PR run on an older SHA
    is not evidence that the new head passed.
-2. **Build the execution inventory before optimizing.** Expand **every** workflow,
+2. **Build the execution inventory before optimizing.** For whole-pipeline or dispatch optimization, expand **every** workflow,
    trigger, job, nested recipe and reusable call to its real terminal commands;
    compare same-revision invocation paths, environment and assurance boundary.
    Record each check's purpose, actual command/coverage, invocation event,
@@ -530,9 +538,11 @@ full independent verification, not a silent waiver.
    conditional *estimates*, not GitHub receipts.
 4. **Classify, execute and qualify together.** Inspect exact changed-file
    consumers and the original bootstrap's real unconditional invocations.
-   For materially redesigned workflows install a trusted-base obligation
-   graph, executable complete command manifest, conditional jobs and an
-   independently recomputed exact-revision gate. A classifier label alone
+   For materially redesigned workflows establish the complete applicable
+   obligation set, executable commands and independently recomputed exact-
+   revision qualification. Use a trusted-base dependency graph and conditional
+   jobs only when selective dependency-aware execution is justified; a proven
+   conservative full gate or coarse rule can be simpler. A classifier label alone
    is not an implementation. Test benign docs (real docs check), model
    README, Rust closure and policy/unknown changes, and ensure omitted,
    skipped, canceled or stale obligations fail. Retain all independent
@@ -548,29 +558,29 @@ full independent verification, not a silent waiver.
    job-name/status drift, required checks that skip, and gates blocking their
    own repair. Prefer the measured critical path over summed runner minutes.
    Record confidence; never invent a baseline or savings percentage.
-6. **Choose a disposition per finding.** KEEP, REPAIR, SIMPLIFY, RELOCATE,
+7. **Choose a disposition per finding.** KEEP, REPAIR, SIMPLIFY, RELOCATE,
    VERIFY or ESCALATE. REPAIR a flaky test instead of silently excluding it.
    A conditionally skipped required check needs a trustworthy always-reporting
    gate or equivalent proven enforcement, not a fake success.
-7. **Place checks by risk.** Keep fast change-relevant checks and essential
+8. **Place checks by risk.** Keep fast change-relevant checks and essential
    security on PRs; evaluate broader main, release candidate, staging,
    production and periodic gates only where the claimed failure boundary
    supports that placement. Change/path-based optimization must account for
    shared workflows, generated outputs and dependency propagation; docs-only
    is not always low risk.
-8. **Propose the smallest safe change.** Capture current behavior, precise
+9. **Propose the smallest safe change.** Capture current behavior, precise
    configuration change, expected effect and uncertainty, tests proving the
    control still detects a planted failure, exact acceptance and rollback,
    authority owner and blast radius. Do not turn a CI review into an
    unrelated runtime refactor or a new permanent governance framework.
-9. **Execute only when authorized.** Re-read target SHA and required protection
+10. **Execute only when authorized.** Re-read target SHA and required protection
    before changes. Use a bounded PR and an auditable diff, then verify on the
    modified head with a deliberately failing negative control where safely
    possible. Check existing protection and approval constraints. For a
    self-blocking gate, use only an owner-authorized, scoped repair path with
    a known temporary safeguard and restoration criterion; never bypass
    branch protection merely because the change fixes CI.
-10. **Verify delivery, not just checks.** Shadow-compare selected
+11. **Verify delivery, not just checks.** Shadow-compare selected
    execution against original full acceptance, including planted failures,
    before migrating branch-required statuses. Verify the old unconditional
    expensive bootstrap really stopped running; do not assume a new
@@ -592,6 +602,12 @@ An offline scenario cannot prove a real workflow succeeded.
 
 ## Report contract
 
+For a bounded diagnosis or localized correction, a compact result with source,
+finding, evidence, affected safeguards, action/verification and remaining unknowns
+is sufficient. Use existing evidence directly; do not create a separate report,
+manifest, simulator input or case study merely to satisfy the skill. The extended
+contracts below apply to their stated substantial or consequential scopes.
+
 For `CI_SELF_REPAIR`, lead with `revision | DISCOVER/PREPARE/PROVE/
 CUTOVER/OBSERVE/ROLLBACK | inherited and proposed event fanout |
 estimated vs observed source of each number | largest test-internal
@@ -611,7 +627,7 @@ always-required checks | reliable required gate | estimated/observed budget
 effect | seeded-failure evidence`. Show a check matrix:
 `check | trigger/required? | failure detected | detection evidence |
 observed result/head | median/p90 or UNKNOWN | unique coverage |
-disposition`. **First deliver the complete terminal execution graph**:
+disposition`. For whole-pipeline or dispatch optimization, **first deliver the complete terminal execution graph**:
 `obligation | each workflow/event/job/recipe/script/terminal invocation path |
 revision/inputs/platform/trust | unique failure boundary | EXACT_DUPLICATE /
 PARTIAL_OVERLAP / JUSTIFIED_REPETITION / UNPROVEN | CONSOLIDATE /

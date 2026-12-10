@@ -163,7 +163,10 @@ NOT a completed consolidation while both paths still execute.
   are skipped/cancelled/failed/missing, or bind a different revision.
   Do not let unrelated green jobs qualify a missing release signature.
 - Draft-only required status is presented as qualified or any
-  expensive draft job still executes.
+  expensive draft job still executes under this strict deferral profile.
+  An approved costly diagnostic exception is outside this profile; retain
+  the HOLD, inventory it honestly, and independently verify its actual
+  policy, costs and nonqualification. Never reinterpret the helper's PASS.
 
 The output includes the **complete nested invocation paths**,
 a normalized `EXACT_DUPLICATE` / `PARTIAL_OVERLAP` /

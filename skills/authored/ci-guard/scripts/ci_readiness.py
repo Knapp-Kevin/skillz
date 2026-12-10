@@ -407,7 +407,27 @@ def evaluate(data, local_source=None):
         issues.append("NO_VIABLE_ARCHITECTURE_COMPARISON")
     alt = next((a for a in fit["alternatives"] if a["id"] == strategy_id), None)
     need(alt is not None, "selected strategy is not in canonical comparison")
-    if len(fit["alternatives"]) < 3 or len(fit["ranking_for_experiment"]) < 2:
+    # Count assessed strategy families, not submitted IDs.  The input has
+    # no authenticated architecture identity: identical declared assessments
+    # relabeled across families are ambiguous and cannot establish breadth.
+    # Explicit negative controls may justify rejection; unknown inputs cannot.
+    assessed = {}
+    for item in data["strategy_fit"]["alternatives"]:
+        fields = ("detector_parity", "required_status_and_spec_compatible",
+                  "stale_and_missing_receipts_refused", "rollback_defined")
+        if item["kind"] in {"coarse", "dependency"}:
+            fields += ("source_impact_complete", "transitive_dependencies_complete")
+        if item["evidence"] == "unknown" or any(item[k] is None for k in fields):
+            continue
+        signature = tuple(item[k] for k in (
+            "job_minutes", "critical_path_minutes", "maintenance_hours",
+            "detector_parity", "required_status_and_spec_compatible",
+            "stale_and_missing_receipts_refused", "rollback_defined"))
+        # Selective-only fields are checked above for completeness, but
+        # cannot distinguish a renamed nonselective assessment.
+        assessed.setdefault(signature, set()).add(item["kind"])
+    families = {next(iter(kinds)) for kinds in assessed.values() if len(kinds) == 1}
+    if len(families) < 3 or alt["kind"] not in families:
         issues.append("INSUFFICIENT_ALTERNATIVE_COMPARISON")
     if alt["disposition"] != "CANDIDATE_FOR_VALIDATION":
         issues.append("SELECTED_STRATEGY_UNQUALIFIED")
@@ -416,10 +436,12 @@ def evaluate(data, local_source=None):
     if data["strategy_fit"]["baseline"]["evidence"] != "observed":
         issues.append("BASELINE_NOT_OBSERVED")
     baseline = data["strategy_fit"]["baseline"]
-    raw_alt = next(a for a in data["strategy_fit"]["alternatives"]
-                   if a["id"] == strategy_id)
-    runner_saving = 100 * (baseline["job_minutes"] - raw_alt["job_minutes"]) / baseline["job_minutes"]
-    critical_saving = 100 * (baseline["critical_path_minutes"] - raw_alt["critical_path_minutes"]) / baseline["critical_path_minutes"]
+    base_runner = float(baseline["job_minutes"])
+    base_critical = float(baseline["critical_path_minutes"])
+    runner_saving = 100 * ((base_runner - alt["job_minutes"]) / base_runner)
+    critical_saving = 100 * ((base_critical - alt["critical_path_minutes"]) / base_critical)
+    need(math.isfinite(runner_saving) and math.isfinite(critical_saving),
+         "nonfinite derived savings percentage")
     if obj["primary"] in {"runner_and_critical_path", "runner_minutes"} and runner_saving < min_runner:
         issues.append("PRIMARY_RUNNER_SAVINGS_BELOW_THRESHOLD")
     if obj["primary"] in {"runner_and_critical_path", "critical_path"} and critical_saving < min_critical:
