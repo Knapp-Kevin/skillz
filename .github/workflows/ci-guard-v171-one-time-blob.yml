@@ -1,4 +1,4 @@
-name: CI Guard one-time verified registry blob transport
+name: CI Guard one-time verified registry Git transport
 on:
   push:
     branches: ['scratch/861-v171-registry-blob-20261210']
@@ -7,7 +7,7 @@ permissions:
   contents: read
 jobs:
   transport:
-    if: ${{ github.repository == 'Knapp-Kevin/skillz' && github.ref == 'refs/heads/scratch/861-v171-registry-blob-20261210' && github.event.before == '1bd7c1a2df003e283f87197c2d6100d8e0156711' }}
+    if: ${{ github.repository == 'Knapp-Kevin/skillz' && github.ref == 'refs/heads/scratch/861-v171-registry-blob-20261210' && github.event.before == '992333820fd8c2fdd378ed2d74fb4d6933a5a681' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 3
     permissions:
@@ -27,13 +27,23 @@ jobs:
           python3 -B engine/index_freshness.py --root . --commit "$SOURCE" --candidate "$RUNNER_TEMP/ci-guard-registry.csv"
           printf '%s  %s\n' '819a34ce7266cb759e7ec214f224048e606d9d10ccc0ff75f8a49b40e6bb6868' "$RUNNER_TEMP/ci-guard-registry.csv" | sha256sum --check
           test "$(git hash-object "$RUNNER_TEMP/ci-guard-registry.csv")" = '72555577ba249100b81690edf171e28a51cf5f72'
-          python3 -c 'import json,pathlib,sys; json.dump({"content":pathlib.Path(sys.argv[1]).read_bytes().decode("utf-8"),"encoding":"utf-8"},sys.stdout,ensure_ascii=False)' "$RUNNER_TEMP/ci-guard-registry.csv" > "$RUNNER_TEMP/blob.json"
-      - name: Store only the verified Git blob, no ref or release changes
+          cp "$RUNNER_TEMP/ci-guard-registry.csv" registry/skills.csv
+          git add -- registry/skills.csv
+          test "$(git diff --cached --name-only)" = 'registry/skills.csv'
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' -c commit.gpgsign=false commit -m 'chore: exact registry reconciliation transport (#861) [skip ci]'
+          test "$(git rev-parse HEAD^)" = "$SOURCE"
+          test "$(git rev-parse HEAD:registry/skills.csv)" = '72555577ba249100b81690edf171e28a51cf5f72'
+          test "$(git diff-tree --no-commit-id --name-only -r HEAD)" = 'registry/skills.csv'
+      - name: Push verified commit only to new scratch result branch
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
+          DEST: 'refs/heads/scratch/861-v171-registry-result-20261210'
         run: |
           set -euo pipefail
-          actual="$(gh api --method POST repos/Knapp-Kevin/skillz/git/blobs --input "$RUNNER_TEMP/blob.json" --jq .sha)"
-          test "$actual" = '72555577ba249100b81690edf171e28a51cf5f72'
-          printf 'Verified registry blob: %s\n' "$actual"
+          test "$DEST" = 'refs/heads/scratch/861-v171-registry-result-20261210'
+          test -z "$(git -c credential.helper= -c credential.helper='!gh auth git-credential' ls-remote --heads origin "$DEST")"
+          git -c credential.helper= -c credential.helper='!gh auth git-credential' push origin "HEAD:$DEST"
+          actual="$(git -c credential.helper= -c credential.helper='!gh auth git-credential' ls-remote --heads origin "$DEST" | cut -f1)"
+          test "$actual" = "$(git rev-parse HEAD)"
+          printf 'Verified result commit: %s\n' "$actual"
