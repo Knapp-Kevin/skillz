@@ -9,7 +9,9 @@ Use a risk matrix instead of universal gate rules:
 - Draft pull request: default to no expensive CI; one cheap required
   status may report `DRAFT_DEFERRED_NOT_QUALIFIED` with no checkout
   or verification. Separately authorized mandatory draft security checks
-  are explicit exceptions, not assumptions.
+  are explicit exceptions, not assumptions. Consider separately approved
+  bounded diagnostics when earlier actionable feedback can prevent costly
+  failed candidate runs or delay; they never qualify the merge.
 - Ready pull request: run change-relevant tests and critical trust,
   security and correctness controls against the current exact HEAD;
   reject stale or draft-only evidence and preserve merge protection.
@@ -24,6 +26,28 @@ Use a risk matrix instead of universal gate rules:
 
 For every proposed relocation ask whether a vulnerability can become
 irreversible *before* the next gate. If so, keep or replace its PR control.
+
+**Draft feedback comparison (when relevant)**
+
+Compare deferral against the smallest useful early diagnostic, not against
+an assumed full draft matrix. Include actual draft frequency, abandoned work,
+setup/allocation, false alarms, detection overlap, avoided failed candidate
+runs, repair and earliest actionable failure, and the final required gate
+under both strategies. For a simple matched synthetic trace, five two-minute
+diagnostics cost ten runner minutes. If they prevent a thirty-minute failed
+candidate attempt, the net modeled saving is twenty minutes; if no attempt
+is avoided, the overhead is ten minutes. This is arithmetic, not a measured
+failure rate, guaranteed saving or latency prediction. Consider local checks
+first where they provide equivalent timely feedback. If evidence is weak,
+retain deferral and propose a bounded experiment rather than blanket dispatch.
+
+An approved diagnostic policy specifies trusted triggers, exact revision,
+allowed checks, isolation, budget, cancellation, and a distinct nonqualifying
+status. It cannot replace a required ready, native, security or release gate;
+mandatory draft controls remain mandatory. Costly exceptions remain HOLD in
+the bundled strict deferral-profile helpers. Evaluate the actual exception
+with equivalent independent event, cost, receipt and protection evidence;
+never hide its jobs or label them cheap to obtain a synthetic PASS.
 
 **Experimental contract**
 1. Freeze baseline workflow and comparison change classes; collect measured
