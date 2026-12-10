@@ -7,7 +7,7 @@
     "node": ">=18"
   },
   "scripts": {
-    "test": "node tests.js"
+    "test": "node scripts/tests.js"
   },
   "license": "MIT"
 }
