@@ -120,12 +120,17 @@ local environment; do not fetch secrets or print credential-bearing logs.
 
 Draft PRs **skip the expensive CI path by default**, regardless of change
 category. A generated or materially redesigned GitHub Actions PR workflow
-must gate classification, bootstrap, build, test, model verification and
-every other costly job **before** checkout or runner setup. An unknown
+must gate the default qualification path (classification, bootstrap, build,
+test, model verification and other costly jobs) **before** checkout or
+runner setup. An unknown
 file, security-policy edit or dependency change does not automatically
 justify spending full CI minutes on an unmergeable draft. A separately
 approved, mandatory draft security/compliance check is an explicit
-exception, not an implicit opt-out from this default.
+exception, not an implicit opt-out from this default. Separately approved,
+bounded early diagnostics may run on drafts when their delivery value
+justifies the cost. Use [placement and experiment](components/placement-and-experiment.md)
+to compare deferral and early feedback; keep diagnostics distinct from
+required ready-state qualification, with trusted dispatch and isolation.
 
 If a branch-protected PR needs a stable required check, retain one cheap
 always-present `CI policy gate`. On drafts it returns the explicit
@@ -145,7 +150,9 @@ workflows and reusable bootstraps in a consumer repository must be
 independently inventoried and brought behind equivalent dispatch
 guards to realize savings. The optional `--stage draft` in the
 bundled generic classifier/planner remains **explicit opt-in**
-diagnostics, never the default workflow route nor a merge verdict.
+diagnostics, never the default workflow route nor a merge verdict. The
+strict deferral-profile tools still HOLD costly draft work; do not relabel
+or omit an approved exception to obtain PASS.
 Only comparable observed GitHub Actions receipts establish actual
 runner-minute or latency savings.
 
