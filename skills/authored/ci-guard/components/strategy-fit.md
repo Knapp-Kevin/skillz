@@ -80,18 +80,25 @@ owner-defined minimum runner-hours saving per graph maintenance hour,
 maximum accepted critical-path regression, baseline job minutes/critical path,
 and each alternative's kind, predicted metrics, evidence state, maintenance
 hours, source-proof reference, detector parity, required status/spec mapping,
-fresh-receipt guard, rollback, and (for a graph) complete source-impact and
-transitive mappings. An input or safeguard with unknown status is not PASS.
+fresh-receipt guard, rollback, and (for coarse or graph selection) complete
+source-impact and transitive-consumer coverage. Coarse coverage may be
+established by a simple conservative source rule; no graph is required.
+False or unknown coverage holds these selective candidates. An input or
+safeguard with unknown status is not PASS.
 
 A graph is `HOLD` if its source/consumer closure is incomplete, it lacks
 fresh assurance receipts, it exceeds the owner's critical-path tolerance,
-or it cannot justify its complexity over the declared horizon. Other
-strategies remain eligible where their narrower source obligations are proven.
+or it cannot justify its complexity over the declared horizon. Coarse selection also holds on incomplete or unknown source/consumer
+coverage; the graph-specific payback threshold does not apply to coarse
+selection. Other strategies remain eligible where their source obligations
+are proven.
 The output `OPTIONS_FOR_EXPERIMENT` only ranks *declared* candidates.
 `CANDIDATE_FOR_VALIDATION` does **not** mean deployable, approved or
 economically proved. The tool does not inspect GitHub, evaluate workflow YAML,
 authenticate supplied evidence, execute tests, change required checks or
-measure actual provider billing. The exact source/oracle and simulator
+measure actual provider billing. Inputs must be trusted local regular files;
+invalid or excessive input and nonfinite arithmetic produce a structured HOLD.
+The loader is not a race-proof filesystem custody mechanism. The exact source/oracle and simulator
 checks elsewhere in CI Guard remain mandatory for consequential changes.
 
 ## Decision record and rollout
