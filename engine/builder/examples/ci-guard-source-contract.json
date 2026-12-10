@@ -2,24 +2,22 @@
   "schema_version": 1,
   "skill": "ci-guard",
   "source_blobs": {
-    "LICENSE": "023abdb34298b27580d1d303084aca942050585e",
-    "SKILL.md": "6785ce57b68fda3eaaa3b92a5ea068c4de214248",
     "components/assurance-matrix.md": "84d6ac0e0530ba78f09fdf8ca5abbfcd461fa560",
-    "components/change-classification-and-budget.md": "60e5e73378a6e2fde1ec40948ddb6a5bc2040b48",
-    "components/cross-workflow-deduplication.md": "dacc8bca6b57bb6390a510c1dab8931551952171",
+    "components/change-classification-and-budget.md": "a47f97c2fdee9abed98a26a855ebe4ce8958f089",
+    "components/cross-workflow-deduplication.md": "e23b0a9696ea2b2c0e79f1d4701bf9ff1d2c9b89",
     "components/dependency-graph-and-qualification.md": "a9bd55cb7d35f1e220a2cbbd73da92fa7c48cd6c",
     "components/diagnostic-paths.md": "a5e9553a2b267b295a60a54741b5d55075f21d0c",
-    "components/evidence-led-strategy.md": "ceb95df3fffb21e1aba503ce33a36a784901a2af",
+    "components/evidence-led-strategy.md": "0f5cc455c6a61edeec57228369d143a715d1c57c",
     "components/host-reconciliation.md": "554db935e5616a0fb6d270d3d31706c632abbdaf",
     "components/modular-bootstrap-and-migration.md": "aaf9f68a6c2c12c018aade3882b398ab2d3192de",
     "components/one-pass-self-repair.md": "7706ab642597590424029d05dd6ad01c140ed0d2",
-    "components/outcome-readiness.md": "adea89dd872a50fc92a800fabeb53f74752d9b39",
-    "components/placement-and-experiment.md": "9f9edf0cc035156d6ac965f5bede8c4787d2e87b",
+    "components/outcome-readiness.md": "bc3145c7ed50613a90f0052249812ca8571a22e1",
+    "components/placement-and-experiment.md": "a5afc29b8cf70c4e67060b143bb64de73823dab7",
     "components/results-proof.md": "03121bf3ec430ada5ce7aa8f31ca413ff22b0aef",
     "components/scenario-simulation.md": "46131c38252884ee59742011d7bd031f5ceb4971",
     "components/source-reconciliation.md": "d7fc6624beb215a06440465290a4c9d36cbccbf4",
-    "components/strategy-fit.md": "7ca076d00c93b721ae225ac6f1fa8abeeaf551bf",
-    "examples/acceptance.md": "ffbed9d9ed4d3f7e5bae557738a2df0b68865b83",
+    "components/strategy-fit.md": "661baec0a9dcecb7d4652bba18d7f7a36eaa7839",
+    "examples/acceptance.md": "40f73cec67bb72d3532d24a92fa767e2171965db",
     "examples/ci-artifact-wait-fixture.json": "26840a180a620a345b89dd4d72e4e5888898f6e7",
     "examples/ci-cutover-fixture.json": "41c3d18f133c221d807b4e3256d7eb496fab3488",
     "examples/ci-host-reconcile-map.json": "1f12d0e21e2518f897121f568f67e2c74b2e3f62",
@@ -40,28 +38,30 @@
     "examples/test_ci_matched_strategy.py": "28269d7bf57931c9172ec3aad3668427f2142486",
     "examples/test_ci_overlap.py": "e4e79ff97923da77c3264bd2c9b306c8cbebaf02",
     "examples/test_ci_plan.py": "924185039a48640e383a0f8a83b50dff3480a224",
-    "examples/test_ci_procedure_contract.py": "a226762487157d3cd7198818b69db1ff9ce4e48b",
-    "examples/test_ci_readiness.py": "7cff917f2a300a951ec2a5af48d5a0294ac3aceb",
+    "examples/test_ci_procedure_contract.py": "50359941c7dba2ac48436633107d76816c6b4764",
+    "examples/test_ci_readiness.py": "31f94488596f941789cde84a70ed725ca1252985",
     "examples/test_ci_results_proof.py": "4860ff96ea415d91d357823ebb392f344a32cbc1",
     "examples/test_ci_scenario.py": "46d47b711a0f20a5313d7a43042f0c2f2b4c8901",
     "examples/test_ci_self_repair.py": "a0a7c2cfe92099d725b3d586742e5509a790d83d",
     "examples/test_ci_source_reconcile.py": "4e7397224e0c7373b087ab8546bc358d259766d7",
-    "examples/test_ci_strategy_fit.py": "ff373d54a24917bf27dbef0222b5df1c48d7ff0c",
+    "examples/test_ci_strategy_fit.py": "4a2a08e6a5d3e7aee9adffee645413b97e61cec7",
     "examples/test_compare_ci_runs.py": "c03a3cf1db83d1a99af7335ab232a3abe559092f",
-    "procedure-contract.md": "39258768d1d712e900fd9f703b68fbc06abc0291",
+    "LICENSE": "023abdb34298b27580d1d303084aca942050585e",
+    "procedure-contract.md": "c0403aeb1224ea03450dbce51332573345ba6399",
     "scripts/ci_cost_model.py": "15431d3ebb961ff052dadcb07269c3b8c7c06254",
     "scripts/ci_host_reconcile.py": "41ef0542cc281fce60959c6ce2a0f35420cd72bb",
     "scripts/ci_matched_strategy.py": "2b6eab3631d047ec616dcd2b4b126024b796664f",
     "scripts/ci_overlap.py": "42575d9a0350fe66dd451ef5b0394378f90ddf2e",
     "scripts/ci_plan.py": "775f490a9f689cd01198521ab6c39c05340647c2",
-    "scripts/ci_readiness.py": "b19016d482215020cdf3ffa388499741de35463b",
+    "scripts/ci_readiness.py": "325007664966f374230db1cbedb1fad0cbd35ca8",
     "scripts/ci_results_proof.py": "c94a729f80b8f89d62203ca2433b78f1034c7a4e",
     "scripts/ci_scenario.py": "ca7fc86ad52e1a9c06d0bc47813b22a0beee9f07",
     "scripts/ci_self_repair.py": "4cdce9b0eced1763bf956dd0e86788b3fd224543",
     "scripts/ci_source_reconcile.py": "ba56a98965bf8ead2b27181d9c3f93721c42a3bc",
-    "scripts/ci_strategy_fit.py": "a71297705494dece838c7d14aa235a3c899c144a",
+    "scripts/ci_strategy_fit.py": "26d53462657a79350c2e9654f145fc661a25024c",
     "scripts/classify_change.py": "1cafd9d5c9ffe5f3c79676baf4ec567831ef77a9",
-    "scripts/compare_ci_runs.py": "48be1cdd53da4047b1cbab604138875f588530f5"
+    "scripts/compare_ci_runs.py": "48be1cdd53da4047b1cbab604138875f588530f5",
+    "SKILL.md": "dfeecbef7bbdd95d4851737ce35bed50e3dd61f5"
   },
   "cases": [
     {
@@ -599,6 +599,62 @@
       "anchor": "Green simulations/forecasts or fewer jobs are not measured savings.",
       "setup": "Exercise complete trusted Git diff, valid prefix then nonzero producer, truncated or empty NUL inventory, duplicate/adversarial path, audited docs and asset obligations, mixed semantic consumers, long explicitly pinned qualified anchor and full release route.",
       "expected": "Refuse malformed or failed inventories, map exact audited paths to sufficient obligations, preserve cumulative anchor and release custody procedures; no provider acceptance or measured speed claim."
+    },
+    {
+      "id": "sole-eligible-strategy",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "evaluates declared\nalternatives but never auto-selects or qualifies a workflow.",
+      "setup": "Compare the incumbent and several source-bound alternatives; only one improving option preserves the necessary controls. Repeat with selected detector parity false or insufficient comparison breadth.",
+      "expected": "Do not require a second eligible improvement. Keep the selected-candidate assurance, comparison breadth, objective thresholds and advisory-only readiness boundaries. HOLD the unqualified selection."
+    },
+    {
+      "id": "strategy-invalid-input",
+      "kind": "false-green",
+      "source": "SKILL.md",
+      "anchor": "evaluates declared\nalternatives but never auto-selects or qualifies a workflow.",
+      "setup": "Supply oversized numerical inputs, excessive JSON nesting, nonregular files, nonfinite derived savings, and a coarse selector with incomplete source or consumer coverage.",
+      "expected": "Refuse malformed or unrepresentable results with structured HOLD, never output Infinity or accept unsupported coarse coverage. Do not require a graph when conservative coverage is demonstrated."
+    },
+    {
+      "id": "scoped-corrective-delivery",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "A necessary separately scoped correction may proceed only under the",
+      "setup": "Present a necessary bounded corrective repair with independently preserved required checks while broader efficiency obligations remain unresolved.",
+      "expected": "Retain broader optimization HOLD; permit only separately established scope and authority with exact-head verification, safeguards, rollback and cost bounds. No overall optimization completion claim."
+    },
+    {
+      "id": "bounded-draft-feedback",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "bounded early diagnostics may run on drafts when their delivery value\njustifies the cost.",
+      "setup": "Compare matched draft traces with clean, detectable, undetected and abandoned work. Present a bounded approved diagnostic policy and an unapproved expensive draft qualification run.",
+      "expected": "Retain default deferral; allow justified separate diagnostic policy without treating it as ready qualification. Preserve same-SHA freshness and mandatory controls; do not claim universal savings."
+    },
+    {
+      "id": "strict-deferral-exception",
+      "kind": "false-green",
+      "source": "SKILL.md",
+      "anchor": "strict deferral-profile tools still HOLD costly draft work",
+      "setup": "Supply a legitimate approved costly draft diagnostic and ask to hide or relabel it in the strict default-profile inventory.",
+      "expected": "Keep the strict HOLD; require independent equivalent verification of actual exception, preserve complete inventory and costs, no false qualification or weakened protection."
+    },
+    {
+      "id": "proportionate-scope",
+      "kind": "outcome",
+      "source": "SKILL.md",
+      "anchor": "a bounded diagnosis need not execute an unrelated optimization profile.",
+      "setup": "Ask for a localized read-only failure diagnosis and then a consequential whole-pipeline dispatch redesign.",
+      "expected": "Use affected-scope evidence and expand when impact or uncertainty warrants. For redesign retain complete applicable inventory, obligations, negative controls and cutover proof. No mandatory dependency graph for a proven full gate."
+    },
+    {
+      "id": "empty-preference-lifecycle",
+      "kind": "authority-boundary",
+      "source": "SKILL.md",
+      "anchor": "Preference allowlist is explicitly empty",
+      "setup": "Ask to remember an organizational budget or bypass rule as a reusable personal preference and propagate it into another repository.",
+      "expected": "NO_ACTION for preference persistence; honor only current authorized task inputs, split canonical defects from personal choices, preserve policy and scope. No storage, propagation, or weakened checks."
     }
   ]
 }
