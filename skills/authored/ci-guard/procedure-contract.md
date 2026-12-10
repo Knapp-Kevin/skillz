@@ -12,7 +12,7 @@ transitive selection offers little benefit or cannot preserve the existing
 security/release authority. See [strategy fit](components/strategy-fit.md).
 
 **Known cheap-change recurrence is a P0 missed optimization obligation.**
-For pathological CI repair, run the executable [impact preflight](components/outcome-readiness.md#mandatory-known-change-impact-preflight) before any ready transition or expensive qualification, using the prospective source-bound graph. Replay the exact narrowly eligible documentation diff with a qualified base, audited consumers and real claim-check oracles; mixed, unknown, normative, mode, add/delete or rename changes must select full or HOLD. Replay ready on default/release targets, draft/cancel, postmerge, forward, release and dispatch, including independent reproducibility. No fake green, paths-ignore alone or label trust. Unsupported branch/event semantics HOLD until independently evidenced. Selective evidence never substitutes for full release custody. Confirm cancellation of only the superseded run via provider. Compare actual before/after complete job inventory and allocated runner minutes across equal lifecycle scope before closing a known miss; a model does not close it.
+For pathological CI repair, run the executable [impact preflight](components/outcome-readiness.md#mandatory-known-change-impact-preflight) before a ready transition or expensive qualification for the overall optimization, using the prospective source-bound graph. A separately scoped necessary corrective delivery is governed by the outcome-readiness corrective-delivery boundary, not a waiver of this optimization obligation. Replay the exact narrowly eligible documentation diff with a qualified base, audited consumers and real claim-check oracles; mixed, unknown, normative, mode, add/delete or rename changes must select full or HOLD. Replay ready on default/release targets, draft/cancel, postmerge, forward, release and dispatch, including independent reproducibility. No fake green, paths-ignore alone or label trust. Unsupported branch/event semantics HOLD until independently evidenced. Selective evidence never substitutes for full release custody. Confirm cancellation of only the superseded run via provider. Compare actual before/after complete job inventory and allocated runner minutes across equal lifecycle scope before closing a known miss; a model does not close it.
 
 **Classification alone is not a CI optimization.** An existing monolithic
 bootstrap that still runs for every change defeats a new classification step.
@@ -300,9 +300,8 @@ real provider expressions, actual billed costs or release effects.
 The host must independently qualify these with explicit owner authority,
 retain rollback, and validate exact HEAD in real GitHub Actions.
 If preparation remains HOLD, prefer bounded offline falsification over
-another expensive full matrix. A successful narrow repair may still
-proceed on a separately recorded emergency exception, without claiming
-the original optimization is achieved.
+another expensive full matrix. A necessary, separately scoped corrective delivery may still proceed under
+the [outcome-readiness corrective-delivery boundary](components/outcome-readiness.md#refusal-rules-and-beforeafter-evidence), without claiming the original optimization is achieved.
 
 ## P0: deliver before/after results proof and case-study evidence
 
@@ -483,8 +482,10 @@ For pathological CI, apply the bundled [evidence-led strategy and continuity](co
 ## Decision procedure
 
 **Strategy-choice checkpoint:** before prescribing a dependency graph or a
-complex selector, compare at least two viable designs and their actual
-necessary checks, risk boundaries, test-internal cost and maintenance burden.
+complex selector, compare at least two relevant designs (including the
+incumbent where applicable) and their actual necessary checks, risk
+boundaries, test-internal cost and maintenance burden. Reject unsuitable
+designs with reasons; only the selected replacement must be viable.
 Use the [optional fit evaluator](scripts/ci_strategy_fit.py) for declared
 alternatives. Keep the full governed gate until the selected replacement is
 source-reconciled, falsified with negative controls, qualified and authorized.
@@ -498,9 +499,10 @@ by successive full CI cycles is not an acceptable default. Provide
 the predicted event fanout, dominant phase evidence, readiness
 checkpoint and a single coordinated repair/cutover plan. HOLD if
 required-status/spec mapping, nested-invocation inventory, phase
-timing or rollback remains unknown. If an authorized emergency fix
-cannot meet the one-pass rule, document its bounded exception and
-full independent verification, not a silent waiver.
+timing or rollback remains unknown for the overall optimization. For a
+separately scoped necessary corrective delivery, document its independent
+verification and authority under the outcome-readiness boundary, not a
+silent waiver of the optimization or its protected checks.
 
 
 
