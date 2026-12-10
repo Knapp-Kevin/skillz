@@ -38,5 +38,15 @@ class ProcedureContractTests(unittest.TestCase):
         self.assertIn("cannot certify costly draft exceptions", budget)
         self.assertIn("retain\n  the HOLD", overlap)
 
+    def test_scope_and_graph_proportionality(self):
+        procedure = (ROOT / "procedure-contract.md").read_text(encoding="utf8")
+        skill = (ROOT / "SKILL.md").read_text(encoding="utf8")
+        self.assertIn("report uninspected scope", procedure)
+        self.assertIn("Do not use a narrow label to conceal broader effects", procedure)
+        self.assertIn("only when selective dependency-aware execution is justified", procedure)
+        self.assertIn("a proven\n   conservative full gate or coarse rule", procedure)
+        self.assertIn("For whole-pipeline or dispatch optimization: Map entire terminal execution graph", skill)
+        self.assertIn("For whole-pipeline or dispatch optimization, expand **every** workflow", procedure)
+
 if __name__ == "__main__":
     unittest.main()
