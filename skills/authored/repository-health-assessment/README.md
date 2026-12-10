@@ -94,6 +94,9 @@ repository-health-assessment/
 ├── SKILL.md
 ├── LICENSE
 ├── package.json
+├── cli.js
+├── example.js
+├── tests.js
 ├── references/
 │   └── input.md
 └── scripts/
@@ -122,7 +125,7 @@ npm test
 
 Or run `node scripts/tests.js` directly. No npm dependency installation is necessary. Run the synthetic example and bundle verification as a separate first-use check. Test success proves only the exercised assertions; native host discovery, independent acceptance and release provenance remain separate.
 
-**Layout migration:** earlier packages documented root-level `node cli.js`, `node example.js` and `node tests.js` commands. Use the `scripts/` paths above with this layout. `npm test` remains the regression entrypoint. The rubric identity remains 0.9.0.
+**Layout migration:** the root-level `node cli.js`, `node example.js` and `node tests.js` commands remain compatible forwarding entrypoints. Prefer the `scripts/` paths above for new usage. `npm test` remains the regression entrypoint. The rubric identity remains 0.9.0.
 
 ## Adversarial review
 

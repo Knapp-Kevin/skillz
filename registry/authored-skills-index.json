@@ -1689,21 +1689,21 @@
       "license_verified_at": "2026-12-10",
       "provenance_path": "registry/skills/local-skills/repository-health-assessment.yaml",
       "verification_path": "registry/verification/local-skills/repository-health-assessment.yaml",
-      "skill_blob_sha": "99f049af87b22ca02cc03a485197a2498d7923e2",
-      "package_tree_sha": "c03ed540f57d17a17912282f6b0a4eebdf3cb739",
-      "package_file_count": 12,
+      "skill_blob_sha": "54d831eeece5c197b64430d5dd6649e17a8139f7",
+      "package_tree_sha": "3c044805b03f5251b7f0af8b6de981ac8a8c4a80",
+      "package_file_count": 15,
       "review_status": "needs-re-review",
       "review_score": "NOT_ASSESSED_NUMERIC_RUBRIC",
       "behavioral_validation": "not-run",
       "host_authority": "read-only",
       "publication_status": "reference-only-not-production-qualified",
       "rights_note": "Original MIT. Source assessment and authorized report generation only; no repository execution, settings changes, remediation or disclosure authority. External security scanner NOT_RUN.",
-      "package_version": "1.0.0",
+      "package_version": "1.1.0",
       "capability_paths": [
         "software-engineering/maintenance"
       ],
       "capability_mapping_ref": "docs/reviews/2026-12-10-repository-health-assessment-v100-admission.md",
-      "review_note": "Identity reconciliation only for the current 12-file tree c03ed540 (#1231 scripts/ and references/ layout, README, adversarial-review section), integrated by owner direction and NOT independently requalified; version decision pending. Author-lane local run, Node 22.23.5: native 129/129, synthetic example bundle verified, 10 assessed static profiles ready, two unassessed HOLD. The independent G5 ACCEPT_SCOPE covers only predecessor tree 20ba0fbc and is historical, not inherited: https://github.com/Knapp-Kevin/skillz/issues/1226#issuecomment-7576411925 Real host behavior NOT_RUN; no numeric quality or unchanged-use approval."
+      "review_note": "Version 1.1.0 successor preserves the published root CLI, example and test commands through forwarding entrypoints; #1231 layout and adversarial-review changes retained. Current 15-member tree 3c044805 is pending independent requalification. Author-lane results for 12-member predecessor c03ed540 are historical, not exact-current qualification. Independent G5 ACCEPT_SCOPE for published predecessor 20ba0fbc is historical: https://github.com/Knapp-Kevin/skillz/issues/1226#issuecomment-7576411925. Native host behavior NOT_RUN; no numeric quality or unchanged-use approval."
     }
   ]
 }

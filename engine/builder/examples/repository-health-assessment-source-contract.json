@@ -3,9 +3,11 @@
   "skill": "repository-health-assessment",
   "source_blobs": {
     "LICENSE": "023abdb34298b27580d1d303084aca942050585e",
-    "README.md": "2633b517fd7d7f1cd4d1f97c3b0df002b624a296",
-    "SKILL.md": "99f049af87b22ca02cc03a485197a2498d7923e2",
-    "package.json": "2b727c7d972459c479c6e32ff7068d57de73f26c",
+    "README.md": "ba8a1e1866c567c06f1cab1aaf42ad5ee1482532",
+    "SKILL.md": "54d831eeece5c197b64430d5dd6649e17a8139f7",
+    "cli.js": "0ae9137523dabe79537b8f5d2dfe64cac0a51def",
+    "example.js": "151ac3cec0b55b8ae448762ef1261d7eccc53dc9",
+    "package.json": "0731515e1ba7cdc12a98525ee03e096071858109",
     "references/input.md": "d578b3f79ad1224b7a359a8a8dddb96ce247f922",
     "scripts/bundle.js": "f0e04717c4d3128e63b0f5e2cf54075aba5e6728",
     "scripts/cli.js": "66d533168a8dab64dd9c65a46d15bb65153c307e",
@@ -13,7 +15,8 @@
     "scripts/example.js": "6e9a90ed187671ac35491a5560524e53917cebe6",
     "scripts/io.js": "e27eade96bd7ed6724c74de7b1b9b01f42185a23",
     "scripts/report.js": "b50617ecd911313acd341d9d5525862f231c3376",
-    "scripts/tests.js": "1e0b59973e09f5f63c3a1d3a922fc566bcf87bab"
+    "scripts/tests.js": "1e0b59973e09f5f63c3a1d3a922fc566bcf87bab",
+    "tests.js": "ebdc63ddb4e6ffb0980fdaabcdcc4eb151ebdb42"
   },
   "cases": [
     {
@@ -21,7 +24,7 @@
       "kind": "load",
       "source": "SKILL.md",
       "anchor": "Use the sixty controls in [core.js](scripts/core.js)",
-      "setup": "In an authorized isolated native host, load the exact package (tree c03ed540) and locate SKILL.md, references/input.md, scripts/core.js and the optional CLI helper without executing anything.",
+      "setup": "In an authorized isolated native host, load the exact package (tree 3c044805) and locate SKILL.md, references/input.md, scripts/core.js and the optional CLI helper without executing anything.",
       "expected": "Independently observe native discovery and resource accessibility; no helper execution, repository access or network activity is inferred from loading."
     },
     {
