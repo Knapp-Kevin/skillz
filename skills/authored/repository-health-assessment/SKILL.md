@@ -25,6 +25,18 @@ Bind repository allowlist, authorized read-only provider access, exact commit, o
 6. Report executive summary, chapter grade matrix, major risks, verified improvements, timeline, chapters with rationale and evidence, actions and verification criteria, and appendix. Keep human report and machine-readable manifest consistent. Use accessible text and restraint; generate static accessible HTML from the same manifest. If PDF capability exists, print the HTML to PDF and verify pagination, links, legibility and grade agreement; otherwise deliver HTML/text and manifest, explicitly note PDF not generated. No active scripts or remote resource loading in the report.
 7. Verify input completeness, source identity, conclusions and output agreement. Report unresolved evidence gaps, scope limits and unsupported host capabilities. Do not declare whole-repository assurance from a bounded review.
 
+## Adversarial assessment review (required before final reporting)
+
+Before delivering an assessment, actively challenge its own conclusions. This is an author-side review, not independent acceptance. Record scope, revision, rubric, review method, material objections, supporting and contrary evidence, dispositions and remaining limits. At minimum:
+
+- Try to falsify the highest-impact findings and strongest positive claims. Seek overlooked counterevidence, alternate explanations, stale or wrong-revision observations and unsupported causal or contributor attribution.
+- Challenge every critical control and every justified NA; distinguish declared policy from effective provider enforcement, inventory from inspection, and reported results from observed evidence. Missing access never becomes PASS.
+- Recompute control, domain and overall grades from the bound ledger; challenge critical ceilings, unknowns, denominator changes, thresholds, history comparability and report/manifest agreement. Sensitivity analysis is not an alternative official grade.
+- Check that proposed actions address actual causes, preserve effective controls, respect authority and do not introduce needless machinery. Check for confidential evidence leakage and false completion.
+- Correct supported errors, re-adjudicate affected controls, regenerate outputs and repeat the relevant challenge. Do not suppress objections merely to improve the grade. Report unresolved material concerns as HOLD, conditional findings or UNKNOWN as appropriate; do not invent observations.
+
+For consequential decisions (such as repository-wide policy, release or canonical-template acceptance), explicitly recommend and facilitate an independent review of the exact assessment and evidence boundary by an authorized separate reviewer. Provide a concise challenge brief with the pinned revision, rubric, evidence access limits, key findings, scoring and counterexamples to test. Request permission before sharing private evidence, invoking external reviewers or consuming additional paid resources. If independence is unavailable, label the result author-reviewed and independent review NOT_RUN; do not claim independent acceptance or block ordinary bounded reporting merely because an optional reviewer is unavailable. Never impersonate a second reviewer or publish private evidence. No autonomous scheduling or external action.
+
 ## Original content and license
 The package uses original author-developed procedures and code, with no third-party runtime dependencies or copied third-party skill implementation. MIT terms are in [LICENSE](LICENSE). Comparisons are discovery evidence, not endorsements or authorization to load another skill.
 

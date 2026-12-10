@@ -16,6 +16,7 @@ The assessment procedure is independent of the optional deterministic Node.js he
 - [Outputs and evidence boundaries](#outputs-and-evidence-boundaries)
 - [Package structure](#package-structure)
 - [Maintainer verification](#maintainer-verification)
+- [Adversarial review](#adversarial-review)
 - [Privacy and authority](#privacy-and-authority)
 - [License and feedback](#license-and-feedback)
 
@@ -122,6 +123,10 @@ npm test
 Or run `node scripts/tests.js` directly. No npm dependency installation is necessary. Run the synthetic example and bundle verification as a separate first-use check. Test success proves only the exercised assertions; native host discovery, independent acceptance and release provenance remain separate.
 
 **Layout migration:** earlier packages documented root-level `node cli.js`, `node example.js` and `node tests.js` commands. Use the `scripts/` paths above with this layout. `npm test` remains the regression entrypoint. The rubric identity remains 0.9.0.
+
+## Adversarial review
+
+Before delivering a report, the agent challenges its own findings, seeks counterevidence, rechecks grades and applicability, and corrects supported mistakes. It records unresolved objections rather than hiding uncertainty. For consequential decisions, it recommends a genuinely separate authorized review of the exact assessment and evidence. Author-side challenge is not independent acceptance; unavailable review is explicitly marked NOT_RUN. Private evidence is not shared or sent to a reviewer without authorization.
 
 ## Privacy and authority
 
