@@ -1,0 +1,39 @@
+name: CI Guard one-time verified registry blob transport
+on:
+  push:
+    branches: ['scratch/861-v171-registry-blob-20261210']
+    paths: ['.github/workflows/ci-guard-v171-one-time-blob.yml']
+permissions:
+  contents: read
+jobs:
+  transport:
+    if: ${{ github.repository == 'Knapp-Kevin/skillz' && github.ref == 'refs/heads/scratch/861-v171-registry-blob-20261210' && github.event.before == '1bd7c1a2df003e283f87197c2d6100d8e0156711' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: '1bd7c1a2df003e283f87197c2d6100d8e0156711'
+          persist-credentials: false
+      - name: Reproduce pinned generator output and verify exact bytes
+        shell: bash
+        env:
+          SOURCE: '1bd7c1a2df003e283f87197c2d6100d8e0156711'
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$SOURCE"
+          python3 -B engine/index_freshness.py --root . --commit "$SOURCE" --candidate "$RUNNER_TEMP/ci-guard-registry.csv"
+          printf '%s  %s\n' '819a34ce7266cb759e7ec214f224048e606d9d10ccc0ff75f8a49b40e6bb6868' "$RUNNER_TEMP/ci-guard-registry.csv" | sha256sum --check
+          test "$(git hash-object "$RUNNER_TEMP/ci-guard-registry.csv")" = '72555577ba249100b81690edf171e28a51cf5f72'
+          python3 -c 'import json,pathlib,sys; json.dump({"content":pathlib.Path(sys.argv[1]).read_bytes().decode("utf-8"),"encoding":"utf-8"},sys.stdout,ensure_ascii=False)' "$RUNNER_TEMP/ci-guard-registry.csv" > "$RUNNER_TEMP/blob.json"
+      - name: Store only the verified Git blob, no ref or release changes
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          actual="$(gh api --method POST repos/Knapp-Kevin/skillz/git/blobs --input "$RUNNER_TEMP/blob.json" --jq .sha)"
+          test "$actual" = '72555577ba249100b81690edf171e28a51cf5f72'
+          printf 'Verified registry blob: %s\n' "$actual"
