@@ -422,8 +422,9 @@ def evaluate(data, local_source=None):
         signature = tuple(item[k] for k in (
             "job_minutes", "critical_path_minutes", "maintenance_hours",
             "detector_parity", "required_status_and_spec_compatible",
-            "stale_and_missing_receipts_refused", "rollback_defined",
-            "source_impact_complete", "transitive_dependencies_complete"))
+            "stale_and_missing_receipts_refused", "rollback_defined"))
+        # Selective-only fields are checked above for completeness, but
+        # cannot distinguish a renamed nonselective assessment.
         assessed.setdefault(signature, set()).add(item["kind"])
     families = {next(iter(kinds)) for kinds in assessed.values() if len(kinds) == 1}
     if len(families) < 3 or alt["kind"] not in families:

@@ -373,7 +373,7 @@ between a distinct assessed rejection and unevaluated or duplicated filler.
 | --- | --- |
 | Selected replacement and two copies of the baseline, including renamed proof labels | HOLD: INSUFFICIENT_ALTERNATIVE_COMPARISON |
 | Same-family variants with different cost estimates | HOLD if fewer than three assessed families remain |
-| Identical assessment relabeled as a different family | HOLD if breadth depends on ambiguous assessments |
+| Identical common assessment relabeled as a different family, including altered selective-only fields | HOLD if breadth depends on ambiguous assessments |
 | Unknown alternative evidence or applicable control | Do not count toward assessed breadth |
 | Incumbent, eligible replacement and distinct assessed rejection | Advisory READY only if all other checks pass; no dispatch or cutover authority |
 

@@ -47,8 +47,11 @@ Create one JSON envelope with fields:
   three substantively assessed strategy families (which may include retaining
   the incumbent). Count each declared kind at most once; unknown cost evidence
   or unknown applicable safeguards do not count. Identical declared metrics
-  and safeguard assessments relabeled across kinds are ambiguous and excluded
-  from the breadth count, even if identifiers or proof-reference labels differ.
+  and common safeguard assessments relabeled across kinds are ambiguous and
+  excluded from the breadth count, even if identifiers, proof-reference
+  labels or selective-only fields differ. The selective-only safeguards
+  still require known values for selective candidates. This conservative
+  screen may HOLD genuine approaches with identical common assessments.
   The selected family must be represented in that count. Only the selected
   candidate must be eligible; a distinct assessed rejection with explicit
   negative findings can count as comparative evidence, not as an eligible

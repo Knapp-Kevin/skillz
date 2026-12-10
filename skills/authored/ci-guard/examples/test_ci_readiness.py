@@ -233,11 +233,15 @@ class ReadinessContract(unittest.TestCase):
         options = case["strategy_fit"]["alternatives"]
         baseline = options[0]
         selected = next(x for x in options if x["id"] == case["selected_strategy"])
-        case["strategy_fit"]["alternatives"] = [
-            selected, baseline, dict(baseline, id="fake-stage", kind="stage",
-                                     proof_reference="different label")]
-        self.assertIn("INSUFFICIENT_ALTERNATIVE_COMPARISON",
-                      ci_readiness.evaluate(case)["issues"])
+        for changes in ({}, {"source_impact_complete": True},
+                        {"transitive_dependencies_complete": False}):
+            with self.subTest(changes=changes):
+                case["strategy_fit"]["alternatives"] = [
+                    selected, baseline,
+                    dict(baseline, id="fake-stage", kind="stage",
+                         proof_reference="different label", **changes)]
+                self.assertIn("INSUFFICIENT_ALTERNATIVE_COMPARISON",
+                              ci_readiness.evaluate(case)["issues"])
 
     def test_unknown_evidence_or_control_does_not_count_as_assessment(self):
         for changes in ({"evidence": "unknown"}, {"detector_parity": None}):

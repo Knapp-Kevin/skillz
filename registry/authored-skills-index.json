@@ -1033,7 +1033,7 @@
       "provenance_path": "registry/skills/local-skills/ci-guard.yaml",
       "verification_path": "registry/verification/local-skills/ci-guard.yaml",
       "skill_blob_sha": "a6177ceb87d4a24a74d0df53a68dbfdfe05999e7",
-      "package_tree_sha": "db8f6eb31163870205f6f9a3ab8a609bf0759c6f",
+      "package_tree_sha": "1da39c0041b69e789cf92d30388c81b91fe009e0",
       "package_file_count": 61,
       "review_status": "needs-re-review",
       "review_score": "NOT_ASSESSED_UPDATED_SOURCE",
