@@ -372,7 +372,9 @@ running without a documented independent-detection rationale.
 `--verify-cutover` mode must fail if the old path still executes,
 a required candidate/release terminal or exact-revision success receipt
 is absent, a skipped/stale/failed receipt is counted, or draft work
-runs expensive checks. Disabled old paths require explicit revision-bound
+runs expensive checks under the strict default deferral profile. The helper
+cannot certify costly approved draft exceptions; preserve its HOLD and use
+independent equivalent verification of the actual exception. Disabled old paths require explicit revision-bound
 retirement evidence; unknown triggers, conditions, matrices or inventory
 completeness are blockers. The strict gate only checks an
 analyst-supplied graph. Even a structural PASS does **not** certify
@@ -442,7 +444,9 @@ matching data, not commands.
 
 The **optional manually invoked** draft analysis route can offer
 targeted feedback after explicit host authorization; default draft
-workflow dispatch skips it. Within that opt-in classifier, the draft
+workflow dispatch skips it. Separately approved diagnostic workflows may
+provide bounded nonqualifying feedback under the placement experiment;
+this does not change the bundled default route or authorize dispatch. Within that opt-in classifier, the draft
 route provides targeted feedback only for established impact:
 ordinary executable/model/dependency changes can defer costly full acceptance
 until candidate review, without a merge-ready claim. Workflow, governance,
