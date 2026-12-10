@@ -44,7 +44,10 @@ Create one JSON envelope with fields:
 - `overlap_graph`: expanded nested terminal graph for `ci_overlap.audit`.
 - `strategy_fit`: original alternative comparison input for
   `ci_strategy_fit.evaluate`, including observed baseline and at least
-  three alternatives, with **at least two viable experiments**.
+  three compared alternatives (which may include retaining the incumbent).
+  Only the selected candidate must be eligible; rejected alternatives count
+  as comparative evidence, not as eligible replacements. Do not invent a
+  second eligible improvement to satisfy a count.
 - `scenario_manifest`: original normalized v3 input for `ci_scenario.run`,
   including a selected design with a clean successful full ready scenario
   and a matched injected failure/cancellation. Source, event, route, paths,
@@ -88,9 +91,14 @@ budget.
 A real reduction in idle runner waiting may still be valuable. Record it as
 `INTERIM_REPAIR_IMPLEMENTED` and preserve the outstanding economic/assurance
 gates; do not quietly redefine the original requested objective as an
-optional "later phase." Emergency safety remediation can be separately
-authorized, explicitly scoped and audited, but must not be counted as the
-overall CI efficiency win.
+optional "later phase." A necessary, independently justified corrective delivery (including an
+emergency safety repair) may proceed under separately established scope and
+authority, with its own exact-head verification, applicable protected checks,
+negative controls, rollback and bounded cost. Preserve the existing governed
+qualification path or prove equivalent assurance; do not introduce unqualified
+selective routing. Keep the broader optimization on HOLD with its missed
+obligations and next evidence. This is not a readiness override or permission
+to relabel an incomplete optimization as complete.
 
 `READY_FOR_ONE_QUALIFICATION` means the *supplied, locally recomputed*
 materials no longer contain an identified preflight contradiction. It is
@@ -240,7 +248,7 @@ matched forced claim-job failure. Full-only verify/produce/qualify jobs
 must not be relocated to downstream docs events; release replay retains
 full route and required side effects, not a release qualification.
 Require all modeled job rosters, runner budgets and lifecycle effects.
-Any known optimization obligation still unaddressed by the prospective plan blocks readiness. Actual provider closure is separate and remains pending until matched host evidence exists.
+Any known optimization obligation still unaddressed by the prospective plan blocks overall optimization readiness and cutover. Separately scoped corrective delivery follows the safeguards above; it does not close the missed obligation. Actual provider closure is separate and remains pending until matched host evidence exists.
 No branch-specific trigger semantics, real docs oracle, cancellation,
 status authenticity, actual runner allocation or full release evidence
 is established by this replay. Target refs are declarative; normalized
