@@ -56,5 +56,32 @@ class ProcedureContractTests(unittest.TestCase):
                      "LOCAL_PREFERENCE", "split MIXED"):
             self.assertIn(term, skill)
 
+    def test_optional_feedback_routes_preserve_privacy_and_authority(self):
+        skill = (ROOT / "SKILL.md").read_text(encoding="utf8")
+        footer = skill.split("## Optional, anonymized-content skill feedback", 1)[1]
+        for marker in ("agent-skill-feedback.yml",
+                       "agent-skill-outcome.yml",
+                       "not required",
+                       "successful outcomes",
+                       "voluntary professional observations",
+                       "unverified claims",
+                       "not certification or release prerequisites",
+                       "categorical fields",
+                       "claimed evidence tier",
+                       "fictional",
+                       "explicitly authorized public posting",
+                       "exact categorical draft",
+                       "account exposure",
+                       "otherwise offer",
+                       "Never submit",
+                       "reidentification",
+                       "only the **content** can be anonymized",
+                       "not the account identity",
+                       "No telemetry",
+                       "automatic reporting",
+                       "background network activity"):
+            self.assertIn(marker, footer)
+        self.assertNotIn("General canonical defects only", footer)
+
 if __name__ == "__main__":
     unittest.main()
