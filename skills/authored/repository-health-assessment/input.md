@@ -10,4 +10,6 @@ Only original synthetic inputs permitted in public development fixtures. Private
 `node example.js current` emits an invented current ledger; `node example.js history` emits the invented prior ledger array. Neither reads repository data. Redirect into new files only in an authorized temporary directory; then use the ordinary CLI and verify the output. Expected overall C, determinate, coverage approximately 97.7%, one evidenced resolution and one current critical finding. PDF page counts depend on the renderer and input; verify the actual printed artifact. This is an author fixture, not a consumer or native-host acceptance receipt.
 
 
+Package version 1.0.0 retains rubric identity 0.9.0; the version promotion and display corrections do not change grading, evidence adjudication, or the accepted ledger schema. No rubric migration is needed for valid 0.9.0 ledgers.
+
 v0.9.0 adds finding-specific contradiction rejection, explicit REPORTED findings, evidence-bound optional approval provenance and verified-empty inventory completion. A resolved finding may coexist with a failing primary control. Re-adjudicate original evidence before migrating older ledgers; do not infer approval, resolution or complete enumeration from old fields. Scoring weights and thresholds are unchanged.
