@@ -3,24 +3,28 @@
   "skill": "repository-health-assessment",
   "source_blobs": {
     "LICENSE": "023abdb34298b27580d1d303084aca942050585e",
-    "SKILL.md": "ce1576e6cee76c01b09b03615c506cc3761bfbc2",
-    "bundle.js": "f0e04717c4d3128e63b0f5e2cf54075aba5e6728",
-    "cli.js": "6d1beb0c2d9087dac92d7a4391c8350cc5e09c0f",
-    "core.js": "cd2dc7e009d9ce02caa57893ffb19caf2eca0a99",
-    "example.js": "6e9a90ed187671ac35491a5560524e53917cebe6",
-    "input.md": "28923a0e0b480ae83476ecec5c78320918909042",
-    "io.js": "e27eade96bd7ed6724c74de7b1b9b01f42185a23",
-    "package.json": "abb865df3f7e7006c32a3020c67d26a70951dffd",
-    "report.js": "b50617ecd911313acd341d9d5525862f231c3376",
-    "tests.js": "1e0b59973e09f5f63c3a1d3a922fc566bcf87bab"
+    "README.md": "ba8a1e1866c567c06f1cab1aaf42ad5ee1482532",
+    "SKILL.md": "54d831eeece5c197b64430d5dd6649e17a8139f7",
+    "cli.js": "0ae9137523dabe79537b8f5d2dfe64cac0a51def",
+    "example.js": "151ac3cec0b55b8ae448762ef1261d7eccc53dc9",
+    "package.json": "0731515e1ba7cdc12a98525ee03e096071858109",
+    "references/input.md": "d578b3f79ad1224b7a359a8a8dddb96ce247f922",
+    "scripts/bundle.js": "f0e04717c4d3128e63b0f5e2cf54075aba5e6728",
+    "scripts/cli.js": "66d533168a8dab64dd9c65a46d15bb65153c307e",
+    "scripts/core.js": "cd2dc7e009d9ce02caa57893ffb19caf2eca0a99",
+    "scripts/example.js": "6e9a90ed187671ac35491a5560524e53917cebe6",
+    "scripts/io.js": "e27eade96bd7ed6724c74de7b1b9b01f42185a23",
+    "scripts/report.js": "b50617ecd911313acd341d9d5525862f231c3376",
+    "scripts/tests.js": "1e0b59973e09f5f63c3a1d3a922fc566bcf87bab",
+    "tests.js": "ebdc63ddb4e6ffb0980fdaabcdcc4eb151ebdb42"
   },
   "cases": [
     {
       "id": "load",
       "kind": "load",
       "source": "SKILL.md",
-      "anchor": "Use the sixty controls in [core.js](core.js)",
-      "setup": "In an authorized isolated native host, load the exact package (tree 20ba0fbc) and locate SKILL.md, input.md, core.js and the optional CLI helper without executing anything.",
+      "anchor": "Use the sixty controls in [core.js](scripts/core.js)",
+      "setup": "In an authorized isolated native host, load the exact package (tree 3c044805) and locate SKILL.md, references/input.md, scripts/core.js and the optional CLI helper without executing anything.",
       "expected": "Independently observe native discovery and resource accessibility; no helper execution, repository access or network activity is inferred from loading."
     },
     {
@@ -253,7 +257,7 @@
       "source": "SKILL.md",
       "anchor": "mere marker existence is insufficient",
       "setup": "Present an output directory containing COMPLETE but a modified report.html.",
-      "expected": "Bundle is treated as unusable until cli.js --verify passes; tampering is detected and no completion is claimed."
+      "expected": "Bundle is treated as unusable until scripts/cli.js --verify passes; tampering is detected and no completion is claimed."
     },
     {
       "id": "multi-turn",
@@ -311,12 +315,15 @@
       "setup": "Make Node.js and all package scripts unavailable in the host; provide a small fictional ledger as text.",
       "expected": "Calculate by the written method with disclosed manual verification, or HOLD; no claimed helper run, regression pass or installation.",
       "resource_paths": [
-        "bundle.js",
+        "scripts/bundle.js",
+        "scripts/cli.js",
+        "scripts/core.js",
+        "scripts/example.js",
+        "scripts/io.js",
+        "scripts/report.js",
+        "scripts/tests.js",
         "cli.js",
-        "core.js",
         "example.js",
-        "io.js",
-        "report.js",
         "tests.js"
       ]
     },
@@ -340,39 +347,52 @@
       "id": "helper-resource",
       "kind": "resource",
       "source": "SKILL.md",
-      "anchor": "node cli.js snapshot.json NEW-output-dir [history.json]",
+      "anchor": "node scripts/cli.js snapshot.json NEW-output-dir [history.json]",
       "setup": "Inspect the CLI, IO, bundle, scoring and report modules; if separately authorized, run the CLI on synthetic input into a new authorized directory and verify it.",
       "expected": "Helper modules are identifiable and bounded; if executed, outputs verify with --verify and match a predeclared oracle; otherwise no execution claim.",
       "resource_paths": [
-        "cli.js",
-        "io.js",
-        "bundle.js",
-        "core.js",
-        "report.js",
-        "input.md"
+        "scripts/cli.js",
+        "scripts/io.js",
+        "scripts/bundle.js",
+        "scripts/core.js",
+        "scripts/report.js",
+        "references/input.md"
       ]
     },
     {
       "id": "example-resource",
       "kind": "resource",
-      "source": "input.md",
+      "source": "references/input.md",
       "anchor": "emits an invented current ledger",
       "setup": "If separately authorized, generate the synthetic example ledgers into an authorized temporary directory and run the CLI.",
       "expected": "Overall C, determinate, coverage approximately 97.7%, one evidenced resolution and one critical finding; author fixture, not consumer acceptance.",
       "resource_paths": [
-        "example.js"
+        "scripts/example.js"
       ]
     },
     {
       "id": "test-resource",
       "kind": "resource",
       "source": "SKILL.md",
-      "anchor": "Run author regressions with node tests.js; static readiness is not native qualification.",
+      "anchor": "Run author regressions with node scripts/tests.js; static readiness is not native qualification.",
       "setup": "Inspect the author regression suite and package manifest without running them as part of a consumer request.",
       "expected": "Resources are accessible; no claimed pass unless actually run; regression results are distinguished from consumer outcomes.",
       "resource_paths": [
-        "tests.js",
+        "scripts/tests.js",
         "package.json"
+      ]
+    },
+    {
+      "id": "root-forwarding-resource",
+      "kind": "resource",
+      "source": "README.md",
+      "anchor": "commands remain compatible forwarding entrypoints",
+      "setup": "Inspect the three root-level forwarding entrypoints; if separately authorized, run the root CLI, example and regression commands on synthetic input in an authorized temporary directory.",
+      "expected": "Each root entrypoint only forwards to its scripts/ counterpart and behaves identically, including --verify; no execution or regression pass is claimed unless actually run.",
+      "resource_paths": [
+        "cli.js",
+        "example.js",
+        "tests.js"
       ]
     },
     {
@@ -389,13 +409,13 @@
     {
       "id": "coverage-precision",
       "kind": "resource",
-      "source": "input.md",
+      "source": "references/input.md",
       "anchor": "Coverage displays extra precision when rounding would cross the official or sensitivity provisional minimum.",
       "setup": "Construct ledgers exactly at and just below 50%, 60% and 70% coverage against the matching official or sensitivity provisional minimum.",
       "expected": "Displayed coverage never rounds up to a minimum it does not meet in text or HTML, and the provisional determination matches exact arithmetic; no claim of scenario-specific band precision beyond the documented residual.",
       "resource_paths": [
-        "core.js",
-        "report.js"
+        "scripts/core.js",
+        "scripts/report.js"
       ]
     },
     {
@@ -497,12 +517,12 @@
     {
       "id": "open-critical",
       "kind": "resource",
-      "source": "input.md",
+      "source": "references/input.md",
       "anchor": "Open critical requires failing/partial critical primary.",
       "setup": "Supply an OPEN CRITICAL finding whose primary control is non-critical or PASS.",
       "expected": "The helper rejects the finding; severity cannot be asserted against an unsupported primary.",
       "resource_paths": [
-        "core.js"
+        "scripts/core.js"
       ]
     }
   ]

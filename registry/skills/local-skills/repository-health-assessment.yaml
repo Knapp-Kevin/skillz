@@ -1,7 +1,7 @@
 schema_version: 1
 skill_name: repository-health-assessment
 display_name: Repository Health Assessment
-skill_version: "1.0.0"
+skill_version: "1.1.0"
 source_id: local-skills
 source_repository: https://github.com/Knapp-Kevin/skillz
 source_path: skills/authored/repository-health-assessment/SKILL.md
@@ -18,14 +18,14 @@ permission_tier: read-only
 portability: high
 review_status: needs-re-review
 dependency_status: self-contained-node-stdlib
-dependencies: "Node 18+ declared; independent tests on Node 22.23.5 only. No external packages. PDF requires separate renderer."
-content_blob_sha: ce1576e6cee76c01b09b03615c506cc3761bfbc2
-complete_package_tree_sha: 20ba0fbce56a5e20f94ed58023b9ff35627400db
+dependencies: "Node 18+ declared; tests run on Node 22.23.5 only (independent for predecessor tree 20ba0fbc, author-lane for the current tree). No external packages. PDF requires separate renderer."
+content_blob_sha: 54d831eeece5c197b64430d5dd6649e17a8139f7
+complete_package_tree_sha: 3c044805b03f5251b7f0af8b6de981ac8a8c4a80
 authored_index_path: registry/authored-skills-index.json
 import_eligibility: review-required
 rationale: >-
-  Independent exact v1.0.0 G5 ACCEPT_SCOPE for stable portable reference only; owner independence ratified. Native 129/129, 39/42 mutation controls, 305528 oracle comparisons zero mismatches, 10 assessed static profiles ready, two unassessed HOLD. Real host behavior NOT_RUN; no numeric quality or unchanged-use approval. https://github.com/Knapp-Kevin/skillz/issues/1226#issuecomment-7576411925
+  Version 1.1.0 successor preserves the published root CLI, example and test commands through forwarding entrypoints; #1231 layout and adversarial-review changes retained. Current 15-member tree 3c044805 is pending independent requalification. Author-lane results for 12-member predecessor c03ed540 are historical, not exact-current qualification. Independent G5 ACCEPT_SCOPE for published predecessor 20ba0fbc is historical: https://github.com/Knapp-Kevin/skillz/issues/1226#issuecomment-7576411925. Native host behavior NOT_RUN; no numeric quality or unchanged-use approval.
   Legacy review_status retained by authored registry QA; the separate lifecycle verdict is not a numeric or consuming-host validation.
   External security scanner NOT_RUN. Scope and evidence authority must be independently verified.
-  Owner ratification: https://github.com/Knapp-Kevin/skillz/issues/1226#issuecomment-7576474951.
-  See docs/reviews/2026-12-10-repository-health-assessment-v100-admission.md.
+  Owner ratification of the predecessor review: https://github.com/Knapp-Kevin/skillz/issues/1226#issuecomment-7576474951.
+  Predecessor-tree evidence: docs/reviews/2026-12-10-repository-health-assessment-v100-admission.md.

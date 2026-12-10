@@ -1,22 +1,23 @@
 schema_version: 1
 skill_name: repository-health-assessment
-skill_version: "1.0.0"
+skill_version: "1.1.0"
 source_id: local-skills
 license_spdx: MIT
 license_evidence_path: skills/authored/repository-health-assessment/LICENSE
 copyright_holder: Kevin Knapp
 local_path: skills/authored/repository-health-assessment/SKILL.md
 fingerprint_algorithm: git-blob-sha1
-content_blob_sha: ce1576e6cee76c01b09b03615c506cc3761bfbc2
-complete_package_tree_sha: 20ba0fbce56a5e20f94ed58023b9ff35627400db
+content_blob_sha: 54d831eeece5c197b64430d5dd6649e17a8139f7
+complete_package_tree_sha: 3c044805b03f5251b7f0af8b6de981ac8a8c4a80
 characterized_at: "2026-12-10"
 reviewed_at: "2026-12-10"
 verification_status: needs-re-review
-verification_basis: exact-independent-scoped-stable-reference-qualification
+verification_basis: layout-and-adversarial-review-successor-pending-independent-requalification
 validation_status: passed-offline-contract-tests
 validation_note: >-
-  Independent native 129/129 tests, 39/42 mutation checks, 305528 independent scoring comparisons zero mismatches,
-  eight unchanged manifests, static admission checker ten assessed profiles ready, actual synthetic PDF output inspected.
+  Current v1.1.0 tree 3c044805, author-lane local run only (Node 22.23.5): native 129/129 tests through npm test and through the root
+  forwarding entrypoint; synthetic example bundle generated and digest-verified through both root and scripts/ CLI paths; static admission
+  checker ten assessed profiles ready. Independent requalification, mutation checks, independent scoring comparisons and PDF inspection NOT_RUN on this tree.
   Native consuming-host activation and effectiveness NOT_RUN; ChatGPT and openclaude-other unassessed HOLD.
 rubric: docs/skill-verification.md
 rubric_score: "NOT_ASSESSED_NUMERIC_RUBRIC"
@@ -27,8 +28,8 @@ tags:
   authority: [read-only]
   portability: [high]
 notes: >-
-  Independent exact v1.0.0 G5 ACCEPT_SCOPE for stable portable reference only; owner independence ratified. Native 129/129, 39/42 mutation controls, 305528 oracle comparisons zero mismatches, 10 assessed static profiles ready, two unassessed HOLD. Real host behavior NOT_RUN; no numeric quality or unchanged-use approval. https://github.com/Knapp-Kevin/skillz/issues/1226#issuecomment-7576411925
+  Version 1.1.0 successor preserves the published root CLI, example and test commands through forwarding entrypoints; #1231 layout and adversarial-review changes retained. Current 15-member tree 3c044805 is pending independent requalification. Author-lane results for 12-member predecessor c03ed540 are historical, not exact-current qualification. Independent G5 ACCEPT_SCOPE for published predecessor 20ba0fbc is historical: https://github.com/Knapp-Kevin/skillz/issues/1226#issuecomment-7576411925. Native host behavior NOT_RUN; no numeric quality or unchanged-use approval.
   External security scanner NOT_RUN; empirical rubric calibration and evidence authentication not established.
-  Legacy verification_status is required by authored feedback QA, not a reversal of scoped G5 ACCEPT_SCOPE.
-  Owner ratification: https://github.com/Knapp-Kevin/skillz/issues/1226#issuecomment-7576474951.
-  Exact evidence: docs/reviews/2026-12-10-repository-health-assessment-v100-admission.md.
+  Legacy verification_status is required by authored feedback QA; the predecessor G5 ACCEPT_SCOPE is neither reversed nor extended to the current tree.
+  Owner ratification of the predecessor review: https://github.com/Knapp-Kevin/skillz/issues/1226#issuecomment-7576474951.
+  Predecessor-tree evidence: docs/reviews/2026-12-10-repository-health-assessment-v100-admission.md.
