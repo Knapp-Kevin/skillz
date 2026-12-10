@@ -44,10 +44,17 @@ Create one JSON envelope with fields:
 - `overlap_graph`: expanded nested terminal graph for `ci_overlap.audit`.
 - `strategy_fit`: original alternative comparison input for
   `ci_strategy_fit.evaluate`, including observed baseline and at least
-  three compared alternatives (which may include retaining the incumbent).
-  Only the selected candidate must be eligible; rejected alternatives count
-  as comparative evidence, not as eligible replacements. Do not invent a
-  second eligible improvement to satisfy a count.
+  three substantively assessed strategy families (which may include retaining
+  the incumbent). Count each declared kind at most once; unknown cost evidence
+  or unknown applicable safeguards do not count. Identical declared metrics
+  and safeguard assessments relabeled across kinds are ambiguous and excluded
+  from the breadth count, even if identifiers or proof-reference labels differ.
+  The selected family must be represented in that count. Only the selected
+  candidate must be eligible; a distinct assessed rejection with explicit
+  negative findings can count as comparative evidence, not as an eligible
+  replacement. Do not invent a second eligible improvement. This conservative
+  source-declared screen cannot authenticate architecture distinctness or
+  evidence; independently verify actual approaches and proof references.
 - `scenario_manifest`: original normalized v3 input for `ci_scenario.run`,
   including a selected design with a clean successful full ready scenario
   and a matched injected failure/cancellation. Source, event, route, paths,

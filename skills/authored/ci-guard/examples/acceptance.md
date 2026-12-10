@@ -363,3 +363,21 @@ fails, a copied/mismatched static summary HOLDs, and strict CLI source
 binding rejects missing source input. No test executes fixture source
 oracles. A local source-bound receipt does not validate remote GitHub
 authenticity, live source dispatch, protected checks or actual economics.
+
+## v1.7.1 comparative-breadth regression
+
+The [readiness regressions](test_ci_readiness.py) exercise the distinction
+between a distinct assessed rejection and unevaluated or duplicated filler.
+
+| Case | Expected readiness behavior |
+| --- | --- |
+| Selected replacement and two copies of the baseline, including renamed proof labels | HOLD: INSUFFICIENT_ALTERNATIVE_COMPARISON |
+| Same-family variants with different cost estimates | HOLD if fewer than three assessed families remain |
+| Identical assessment relabeled as a different family | HOLD if breadth depends on ambiguous assessments |
+| Unknown alternative evidence or applicable control | Do not count toward assessed breadth |
+| Incumbent, eligible replacement and distinct assessed rejection | Advisory READY only if all other checks pass; no dispatch or cutover authority |
+
+These are synthetic regression designs; execution and real architecture identity
+require independent evidence. The conservative family screen may HOLD genuine
+same-family alternatives or identical declared assessments; it is not proof of
+semantic distinctness or authenticated evidence.

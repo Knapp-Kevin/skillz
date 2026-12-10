@@ -13,7 +13,7 @@ source evidence, unique-detector coverage, cost and failure tests. A small
 repository may correctly run every check on every change; a large monorepo
 may justify an exact source-to-obligation graph. Both outcomes are legitimate.
 
-Compare at least two relevant approaches before an expensive cutover:
+Compare at least three substantively assessed strategy families before one-run readiness, following the [readiness breadth contract](outcome-readiness.md). The standalone comparison helper may evaluate two approaches for preliminary diagnosis; this does not satisfy readiness. Relevant families include:
 
 1. **Keep full:** all changes legitimately require the same checks, or
    unknown source/spec/release dependencies prevent a safe narrower scope.
@@ -113,7 +113,7 @@ for consequential changes.
 ## Decision record and rollout
 
 Record: source revision | owner's objective | incumbent obligations and
-measured baseline | two or more investigated alternatives with rejection reasons | graph need or reason
+measured baseline | three or more substantively assessed strategy families with rejection reasons | graph need or reason
 against it | modeled vs observed costs | independent detectors | critical
 path and first failure | unknowns | rollback | selected next experiment.
 Use DISCOVER → JUSTIFY → SIMULATE → OPTIMIZE → PREPARE → PROVE → CUT OVER

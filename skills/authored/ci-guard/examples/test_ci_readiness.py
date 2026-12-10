@@ -203,6 +203,63 @@ class ReadinessContract(unittest.TestCase):
         self.assertIn("INSUFFICIENT_ALTERNATIVE_COMPARISON",
                       ci_readiness.evaluate(case)["issues"])
 
+    def test_duplicate_baselines_do_not_establish_comparison_breadth(self):
+        case = fixture()
+        options = case["strategy_fit"]["alternatives"]
+        baseline = copy.deepcopy(options[0])
+        selected = next(x for x in options if x["id"] == case["selected_strategy"])
+        for evidence in ("unknown", "observed"):
+            with self.subTest(evidence=evidence):
+                first = dict(baseline, id="baseline-a", evidence=evidence)
+                second = dict(baseline, id="baseline-b", evidence=evidence,
+                              proof_reference="renamed evidence reference")
+                case["strategy_fit"]["alternatives"] = [selected, first, second]
+                result = ci_readiness.evaluate(case)
+                self.assertEqual(result["status"], "HOLD")
+                self.assertIn("INSUFFICIENT_ALTERNATIVE_COMPARISON", result["issues"])
+
+    def test_same_family_cost_variations_do_not_establish_breadth(self):
+        case = fixture()
+        options = case["strategy_fit"]["alternatives"]
+        baseline = options[0]
+        selected = next(x for x in options if x["id"] == case["selected_strategy"])
+        case["strategy_fit"]["alternatives"] = [
+            selected, baseline, dict(baseline, id="baseline-variant", job_minutes=590)]
+        self.assertIn("INSUFFICIENT_ALTERNATIVE_COMPARISON",
+                      ci_readiness.evaluate(case)["issues"])
+
+    def test_relabelled_assessment_across_families_does_not_count(self):
+        case = fixture()
+        options = case["strategy_fit"]["alternatives"]
+        baseline = options[0]
+        selected = next(x for x in options if x["id"] == case["selected_strategy"])
+        case["strategy_fit"]["alternatives"] = [
+            selected, baseline, dict(baseline, id="fake-stage", kind="stage",
+                                     proof_reference="different label")]
+        self.assertIn("INSUFFICIENT_ALTERNATIVE_COMPARISON",
+                      ci_readiness.evaluate(case)["issues"])
+
+    def test_unknown_evidence_or_control_does_not_count_as_assessment(self):
+        for changes in ({"evidence": "unknown"}, {"detector_parity": None}):
+            with self.subTest(changes=changes):
+                case = fixture()
+                options = case["strategy_fit"]["alternatives"]
+                case["strategy_fit"]["alternatives"] = [
+                    options[0], options[2], dict(options[1], **changes)]
+                result = ci_readiness.evaluate(case)
+                self.assertEqual(result["status"], "HOLD")
+                self.assertIn("INSUFFICIENT_ALTERNATIVE_COMPARISON", result["issues"])
+
+    def test_distinct_assessed_rejection_counts_without_cutover_authority(self):
+        case = fixture()
+        options = case["strategy_fit"]["alternatives"]
+        case["strategy_fit"]["alternatives"] = [
+            options[0], options[2], dict(options[1], detector_parity=False)]
+        result = ci_readiness.evaluate(case)
+        self.assertEqual(result["status"], "READY_FOR_ONE_QUALIFICATION", result["issues"])
+        self.assertFalse(result["owner_authorization_granted"])
+        self.assertFalse(result["production_cutover_authorized"])
+
     def test_no_eligible_candidate_still_holds(self):
         case = fixture()
         for x in case["strategy_fit"]["alternatives"]:

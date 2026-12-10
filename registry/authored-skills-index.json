@@ -1033,7 +1033,7 @@
       "provenance_path": "registry/skills/local-skills/ci-guard.yaml",
       "verification_path": "registry/verification/local-skills/ci-guard.yaml",
       "skill_blob_sha": "a6177ceb87d4a24a74d0df53a68dbfdfe05999e7",
-      "package_tree_sha": "ad7610f2cf8175d8f2cdedc799037f254155f145",
+      "package_tree_sha": "db8f6eb31163870205f6f9a3ab8a609bf0759c6f",
       "package_file_count": 61,
       "review_status": "needs-re-review",
       "review_score": "NOT_ASSESSED_UPDATED_SOURCE",
@@ -1047,7 +1047,7 @@
         "software-engineering/maintenance"
       ],
       "capability_mapping_ref": "docs/reviews/2026-11-20-ci-guard-v1-3-classification-budget-review.md",
-      "review_note": "v1.7.1 author-frozen corrective candidate: strategy/readiness robustness, proportionate assurance, draft diagnostics and preference no-action boundary; independent review and release qualification pending.",
+      "review_note": "v1.7.1 author-frozen corrective candidate: strategy/readiness robustness, comparative-breadth remediation, proportionate assurance, draft diagnostics and preference no-action boundary; successor regression, independent review and release qualification pending.",
       "previous_reviewed_skill_blob_sha": "a98f04ad42fedec08d316605ba7d390c7de3b5f1",
       "previous_reviewed_package_tree_sha": "950bf5db6b9740bdd3fa92721ffb5a8a0fb9c258",
       "source_pr": "https://github.com/Knapp-Kevin/skillz/pull/854"

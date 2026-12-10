@@ -8,13 +8,13 @@ copyright_holder: Kevin Knapp
 local_path: skills/authored/ci-guard/SKILL.md
 fingerprint_algorithm: git-blob-sha1
 content_blob_sha: a6177ceb87d4a24a74d0df53a68dbfdfe05999e7
-complete_package_tree_sha: ad7610f2cf8175d8f2cdedc799037f254155f145
+complete_package_tree_sha: db8f6eb31163870205f6f9a3ab8a609bf0759c6f
 characterized_at: "2026-11-20"
 reviewed_at: "2026-11-22"
 verification_status: needs-re-review
 verification_basis: author-frozen-corrective-successor-independent-review-pending
 validation_status: not-run
-validation_note: "Prior 615/615 offline regression applies to the historical tree; successor regression pending. Native consumer behavior and provider outcomes NOT_RUN."
+validation_note: "Prior 616/616 offline regression applies to the rejected predecessor tree; comparative-breadth successor regression pending. Native consumer behavior and provider outcomes NOT_RUN."
 rubric: docs/skill-verification.md
 rubric_score: "NOT_ASSESSED_UPDATED_SOURCE"
 tags:

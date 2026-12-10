@@ -407,7 +407,26 @@ def evaluate(data, local_source=None):
         issues.append("NO_VIABLE_ARCHITECTURE_COMPARISON")
     alt = next((a for a in fit["alternatives"] if a["id"] == strategy_id), None)
     need(alt is not None, "selected strategy is not in canonical comparison")
-    if len(fit["alternatives"]) < 3:
+    # Count assessed strategy families, not submitted IDs.  The input has
+    # no authenticated architecture identity: identical declared assessments
+    # relabeled across families are ambiguous and cannot establish breadth.
+    # Explicit negative controls may justify rejection; unknown inputs cannot.
+    assessed = {}
+    for item in data["strategy_fit"]["alternatives"]:
+        fields = ("detector_parity", "required_status_and_spec_compatible",
+                  "stale_and_missing_receipts_refused", "rollback_defined")
+        if item["kind"] in {"coarse", "dependency"}:
+            fields += ("source_impact_complete", "transitive_dependencies_complete")
+        if item["evidence"] == "unknown" or any(item[k] is None for k in fields):
+            continue
+        signature = tuple(item[k] for k in (
+            "job_minutes", "critical_path_minutes", "maintenance_hours",
+            "detector_parity", "required_status_and_spec_compatible",
+            "stale_and_missing_receipts_refused", "rollback_defined",
+            "source_impact_complete", "transitive_dependencies_complete"))
+        assessed.setdefault(signature, set()).add(item["kind"])
+    families = {next(iter(kinds)) for kinds in assessed.values() if len(kinds) == 1}
+    if len(families) < 3 or alt["kind"] not in families:
         issues.append("INSUFFICIENT_ALTERNATIVE_COMPARISON")
     if alt["disposition"] != "CANDIDATE_FOR_VALIDATION":
         issues.append("SELECTED_STRATEGY_UNQUALIFIED")
