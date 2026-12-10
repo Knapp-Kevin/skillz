@@ -48,5 +48,13 @@ class ProcedureContractTests(unittest.TestCase):
         self.assertIn("For whole-pipeline or dispatch optimization: Map entire terminal execution graph", skill)
         self.assertIn("For whole-pipeline or dispatch optimization, expand **every** workflow", procedure)
 
+    def test_preference_lifecycle_has_empty_allowlist(self):
+        skill = (ROOT / "SKILL.md").read_text(encoding="utf8")
+        for term in ("Preference allowlist is explicitly empty", "at activation and closeout use NO_ACTION",
+                     "no preference storage, retrieval, update or revocation operation",
+                     "task inputs, not persistent preferences", "CANONICAL_CANDIDATE",
+                     "LOCAL_PREFERENCE", "split MIXED"):
+            self.assertIn(term, skill)
+
 if __name__ == "__main__":
     unittest.main()
