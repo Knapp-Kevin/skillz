@@ -19,6 +19,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          export PYTHONDONTWRITEBYTECODE=1
           base=83f4c65485ca5f8cf9c85b02ded69ac74b4973d5
           candidate=820df15d6ae67db6a8676126be5e65141bff62fd
           slug=critical-business-infrastructure-discovery
@@ -95,6 +96,7 @@ jobs:
           python3 -B scripts/qa/test_authored_feedback_contract.py
           python3 -B engine/builder/host_compat.py --skill "$slug" --require-authored-ready
           node docs/workbench/test.js
+          git status --porcelain
           test -z "$(git status --porcelain)"
           git diff --stat "$base" HEAD
           git log -2 --format='%H %P %s'
