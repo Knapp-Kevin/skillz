@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "snapshot_date": "2026-12-05",
-  "purpose": "Searchable governed review companions: 50 current authored, 995 external, 44 retired historical. Listing is not approval; wider discovery and historic evaluation ledgers remain separate.",
+  "snapshot_date": "2026-12-10",
+  "purpose": "Searchable governed review companions: 52 current authored, 995 external, 44 retired historical. Listing is not approval; wider discovery and historic evaluation ledgers remain separate.",
   "lookup": "For id source/skill, read registry/verification/source/skill.yaml and registry/skills/source/skill.yaml. Read complete exact source and license/notice evidence. Search retired_legacy_ids for historical context only; retirement or discovery is not reuse authority.",
-  "source_snapshot": "068a484a915c9eeeaca6bd33d5184be1714aadd5 plus exact C4/C5 v1.0.0 integration candidates; historical extension blocks retained.",
+  "source_snapshot": "cccd1d59c63c0906469cb84a57a232909459741a plus exact C2 v1.0.0 integration candidate; historical extension blocks retained.",
   "record_counts": {
-    "first_party": 51,
+    "first_party": 52,
     "third_party": 995,
-    "total": 1046
+    "total": 1047
   },
   "first_party_ids": [
     "local-skills/accounting-finance",
@@ -39,6 +39,7 @@
     "local-skills/motivation-focus-assessment",
     "local-skills/narrative-scene-gap-audit",
     "local-skills/offline-hyperv-qual-vm",
+    "local-skills/operational-resilience-and-recovery-feasibility",
     "local-skills/personal-operations-control-board",
     "local-skills/personality-assessment",
     "local-skills/pr-integration-surgeon",

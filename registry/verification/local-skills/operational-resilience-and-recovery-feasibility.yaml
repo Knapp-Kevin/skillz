@@ -1,0 +1,24 @@
+schema_version: 1
+skill_name: operational-resilience-and-recovery-feasibility
+skill_version: "1.0.0"
+source_id: local-skills
+copyright_holder: Kevin Knapp
+local_path: skills/authored/operational-resilience-and-recovery-feasibility/SKILL.md
+content_blob_sha: 4217fb72888b64f74840a862559a9dac80cc3f0e
+complete_package_tree_sha: 700ad72e9b2374304c565b4683cfd5def9bdeb2a
+license_spdx: MIT
+license_evidence_path: skills/authored/operational-resilience-and-recovery-feasibility/LICENSE
+fingerprint_algorithm: git-blob-sha1
+characterized_at: "2026-12-04"
+verification_status: needs-re-review
+verification_basis: candidate-whole-package-review-pending
+validation_status: not-run
+rubric: docs/skill-verification.md
+rubric_score: "NOT_ASSESSED_UPDATED_SOURCE"
+tags:
+  use_case: [business-operations, verification]
+  lifecycle: [discovery, verification]
+  characteristic: [evidence-first, traceable, safety-bounded]
+  authority: [read-only]
+  portability: [high]
+notes: "v1.0.0 staged version-only candidate; v0.9.0 exact predecessor ACCEPT_SCOPE issue #1067 comment 7466226815; current-standard final-version and integrated qualification pending; no observed behavior claim."

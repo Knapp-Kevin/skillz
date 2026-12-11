@@ -35,6 +35,7 @@ body:
         - "context-continuation-contract"
         - "data-protection-architecture-assessment"
         - "exposure-and-remediation-evidence-assurance"
+        - "operational-resilience-and-recovery-feasibility"
         - "decision-record-steward"
         - "decision-tradeoff-workbench"
         - "develop-melodic-motif"
