@@ -137,6 +137,7 @@ packages or historical repo-bound procedures that we do not own.
 | [Data Protection Architecture Assessment](data-protection-architecture-assessment/SKILL.md) | Assess existing protection evidence against approved criterion-object requirements | [ZIP](https://github.com/Knapp-Kevin/skillz/releases/latest/download/data-protection-architecture-assessment.zip) |
 | [Exposure and Remediation Evidence Assurance](exposure-and-remediation-evidence-assurance/SKILL.md) | Adjudicate supplied technical findings and remediation retest evidence | [ZIP](https://github.com/Knapp-Kevin/skillz/releases/latest/download/exposure-and-remediation-evidence-assurance.zip) |
 | [Operational Resilience and Recovery Feasibility](operational-resilience-and-recovery-feasibility/SKILL.md) | Assess existing scenario-bound service and recovery claims against approved targets | [ZIP](https://github.com/Knapp-Kevin/skillz/releases/latest/download/operational-resilience-and-recovery-feasibility.zip) |
+| [Critical Business Infrastructure Discovery](critical-business-infrastructure-discovery/SKILL.md) | Identify essential business outcomes and protection dependencies | [ZIP](https://github.com/Knapp-Kevin/skillz/releases/latest/download/critical-business-infrastructure-discovery.zip) |
 
 ## Use responsibly
 
