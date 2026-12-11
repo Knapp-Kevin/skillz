@@ -1,0 +1,51 @@
+name: CI Guard v1.7.1 public route proof (one-time)
+on:
+  push:
+    branches: [closeout/861-public-route-proof]
+    paths: ['.github/workflows/ci-guard-861-public-proof.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.repository == 'Knapp-Kevin/skillz'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      - name: Verify anonymous pinned and latest downloads
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib, io, json, urllib.request, zipfile
+          root = "https://github.com/Knapp-Kevin/skillz/releases/"
+          pinned = root + "download/authored-cccd1d59c63c0906469cb84a57a232909459741a/"
+          latest = root + "latest/download/"
+          expected = {"ci-guard.zip":"5775b1f406d6e9086338657c18ca51b8fad2c765d0e429f744de18cde98e637d","authored-download-manifest.json":"a2017153269a99a21fbbc50d65ab24a4d5b3c7419da5e782be17a2cc346a1cc6"}
+          for route in (pinned, latest):
+              for name, digest in expected.items():
+                  with urllib.request.urlopen(urllib.request.Request(route+name, headers={"User-Agent":"skillz-public-closeout"}),timeout=20) as response:
+                      data=response.read(20_000_000)
+                      assert response.status == 200
+                  actual=hashlib.sha256(data).hexdigest()
+                  assert actual==digest, (route,name,actual)
+                  print(route+name, "HTTP 200", len(data), actual)
+                  if name.endswith(".zip"):
+                      with zipfile.ZipFile(io.BytesIO(data)) as z:
+                          names=z.namelist()
+                          assert len(names)==61
+                          skill=[n for n in names if n=="SKILL.md" or n.endswith("/SKILL.md")]
+                          assert len(skill)==1
+                          entry=z.read(skill[0])
+                          assert hashlib.sha1(b"blob "+str(len(entry)).encode()+b"\0"+entry).hexdigest()=="b0f7dab003112458928931f34a9d67eabe457dfc"
+                          print("61 members; accepted entrypoint blob verified")
+                  else:
+                      manifest=json.loads(data)
+                      def walk(o):
+                          if isinstance(o,dict):
+                              if any(v=="ci-guard" for v in o.values() if isinstance(v,str)):
+                                  print("CI Guard manifest record:",json.dumps(o,sort_keys=True))
+                              for v in o.values(): walk(v)
+                          elif isinstance(o,list):
+                              for v in o: walk(v)
+                      walk(manifest)
+          PY
