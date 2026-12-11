@@ -102,6 +102,8 @@ class SourceTests(unittest.TestCase):
             "offline-hyperv-qual-vm": (10, 17, 5),
             "critical-business-infrastructure-discovery": (8, 61, 0),
             "operational-resilience-and-recovery-feasibility": (9, 45, 2),
+            "cybersecurity-visibility-baseline-assurance": (9, 65, 2),
+            "third-party-cybersecurity-dependency-assurance": (10, 37, 2),
             "data-protection-architecture-assessment": (10, 38, 2),
             "exposure-and-remediation-evidence-assurance": (9, 38, 0),
         }
@@ -296,6 +298,15 @@ class SourceTests(unittest.TestCase):
         self.assertIn("Ran 13 tests", run.stderr)
         self.assertIn("OK", run.stderr)
 
+    def test_c3_exact_offline_coverage_helper(self):
+        import subprocess
+        package = ROOT / "skills/authored/cybersecurity-visibility-baseline-assurance"
+        run = subprocess.run([sys.executable, "-B", "-m", "unittest",
+                              "test_coverage_check"], cwd=package,
+                             capture_output=True, text=True, timeout=30, check=True)
+        self.assertIn("Ran 8 tests", run.stderr)
+        self.assertIn("OK", run.stderr)
+
     def test_ci_guard_offline_nested_overlap_oracle(self):
         import subprocess
         package = ROOT / "skills/authored/ci-guard"
@@ -419,7 +430,7 @@ class SourceTests(unittest.TestCase):
         authored = {row["id"] for row in registry["skills"]}
         approved = {
             "operational-resilience-and-recovery-feasibility": ("capacity_model.py", "test_capacity_model.py", 10),
-            "cybersecurity-visibility-baseline-assurance": ("coverage_check.py", "test_coverage_check.py", 6),
+            "cybersecurity-visibility-baseline-assurance": ("coverage_check.py", "test_coverage_check.py", 8),
             "data-protection-architecture-assessment": ("matrix_check.py", "test_matrix_check.py", 13),
             "third-party-cybersecurity-dependency-assurance": ("period_coverage.py", "test_period_coverage.py", 6),
         }

@@ -1763,6 +1763,64 @@
         "business/risk"
       ],
       "review_note": "Staged version-only v1.0.0 candidate; predecessor G4 ACCEPT_SCOPE #1065 comments 7433236325 and 7447649132. 67 portable / 61 source-bound planned cases retained, exact final-version qualification and integration pending. No native behavior claim."
+    },
+    {
+      "id": "cybersecurity-visibility-baseline-assurance",
+      "display_name": "Cybersecurity Visibility Baseline Assurance",
+      "source_class": "first-party-authored",
+      "origin_issue": "https://github.com/Knapp-Kevin/skillz/issues/1068",
+      "package_path": "skills/authored/cybersecurity-visibility-baseline-assurance",
+      "entrypoint": "skills/authored/cybersecurity-visibility-baseline-assurance/SKILL.md",
+      "source_repository": "https://github.com/Knapp-Kevin/skillz",
+      "license_spdx": "MIT",
+      "license_file": "skills/authored/cybersecurity-visibility-baseline-assurance/LICENSE",
+      "license_inheritance": "Original Skillz content only; independent originality review pending.",
+      "copyright_holder": "Kevin Knapp",
+      "provenance_path": "registry/skills/local-skills/cybersecurity-visibility-baseline-assurance.yaml",
+      "verification_path": "registry/verification/local-skills/cybersecurity-visibility-baseline-assurance.yaml",
+      "skill_blob_sha": "bbb2576ffde8b936f58ddba7fc58e9406b0e3289",
+      "package_tree_sha": "4cceedd47a5ab2e235eda8ca0f3e2c8b7affd381",
+      "package_file_count": 9,
+      "review_status": "needs-re-review",
+      "review_score": "NOT_ASSESSED_UPDATED_SOURCE",
+      "behavioral_validation": "not-run",
+      "host_authority": "read-only",
+      "publication_status": "reference-only-not-production-qualified",
+      "rights_note": "Original development candidate; independent originality review pending.",
+      "package_version": "1.0.0",
+      "capability_paths": [
+        "business/risk"
+      ],
+      "review_note": "Staged version-only v1.0.0 candidate; exact v0.9.0 predecessor ACCEPT_SCOPE issue #1068 comment 7466448868. Current-standard final-version and integration review pending; 55 portable / 65 source-bound planned cases; eight helper tests on predecessor; unassessed ChatGPT and openclaude-other hosts remain HOLD. No native behavior claim."
+    },
+    {
+      "id": "third-party-cybersecurity-dependency-assurance",
+      "display_name": "Third-Party Cybersecurity Dependency Assurance",
+      "source_class": "first-party-authored",
+      "origin_issue": "https://github.com/Knapp-Kevin/skillz/issues/1076",
+      "package_path": "skills/authored/third-party-cybersecurity-dependency-assurance",
+      "entrypoint": "skills/authored/third-party-cybersecurity-dependency-assurance/SKILL.md",
+      "source_repository": "https://github.com/Knapp-Kevin/skillz",
+      "license_spdx": "MIT",
+      "license_file": "skills/authored/third-party-cybersecurity-dependency-assurance/LICENSE",
+      "license_inheritance": "Original Skillz content only; independent originality review pending.",
+      "copyright_holder": "Kevin Knapp",
+      "provenance_path": "registry/skills/local-skills/third-party-cybersecurity-dependency-assurance.yaml",
+      "verification_path": "registry/verification/local-skills/third-party-cybersecurity-dependency-assurance.yaml",
+      "skill_blob_sha": "d87374decb2a1b90c326c4ad58b5d24917f77279",
+      "package_tree_sha": "a221032613a231b4e3177f01f70d399f8e194e75",
+      "package_file_count": 10,
+      "review_status": "needs-re-review",
+      "review_score": "NOT_ASSESSED_UPDATED_SOURCE",
+      "behavioral_validation": "not-run",
+      "host_authority": "read-only",
+      "publication_status": "reference-only-not-production-qualified",
+      "rights_note": "Original development candidate; independent originality review pending.",
+      "package_version": "1.0.0",
+      "capability_paths": [
+        "business/risk"
+      ],
+      "review_note": "Staged version-only successor of v0.9.0 scoped ACCEPT_SCOPE (#1076 comments 7428699633, 7447649620); hosted helper condition exercised in run 48702171742; 67 portable and 37 source-bound planned cases retained. Final independent qualification, rights disposition reconciliation and integration pending. No native behavior claim."
     }
   ]
 }
