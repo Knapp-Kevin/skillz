@@ -2,7 +2,7 @@
 name: third-party-cybersecurity-dependency-assurance
 description: "Assess supplier and external service assurance evidence against approved dependency-specific security requirements, without procurement approval or connector admission."
 metadata:
-  version: 0.9.0
+  version: 1.0.0
 ---
 
 # Third-Party Cybersecurity Dependency Assurance

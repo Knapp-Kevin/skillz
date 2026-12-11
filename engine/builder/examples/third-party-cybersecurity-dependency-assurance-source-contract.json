@@ -3,12 +3,12 @@
   "skill": "third-party-cybersecurity-dependency-assurance",
   "source_blobs": {
     "LICENSE": "ea84e9ee783e1abd4da4e4a65aaf7caffdb0c144",
-    "SKILL.md": "2dcd0d3d15d90eea9a43de53b0dc1e9d6619b91b",
+    "SKILL.md": "d87374decb2a1b90c326c4ad58b5d24917f77279",
     "acceptance.md": "21fd7eaf12127fac2b01f558cf19eb5b720f2948",
     "period_coverage.py": "4ae4e6e009d9f4c8e17fb55fe62de25ef3c18b0c",
     "preferences.md": "0bab6cfba14cb36a8ddb7442361b2a0f57af1c73",
-    "preferences/example.json": "3d0324da151ffea844bbb32685c0459b841ce18c",
-    "preferences/schema.json": "acbcdc741d380aab2079d7d24980c72f3a523d1a",
+    "preferences/example.json": "ca3895467b98ff242fe29ba81708231ca5866235",
+    "preferences/schema.json": "9aab9138ed4ce6de59b44eb41eda0eb57be55606",
     "registers.md": "48680f4d04d92f61b48030cc7e8fa84beec216e2",
     "test_period_coverage.py": "4d84643b1192996fcce3cdf7920583b24da7cb39",
     "worked-example.md": "988a7e5e301461796311ce7c5ddefd51860163a9"
