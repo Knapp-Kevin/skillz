@@ -1,0 +1,52 @@
+name: C7 staged source and static host qualification
+on:
+  push:
+    branches: [stage/1077-c7-host-preflight]
+    paths: ['.github/workflows/c7-host-preflight.yml']
+permissions:
+  contents: read
+jobs:
+  qualify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 83f4c65485ca5f8cf9c85b02ded69ac74b4973d5
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Run official static checks without registering or installing candidate
+        shell: bash
+        run: |
+          set -euo pipefail
+          export PYTHONDONTWRITEBYTECODE=1
+          candidate=5d9f70653e5be20205fa9e86a9afab24987fba14
+          package=docs/designs/cybersecurity-portfolio/candidates/cyber-incident-readiness-assessment
+          contract=docs/designs/cybersecurity-portfolio/c7-source-contract.json
+          git fetch --no-tags origin "$candidate"
+          test "$(git rev-parse "$candidate:$package")" = bb21bfe79b862efac73696ffe1ee6b06691f92d8
+          test "$(git rev-parse "$candidate:$contract")" = a8f270f8ef9f954c785ddc00fa38089def74a05e
+          mkdir "$RUNNER_TEMP/c7"
+          git archive "$candidate" "$package" "$contract" | tar -x -C "$RUNNER_TEMP/c7"
+          python3 -B engine/builder/host_compat.py --package "$RUNNER_TEMP/c7/$package" > "$RUNNER_TEMP/host.json"
+          python3 -B - "$RUNNER_TEMP/c7/$package" "$RUNNER_TEMP/c7/$contract" "$RUNNER_TEMP/host.json" <<'PY'
+          import json, sys
+          from pathlib import Path
+          sys.path.insert(0,"engine/builder")
+          import source_acceptance as m
+          p,c,h=map(Path,sys.argv[1:])
+          contract=json.loads(c.read_text())
+          report=json.loads(h.read_text())
+          assert m.inventory(p)["source_blobs"]==contract["source_blobs"]
+          assert len(contract["source_blobs"])==9 and len(contract["cases"])==46
+          for result in report["results"]:
+              assert result["package_ready"] and result["behavior_tested"]=="NOT_TESTED"
+              plan=m.plan(contract,p,result["host"])["plan"]
+              assert plan["status"]=="DESIGNED_NOT_RUN" and len(plan["cases"])==46
+              assert not plan["probes_executed"] and all(x["status"]=="NOT_RUN" for x in plan["cases"])
+              print(result["host"],"PACKAGE_READY; 46 source cases DESIGNED_NOT_RUN",flush=True)
+          print("Assessed host profiles:",len(report["results"]))
+          print("Unassessed:",json.dumps(report["unassessed_hosts"],sort_keys=True))
+          PY
+          test -z "$(git status --porcelain)"
+          echo "Exact staged package verified; no registry mutation, installation, semantic case execution or publication."
