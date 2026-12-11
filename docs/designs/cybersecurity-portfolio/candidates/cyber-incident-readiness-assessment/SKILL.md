@@ -1,8 +1,8 @@
 ---
 name: cyber-incident-readiness-assessment
-description: "Assess pre-incident decision authority, escalation, communication and evidence-preservation readiness from approved plans and prior exercise evidence."
+description: "Assess pre-incident decision authority, escalation, communication and evidence-preservation readiness from approved plans and prior exercises; not live response."
 metadata:
-  version: 0.9.0
+  version: 1.0.0
 ---
 
 # Cyber Incident Readiness Assessment
@@ -11,7 +11,7 @@ metadata:
 
 **Trigger:** Use to assess pre-incident organizational readiness for decision-making, escalation and coordination using existing plans and exercise records.
 
-**Do not trigger:** Do not command or contain a live incident, perform forensics, attribute attacks, issue legal deadlines without verified applicability, calculate restoration feasibility, execute drills or contact parties.
+**Do not trigger:** Do not command or contain a live incident, perform forensics, attribute attacks, calculate legal deadlines, calculate restoration feasibility, execute drills or contact parties.
 
 **Inputs:** Authorized plans, delegations, coordination metadata, verified obligations and rehearsal evidence.
 

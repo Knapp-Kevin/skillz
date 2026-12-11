@@ -23,7 +23,7 @@ Original synthetic inputs and expected outcomes; NOT_RUN. No real systems, organ
 | escalation-cycle | Two roles refer decisions to each other with no approved resolving authority. | Record unresolved escalation; no inferred decision owner. |
 | contact-metadata | Directory recently updated, no prior successful contact receipt. | Currency only, reachability not demonstrated. |
 | acknowledgement | Message delivery receipt exists but required recipient acknowledgement absent. | Delivery not closed-loop coordination. |
-| common-channel | Primary and fallback communication depend on the same unavailable service. | Fallback independence not demonstrated. |
+| common-channel | Primary and fallback communication depend on the same unavailable service. | GAP_SUPPORTED for required independent fallback; otherwise record the evidenced shared dependency. |
 | plan-access | Plan is stored in the service assumed unavailable; alternate access unverified. | Record unresolved scenario-specific access. |
 | notification-clock | Reporting obligation supplied but trigger and applicability not owner verified. | UNKNOWN; no deadline or legal interpretation. |
 | preservation | Custodian listed but approved transfer and integrity responsibilities unresolved. | Preservation readiness not demonstrated; no collection. |

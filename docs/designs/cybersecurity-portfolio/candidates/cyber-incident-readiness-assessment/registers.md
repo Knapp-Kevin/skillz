@@ -1,6 +1,6 @@
 # Incident readiness assessment registers
 
-Use engagement-local typed IDs and minimized authorized records. Keep actual contact details, credentials, protected incident content and sensitive operational topology out of the report unless separately authorized and strictly necessary; prefer role identifiers and source locators. This skill does not obtain or preserve actual incident evidence, send notifications, execute drills or grant authority. Every reference resolves; unresolved identities and conflicts remain visible.
+Use engagement-local typed IDs and minimized authorized records. Never include credentials or secret values. Keep actual contact details, protected incident content and sensitive operational topology out of the report unless separately authorized and strictly necessary; prefer role identifiers and source locators. This skill does not obtain or preserve actual incident evidence, send notifications, execute drills or grant authority. Every reference resolves; unresolved identities and conflicts remain visible.
 
 | Register | Required fields |
 | --- | --- |

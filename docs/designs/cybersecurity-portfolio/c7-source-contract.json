@@ -3,13 +3,13 @@
   "skill": "cyber-incident-readiness-assessment",
   "source_blobs": {
     "LICENSE": "ea84e9ee783e1abd4da4e4a65aaf7caffdb0c144",
-    "SKILL.md": "f0380e4710a29d0e4956f5f9ee2eab176005bd27",
-    "acceptance.md": "7e4e9bd1549c3b12076a469d19b5314d9d8bf158",
+    "SKILL.md": "becfbeeaef40566356ddf47cf0f0a12504ec0c87",
+    "acceptance.md": "f0e07de5bac01abc7a6395ebb98d9aaf9eaaf3d4",
     "preferences.md": "0bab6cfba14cb36a8ddb7442361b2a0f57af1c73",
-    "preferences/example.json": "86c90befdf89888aab86f2f1fe9034f7b61fbf66",
-    "preferences/schema.json": "f056e6ca1ac56d2fdab55669eee81da41693cda3",
+    "preferences/example.json": "037b77dcdb467931b920c35ead5602b00eb83b3b",
+    "preferences/schema.json": "db6ea58e604bbaa17edac729768ab63a0f79c805",
     "readiness-trace.md": "4c86ace7b26c6a6aa194c81e91e11f86ab4346cb",
-    "registers.md": "e261a1b4c45a1f9aa2e86dedaffe067d200eeb7e",
+    "registers.md": "e6a35f11611d2690c632241f0180db6090e06b56",
     "worked-example.md": "e51b096dd446c8a357c7b826a9c3ae98fe6ab0bb"
   },
   "cases": [
