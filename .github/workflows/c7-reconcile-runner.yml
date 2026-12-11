@@ -1,0 +1,120 @@
+name: C7 frozen final candidate integration
+on:
+  push:
+    branches: [stage/1077-c7-reconcile-runner]
+    paths: ['.github/workflows/c7-reconcile-runner.yml']
+permissions:
+  contents: write
+jobs:
+  integrate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 846a9ee37ef5e4c668683148181221852c1a16b1
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Stage exact C7 candidate, without admission
+        shell: bash
+        run: |
+          set -euo pipefail
+          export PYTHONDONTWRITEBYTECODE=1
+          base=846a9ee37ef5e4c668683148181221852c1a16b1
+          candidate=af6622cf7f882185a502d99368eb19bf27b59845
+          slug=cyber-incident-readiness-assessment
+          staged=docs/designs/cybersecurity-portfolio/candidates/$slug
+          git fetch --no-tags origin "$candidate"
+          git config user.name 'skillz integration runner'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git merge -s ours --no-ff --no-commit "$candidate"
+          test "$(git rev-parse "$candidate:$staged")" = 0fdf905001f3c98e3ef936bc99d8e4c709ec9424
+          mkdir -p "skills/authored/$slug"
+          git archive "$candidate:$staged" | tar -x -C "skills/authored/$slug"
+          git show "$candidate:docs/designs/cybersecurity-portfolio/c7-source-contract.json" > "engine/builder/examples/$slug-source-contract.json"
+          python3 - <<'PY'
+          import json,pathlib,subprocess
+          slug="cyber-incident-readiness-assessment"
+          name="Cyber Incident Readiness Assessment"
+          tree="0fdf905001f3c98e3ef936bc99d8e4c709ec9424"
+          blob="becfbeeaef40566356ddf47cf0f0a12504ec0c87"
+          ref="af6622cf7f882185a502d99368eb19bf27b59845"
+          def git(*args): return subprocess.check_output(["git",*args],text=True)
+          def edit(path,a,b):
+              p=pathlib.Path(path);s=p.read_text()
+              assert s.count(a)==1,(path,a)
+              p.write_text(s.replace(a,b))
+          for path in ("docs/designs/cybersecurity-portfolio/c7-comparative-discovery-receipt.md","docs/designs/cybersecurity-portfolio/review-evidence/c7/README.md","docs/designs/cybersecurity-portfolio/review-evidence/c7/incident-readiness-comparative-review.md","docs/designs/cybersecurity-portfolio/review-evidence/c7/incident-readiness-individual-review.md","docs/reviews/2026-12-04-c7-comparative-refinement.md","docs/reviews/2026-12-04-c7-longitudinal-refinement.md","docs/reviews/2026-12-04-c7-v020-author-refinement.md","docs/reviews/2026-12-04-c7-v090-candidate.md","docs/reviews/2026-12-04-cyber-incident-readiness-assessment-v020-candidate.md"):
+              p=pathlib.Path(path);s=git("show",ref+":"+path)
+              if p.exists():
+                  assert p.read_text()==s,("historical evidence collision",path)
+              else:
+                  p.parent.mkdir(parents=True,exist_ok=True);p.write_text(s)
+          index=pathlib.Path("registry/authored-skills-index.json")
+          raw=index.read_text();data=json.loads(raw);prior=data["skills"]
+          assert len(prior)==55 and not any(r["id"]==slug for r in prior)
+          template=next(r for r in prior if r["id"]=="critical-business-infrastructure-discovery")
+          row={**template,"id":slug,"display_name":name,"origin_issue":"https://github.com/Knapp-Kevin/skillz/issues/1077","package_path":"skills/authored/"+slug,"entrypoint":"skills/authored/"+slug+"/SKILL.md","license_file":"skills/authored/"+slug+"/LICENSE","license_inheritance":"Original Skillz MIT; predecessor independent G3/G4 scoped rights acceptance; final delta pending.","provenance_path":"registry/skills/local-skills/"+slug+".yaml","verification_path":"registry/verification/local-skills/"+slug+".yaml","skill_blob_sha":blob,"package_tree_sha":tree,"package_file_count":9,"rights_note":"Independent v0.9.0 scoped G3/G4 ACCEPT_SCOPE #1077 comment 7609727837; exact v1.0.0 bounded delta pending.","source_pr":"https://github.com/Knapp-Kevin/skillz/pull/1127","review_note":"Frozen v1.0.0 candidate with narrow advisory remediation; predecessor G3/G4 ACCEPT_SCOPE #1077 comment 7609727837. 82 portable and 46 source-bound designed cases, static preflight 48716215842; independent final-version delta and integration pending. No native behavior claim."}
+          assert raw.endswith("    }\n  ]\n}\n")
+          new=raw[:-len("    }\n  ]\n}\n")]+"    },\n"+"\n".join("    "+x for x in json.dumps(row,indent=2,ensure_ascii=False).splitlines())+"\n  ]\n}\n"
+          assert json.loads(new)["skills"]==prior+[row]
+          index.write_text(new)
+          for kind in ("skills","verification"):
+              p=pathlib.Path("registry/"+kind+"/local-skills/critical-business-infrastructure-discovery.yaml")
+              out=p.with_name(slug+".yaml");assert not out.exists()
+              s=p.read_text().replace("critical-business-infrastructure-discovery",slug).replace("Critical Business Infrastructure Discovery",name).replace("e38ff391211a01f1e75e441addabd01c2e75b2b1",blob).replace("45ac72261601eb90be9cb499498928128e06f54b",tree)
+              s=s.replace("Original MIT candidate; predecessor scoped rights review accepted; exact final-version review pending","Original MIT candidate; predecessor G3/G4 rights acceptance; final-version review pending").replace("Business-outcome criticality discovery only; no host execution or publication claim.","Pre-incident decision authority, escalation and coordination evidence assessment only; no live response or execution.").replace("v1.0.0 staged version-only candidate; prior v0.9.2 scoped review accepted, exact final-version QA and adjudication pending.","v1.0.0 staged with bounded advisory remediation; v0.9.0 scoped G3/G4 accepted; exact final-version adjudication pending.").replace("2026-12-03","2026-12-10").replace("lifecycle: [discovery, verification]","lifecycle: [planning, verification]")
+              out.write_text(s)
+          path="registry/governed-review-name-index.json"
+          p=pathlib.Path(path);d=json.loads(p.read_text())
+          assert d["record_counts"]["first_party"]==55 and "local-skills/"+slug not in d["first_party_ids"]
+          d["first_party_ids"]=sorted(d["first_party_ids"]+["local-skills/"+slug]);d["record_counts"]["first_party"]+=1;d["record_counts"]["total"]+=1
+          d["purpose"]="Searchable governed review companions: 56 current authored, 995 external, 44 retired historical. Listing is not approval; wider discovery and historic evaluation ledgers remain separate."
+          d["source_snapshot"]="846a9ee37ef5e4c668683148181221852c1a16b1 plus exact staged C7 v1.0.0; historical extension blocks retained."
+          d["snapshot_date"]="2026-12-10"
+          p.write_text(json.dumps(d,indent=2,ensure_ascii=False)+"\n")
+          path="skills/authored/README.md"
+          anchor=next(x for x in pathlib.Path(path).read_text().splitlines() if x.startswith("| [Third-Party Cybersecurity Dependency Assurance]"))
+          edit(path,anchor,anchor+"\n| ["+name+"]("+slug+"/SKILL.md) | Assess pre-incident decision authority, escalation and coordination from approved evidence | [ZIP](https://github.com/Knapp-Kevin/skillz/releases/latest/download/"+slug+".zip) |")
+          for path in (".github/ISSUE_TEMPLATE/agent-skill-feedback.yml",".github/ISSUE_TEMPLATE/agent-skill-outcome.yml"):
+              anchor='        - "third-party-cybersecurity-dependency-assurance"'
+              edit(path,anchor,anchor+'\n        - "'+slug+'"')
+          path="scripts/qa/test-source-acceptance.py"
+          anchor='            "third-party-cybersecurity-dependency-assurance": (10, 37, 2),'
+          edit(path,anchor,anchor+'\n            "'+slug+'": (9, 46, 0),')
+          PY
+          git add --all
+          git commit -m "Integrate exact C7 v1.0.0 candidate for independent qualification"
+          test "$(git rev-parse HEAD:skills/authored/$slug)" = 0fdf905001f3c98e3ef936bc99d8e4c709ec9424
+          python3 -B engine/test_index_freshness.py
+          python3 -B engine/index_freshness.py --root . --candidate "$RUNNER_TEMP/c7.csv"
+          python3 - <<'PY'
+          import csv,os,pathlib
+          p=pathlib.Path("registry/skills.csv");old=p.read_bytes();new=pathlib.Path(os.environ["RUNNER_TEMP"]+"/c7.csv").read_bytes()
+          assert new.startswith(old)
+          rows=list(csv.reader(new[len(old):].decode().splitlines()))
+          assert len(rows)==1 and "cyber-incident-readiness-assessment" in str(rows[0])
+          p.write_bytes(new)
+          print("Exact one-row append; predecessor CSV bytes unchanged")
+          PY
+          git add registry/skills.csv
+          git commit -m "Reconcile canonical index for frozen C7"
+          python3 -B engine/index_freshness.py --root . --check
+          python3 -B scripts/qa/test-source-acceptance.py
+          python3 -B scripts/qa/test_authored_feedback_contract.py
+          python3 -B scripts/qa/check-registry-yaml.py
+          python3 -B engine/builder/host_compat.py --skill "$slug" --require-authored-ready
+          node docs/workbench/test.js
+          git status --porcelain
+          test -z "$(git status --porcelain)"
+          git diff --stat "$base" HEAD
+          git log -2 --format='%H %P %s'
+      - name: Return verified staging commits
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh auth setup-git
+          git push origin HEAD:refs/heads/stage/1077-c7-integrated --force-with-lease=refs/heads/stage/1077-c7-integrated:846a9ee37ef5e4c668683148181221852c1a16b1
+          git rev-parse HEAD
