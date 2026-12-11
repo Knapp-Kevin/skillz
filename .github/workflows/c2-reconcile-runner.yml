@@ -1,0 +1,94 @@
+name: C2 accepted package integration preparation
+on:
+  push:
+    branches: [stage/1067-c2-reconcile-runner]
+    paths: ['.github/workflows/c2-reconcile-runner.yml']
+permissions:
+  contents: write
+jobs:
+  reconcile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: cccd1d59c63c0906469cb84a57a232909459741a
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Prepare exact accepted source on current baseline
+        shell: bash
+        run: |
+          set -euo pipefail
+          base=cccd1d59c63c0906469cb84a57a232909459741a
+          candidate=796bc2c5968b1022fc1f78327aea0990651e9c6e
+          slug=operational-resilience-and-recovery-feasibility
+          git fetch --no-tags origin "$candidate"
+          git config user.name 'skillz integration runner'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git merge -s ours --no-ff --no-commit "$candidate"
+          git checkout "$candidate" -- "skills/authored/$slug" "engine/builder/examples/$slug-source-contract.json" "registry/skills/local-skills/$slug.yaml" "registry/verification/local-skills/$slug.yaml" docs/designs/cybersecurity-portfolio/c2-comparative-discovery-receipt.md "docs/designs/cybersecurity-portfolio/$slug.json" docs/designs/cybersecurity-portfolio/operational-resilience-comparative-review.md docs/designs/cybersecurity-portfolio/operational-resilience-individual-review.md docs/reviews/2026-12-04-c2-g4-remediation.md docs/reviews/2026-12-04-operational-resilience-v020-refinement.md docs/reviews/2026-12-04-operational-resilience-v090-candidate.md
+          python3 - <<'PY'
+          import json, pathlib, subprocess
+          slug="operational-resilience-and-recovery-feasibility"
+          candidate="796bc2c5968b1022fc1f78327aea0990651e9c6e"
+          def old(path):
+              return subprocess.check_output(["git","show",candidate+":"+path],text=True)
+          def edit(path,a,b):
+              p=pathlib.Path(path); s=p.read_text()
+              assert s.count(a)==1,(path,a)
+              p.write_text(s.replace(a,b))
+          path="registry/authored-skills-index.json"
+          p=pathlib.Path(path)
+          raw=p.read_text(); current=json.loads(raw)
+          rows=current["skills"]; assert len(rows)==51 and not any(r["id"]==slug for r in rows)
+          source=next(r for r in json.loads(old(path))["skills"] if r["id"]==slug)
+          assert source["package_tree_sha"]=="700ad72e9b2374304c565b4683cfd5def9bdeb2a" and source["package_version"]=="1.0.0"
+          assert raw.endswith("    }\n  ]\n}\n")
+          new=raw[:-len("    }\n  ]\n}\n")]+"    },\n"+"\n".join("    "+x for x in json.dumps(source,indent=2,ensure_ascii=False).splitlines())+"\n  ]\n}\n"
+          assert json.loads(new)["skills"]==rows+[source]
+          p.write_text(new)
+          path="skills/authored/README.md"
+          line=next(x for x in old(path).splitlines() if x.startswith("| [Operational Resilience and Recovery Feasibility]"))
+          anchor=next(x for x in pathlib.Path(path).read_text().splitlines() if x.startswith("| [Exposure and Remediation Evidence Assurance]"))
+          edit(path,anchor,anchor+"\n"+line)
+          for path in (".github/ISSUE_TEMPLATE/agent-skill-feedback.yml",".github/ISSUE_TEMPLATE/agent-skill-outcome.yml"):
+              anchor='        - "exposure-and-remediation-evidence-assurance"'
+              edit(path,anchor,anchor+'\n        - "'+slug+'"')
+          path="scripts/qa/test-source-acceptance.py"
+          edit(path,'            "data-protection-architecture-assessment": (10, 38, 2),','            "'+slug+'": (9, 45, 2),\n            "data-protection-architecture-assessment": (10, 38, 2),')
+          edit(path,'"'+slug+'": ("capacity_model.py", "test_capacity_model.py", 8),','"'+slug+'": ("capacity_model.py", "test_capacity_model.py", 10),')
+          PY
+          git add --all
+          git commit -m "Integrate independently accepted C2 v1.0.0 on current main"
+          test "$(git rev-parse HEAD:skills/authored/$slug)" = 700ad72e9b2374304c565b4683cfd5def9bdeb2a
+          test "$(git rev-parse HEAD:skills/authored/$slug/SKILL.md)" = 4217fb72888b64f74840a862559a9dac80cc3f0e
+          git diff --stat "$base" HEAD
+          python3 -B engine/test_index_freshness.py
+          python3 -B engine/index_freshness.py --root . --candidate "$RUNNER_TEMP/c2-candidate.csv"
+          python3 - <<'PY'
+          import csv, os, pathlib
+          old=pathlib.Path("registry/skills.csv").read_bytes()
+          new=pathlib.Path(os.environ["RUNNER_TEMP"]+"/c2-candidate.csv").read_bytes()
+          assert new.startswith(old),"prior CSV bytes changed"
+          rows=list(csv.reader(new[len(old):].decode().splitlines()))
+          assert len(rows)==1 and "operational-resilience-and-recovery-feasibility" in str(rows[0]) and "4212e93e3aebab2b3f897ce237309439579a26c042619e08a560c2ba2121a933" in rows[0]
+          print("One exact C2 row appended; all predecessor bytes unchanged")
+          pathlib.Path("registry/skills.csv").write_bytes(new)
+          PY
+          git add registry/skills.csv
+          git commit -m "Reconcile canonical index for exact C2 package"
+          python3 -B engine/index_freshness.py --root . --check
+          python3 -B scripts/qa/test-source-acceptance.py
+          python3 -B scripts/qa/test_authored_feedback_contract.py
+          python3 -B engine/builder/host_compat.py --skill "$slug" --require-authored-ready
+          test -z "$(git status --porcelain)"
+          git log -2 --format='%H %P %s'
+      - name: Return only qualified commits to isolated staging branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh auth setup-git
+          git push origin HEAD:refs/heads/stage/1067-c2-integrated --force-with-lease=refs/heads/stage/1067-c2-integrated:cccd1d59c63c0906469cb84a57a232909459741a
+          git rev-parse HEAD
