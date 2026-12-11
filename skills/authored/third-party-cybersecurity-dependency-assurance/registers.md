@@ -1,0 +1,78 @@
+# Dependency-specific assurance registers
+
+Use engagement-local stable IDs, authorized minimized evidence, approved audience and private custody. Do not retain or disclose raw restricted reports, secrets, protected customer data or unnecessary internal topology. A source locator and sanitized observation suffice when the original is restricted. Preserve source identity, time, independence, contradiction and authority separately. Resolve cross-references; do not silently collapse ambiguous identities.
+
+| Register | Required fields |
+| --- | --- |
+| Charter | Owner, approved purpose, scope/as-of, audience, evidence permissions, known population/version, exclusions/unknowns |
+| Dependency | Dependency ID, contracting/operating/covered entity, exact service/edition, environment/region/tenant, reliance purpose, owner, effective interval |
+| Obligation | Version-bound criterion ID, approved source/version, applicability receipt, dependency ID, required evidence kind and period, accountable owner, supplier/customer/shared responsibility |
+| Assurance receipt | Receipt ID, issuer/origin, independence, document type, actual scope/exclusions, observation period or point, issuance date, validity, provenance/locator, limitations, audience |
+| Reliance edge | Edge ID, direct/downstream or customer responsibility, exact service relationship, applicable obligation/control, inclusion/exclusion, evidence, unknowns |
+| Complementary responsibility | Criterion and dependency ID, responsible party, required prerequisite, applicability receipt, supplied adoption/enforcement evidence, state |
+| Exception | Relevant criterion/control, observed population and deviation, source, management response claim, follow-up evidence, separate approved exception authority/scope/expiry |
+| Change | Change ID, old/new service/scope/control responsibility, effective time, affected pairs, notice requirement and evidence, revalidation need |
+| Finding | Unique dependency-obligation pair, applicability, evidence state, exact service/period, responsibility, evidence refs, gaps/conflicts, owner, verification request |
+| Coverage | Original known pair population and version, supported/gap/unknown/not-applicable counts, missing rows, unknown total and exclusions |
+
+## Evidence adequacy
+
+Separate contractual promise, self-attestation, design evidence, configured state and observed operating evidence. These are distinct kinds, not an automatic hierarchy of proof. Match the approved criterion's required kind(s) and scope. A report or certificate's authenticity and applicability must be established independently; if unavailable, state the limit. An independent report describes its covered criteria, population, time and restrictions, not all controls or services. For a SOC-style report, preserve type, examination period or point, criteria, actual systems/services, opinion scope/limitations, tested exceptions, included/excluded subservices and documented customer-side responsibilities. A summary or unaudited bridge letter is not a replacement for independently examined detail. An unqualified opinion does not establish omitted criteria or adopted customer controls. Do not reproduce restricted opinion or exception text unnecessarily; use exact authorized locators and the minimum approved summary.
+
+## Period and change
+
+Use the criterion's approved required review interval and explicit date/time basis. Freeze the original interval and each mandatory evidence/role dimension. Union only comparable intervals within one dimension and service state; check required simultaneous coverage by intersection across independently assessed dimensions, never union different dimensions. Preserve the original required period even when only its elapsed portion can be assessed; future portions are not yet assessable, not evidenced failures. Compare like temporal evidence types: a point observation is not a continuous operating-period interval. For intervals use union of eligible covered time within the required interval; document inclusive/exclusive endpoints and any uncovered spans. Do not double-count overlaps or fill gaps from issue dates, certificate expiry or unaudited assertions. Distinguish required period coverage from evidence recency and post-change applicability. A material change can invalidate reliance for the changed scope before a report's nominal expiry. Preserve historical evidence, bind successor scope and request revalidation; no invented universal freshness threshold. Unknown change effective date prevents assuming continuous coverage. A date-only calculation cannot justify rounding partial-day evidence outward or assuming equivalent time zones; use a compatible finer-grained manual method when necessary.
+
+## Shared responsibility and subservice reliance
+
+Map the obligation to the exact responsible party and all required prerequisites. Included subservice assurance is limited to actual examined scope; excluded subservices need independently relevant evidence if required. Do not mark customer-operated prerequisites satisfied from supplier evidence alone. A confirmed customer-side shortfall is not automatically a supplier failure. Resolve each required reliance edge and evidence origin; circular references cannot establish independent support. Keep separate source records even when they share an underlying origin. Do not presume a supplier can attest on behalf of an excluded provider or customer. If a supplier commitment to oversee or disclose a downstream dependency is the actual approved criterion, assess that commitment separately from underlying subservice control effectiveness. Common downstream providers are dependency observations, not a computed risk score. No new supplier contact or live investigation.
+
+## Findings and population
+
+Applicability: APPLICABLE, NOT_APPLICABLE with approved exact receipt, UNKNOWN. Evidence state: SUPPORTED_FOR_SCOPE, GAP_SUPPORTED, INSUFFICIENT_EVIDENCE, NOT_APPLICABLE. Unsupported, disputed, missing or inaccessible evidence means insufficient, not a proven deficiency; a supported missed evidence-delivery obligation is a separate finding. Preserve known gaps independently of other unknowns. An exception in an assurance report is not automatically an approved organizational exception or contractual failure. Record each distinct version-bound pair once in the original known population, including unknown and excluded rows; separately report any authorized revised population. No aggregate risk score or approval, no whole-estate percentage if denominator unknown.
+
+C1 owns criticality, C2 recovery feasibility, C3 temporal baseline comparison, C4 data protection control adequacy, C5 technical finding verification, C7 incident readiness and C8 workflow invariants. Connector Capability Risk Review owns exact connector admission; release evidence and CI guard own release integrity. C6 assesses evidence against approved supplier-dependency obligations and routes owner questions only. No mandatory sibling or runtime; manual tables are sufficient.
+
+## Optional calendar-day arithmetic
+
+For one already-adjudicated criterion, service state, responsibility and evidence kind, run python3 period_coverage.py with sanitized JSON on standard input:
+```json
+{"required":["2026-01-01","2026-07-01"],"as_of_exclusive":"2026-07-01","eligible_intervals":[["2026-01-01","2026-05-01"]]}
+```
+Dates use ISO YYYY-MM-DD, half-open intervals [start, end), on one approved calendar basis. The exclusive cutoff is the first day outside the assessed elapsed period. For example, an approved period ending inclusively on April 30 becomes an exclusive May 1 endpoint only when the source means full calendar days and the approved basis matches. Do not convert timestamp/partial-day evidence into full days by assumption. The example has 181 required days, 120 covered and 61 uncovered, ratio 120/181. The helper clips eligible intervals to the required interval, merges overlapping and adjacent ranges and reports uncovered ranges and exact rational coverage. An empty eligible list means no supplied eligible coverage, not observed control failure. Zero-length, reversed, invalid or future-ended periods are rejected, as are duplicate/unknown fields, more than 512 intervals or input above 65536 bytes. For a period extending beyond cutoff, separately assess its elapsed portion with a distinct recorded interval; preserve the original and future portion. No ratio for unknown/empty required duration. The helper does not authenticate, classify or admit evidence, determine applicability, calculate joint assurance across dimensions, or establish control effectiveness. Return code 2 means HOLD for unsupported input. Manual interval reconciliation is equivalent; no network or mandatory runtime.
+
+## Portable handoff (evidence only, version 1)
+
+Use this local contract or equivalent authorized records. One handoff identifies one source decision or claim; multiple records may share receipts. Required fields (explicit UNKNOWN when unavailable): record ID and contract version; source skill/package revision or other source identity; source decision type, ID/version and original disposition; scope ID/version, affected object IDs/revisions and conditions, as-of and relevant observation period; approved criterion and authority receipt or unresolved authority; minimized evidence references, kinds, provenance, freshness and conflicting/unknown limitations; known population and exclusions where material; requested downstream decision and accountable owner; authorized audience and revalidation conditions. Keep source approval separate from evidence quality. Do not copy secret values, restricted payloads or sensitive topology. A reference does not authorize access to its target.
+
+For an incoming handoff, reconcile actual source identity, scope, time, criterion, receipt and authority against this skill's own decision. Do not translate status labels automatically. Treat incompatible, missing or disputed evidence as unresolved; retain independently supported claims. A source verdict may be context but cannot satisfy a different decision's criteria without independent applicable evidence. No sibling installation, invocation, automatic forwarding or authority transfer.
+
+Record the receiver disposition, accepted evidence references, unresolved differences, accountable owner and next verification separately; do not overwrite the source record. Namespace original dispositions by decision type/version. Preserve the version-bound dependency-obligation pair, responsible party, exact contracting/operating/covered entity and service state, required evidence kinds and periods, observed intervals and gaps, actual reliance edges, customer prerequisites and separate exception/approval state. Revalidate on changed entity, service, region, tenant, responsibility, criterion, period, evidence freshness, expiry, material dependency change or permission. A commitment criterion and an operating-performance criterion are distinct; a supported commitment does not demonstrate achievable recovery, and observed failure of a customer prerequisite is not automatically supplier failure. Treat a local technical finding or protection gap as a lead until the exact supplier obligation, responsibility and evidence are independently established. Do not authorize procurement, supplier contact, disclosure, connector admission or operational recovery.
+
+C6 example (fictional): H6, source C6 revision A, dependency D1/v1 and commitment criterion K1/v1 SUPPORTED_FOR_SCOPE, scope E1/v1, as-of 2026-01-15; effective contract period 2026-01-01 through 2026-12-31. Approved criterion K1 requires a documented four-hour recovery commitment for service S1/v1, responsible supplier P1, applicability receipt O1 and authorized contract metadata reference V1; actual recovery observations, shared prerequisites and customer-side capacity UNKNOWN. Known single-pair population, other obligations excluded. Request: recovery assessor independently assess feasibility against the approved service target and applicable capacity/observed evidence. Authorized private audience; revalidate on contract, service, responsibility, scope or target changes. No demonstrated recovery, target approval or recovery authorization follows from the documented promise. Conversely a C2 SHORTFALL_SUPPORTED result may inform an obligation review but does not by itself establish supplier breach or nonfulfillment.
+
+## Further evidence reconciliation
+
+- Distinguish a retrospective assessment from evidence actually available at the historical decision cutoff; a later-issued report cannot justify a prior decision as if it had been available then.
+- If comparable evidence conflicts on the same effective proposition, hold that proposition; preserve independently supported gaps on other obligations or dimensions.
+- If a report is withdrawn or its original scope is disproven, preserve the historical decision record but reassess every dependent proposition without erasing independently supported facts.
+- Preserve approved AND, OR and threshold semantics; do not treat an unfulfilled optional alternative as a mandatory gap or count it as satisfying a different criterion.
+- Reconcile disjoint worksheets by exact pair membership, common population revision, assessment cutoff and criterion basis before aggregation.
+
+## Additional adjudication boundaries
+
+- Assess timeliness against the exact approved notice trigger, deadline, authorized recipient and receipt semantics; a notice's existence alone does not establish timely delivery.
+- Distinguish examined sample, examiner-supported population inference and unexamined population; do not extrapolate a sample beyond the report's actual warranted conclusion or local applicability.
+- Count distinct approved alternatives once, not documents, repeated receipts or duplicated labels; a threshold cannot be satisfied by multiple renderings of one alternative.
+- Delegation of operation does not establish transfer or fulfillment of an independently approved oversight obligation; assess each bound responsibility separately.
+- Resolve conflicts only through an authorized, evidence-supported proposition-specific reconciliation; newer issuance alone does not supersede a stronger observation.
+
+## Mature-candidate decision reconciliation
+
+- Evidence issuance before a decision is not proof of availability to that decision maker; bind actual authorized availability or retain it as unknown.
+- For an approved threshold, distinguish proven satisfaction, proven impossibility and unresolved sufficiency using distinct eligible alternatives; do not turn one failed optional branch into a failed composite while sufficient alternatives remain possible.
+- Trace withdrawal and replacement through exact receipt-to-proposition dependencies, retaining independently supported evidence and separately recording unresolved shared origins.
+- Without established applicability of the exact criterion, preserve observed deviation as evidence but do not assign an obligation-level supported gap or support; hold the affected pair.
+- Missing result rows remain explicitly unresolved against the frozen population; neither omission nor an empty denominator establishes complete coverage.
+- Recheck combined disclosures against the authorized audience and inference risk; individually permitted references do not authorize a revealing aggregate.
+- An unchanged brand, endpoint or version label does not establish unchanged operating scope; where relevant revision identity is unavailable, retain the affected uncertainty rather than infer either continuity or a change.

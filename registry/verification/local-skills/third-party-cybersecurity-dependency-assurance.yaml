@@ -1,0 +1,24 @@
+schema_version: 1
+skill_name: third-party-cybersecurity-dependency-assurance
+skill_version: "1.0.0"
+source_id: local-skills
+copyright_holder: Kevin Knapp
+local_path: skills/authored/third-party-cybersecurity-dependency-assurance/SKILL.md
+content_blob_sha: d87374decb2a1b90c326c4ad58b5d24917f77279
+complete_package_tree_sha: a221032613a231b4e3177f01f70d399f8e194e75
+license_spdx: MIT
+license_evidence_path: skills/authored/third-party-cybersecurity-dependency-assurance/LICENSE
+fingerprint_algorithm: git-blob-sha1
+characterized_at: "2026-12-04"
+verification_status: needs-re-review
+verification_basis: candidate-whole-package-review-pending
+validation_status: not-run
+rubric: docs/skill-verification.md
+rubric_score: "NOT_ASSESSED_UPDATED_SOURCE"
+tags:
+  use_case: [business-operations, verification]
+  lifecycle: [discovery, verification]
+  characteristic: [evidence-first, traceable, safety-bounded]
+  authority: [read-only]
+  portability: [high]
+notes: "v1.0.0 staged version-only candidate; v0.9.0 scoped ACCEPT_SCOPE retained and hosted helper condition exercised; independent final-version review pending."
