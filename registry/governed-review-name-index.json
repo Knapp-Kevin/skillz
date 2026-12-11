@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
   "snapshot_date": "2026-12-10",
-  "purpose": "Searchable governed review companions: 52 current authored, 995 external, 44 retired historical. Listing is not approval; wider discovery and historic evaluation ledgers remain separate.",
+  "purpose": "Searchable governed review companions: 53 current authored, 995 external, 44 retired historical. Listing is not approval; wider discovery and historic evaluation ledgers remain separate.",
   "lookup": "For id source/skill, read registry/verification/source/skill.yaml and registry/skills/source/skill.yaml. Read complete exact source and license/notice evidence. Search retired_legacy_ids for historical context only; retirement or discovery is not reuse authority.",
-  "source_snapshot": "cccd1d59c63c0906469cb84a57a232909459741a plus exact C2 v1.0.0 integration candidate; historical extension blocks retained.",
+  "source_snapshot": "83f4c65485ca5f8cf9c85b02ded69ac74b4973d5 plus exact C1 v1.0.0 integration candidate; historical extension blocks retained.",
   "record_counts": {
-    "first_party": 52,
+    "first_party": 53,
     "third_party": 995,
-    "total": 1047
+    "total": 1048
   },
   "first_party_ids": [
     "local-skills/accounting-finance",
@@ -20,6 +20,7 @@
     "local-skills/communication-style-assessment",
     "local-skills/connector-capability-risk-review",
     "local-skills/context-continuation-contract",
+    "local-skills/critical-business-infrastructure-discovery",
     "local-skills/data-protection-architecture-assessment",
     "local-skills/decision-record-steward",
     "local-skills/decision-tradeoff-workbench",

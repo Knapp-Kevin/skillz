@@ -1733,6 +1733,36 @@
         "business/risk"
       ],
       "review_note": "Staged version-only v1.0.0 candidate; v0.9.0 predecessor ACCEPT_SCOPE issue #1067 comment 7466226815. Current-standard final-version and integration review pending; 52 portable / 45 source-bound planned cases; ten helper tests on predecessor. No native behavior claim."
+    },
+    {
+      "id": "critical-business-infrastructure-discovery",
+      "display_name": "Critical Business Infrastructure Discovery",
+      "source_class": "first-party-authored",
+      "origin_issue": "https://github.com/Knapp-Kevin/skillz/issues/1065",
+      "package_path": "skills/authored/critical-business-infrastructure-discovery",
+      "entrypoint": "skills/authored/critical-business-infrastructure-discovery/SKILL.md",
+      "source_repository": "https://github.com/Knapp-Kevin/skillz",
+      "license_spdx": "MIT",
+      "license_file": "skills/authored/critical-business-infrastructure-discovery/LICENSE",
+      "license_inheritance": "Original Skillz MIT; predecessor scoped originality review accepted; exact final-version delta pending.",
+      "copyright_holder": "Kevin Knapp",
+      "provenance_path": "registry/skills/local-skills/critical-business-infrastructure-discovery.yaml",
+      "verification_path": "registry/verification/local-skills/critical-business-infrastructure-discovery.yaml",
+      "skill_blob_sha": "e38ff391211a01f1e75e441addabd01c2e75b2b1",
+      "package_tree_sha": "45ac72261601eb90be9cb499498928128e06f54b",
+      "package_file_count": 8,
+      "review_status": "needs-re-review",
+      "review_score": "NOT_ASSESSED_UPDATED_SOURCE",
+      "behavioral_validation": "not-run",
+      "host_authority": "read-only",
+      "publication_status": "reference-only-not-production-qualified",
+      "rights_note": "Predecessor v0.9.2 scoped rights/static-security ACCEPT_SCOPE #1065 comment 7447649132; version-only delta requires final qualification.",
+      "source_pr": "https://github.com/Knapp-Kevin/skillz/pull/1073",
+      "package_version": "1.0.0",
+      "capability_paths": [
+        "business/risk"
+      ],
+      "review_note": "Staged version-only v1.0.0 candidate; predecessor G4 ACCEPT_SCOPE #1065 comments 7433236325 and 7447649132. 67 portable / 61 source-bound planned cases retained, exact final-version qualification and integration pending. No native behavior claim."
     }
   ]
 }

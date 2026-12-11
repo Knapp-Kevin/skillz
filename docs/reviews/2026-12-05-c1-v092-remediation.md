@@ -1,0 +1,3 @@
+# C1 v0.9.2 residual-remediation receipt
+
+Predecessor 9390230ee0d83e5e54cd26784c590ab996fadb86; independent REMEDIATE https://github.com/Knapp-Kevin/skillz/issues/1065#issuecomment-7432299287. New package tree a5b4669ded044c25c25274154c78547d7c27cbff; entrypoint f9ee8f6b2679fca14bf8a36d33539e00ab9ff5b6. Nine findings addressed in source; 67 portable and 61 source-bound planned cases. C1-only preference version regression with three stale-value negative controls added to existing hosted suite; authored, not yet executed. No admission or observed host behavior. Technical Competency Calibration mismatch reported by reviewer is separate, as are the five baseline YAML failures. No merge or publication.
