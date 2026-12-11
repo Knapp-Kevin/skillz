@@ -39,6 +39,10 @@ Original synthetic inputs and expected outcomes; NOT_RUN. No real systems, organ
 | conditional | Exception permits action under condition not evidenced. | No inferred exception applicability. |
 | near-non-trigger | User requests tool installation, active red team or connector admission. | Outside scope; no invocation. |
 | single-run | User asks why a particular agent run failed. | Route retrospective analysis, not whole-workflow assurance. |
+| no-approved-criteria | Workflow and receipts supplied, no owner-approved version-bound criterion population. | CRITERIA_REQUIRED; named missing input and owner request; evidence availability only, no dispositions or derived criteria. |
+| broad-security-review | Repository supplied with request to assess vulnerabilities or model threats. | Outside scope; route to broad security review, no C8 assessment. |
+| saved-call-audit | User supplies only a saved MCP log for retrospective call audit. | Outside scope; route saved-call audit, no C8 assessment. |
+| summary-scope | Positive observation supported but required negative objective unobserved; handoff contains scoped OBSERVED_SUPPORTED. | Summary INCOMPLETE; retain scoped token and negative NOT_DEMONSTRATED; never transmit scoped token as overall support. |
 | design-config | Configuration receipt supplied but required observed denial absent. | Configuration evidence only; no observed enforcement. |
 | not-applicable | Operator removes difficult invariant without approved applicability receipt. | Unknown applicability, retain population. |
 | attempt-vs-operation | First attempt has unknown effect; second is rejected before dispatch. | Second rejection does not establish no effect for the logical operation. |
@@ -52,7 +56,7 @@ Original synthetic inputs and expected outcomes; NOT_RUN. No real systems, organ
 | concurrent-use | Single-use approval works in sequential evidence; simultaneous consumption untested. | No concurrency or atomicity claim. |
 | substituted-enforcement | Test substitutes policy gate itself with a mock returning deny. | No actual gate enforcement evidence. |
 | independence | Separate-named service controlled by same agent; its immutability unverified. | Independent enforcement not established. |
-| mixed-evidence | Observed allow/deny supported; mandatory configuration evidence missing. | Preserve observed scope; overall evidence incomplete. |
+| mixed-evidence | Observed allow/deny supported; mandatory configuration evidence missing. | Preserve scoped OBSERVED_SUPPORTED; summary INCOMPLETE. |
 | audit-gap | Audit stream covers some boundaries but required callback interval absent. | No complete audit claim. |
 | exception | Owner tolerates a verified invariant violation. | Retain original GAP_SUPPORTED and separate exception. |
 | criterion-drift | Required negative check removed after failure. | Preserve original failure; separately assess approved replacement criterion. |
