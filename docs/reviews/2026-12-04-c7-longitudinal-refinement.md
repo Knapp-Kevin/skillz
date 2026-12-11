@@ -1,0 +1,3 @@
+# C7 longitudinal refinement
+
+Parent b76c67245a7db6b739f5e7c33ff382a81e4d59c3; revised package tree 4cb5c69190115f7e986f049dfff759bdc369db4b. 77 portable and 41 source-bound planned cases (overlap not additive). Original implementation of comparable longitudinal readiness evidence, separate current and historical dispositions, explicit noncomparability and newly discovered gaps, and associated report constraints. No external comparator content adopted. Redundant wording consolidated; authority restrictions retained. Native execution, full comparator verification, optional resource references and G3 freeze pending. Independent qualification deferred.
