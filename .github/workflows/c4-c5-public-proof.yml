@@ -1,0 +1,49 @@
+name: C4 C5 published archive proof (one-time)
+on:
+  push:
+    branches: [closeout/1069-1075-public-proof]
+    paths: ['.github/workflows/c4-c5-public-proof.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      - shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib, io, json, urllib.request, zipfile
+          root="https://github.com/Knapp-Kevin/skillz/releases/"
+          manifest_digest="a2017153269a99a21fbbc50d65ab24a4d5b3c7419da5e782be17a2cc346a1cc6"
+          skills={
+              "data-protection-architecture-assessment":("0b096848bf1dc00d433f97ca855205483456c049","26f19bf9eae2747f650d9603b38fa504c113d599","aaa54a0ce7abbeaf3d2b49eddeed97abe94e5b9eea64c46bffce935af9b16433",10),
+              "exposure-and-remediation-evidence-assurance":("8c66d63e342b913ec05c7a60dc2b8a3bfa050d6b","073332bfd70f9809a8fa9056619cfa41ab962d38","7dfa2e633c9e43c1520a88528ff5145fe5415872989450ff92018e06919955ee",9)}
+          def get(url):
+              with urllib.request.urlopen(urllib.request.Request(url,headers={"User-Agent":"skillz-public-proof"}),timeout=15) as r:
+                  assert r.status==200
+                  return r.read(20_000_000)
+          def walk(x):
+              if isinstance(x,dict):
+                  yield x
+                  for v in x.values(): yield from walk(v)
+              elif isinstance(x,list):
+                  for v in x: yield from walk(v)
+          for base in (root+"download/authored-cccd1d59c63c0906469cb84a57a232909459741a/",root+"latest/download/"):
+              m=get(base+"authored-download-manifest.json")
+              assert hashlib.sha256(m).hexdigest()==manifest_digest
+              print("HTTP 200 manifest",base,manifest_digest,flush=True)
+              for slug,(tree,blob,digest,count) in skills.items():
+                  row=next(x for x in walk(json.loads(m)) if x.get("id")==slug)
+                  assert row["package_tree_sha"]==tree and row["skill_blob_sha"]==blob and row["canonical"]["sha256"]==digest
+                  data=get(base+slug+".zip")
+                  assert hashlib.sha256(data).hexdigest()==digest
+                  with zipfile.ZipFile(io.BytesIO(data)) as z:
+                      assert len(z.namelist())==count
+                      entry=z.read(next(x for x in z.namelist() if x=="SKILL.md" or x.endswith("/SKILL.md")))
+                      assert hashlib.sha1(b"blob "+str(len(entry)).encode()+b"\0"+entry).hexdigest()==blob
+                  print("HTTP 200",base+slug+".zip",digest,"members",count,"tree",tree,"hosts",json.dumps(row["hosts"],sort_keys=True),flush=True)
+          site=get("https://knapp-kevin.github.io/skillz/")
+          print("Legacy Workbench root HTTP 200",len(site),"sha256",hashlib.sha256(site).hexdigest(),flush=True)
+          PY
