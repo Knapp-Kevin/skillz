@@ -2,7 +2,7 @@
 name: critical-business-infrastructure-discovery
 description: "Identify essential business services and the people, data, identities, systems and dependencies requiring cybersecurity protection; validate criticality with owners and evidence."
 metadata:
-  version: 0.9.2
+  version: 1.0.0
 ---
 
 # Critical Business Infrastructure Discovery

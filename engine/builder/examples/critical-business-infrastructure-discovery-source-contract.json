@@ -3,11 +3,11 @@
   "skill": "critical-business-infrastructure-discovery",
   "source_blobs": {
     "LICENSE": "ea84e9ee783e1abd4da4e4a65aaf7caffdb0c144",
-    "SKILL.md": "f9ee8f6b2679fca14bf8a36d33539e00ab9ff5b6",
+    "SKILL.md": "e38ff391211a01f1e75e441addabd01c2e75b2b1",
     "acceptance.md": "f7de12121d5182e765d448805adc7ef36d3dbce4",
     "preferences.md": "0bab6cfba14cb36a8ddb7442361b2a0f57af1c73",
-    "preferences/example.json": "003993108dd9799dababd873e61aec9bb9224515",
-    "preferences/schema.json": "2441d50b408ce4482fdb631ba10ce6f5f8cc6ce5",
+    "preferences/example.json": "a8493de5de930f1c26106cd8094ecf138f9b560d",
+    "preferences/schema.json": "98b861bbf0710354d660bcc444b817e74cb406be",
     "references/registers.md": "056f5a50861b2f0665f878a406fe489b7b771130",
     "references/decision-reconciliation.md": "bdaa24d77f47f22e311dfd05009290203ee23e70"
   },
