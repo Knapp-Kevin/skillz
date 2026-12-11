@@ -1,0 +1,74 @@
+name: C3 final-version and C6 conditional helper qualification
+on:
+  push:
+    branches: [stage/c3-c6-current-qualification]
+    paths: ['.github/workflows/c3-c6-qualification.yml']
+permissions:
+  contents: read
+jobs:
+  qualify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 83f4c65485ca5f8cf9c85b02ded69ac74b4973d5
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Exercise exact frozen packages on current shared gate
+        shell: bash
+        run: |
+          set -euo pipefail
+          export PYTHONDONTWRITEBYTECODE=1
+          git fetch --no-tags origin d6576861e7f95085d408997c66d9a23ad7cc77c1 d88e98808f01aa9a83254e2a0b60c82c0196f681
+          python3 - <<'PY'
+          import json, pathlib, subprocess
+          items=[
+            ("cybersecurity-visibility-baseline-assurance","d6576861e7f95085d408997c66d9a23ad7cc77c1","4cceedd47a5ab2e235eda8ca0f3e2c8b7affd381","bbb2576ffde8b936f58ddba7fc58e9406b0e3289",9,65),
+            ("third-party-cybersecurity-dependency-assurance","d88e98808f01aa9a83254e2a0b60c82c0196f681","d1dd226adbab72d72cd472e7904a9cf9c16952ed","2dcd0d3d15d90eea9a43de53b0dc1e9d6619b91b",10,37)
+          ]
+          def git(*args): return subprocess.check_output(["git",*args],text=True).strip()
+          index=pathlib.Path("registry/authored-skills-index.json")
+          data=json.loads(index.read_text())
+          assert len(data["skills"])==52
+          for slug,ref,tree,blob,count,cases in items:
+              pkg="skills/authored/"+slug
+              contract="engine/builder/examples/"+slug+"-source-contract.json"
+              assert git("rev-parse",ref+":"+pkg)==tree
+              assert git("rev-parse",ref+":"+pkg+"/SKILL.md")==blob
+              subprocess.run(["git","checkout",ref,"--",pkg,contract],check=True)
+              row=next(r for r in json.loads(git("show",ref+":"+str(index)))["skills"] if r["id"]==slug)
+              assert row["package_tree_sha"]==tree and row["skill_blob_sha"]==blob and row["package_file_count"]==count
+              assert not any(r["id"]==slug for r in data["skills"])
+              ct=json.loads(pathlib.Path(contract).read_text())
+              assert len(ct["source_blobs"])==count and len(ct["cases"])==cases
+              for path,pin in ct["source_blobs"].items():
+                  assert git("hash-object",pkg+"/"+path)==pin
+              data["skills"].append(row)
+              print("Exact package:",slug,ref,tree,blob,count,cases,flush=True)
+          index.write_text(json.dumps(data,indent=2)+"\n")
+          p=pathlib.Path("scripts/qa/test-source-acceptance.py")
+          s=p.read_text()
+          def edit(a,b):
+              global s
+              assert s.count(a)==1,a
+              s=s.replace(a,b)
+          anchor='            "operational-resilience-and-recovery-feasibility": (9, 45, 2),'
+          edit(anchor,anchor+'\n            "cybersecurity-visibility-baseline-assurance": (9, 65, 2),\n            "third-party-cybersecurity-dependency-assurance": (10, 37, 2),')
+          edit('"cybersecurity-visibility-baseline-assurance": ("coverage_check.py", "test_coverage_check.py", 6),','"cybersecurity-visibility-baseline-assurance": ("coverage_check.py", "test_coverage_check.py", 8),')
+          previous=git("show",items[0][1]+":"+str(p))
+          a=previous.index("    def test_c3_exact_offline_coverage_helper(")
+          b=previous.index("    def test_ci_guard_offline_nested_overlap_oracle(",a)
+          edit("    def test_ci_guard_offline_nested_overlap_oracle(",previous[a:b]+"    def test_ci_guard_offline_nested_overlap_oracle(")
+          p.write_text(s)
+          PY
+          git add --all
+          scratch="$(git write-tree)"
+          echo "Scratch integrated tree: $scratch (not an admission or publication candidate)"
+          test "$(git rev-parse "$scratch:skills/authored/cybersecurity-visibility-baseline-assurance")" = 4cceedd47a5ab2e235eda8ca0f3e2c8b7affd381
+          test "$(git rev-parse "$scratch:skills/authored/third-party-cybersecurity-dependency-assurance")" = d1dd226adbab72d72cd472e7904a9cf9c16952ed
+          python3 -B scripts/qa/test-source-acceptance.py
+          python3 -B engine/builder/host_compat.py --skill cybersecurity-visibility-baseline-assurance --require-authored-ready
+          python3 -B engine/builder/host_compat.py --skill third-party-cybersecurity-dependency-assurance --require-authored-ready
+          git diff --cached --stat
+          echo "Qualification scratch only; no canonical registry integration, commit, push, merge or publication."
