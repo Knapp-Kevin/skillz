@@ -1,0 +1,48 @@
+name: Authored skill count alignment
+
+on:
+  pull_request:
+    paths:
+      - 'skills/authored/**'
+      - 'registry/authored-skills-index.json'
+      - 'registry/governed-review-name-index.json'
+      - 'registry/skills.csv'
+      - 'README.md'
+      - 'ROADMAP.md'
+      - 'scripts/qa/check-authored-count.py'
+      - 'scripts/qa/test-authored-count.py'
+      - '.github/workflows/authored-count-qa.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'skills/authored/**'
+      - 'registry/authored-skills-index.json'
+      - 'registry/governed-review-name-index.json'
+      - 'registry/skills.csv'
+      - 'README.md'
+      - 'ROADMAP.md'
+      - 'scripts/qa/check-authored-count.py'
+      - 'scripts/qa/test-authored-count.py'
+      - '.github/workflows/authored-count-qa.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  authored-count:
+    name: One current authored count
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          # Avoid implicit pull_request merge refs when qualifying source identity.
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - name: Check every current authored count against the authored index
+        run: python -I scripts/qa/check-authored-count.py
+      - name: Drift-detection regressions
+        run: python -I scripts/qa/test-authored-count.py -v
