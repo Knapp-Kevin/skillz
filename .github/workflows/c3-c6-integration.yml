@@ -1,0 +1,124 @@
+name: C3 C6 staged joint integration
+on:
+  push:
+    branches: [stage/c3-c6-integration-runner]
+    paths: ['.github/workflows/c3-c6-integration.yml']
+permissions:
+  contents: write
+jobs:
+  integrate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 5c76063bd39a400fa6e411dc6d3f149e16094e8a
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Prepare successors on exact C1 integration tree
+        shell: bash
+        run: |
+          set -euo pipefail
+          export PYTHONDONTWRITEBYTECODE=1
+          git fetch --no-tags origin d6576861e7f95085d408997c66d9a23ad7cc77c1 2c915b50695dd3d48f1dd8bec09486c7f331130d
+          git config user.name 'skillz integration runner'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          python3 - <<'PY'
+          import json, pathlib, subprocess
+          items=[
+              ("cybersecurity-visibility-baseline-assurance","d6576861e7f95085d408997c66d9a23ad7cc77c1","4cceedd47a5ab2e235eda8ca0f3e2c8b7affd381","bbb2576ffde8b936f58ddba7fc58e9406b0e3289",9,65,["docs/designs/cybersecurity-portfolio/c3-comparative-discovery-receipt.md","docs/reviews/2026-12-04-c3-g4-remediation.md","docs/reviews/2026-12-04-visibility-assurance-v090-candidate.md"]),
+              ("third-party-cybersecurity-dependency-assurance","2c915b50695dd3d48f1dd8bec09486c7f331130d","a221032613a231b4e3177f01f70d399f8e194e75","d87374decb2a1b90c326c4ad58b5d24917f77279",10,37,["docs/designs/cybersecurity-portfolio/c6-comparative-discovery-receipt.md","docs/reviews/2026-12-04-third-party-cybersecurity-dependency-assurance-v020-candidate.md","docs/reviews/2026-12-04-third-party-cybersecurity-dependency-assurance-v090-candidate.md"])
+          ]
+          def git(*args): return subprocess.check_output(["git",*args],text=True).strip()
+          def edit(path,a,b):
+              p=pathlib.Path(path); s=p.read_text()
+              assert s.count(a)==1,(path,a)
+              p.write_text(s.replace(a,b))
+          index=pathlib.Path("registry/authored-skills-index.json")
+          raw=index.read_text(); data=json.loads(raw)
+          prior=data["skills"].copy()
+          assert len(prior)==53 and any(r["id"]=="critical-business-infrastructure-discovery" for r in prior)
+          new=[]
+          for slug,ref,tree,blob,count,cases,evidence in items:
+              pkg="skills/authored/"+slug
+              contract="engine/builder/examples/"+slug+"-source-contract.json"
+              assert git("rev-parse",ref+":"+pkg)==tree
+              assert git("rev-parse",ref+":"+pkg+"/SKILL.md")==blob
+              subprocess.run(["git","checkout",ref,"--",pkg,contract,"registry/skills/local-skills/"+slug+".yaml","registry/verification/local-skills/"+slug+".yaml",*evidence],check=True)
+              row=next(r for r in json.loads(git("show",ref+":"+str(index)))["skills"] if r["id"]==slug)
+              assert row["package_tree_sha"]==tree and row["skill_blob_sha"]==blob and row["package_file_count"]==count and row["package_version"]=="1.0.0"
+              assert not any(r["id"]==slug for r in prior+new)
+              ct=json.loads(pathlib.Path(contract).read_text())
+              assert len(ct["source_blobs"])==count and len(ct["cases"])==cases
+              for path,pin in ct["source_blobs"].items(): assert git("hash-object",pkg+"/"+path)==pin
+              new.append(row)
+              print("Exact staged package",slug,tree,blob,count,cases,flush=True)
+              path="skills/authored/README.md"
+              line=next(x for x in git("show",ref+":"+path).splitlines() if "]("+slug+"/SKILL.md)" in x)
+              anchor=next(x for x in pathlib.Path(path).read_text().splitlines() if x.startswith("| [Critical Business Infrastructure Discovery]"))
+              edit(path,anchor,anchor+"\n"+line)
+              for path in (".github/ISSUE_TEMPLATE/agent-skill-feedback.yml",".github/ISSUE_TEMPLATE/agent-skill-outcome.yml"):
+                  anchor='        - "critical-business-infrastructure-discovery"'
+                  edit(path,anchor,anchor+'\n        - "'+slug+'"')
+          assert raw.endswith("    }\n  ]\n}\n")
+          appended=",\n".join("\n".join("    "+l for l in json.dumps(row,indent=2,ensure_ascii=False).splitlines()) for row in new)
+          result=raw[:-len("    }\n  ]\n}\n")]+"    },\n"+appended+"\n  ]\n}\n"
+          assert json.loads(result)["skills"]==prior+new
+          index.write_text(result)
+          path="registry/governed-review-name-index.json"
+          p=pathlib.Path(path); j=json.loads(p.read_text())
+          assert len(j["first_party_ids"])==53 and j["record_counts"]["first_party"]==53
+          ids=["local-skills/"+i[0] for i in items]
+          assert not set(ids)&set(j["first_party_ids"])
+          j["first_party_ids"]=sorted(j["first_party_ids"]+ids)
+          j["record_counts"]["first_party"]+=2
+          j["record_counts"]["total"]+=2
+          j["purpose"]="Searchable governed review companions: 55 current authored, 995 external, 44 retired historical. Listing is not approval; wider discovery and historic evaluation ledgers remain separate."
+          j["source_snapshot"]="5c76063bd39a400fa6e411dc6d3f149e16094e8a plus frozen C3/C6 v1.0.0 staged candidates; historical extension blocks retained."
+          p.write_text(json.dumps(j,indent=2,ensure_ascii=False)+"\n")
+          path="scripts/qa/test-source-acceptance.py"
+          anchor='            "operational-resilience-and-recovery-feasibility": (9, 45, 2),'
+          edit(path,anchor,anchor+'\n            "cybersecurity-visibility-baseline-assurance": (9, 65, 2),\n            "third-party-cybersecurity-dependency-assurance": (10, 37, 2),')
+          edit(path,'"cybersecurity-visibility-baseline-assurance": ("coverage_check.py", "test_coverage_check.py", 6),','"cybersecurity-visibility-baseline-assurance": ("coverage_check.py", "test_coverage_check.py", 8),')
+          previous=git("show",items[0][1]+":"+path)
+          a=previous.index("    def test_c3_exact_offline_coverage_helper(")
+          b=previous.index("    def test_ci_guard_offline_nested_overlap_oracle(",a)
+          edit(path,"    def test_ci_guard_offline_nested_overlap_oracle(",previous[a:b]+"    def test_ci_guard_offline_nested_overlap_oracle(")
+          PY
+          git add --all
+          git commit -m "Stage exact C3 and C6 final packages on qualified C1 tree"
+          test "$(git rev-parse HEAD:skills/authored/cybersecurity-visibility-baseline-assurance)" = 4cceedd47a5ab2e235eda8ca0f3e2c8b7affd381
+          test "$(git rev-parse HEAD:skills/authored/third-party-cybersecurity-dependency-assurance)" = a221032613a231b4e3177f01f70d399f8e194e75
+          python3 -B engine/index_freshness.py --root . --candidate "$RUNNER_TEMP/c3-c6.csv"
+          python3 - <<'PY'
+          import csv, os, pathlib
+          p=pathlib.Path("registry/skills.csv")
+          old=p.read_bytes(); new=pathlib.Path(os.environ["RUNNER_TEMP"]+"/c3-c6.csv").read_bytes()
+          assert new.startswith(old)
+          rows=list(csv.reader(new[len(old):].decode().splitlines()))
+          assert len(rows)==2
+          assert all(sum(slug in str(r) for r in rows)==1 for slug in ("cybersecurity-visibility-baseline-assurance","third-party-cybersecurity-dependency-assurance"))
+          p.write_bytes(new)
+          print("Exact two-row append; all predecessor bytes unchanged")
+          PY
+          git add registry/skills.csv
+          git commit -m "Reconcile staged C3 C6 canonical CSV"
+          python3 -B engine/index_freshness.py --root . --check
+          python3 -B scripts/qa/test-source-acceptance.py
+          python3 -B scripts/qa/test_authored_feedback_contract.py
+          python3 -B engine/builder/host_compat.py --skill cybersecurity-visibility-baseline-assurance --require-authored-ready
+          python3 -B engine/builder/host_compat.py --skill third-party-cybersecurity-dependency-assurance --require-authored-ready
+          node docs/workbench/test.js
+          git status --porcelain
+          test -z "$(git status --porcelain)"
+          git diff --stat 5c76063bd39a400fa6e411dc6d3f149e16094e8a HEAD
+          git log -2 --format='%H %P %s'
+      - name: Return qualified staging commits only
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh auth setup-git
+          git push origin HEAD:refs/heads/stage/c3-c6-integrated-after-c1 --force-with-lease=refs/heads/stage/c3-c6-integrated-after-c1:5c76063bd39a400fa6e411dc6d3f149e16094e8a
+          git rev-parse HEAD
