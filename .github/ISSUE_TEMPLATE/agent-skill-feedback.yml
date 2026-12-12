@@ -38,6 +38,7 @@ body:
         - "operational-resilience-and-recovery-feasibility"
         - "critical-business-infrastructure-discovery"
         - "third-party-cybersecurity-dependency-assurance"
+        - "cyber-incident-readiness-assessment"
         - "cybersecurity-visibility-baseline-assurance"
         - "decision-record-steward"
         - "decision-tradeoff-workbench"

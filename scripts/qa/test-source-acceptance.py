@@ -104,6 +104,7 @@ class SourceTests(unittest.TestCase):
             "operational-resilience-and-recovery-feasibility": (9, 45, 2),
             "cybersecurity-visibility-baseline-assurance": (9, 65, 2),
             "third-party-cybersecurity-dependency-assurance": (10, 37, 2),
+            "cyber-incident-readiness-assessment": (9, 46, 0),
             "data-protection-architecture-assessment": (10, 38, 2),
             "exposure-and-remediation-evidence-assurance": (9, 38, 0),
         }
