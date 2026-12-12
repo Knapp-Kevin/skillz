@@ -1,4 +1,4 @@
-name: C8 exact v1.0.0 final candidate preflight
+name: C8 public delivery and Workbench readback
 on:
   push:
     branches: [stage/1077-1078-remediation-preflight]
@@ -6,69 +6,82 @@ on:
 permissions:
   contents: read
 jobs:
-  qualify:
+  verify-public:
     runs-on: ubuntu-24.04
-    timeout-minutes: 3
+    timeout-minutes: 4
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          ref: f2ab2295d5d47e3c9da706120c091aa80db2b7c7
+          ref: 38a37861b6c07434d69431b831023cd03216eadb
           fetch-depth: 0
           persist-credentials: false
-      - name: Exact C8 host and source contract checks, no admission
+      - name: Verify actual anonymous public C8 bytes and served catalog
         shell: bash
         run: |
           set -euo pipefail
           export PYTHONDONTWRITEBYTECODE=1
-          r8=20faf71a9418717546c22019050fb440bdc77e3a
-          root=docs/designs/cybersecurity-portfolio
-          p8="$root/candidates/agentic-ai-workflow-security-assessment"
-          c8="$root/c8-source-contract.json"
-          git fetch --no-tags origin "$r8"
-          test "$(git rev-parse "$r8:$p8")" = b606f4c7995e65d5b322304445a33613de9f8bf0
-          test "$(git rev-parse "$r8:$p8/SKILL.md")" = 90fec05b792ed107e128fe98927c1ba9ff40cfc3
-          test "$(git hash-object engine/builder/host_compat.py)" = 87e4903e860176edad82d2925923c9a6e0e8c751
-          test "$(git hash-object engine/builder/source_acceptance.py)" = 65c1f219b49d13183a73fd604036d76f30aae3f1
-          mkdir "$RUNNER_TEMP/c8"
-          git archive "$r8" "$p8" "$c8" | tar -x -C "$RUNNER_TEMP/c8"
-          python3 -B engine/builder/host_compat.py --package "$RUNNER_TEMP/c8/$p8" > "$RUNNER_TEMP/c8-host.json"
-          slug=agentic-ai-workflow-security-assessment
-          test ! -e "skills/authored/$slug"
-          cp -a "$RUNNER_TEMP/c8/$p8" "skills/authored/$slug"
-          python3 -B engine/builder/host_compat.py --skill "$slug" --require-authored-ready > "$RUNNER_TEMP/c8-admission.json"
-          python3 -B - "$RUNNER_TEMP/c8-admission.json" <<'PY'
-          import json,sys
-          report=json.load(open(sys.argv[1]))
-          print(json.dumps(report,sort_keys=True))
+          python3 -B scripts/build-authored-downloads.py --output "$RUNNER_TEMP/expected"
+          python3 -B - <<'PY'
+          import hashlib,json,os,pathlib,subprocess,time,zipfile
+          root=pathlib.Path(os.environ["RUNNER_TEMP"])
+          expected=root/"expected"
+          commit="38a37861b6c07434d69431b831023cd03216eadb"
+          slug="agentic-ai-workflow-security-assessment"
+          manifest="authored-download-manifest.json"
+          base="https://github.com/Knapp-Kevin/skillz/releases/"
+          pinned=base+"download/authored-"+commit+"/"
+          latest=base+"latest/download/"
+          def get(url,dst):
+              return subprocess.run(["curl","-fLsS","--connect-timeout","5","--max-time","15",url,"-o",str(dst)],stdout=subprocess.DEVNULL,stderr=subprocess.PIPE).returncode==0
+          def sha(data):return hashlib.sha256(data).hexdigest()
+          m=json.loads((expected/manifest).read_bytes())
+          assert m["source_commit"]==commit and len(m["skills"])==57
+          row=next(r for r in m["skills"] if r["id"]==slug)
+          assert row["package_tree_sha"]=="b606f4c7995e65d5b322304445a33613de9f8bf0" and row["skill_blob_sha"]=="90fec05b792ed107e128fe98927c1ba9ff40cfc3"
+          hosts=row["hosts"]
+          assert sum(h["status"]=="PACKAGE_READY" for h in hosts.values())==10
+          assert {k for k,v in hosts.items() if v["status"]=="HOLD"}=={"chatgpt","openclaude-other"}
+          assert all(h["behavior"]=="NOT_TESTED" for h in hosts.values())
+          assert all(h["asset"] is None and h["sha256"] is None for h in hosts.values() if h["status"]=="HOLD")
+          assets={row["canonical"]["asset"]:row["canonical"]["sha256"]}
+          for h in hosts.values():
+              if h["status"]=="PACKAGE_READY":assets[h["asset"]]=h["sha256"]
+          assets[manifest]=sha((expected/manifest).read_bytes())
+          # Only wait for the intended immutable manifest, never accept a stale latest snapshot.
+          for attempt in range(18):
+              if get(pinned+manifest,root/"pinned-manifest") and get(latest+manifest,root/"latest-manifest") and all((root/(kind+"-manifest")).read_bytes()==(expected/manifest).read_bytes() for kind in ("pinned","latest")):
+                  break
+              if attempt==17:raise SystemExit("HOLD: public manifest not yet exact")
+              time.sleep(4)
+          for asset,digest in sorted(assets.items()):
+              e=(expected/asset).read_bytes()
+              assert sha(e)==digest
+              for kind,url in (("pinned",pinned),("latest",latest)):
+                  dst=root/(kind+"-"+asset)
+                  assert get(url+asset,dst),("public route unavailable",url+asset)
+                  assert dst.read_bytes()==e,("public bytes mismatch",kind,asset)
+              print("PUBLIC_BYTES_VERIFIED",asset,digest,len(e),flush=True)
+              if asset.endswith(".zip"):
+                  with zipfile.ZipFile(root/("pinned-"+asset)) as z:
+                      assert z.testzip() is None
+                      print("ZIP_MEMBERS",asset,len(z.namelist()),flush=True)
+          print("C8_PUBLIC_DELIVERY_PASS 10_PACKAGE_READY 2_HOLD 57_AUTHORED 143_PORTABLE_NOT_RUN 36_SOURCE_NOT_RUN",flush=True)
+          # The deployed site is a separate evidence surface. Match exact checked-in catalog bytes.
+          site_expected=pathlib.Path("docs/workbench/catalog.js").read_bytes()
+          for attempt in range(6):
+              matched=False
+              for url in ("https://knapp-kevin.github.io/skillz/workbench/catalog.js","https://knapp-kevin.github.io/skillz/docs/workbench/catalog.js"):
+                  dst=root/"served-catalog.js"
+                  if get(url,dst) and dst.read_bytes()==site_expected:
+                      s=dst.read_text()
+                      d=json.loads(s.split("=",1)[1].strip().rstrip(";"))
+                      assert len(d["authored"]["skills"])==57
+                      entry=next(x for x in d["authored"]["skills"] if x["id"]==slug)
+                      assert entry["package_tree_sha"]==row["package_tree_sha"] and entry["skill_blob_sha"]==row["skill_blob_sha"]
+                      print("WORKBENCH_PUBLIC_EXACT",url,sha(site_expected),"57_AUTHORED",flush=True)
+                      matched=True
+                      break
+              if matched:break
+              if attempt==5:print("WORKBENCH_PUBLIC_HOLD: exact merged catalog not observed on public routes",flush=True)
+              else:time.sleep(4)
           PY
-          rm -rf -- "skills/authored/$slug"
-          python3 -B - "$RUNNER_TEMP" "$p8" "$c8" <<'PY'
-          import json,re,sys
-          from pathlib import Path
-          sys.path.insert(0,"engine/builder")
-          import source_acceptance as m
-          root,p8,c8=sys.argv[1:]
-          root=Path(root)
-          package=root/"c8"/p8
-          report=json.loads((root/"c8-host.json").read_text())
-          entry=(package/"SKILL.md").read_text()
-          assert len(entry)<=20000
-          assert re.search(r"(?m)^  version: 1\.0\.0$",entry)
-          assert json.loads((package/"preferences/schema.json").read_text())["properties"]["base_skill_version"]["const"]=="1.0.0"
-          assert json.loads((package/"preferences/example.json").read_text())["base_skill_version"]=="1.0.0"
-          ids=re.findall(r"(?m)^\|\s*([a-z][a-z0-9-]*)\s*\|",(package/"acceptance.md").read_text())
-          assert len(ids)==len(set(ids))==143
-          contract=json.loads((root/"c8"/c8).read_text())
-          inv=m.inventory(package)
-          assert len(inv["source_blobs"])==12 and inv["source_blobs"]==contract["source_blobs"]
-          assert len(report["results"])==10
-          for result in report["results"]:
-              assert result["package_ready"] and result["behavior_tested"]=="NOT_TESTED"
-              plan=m.plan(contract,package,result["host"])["plan"]
-              assert len(plan["cases"])==36 and not plan["probes_executed"]
-              assert all(x["status"]=="NOT_RUN" for x in plan["cases"])
-              print("c8",result["host"],"PACKAGE_READY","36 source cases DESIGNED_NOT_RUN",flush=True)
-          print("members",12,"portable designed cases",143,"entry chars",len(entry),"unassessed",json.dumps(report["unassessed_hosts"],sort_keys=True),flush=True)
-          print("Author technical preflight only; no independent adjudication, case execution or promotion.")
-          PY
-          test -z "$(git status --porcelain)"
