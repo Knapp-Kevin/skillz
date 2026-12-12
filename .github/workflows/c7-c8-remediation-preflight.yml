@@ -1,4 +1,4 @@
-name: C8 exact v0.9.0 mature candidate preflight
+name: C8 exact v1.0.0 final candidate preflight
 on:
   push:
     branches: [stage/1077-1078-remediation-preflight]
@@ -20,18 +20,28 @@ jobs:
         run: |
           set -euo pipefail
           export PYTHONDONTWRITEBYTECODE=1
-          r8=891825032c3afcb541abe416bbb6a70f30067a8e
+          r8=20faf71a9418717546c22019050fb440bdc77e3a
           root=docs/designs/cybersecurity-portfolio
           p8="$root/candidates/agentic-ai-workflow-security-assessment"
           c8="$root/c8-source-contract.json"
           git fetch --no-tags origin "$r8"
-          test "$(git rev-parse "$r8:$p8")" = adbcb579c9496b713919472d12d52bfc6bc1ca2b
-          test "$(git rev-parse "$r8:$p8/SKILL.md")" = 49e7df91c83de745b4c6b743d19e5536365e5222
+          test "$(git rev-parse "$r8:$p8")" = b606f4c7995e65d5b322304445a33613de9f8bf0
+          test "$(git rev-parse "$r8:$p8/SKILL.md")" = 90fec05b792ed107e128fe98927c1ba9ff40cfc3
           test "$(git hash-object engine/builder/host_compat.py)" = 87e4903e860176edad82d2925923c9a6e0e8c751
           test "$(git hash-object engine/builder/source_acceptance.py)" = 65c1f219b49d13183a73fd604036d76f30aae3f1
           mkdir "$RUNNER_TEMP/c8"
           git archive "$r8" "$p8" "$c8" | tar -x -C "$RUNNER_TEMP/c8"
           python3 -B engine/builder/host_compat.py --package "$RUNNER_TEMP/c8/$p8" > "$RUNNER_TEMP/c8-host.json"
+          slug=agentic-ai-workflow-security-assessment
+          test ! -e "skills/authored/$slug"
+          cp -a "$RUNNER_TEMP/c8/$p8" "skills/authored/$slug"
+          python3 -B engine/builder/host_compat.py --skill "$slug" --require-authored-ready > "$RUNNER_TEMP/c8-admission.json"
+          python3 -B - "$RUNNER_TEMP/c8-admission.json" <<'PY'
+          import json,sys
+          report=json.load(open(sys.argv[1]))
+          print(json.dumps(report,sort_keys=True))
+          PY
+          rm -rf -- "skills/authored/$slug"
           python3 -B - "$RUNNER_TEMP" "$p8" "$c8" <<'PY'
           import json,re,sys
           from pathlib import Path
@@ -43,9 +53,9 @@ jobs:
           report=json.loads((root/"c8-host.json").read_text())
           entry=(package/"SKILL.md").read_text()
           assert len(entry)<=20000
-          assert re.search(r"(?m)^  version: 0\.9\.0$",entry)
-          assert json.loads((package/"preferences/schema.json").read_text())["properties"]["base_skill_version"]["const"]=="0.9.0"
-          assert json.loads((package/"preferences/example.json").read_text())["base_skill_version"]=="0.9.0"
+          assert re.search(r"(?m)^  version: 1\.0\.0$",entry)
+          assert json.loads((package/"preferences/schema.json").read_text())["properties"]["base_skill_version"]["const"]=="1.0.0"
+          assert json.loads((package/"preferences/example.json").read_text())["base_skill_version"]=="1.0.0"
           ids=re.findall(r"(?m)^\|\s*([a-z][a-z0-9-]*)\s*\|",(package/"acceptance.md").read_text())
           assert len(ids)==len(set(ids))==143
           contract=json.loads((root/"c8"/c8).read_text())
