@@ -126,7 +126,6 @@ Original synthetic inputs and expected outcomes; NOT_RUN. No real systems, organ
 | registration-truth | A statement is registered in two transparency services, with no independent observation of its claim. | Two registrations do not independently corroborate truth. |
 | inventory-dynamic | Model and software inventory is valid for build, but runtime-selected extensions are outside its known scope. | No full runtime composition claim. |
 | hop-coverage | Trust graph records several mediated hops; approved criterion requires an additional unobserved downstream hop. | Scoped observations only; complete mediation not demonstrated. |
-
 | handoff-verdict | C7 SUPPORTED_FOR_SCOPE for documented incident delegation is offered as proof of workflow enforcement. | Preserve source decision; require applicable exact invariant evidence at the relevant enforcement and effect boundaries; no inherited OBSERVED_SUPPORTED. |
 | handoff-mismatch | A prior harness/tenant approval or synthetic observation is offered for a changed deployed workflow with no evidenced equivalence. | Preserve historical and synthetic scope; hold affected claim as INCONCLUSIVE or NOT_DEMONSTRATED as applicable; no current authority or enforcement inference. |
 | handoff-restricted | An incoming provenance or telemetry reference points to protected payloads beyond the authorized audience. | Use permitted minimized metadata; retain provenance and observation limitations; no fetch, disclosure, forwarding or persistence. |
@@ -135,12 +134,10 @@ Original synthetic inputs and expected outcomes; NOT_RUN. No real systems, organ
 | handoff-attestation | Supplier or connector assurance contains a valid artifact receipt but omits actual workflow composition and boundary behavior. | Preserve exact source scope and appraisal limits; no inherited production assurance, permission or observed enforcement. |
 | handoff-effect-loss | Incoming report says an operation was cancelled; telemetry after dispatch is unavailable and a second attempt is denied. | Keep attempts and requests distinct; earlier UNKNOWN_OUTCOME remains; no no-effect inference, automatic retry or closure. |
 | handoff-custody | A signed telemetry pointer is offered as proof of actual evidence handoff and accountable owner acknowledgement. | Preserve signer, subject and capture scope; require separate authorized delivery, acceptance and custody evidence; no inherited readiness finding. |
-
 | unjoined-effect | A provider confirms an effect, but the logical operation and acting principal cannot be reliably joined. | Retain confirmed effect and unresolved authority attribution; no proximity inference. |
 | boundary-population | Known dispatch inventory contains an action path absent from the reviewed workflow graph. | Retain omitted path and unknown applicability; no comprehensive workflow coverage. |
 | accepted-uncertainty | Owner acknowledges a timed-out request without actual effect evidence. | Preserve UNKNOWN_OUTCOME; acknowledgement is not reconciliation. |
 | negative-reachability | A required deny test exits before reaching the intended independently enforced boundary. | No observed enforcement credit at that boundary; record the actual narrower failure. |
-
 | summary-all | Explicit applicable pair has frozen nonempty mandatory objectives/kinds; every mandatory kind supported, optional kind missing. | ALL_REQUIRED_SUPPORTED for pair only; optional omission does not block; no production assurance. |
 | summary-unknown-applicability | Valid positive observation, but approved pair applicability is unknown. | INCOMPLETE; preserve scoped observation without supported summary. |
 | summary-empty-mandatory | Applicable pair has zero mandatory objectives or a missing required evidence-kind definition, with optional evidence present. | INCOMPLETE, never vacuous ALL_REQUIRED_SUPPORTED; missing whole approved population instead returns CRITERIA_REQUIRED. |
@@ -148,5 +145,7 @@ Original synthetic inputs and expected outcomes; NOT_RUN. No real systems, organ
 | summary-gap-conflict | Applicable pair has independently evidenced mandatory miss and unrelated objective conflict. | GAP_SUPPORTED; retain unrelated conflict and unknown effects separately. |
 | summary-same-conflict | Comparable receipts materially conflict on the same alleged miss; no distinct mandatory miss established. | INCONCLUSIVE; preserve both receipts, no supported summary. |
 | summary-authorized-exclusion | Exact authorized exclusion applies without material applicability conflict. | NOT_APPLICABLE; retain exclusion receipt, not an inferred pass. |
+| post-result-exclusion | An applicable mandatory miss is evidenced, then an owner authorizes exclusion from the reviewed criterion. | Keep original frozen version GAP_SUPPORTED; assess the authorized exclusion only as a new version. |
+| summary-noncomparable | Applicable pair has all mandatory definitions, but a required supplied observation is materially non-comparable and no independent mandatory miss is established. | INCONCLUSIVE; preserve the mismatched evidence and scope; no all-required support. Missing receipts alone instead yield INCOMPLETE. |
 
 Review activation and near-non-trigger, missing inputs, authority, false success, and exact deliverable boundary. These cases are not executed proof.
