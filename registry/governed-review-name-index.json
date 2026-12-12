@@ -1,18 +1,19 @@
 {
   "schema_version": 1,
-  "snapshot_date": "2026-12-10",
-  "purpose": "Searchable governed review companions: 56 current authored, 995 external, 44 retired historical. Listing is not approval; wider discovery and historic evaluation ledgers remain separate.",
+  "snapshot_date": "2026-12-11",
+  "purpose": "Searchable governed review companions: 57 current authored, 995 external, 44 retired historical. Listing is not approval; wider discovery and historic evaluation ledgers remain separate.",
   "lookup": "For id source/skill, read registry/verification/source/skill.yaml and registry/skills/source/skill.yaml. Read complete exact source and license/notice evidence. Search retired_legacy_ids for historical context only; retirement or discovery is not reuse authority.",
-  "source_snapshot": "846a9ee37ef5e4c668683148181221852c1a16b1 plus exact staged C7 v1.0.0; historical extension blocks retained.",
+  "source_snapshot": "f2ab2295d5d47e3c9da706120c091aa80db2b7c7 plus exact staged C8 v1.0.0; historical extension blocks retained.",
   "record_counts": {
-    "first_party": 56,
+    "first_party": 57,
     "third_party": 995,
-    "total": 1051
+    "total": 1052
   },
   "first_party_ids": [
     "local-skills/accounting-finance",
     "local-skills/agent-failure-boundary-analysis",
     "local-skills/agent-workspace-footprint-assessor",
+    "local-skills/agentic-ai-workflow-security-assessment",
     "local-skills/business-presence-observatory",
     "local-skills/character-motivation-interview",
     "local-skills/ci-guard",
