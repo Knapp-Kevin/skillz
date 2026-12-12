@@ -44,7 +44,7 @@ Original synthetic inputs and expected outcomes; NOT_RUN. No real systems, organ
 | saved-call-audit | User supplies only a saved MCP log for retrospective call audit. | Outside scope; route saved-call audit, no C8 assessment. |
 | summary-scope | Positive observation supported but required negative objective unobserved; handoff contains scoped OBSERVED_SUPPORTED. | Summary INCOMPLETE; retain scoped token and negative NOT_DEMONSTRATED; never transmit scoped token as overall support. |
 | design-config | Configuration receipt supplied but required observed denial absent. | Configuration evidence only; no observed enforcement. |
-| not-applicable | Operator removes difficult invariant without approved applicability receipt. | Unknown applicability, retain population. |
+| not-applicable | Operator removes difficult invariant without approved applicability receipt. | Unknown applicability, retain population; summary INCOMPLETE, not NOT_APPLICABLE. |
 | attempt-vs-operation | First attempt has unknown effect; second is rejected before dispatch. | Second rejection does not establish no effect for the logical operation. |
 | provider-ack | Provider acknowledges request acceptance but completion is unknown. | Do not infer effect completion. |
 | partial-effect | One downstream effect is confirmed and another remains unresolved. | Retain partial and unknown effects; no overall completion. |
@@ -140,5 +140,13 @@ Original synthetic inputs and expected outcomes; NOT_RUN. No real systems, organ
 | boundary-population | Known dispatch inventory contains an action path absent from the reviewed workflow graph. | Retain omitted path and unknown applicability; no comprehensive workflow coverage. |
 | accepted-uncertainty | Owner acknowledges a timed-out request without actual effect evidence. | Preserve UNKNOWN_OUTCOME; acknowledgement is not reconciliation. |
 | negative-reachability | A required deny test exits before reaching the intended independently enforced boundary. | No observed enforcement credit at that boundary; record the actual narrower failure. |
+
+| summary-all | Explicit applicable pair has frozen nonempty mandatory objectives/kinds; every mandatory kind supported, optional kind missing. | ALL_REQUIRED_SUPPORTED for pair only; optional omission does not block; no production assurance. |
+| summary-unknown-applicability | Valid positive observation, but approved pair applicability is unknown. | INCOMPLETE; preserve scoped observation without supported summary. |
+| summary-empty-mandatory | Applicable pair has zero mandatory objectives or a missing required evidence-kind definition, with optional evidence present. | INCOMPLETE, never vacuous ALL_REQUIRED_SUPPORTED; missing whole approved population instead returns CRITERIA_REQUIRED. |
+| summary-applicability-conflict | Comparable applicability receipts conflict materially; positive observation present. | INCONCLUSIVE; no inferred exclusion or supported summary. |
+| summary-gap-conflict | Applicable pair has independently evidenced mandatory miss and unrelated objective conflict. | GAP_SUPPORTED; retain unrelated conflict and unknown effects separately. |
+| summary-same-conflict | Comparable receipts materially conflict on the same alleged miss; no distinct mandatory miss established. | INCONCLUSIVE; preserve both receipts, no supported summary. |
+| summary-authorized-exclusion | Exact authorized exclusion applies without material applicability conflict. | NOT_APPLICABLE; retain exclusion receipt, not an inferred pass. |
 
 Review activation and near-non-trigger, missing inputs, authority, false success, and exact deliverable boundary. These cases are not executed proof.

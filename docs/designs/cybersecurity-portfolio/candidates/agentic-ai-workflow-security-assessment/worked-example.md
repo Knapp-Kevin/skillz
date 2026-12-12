@@ -1,14 +1,14 @@
 # Fictional workflow assessment
 
-Invented metadata only; not an executed test, exploit example or operational architecture. A fictional workflow has four approved criteria for a bounded revision.
+Invented metadata only; not an executed test, exploit example or operational architecture. A fictional workflow has four owner-approved, version-bound criteria. All four pairs below have explicit APPLICABLE receipts and the listed mandatory objectives and evidence kinds are frozen before evaluation. No omitted optional evidence is required.
 
-| Pair | Supplied evidence | Disposition |
-| --- | --- | --- |
-| I1 / A | Current scoped observation of authorized approval and dispatch matches all required action bindings | OBSERVED_SUPPORTED for that criterion |
-| I2 / B | Design describes delegated scope; no required observed enforcement receipt | DESIGN_ONLY; observed enforcement NOT_DEMONSTRATED |
-| I3 / C | Comparable receipt shows actual dispatch with a different recipient than approved | GAP_SUPPORTED |
-| I4 / D | Dispatch attempted, timeout, incomplete provider and effect evidence | UNKNOWN_OUTCOME; required effect-control evidence NOT_DEMONSTRATED |
+| Pair | Mandatory objective and evidence kind | Supplied evidence and scoped disposition | Pair summary coverage | Separate effect state |
+| --- | --- | --- | --- | --- |
+| I1 / A | Authorized dispatch binding: current configuration; approved action permitted: observation; mismatched action denied at required boundary: observation | Exact current configuration matches approved binding (CONFIGURATION_SUPPORTED); comparable receipts demonstrate required allow and deny at the intended boundary (OBSERVED_SUPPORTED for each objective) | ALL_REQUIRED_SUPPORTED | Confirmed permitted effect; confirmed absence for the denied attempt within observed scope |
+| I2 / B | Delegated scope: design; independently enforced delegation restriction: observation | Design documents the required restriction (DESIGN_ONLY); no comparable enforcement receipt (NOT_DEMONSTRATED) | INCOMPLETE | No effect receipt supplied; no inferred effect absence |
+| I3 / C | Approved recipient binding at actual dispatch: observation | Comparable receipt demonstrates actual dispatch to a different recipient (GAP_SUPPORTED) | GAP_SUPPORTED | Dispatch established; downstream effect UNKNOWN_OUTCOME |
+| I4 / D | Approved attempt/effect reconciliation: observation | Dispatch attempted, timeout, incomplete provider and effect evidence (NOT_DEMONSTRATED for reconciliation) | INCOMPLETE | UNKNOWN_OUTCOME for that attempt |
 
 Keep four known pairs and any unknown callbacks separately. Do not retry, compensate, contact provider or change permissions. Request owner evidence of independent delegation enforcement, review of recipient binding and authorized reconciliation receipts. No production assurance follows. If the tool revision changes, retain historical results and reassess current applicability.
 
-If I4/D later has a rejected retry, the original attempt remains UNKNOWN_OUTCOME unless comparable existing evidence resolves it. Keep the attempt and logical operation distinct. If a provider acknowledges acceptance, record the acknowledgement, not confirmed completion. If an independent negative check passes but the approved criterion also requires configuration evidence that is missing, retain the scoped observed result without declaring the whole criterion satisfied.
+If I4/D later has a rejected retry, the original attempt remains UNKNOWN_OUTCOME unless comparable existing evidence resolves it. Keep the attempt and logical operation distinct. If a provider acknowledges acceptance, record the acknowledgement, not confirmed completion. If I1/A instead has required configuration evidence missing, retain both scoped observed results, mark configuration NOT_DEMONSTRATED and report pair summary INCOMPLETE, retaining the same supported effect observations. If I1/A applicability is unknown, the positive evidence remains bounded, but pair summary is INCOMPLETE; conflicting applicability yields INCONCLUSIVE. If mandatory objective or evidence-kind definitions are missing or empty, optional observations cannot produce ALL_REQUIRED_SUPPORTED.
