@@ -1,4 +1,4 @@
-name: C8 exact v0.2.2 staged source preflight
+name: C8 exact v0.9.0 mature candidate preflight
 on:
   push:
     branches: [stage/1077-1078-remediation-preflight]
@@ -12,7 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          ref: 846a9ee37ef5e4c668683148181221852c1a16b1
+          ref: f2ab2295d5d47e3c9da706120c091aa80db2b7c7
           fetch-depth: 0
           persist-credentials: false
       - name: Exact C8 host and source contract checks, no admission
@@ -20,13 +20,13 @@ jobs:
         run: |
           set -euo pipefail
           export PYTHONDONTWRITEBYTECODE=1
-          r8=1093143dd5e837082154e7090a6d46cce4ff74cd
+          r8=891825032c3afcb541abe416bbb6a70f30067a8e
           root=docs/designs/cybersecurity-portfolio
           p8="$root/candidates/agentic-ai-workflow-security-assessment"
           c8="$root/c8-source-contract.json"
           git fetch --no-tags origin "$r8"
-          test "$(git rev-parse "$r8:$p8")" = 401eac3904dfb3f98794bcbc8571dd0646cccf19
-          test "$(git rev-parse "$r8:$p8/SKILL.md")" = be2d110569607543c4dd4bcfdd7e7b2fc0ad6e3f
+          test "$(git rev-parse "$r8:$p8")" = adbcb579c9496b713919472d12d52bfc6bc1ca2b
+          test "$(git rev-parse "$r8:$p8/SKILL.md")" = 49e7df91c83de745b4c6b743d19e5536365e5222
           test "$(git hash-object engine/builder/host_compat.py)" = 87e4903e860176edad82d2925923c9a6e0e8c751
           test "$(git hash-object engine/builder/source_acceptance.py)" = 65c1f219b49d13183a73fd604036d76f30aae3f1
           mkdir "$RUNNER_TEMP/c8"
@@ -43,11 +43,11 @@ jobs:
           report=json.loads((root/"c8-host.json").read_text())
           entry=(package/"SKILL.md").read_text()
           assert len(entry)<=20000
-          assert re.search(r"(?m)^  version: 0\.2\.2$",entry)
-          assert json.loads((package/"preferences/schema.json").read_text())["properties"]["base_skill_version"]["const"]=="0.2.2"
-          assert json.loads((package/"preferences/example.json").read_text())["base_skill_version"]=="0.2.2"
+          assert re.search(r"(?m)^  version: 0\.9\.0$",entry)
+          assert json.loads((package/"preferences/schema.json").read_text())["properties"]["base_skill_version"]["const"]=="0.9.0"
+          assert json.loads((package/"preferences/example.json").read_text())["base_skill_version"]=="0.9.0"
           ids=re.findall(r"(?m)^\|\s*([a-z][a-z0-9-]*)\s*\|",(package/"acceptance.md").read_text())
-          assert len(ids)==len(set(ids))==141
+          assert len(ids)==len(set(ids))==143
           contract=json.loads((root/"c8"/c8).read_text())
           inv=m.inventory(package)
           assert len(inv["source_blobs"])==12 and inv["source_blobs"]==contract["source_blobs"]
@@ -55,10 +55,10 @@ jobs:
           for result in report["results"]:
               assert result["package_ready"] and result["behavior_tested"]=="NOT_TESTED"
               plan=m.plan(contract,package,result["host"])["plan"]
-              assert len(plan["cases"])==34 and not plan["probes_executed"]
+              assert len(plan["cases"])==36 and not plan["probes_executed"]
               assert all(x["status"]=="NOT_RUN" for x in plan["cases"])
-              print("c8",result["host"],"PACKAGE_READY","34 source cases DESIGNED_NOT_RUN",flush=True)
-          print("members",12,"portable designed cases",141,"entry chars",len(entry),"unassessed",json.dumps(report["unassessed_hosts"],sort_keys=True),flush=True)
+              print("c8",result["host"],"PACKAGE_READY","36 source cases DESIGNED_NOT_RUN",flush=True)
+          print("members",12,"portable designed cases",143,"entry chars",len(entry),"unassessed",json.dumps(report["unassessed_hosts"],sort_keys=True),flush=True)
           print("Author technical preflight only; no independent adjudication, case execution or promotion.")
           PY
           test -z "$(git status --porcelain)"
