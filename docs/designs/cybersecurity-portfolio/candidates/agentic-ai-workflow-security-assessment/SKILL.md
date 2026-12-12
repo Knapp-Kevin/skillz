@@ -2,7 +2,7 @@
 name: agentic-ai-workflow-security-assessment
 description: "Reconcile supplied evidence against owner-approved, version-bound agent workflow security invariants; distinguish scoped evidence, coverage and effects, not grants or connector approval."
 metadata:
-  version: 0.9.0
+  version: 1.0.0
 ---
 
 # Agentic AI Workflow Security Assessment

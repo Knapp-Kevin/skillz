@@ -3,15 +3,15 @@
   "skill": "agentic-ai-workflow-security-assessment",
   "source_blobs": {
     "LICENSE": "ea84e9ee783e1abd4da4e4a65aaf7caffdb0c144",
-    "SKILL.md": "49e7df91c83de745b4c6b743d19e5536365e5222",
+    "SKILL.md": "90fec05b792ed107e128fe98927c1ba9ff40cfc3",
     "acceptance.md": "e8ce96534f826fdcb570d674aa580b903fe3f9e0",
     "binding-trace.md": "2d481d3472822f644111ab48ae06656990da998f",
     "evidence-assurance.md": "da3757cd1229ba05df071250e09c796981409fac",
     "invariant-evidence-procedure.md": "22e5df192bc6a9ae3c13f8f47611c6ba3bf81c3b",
     "memory-execution-assurance.md": "ed41d2f16836c6e56cfd84004a29f62bfe9cccbc",
     "preferences.md": "0bab6cfba14cb36a8ddb7442361b2a0f57af1c73",
-    "preferences/example.json": "6bc7a6ffc5c7dd20380661c6794a5d53fe6f4bf3",
-    "preferences/schema.json": "9e2116373ed8cbc4a9ca882b62ddfa2ec8bb07cf",
+    "preferences/example.json": "2ce761e0854462e01118870c7b46e2c8b45442cf",
+    "preferences/schema.json": "591a64ea9c2dcb552e47f4b8bf151f94af9825bd",
     "registers.md": "c546e64eca9227a0ed9a2de64f5183420f383584",
     "worked-example.md": "11d8904b5210e6bc71216ba0f1125150fb92ffdb"
   },
