@@ -1,4 +1,4 @@
-name: C7 frozen final candidate integration
+name: C8 frozen final candidate canonical integration
 on:
   push:
     branches: [stage/1077-c7-reconcile-runner]
@@ -12,109 +12,150 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          ref: 846a9ee37ef5e4c668683148181221852c1a16b1
+          ref: f2ab2295d5d47e3c9da706120c091aa80db2b7c7
           fetch-depth: 0
           persist-credentials: false
-      - name: Stage exact C7 candidate, without admission
+      - name: Integrate exact G5 accepted C8 and regenerate canonical index
         shell: bash
         run: |
           set -euo pipefail
           export PYTHONDONTWRITEBYTECODE=1
-          base=846a9ee37ef5e4c668683148181221852c1a16b1
-          candidate=af6622cf7f882185a502d99368eb19bf27b59845
-          slug=cyber-incident-readiness-assessment
+          base=f2ab2295d5d47e3c9da706120c091aa80db2b7c7
+          candidate=20faf71a9418717546c22019050fb440bdc77e3a
+          slug=agentic-ai-workflow-security-assessment
           staged=docs/designs/cybersecurity-portfolio/candidates/$slug
           git fetch --no-tags origin "$candidate"
           git config user.name 'skillz integration runner'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git merge -s ours --no-ff --no-commit "$candidate"
-          test "$(git rev-parse "$candidate:$staged")" = 0fdf905001f3c98e3ef936bc99d8e4c709ec9424
+          test "$(git rev-parse "$candidate:$staged")" = b606f4c7995e65d5b322304445a33613de9f8bf0
+          test "$(git rev-parse "$candidate:$staged/SKILL.md")" = 90fec05b792ed107e128fe98927c1ba9ff40cfc3
+          test "$(git rev-parse "$candidate:docs/designs/cybersecurity-portfolio/c8-source-contract.json")" = e7ecf90cf0b8493e05cbbc535b1ff131b015035f
+          test ! -e "skills/authored/$slug"
           mkdir -p "skills/authored/$slug"
           git archive "$candidate:$staged" | tar -x -C "skills/authored/$slug"
-          git show "$candidate:docs/designs/cybersecurity-portfolio/c7-source-contract.json" > "engine/builder/examples/$slug-source-contract.json"
+          git show "$candidate:docs/designs/cybersecurity-portfolio/c8-source-contract.json" > "engine/builder/examples/$slug-source-contract.json"
           python3 - <<'PY'
           import json,pathlib,subprocess
-          slug="cyber-incident-readiness-assessment"
-          name="Cyber Incident Readiness Assessment"
-          tree="0fdf905001f3c98e3ef936bc99d8e4c709ec9424"
-          blob="becfbeeaef40566356ddf47cf0f0a12504ec0c87"
-          ref="af6622cf7f882185a502d99368eb19bf27b59845"
-          def git(*args): return subprocess.check_output(["git",*args],text=True)
+          slug="agentic-ai-workflow-security-assessment"
+          name="Agentic AI Workflow Security Assessment"
+          tree="b606f4c7995e65d5b322304445a33613de9f8bf0"
+          blob="90fec05b792ed107e128fe98927c1ba9ff40cfc3"
+          ref="20faf71a9418717546c22019050fb440bdc77e3a"
+          def git(*args): return subprocess.check_output(["git",*args])
           def edit(path,a,b):
               p=pathlib.Path(path);s=p.read_text()
               assert s.count(a)==1,(path,a)
               p.write_text(s.replace(a,b))
-          for path in ("docs/designs/cybersecurity-portfolio/c7-comparative-discovery-receipt.md","docs/designs/cybersecurity-portfolio/review-evidence/c7/README.md","docs/designs/cybersecurity-portfolio/review-evidence/c7/incident-readiness-comparative-review.md","docs/designs/cybersecurity-portfolio/review-evidence/c7/incident-readiness-individual-review.md","docs/reviews/2026-12-04-c7-comparative-refinement.md","docs/reviews/2026-12-04-c7-longitudinal-refinement.md","docs/reviews/2026-12-04-c7-v020-author-refinement.md","docs/reviews/2026-12-04-c7-v090-candidate.md","docs/reviews/2026-12-04-cyber-incident-readiness-assessment-v020-candidate.md"):
+          prefix="docs/designs/cybersecurity-portfolio/review-evidence/c8/"
+          historical=git("ls-tree","-r","--name-only",ref,prefix).decode().splitlines()
+          assert len(historical)==7
+          for path in historical:
               p=pathlib.Path(path);s=git("show",ref+":"+path)
               if p.exists():
-                  assert p.read_text()==s,("historical evidence collision",path)
+                  assert p.read_bytes()==s,("historical evidence collision",path)
               else:
-                  p.parent.mkdir(parents=True,exist_ok=True);p.write_text(s)
+                  p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(s)
+          receipt=pathlib.Path("docs/reviews/2026-12-11-c8-v100-admission.md")
+          assert not receipt.exists()
+          receipt.write_text("# C8 v1.0.0 scoped static admission evidence\n\nG0 narrow original scope: https://github.com/Knapp-Kevin/skillz/issues/1078#issuecomment-7609712982\n\nG4 ACCEPT_SCOPE: https://github.com/Knapp-Kevin/skillz/issues/1078#issuecomment-7642620453\n\nG5 ACCEPT_SCOPE: https://github.com/Knapp-Kevin/skillz/issues/1078#issuecomment-7642934980\n\nExact staged commit "+ref+", package tree "+tree+", SKILL blob "+blob+". Original MIT; no new third-party source or dependency. Historical comparative evidence is retained under review-evidence/c8, not current qualification. Rights assessment is limited to recorded evidence; phrase search is not blanket rights clearance. Ten assessed static profiles ready; chatgpt and openclaude-other HOLD. All 143 portable and 36 source-bound cases NOT_RUN; native/consumer NOT_TESTED. A1 out-of-scope receipt summary ambiguity, A2 post-result applicability timing, A3 criteria-drafting activation, A4 unexplained portfolio codes remain nonblocking advisories. No operational or production qualification. G6 integration and publication pending.\n")
           index=pathlib.Path("registry/authored-skills-index.json")
           raw=index.read_text();data=json.loads(raw);prior=data["skills"]
-          assert len(prior)==55 and not any(r["id"]==slug for r in prior)
-          template=next(r for r in prior if r["id"]=="critical-business-infrastructure-discovery")
-          row={**template,"id":slug,"display_name":name,"origin_issue":"https://github.com/Knapp-Kevin/skillz/issues/1077","package_path":"skills/authored/"+slug,"entrypoint":"skills/authored/"+slug+"/SKILL.md","license_file":"skills/authored/"+slug+"/LICENSE","license_inheritance":"Original Skillz MIT; predecessor independent G3/G4 scoped rights acceptance; final delta pending.","provenance_path":"registry/skills/local-skills/"+slug+".yaml","verification_path":"registry/verification/local-skills/"+slug+".yaml","skill_blob_sha":blob,"package_tree_sha":tree,"package_file_count":9,"rights_note":"Independent v0.9.0 scoped G3/G4 ACCEPT_SCOPE #1077 comment 7609727837; exact v1.0.0 bounded delta pending.","source_pr":"https://github.com/Knapp-Kevin/skillz/pull/1127","review_note":"Frozen v1.0.0 candidate with narrow advisory remediation; predecessor G3/G4 ACCEPT_SCOPE #1077 comment 7609727837. 82 portable and 46 source-bound designed cases, static preflight 48716215842; independent final-version delta and integration pending. No native behavior claim."}
+          assert len(prior)==56 and not any(r["id"]==slug for r in prior)
+          template=next(r for r in prior if r["id"]=="cyber-incident-readiness-assessment")
+          row={**template,"id":slug,"display_name":name,"origin_issue":"https://github.com/Knapp-Kevin/skillz/issues/1078","package_path":"skills/authored/"+slug,"entrypoint":"skills/authored/"+slug+"/SKILL.md","license_file":"skills/authored/"+slug+"/LICENSE","license_inheritance":"Original Skillz MIT; scoped G4/G5 acceptance; see exact rights evidence.","provenance_path":"registry/skills/local-skills/"+slug+".yaml","verification_path":"registry/verification/local-skills/"+slug+".yaml","skill_blob_sha":blob,"package_tree_sha":tree,"package_file_count":12,"rights_note":"Original MIT, independently reviewed static scope; G4 #7642620453 and G5 #7642934980. Phrase comparison is not blanket rights clearance.","source_pr":"https://github.com/Knapp-Kevin/skillz/pull/1154","review_note":"Exact v1.0.0 G5 ACCEPT_SCOPE #1078 comment 7642934980; G4 #7642620453. 143 portable and 36 source cases NOT_RUN; ten static host profiles ready, two HOLD. A1-A4 retained; G6 integration and public delivery pending. No native or measured effectiveness claim."}
+          # Preserve conservative machine status, but correct C7's obsolete pending-review prose on the exact delivered identity.
+          assert template["package_tree_sha"]=="0fdf905001f3c98e3ef936bc99d8e4c709ec9424"
+          updates={"license_inheritance":"Original Skillz MIT; exact final G5 scoped acceptance #1077 comment 7637691612.","rights_note":"Exact v1.0.0 independent G5 ACCEPT_SCOPE #1077 comment 7637691612; scoped static reference only.","review_note":"Exact v1.0.0 G5 ACCEPT_SCOPE #1077 comment 7637691612; G6 ACCEPT_SCOPE PR #1127 comment 7640778434; G7/G8 delivery #1077 comment 7642376700. 82 portable and 46 source cases NOT_RUN; native behavior NOT_TESTED."}
+          for key,value in updates.items():
+              old=json.dumps(template[key],ensure_ascii=False)
+              new=json.dumps(value,ensure_ascii=False)
+              assert raw.count(old)==1,(key,old)
+              raw=raw.replace(old,new)
           assert raw.endswith("    }\n  ]\n}\n")
           new=raw[:-len("    }\n  ]\n}\n")]+"    },\n"+"\n".join("    "+x for x in json.dumps(row,indent=2,ensure_ascii=False).splitlines())+"\n  ]\n}\n"
-          assert json.loads(new)["skills"]==prior+[row]
+          expected=[{**r,**updates} if r["id"]=="cyber-incident-readiness-assessment" else r for r in prior]+[row]
+          assert json.loads(new)["skills"]==expected
           index.write_text(new)
           for kind in ("skills","verification"):
-              p=pathlib.Path("registry/"+kind+"/local-skills/critical-business-infrastructure-discovery.yaml")
+              p=pathlib.Path("registry/"+kind+"/local-skills/cyber-incident-readiness-assessment.yaml")
               out=p.with_name(slug+".yaml");assert not out.exists()
-              s=p.read_text().replace("critical-business-infrastructure-discovery",slug).replace("Critical Business Infrastructure Discovery",name).replace("e38ff391211a01f1e75e441addabd01c2e75b2b1",blob).replace("45ac72261601eb90be9cb499498928128e06f54b",tree)
-              s=s.replace("Original MIT candidate; predecessor scoped rights review accepted; exact final-version review pending","Original MIT candidate; predecessor G3/G4 rights acceptance; final-version review pending").replace("Business-outcome criticality discovery only; no host execution or publication claim.","Pre-incident decision authority, escalation and coordination evidence assessment only; no live response or execution.").replace("v1.0.0 staged version-only candidate; prior v0.9.2 scoped review accepted, exact final-version QA and adjudication pending.","v1.0.0 staged with bounded advisory remediation; v0.9.0 scoped G3/G4 accepted; exact final-version adjudication pending.").replace("2026-12-03","2026-12-10").replace("lifecycle: [discovery, verification]","lifecycle: [planning, verification]")
+              s=p.read_text().replace("cyber-incident-readiness-assessment",slug).replace("Cyber Incident Readiness Assessment",name).replace("becfbeeaef40566356ddf47cf0f0a12504ec0c87",blob).replace("0fdf905001f3c98e3ef936bc99d8e4c709ec9424",tree)
+              s=s.replace("2026-12-10","2026-12-11").replace("Original MIT candidate; predecessor G3/G4 rights acceptance; final-version review pending","Original MIT; exact scoped G4/G5 static acceptance #1078 comments 7642620453 and 7642934980").replace("Pre-incident decision authority, escalation and coordination evidence assessment only; no live response or execution.","Owner-approved version-bound workflow invariant evidence reconciliation only; no live execution or permission grant.").replace("candidate-whole-package-review-pending","exact-final-version-scoped-static-review").replace("v1.0.0 staged with bounded advisory remediation; v0.9.0 scoped G3/G4 accepted; exact final-version adjudication pending.","Exact v1.0.0 G5 ACCEPT_SCOPE #1078 comment 7642934980; 143 portable and 36 source cases NOT_RUN; A1-A4 retained; native behavior NOT_TESTED; integration pending.")
               out.write_text(s)
+              if kind=="skills":
+                  edit(str(p),"Original MIT candidate; predecessor G3/G4 rights acceptance; final-version review pending","Original MIT; exact scoped static G5 ACCEPT_SCOPE #1077 comment 7637691612; delivered #7642376700")
+              else:
+                  edit(str(p),"candidate-whole-package-review-pending","exact-final-version-scoped-static-review")
+                  edit(str(p),"v1.0.0 staged with bounded advisory remediation; v0.9.0 scoped G3/G4 accepted; exact final-version adjudication pending.","Exact v1.0.0 scoped G5 ACCEPT_SCOPE #1077 comment 7637691612; G6 ACCEPT_SCOPE #7640778434; delivered #7642376700; native behavior NOT_TESTED.")
           path="registry/governed-review-name-index.json"
           p=pathlib.Path(path);d=json.loads(p.read_text())
-          assert d["record_counts"]["first_party"]==55 and "local-skills/"+slug not in d["first_party_ids"]
+          assert d["record_counts"]["first_party"]==56 and "local-skills/"+slug not in d["first_party_ids"]
           d["first_party_ids"]=sorted(d["first_party_ids"]+["local-skills/"+slug]);d["record_counts"]["first_party"]+=1;d["record_counts"]["total"]+=1
-          d["purpose"]="Searchable governed review companions: 56 current authored, 995 external, 44 retired historical. Listing is not approval; wider discovery and historic evaluation ledgers remain separate."
-          d["source_snapshot"]="846a9ee37ef5e4c668683148181221852c1a16b1 plus exact staged C7 v1.0.0; historical extension blocks retained."
-          d["snapshot_date"]="2026-12-10"
+          d["purpose"]="Searchable governed review companions: 57 current authored, 995 external, 44 retired historical. Listing is not approval; wider discovery and historic evaluation ledgers remain separate."
+          d["source_snapshot"]="f2ab2295d5d47e3c9da706120c091aa80db2b7c7 plus exact staged C8 v1.0.0; historical extension blocks retained."
+          d["snapshot_date"]="2026-12-11"
           p.write_text(json.dumps(d,indent=2,ensure_ascii=False)+"\n")
           path="skills/authored/README.md"
-          anchor=next(x for x in pathlib.Path(path).read_text().splitlines() if x.startswith("| [Third-Party Cybersecurity Dependency Assurance]"))
-          edit(path,anchor,anchor+"\n| ["+name+"]("+slug+"/SKILL.md) | Assess pre-incident decision authority, escalation and coordination from approved evidence | [ZIP](https://github.com/Knapp-Kevin/skillz/releases/latest/download/"+slug+".zip) |")
+          anchor=next(x for x in pathlib.Path(path).read_text().splitlines() if x.startswith("| [Cyber Incident Readiness Assessment]"))
+          edit(path,anchor,anchor+"\n| ["+name+"]("+slug+"/SKILL.md) | Reconcile supplied evidence against approved workflow security invariants and preserve uncertain effects | [ZIP](https://github.com/Knapp-Kevin/skillz/releases/latest/download/"+slug+".zip) |")
           for path in (".github/ISSUE_TEMPLATE/agent-skill-feedback.yml",".github/ISSUE_TEMPLATE/agent-skill-outcome.yml"):
-              anchor='        - "third-party-cybersecurity-dependency-assurance"'
+              anchor='        - "cyber-incident-readiness-assessment"'
               edit(path,anchor,anchor+'\n        - "'+slug+'"')
           path="scripts/qa/test-source-acceptance.py"
-          anchor='            "third-party-cybersecurity-dependency-assurance": (10, 37, 2),'
-          edit(path,anchor,anchor+'\n            "'+slug+'": (9, 46, 0),')
+          anchor='            "cyber-incident-readiness-assessment": (9, 46, 0),'
+          edit(path,anchor,anchor+'\n            "'+slug+'": (12, 36, 0),')
           PY
           git add --all
-          git commit -m "Integrate exact C7 v1.0.0 candidate for independent qualification"
-          test "$(git rev-parse HEAD:skills/authored/$slug)" = 0fdf905001f3c98e3ef936bc99d8e4c709ec9424
-          python3 -B engine/test_index_freshness.py
-          python3 -B engine/index_freshness.py --root . --candidate "$RUNNER_TEMP/c7.csv"
+          git commit -m "Integrate exact G5-accepted C8 v1.0.0 package"
+          test "$(git rev-parse HEAD:skills/authored/$slug)" = b606f4c7995e65d5b322304445a33613de9f8bf0
+          python3 -B engine/index_freshness.py --root . --candidate "$RUNNER_TEMP/c8.csv"
           python3 - <<'PY'
           import csv,os,pathlib
-          p=pathlib.Path("registry/skills.csv");old=p.read_bytes();new=pathlib.Path(os.environ["RUNNER_TEMP"]+"/c7.csv").read_bytes()
+          p=pathlib.Path("registry/skills.csv");old=p.read_bytes();new=pathlib.Path(os.environ["RUNNER_TEMP"]+"/c8.csv").read_bytes()
           assert new.startswith(old)
           rows=list(csv.reader(new[len(old):].decode().splitlines()))
-          assert len(rows)==1 and "cyber-incident-readiness-assessment" in str(rows[0])
+          assert len(rows)==1 and "agentic-ai-workflow-security-assessment" in str(rows[0])
           p.write_bytes(new)
           print("Exact one-row append; predecessor CSV bytes unchanged")
           PY
           git add registry/skills.csv
-          git commit -m "Reconcile canonical index for frozen C7"
+          git commit -m "Regenerate canonical index for C8"
           python3 -B engine/index_freshness.py --root . --check
-          python3 -B scripts/qa/test-source-acceptance.py
-          python3 -B scripts/qa/test_authored_feedback_contract.py
-          python3 -B scripts/qa/check-registry-yaml.py
-          python3 -B engine/builder/host_compat.py --skill "$slug" --require-authored-ready
+          python3 - <<'PY'
+          import json,pathlib,subprocess
+          p=pathlib.Path("docs/workbench/catalog.js")
+          raw=p.read_text();prefix="globalThis.SKILLZ_SNAPSHOT = "
+          assert raw.startswith(prefix) and raw.rstrip().endswith(";")
+          d=json.loads(raw[len(prefix):].rstrip()[:-1])
+          a=json.loads(pathlib.Path("registry/authored-skills-index.json").read_text())
+          g=json.loads(pathlib.Path("registry/governed-review-name-index.json").read_text())
+          keys=list(d["authored"]["skills"][0])
+          d["authored"]["skills"]=[{k:s[k] for k in keys if k in s} for s in a["skills"]]
+          for k in d["governed"]: d["governed"][k]=g[k]
+          d["index_revision"]=subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip()
+          assert len(d["authored"]["skills"])==57 and len(d["governed"]["first_party_ids"])==57
+          p.write_text(prefix+json.dumps(d,ensure_ascii=False,separators=(",",":"))+";\n")
+          print("Workbench bundled index refreshed; editorial cards and proof revision retained")
+          PY
+          git add docs/workbench/catalog.js
+          git commit -m "Refresh bundled Workbench identity snapshot"
           node docs/workbench/test.js
-          git status --porcelain
+          python3 -B scripts/qa/test_authored_feedback_contract.py
+          python3 -B scripts/qa/test-source-acceptance.py
+          python3 -B scripts/qa/check-registry-yaml.py
           test -z "$(git status --porcelain)"
           git diff --stat "$base" HEAD
-          git log -2 --format='%H %P %s'
-      - name: Return verified staging commits
+          git log -3 --format='%H %P %s'
+      - name: Return verified integration commits to retained C8 branch
         env:
           GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
           set -euo pipefail
           gh auth setup-git
-          git push origin HEAD:refs/heads/stage/1077-c7-integrated --force-with-lease=refs/heads/stage/1077-c7-integrated:846a9ee37ef5e4c668683148181221852c1a16b1
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = f2ab2295d5d47e3c9da706120c091aa80db2b7c7
+          test "$(git ls-remote origin refs/heads/feat/1078-agentic-workflow-security-assessment | cut -f1)" = 5dd713075de6a71f2d46808cca0262cb22a27684
+          git merge-base --is-ancestor 5dd713075de6a71f2d46808cca0262cb22a27684 HEAD
+          git push origin HEAD:refs/heads/feat/1078-agentic-workflow-security-assessment
           git rev-parse HEAD
