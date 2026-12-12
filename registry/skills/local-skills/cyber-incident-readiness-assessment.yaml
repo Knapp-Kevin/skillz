@@ -21,5 +21,5 @@ portability: high
 review_status: needs-re-review
 dependency_status: self-contained
 import_eligibility: review-required
-source_rights: "Original MIT candidate; predecessor G3/G4 rights acceptance; final-version review pending"
+source_rights: "Original MIT; exact scoped static G5 ACCEPT_SCOPE #1077 comment 7637691612; delivered #7642376700"
 rationale: "Pre-incident decision authority, escalation and coordination evidence assessment only; no live response or execution."

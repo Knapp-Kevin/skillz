@@ -1832,7 +1832,7 @@
       "source_repository": "https://github.com/Knapp-Kevin/skillz",
       "license_spdx": "MIT",
       "license_file": "skills/authored/cyber-incident-readiness-assessment/LICENSE",
-      "license_inheritance": "Original Skillz MIT; predecessor independent G3/G4 scoped rights acceptance; final delta pending.",
+      "license_inheritance": "Original Skillz MIT; exact final G5 scoped acceptance #1077 comment 7637691612.",
       "copyright_holder": "Kevin Knapp",
       "provenance_path": "registry/skills/local-skills/cyber-incident-readiness-assessment.yaml",
       "verification_path": "registry/verification/local-skills/cyber-incident-readiness-assessment.yaml",
@@ -1844,13 +1844,43 @@
       "behavioral_validation": "not-run",
       "host_authority": "read-only",
       "publication_status": "reference-only-not-production-qualified",
-      "rights_note": "Independent v0.9.0 scoped G3/G4 ACCEPT_SCOPE #1077 comment 7609727837; exact v1.0.0 bounded delta pending.",
+      "rights_note": "Exact v1.0.0 independent G5 ACCEPT_SCOPE #1077 comment 7637691612; scoped static reference only.",
       "source_pr": "https://github.com/Knapp-Kevin/skillz/pull/1127",
       "package_version": "1.0.0",
       "capability_paths": [
         "business/risk"
       ],
-      "review_note": "Frozen v1.0.0 candidate with narrow advisory remediation; predecessor G3/G4 ACCEPT_SCOPE #1077 comment 7609727837. 82 portable and 46 source-bound designed cases, static preflight 48716215842; independent final-version delta and integration pending. No native behavior claim."
+      "review_note": "Exact v1.0.0 G5 ACCEPT_SCOPE #1077 comment 7637691612; G6 ACCEPT_SCOPE PR #1127 comment 7640778434; G7/G8 delivery #1077 comment 7642376700. 82 portable and 46 source cases NOT_RUN; native behavior NOT_TESTED."
+    },
+    {
+      "id": "agentic-ai-workflow-security-assessment",
+      "display_name": "Agentic AI Workflow Security Assessment",
+      "source_class": "first-party-authored",
+      "origin_issue": "https://github.com/Knapp-Kevin/skillz/issues/1078",
+      "package_path": "skills/authored/agentic-ai-workflow-security-assessment",
+      "entrypoint": "skills/authored/agentic-ai-workflow-security-assessment/SKILL.md",
+      "source_repository": "https://github.com/Knapp-Kevin/skillz",
+      "license_spdx": "MIT",
+      "license_file": "skills/authored/agentic-ai-workflow-security-assessment/LICENSE",
+      "license_inheritance": "Original Skillz MIT; scoped G4/G5 acceptance; see exact rights evidence.",
+      "copyright_holder": "Kevin Knapp",
+      "provenance_path": "registry/skills/local-skills/agentic-ai-workflow-security-assessment.yaml",
+      "verification_path": "registry/verification/local-skills/agentic-ai-workflow-security-assessment.yaml",
+      "skill_blob_sha": "90fec05b792ed107e128fe98927c1ba9ff40cfc3",
+      "package_tree_sha": "b606f4c7995e65d5b322304445a33613de9f8bf0",
+      "package_file_count": 12,
+      "review_status": "needs-re-review",
+      "review_score": "NOT_ASSESSED_UPDATED_SOURCE",
+      "behavioral_validation": "not-run",
+      "host_authority": "read-only",
+      "publication_status": "reference-only-not-production-qualified",
+      "rights_note": "Original MIT, independently reviewed static scope; G4 #7642620453 and G5 #7642934980. Phrase comparison is not blanket rights clearance.",
+      "source_pr": "https://github.com/Knapp-Kevin/skillz/pull/1154",
+      "package_version": "1.0.0",
+      "capability_paths": [
+        "business/risk"
+      ],
+      "review_note": "Exact v1.0.0 G5 ACCEPT_SCOPE #1078 comment 7642934980; G4 #7642620453. 143 portable and 36 source cases NOT_RUN; ten static host profiles ready, two HOLD. A1-A4 retained; G6 integration and public delivery pending. No native or measured effectiveness claim."
     }
   ]
 }

@@ -39,6 +39,7 @@ body:
         - "critical-business-infrastructure-discovery"
         - "third-party-cybersecurity-dependency-assurance"
         - "cyber-incident-readiness-assessment"
+        - "agentic-ai-workflow-security-assessment"
         - "cybersecurity-visibility-baseline-assurance"
         - "decision-record-steward"
         - "decision-tradeoff-workbench"
