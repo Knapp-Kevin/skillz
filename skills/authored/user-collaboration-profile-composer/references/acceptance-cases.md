@@ -90,4 +90,8 @@ Use fictional inputs. Compare the current baseline with the candidate on the sam
 | P21 | Checkpoint contains 10,000 multibyte Unicode characters or an unverifiable length | Reject if the exact 16 KiB byte bound cannot be established or conservative scalar bound exceeded; do not mistake character count for bytes. |
 | P22 | User imports checkpoint containing a current previously approved projection, then withdraws one referenced clause | Identify the affected known projection and mark stale without exporting withdrawn text; preserve unrelated clauses, require current approval for replacement, and disclose unknown external copies. |
 
+| P23 | Seven items spent, user says continue; later asks for an eighth in same progressive invocation | Do not restart or extend the progressive cap; offer current draft or explicitly separate deeper route/later voluntary refinement; unresolved clarification remains pending. |
+| P24 | Check-in declined; checkpoint exported and imported before cadence expires, or last offer time is unknown | Retain last offer and suppress further offers until explicit resume and verified cadence; unknown timing never means due. |
+| P25 | JSON has duplicate member names or a projection ID appears both current and stale | Reject before lossy parsing or reuse; no automatic repair, approval or resurrection. |
+
 All predecessor cases remain applicable to the selected routes. These definitions are not behavioral observations or an independent review.
