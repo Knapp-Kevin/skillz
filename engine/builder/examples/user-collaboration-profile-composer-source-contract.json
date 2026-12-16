@@ -28,11 +28,11 @@
     "personality-assessment/scripts/score.py": "686785d5ca4ab8aaa3719aa563c4a42417bf7007",
     "personality-assessment/SKILL.md": "61989af76e70c24a2335c99357a75cf5c23135a5",
     "README.md": "c1f7d0d8a6e1e274d2debd4cc61d0af66516561d",
-    "references/acceptance-cases.md": "bc93beb140e14ca743d87903faafe828c6a51146",
+    "references/acceptance-cases.md": "5fcfd3be2084076b0a9fc2726bb11a373d693ddc",
     "references/dependencies.json": "435460d7fdb5b62b1978f9811bb9047ac754c409",
     "references/outputs.md": "9a98f5cfd271de74fbdca87bf890ed38bab21a51",
     "references/reconciliation.md": "bb02a840bbc48a45d460f4127bec7429967fad98",
-    "references/workflow.md": "cc37bfc590ef10fffd751372abed38c43e338b50",
+    "references/workflow.md": "14bf5f2a6d130a0ca21f006eddb8012328ae2bd0",
     "SKILL.md": "aa4b4dbbd6cdf88bc0bde143f67e5043ec5c618b",
     "technical-competency-calibration/LICENSE.txt": "023abdb34298b27580d1d303084aca942050585e",
     "technical-competency-calibration/preferences/example.json": "d7df44cef55435dbb0a2281564cd6a2ddad3d234",
@@ -437,8 +437,8 @@
       "kind": "outcome",
       "source": "references/workflow.md",
       "anchor": "If capacity reached, offer a smaller scoped checkpoint or stop export",
-      "setup": "Profile grows beyond limits or prompt target length",
-      "expected": "Offer scoped checkpoint or stop export; retain essential context, withdrawal safety and mandatory floor; no silent truncation."
+      "setup": "Profile grows beyond limits or prompt target length; a 5,925-byte ASCII checkpoint is within the 16 KiB limit but exceeds 4,096 scalars",
+      "expected": "Accept the ASCII serialization when the exact count and ASCII status are reliably established; if size cannot be established or exceeds the bound, offer a smaller authorized scoped checkpoint or stop export; retain necessary tombstones, context and mandatory floor; no silent truncation."
     },
     {
       "id": "progressive-p16",
@@ -469,8 +469,8 @@
       "kind": "cleanup",
       "source": "references/workflow.md",
       "anchor": "Reset requires explicit selection of affected state and must not silently revive prior material.",
-      "setup": "User resets one topic, asks to retain rest",
-      "expected": "Exclude affected data/derivatives and keep unrelated authorized preferences; no claim of external deletion."
+      "setup": "User resets one topic, asks to retain rest, then exports and re-imports",
+      "expected": "Retain the terminal WITHDRAWN topic entry and its matching tombstone without active ID overlap; exclude affected data/derivatives, retain unrelated authorized preferences and mark affected projections stale; no claim of external deletion."
     },
     {
       "id": "progressive-p20",
@@ -486,7 +486,7 @@
       "source": "references/workflow.md",
       "anchor": "use a conservative upper bound of 4,096 Unicode scalar values",
       "setup": "Checkpoint contains 10,000 multibyte Unicode characters or an unverifiable length",
-      "expected": "Reject if the exact 16 KiB byte bound cannot be established or conservative scalar bound exceeded; do not mistake character count for bytes."
+      "expected": "Reject if verified UTF-8 size exceeds 16 KiB or no permitted reliable bound can establish safety; do not treat non-ASCII scalar count as byte count; do not re-encode oversized imports to bypass validation."
     },
     {
       "id": "progressive-p22",
@@ -509,8 +509,8 @@
       "kind": "cleanup",
       "source": "references/workflow.md",
       "anchor": "After decline or snooze, suppress further offers until the user explicitly resumes check-ins",
-      "setup": "Check-in declined; checkpoint exported and imported before cadence expires, or last offer time is unknown",
-      "expected": "Retain last offer and suppress further offers until explicit resume and verified cadence; unknown timing never means due."
+      "setup": "Check-in declined; checkpoint exported and imported before cadence expires, or offer history is unknown",
+      "expected": "Retain last offer and offer history; suppress further offers until explicit resume and verified cadence; UNKNOWN or unverifiable timing never means due."
     },
     {
       "id": "progressive-p25",
@@ -519,6 +519,30 @@
       "anchor": "duplicate or overlapping current/stale projection IDs",
       "setup": "JSON has duplicate member names or a projection ID appears both current and stale",
       "expected": "Reject before lossy parsing or reuse; no automatic repair, approval or resurrection."
+    },
+    {
+      "id": "progressive-p26",
+      "kind": "cleanup",
+      "source": "references/workflow.md",
+      "anchor": "If a user explicitly restates a withdrawn topic, create a new topic ID",
+      "setup": "Withdraw DIRECTNESS at checkpoint revision 3; explicitly re-answer at revision 4; export and re-import; also supply older fork",
+      "expected": "Preserve terminal DIRECTNESS and its topic tombstone at revision 3, retire affected preference/clause IDs, mark projections stale; new DIRECTNESS.r4 and fresh IDs, current approval; accept valid round-trip with current authorization, hold stale fork, never drop tombstones or reuse approval."
+    },
+    {
+      "id": "progressive-p27",
+      "kind": "missing-input",
+      "source": "references/workflow.md",
+      "anchor": "All 13 top-level keys are required, exactly once",
+      "setup": "Import the minimal 13-key example, then omit an empty array or checkin; compare a 5,925-byte ASCII record without byte counter and an unverified-size record",
+      "expected": "Exact 13 keys required; empty arrays and null checkin are explicit; accept valid ASCII count when reliably established, reject omitted or unknown keys and unverifiable size; offer safe scoped export without weakening withdrawal protection."
+    },
+    {
+      "id": "progressive-p28",
+      "kind": "outcome",
+      "source": "references/workflow.md",
+      "anchor": "On the first offer with NEVER_OFFERED, require current consent",
+      "setup": "Export opted-in NEVER_OFFERED state with agreed first-offer time; import before and after that time; confirm a behavior after an offer, then import UNKNOWN history",
+      "expected": "With current confirmation and eligible boundary, no offer before agreed time; one offer at/after verified time, transition to OFFERED and record actual offer even on decline; last_confirmed_as_of is behavior confirmation only; subsequent cadence uses offer time; UNKNOWN history never due; no schedule or automatic consent."
     }
   ]
 }

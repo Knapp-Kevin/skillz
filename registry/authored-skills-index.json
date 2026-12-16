@@ -1606,7 +1606,7 @@
       "provenance_path": "registry/skills/local-skills/user-collaboration-profile-composer.yaml",
       "verification_path": "registry/verification/local-skills/user-collaboration-profile-composer.yaml",
       "skill_blob_sha": "aa4b4dbbd6cdf88bc0bde143f67e5043ec5c618b",
-      "package_tree_sha": "146d00426ff45e5fed695e128509e625a11abcf2",
+      "package_tree_sha": "8a2946007bb6cbd90ec32eb6700c30b893af7b75",
       "package_file_count": 44,
       "review_status": "needs-re-review",
       "review_score": "NOT_ASSESSED_NUMERIC_RUBRIC",
@@ -1615,7 +1615,7 @@
       "publication_status": "reference-only-not-production-qualified",
       "rights_note": "Original orchestration, four unchanged bundled canonical assessment packages with preserved rights/pins; no proprietary questionnaire, psychometric or measured effectiveness claim.",
       "package_version": "1.1.0-rc.1",
-      "review_note": "Unadmitted progressive v1.1.0-rc.1 successor (#1235; draft PR #1236). Exact package tree reconciled; 44 files, seven changed root/contract files, 35/35 dependency pins unchanged. 25 designed progressive scenarios; targeted author tabletop walkthrough only, no independent or native behavioral acceptance. Canonical compatibility and integration CI pending. No change in authority or release permission. Predecessor v1.0.1 tree ddc4f8eeff36373e39ce907c6a3232fb05067e0e; predecessor v1.0.0 G4 and final acceptance: https://github.com/Knapp-Kevin/skillz/pull/1215#issuecomment-7461859000 and https://github.com/Knapp-Kevin/skillz/pull/1215#issuecomment-7462370625; public verification https://github.com/Knapp-Kevin/skillz/issues/1132#issuecomment-7462477237. No inherited admission, numeric rubric, psychometric or efficacy claim."
+      "review_note": "Unadmitted progressive v1.1.0-rc.1 successor (#1235; draft PR #1236). Exact package tree reconciled; 44 files, seven changed root/contract files, 35/35 dependency pins unchanged. 25 designed progressive scenarios; targeted author tabletop walkthrough only, no independent or native behavioral acceptance. Canonical compatibility and integration CI pending. No change in authority or release permission. Predecessor v1.0.1 tree ddc4f8eeff36373e39ce907c6a3232fb05067e0e; predecessor v1.0.0 G4 and final acceptance: https://github.com/Knapp-Kevin/skillz/pull/1215#issuecomment-7461859000 and https://github.com/Knapp-Kevin/skillz/pull/1215#issuecomment-7462370625; public verification https://github.com/Knapp-Kevin/skillz/issues/1132#issuecomment-7462477237. No inherited admission, numeric rubric, psychometric or efficacy claim. Narrow G4 REMEDIATE successor: reviewer receipt https://github.com/Knapp-Kevin/skillz/pull/1236#issuecomment-7779016394; only workflow and acceptance-cases package bytes changed, 42/44 members preserved from reviewed tree (all 35 dependency members unchanged); 28 progressive cases and 33 predecessor cases designed. Independent delta re-review and exact-head CI pending; no admission or efficacy claim."
     },
     {
       "id": "data-protection-architecture-assessment",
