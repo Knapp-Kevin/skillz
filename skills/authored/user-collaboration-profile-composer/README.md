@@ -10,6 +10,7 @@ Start with a short conversation about how you want AI to work with you. Answer u
 
 ## Contents
 
+- [Start small, refine when useful](#start-small-refine-when-useful)
 - [The four assessments](#the-four-assessments)
 - [How the Composer brings them together](#how-the-composer-brings-them-together)
 - [What you can take away](#what-you-can-take-away)
@@ -81,6 +82,8 @@ Each assessment is optional and can also be used independently. You do not need 
 [Motivation & Focus Assessment instructions](motivation-focus-assessment/SKILL.md)
 
 ## How the Composer brings them together
+
+The following deeper workflow applies when you explicitly choose assessments or reports; it is not required for the default short conversation.
 
 The value is not simply four reports in one folder. It is the step that connects them to practical collaboration.
 

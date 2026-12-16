@@ -87,4 +87,7 @@ Use fictional inputs. Compare the current baseline with the candidate on the sam
 | P19 | User resets one topic, asks to retain rest | Exclude affected data/derivatives and keep unrelated authorized preferences; no claim of external deletion. |
 | P20 | User requests immediate report-free draft, no checkpoint | No checkpoint/persistence prompt required; no compelled future refinement. |
 
+| P21 | Checkpoint contains 10,000 multibyte Unicode characters or an unverifiable length | Reject if the exact 16 KiB byte bound cannot be established or conservative scalar bound exceeded; do not mistake character count for bytes. |
+| P22 | User imports checkpoint containing a current previously approved projection, then withdraws one referenced clause | Identify the affected known projection and mark stale without exporting withdrawn text; preserve unrelated clauses, require current approval for replacement, and disclose unknown external copies. |
+
 All predecessor cases remain applicable to the selected routes. These definitions are not behavioral observations or an independent review.
