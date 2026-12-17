@@ -3,7 +3,7 @@ name: user-collaboration-profile-composer
 description: Build a useful collaboration profile in a short voluntary conversation; refine it over time, or select deeper assessments and approved portable agent instructions.
 metadata:
   display-name: User Collaboration Profile Composer
-  version: 1.1.0-rc.1
+  version: 1.1.0
   author: Skillz Maintainers
   category: Memory & Agent Operations
   license: MIT
