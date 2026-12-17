@@ -4,18 +4,23 @@
 
 An AI assistant can be technically capable and still explain things at the wrong level, overwhelm you with detail, miss how you prefer to make decisions, or offer support that gets in your way. The Composer helps you turn those differences into clear, personal instructions that you can review, edit and reuse.
 
-It brings four optional assessments together into a single guided experience. Each looks at a different part of how you work, learn and communicate. You choose which parts to explore, what to share, how much time to spend and which results to keep. At the end, the Composer can produce a personal collaboration guide and one unified set of instructions for an AI assistant.
+Start with a short conversation about how you want AI to work with you. Answer up to seven questions, skip anything, and review a useful draft as soon as you have enough. Stop there, or return later to refine it in small sessions. Four deeper assessments remain optional, and you can request them independently. Nothing is saved or applied automatically.
 
 **Start here:** [Get the complete skill package](https://github.com/Knapp-Kevin/skillz/releases/latest/download/user-collaboration-profile-composer.zip) · [Read the agent entrypoint](SKILL.md) · [Explore Skillz Workbench](https://knapp-kevin.github.io/skillz/docs/workbench/)
 
 ## Contents
 
+- [Start small, refine when useful](#start-small-refine-when-useful)
 - [The four assessments](#the-four-assessments)
 - [How the Composer brings them together](#how-the-composer-brings-them-together)
 - [What you can take away](#what-you-can-take-away)
 - [Getting started](#getting-started)
 - [Your privacy and control](#your-privacy-and-control)
 - [Package and evidence](#package-and-evidence)
+
+## Start small, refine when useful
+
+The default experience is direct personalization, not a four-part assessment. A first session asks at most seven substantive items and can end sooner. A returning refinement asks at most five, with no requirement to fill every area. You can request a copyable continuation checkpoint to retain yourself, then bring it to a later session. Confirm the behaviors you want in the new session without repeating established answers. Optional short contextual check-ins require explicit permission and verified timing; no automatic reminders, monitoring or storage. If a host cannot carry context, rerun manually with your checkpoint. You can correct, skip, defer or stop at any time. A deeper report or scored assessment is a separate choice.
 
 ## The four assessments
 
@@ -78,6 +83,8 @@ Each assessment is optional and can also be used independently. You do not need 
 
 ## How the Composer brings them together
 
+The following deeper workflow applies when you explicitly choose assessments or reports; it is not required for the default short conversation.
+
 The value is not simply four reports in one folder. It is the step that connects them to practical collaboration.
 
 1. **Choose your scope.** Select assessments, contexts, outputs and a shared question budget. Existing results can be used only with your permission and sufficient source/context information.
@@ -113,9 +120,9 @@ The reports are for your own understanding. The instruction block is for reuse w
 2. Give your assistant access to the complete package, not just the text of the root [SKILL.md](SKILL.md). Follow the [host-specific manual instructions](https://github.com/Knapp-Kevin/skillz/blob/main/docs/getting-started-with-skills.md#manual-installation-steps-by-environment) where applicable. A chat assistant with file access may read the complete uploaded package; link-following hosts must resolve the same immutable source revision for all referenced files. Native installation support varies.
 3. Ask for the experience you want. For example:
 
-   > Use the User Collaboration Profile Composer from the complete package I provided. Help me build a personal collaboration profile for working with AI. Offer the four assessment choices, let me select the outputs, and agree on a short question budget before starting. Ask one question at a time. Do not save, share or install any results automatically.
+   > Use the User Collaboration Profile Composer from the complete package I provided. Help me build a personal collaboration profile for working with AI. Start with a short, preference-only session: ask one question at a time, up to seven, and stop sooner if we have enough. Show me an editable draft of collaboration instructions. Do not save, share or install anything automatically.
 
-4. A successful first interaction is a clear explanation of the available assessments, a choice of outputs and a proposed scope/budget for your approval. After the interview, review the selected drafts and approve only the behaviors you actually want. Copy the approved block into a supported instruction setting yourself, if desired.
+4. Review the first useful draft, approve only the behaviors you actually want, and copy the approved block into a supported instruction setting yourself if desired. You may stop here. To continue later, ask for a user-held checkpoint or rerun with explicitly authorized context; a checkpoint is not a permission token or proof of current approval.
 
 Want less effort? Ask for preference-only help, selected modules, or a reports-only session. You do not need a personality score or competency assessment to customize your assistant.
 

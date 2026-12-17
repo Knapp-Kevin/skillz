@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "pack_id": "user-collaboration-profile-composer",
-  "capability": "Voluntary guided or imported assessment and selected reports plus one approved portable collaboration prompt.",
+  "capability": "Voluntary short direct-preference onboarding, optional resumable refinement or selected deeper assessment and approved portable collaboration instructions.",
   "entrypoint": "SKILL.md",
-  "completion": "Actual selected outputs with honest coverage/review and approved instructions only if selected; preserve no-output/withdrawal.",
+  "completion": "Useful selected draft, approved instructions, optional user-held checkpoint, selected report or explicit no-output; no mandatory coverage or persistence.",
   "authority": "read-only",
   "license": "MIT",
   "files": [
@@ -61,7 +61,7 @@
       "required": true,
       "fallback": null,
       "authority": "read-only",
-      "output": "Confirmed output scope, consent, routes and budget.",
+      "output": "Confirmed route, current consent, selected outputs and bounded question budget; default direct-preference onboarding or explicit deeper route.",
       "origin": "original",
       "source_identity": "NONE",
       "rights_basis": "ORIGINAL"
@@ -151,7 +151,7 @@
       "required": true,
       "fallback": null,
       "authority": "read-only",
-      "output": "Selected distinct reports with truthful review status and/or one approved portable instruction block, or explicit no-output.",
+      "output": "Selected concise draft or approved portable instructions, optional authorized user-held checkpoint, selected reports, or explicit no-output.",
       "origin": "original",
       "source_identity": "NONE",
       "rights_basis": "ORIGINAL"
