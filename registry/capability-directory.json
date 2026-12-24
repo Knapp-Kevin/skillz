@@ -37514,8 +37514,8 @@
       "id": "local-skills/user-collaboration-profile-composer",
       "source_id": "local-skills",
       "skill_name": "user-collaboration-profile-composer",
-      "content_blob_sha": "1b5f9900de63b00772506653420b4575d0e94697",
-      "complete_package_tree_sha": "ddc4f8eeff36373e39ce907c6a3232fb05067e0e",
+      "content_blob_sha": "634e8b6700cae076b0f1ee48c8226a7dfe0ecf02",
+      "complete_package_tree_sha": "74703f247081491208e4d78ad654b475caf67597",
       "verification_status": "needs-re-review",
       "validation_status": "not-run",
       "static_score": null,
@@ -37534,8 +37534,8 @@
       "restriction": "Reference/discovery only; current review status and exact companion govern. No implied security, behavioral, production, installation or unchanged-use approval.",
       "unchanged_use_approved": false,
       "route_evidence_freshness": "CURRENT_SOURCE_IDENTITY_RECONCILED_NOT_REQUALIFIED",
-      "source_snapshot_revision": "eaf208da21fb671c6e5133fc4c0909ba32ddc2a8",
-      "verification_companion_blob_sha": "26655ed0441a66503936c93efa385486df7eada4"
+      "source_snapshot_revision": "2772a9464ec83c86fde24b5a0f02f0e4f91377f7",
+      "verification_companion_blob_sha": "5f0267ea8faae166920dfa60e2c4fb9412e53d02"
     }
   ],
   "identity_level_capability_links_mapped": 153,

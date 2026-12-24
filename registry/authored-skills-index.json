@@ -1615,8 +1615,8 @@
       "license_verified_at": "2026-12-06",
       "provenance_path": "registry/skills/local-skills/user-collaboration-profile-composer.yaml",
       "verification_path": "registry/verification/local-skills/user-collaboration-profile-composer.yaml",
-      "skill_blob_sha": "1b5f9900de63b00772506653420b4575d0e94697",
-      "package_tree_sha": "ddc4f8eeff36373e39ce907c6a3232fb05067e0e",
+      "skill_blob_sha": "634e8b6700cae076b0f1ee48c8226a7dfe0ecf02",
+      "package_tree_sha": "74703f247081491208e4d78ad654b475caf67597",
       "package_file_count": 44,
       "review_status": "needs-re-review",
       "review_score": "NOT_ASSESSED_NUMERIC_RUBRIC",
@@ -1624,8 +1624,8 @@
       "host_authority": "read-only; no persistence or external actions",
       "publication_status": "reference-only-not-production-qualified",
       "rights_note": "Original orchestration, four unchanged bundled canonical assessment packages with preserved rights/pins; no proprietary questionnaire, psychometric or measured effectiveness claim.",
-      "package_version": "1.0.1",
-      "review_note": "Documentation-only v1.0.1 candidate: new human-facing README, version metadata, manifest README member, canonical inventory count (44). All 40 other original members and all 35 dependency pins unchanged; no assessment behavior changed. Delivered v1.0.0 predecessor exact package tree 882908b7a8aef82fccf543d6f32516362d79ad3e; independent G4 https://github.com/Knapp-Kevin/skillz/pull/1215#issuecomment-7461859000; final acceptance/owner decision https://github.com/Knapp-Kevin/skillz/pull/1215#issuecomment-7462370625; public verification https://github.com/Knapp-Kevin/skillz/issues/1132#issuecomment-7462477237. Prior limits and floor-wording advisory retained; no new numeric rubric, professional/psychometric/native host or consumer efficacy claim. Final changed-byte review and public delivery pending.",
+      "package_version": "1.1.0",
+      "review_note": "Unadmitted stable v1.1.0 candidate (#1235; PR #1236). Version-only promotion of exact v1.1.0-rc.1 tree 8a2946007bb6cbd90ec32eb6700c30b893af7b75 at 6408bb34d970fbfc43e1ae6226ae990773622d9c; independent G4 ACCEPT_SCOPE https://github.com/Knapp-Kevin/skillz/pull/1236#issuecomment-7809751243 closes F-A/F-B/F-C and P23; earlier REMEDIATE https://github.com/Knapp-Kevin/skillz/pull/1236#issuecomment-7779016394. 44 members; 43 identical to accepted RC (all 35 dependency pins unchanged); 61 source cases (33 predecessor, 28 progressive). Static and controlled fictional emulation evidence only; native behavior NOT_RUN, no numeric rubric, psychometric, consumer or efficacy claim. Nonblocking prose-only size and clock limitations and other LOW advice preserved in G4 receipt. Exact stable G5 requalification, owner authorization, G6 integration and G7/G8 delivery pending. No change in authority or release permission. Predecessor v1.0.1 tree ddc4f8eeff36373e39ce907c6a3232fb05067e0e; predecessor v1.0.0 G4/final acceptance https://github.com/Knapp-Kevin/skillz/pull/1215#issuecomment-7461859000 and https://github.com/Knapp-Kevin/skillz/pull/1215#issuecomment-7462370625; public verification https://github.com/Knapp-Kevin/skillz/issues/1132#issuecomment-7462477237. No inherited admission.",
       "capability_paths": [
         "time-productivity/collaboration",
         "communication/interpersonal"
