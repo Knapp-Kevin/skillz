@@ -137,8 +137,8 @@ For governed third-party candidates:
 2. read `registry/skills/` for provenance and canonical source path;
 3. resolve the registered source in `registry/sources.yaml`;
 4. fetch the exact upstream skill package when possible, not only `SKILL.md` if supporting components affect behavior;
-5. compare an exposed content/blob identity when the host provides one;
-6. if exact identity cannot be established, lower confidence rather than fabricate certainty.
+5. check that the fetched package matches the hash of the reviewed package, following [the content rule](docs/canonical-skill-index.md#outside-reviews-are-void-unless-the-content-matches);
+6. if it differs, or the hash is missing or cannot be checked, the review is void: say so and treat the skill as unreviewed.
 
 ### Minimal read-only
 

@@ -26,7 +26,7 @@ Maps user-touchable and governance-critical features to their implementation and
 | FX12 | Per-skill third-party provenance and attribution | `registry/skills/`, `docs/third-party-provenance.md`, `THIRD_PARTY_NOTICES.md` | **STATIC PASS / POLICY** |
 | FX13 | Exact-version verification and characterization state | `registry/verification/`, `scripts/lib/verification-registry.ts` | **STATIC PASS** |
 | FX14 | Controlled characterization taxonomy | `registry/taxonomy.yaml` | **STATIC PASS** |
-| FX15 | Fingerprint drift invalidation | `engine/skills/source-vetting/scripts/verify-characterization-integrity.ts` | **STATIC PASS / RUNTIME RECHECK IN PREFLIGHT**: strict preflight mode also fails unavailable characterized targets after source materialization |
+| FX15 | Fingerprint drift invalidation | `engine/index_freshness.py` (authored), `engine/reviewed_package.py` (outside) | **OFFLINE TESTS**: whole-package SHA-256; a changed, missing or uncheckable hash voids an outside review. The check runs when a host or maintainer runs it, not on a schedule |
 | FX16 | Governed candidate shortlisting | local selector plus connector-native lookup contract | **STATIC PASS / EXECUTED CONNECTOR PASS**: local fixtures cover selector behavior; connector-only smoke established exact fingerprint identity directly from verification + provenance + pinned upstream blob |
 | FX17 | Structural skill audit | `engine/skills/skill-audit/scripts/audit.ts` | **STATIC PASS / RUNTIME RECHECK IN PREFLIGHT** |
 | FX18 | Semantic risk audit | `engine/skills/skill-audit/scripts/risk-audit.ts` | **STATIC PASS / RUNTIME RECHECK IN PREFLIGHT** |
