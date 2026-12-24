@@ -7,28 +7,28 @@
     "cloud-devops/ci-cd": [
       {
         "skill_identity": "local-skills/ci-guard",
-        "profile_revision": "2026-11-20.2",
+        "profile_revision": "2026-12-24.1",
         "observed_effectiveness": "UNKNOWN"
       }
     ],
     "research/fact-checking": [
       {
         "skill_identity": "local-skills/claim-evidence-adjudicator",
-        "profile_revision": "2026-11-20.1",
+        "profile_revision": "2026-12-24.1",
         "observed_effectiveness": "UNKNOWN"
       }
     ],
     "research/source-discovery": [
       {
         "skill_identity": "local-skills/technology-change-intelligence",
-        "profile_revision": "2026-11-20.1",
+        "profile_revision": "2026-12-24.1",
         "observed_effectiveness": "UNKNOWN"
       }
     ],
     "research/synthesis": [
       {
         "skill_identity": "local-skills/technology-change-intelligence",
-        "profile_revision": "2026-11-20.1",
+        "profile_revision": "2026-12-24.1",
         "observed_effectiveness": "UNKNOWN"
       }
     ]
