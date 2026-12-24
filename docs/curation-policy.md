@@ -1,6 +1,6 @@
 # Skill Curation Policy
 
-**Review currency:** [Static content review and changed-version lifecycle](static-review-and-freshness.md) is authoritative as of 2026-11-05. External scanners and observed host behavior are optional independent evidence, not universal preconditions to reviewing or publishing passive text.
+**Review currency:** [Static content review and changed-version lifecycle](static-review-and-freshness.md) is authoritative as of 2026-11-05. External scanners and observed host behavior are optional independent evidence, not universal preconditions to reviewing or publishing passive text. A scan is [required for outside packages that can run something](security-scanning.md#when-a-scan-is-required) before unchanged use.
 
 `skillz` is a library and reference corpus, not a dump and not a popularity contest.
 
@@ -34,11 +34,11 @@ A skill is part of the governed individual surface only when the available evide
 6. controlled metadata tags;
 7. exact content fingerprint when establishable;
 8. an individual structured semantic review with a decisive quality state;
-9. truthful disclosure of any optional exact-version scanner evidence and all known material content/authority findings.
+9. truthful disclosure of any exact-version scanner evidence and all known material content/authority findings.
 
 These requirements apply to existing and future governed user-facing skills. First-party authorship does not waive provenance; it changes what truthful provenance looks like.
 
-Only current exact-package `verified` or `validated` records without unresolved material safety findings are eligible for unchanged third-party consideration. Scanner execution is optional. Licensing, dependencies, user/host authority and operational fit still decide suitability; consideration is never permission to execute.
+Only current exact-package `verified` or `validated` records without unresolved material safety findings are eligible for unchanged third-party consideration. Scanner execution is [required for outside packages that can run something](security-scanning.md#when-a-scan-is-required) and optional otherwise. Licensing, dependencies, user/host authority and operational fit still decide suitability; consideration is never permission to execute.
 
 This separation lets the repository remain broad without falsely asserting that hundreds of pinned upstream files have been individually proven.
 
@@ -191,7 +191,7 @@ When intentionally refreshing a reviewed skill:
 4. invalidate prior exact-version evidence when material content changed;
 5. re-check dependencies, licensing, scope, authority, and portability;
 6. repeat structured semantic verification when required;
-7. re-review changed package content and relevant supporting files, retaining prior scanner evidence for its exact original tree; optionally rerun a scanner if risk justifies it;
+7. re-review changed package content and relevant supporting files, retaining prior scanner evidence for its exact original tree; rerun the scanner where a scan is [required](security-scanning.md#when-a-scan-is-required), or if risk justifies it;
 8. refresh static scenario/adversarial semantic inspection as needed, and repeat actual external behavioral/adversarial evaluation before carrying forward a previous `validated` claim;
 9. update controlled tags when behavior changed;
 10. preserve prior history through Git.

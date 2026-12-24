@@ -17,6 +17,12 @@ security_tools:
       fail_on_findings: true
       fail_on_incomplete: true
       required_complete_coverage: true
+      decide_from: findings-and-coverage
+      required_for: third-party packages that can run something, before unchanged use (docs/security-scanning.md)
+    extra_rules:
+      path: registry/security/skillspector-rules
+      option: --yara-rules-dir
+      tests: scripts/qa/test_skill_injection_rules.py
     network:
       static_file_content_to_llm: false
       osv_dependency_coordinate_lookup: true

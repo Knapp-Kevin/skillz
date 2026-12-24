@@ -36,7 +36,7 @@ The issue is the pre-admission evidence workspace. Establish, when applicable:
 - controlled taxonomy tags;
 - overlap and differentiation against the existing governed corpus;
 - structured exact-version semantic review and dimension-specific evidence;
-- current exact-version **content/security review** with source fingerprint, date, risky instructions, permission/egress/dependency findings and disposition; record exact-version scanner identity/state **if optionally performed**, never invent a PASS;
+- current exact-version **content/security review** with source fingerprint, date, risky instructions, permission/egress/dependency findings and disposition; record exact-version scanner identity/state, which is [required for outside packages that can run something](security-scanning.md#when-a-scan-is-required); never invent a PASS;
 - active security findings and their dispositions, if any;
 - behavioral-evidence state, which remains `not-run` unless representative external evaluation actually occurred;
 - useful mechanisms for adaptation/extraction even when unchanged reuse is rejected;
