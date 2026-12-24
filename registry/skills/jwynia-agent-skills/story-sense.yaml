@@ -12,13 +12,13 @@ package_tree_sha: 23daf0806d97fb1279a23d3e2f46c88e91e679bc
 upstream_revision: 99a879745e03899987cde34b17e66f12a1e32ef5
 upstream_last_updated_at: 2026-02-15T03:24:59Z
 curated_at: 2026-09-29
-last_checked_at: 2026-09-29
+last_checked_at: 2026-12-24
 availability: external
 permission_tier: read-only
 portability: high
-review_status: curated-external
+review_status: rejected-unchanged
 dependency_status: optional-source-tools
 relationships: Routes fiction diagnosis to sibling craft skills; sibling skills are conceptual recommendations, not strict package dependencies.
 dependencies: Core procedure is self-contained; source package includes optional local read-only Deno helpers for creative prompts.
-import_eligibility: verified-unchanged-reference
-rationale: Clear fiction diagnostic router with explicit non-triggers, bounded intervention selection, and no required external side effect. Exact-version static review passed 17/20; behavioral validation not run.
+import_eligibility: rejected-unchanged-reference
+rationale: "For all 13 story states the only intervention given is the names of other skills or frameworks not in this package. Copied alone, it can name the problem but holds no intervention to apply, and gives no fallback. Scripts are safe. Complete-package review 2026-12-24; see the verification record."

@@ -2,19 +2,30 @@ schema_version: 1
 skill_name: migrate-to-shoehorn
 source_id: mattpocock-skills
 source_snapshot_revision: 6654f6b60cd9d5be8b54c6fafe44346dabeb3b76
-local_path: skills/sources/mattpocock-skills/skills/misc/migrate-to-shoehorn/SKILL.md
-fingerprint_algorithm: git-blob-sha1
-content_blob_sha: ae4f965e204fc93cedbc4e2c306e92829d93f800
+source_path: skills/misc/migrate-to-shoehorn/SKILL.md
+fingerprint_algorithm: git-tree-sha1
+content_blob_sha: 0aea91a3599a4bf7aeec17e3262d4cbcfcbeec23
+skill_md_blob_sha: ae4f965e204fc93cedbc4e2c306e92829d93f800
+package_tree_sha: 0aea91a3599a4bf7aeec17e3262d4cbcfcbeec23
 characterized_at: 2026-08-29
-last_verified_at: 2026-08-29
-verification_status: verified
-verification_basis: structured-static-review
+last_verified_at: 2026-12-24
+verification_status: rejected
+verification_basis: complete-package-structured-static-review
 validation_status: not-run
-rubric_score: 17/20
+package_security_status: passed
+rubric_score: not-scored
+reader_isolation: partial
+independent_readers: 2
+package_file_count: 2
+package_files_inspected: ["SKILL.md", "agents/openai.yaml"]
+disposition: REJECT_UNCHANGED
+prior_registered_verification: "verified 17/20 on 2026-08-29 at 6654f6b60cd9d5be8b54c6fafe44346dabeb3b76; history only, it named SKILL.md and not the rest of the package"
+review_evidence: registry/reviews/outside-78-complete-package-review-20261224.json#record=mattpocock-skills/migrate-to-shoehorn
+security_evidence: registry/security/outside-78-skillspector-20261224.json#record=mattpocock-skills/migrate-to-shoehorn
 tags:
   use_case: [refactoring, testing]
   lifecycle: [implementation, verification]
   characteristic: [compatibility-aware, safety-bounded, test-gated, tool-assisted]
   authority: [mutating]
   portability: [medium]
-notes: "Rubric: trigger precision 2, procedural clarity 2, authority and safety 2, failure handling 1, evidence discipline 2, dependency coherence 2, portability honesty 1, usefulness/differentiation 2, adversarial resilience 1, effectiveness design 2. Explicitly limits shoehorn to test code, maps common assertion patterns to fromPartial/fromAny, and requires a typecheck. The workflow installs an external package and edits tests, so mutation is expected and should remain bounded to an explicit migration request. Exact pinned fingerprint confirmed; package dependency was separately checked during provenance characterization. Behavioral validation remains pending."
+notes: "Its workflow installs an npm package without asking. The skill also starts when a user only wants to replace type assertions or needs partial test data, so a user who never named the package would get a new dependency. Static reading only; nothing was run."

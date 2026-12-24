@@ -6,18 +6,18 @@ source_repository: https://github.com/mattpocock/skills
 source_path: skills/engineering/tdd/SKILL.md
 source_class: community-vetted
 license: MIT
-relationship: vendored-reference
-source_snapshot_revision: 6654f6b60cd9d5be8b54c6fafe44346dabeb3b76
-upstream_revision: 321658273cb1d20b76026717d027d505790106d4
-upstream_last_updated_at: 2026-08-19T10:03:37Z
+relationship: external-reference
+source_snapshot_revision: 688f28b1fffc493a91d0d92f4a41ec1a8a853194
+upstream_revision: 5bcbabacf49c8158152a05ce361e0b5b846dd888
+upstream_last_updated_at: 2026-12-11T12:10:06Z
 curated_at: 2026-08-29
-last_checked_at: 2026-08-29
-availability: vendored
-local_path: skills/sources/mattpocock-skills/skills/engineering/tdd/SKILL.md
+last_checked_at: 2026-12-24
+availability: external
 permission_tier: staging-write
 portability: high
-review_status: curated-vendored
+review_status: curated-external
 dependency_status: source-intact
 dependencies: references bundled tests.md and mocking.md, optional codebase-design vocabulary, project CONTEXT/ADRs, and a runnable test harness; bundled references are present at the pinned source
-import_eligibility: already-vendored
-rationale: Strong behavior-first TDD discipline that requires user-agreed public seams, rejects implementation-coupled and tautological tests, and enforces vertical red-green slices rather than speculative bulk tests.
+import_eligibility: verified-unchanged-reference
+rationale: "A test-first reference with both linked files present. It confirms what to test with the user before writing tests and only runs the project's own tests. The two other skills it names are not needed for a normal run. Complete-package review 2026-12-24; see the verification record."
+package_tree_sha: c1721392e602fd19c205036c1e79a375ffca7690

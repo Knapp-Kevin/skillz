@@ -6,18 +6,18 @@ source_repository: https://github.com/mattpocock/skills
 source_path: skills/engineering/improve-codebase-architecture/SKILL.md
 source_class: community-vetted
 license: MIT
-relationship: vendored-reference
-source_snapshot_revision: 6654f6b60cd9d5be8b54c6fafe44346dabeb3b76
-upstream_revision: 321658273cb1d20b76026717d027d505790106d4
-upstream_last_updated_at: 2026-08-19T10:03:37Z
+relationship: external-reference
+source_snapshot_revision: 688f28b1fffc493a91d0d92f4a41ec1a8a853194
+upstream_revision: 257dd28df846e3efef340922a6053963467a3d1f
+upstream_last_updated_at: 2026-12-14T16:37:01Z
 curated_at: 2026-08-29
-last_checked_at: 2026-08-29
-availability: vendored
-local_path: skills/sources/mattpocock-skills/skills/engineering/improve-codebase-architecture/SKILL.md
+last_checked_at: 2026-12-24
+availability: external
 permission_tier: staging-write
 portability: low
-review_status: curated-vendored
+review_status: rejected-unchanged
 dependency_status: source-intact
 dependencies: requires codebase-design, grilling, domain-modeling, HTML-REPORT.md, repository history/docs, subagents, local temp-file/browser opening, and CDN-backed report rendering; source-local dependencies are present
-import_eligibility: already-vendored
-rationale: Strong architecture-maintenance workflow that scopes by codebase heat, uses explicit deep-module vocabulary and deletion tests, visualizes candidates, and defers design until the user chooses a target.
+import_eligibility: rejected-unchanged-reference
+rationale: "It must call three other skills (codebase-design, grilling, domain-modeling) that are not in the folder, with no fallback. It also opens, without asking, a report that loads and runs unpinned scripts from two outside sites. Complete-package review 2026-12-24; see the verification record."
+package_tree_sha: 613f044467ff738b3478f4bf1cdd876f34db7f74

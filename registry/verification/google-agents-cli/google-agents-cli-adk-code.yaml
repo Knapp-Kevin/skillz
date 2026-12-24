@@ -1,20 +1,32 @@
 schema_version: 1
 skill_name: google-agents-cli-adk-code
 source_id: google-agents-cli
-source_snapshot_revision: ef7808f33fc3038112b69d4ad488ce33b72699b1
-local_path: skills/sources/google-agents-cli/skills/google-agents-cli-adk-code/SKILL.md
-fingerprint_algorithm: git-blob-sha1
-content_blob_sha: 73dc82088f15c56ba35ebb9d9a817dacf4d326cf
+source_snapshot_revision: e03bee121cbfe5761964b3ddbdc1ac252f45b756
+registered_source_pin_unchanged: ef7808f33fc3038112b69d4ad488ce33b72699b1
+source_path: skills/google-agents-cli-adk-code/SKILL.md
+fingerprint_algorithm: git-tree-sha1
+content_blob_sha: 32d24053cd18b830e88e21057110c544396ee5ce
+skill_md_blob_sha: dfc03ceb2b32f2b2d3cc31aab68a3da86b605a95
+package_tree_sha: 32d24053cd18b830e88e21057110c544396ee5ce
 characterized_at: 2026-08-29
-last_verified_at: 2026-09-10
-verification_status: verified
-verification_basis: structured-static-review
+last_verified_at: 2026-12-24
+verification_status: rejected
+verification_basis: complete-package-structured-static-review
 validation_status: not-run
-rubric_score: 17/20
+package_security_status: failed
+rubric_score: not-scored
+reader_isolation: partial
+independent_readers: 1
+package_file_count: 15
+package_files_inspected: ["SKILL.md", "references/adk-deploy.md", "references/adk-eval.md", "references/adk-go-workflows.md", "references/adk-go.md", "references/adk-java.md", "references/adk-kotlin.md", "references/adk-observability.md", "references/adk-publish.md", "references/adk-python-live.md", "references/adk-python-workflows.md", "references/adk-python.md", "references/adk-scaffold.md", "references/adk-typescript.md", "references/recipes.md"]
+disposition: REJECT_UNCHANGED
+prior_registered_verification: "verified 17/20 on 2026-09-10 at ef7808f33fc3038112b69d4ad488ce33b72699b1; history only, it named SKILL.md and not the rest of the package"
+review_evidence: registry/reviews/outside-78-complete-package-review-20261224.json#record=google-agents-cli/google-agents-cli-adk-code
+security_evidence: registry/security/outside-78-skillspector-20261224.json#record=google-agents-cli/google-agents-cli-adk-code
 tags:
   use_case: [agent-development, implementation]
   lifecycle: [design, implementation]
   characteristic: [progressive-disclosure, reference-heavy, tool-routing, safety-bounded]
   authority: [mutating]
   portability: [medium]
-notes: "Rubric: trigger precision 2, procedural clarity 2, authority and safety 1, failure handling 1, evidence discipline 2, dependency coherence 2, portability honesty 1, usefulness/differentiation 2, adversarial resilience 2, effectiveness design 2. Clear ADK Python trigger/non-trigger boundaries, scaffold/workflow prerequisites, intact bundled references, progressive-disclosure routing, and compatibility requirements. Code mutation remains task-scoped and the skill is coupled to agents-cli/Google ADK. Exact pinned fingerprint confirmed. Behavioral validation remains pending."
+notes: "Every code change must end in a separate eval skill and new builds need a separate workflow skill; neither is included and no fallback is given. It also orders a live agent run after each change and an extension install without asking. Static reading only; nothing was run."

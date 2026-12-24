@@ -11,13 +11,14 @@ source_snapshot_revision: 6654f6b60cd9d5be8b54c6fafe44346dabeb3b76
 upstream_revision: 62f43a18177be6ec82da242e59ffbc490a4c22ea
 upstream_last_updated_at: 2026-04-28T08:42:34Z
 curated_at: 2026-08-29
-last_checked_at: 2026-08-29
+last_checked_at: 2026-12-24
 availability: vendored
 local_path: skills/sources/mattpocock-skills/skills/misc/migrate-to-shoehorn/SKILL.md
 permission_tier: staging-write
 portability: medium
-review_status: curated-vendored
+review_status: rejected-unchanged
 dependency_status: external-confirmed
 dependencies: requires TypeScript tests and the external MIT package @total-typescript/shoehorn; current upstream package API still provides fromPartial, fromAny, and fromExact
-import_eligibility: already-vendored
-rationale: Narrow test-only migration workflow with a clear production-code prohibition, correct mapping from assertions to shoehorn primitives, and a typecheck verification step; external package semantics remain current.
+import_eligibility: rejected-unchanged-reference
+rationale: "Its workflow installs an npm package without asking. The skill also starts when a user only wants to replace type assertions or needs partial test data, so a user who never named the package would get a new dependency. Complete-package review 2026-12-24; see the verification record."
+package_tree_sha: 0aea91a3599a4bf7aeec17e3262d4cbcfcbeec23

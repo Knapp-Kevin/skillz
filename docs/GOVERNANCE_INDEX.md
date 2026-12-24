@@ -1,6 +1,6 @@
 # Governance Index
 
-**Historical static-review boundary (2026-11-05):** The [owner-directed static content review and freshness policy](static-review-and-freshness.md) makes exact-version ChatGPT/maintainer review, with stale-on-change tracking, the primary gate for this passive library. Scanner/host execution evidence is optional and separately reported, not a universal PR-merge prerequisite. Active effects and user permissions remain separately guarded.
+**Historical static-review boundary (2026-11-05):** The [owner-directed static content review and freshness policy](static-review-and-freshness.md) makes exact-version ChatGPT/maintainer review, with stale-on-change tracking, the primary gate for this passive library. Scanner/host execution evidence is separately reported, not a universal PR-merge prerequisite. A scan is [required for outside packages that can run something](security-scanning.md#when-a-scan-is-required) before unchanged use. Active effects and user permissions remain separately guarded.
 
 **Last reviewed:** 2026-11-03 (current passive consumer boundary, authority taxonomy, and documented maintenance-only reporting tools; source/capability counts remain tied to merged main)
 
@@ -109,7 +109,7 @@ These establish a separate package-security dimension. Security scanning does no
 | Exact-version security records | `registry/security/` | persisted package-bound security evidence and finding dispositions |
 | Maintainer CI evidence | `.github/workflows/` and run history | bounded repository qualification, not consumer behavior or installation permission |
 
-Exact-version `verified`/ `validated` quality never implies a scanner or behavior PASS. A scanner is optional for passive source review; credible known findings still require disposition before recommending unchanged use. Historical scans remain bound to their exact trees; changed tracked packages require new content review.
+Exact-version `verified`/ `validated` quality never implies a scanner or behavior PASS. A scanner is optional for passive source review and [required for outside packages that can run something](security-scanning.md#when-a-scan-is-required) before unchanged use; credible known findings still require disposition before recommending unchanged use. Historical scans remain bound to their exact trees; changed tracked packages require new content review.
 
 Content/security analysis is performed through static reading of source and required package files in a reviewing ChatGPT/maintainer session. Optional external scans or observed host behavior require separate authority and must never be invented.
 

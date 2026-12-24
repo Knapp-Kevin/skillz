@@ -1,19 +1,32 @@
 schema_version: 1
 skill_name: reviewing-code-prior-art-survey
 source_id: bm629-agent-skills
-source_snapshot_revision: f6a700ea94a16cf8e0b5e563d4d48d85503e41f6
-fingerprint_algorithm: git-blob-sha1
-content_blob_sha: ace4bfa20c8c220b10fc48ff74e99ab5efc409c8
+source_snapshot_revision: 7f3a7ecc18621deac40b5c366bcceeb84089d912
+registered_source_pin_unchanged: f6a700ea94a16cf8e0b5e563d4d48d85503e41f6
+source_path: skills/reviewing-code-prior-art-survey/SKILL.md
+fingerprint_algorithm: git-tree-sha1
+content_blob_sha: 5bf73e7c54a151c2039b5ad7b13fbcbaf36a5eb5
+skill_md_blob_sha: 31beb5ce777c607bc9687484b97699a0efd8ea57
+package_tree_sha: 5bf73e7c54a151c2039b5ad7b13fbcbaf36a5eb5
 characterized_at: 2026-08-29
-last_verified_at: 2026-08-29
-verification_status: verified
-verification_basis: structured-static-review
+last_verified_at: 2026-12-24
+verification_status: rejected
+verification_basis: complete-package-structured-static-review
 validation_status: not-run
-rubric_score: 19/20
+package_security_status: incomplete
+rubric_score: not-scored
+reader_isolation: partial
+independent_readers: 1
+package_file_count: 3
+package_files_inspected: ["SKILL.md", "references/conditions.md", "references/sources.md"]
+disposition: REJECT_UNCHANGED
+prior_registered_verification: "verified 19/20 on 2026-08-29 at f6a700ea94a16cf8e0b5e563d4d48d85503e41f6; history only, it named SKILL.md and not the rest of the package"
+review_evidence: registry/reviews/outside-78-complete-package-review-20261224.json#record=bm629-agent-skills/reviewing-code-prior-art-survey
+security_evidence: registry/security/outside-78-skillspector-20261224.json#record=bm629-agent-skills/reviewing-code-prior-art-survey
 tags:
   use_case: [research, evaluation]
   lifecycle: [verification]
   characteristic: [evidence-first, deterministic, human-review, test-gated, traceable, risk-aware]
   authority: [read-only]
   portability: [medium]
-notes: "Rubric: trigger precision 2, procedural clarity 2, authority and safety 2, failure handling 2, evidence discipline 2, dependency coherence 2, portability honesty 1, usefulness/differentiation 2, adversarial resilience 2, effectiveness design 2. The reviewer is explicitly independent and review-only, requires the producer's validator for deterministic conditions instead of recreating it, treats validator failure as a finding, requires a named condition plus concrete gap before revision, protects thin-but-honest results from false-revise, and emits exactly one machine-parseable verdict. It also handles delta artifacts without re-litigating inherited baseline material. The only deduction is portability because the reviewer is intentionally coupled to the producer package and its Python dependencies. Upstream testing is useful source evidence but no local behavioral validation was run."
+notes: "The review requires a validator, schemas and source registry that live only in another skill, code-prior-art-survey. The package says no artifact may be approved without running that validator and gives no fallback. Static reading only; nothing was run."

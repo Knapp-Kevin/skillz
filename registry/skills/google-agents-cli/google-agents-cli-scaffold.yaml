@@ -6,18 +6,18 @@ source_repository: https://github.com/google/agents-cli
 source_path: skills/google-agents-cli-scaffold/SKILL.md
 source_class: official
 license: Apache-2.0
-relationship: vendored-reference
-source_snapshot_revision: ef7808f33fc3038112b69d4ad488ce33b72699b1
-upstream_revision: ef7808f33fc3038112b69d4ad488ce33b72699b1
-upstream_last_updated_at: 2026-08-28T12:27:42Z
+relationship: external-reference
+source_snapshot_revision: e03bee121cbfe5761964b3ddbdc1ac252f45b756
+upstream_revision: e03bee121cbfe5761964b3ddbdc1ac252f45b756
+upstream_last_updated_at: 2026-12-23T10:13:31Z
 curated_at: 2026-08-29
-last_checked_at: 2026-09-10
-availability: vendored
-local_path: skills/sources/google-agents-cli/skills/google-agents-cli-scaffold/SKILL.md
+last_checked_at: 2026-12-24
+availability: external
 permission_tier: mutate-project-files-after-explicit-user-confirmation
 portability: medium
-review_status: verified-structured
+review_status: rejected-unchanged
 dependency_status: source-intact
 dependencies: agents-cli; target project filesystem; language/deployment-specific scaffold templates and optional existing-project merge/backup paths
-import_eligibility: already-vendored
-rationale: Scaffold/enhancement workflow requires clarifying target/runtime choices, asks before commands, preserves existing work through backup/merge behavior, and explicitly forbids implicit git initialization or commit/push operations. Generated project changes remain scoped to the user's requested scaffold task.
+import_eligibility: rejected-unchanged-reference
+rationale: "A new project cannot start without a spec approved through a separate workflow skill that is not included. It also has the agent follow a skill bundled in a downloaded template and add packages without asking. Complete-package review 2026-12-24; see the verification record."
+package_tree_sha: 02d82ee97d218eedd6d1cb28c28d46728339403a

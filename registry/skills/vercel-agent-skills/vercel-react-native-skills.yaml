@@ -6,18 +6,18 @@ source_repository: https://github.com/vercel-labs/agent-skills
 source_path: skills/react-native-skills/SKILL.md
 source_class: official
 license: MIT
-relationship: vendored-reference
-source_snapshot_revision: f8a72b9603728bb92a217a879b7e62e43ad76c81
-upstream_revision: 757ccb42a20478be6b7284088978070358b52d5e
-upstream_last_updated_at: 2026-01-27T00:48:33Z
+relationship: external-reference
+source_snapshot_revision: 18e8440f8e9eebe072fe1617bf19af957e942a97
+upstream_revision: 18e8440f8e9eebe072fe1617bf19af957e942a97
+upstream_last_updated_at: 2026-12-11T12:33:57Z
 curated_at: 2026-08-29
-last_checked_at: 2026-08-29
-availability: vendored
-local_path: skills/sources/vercel-agent-skills/skills/react-native-skills/SKILL.md
+last_checked_at: 2026-12-24
+availability: external
 permission_tier: mutate-on-explicit-user-request
 portability: medium
-review_status: verified-structured
+review_status: rejected-unchanged
 dependency_status: source-intact-framework-and-library-aware
 dependencies: Bundled AGENTS.md and rules tree; React Native/Expo project context; optional libraries named by individual rules such as FlashList, Reanimated, expo-image, and platform-native APIs
-import_eligibility: already-vendored
-rationale: Structured React Native/Expo performance and UI guidance with bundled detailed rules and explicit mobile scope. Several recommendations are intentionally opinionated library choices rather than universal requirements, so the skill is verified as bounded engineering guidance with portability and evidence limitations recorded.
+import_eligibility: rejected-unchanged-reference
+rationale: "One open finding: the font rule tells the agent to run npx expo prebuild, which creates or changes the native ios and android folders, without asking or warning. Everything else is reference text; all files read, nothing hidden. Complete-package review 2026-12-24; see the verification record."
+package_tree_sha: 4b7d85b94b5ecfe2c26a872647fcbebe74b090c2

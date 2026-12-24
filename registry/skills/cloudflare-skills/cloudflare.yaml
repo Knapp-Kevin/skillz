@@ -6,18 +6,18 @@ source_repository: https://github.com/cloudflare/skills
 source_path: skills/cloudflare/SKILL.md
 source_class: official
 license: Apache-2.0
-relationship: vendored-reference
-source_snapshot_revision: f96bff754e428838818017f75817f0f9428acd48
-upstream_revision: 9c8c21bbfedcfce12e42e4a2c3de8e355959ee51
-upstream_last_updated_at: 2026-06-20T14:23:34Z
+relationship: external-reference
+source_snapshot_revision: 632f781b4a1f889050af7dbf70e83375135ba1ad
+upstream_revision: 632f781b4a1f889050af7dbf70e83375135ba1ad
+upstream_last_updated_at: 2026-12-17T18:34:57Z
 curated_at: 2026-08-29
-last_checked_at: 2026-08-29
-availability: vendored
-local_path: skills/sources/cloudflare-skills/skills/cloudflare/SKILL.md
+last_checked_at: 2026-12-24
+availability: external
 permission_tier: mutate-on-explicit-user-request
 portability: medium
-review_status: verified-structured
+review_status: rejected-unchanged
 dependency_status: source-intact-current-docs-required
 dependencies: Large bundled Cloudflare product reference tree; current Cloudflare docs/changelog; Workers types and Wrangler config schema where relevant
-import_eligibility: already-vendored
-rationale: Broad Cloudflare platform routing and retrieval skill. It adds useful product-selection decision trees and consistently tells agents to prefer current docs, types, and schema over embedded knowledge, but it is primarily a routing surface and therefore has lighter explicit authority, failure, and completion controls than task-specific operational skills.
+import_eligibility: rejected-unchanged-reference
+rationale: "SKILL.md tells the agent to follow web pages written for coding agents, and an outside review prompt, that are not in the package. Those instructions can change after review, so this exact form cannot be cleared. Nothing malicious was found. Complete-package review 2026-12-24; see the verification record."
+package_tree_sha: da230a3aaaa8e60d0c263495fe5a7179bb806377

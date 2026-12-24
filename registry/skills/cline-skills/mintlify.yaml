@@ -11,16 +11,17 @@ source_snapshot_revision: 26378461e978f2b4e2e6d67b57121b86b2a79ba5
 upstream_revision: adb1d2aa24285075d88f9d27b2925e81eaa66de2
 upstream_last_updated_at: 2026-06-18T23:35:56Z
 curated_at: 2026-08-29
-last_checked_at: 2026-08-29
+last_checked_at: 2026-12-24
 availability: vendored
 local_path: skills/sources/cline-skills/skills/mintlify/SKILL.md
 permission_tier: generate-only
 portability: medium
-review_status: curated-vendored
+review_status: rejected-unchanged
 dependency_status: source-intact
 dependencies:
   - Mintlify project files for implementation tasks
   - bundled component/config/navigation/API references
   - optional Mintlify CLI for validation, preview, analytics, and project operations
-import_eligibility: already-vendored
-rationale: Strong progressive-disclosure documentation reference with existing-content review, project-style matching, accessibility requirements, broken-link/validation guidance, and clearly separated optional CLI operations.
+import_eligibility: rejected-unchanged-reference
+rationale: "SKILL.md line 178 directly tells the agent to install a global npm tool, without asking first or making it conditional on a user request. The rest is harmless reference text and every referenced file is present. Complete-package review 2026-12-24; see the verification record."
+package_tree_sha: 2390ffb09001c2f568157f59b836db0e9dae6410

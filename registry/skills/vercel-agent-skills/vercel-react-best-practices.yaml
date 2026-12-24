@@ -6,18 +6,18 @@ source_repository: https://github.com/vercel-labs/agent-skills
 source_path: skills/react-best-practices/SKILL.md
 source_class: official
 license: MIT
-relationship: vendored-reference
-source_snapshot_revision: f8a72b9603728bb92a217a879b7e62e43ad76c81
-upstream_revision: 805687f34e8c10b420e3d11335a0ca2c3c90d992
-upstream_last_updated_at: 2026-04-14T11:00:18Z
+relationship: external-reference
+source_snapshot_revision: 18e8440f8e9eebe072fe1617bf19af957e942a97
+upstream_revision: 18e8440f8e9eebe072fe1617bf19af957e942a97
+upstream_last_updated_at: 2026-12-11T12:33:57Z
 curated_at: 2026-08-29
-last_checked_at: 2026-08-29
-availability: vendored
-local_path: skills/sources/vercel-agent-skills/skills/react-best-practices/SKILL.md
+last_checked_at: 2026-12-24
+availability: external
 permission_tier: mutate-on-explicit-user-request
 portability: medium
-review_status: verified-structured
+review_status: rejected-unchanged
 dependency_status: source-intact-framework-version-aware
 dependencies: Bundled 70-rule corpus and AGENTS.md; React/Next.js project and version context; relevant framework/library availability for individual rules
-import_eligibility: already-vendored
-rationale: Broad but well-organized React/Next.js performance guidance with priority categories, bundled detailed rules, security-aware server guidance, and explicit engineering scope. Individual recommendations remain context-dependent and the skill does not itself require measurements before every optimization, so evidence and failure-handling scores remain conservative.
+import_eligibility: rejected-unchanged-reference
+rationale: "The after() rule's 'Correct' example reads the raw session-id cookie and passes it to a logging function, in both the rule and REFERENCE.md, with no warning. Copied code would put live session tokens in logs. That example must change first. Complete-package review 2026-12-24; see the verification record."
+package_tree_sha: a77b7afc12ff3069c9742c7e821e03657c1ebd39

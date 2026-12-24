@@ -2,19 +2,30 @@ schema_version: 1
 skill_name: playground
 source_id: cline-skills
 source_snapshot_revision: 26378461e978f2b4e2e6d67b57121b86b2a79ba5
-local_path: skills/sources/cline-skills/skills/playground/SKILL.md
-fingerprint_algorithm: git-blob-sha1
-content_blob_sha: f1dcf72be61d931262df6801d793233e90621023
+source_path: skills/playground/SKILL.md
+fingerprint_algorithm: git-tree-sha1
+content_blob_sha: 3b77ef576df252b559e771b51b593f5e83ae0804
+skill_md_blob_sha: f1dcf72be61d931262df6801d793233e90621023
+package_tree_sha: 3b77ef576df252b559e771b51b593f5e83ae0804
 characterized_at: 2026-08-29
-last_verified_at: 2026-08-29
-verification_status: verified
-verification_basis: structured-static-review
+last_verified_at: 2026-12-24
+verification_status: rejected
+verification_basis: complete-package-structured-static-review
 validation_status: not-run
-rubric_score: 18/20
+package_security_status: failed
+rubric_score: not-scored
+reader_isolation: partial
+independent_readers: 1
+package_file_count: 7
+package_files_inspected: ["SKILL.md", "templates/code-map.md", "templates/concept-map.md", "templates/data-explorer.md", "templates/design-playground.md", "templates/diff-review.md", "templates/document-critique.md"]
+disposition: REJECT_UNCHANGED
+prior_registered_verification: "verified 18/20 on 2026-08-29 at 26378461e978f2b4e2e6d67b57121b86b2a79ba5; history only, it named SKILL.md and not the rest of the package"
+review_evidence: registry/reviews/outside-78-complete-package-review-20261224.json#record=cline-skills/playground
+security_evidence: registry/security/outside-78-skillspector-20261224.json#record=cline-skills/playground
 tags:
   use_case: [implementation, productivity]
   lifecycle: [implementation, evaluation]
   characteristic: [iterative, human-review, decomposition, risk-aware]
   authority: [generate-only]
   portability: [high]
-notes: Rubric scores are trigger 2, procedure 2, authority 2, failure 1, evidence 2, dependencies 2, portability 2, usefulness 2, adversarial resilience 1, effectiveness 2. Clean portable generate-only method for single-file interactive explorers with no external dependencies, live state/preview, useful defaults and presets, and prompt output designed to remain actionable without the playground itself. Browser launch is optional and can fall back to returning the path. Exact pinned fingerprint and June 18 revision confirmed. Behavioral validation remains pending.
+notes: "Complete and harmless in intent, but its templates put document and code text into a web page as HTML without escaping and never warn about it. Reviewing an untrusted README or PR could then run its script when the page opens. Static reading only; nothing was run."

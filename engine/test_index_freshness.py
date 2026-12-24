@@ -3,10 +3,13 @@
 import csv
 import hashlib
 import json
+import os
+import shutil
 import subprocess
 import tempfile
 import unittest
 from pathlib import Path
+import reviewed_package
 from index_freshness import audit, authored_metadata, package_digest, reconcile, stable_id
 
 QUALITY = ["effectiveness"]
@@ -382,6 +385,154 @@ class FreshnessTests(unittest.TestCase):
         self.assertEqual(summary["added"], 1)
         self.accept_candidate()
         self.assertEqual(self.report()["reconciliation_required"], 0)
+
+
+class ReviewedPackageTests(unittest.TestCase):
+    """An outside review counts only for the exact reviewed content. Inert fixtures, local Git only."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        base = Path(self.tmp.name)
+        self.root, self.up, self.copy = base / "library", base / "sources/owner__repo.git", base / "copy"
+        self.up.mkdir(parents=True)
+        self.git("init", "-q", "-b", "main")
+        self.git("config", "user.email", "fixture@example.invalid")
+        self.git("config", "user.name", "Fixture")
+        (self.up / "skills/demo/tools").mkdir(parents=True)
+        (self.up / "skills/demo/SKILL.md").write_text("---\nname: demo\ndescription: Demo.\n---\n# Demo\n", encoding="utf-8")
+        (self.up / "skills/demo/tools/show.sh").write_text("echo ready\n", encoding="utf-8")
+        (self.up / "skills/demo/tools.md").write_text("Sorts before the folder.\n", encoding="utf-8")
+        self.first = self.commit()
+        self.git("tag", "v1")
+        self.record(package_tree_sha=self.git("rev-parse", "HEAD:skills/demo"))
+        self.save({})
+        candidate, self.bound = reviewed_package.bind(self.root, ["source/demo"], self.up.parent)
+        (self.root / "registry/skills.csv").write_bytes(candidate)
+        shutil.copytree(self.up / "skills/demo", self.copy)
+
+    def git(self, *args):
+        return subprocess.check_output(["git", "-C", str(self.up), *args]).decode().strip()
+
+    def commit(self):
+        self.git("add", ".")
+        self.git("commit", "-qm", "fixture")
+        return self.git("rev-parse", "HEAD")
+
+    def record(self, **changes):
+        fields = {"fingerprint_algorithm": "git-blob-sha1", "verification_status": "verified",
+                  "source_snapshot_revision": self.first,
+                  "content_blob_sha": self.git("rev-parse", self.first + ":skills/demo/SKILL.md"), **changes}
+        path = self.root / "registry/verification/source/demo.yaml"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text("".join(f"{k}: {v}\n" for k, v in fields.items() if v), encoding="utf-8")
+
+    def save(self, changes):
+        path = self.root / "registry/skills.csv"
+        row = dict.fromkeys(FIELDS, "")
+        if path.exists():
+            with path.open(encoding="utf-8", newline="") as stream:
+                row = next(csv.DictReader(stream))
+        else:
+            row.update(origin="external", record_role="candidate", record_id="source/demo", repository="owner/repo",
+                       path="skills/demo/SKILL.md", revision=self.first, usage_eligibility="unassessed")
+        row.update(changes)
+        with path.open("w", encoding="utf-8", newline="") as stream:
+            writer = csv.DictWriter(stream, fieldnames=FIELDS, lineterminator="\n")
+            writer.writeheader()
+            writer.writerow(row)
+
+    def state(self, **offer):
+        result = reviewed_package.check(self.root, "source/demo", **(offer or {"package": self.copy}))
+        return result["state"], result["reason"]
+
+    def void(self, reason, **offer):
+        self.assertEqual(self.state(**offer), ("void", reason))
+
+    def at(self, commit):
+        return {"repository": self.up, "commit": commit}
+
+    def test_exact_content_matches_on_disk_and_in_git(self):
+        self.assertEqual(self.bound, {"source/demo": "bound"})
+        self.assertEqual(self.state(), ("matches-review", "exact-content"))
+        self.assertEqual(self.state(**self.at(self.first)), ("matches-review", "exact-content"))
+
+    def test_any_change_to_the_package_voids_the_review(self):
+        def edit_entry(): (self.copy / "SKILL.md").write_text("One more step.\n")
+        def edit_helper(): (self.copy / "tools/show.sh").write_text("echo changed\n")
+        def add_helper(): (self.copy / "tools/new.sh").write_text("echo new\n")
+        def add_hidden(): (self.copy / ".extra").write_text("")
+        def remove(): (self.copy / "tools.md").unlink()
+        def rename(): (self.copy / "tools.md").rename(self.copy / "notes.md")
+        def mode(): (self.copy / "tools/show.sh").chmod(0o755)
+        for change in (edit_entry, edit_helper, add_helper, add_hidden, remove, rename, mode):
+            with self.subTest(change=change.__name__):
+                shutil.rmtree(self.copy)
+                shutil.copytree(self.up / "skills/demo", self.copy)
+                change()
+                self.void("content-changed")
+
+    def test_a_link_cannot_be_checked(self):
+        os.symlink("SKILL.md", self.copy / "link.md")
+        self.void("cannot-check-package-member")
+
+    def test_upstream_moves_after_the_review(self):
+        (self.up / "skills/demo/tools/show.sh").write_text("echo later\n", encoding="utf-8")
+        later = self.commit()
+        self.git("tag", "-f", "v1")
+        self.void("content-changed", **self.at(later))
+        for name in ("main", "v1", "HEAD", self.first[:12]):
+            with self.subTest(name=name):
+                self.void("source-not-an-exact-commit", **self.at(name))
+        self.assertEqual(self.state(**self.at(self.first))[0], "matches-review")
+
+    def test_unrelated_upstream_commit_keeps_the_review(self):
+        (self.up / "README.md").write_text("Other work.\n", encoding="utf-8")
+        self.assertEqual(self.state(**self.at(self.commit()))[0], "matches-review")
+
+    def test_unreachable_source_or_folder(self):
+        self.void("package-unreachable", **self.at("0" * 40))
+        self.void("package-unreachable", package=self.copy / "absent")
+        self.git("rm", "-qr", "skills/demo")
+        self.void("package-unreachable", **self.at(self.commit()))
+
+    def test_missing_or_broken_hash(self):
+        self.save({"evaluated_package_sha256": ""})
+        self.void("no-reviewed-hash")
+        self.assertEqual(reviewed_package.audit(self.root), {"bound": [], "void": {"no-reviewed-hash": ["source/demo"]}})
+        self.save({"evaluated_package_sha256": "abc"})
+        self.void("reviewed-hash-invalid")
+
+    def test_index_that_moved_on_without_a_new_review(self):
+        self.save({"package_sha256": "1" * 64})
+        self.void("content-changed")
+        self.save({"revision": "2" * 40})
+        self.void("index-and-review-disagree")
+
+    def test_only_positive_reviews_can_match(self):
+        for status in ("rejected", "stale", "retired", "unverified", ""):
+            with self.subTest(status=status):
+                self.record(verification_status=status)
+                self.void("not-verified")
+        self.assertEqual(reviewed_package.check(self.root, "source/absent", package=self.copy)["state"], "void")
+        self.assertEqual(reviewed_package.check(self.root, "../../x", package=self.copy)["reason"], "no-review-record")
+
+    def test_no_hash_for_a_review_that_does_not_cover_the_package(self):
+        cases = {"review-names-entry-file-only": {}, "review-fingerprint-differs": {"package_tree_sha": "3" * 40},
+                 "not-verified": {"verification_status": "rejected"}}
+        for reason, changes in cases.items():
+            with self.subTest(reason=reason):
+                self.record(**changes)
+                candidate, report = reviewed_package.bind(self.root, ["source/demo"], self.up.parent)
+                self.assertEqual(report, {"source/demo": reason})
+                row = next(csv.DictReader(candidate.decode().splitlines()))
+                self.assertEqual((row["package_sha256"], row["evaluated_package_sha256"]), ("", ""))
+
+
+class ReviewedPackageListTests(unittest.TestCase):
+    def test_short_list_matches_the_index(self):
+        root = Path(__file__).resolve().parents[1]
+        self.assertEqual((root / reviewed_package.VIEW).read_text(encoding="utf-8"), reviewed_package.view(root))
 
 
 if __name__ == "__main__":

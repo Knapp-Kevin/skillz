@@ -11,13 +11,14 @@ source_snapshot_revision: 6654f6b60cd9d5be8b54c6fafe44346dabeb3b76
 upstream_revision: 321658273cb1d20b76026717d027d505790106d4
 upstream_last_updated_at: 2026-08-19T10:03:37Z
 curated_at: 2026-08-29
-last_checked_at: 2026-08-29
+last_checked_at: 2026-12-24
 availability: vendored
 local_path: skills/sources/mattpocock-skills/skills/productivity/to-questionnaire/SKILL.md
 permission_tier: staging-write
 portability: high
-review_status: curated-vendored
+review_status: curated-source-reviewed
 dependency_status: source-intact
 dependencies: no required bundled dependency; requires only a writable current directory for the Markdown handoff artifact
-import_eligibility: already-vendored
-rationale: Focused async-discovery workflow that interviews the user only about facts they can know, targets the recipient knowledge gap, prioritizes important questions, and verifies coverage against the requested decisions/facts.
+import_eligibility: verified-unchanged-reference
+rationale: "Started only by the user, complete in one file. It asks two short sets of questions, writes one Markdown questionnaire in the current folder and reports the path. It does not send it to anyone. Complete-package review 2026-12-24; see the verification record."
+package_tree_sha: 46dfbeeba12a9e52eef446676f42e7551023d9a9

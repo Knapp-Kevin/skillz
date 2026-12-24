@@ -2,18 +2,30 @@ schema_version: 1
 skill_name: dialogue
 source_id: jwynia-agent-skills
 source_snapshot_revision: e02ec7e226a6e4f8419fd3b88a1d8e472d421b32
-fingerprint_algorithm: git-blob-sha1
-content_blob_sha: fcccfad1a39a7d8ad3ebd5d2ff1a64ec5f985f15
+source_path: skills/creative/fiction/character/dialogue/SKILL.md
+fingerprint_algorithm: git-tree-sha1
+content_blob_sha: 33724e2317ae093d4db0988d2ab243cb69d2898e
+skill_md_blob_sha: fcccfad1a39a7d8ad3ebd5d2ff1a64ec5f985f15
+package_tree_sha: 33724e2317ae093d4db0988d2ab243cb69d2898e
 characterized_at: 2026-09-29
-last_verified_at: 2026-09-29
+last_verified_at: 2026-12-24
 verification_status: verified
-verification_basis: individual-structured-static-review
+verification_basis: complete-package-structured-static-review
 validation_status: not-run
-rubric_score: 17/20
+package_security_status: findings-reviewed
+rubric_score: not-scored
+reader_isolation: partial
+independent_readers: 2
+package_file_count: 3
+package_files_inspected: ["SKILL.md", "scripts/dialogue-audit.ts", "scripts/voice-check.ts"]
+disposition: PASS_EXACT_CONTENT
+prior_registered_verification: "verified 17/20 on 2026-09-29 at e02ec7e226a6e4f8419fd3b88a1d8e472d421b32; history only, it named SKILL.md and not the rest of the package"
+review_evidence: registry/reviews/outside-78-complete-package-review-20261224.json#record=jwynia-agent-skills/dialogue
+security_evidence: registry/security/outside-78-skillspector-20261224.json#record=jwynia-agent-skills/dialogue
 tags:
   use_case: [writing]
   lifecycle: [implementation, verification]
   characteristic: [human-review, iterative, evidence-first]
   authority: [mutating]
   portability: [medium]
-notes: "Strong text/subtext/context model, six concrete failure states, double-duty test, anti-patterns, and explicit diagnostic-only boundary. Optional Deno helpers are local/read-only. Primary output persistence requires a writable filesystem but asks the user for the destination before writing. No external action or credential path. Behavioral validation not run. Reviewed in #384."
+notes: "Both bundled scripts were read whole. They read one named file or inline text and print a report, with no network, writes or imports. Saving is asked first and other skills are optional hand-offs. Limits: --speakers and interruption analysis are promised but not built. Speaker matching ignores case, so he or she can count as a speaker. Straight quotes only. Needs Deno. Licence text missing. Static reading only; nothing was run."

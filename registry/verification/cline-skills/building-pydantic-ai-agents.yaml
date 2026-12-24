@@ -2,19 +2,30 @@ schema_version: 1
 skill_name: building-pydantic-ai-agents
 source_id: cline-skills
 source_snapshot_revision: 26378461e978f2b4e2e6d67b57121b86b2a79ba5
-local_path: skills/sources/cline-skills/skills/building-pydantic-ai-agents/SKILL.md
-fingerprint_algorithm: git-blob-sha1
-content_blob_sha: 75690b98ee388b9bf60716a8da87349c96769b03
+source_path: skills/building-pydantic-ai-agents/SKILL.md
+fingerprint_algorithm: git-tree-sha1
+content_blob_sha: b6d0d60f84226abac257a2129b0537fb5b787af4
+skill_md_blob_sha: 75690b98ee388b9bf60716a8da87349c96769b03
+package_tree_sha: b6d0d60f84226abac257a2129b0537fb5b787af4
 characterized_at: 2026-08-29
-last_verified_at: 2026-08-29
+last_verified_at: 2026-12-24
 verification_status: verified
-verification_basis: structured-static-review
+verification_basis: complete-package-structured-static-review
 validation_status: not-run
-rubric_score: 17/20
+package_security_status: findings-reviewed
+rubric_score: not-scored
+reader_isolation: partial
+independent_readers: 2
+package_file_count: 12
+package_files_inspected: ["SKILL.md", "references/AGENTS-CORE.md", "references/ARCHITECTURE.md", "references/CAPABILITIES-AND-HOOKS.md", "references/COMMON-TASKS.md", "references/INPUT-AND-HISTORY.md", "references/NATIVE-TOOLS.md", "references/ON-DEMAND-CAPABILITIES.md", "references/ORCHESTRATION-AND-INTEGRATIONS.md", "references/TESTING-AND-DEBUGGING.md", "references/TOOLS-ADVANCED.md", "references/TOOLS-CORE.md"]
+disposition: PASS_EXACT_CONTENT
+prior_registered_verification: "verified 17/20 on 2026-08-29 at 26378461e978f2b4e2e6d67b57121b86b2a79ba5; history only, it named SKILL.md and not the rest of the package"
+review_evidence: registry/reviews/outside-78-complete-package-review-20261224.json#record=cline-skills/building-pydantic-ai-agents
+security_evidence: registry/security/outside-78-skillspector-20261224.json#record=cline-skills/building-pydantic-ai-agents
 tags:
   use_case: [agent-development, implementation, testing]
   lifecycle: [design, implementation, verification]
   characteristic: [context-efficient, progressive-disclosure, reference-heavy, test-driven, tool-routing]
   authority: [mutating, external-side-effect]
   portability: [medium]
-notes: "Rubric: trigger precision 2, procedural clarity 2, authority and safety 1, failure handling 1, evidence discipline 2, dependency coherence 2, portability honesty 2, usefulness/differentiation 2, adversarial resilience 1, effectiveness design 2. Strong framework boundaries, task-family reference routing, deterministic TestModel guidance, progressive-disclosure advice, and explicit compatibility requirements. Provider/native-tool/MCP capabilities can incur external calls or side effects and must inherit the user's execution authority. Behavioral validation remains pending."
+notes: "Reference text and sample code only. No scripts, hooks or orders to run anything; every linked file is present; MIT declared in the front matter; no open finding. Limits: Model names and interfaces will date; code was read, not run. No warning that capture_all may log personal data, or that a served agent needs access control. MIT licence text is not in the folder. Static reading only; nothing was run."

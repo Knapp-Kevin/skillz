@@ -16,7 +16,7 @@ const TEXT_EXTENSIONS = new Set([
   '.yaml', '.yml', '.toml', '.ini', '.cfg', '.js', '.mjs', '.cjs', '.ts',
   '.tsx', '.jsx', '.py', '.sh', '.ps1', '.html', '.xml', '.csv'
 ]);
-const MAX_BYTES = 4 * 1024 * 1024;
+const MAX_BYTES = 64 * 1024 * 1024;
 const normalized = p => p.split(path.sep).join('/');
 const safeInside = (root, abs) => abs === root || abs.startsWith(root + path.sep);
 

@@ -18,6 +18,29 @@ The `skill_id` identifies a skill across edits. The `revision_id` identifies its
 
 `evaluated_package_sha256` binds forward quality evidence to the specific package digest assessed. A change to any owned file, path or mode invalidates a mismatched evaluation. Preserve older receipts with their original fingerprint and scope; never silently transfer an evaluation to changed content. Empty evaluation fingerprints and quality fields mean unassessed, not failed or approved. A source pin changing without package changes does not by itself establish content drift; environment or rights changes can still require requalification.
 
+### Outside reviews are void unless the content matches
+
+A review of an outside skill applies only to the exact package that was reviewed. Do not recommend, offer or install an outside skill as reviewed, `verified` or `validated` unless the SHA-256 of the package on offer equals its `evaluated_package_sha256`. The review is **void**, whatever its recorded status, when:
+
+- any file in the package was edited, added, removed or renamed, or changed its file mode;
+- the source is a branch, a tag or "latest" instead of the exact copy that was checked;
+- `evaluated_package_sha256` is empty, or the index and the review record name different revisions;
+- the hash cannot be computed or the source cannot be reached. Git's SHA-1 blob and tree values help to find a package but do not replace this check.
+
+A void review is history. The skill can still be listed, compared and adapted as unreviewed material. It comes back into force only when someone reviews the current content and records that content's hash.
+
+**Check twice.** The index shows whether a review is bound to a hash. The second check happens at the moment of use, because the source can change after any check made here:
+
+1. Fetch the package at the recorded revision into a folder, without running or enabling it.
+2. Check that folder: `python3 -B engine/reviewed_package.py check <source>/<skill> --package <folder>`. On Windows, where file modes are not kept, check the fetched repository with `--git <repository> --commit <sha>` and export that commit.
+3. Only on `matches-review`, use that same folder. Do not download it again.
+
+A host that cannot run the check may compute `package_sha256` another way, as the [schema](../registry/skill-index-schema.json) defines it, and compare it with the short list in [`outside-reviewed-packages.json`](../registry/review-freshness/outside-reviewed-packages.json). A host that can do neither says that the review could not be confirmed and treats it as void. An installed skill needs the check again after any update.
+
+**Recording a hash.** Fill `evaluated_package_sha256` only when the review record itself identifies all of the content: a package tree that the pinned source reproduces, or an entry file that is the whole package. `python3 -B engine/reviewed_package.py bind` applies this test to fetched sources and writes a candidate index; `audit` lists what is bound and void, and `view` regenerates the short list. A review that names only `SKILL.md` of a larger package stays void until the other files are reviewed.
+
+A matching hash proves that nothing changed since the review. It does not prove that the review was right, cover files or services outside the package that the skill reaches for, or replace the security, rights and authority gates.
+
 ## Quality profile
 
 No aggregate grade or fixed weighted ranking. Each dimension has an outcome-based measurement, method, evidence and limits. Use normalized 0–100 values only when a defined test or calibrated measure supports them; otherwise leave blank.

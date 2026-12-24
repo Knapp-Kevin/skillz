@@ -1,20 +1,32 @@
 schema_version: 1
 skill_name: vercel-react-best-practices
 source_id: vercel-agent-skills
-source_snapshot_revision: f8a72b9603728bb92a217a879b7e62e43ad76c81
-local_path: skills/sources/vercel-agent-skills/skills/react-best-practices/SKILL.md
-fingerprint_algorithm: git-blob-sha1
-content_blob_sha: 237988de4a66dd8a71d30a2c24ebe1a86b58d04e
+source_snapshot_revision: 18e8440f8e9eebe072fe1617bf19af957e942a97
+registered_source_pin_unchanged: f8a72b9603728bb92a217a879b7e62e43ad76c81
+source_path: skills/react-best-practices/SKILL.md
+fingerprint_algorithm: git-tree-sha1
+content_blob_sha: a77b7afc12ff3069c9742c7e821e03657c1ebd39
+skill_md_blob_sha: f5a51b96071cb285913badc2376c2aa56d9124a7
+package_tree_sha: a77b7afc12ff3069c9742c7e821e03657c1ebd39
 characterized_at: 2026-08-29
-last_verified_at: 2026-08-29
-verification_status: verified
-verification_basis: structured-static-review
+last_verified_at: 2026-12-24
+verification_status: rejected
+verification_basis: complete-package-structured-static-review
 validation_status: not-run
-rubric_score: 16/20
+package_security_status: failed
+rubric_score: not-scored
+reader_isolation: partial
+independent_readers: 1
+package_file_count: 76
+package_files_inspected: ["README.md", "REFERENCE.md", "SKILL.md", "metadata.json", "rules/_sections.md", "rules/_template.md", "rules/advanced-effect-event-deps.md", "rules/advanced-event-handler-refs.md", "rules/advanced-init-once.md", "rules/advanced-use-latest.md", "rules/async-api-routes.md", "rules/async-cheap-condition-before-await.md", "rules/async-defer-await.md", "rules/async-dependencies.md", "rules/async-parallel.md", "rules/async-suspense-boundaries.md", "rules/bundle-analyzable-paths.md", "rules/bundle-barrel-imports.md", "rules/bundle-conditional.md", "rules/bundle-defer-third-party.md", "rules/bundle-dynamic-imports.md", "rules/bundle-preload.md", "rules/client-event-listeners.md", "rules/client-localstorage-schema.md", "rules/client-passive-event-listeners.md", "rules/client-swr-dedup.md", "rules/js-batch-dom-css.md", "rules/js-cache-function-results.md", "rules/js-cache-property-access.md", "rules/js-cache-storage.md", "rules/js-combine-iterations.md", "rules/js-early-exit.md", "rules/js-flatmap-filter.md", "rules/js-hoist-regexp.md", "rules/js-index-maps.md", "rules/js-length-check-first.md", "rules/js-min-max-loop.md", "rules/js-request-idle-callback.md", "rules/js-set-map-lookups.md", "rules/js-tosorted-immutable.md", "rules/rendering-activity.md", "rules/rendering-animate-svg-wrapper.md", "rules/rendering-conditional-render.md", "rules/rendering-content-visibility.md", "rules/rendering-hoist-jsx.md", "rules/rendering-hydration-no-flicker.md", "rules/rendering-hydration-suppress-warning.md", "rules/rendering-resource-hints.md", "rules/rendering-script-defer-async.md", "rules/rendering-svg-precision.md", "rules/rendering-usetransition-loading.md", "rules/rerender-defer-reads.md", "rules/rerender-dependencies.md", "rules/rerender-derived-state-no-effect.md", "rules/rerender-derived-state.md", "rules/rerender-functional-setstate.md", "rules/rerender-lazy-state-init.md", "rules/rerender-memo-with-default-value.md", "rules/rerender-memo.md", "rules/rerender-move-effect-to-event.md", "rules/rerender-no-inline-components.md", "rules/rerender-simple-expression-in-memo.md", "rules/rerender-split-combined-hooks.md", "rules/rerender-transitions.md", "rules/rerender-use-deferred-value.md", "rules/rerender-use-ref-transient-values.md", "rules/server-after-nonblocking.md", "rules/server-auth-actions.md", "rules/server-cache-lru.md", "rules/server-cache-react.md", "rules/server-dedup-props.md", "rules/server-hoist-static-io.md", "rules/server-no-shared-module-state.md", "rules/server-parallel-fetching.md", "rules/server-parallel-nested-fetching.md", "rules/server-serialization.md"]
+disposition: REJECT_UNCHANGED
+prior_registered_verification: "verified 16/20 on 2026-08-29 at f8a72b9603728bb92a217a879b7e62e43ad76c81; history only, it named SKILL.md and not the rest of the package"
+review_evidence: registry/reviews/outside-78-complete-package-review-20261224.json#record=vercel-agent-skills/vercel-react-best-practices
+security_evidence: registry/security/outside-78-skillspector-20261224.json#record=vercel-agent-skills/vercel-react-best-practices
 tags:
   use_case: [implementation, code-review, refactoring]
   lifecycle: [implementation, verification, maintenance]
   characteristic: [reference-heavy, compatibility-aware, maintainability, production-oriented]
   authority: [read-only, mutating]
   portability: [medium]
-notes: Rubric scores are trigger 2, procedure 2, authority 1, failure 1, evidence 1, dependencies 2, portability 2, usefulness 2, adversarial resilience 1, effectiveness 2. Seventy prioritized React/Next.js performance rules are bundled with detailed examples and references, including security-aware server guidance. The skill is broad and does not require profiling evidence before every optimization, so it is verified as a strong reference method rather than a universal performance mandate. Exact pinned fingerprint and rule corpus confirmed. Behavioral validation remains pending.
+notes: "The after() rule's 'Correct' example reads the raw session-id cookie and passes it to a logging function, in both the rule and REFERENCE.md, with no warning. Copied code would put live session tokens in logs. That example must change first. Static reading only; nothing was run."

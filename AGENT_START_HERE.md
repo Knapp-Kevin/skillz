@@ -137,8 +137,8 @@ For governed third-party candidates:
 2. read `registry/skills/` for provenance and canonical source path;
 3. resolve the registered source in `registry/sources.yaml`;
 4. fetch the exact upstream skill package when possible, not only `SKILL.md` if supporting components affect behavior;
-5. compare an exposed content/blob identity when the host provides one;
-6. if exact identity cannot be established, lower confidence rather than fabricate certainty.
+5. check that the fetched package matches the hash of the reviewed package, following [the content rule](docs/canonical-skill-index.md#outside-reviews-are-void-unless-the-content-matches);
+6. if it differs, or the hash is missing or cannot be checked, the review is void: say so and treat the skill as unreviewed.
 
 ### Minimal read-only
 
@@ -161,14 +161,14 @@ The repository exposes an open-ended reference and discovery ecosystem. Pinned e
 For unchanged third-party reuse:
 
 - exact matching `verified` or `validated` semantic records may be considered only when applicable package-security evidence is also acceptable;
-- use current exact-version static review and content-risk findings for unchanged consideration; external scanner PASS is optional, not a universal content-review gate, and any known credible adverse finding must be addressed;
+- use current exact-version static review and content-risk findings for unchanged consideration; an external scan is [required for outside packages that can run something](docs/security-scanning.md#when-a-scan-is-required) and optional for content review otherwise; any known credible adverse finding must be addressed;
 - security `not-run`, `failed`, `incomplete`, or `stale` material is adaptation/design evidence only until the security gap is resolved;
 - `unverified` and legacy `trusted-baseline` material are design evidence only;
 - `stale`, `rejected`, and `retired` material is excluded from normal unchanged selection;
 - quality state is eligibility evidence, not a command to reuse;
 - if exact identity is unavailable, say so and take the conservative path.
 
-`verified` and `validated` are semantic quality states, not evidence of behavior. See [static review and changed-version freshness](docs/static-review-and-freshness.md) and optional scanner evidence in `docs/security-scanning.md`. A changed tracked package is marked for re-review; old evidence remains history.
+`verified` and `validated` are semantic quality states, not evidence of behavior. See [static review and changed-version freshness](docs/static-review-and-freshness.md) and scanner evidence in `docs/security-scanning.md`. A changed tracked package is marked for re-review; old evidence remains history.
 
 ## 4. User work is not `skillz` maintenance
 

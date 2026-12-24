@@ -2,18 +2,30 @@ schema_version: 1
 skill_name: endings
 source_id: jwynia-agent-skills
 source_snapshot_revision: e02ec7e226a6e4f8419fd3b88a1d8e472d421b32
-fingerprint_algorithm: git-blob-sha1
-content_blob_sha: 9e39b1b1714b7b88cab647c3566979930be4fd24
+source_path: skills/creative/fiction/structure/endings/SKILL.md
+fingerprint_algorithm: git-tree-sha1
+content_blob_sha: d1457e9ae63acfc3c12caac416aafb4534a80193
+skill_md_blob_sha: 9e39b1b1714b7b88cab647c3566979930be4fd24
+package_tree_sha: d1457e9ae63acfc3c12caac416aafb4534a80193
 characterized_at: 2026-09-29
-last_verified_at: 2026-09-29
+last_verified_at: 2026-12-24
 verification_status: verified
-verification_basis: individual-structured-static-review
+verification_basis: complete-package-structured-static-review
 validation_status: not-run
-rubric_score: 15/20
+package_security_status: findings-reviewed
+rubric_score: not-scored
+reader_isolation: partial
+independent_readers: 2
+package_file_count: 3
+package_files_inspected: ["SKILL.md", "scripts/ending-check.ts", "scripts/setup-payoff.ts"]
+disposition: PASS_EXACT_CONTENT
+prior_registered_verification: "verified 15/20 on 2026-09-29 at e02ec7e226a6e4f8419fd3b88a1d8e472d421b32; history only, it named SKILL.md and not the rest of the package"
+review_evidence: registry/reviews/outside-78-complete-package-review-20261224.json#record=jwynia-agent-skills/endings
+security_evidence: registry/security/outside-78-skillspector-20261224.json#record=jwynia-agent-skills/endings
 tags:
   use_case: [writing, decision-support]
   lifecycle: [planning, verification]
   characteristic: [human-review, synthesis, iterative]
   authority: [mutating]
   portability: [medium]
-notes: "Rubric 2/2/1/1/1/1/1/2/2/2. Package includes ending-check.ts and setup-payoff.ts, both local read-only Deno helpers whose structural labels derive primarily from regex and position heuristics. Positive: writer needs to design/check resolution, setup-payoff, and denouement. Non-trigger: story is still at premise or early-act planning. Pressure: helper flags a deus-ex-machina or ending type from keyword hits alone; human reading and story intent must override the helper. Mandatory output persistence remains host-conditional. Behavioral validation not run. Reviewed in #388."
+notes: "Both bundled scripts were read whole. They read one named story file or inline text and print a report, with no network, writes or imports. Saving is asked first and other skills are optional hand-offs. Limits: Needs Deno, no fallback stated. Word matching gives rough results, and pairs setups to payoffs by type only. --allow-read is not limited to one file. Licence text must be settled before copying. Static reading only; nothing was run."

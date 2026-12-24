@@ -1,5 +1,7 @@
 # System State
 
+**December 24, 2026 outside review checkpoint:** [78 outside skills read again in full](reviews/2026-12-24-outside-78-complete-package-review.md). 24 passed and are bound to a content hash, 48 failed, 6 are deferred. 235 outside reviews are in force and none is void for a missing hash. Static reading and scanner evidence only; behavior not run.
+
 **Canonical architecture checkpoint (2026-12-06):** [Canonical skill index](../registry/skills.csv) and [evaluation methodology](canonical-skill-index.md) supersede the former multi-index discovery architecture and aggregate scoring rule. The generated index is verified on the migration candidate; publication to main, complete evidence reconciliation, incremental maintenance and remaining consumer cutover are distinct delivery gates. All dated checkpoints below remain historical evidence, not competing current architecture or inventory totals.
 
 **November 28, 2026 #402 checkpoint:** [Complete GTM Deal Pulse recovered exact-tree review](reviews/2026-11-28-issue402-gtm-deal-pulse.md) ([machine ledger](../registry/security/q8-one-incomplete-gtm-deal-pulse-static-disposition-20261128.json)) reconciles all three owned files without claiming historical commit retrieval. **38/40 direct static dispositions = 7/7 historical FAILED + 31/33 INCOMPLETE; two remain.** Historical scanner results remain 10 PASS / 7 FAIL / 33 INCOMPLETE; no new scanner, host pass or unchanged-use permission. Previous checkpoints below are historical.

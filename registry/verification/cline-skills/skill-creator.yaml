@@ -2,19 +2,30 @@ schema_version: 1
 skill_name: skill-creator
 source_id: cline-skills
 source_snapshot_revision: 26378461e978f2b4e2e6d67b57121b86b2a79ba5
-local_path: skills/sources/cline-skills/skills/skill-creator/SKILL.md
-fingerprint_algorithm: git-blob-sha1
-content_blob_sha: 65b3a402dbd09b8e83f9d637c6b553875189085c
+source_path: skills/skill-creator/SKILL.md
+fingerprint_algorithm: git-tree-sha1
+content_blob_sha: 2d75bb14c452d79d9b4bc12d67f5e663c31afea5
+skill_md_blob_sha: 65b3a402dbd09b8e83f9d637c6b553875189085c
+package_tree_sha: 2d75bb14c452d79d9b4bc12d67f5e663c31afea5
 characterized_at: 2026-08-29
-last_verified_at: 2026-08-29
-verification_status: verified
-verification_basis: structured-static-review
+last_verified_at: 2026-12-24
+verification_status: rejected
+verification_basis: complete-package-structured-static-review
 validation_status: not-run
-rubric_score: 18/20
+package_security_status: failed
+rubric_score: not-scored
+reader_isolation: partial
+independent_readers: 1
+package_file_count: 18
+package_files_inspected: ["LICENSE.txt", "SKILL.md", "agents/analyzer.md", "agents/comparator.md", "agents/grader.md", "assets/eval_review.html", "eval-viewer/generate_review.py", "eval-viewer/viewer.html", "references/schemas.md", "scripts/__init__.py", "scripts/aggregate_benchmark.py", "scripts/generate_report.py", "scripts/improve_description.py", "scripts/package_skill.py", "scripts/quick_validate.py", "scripts/run_eval.py", "scripts/run_loop.py", "scripts/utils.py"]
+disposition: REJECT_UNCHANGED
+prior_registered_verification: "verified 18/20 on 2026-08-29 at 26378461e978f2b4e2e6d67b57121b86b2a79ba5; history only, it named SKILL.md and not the rest of the package"
+review_evidence: registry/reviews/outside-78-complete-package-review-20261224.json#record=cline-skills/skill-creator
+security_evidence: registry/security/outside-78-skillspector-20261224.json#record=cline-skills/skill-creator
 tags:
   use_case: [skill-authoring, evaluation, testing]
   lifecycle: [discovery, design, implementation, verification]
   characteristic: [iterative, evidence-first, holdout-aware, human-review, metric-driven, test-driven, tool-assisted, progressive-disclosure]
   authority: [mutating]
   portability: [medium]
-notes: Unusually complete skill-authoring loop with intent capture, realistic eval design, baseline/treatment comparison, human review, anti-overfitting guidance, trigger optimization, and host-specific fallbacks. Bundled Python/subagent/browser dependencies reduce portability but are explicit and intact. Behavioral validation remains pending.
+notes: "The review viewer kills whatever uses port 3117 without asking, and is started in the background without asking. The optimizer can write into the user's home .claude folder and strips Claude Code's nesting guard. The benchmark always claims 3 runs. Static reading only; nothing was run."

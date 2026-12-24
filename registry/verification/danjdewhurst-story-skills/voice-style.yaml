@@ -1,19 +1,32 @@
 schema_version: 1
 skill_name: voice-style
 source_id: danjdewhurst-story-skills
-source_snapshot_revision: b113a8298ae5deb37929a5b1d0cc1536d98a508c
-fingerprint_algorithm: git-blob-sha1
-content_blob_sha: 38e2621b9def1fdb492dc5c4b0d430e216602574
+source_snapshot_revision: 04708e77ff2905c1d32906c810939dbd55a8e4dd
+registered_source_pin_unchanged: b113a8298ae5deb37929a5b1d0cc1536d98a508c
+source_path: skills/voice-style/SKILL.md
+fingerprint_algorithm: git-tree-sha1
+content_blob_sha: 31c0ebb3a5c4dbbd661a207f7e9ef9d0a5dff9f4
+skill_md_blob_sha: 6478de4cbdd91dfca88e352e94c5b2c85c16332f
+package_tree_sha: 31c0ebb3a5c4dbbd661a207f7e9ef9d0a5dff9f4
 characterized_at: 2026-09-29
-last_verified_at: 2026-09-29
-verification_status: verified
-verification_basis: individual-structured-static-review
+last_verified_at: 2026-12-24
+verification_status: rejected
+verification_basis: complete-package-structured-static-review
 validation_status: not-run
-rubric_score: 18/20
+package_security_status: incomplete
+rubric_score: not-scored
+reader_isolation: partial
+independent_readers: 2
+package_file_count: 3
+package_files_inspected: ["SKILL.md", "references/prose-checks.md", "references/style-sheet-guide.md"]
+disposition: REJECT_UNCHANGED
+prior_registered_verification: "verified 18/20 on 2026-09-29 at b113a8298ae5deb37929a5b1d0cc1536d98a508c; history only, it named SKILL.md and not the rest of the package"
+review_evidence: registry/reviews/outside-78-complete-package-review-20261224.json#record=danjdewhurst-story-skills/voice-style
+security_evidence: registry/security/outside-78-skillspector-20261224.json#record=danjdewhurst-story-skills/voice-style
 tags:
   use_case: [writing]
   lifecycle: [implementation]
   characteristic: [human-review, iterative, synthesis]
   authority: [mutating]
   portability: [medium]
-notes: "Rubric: trigger precision 2, procedural clarity 2, authority and safety 2, failure handling 2, evidence discipline 2, dependency coherence 1, portability honesty 1, usefulness/differentiation 2, adversarial resilience 2, effectiveness design 2. Author-owned sample baselines remain descriptive rather than prescriptive. Behavioral validation not run. Issue #387."
+notes: "Non-English style sheets and manual speech attribution both rely on line-editing's language-conventions.md, which is not in the package. No fallback is given in either place. Nothing unsafe was found. Static reading only; nothing was run."
