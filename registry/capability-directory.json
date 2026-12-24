@@ -4641,8 +4641,8 @@
     {
       "domain": "communication",
       "display_name": "Communication",
-      "linked_reviewed_examples": 3,
-      "subdomains_with_linked_examples": 2,
+      "linked_reviewed_examples": 7,
+      "subdomains_with_linked_examples": 3,
       "name_only_candidate_count": 8,
       "evidence_preview": [
         {
@@ -4905,8 +4905,8 @@
     {
       "domain": "time-productivity",
       "display_name": "Time / productivity",
-      "linked_reviewed_examples": 5,
-      "subdomains_with_linked_examples": 4,
+      "linked_reviewed_examples": 7,
+      "subdomains_with_linked_examples": 5,
       "name_only_candidate_count": 16,
       "evidence_preview": [
         {
@@ -5335,7 +5335,7 @@
     {
       "domain": "business",
       "display_name": "Business",
-      "linked_reviewed_examples": 12,
+      "linked_reviewed_examples": 13,
       "subdomains_with_linked_examples": 4,
       "name_only_candidate_count": 7,
       "evidence_preview": [
@@ -5529,8 +5529,8 @@
     {
       "domain": "sales",
       "display_name": "Sales",
-      "linked_reviewed_examples": 3,
-      "subdomains_with_linked_examples": 3,
+      "linked_reviewed_examples": 5,
+      "subdomains_with_linked_examples": 4,
       "name_only_candidate_count": 5,
       "evidence_preview": [
         {
@@ -27058,7 +27058,12 @@
           "id": "interpersonal",
           "name": "interpersonal",
           "capabilities": [],
-          "matched_skill_ids": [],
+          "matched_skill_ids": [
+            "local-skills/sandler-conversation-strategist",
+            "local-skills/communication-style-assessment",
+            "local-skills/personality-assessment",
+            "local-skills/user-collaboration-profile-composer"
+          ],
           "coverage_status": "unassessed",
           "search_hints": [
             "interpersonal",
@@ -28305,7 +28310,9 @@
           "id": "focus",
           "name": "focus",
           "capabilities": [],
-          "matched_skill_ids": [],
+          "matched_skill_ids": [
+            "local-skills/motivation-focus-assessment"
+          ],
           "coverage_status": "unassessed",
           "search_hints": [
             "focus",
@@ -28447,7 +28454,8 @@
             "Report daily or weekly outcomes from attributable evidence rather than activity inflation."
           ],
           "matched_skill_ids": [
-            "local-skills/work-period-evidence-reporter"
+            "local-skills/work-period-evidence-reporter",
+            "local-skills/user-collaboration-profile-composer"
           ],
           "coverage_status": "unassessed",
           "search_hints": [
@@ -29374,7 +29382,8 @@
             "local-skills/cybersecurity-visibility-baseline-assurance",
             "local-skills/third-party-cybersecurity-dependency-assurance",
             "local-skills/cyber-incident-readiness-assessment",
-            "local-skills/agentic-ai-workflow-security-assessment"
+            "local-skills/agentic-ai-workflow-security-assessment",
+            "local-skills/meddpicc-opportunity-assurance"
           ],
           "coverage_status": "partial-linked-evidence",
           "search_hints": [
@@ -29523,7 +29532,10 @@
           "id": "qualification",
           "name": "qualification",
           "capabilities": [],
-          "matched_skill_ids": [],
+          "matched_skill_ids": [
+            "local-skills/sandler-conversation-strategist",
+            "local-skills/meddpicc-opportunity-assurance"
+          ],
           "coverage_status": "unassessed",
           "search_hints": [
             "qualification",
@@ -29540,7 +29552,8 @@
             "Study deal risk, pipeline hygiene and weekly prioritization methods"
           ],
           "matched_skill_ids": [
-            "anthropic-knowledge-work-plugins/pipeline-review"
+            "anthropic-knowledge-work-plugins/pipeline-review",
+            "local-skills/meddpicc-opportunity-assurance"
           ],
           "coverage_status": "partial-linked-evidence",
           "search_hints": [
@@ -37363,9 +37376,169 @@
       "route_evidence_freshness": "CURRENT_SOURCE_IDENTITY_RECONCILED_NOT_REQUALIFIED",
       "source_snapshot_revision": "91070883780b6265f495b0442b58fe939b755b87",
       "verification_companion_blob_sha": "daa12e0091c1be9f050a891238ae61d0f3382e1f"
+    },
+    {
+      "id": "local-skills/sandler-conversation-strategist",
+      "source_id": "local-skills",
+      "skill_name": "sandler-conversation-strategist",
+      "content_blob_sha": "4bab4ca1f5ac1a184ed4f38bb3f87d1fb5479ed6",
+      "complete_package_tree_sha": "0de2fdc88f7f703bd53c2687ea82d33e5892dd79",
+      "verification_status": "needs-re-review",
+      "validation_status": "not-run",
+      "static_score": null,
+      "capability_paths": [
+        "sales/qualification",
+        "communication/interpersonal"
+      ],
+      "evidence_path": "registry/verification/local-skills/sandler-conversation-strategist.yaml",
+      "skill_path": "skills/authored/sandler-conversation-strategist/SKILL.md",
+      "provenance_path": "registry/skills/local-skills/sandler-conversation-strategist.yaml",
+      "source_license": "MIT first-party original material",
+      "source_role": "first-party",
+      "source_class": "first-party-authored",
+      "default_authority": "read-only",
+      "link_basis": "Capability paths assigned from the current SKILL.md scope; exact current verification companion cross-checked. Navigation only.",
+      "restriction": "Reference/discovery only; current review status and exact companion govern. No implied security, behavioral, production, installation or unchanged-use approval.",
+      "unchanged_use_approved": false,
+      "route_evidence_freshness": "CURRENT_SOURCE_IDENTITY_RECONCILED_NOT_REQUALIFIED",
+      "source_snapshot_revision": "eaf208da21fb671c6e5133fc4c0909ba32ddc2a8",
+      "verification_companion_blob_sha": "ab547238673c5f23e57dd9d4d627bfd2f17ff2a3"
+    },
+    {
+      "id": "local-skills/meddpicc-opportunity-assurance",
+      "source_id": "local-skills",
+      "skill_name": "meddpicc-opportunity-assurance",
+      "content_blob_sha": "c1ab2990fa71d29283a5cba21ec012e443a48c28",
+      "complete_package_tree_sha": "65a809cb3ddb41de70672c7528be56c94d5a803f",
+      "verification_status": "needs-re-review",
+      "validation_status": "not-run",
+      "static_score": null,
+      "capability_paths": [
+        "sales/qualification",
+        "sales/pipeline",
+        "business/risk"
+      ],
+      "evidence_path": "registry/verification/local-skills/meddpicc-opportunity-assurance.yaml",
+      "skill_path": "skills/authored/meddpicc-opportunity-assurance/SKILL.md",
+      "provenance_path": "registry/skills/local-skills/meddpicc-opportunity-assurance.yaml",
+      "source_license": "MIT first-party original material",
+      "source_role": "first-party",
+      "source_class": "first-party-authored",
+      "default_authority": "read-only",
+      "link_basis": "Capability paths assigned from the current SKILL.md scope; exact current verification companion cross-checked. Navigation only.",
+      "restriction": "Reference/discovery only; current review status and exact companion govern. No implied security, behavioral, production, installation or unchanged-use approval.",
+      "unchanged_use_approved": false,
+      "route_evidence_freshness": "CURRENT_SOURCE_IDENTITY_RECONCILED_NOT_REQUALIFIED",
+      "source_snapshot_revision": "eaf208da21fb671c6e5133fc4c0909ba32ddc2a8",
+      "verification_companion_blob_sha": "b4fc7318379c513b3a082fd8f3e3b9721b7a7556"
+    },
+    {
+      "id": "local-skills/communication-style-assessment",
+      "source_id": "local-skills",
+      "skill_name": "communication-style-assessment",
+      "content_blob_sha": "c4f23f742f5416e546d4d52803975d5780b8b1d1",
+      "complete_package_tree_sha": "12629b8da81d601c8c95b4c9e8ae72b29be071e4",
+      "verification_status": "needs-re-review",
+      "validation_status": "not-run",
+      "static_score": null,
+      "capability_paths": [
+        "communication/interpersonal"
+      ],
+      "evidence_path": "registry/verification/local-skills/communication-style-assessment.yaml",
+      "skill_path": "skills/authored/communication-style-assessment/SKILL.md",
+      "provenance_path": "registry/skills/local-skills/communication-style-assessment.yaml",
+      "source_license": "MIT first-party original material",
+      "source_role": "first-party",
+      "source_class": "first-party-authored",
+      "default_authority": "generate-only; no persistence or external actions",
+      "link_basis": "Capability paths assigned from the current SKILL.md scope; exact current verification companion cross-checked. Navigation only.",
+      "restriction": "Reference/discovery only; current review status and exact companion govern. No implied security, behavioral, production, installation or unchanged-use approval.",
+      "unchanged_use_approved": false,
+      "route_evidence_freshness": "CURRENT_SOURCE_IDENTITY_RECONCILED_NOT_REQUALIFIED",
+      "source_snapshot_revision": "eaf208da21fb671c6e5133fc4c0909ba32ddc2a8",
+      "verification_companion_blob_sha": "04a6eb150906af6f6ad4767cc2ba1b14b0699891"
+    },
+    {
+      "id": "local-skills/personality-assessment",
+      "source_id": "local-skills",
+      "skill_name": "personality-assessment",
+      "content_blob_sha": "61989af76e70c24a2335c99357a75cf5c23135a5",
+      "complete_package_tree_sha": "0b9e2685daa650be72971fbc03dcf7dc94ae663f",
+      "verification_status": "needs-re-review",
+      "validation_status": "not-run",
+      "static_score": null,
+      "capability_paths": [
+        "communication/interpersonal"
+      ],
+      "evidence_path": "registry/verification/local-skills/personality-assessment.yaml",
+      "skill_path": "skills/authored/personality-assessment/SKILL.md",
+      "provenance_path": "registry/skills/local-skills/personality-assessment.yaml",
+      "source_license": "MIT first-party original material",
+      "source_role": "first-party",
+      "source_class": "first-party-authored",
+      "default_authority": "generate-only; no persistence or external actions",
+      "link_basis": "Capability paths assigned from the current SKILL.md scope; exact current verification companion cross-checked. Navigation only.",
+      "restriction": "Reference/discovery only; current review status and exact companion govern. No implied security, behavioral, production, installation or unchanged-use approval.",
+      "unchanged_use_approved": false,
+      "route_evidence_freshness": "CURRENT_SOURCE_IDENTITY_RECONCILED_NOT_REQUALIFIED",
+      "source_snapshot_revision": "eaf208da21fb671c6e5133fc4c0909ba32ddc2a8",
+      "verification_companion_blob_sha": "35bb2082bb8cb2a9ede7b1ad564dabd26ce00fbe"
+    },
+    {
+      "id": "local-skills/motivation-focus-assessment",
+      "source_id": "local-skills",
+      "skill_name": "motivation-focus-assessment",
+      "content_blob_sha": "32c93f229706534ca9c5d11a487f8a598de2c1a6",
+      "complete_package_tree_sha": "718ba89556395b75a497051ca37d9d07e10451a7",
+      "verification_status": "needs-re-review",
+      "validation_status": "not-run",
+      "static_score": null,
+      "capability_paths": [
+        "time-productivity/focus"
+      ],
+      "evidence_path": "registry/verification/local-skills/motivation-focus-assessment.yaml",
+      "skill_path": "skills/authored/motivation-focus-assessment/SKILL.md",
+      "provenance_path": "registry/skills/local-skills/motivation-focus-assessment.yaml",
+      "source_license": "MIT first-party original material",
+      "source_role": "first-party",
+      "source_class": "first-party-authored",
+      "default_authority": "generate-only; no persistence or external actions",
+      "link_basis": "Capability paths assigned from the current SKILL.md scope; exact current verification companion cross-checked. Navigation only.",
+      "restriction": "Reference/discovery only; current review status and exact companion govern. No implied security, behavioral, production, installation or unchanged-use approval.",
+      "unchanged_use_approved": false,
+      "route_evidence_freshness": "CURRENT_SOURCE_IDENTITY_RECONCILED_NOT_REQUALIFIED",
+      "source_snapshot_revision": "eaf208da21fb671c6e5133fc4c0909ba32ddc2a8",
+      "verification_companion_blob_sha": "f2efe79a5bff75268ce8f27072b879072faae6dc"
+    },
+    {
+      "id": "local-skills/user-collaboration-profile-composer",
+      "source_id": "local-skills",
+      "skill_name": "user-collaboration-profile-composer",
+      "content_blob_sha": "1b5f9900de63b00772506653420b4575d0e94697",
+      "complete_package_tree_sha": "ddc4f8eeff36373e39ce907c6a3232fb05067e0e",
+      "verification_status": "needs-re-review",
+      "validation_status": "not-run",
+      "static_score": null,
+      "capability_paths": [
+        "time-productivity/collaboration",
+        "communication/interpersonal"
+      ],
+      "evidence_path": "registry/verification/local-skills/user-collaboration-profile-composer.yaml",
+      "skill_path": "skills/authored/user-collaboration-profile-composer/SKILL.md",
+      "provenance_path": "registry/skills/local-skills/user-collaboration-profile-composer.yaml",
+      "source_license": "MIT first-party original material",
+      "source_role": "first-party",
+      "source_class": "first-party-authored",
+      "default_authority": "read-only; no persistence or external actions",
+      "link_basis": "Capability paths assigned from the current SKILL.md scope; exact current verification companion cross-checked. Navigation only.",
+      "restriction": "Reference/discovery only; current review status and exact companion govern. No implied security, behavioral, production, installation or unchanged-use approval.",
+      "unchanged_use_approved": false,
+      "route_evidence_freshness": "CURRENT_SOURCE_IDENTITY_RECONCILED_NOT_REQUALIFIED",
+      "source_snapshot_revision": "eaf208da21fb671c6e5133fc4c0909ba32ddc2a8",
+      "verification_companion_blob_sha": "26655ed0441a66503936c93efa385486df7eada4"
     }
   ],
-  "identity_level_capability_links_mapped": 147,
+  "identity_level_capability_links_mapped": 153,
   "third_party_identity_links_remaining": 899,
   "population_accounting": {
     "owner_target": "Continuous expansion: discover, index and individually review every distinct eligible skill in each declared snapshot, while adding new sources, skills and revisions",
@@ -37428,14 +37601,14 @@
     "openai_plugins_capability_index_20261102": "registry/discovery/openai-plugins-capability-index-20261102.json",
     "j4flmao_agent_skills_capability_index_20261102": "registry/discovery/j4flmao-agent-skills-capability-index-20261102.json"
   },
-  "first_party_identity_links_mapped": 51,
+  "first_party_identity_links_mapped": 57,
   "third_party_identity_links_mapped": 96,
-  "unmapped_review_identity_count": 905,
+  "unmapped_review_identity_count": 899,
   "navigation_population": {
-    "mapped_first_party_distinct": 51,
+    "mapped_first_party_distinct": 57,
     "mapped_third_party_distinct": 96,
-    "mapped_total_distinct": 147,
-    "subdomains_with_evidence_linked_examples": 103,
+    "mapped_total_distinct": 153,
+    "subdomains_with_evidence_linked_examples": 106,
     "total_subdomains": 247,
     "status": "Partial identity-level navigation from the dated evidence snapshot; current source freshness and eligibility require exact companion/package inspection.",
     "no_false_absence": "An empty subdomain means no evidence-linked examples yet; use the governed review name index and discovery manifests.",
@@ -37443,8 +37616,8 @@
     "q8_study_method_examples": 50,
     "q8_study_methods_domains": 33,
     "rejected_only_subdomains": 19,
-    "subdomains_with_at_least_one_non_rejected_record": 84,
-    "subdomains_without_governed_links": 144,
+    "subdomains_with_at_least_one_non_rejected_record": 87,
+    "subdomains_without_governed_links": 141,
     "route_classification_note": "Non-rejected static records do not establish current source freshness, rights, security, unchanged reuse or essential-outcome qualification."
   },
   "name_only_fallback_summary": {
@@ -39693,5 +39866,80 @@
     "first_party_mapped_after": 51,
     "mapped_total": 147,
     "linked_subdomains": 103
+  },
+  "authored_route_assignment_20261224": {
+    "date": "2026-12-24",
+    "parent": "eaf208da21fb671c6e5133fc4c0909ba32ddc2a8",
+    "scope": "Routes assigned from the current SKILL.md scope to the six authored identities held in authored_source_identity_reconciliation_20261224. Navigation only; no new review, grade, behavioral or reuse approval.",
+    "restored": [
+      {
+        "id": "local-skills/sandler-conversation-strategist",
+        "paths": [
+          "sales/qualification",
+          "communication/interpersonal"
+        ],
+        "companion": "ab547238673c5f23e57dd9d4d627bfd2f17ff2a3",
+        "source": "4bab4ca1f5ac1a184ed4f38bb3f87d1fb5479ed6",
+        "tree": "0de2fdc88f7f703bd53c2687ea82d33e5892dd79"
+      },
+      {
+        "id": "local-skills/meddpicc-opportunity-assurance",
+        "paths": [
+          "sales/qualification",
+          "sales/pipeline",
+          "business/risk"
+        ],
+        "companion": "b4fc7318379c513b3a082fd8f3e3b9721b7a7556",
+        "source": "c1ab2990fa71d29283a5cba21ec012e443a48c28",
+        "tree": "65a809cb3ddb41de70672c7528be56c94d5a803f"
+      },
+      {
+        "id": "local-skills/communication-style-assessment",
+        "paths": [
+          "communication/interpersonal"
+        ],
+        "companion": "04a6eb150906af6f6ad4767cc2ba1b14b0699891",
+        "source": "c4f23f742f5416e546d4d52803975d5780b8b1d1",
+        "tree": "12629b8da81d601c8c95b4c9e8ae72b29be071e4"
+      },
+      {
+        "id": "local-skills/personality-assessment",
+        "paths": [
+          "communication/interpersonal"
+        ],
+        "companion": "35bb2082bb8cb2a9ede7b1ad564dabd26ce00fbe",
+        "source": "61989af76e70c24a2335c99357a75cf5c23135a5",
+        "tree": "0b9e2685daa650be72971fbc03dcf7dc94ae663f"
+      },
+      {
+        "id": "local-skills/motivation-focus-assessment",
+        "paths": [
+          "time-productivity/focus"
+        ],
+        "companion": "f2efe79a5bff75268ce8f27072b879072faae6dc",
+        "source": "32c93f229706534ca9c5d11a487f8a598de2c1a6",
+        "tree": "718ba89556395b75a497051ca37d9d07e10451a7"
+      },
+      {
+        "id": "local-skills/user-collaboration-profile-composer",
+        "paths": [
+          "time-productivity/collaboration",
+          "communication/interpersonal"
+        ],
+        "companion": "26655ed0441a66503936c93efa385486df7eada4",
+        "source": "1b5f9900de63b00772506653420b4575d0e94697",
+        "tree": "ddc4f8eeff36373e39ce907c6a3232fb05067e0e"
+      }
+    ],
+    "loose_fit": [
+      {
+        "id": "local-skills/personality-assessment",
+        "note": "No closer subdomain exists for voluntary personality self-assessment."
+      }
+    ],
+    "first_party_mapped_before": 51,
+    "first_party_mapped_after": 57,
+    "mapped_total": 153,
+    "linked_subdomains": 106
   }
 }
