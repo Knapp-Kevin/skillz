@@ -3,18 +3,18 @@
   "profiles": [
     {
       "schema_version": "skillz/model-compatibility-profile/1",
-      "profile_revision": "2026-11-20.2",
+      "profile_revision": "2026-12-24.1",
       "skill_identity": "local-skills/ci-guard",
-      "skill_version": "1.3.0",
+      "skill_version": "1.7.1",
       "source": {
         "repository": "https://github.com/Knapp-Kevin/skillz",
-        "snapshot_commit": "596d7cad757f8b57b99ffdd8e28281d650da8f63",
+        "snapshot_commit": "91070883780b6265f495b0442b58fe939b755b87",
         "skill_path": "skills/authored/ci-guard/SKILL.md",
-        "skill_blob_sha1": "f314ca9afe746af8f154447987ee59d29e7198fb",
-        "package_tree_sha1": "77450795ccb8a1cda65414406232f9a579596947",
+        "skill_blob_sha1": "b0f7dab003112458928931f34a9d67eabe457dfc",
+        "package_tree_sha1": "250c1661a169a516e176da9a5a03a47b4ae26c4a",
         "verification_companion": "registry/verification/local-skills/ci-guard.yaml",
-        "reviewed_at": "2026-11-20",
-        "checked_at": "2026-11-20"
+        "reviewed_at": "2026-11-22",
+        "checked_at": "2026-12-24"
       },
       "capability_paths": [
         "cloud-devops/ci-cd"
@@ -29,16 +29,16 @@
       },
       "observed_effectiveness": "UNKNOWN",
       "host_assumptions": {
-        "tool_requirements": "Read-only CI evidence for analysis. Optional Python 3 + Git for bundled impact classifier; authorizes neither workflow installs nor deployment",
-        "context_sensitivity": "Large CI graphs or truncated logs require explicit inspected-range disclosure; bundle local classification component when needed",
-        "fallback": "Unknown dependency impact selects FULL, or blocks reduced gating if classification input is missing; no assumed cross-model success"
+        "tool_requirements": "Read-only CI evidence for analysis. Bundled Python scripts are optional aids; the skill states that no Python, shell, connector or provider is a universal prerequisite. Opening it authorizes no CI write, merge, scheduled job or deployment",
+        "context_sensitivity": "Applicable sections of the bundled procedure contract must be read before evaluating or changing CI; load only the components that apply and disclose any graph or log range not inspected",
+        "fallback": "Unknown impact selects conservative checks, and a missing, failed or stale receipt fails closed. With missing evidence, tools or permission, finish the safe part and mark the rest NOT_ASSESSED; no assumed cross-model success"
       },
       "assertions": [
         {
           "id": "ci-direct-route",
           "facet": "verification-completion",
           "evidence_level": "STATIC_ASSESSMENT",
-          "guidance": "A capable host may use an equivalent scoped verification path instead of following every illustrative step",
+          "guidance": "When mechanism and evidence are clear, a host may combine or replace procedural steps with an equivalent stronger method, and must still verify the real failure boundary",
           "source_pointer": "skills/authored/ci-guard/SKILL.md#capability-adaptive-execution",
           "limit": "Static reading only: no cross-model success or execution observed"
         },
@@ -46,35 +46,35 @@
           "id": "ci-gate-fallback",
           "facet": "tool-fallback",
           "evidence_level": "STATIC_ASSESSMENT",
-          "guidance": "When CI history or tools are missing, qualify the judgment and avoid claiming a passing gate proves release readiness",
-          "source_pointer": "skills/authored/ci-guard/SKILL.md#report-contract",
+          "guidance": "When a required source, tool or permission is missing, finish the supported part, label inaccessible conclusions NOT_ASSESSED and name the remaining dependency",
+          "source_pointer": "skills/authored/ci-guard/SKILL.md#capability-adaptive-execution",
           "limit": "No observed behavior on any named host; tool access cannot be inferred"
         },
         {
           "id": "ci-budget-classification",
           "facet": "verification-completion",
           "evidence_level": "STATIC_ASSESSMENT",
-          "guidance": "Generated CI must classify exact changes before selecting expensive checks, preserve independent protected controls, and prove a truthful selected-job gate",
-          "source_pointer": "skills/authored/ci-guard/SKILL.md#classification-first-budget-contract",
-          "limit": "Original classifier tests executed; no observed consuming-agent performance or measured CI spend reduction"
+          "guidance": "Selective CI must classify, plan, execute, record receipts and qualify against the exact head, preserve unique protected checks, and prove that unselected work was skipped",
+          "source_pointer": "skills/authored/ci-guard/SKILL.md#mandatory-ci-procedure",
+          "limit": "Static reading only. Package regressions recorded in the verification companion belong to an earlier tree and are not carried forward; no observed consuming-agent performance or measured CI spend reduction"
         }
       ],
       "authority": "PASSIVE_METADATA_ONLY_NOT_EXECUTION_PERMISSION"
     },
     {
       "schema_version": "skillz/model-compatibility-profile/1",
-      "profile_revision": "2026-11-20.1",
+      "profile_revision": "2026-12-24.1",
       "skill_identity": "local-skills/claim-evidence-adjudicator",
-      "skill_version": "1.1.0",
+      "skill_version": "1.2.2",
       "source": {
         "repository": "https://github.com/Knapp-Kevin/skillz",
-        "snapshot_commit": "47d0345a1b6fae61b5d1f65448154aba15f36a7d",
+        "snapshot_commit": "91070883780b6265f495b0442b58fe939b755b87",
         "skill_path": "skills/authored/claim-evidence-adjudicator/SKILL.md",
-        "skill_blob_sha1": "524507190260732cb28ac40ad0865672de5c2980",
-        "package_tree_sha1": "4f1576d8c8170e1b14f97e761a2dcfd4a8bcd0c4",
+        "skill_blob_sha1": "758b3c20cf448a235408f00e50e6856b632577e5",
+        "package_tree_sha1": "ad2a2224df7f1a213a579a50b42b75250d9500f7",
         "verification_companion": "registry/verification/local-skills/claim-evidence-adjudicator.yaml",
-        "reviewed_at": "2026-11-19",
-        "checked_at": "2026-11-20"
+        "reviewed_at": "2026-12-03",
+        "checked_at": "2026-12-24"
       },
       "capability_paths": [
         "research/fact-checking"
@@ -89,7 +89,7 @@
       },
       "observed_effectiveness": "UNKNOWN",
       "host_assumptions": {
-        "tool_requirements": "Read-only access to cited primary sources when available and within authorized scope",
+        "tool_requirements": "Read-only access to cited primary sources when available and within authorized scope. The bundled source-lineage checker is optional and needs Python 3.10+; an equivalent manual analysis is allowed",
         "context_sensitivity": "If evidence cannot fit in the available context, disclose omitted source sections instead of treating a summary as a full primary reading",
         "fallback": "Preserve unverified facts as UNRESOLVED and provide the smallest accessible next falsification check"
       },
@@ -98,7 +98,7 @@
           "id": "claim-verification",
           "facet": "verification-completion",
           "evidence_level": "STATIC_ASSESSMENT",
-          "guidance": "Cite the exact source and try to falsify load-bearing propositions before a supported verdict",
+          "guidance": "Try to falsify every load-bearing proposition, and mark a claim supported only with a consulted, date-compatible locator",
           "source_pointer": "skills/authored/claim-evidence-adjudicator/SKILL.md#adjudication-protocol",
           "limit": "Static prescription, not proof of any model executing the method"
         },
@@ -106,8 +106,8 @@
           "id": "claim-evidence-gap",
           "facet": "context-portability",
           "evidence_level": "STATIC_ASSESSMENT",
-          "guidance": "Missing primary documents or partial retrieval must produce an unresolved decision rather than manufactured proof",
-          "source_pointer": "skills/authored/claim-evidence-adjudicator/SKILL.md#constraints-and-incomplete-work",
+          "guidance": "A blocked or missing source leaves the proposition UNRESOLVED and is never negative evidence; do not invent a quotation, citation or retrieval",
+          "source_pointer": "skills/authored/claim-evidence-adjudicator/SKILL.md#adjudication-protocol",
           "limit": "Missing access does not establish falsehood or model incompatibility"
         }
       ],
@@ -115,18 +115,18 @@
     },
     {
       "schema_version": "skillz/model-compatibility-profile/1",
-      "profile_revision": "2026-11-20.1",
+      "profile_revision": "2026-12-24.1",
       "skill_identity": "local-skills/technology-change-intelligence",
       "skill_version": "1.2.5",
       "source": {
         "repository": "https://github.com/Knapp-Kevin/skillz",
-        "snapshot_commit": "47d0345a1b6fae61b5d1f65448154aba15f36a7d",
+        "snapshot_commit": "91070883780b6265f495b0442b58fe939b755b87",
         "skill_path": "skills/authored/technology-change-intelligence/SKILL.md",
-        "skill_blob_sha1": "7a2a66d3de1147cb83fa42176d501b81b6338770",
-        "package_tree_sha1": "7aa1d44926dc7eeda91ac71f7ddebd3cf34772b7",
+        "skill_blob_sha1": "cea048fbe0e74de7f5e508e988e6c5f077bb3a5e",
+        "package_tree_sha1": "c8be22460b55e307c9d7bb0944b01adae1740018",
         "verification_companion": "registry/verification/local-skills/technology-change-intelligence.yaml",
         "reviewed_at": "2026-11-20",
-        "checked_at": "2026-11-20"
+        "checked_at": "2026-12-24"
       },
       "capability_paths": [
         "research/source-discovery",
