@@ -23,7 +23,7 @@ Current first-party authority and pulse repairs are tracked in [#415](https://gi
 
 The current published reference surface includes:
 
-- **48 first-party user-facing skills** under `skills/`, with 48/48 provenance companions;
+- **<!-- authored-count -->55<!-- /authored-count --> authored first-party skills** under `skills/authored/`, each with a provenance companion (count source: [authored index](registry/authored-skills-index.json), enforced by `scripts/qa/check-authored-count.py`);
 - **12 intact pinned third-party corpora** under `skills/sources/<source-id>/`, contributing to the broad 500+ reference surface;
 - **995 persisted third-party exact-version semantic review companions**, with individual dispositions and limits (1,043 total including first-party).
 
