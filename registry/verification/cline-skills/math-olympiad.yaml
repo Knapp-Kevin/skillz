@@ -2,19 +2,30 @@ schema_version: 1
 skill_name: math-olympiad
 source_id: cline-skills
 source_snapshot_revision: 26378461e978f2b4e2e6d67b57121b86b2a79ba5
-local_path: skills/sources/cline-skills/skills/math-olympiad/SKILL.md
-fingerprint_algorithm: git-blob-sha1
-content_blob_sha: 94a064d7902d9d5282e7e75228ed2b3934cac30f
+source_path: skills/math-olympiad/SKILL.md
+fingerprint_algorithm: git-tree-sha1
+content_blob_sha: 0fab8dec73dbdc12804dbf6d77d6ab407b8742e2
+skill_md_blob_sha: 94a064d7902d9d5282e7e75228ed2b3934cac30f
+package_tree_sha: 0fab8dec73dbdc12804dbf6d77d6ab407b8742e2
 characterized_at: 2026-08-29
-last_verified_at: 2026-08-29
+last_verified_at: 2026-12-24
 verification_status: verified
-verification_basis: structured-static-review
+verification_basis: complete-package-structured-static-review
 validation_status: not-run
-rubric_score: 19/20
+package_security_status: findings-reviewed
+rubric_score: not-scored
+reader_isolation: partial
+independent_readers: 2
+package_file_count: 11
+package_files_inspected: ["SKILL.md", "evals/trigger_eval.json", "references/adversarial_prompts.md", "references/attempt_agent.md", "references/known_constructions.md", "references/model_tier_defaults.md", "references/presentation_prompts.md", "references/solver_heuristics.md", "references/verifier_patterns.md", "scripts/check_latex.sh", "scripts/compile_pdf.sh"]
+disposition: PASS_EXACT_CONTENT
+prior_registered_verification: "verified 19/20 on 2026-08-29 at 26378461e978f2b4e2e6d67b57121b86b2a79ba5; history only, it named SKILL.md and not the rest of the package"
+review_evidence: registry/reviews/outside-78-complete-package-review-20261224.json#record=cline-skills/math-olympiad
+security_evidence: registry/security/outside-78-skillspector-20261224.json#record=cline-skills/math-olympiad
 tags:
   use_case: [research, evaluation, testing]
   lifecycle: [discovery, verification]
   characteristic: [evidence-first, holdout-aware, iterative, hypothesis-driven, test-gated, cost-bounded, risk-aware, decomposition]
   authority: [read-only, generate-only]
   portability: [medium]
-notes: "Rubric scores are trigger 2, procedure 2, authority 2, failure 2, evidence 2, dependencies 2, portability 1, usefulness 2, adversarial resilience 2, effectiveness 2. This is an unusually strong reusable reasoning method: independent solution attempts, fresh-context adversarial verification, counterexample search, reasoning-trace isolation to reduce verifier bias, asymmetric voting thresholds, bounded deep-mode escalation, revision loops, and explicit abstention when confidence is insufficient. Full fidelity benefits from subagent or independent-context support, which reduces portability but does not undermine the core method. Exact pinned fingerprint and bundled verification assets confirmed. Behavioral validation remains pending."
+notes: "All 11 files read. Prompt-only maths workflow with two short local LaTeX scripts, both read in full. No network, installs, credentials or outside effects. It forbids web lookup and requires honest abstention. Limits: Uses many agents with no cost warning; needs subagents. Tier numbers and voting rules conflict between files. LaTeX template is a full document but compile_pdf.sh wants a body. Rewritten and deep-mode proofs lack a stated recheck. Static reading only; nothing was run."

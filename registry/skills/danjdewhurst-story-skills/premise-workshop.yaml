@@ -7,17 +7,17 @@ source_path: skills/premise-workshop/SKILL.md
 source_class: community-vetted
 license: MIT
 relationship: external-reference
-source_snapshot_revision: b113a8298ae5deb37929a5b1d0cc1536d98a508c
-package_tree_sha: a8f26ca8409ba8bb62555c55c1a27db47189058f
-upstream_revision: da9f811273436901411a6380ec6c7efb3f3722f0
-upstream_last_updated_at: 2026-09-27T15:49:06Z
+source_snapshot_revision: 04708e77ff2905c1d32906c810939dbd55a8e4dd
+package_tree_sha: f13edd3d48e4f3c13d202bab24dffbd74682ad06
+upstream_revision: 2dff97306f577d2bd494c94503bbd500e94dca40
+upstream_last_updated_at: 2026-12-15T17:58:09Z
 curated_at: 2026-09-29
-last_checked_at: 2026-09-29
+last_checked_at: 2026-12-24
 availability: external
 permission_tier: mutating
 portability: medium
-review_status: curated-external
+review_status: rejected-unchanged
 dependency_status: upstream-project-schema-and-optional-cli
 dependencies: Story Skills project when persisting decisions; package-local premise/form/title references.
-import_eligibility: verified-unchanged-reference
-rationale: Strong premise ideation and testing with bounded alternatives and clear handoff into project state. Static review 18/20; validation not run. Issue #387.
+import_eligibility: rejected-unchanged-reference
+rationale: "Main steps 2, 3 and 5 apply title-logline.md and controlling-idea.md and follow story-init. All live in other skills and no fallback is given, so even a logline-only request lacks its recipe. Complete-package review 2026-12-24; see the verification record."

@@ -6,18 +6,18 @@ source_repository: https://github.com/mattpocock/skills
 source_path: skills/engineering/triage/SKILL.md
 source_class: community-vetted
 license: MIT
-relationship: vendored-reference
-source_snapshot_revision: 6654f6b60cd9d5be8b54c6fafe44346dabeb3b76
-upstream_revision: 321658273cb1d20b76026717d027d505790106d4
-upstream_last_updated_at: 2026-08-19T10:03:37Z
+relationship: external-reference
+source_snapshot_revision: 688f28b1fffc493a91d0d92f4a41ec1a8a853194
+upstream_revision: d80fa0f4ebe0c5714af0adf8670336065233ecc6
+upstream_last_updated_at: 2026-09-17T08:29:58Z
 curated_at: 2026-08-29
-last_checked_at: 2026-08-29
-availability: vendored
-local_path: skills/sources/mattpocock-skills/skills/engineering/triage/SKILL.md
+last_checked_at: 2026-12-24
+availability: external
 permission_tier: staging-write
 portability: medium
-review_status: curated-vendored
+review_status: rejected-unchanged
 dependency_status: source-intact
 dependencies: relies on configured tracker and label mappings plus bundled AGENT-BRIEF.md and OUT-OF-SCOPE.md; optionally composes grilling/domain-modeling and repository verification tools; bundled references are present
-import_eligibility: already-vendored
-rationale: Mature issue/PR triage state machine with explicit AI disclosure, conflict detection, codebase redundancy/prior-rejection checks, verification-before-grilling, maintainer decision gates, and durable agent briefs.
+import_eligibility: rejected-unchanged-reference
+rationale: "It has the agent check out outside contributors' pull requests and run commands, and follow reporters' steps, with no warning, isolation or question. It also depends on a setup skill and two interview skills that are not in the folder. Complete-package review 2026-12-24; see the verification record."
+package_tree_sha: 4cb951d62ecccaed601cdc5f9a1b7b3d8a799635

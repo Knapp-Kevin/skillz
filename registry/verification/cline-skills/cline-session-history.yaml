@@ -2,19 +2,30 @@ schema_version: 1
 skill_name: cline-session-history
 source_id: cline-skills
 source_snapshot_revision: 26378461e978f2b4e2e6d67b57121b86b2a79ba5
-local_path: skills/sources/cline-skills/skills/cline-session-search/SKILL.md
-fingerprint_algorithm: git-blob-sha1
-content_blob_sha: 6665260a9a4660a7f705f9a9cc904e1a3c3dfeb6
+source_path: skills/cline-session-search/SKILL.md
+fingerprint_algorithm: git-tree-sha1
+content_blob_sha: ad7cc0f234275e456aafbe7ed9692fbce7bf0988
+skill_md_blob_sha: 6665260a9a4660a7f705f9a9cc904e1a3c3dfeb6
+package_tree_sha: ad7cc0f234275e456aafbe7ed9692fbce7bf0988
 characterized_at: 2026-08-29
-last_verified_at: 2026-08-29
-verification_status: verified
-verification_basis: structured-static-review
+last_verified_at: 2026-12-24
+verification_status: unverified
+verification_basis: complete-package-structured-static-review
 validation_status: not-run
-rubric_score: 15/20
+package_security_status: failed
+rubric_score: not-scored
+reader_isolation: partial
+independent_readers: 2
+package_file_count: 2
+package_files_inspected: ["SKILL.md", "scripts/search_sessions.py"]
+disposition: DEFERRED_NO_REVIEW_IN_FORCE
+prior_registered_verification: "verified 15/20 on 2026-08-29 at 26378461e978f2b4e2e6d67b57121b86b2a79ba5; history only, it named SKILL.md and not the rest of the package"
+review_evidence: registry/reviews/outside-78-complete-package-review-20261224.json#record=cline-skills/cline-session-history
+security_evidence: registry/security/outside-78-skillspector-20261224.json#record=cline-skills/cline-session-history
 tags:
   use_case: [context-management, research]
   lifecycle: [discovery, operations]
   characteristic: [retrieval-first, tool-assisted, evidence-first]
   authority: [read-only, mutating]
   portability: [low]
-notes: "Rubric: trigger precision 2, procedural clarity 2, authority and safety 1, failure handling 1, evidence discipline 1, dependency coherence 2, portability honesty 2, usefulness/differentiation 2, adversarial resilience 1, effectiveness design 1. The bundled Python script reads local JSON history and opens SQLite read-only; export only occurs when explicitly requested and copies matching session data to a chosen directory. Full transcripts may expose sensitive user prompts, model thinking, tool inputs/results, and files, so queries and exports should remain minimum-scope. The physical directory is cline-session-search but catalog identity is the frontmatter name cline-session-history. Behavioral validation remains pending."
+notes: "The readers disagreed. The first passed it. The second found that the export step of scripts/search_sessions.py does not check names and paths taken from session records before it writes or copies. Static reading only; nothing was run."

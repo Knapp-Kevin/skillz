@@ -1,19 +1,32 @@
 schema_version: 1
 skill_name: research
 source_id: danjdewhurst-story-skills
-source_snapshot_revision: b113a8298ae5deb37929a5b1d0cc1536d98a508c
-fingerprint_algorithm: git-blob-sha1
-content_blob_sha: fe95d1c6f228e19efb6298bf2dd9236206ee323e
+source_snapshot_revision: 04708e77ff2905c1d32906c810939dbd55a8e4dd
+registered_source_pin_unchanged: b113a8298ae5deb37929a5b1d0cc1536d98a508c
+source_path: skills/research/SKILL.md
+fingerprint_algorithm: git-tree-sha1
+content_blob_sha: 6b018ab178c59d896f131b43560d5780eb3fd8d5
+skill_md_blob_sha: aa9e305205a15d952a796b455008e325c906debb
+package_tree_sha: 6b018ab178c59d896f131b43560d5780eb3fd8d5
 characterized_at: 2026-09-29
-last_verified_at: 2026-09-29
-verification_status: verified
-verification_basis: individual-structured-static-review
+last_verified_at: 2026-12-24
+verification_status: unverified
+verification_basis: complete-package-structured-static-review
 validation_status: not-run
-rubric_score: 17/20
+package_security_status: incomplete
+rubric_score: not-scored
+reader_isolation: partial
+independent_readers: 2
+package_file_count: 3
+package_files_inspected: ["SKILL.md", "references/interviews-and-site-visits.md", "references/research-practice.md"]
+disposition: DEFERRED_NO_REVIEW_IN_FORCE
+prior_registered_verification: "verified 17/20 on 2026-09-29 at b113a8298ae5deb37929a5b1d0cc1536d98a508c; history only, it named SKILL.md and not the rest of the package"
+review_evidence: registry/reviews/outside-78-complete-package-review-20261224.json#record=danjdewhurst-story-skills/research
+security_evidence: registry/security/outside-78-skillspector-20261224.json#record=danjdewhurst-story-skills/research
 tags:
   use_case: [writing, research]
   lifecycle: [discovery]
   characteristic: [evidence-first, human-review, source-driven, synthesis]
   authority: [mutating]
   portability: [medium]
-notes: "Rubric: trigger precision 2, procedural clarity 2, authority and safety 1, failure handling 2, evidence discipline 2, dependency coherence 1, portability honesty 1, usefulness/differentiation 2, adversarial resilience 2, effectiveness design 2. Host-provided source access may be required; behavioral validation not run. Issue #387."
+notes: "Both readers found the text itself sound. After edits it runs the Story program without asking, from an installed copy or from the neighbouring story-maintenance skill. That program has not been reviewed, so the command cannot be cleared. Static reading only; nothing was run."

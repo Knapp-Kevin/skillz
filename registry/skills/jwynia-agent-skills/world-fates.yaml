@@ -12,13 +12,13 @@ package_tree_sha: 92f70b45478cee643dab060c37d2733adb8bd7a9
 upstream_revision: 99a879745e03899987cde34b17e66f12a1e32ef5
 upstream_last_updated_at: 2026-02-15T03:24:59Z
 curated_at: 2026-09-29
-last_checked_at: 2026-09-29
+last_checked_at: 2026-12-24
 availability: external
 permission_tier: mutating
 portability: low
-review_status: curated-external
+review_status: rejected-unchanged
 dependency_status: host-runtime-and-filesystem-required
 relationships: Meta-campaign world-state prior art for long-horizon trajectories, exposure, pressure, proposed shifts, and tracked world-bible consequences. Complements systemic-worldbuilding and campaign continuity work.
 dependencies: Exact package includes three data files, five Deno scripts, and templates/fate-tracking.md. Scripts calculate or propose; world-bible mutation remains human-approved. Numeric fate/exposure/fortune/death mechanics are invented game mechanics, not objective probabilities.
-import_eligibility: verified-unchanged-reference
-rationale: Complete long-horizon meta-campaign toolchain with a strong propose-before-canon authority boundary. Verified 15/20 only while random mechanics never override player consent or masquerade as probabilistic truth; behavioral validation not run.
+import_eligibility: rejected-unchanged-reference
+rationale: "Two scripts download and run deno.land code without saying so. The documented fate-pressure command ignores the entity and world bible, then prints 0% 'Stable' from defaults as if calculated. Most other documented commands stop with errors. Complete-package review 2026-12-24; see the verification record."

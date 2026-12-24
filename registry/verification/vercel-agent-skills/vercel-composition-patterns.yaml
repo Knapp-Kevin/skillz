@@ -1,20 +1,32 @@
 schema_version: 1
 skill_name: vercel-composition-patterns
 source_id: vercel-agent-skills
-source_snapshot_revision: f8a72b9603728bb92a217a879b7e62e43ad76c81
-local_path: skills/sources/vercel-agent-skills/skills/composition-patterns/SKILL.md
-fingerprint_algorithm: git-blob-sha1
-content_blob_sha: d07025bf943345bc1cf15eb923594f889ff881f0
+source_snapshot_revision: 18e8440f8e9eebe072fe1617bf19af957e942a97
+registered_source_pin_unchanged: f8a72b9603728bb92a217a879b7e62e43ad76c81
+source_path: skills/composition-patterns/SKILL.md
+fingerprint_algorithm: git-tree-sha1
+content_blob_sha: e55d99229b270a9a9ae203937ae20fc0868db07f
+skill_md_blob_sha: c254967f2c09fab17a8c2f123a4f1d55d95a4eae
+package_tree_sha: e55d99229b270a9a9ae203937ae20fc0868db07f
 characterized_at: 2026-08-29
-last_verified_at: 2026-08-29
+last_verified_at: 2026-12-24
 verification_status: verified
-verification_basis: structured-static-review
+verification_basis: complete-package-structured-static-review
 validation_status: not-run
-rubric_score: 16/20
+package_security_status: findings-reviewed
+rubric_score: not-scored
+reader_isolation: partial
+independent_readers: 2
+package_file_count: 14
+package_files_inspected: ["README.md", "REFERENCE.md", "SKILL.md", "metadata.json", "rules/_sections.md", "rules/_template.md", "rules/architecture-avoid-boolean-props.md", "rules/architecture-compound-components.md", "rules/patterns-children-over-render-props.md", "rules/patterns-explicit-variants.md", "rules/react19-no-forwardref.md", "rules/state-context-interface.md", "rules/state-decouple-implementation.md", "rules/state-lift-state.md"]
+disposition: PASS_EXACT_CONTENT
+prior_registered_verification: "verified 16/20 on 2026-08-29 at f8a72b9603728bb92a217a879b7e62e43ad76c81; history only, it named SKILL.md and not the rest of the package"
+review_evidence: registry/reviews/outside-78-complete-package-review-20261224.json#record=vercel-agent-skills/vercel-composition-patterns
+security_evidence: registry/security/outside-78-skillspector-20261224.json#record=vercel-agent-skills/vercel-composition-patterns
 tags:
   use_case: [architecture, refactoring, implementation]
   lifecycle: [design, implementation, verification]
   characteristic: [maintainability, modularity, compatibility-aware, reference-heavy]
   authority: [read-only, mutating]
   portability: [medium]
-notes: Rubric scores are trigger 2, procedure 2, authority 1, failure 1, evidence 1, dependencies 2, portability 2, usefulness 2, adversarial resilience 1, effectiveness 2. Clear React component-architecture trigger and bundled detailed rules; React 19-only advice is explicitly gated. Several patterns are opinionated defaults rather than measured requirements, and the skill has limited failure/evidence control. Exact pinned fingerprint and bundled rule tree confirmed. Behavioral validation remains pending.
+notes: "All 14 files read to the end. Text-only React advice with no commands, scripts, installs or outside instructions. Every named rule file is present. Front matter declares MIT; nothing contradicts it, but the licence text is missing. Limits: Samples are fragments with undefined helpers. The README omits the React 19 rule and rates two areas higher than SKILL.md. No licence text in the folder; settle it before copying the files elsewhere. Static reading only; nothing was run."

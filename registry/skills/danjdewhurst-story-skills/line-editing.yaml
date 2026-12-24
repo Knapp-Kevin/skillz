@@ -7,17 +7,17 @@ source_path: skills/line-editing/SKILL.md
 source_class: community-vetted
 license: MIT
 relationship: external-reference
-source_snapshot_revision: b113a8298ae5deb37929a5b1d0cc1536d98a508c
-package_tree_sha: e0c1cb107bfe838b72c0e858d20682abd5e50364
-upstream_revision: 9ed97c2da3fa9598c5433a04f1e236f1783014b6
-upstream_last_updated_at: 2026-09-29T07:40:52Z
+source_snapshot_revision: 04708e77ff2905c1d32906c810939dbd55a8e4dd
+package_tree_sha: a3e4c252460415598db275af5c4abd16cd2e19c1
+upstream_revision: e227609ecef9fe4235519d5052278fab5541e7e6
+upstream_last_updated_at: 2026-12-15T17:58:09Z
 curated_at: 2026-09-29
-last_checked_at: 2026-09-29
+last_checked_at: 2026-12-24
 availability: external
 permission_tier: mutating
 portability: medium
-review_status: curated-external
+review_status: rejected-unchanged
 dependency_status: upstream-project-schema-and-optional-cli
 dependencies: Writable Story Skills project; optional author-owned sample prose can establish a style baseline.
-import_eligibility: verified-unchanged-reference
-rationale: Line-level editing and read-aloud checks that treat style metrics as prompts rather than universal rules. Static review 18/20; validation not run. Issue #387.
+import_eligibility: rejected-unchanged-reference
+rationale: "Editing a loose passage works alone, but project edits need paragraph labels taken only from a Story CLI build, and the proof step needs its HTML and print builds. The CLI is absent and the fallback does not cover either. Complete-package review 2026-12-24; see the verification record."

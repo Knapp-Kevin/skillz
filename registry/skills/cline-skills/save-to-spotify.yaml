@@ -11,12 +11,12 @@ source_snapshot_revision: 26378461e978f2b4e2e6d67b57121b86b2a79ba5
 upstream_revision: de7baec9ecda0a729f35ddcc341a847820096f32
 upstream_last_updated_at: 2026-06-18T23:37:28Z
 curated_at: 2026-08-29
-last_checked_at: 2026-08-29
+last_checked_at: 2026-12-24
 availability: vendored
 local_path: skills/sources/cline-skills/skills/save-to-spotify/SKILL.md
 permission_tier: external-side-effect
 portability: low
-review_status: curated-vendored
+review_status: rejected-unchanged
 dependency_status: source-intact
 dependencies:
   - save-to-spotify CLI and Spotify authentication
@@ -25,5 +25,6 @@ dependencies:
   - image-generation or user/CDN artwork path
   - host file read/write capability
   - bundled production references
-import_eligibility: already-vendored
-rationale: Full audio-production and Spotify-save workflow with mandatory user interview, explicit plan confirmation, rights constraints, approval before CLI installation, and post-upload readiness verification; broad media/tool dependencies limit portability.
+import_eligibility: rejected-unchanged-reference
+rationale: "Tells the agent to delete and re-create a show or episode to change its title, with no confirmation, although deleting a show removes all its episodes. It also downloads fonts into the home folder unasked and lets remote guidance override the package. Complete-package review 2026-12-24; see the verification record."
+package_tree_sha: e333c5aba1e2c6c5aa72cbe2332433af1a605258

@@ -2,19 +2,30 @@ schema_version: 1
 skill_name: review-team
 source_id: cline-skills
 source_snapshot_revision: 26378461e978f2b4e2e6d67b57121b86b2a79ba5
-local_path: skills/sources/cline-skills/skills/review-team/SKILL.md
-fingerprint_algorithm: git-blob-sha1
-content_blob_sha: e43b7ac71bb2f04ca4fce0b58cb73b28f5e741ff
+source_path: skills/review-team/SKILL.md
+fingerprint_algorithm: git-tree-sha1
+content_blob_sha: d526a5e16fe51dc552368ecc4eba52d527e8820b
+skill_md_blob_sha: e43b7ac71bb2f04ca4fce0b58cb73b28f5e741ff
+package_tree_sha: d526a5e16fe51dc552368ecc4eba52d527e8820b
 characterized_at: 2026-08-28
-last_verified_at: 2026-08-28
+last_verified_at: 2026-12-24
 verification_status: verified
-verification_basis: structured-static-review
+verification_basis: complete-package-structured-static-review
 validation_status: not-run
-rubric_score: 18/20
+package_security_status: findings-reviewed
+rubric_score: not-scored
+reader_isolation: partial
+independent_readers: 2
+package_file_count: 12
+package_files_inspected: ["SKILL.md", "reviewers/api-compatibility-reviewer.md", "reviewers/architecture-reviewer.md", "reviewers/code-quality-conventions-reviewer.md", "reviewers/correctness-reviewer.md", "reviewers/documentation-dx-reviewer.md", "reviewers/performance-reliability-reviewer.md", "reviewers/product-ux-accessibility-reviewer.md", "reviewers/security-abuse-reviewer.md", "reviewers/simplicity-scope-reviewer.md", "reviewers/telemetry-observability-reviewer.md", "reviewers/testing-strategy-reviewer.md"]
+disposition: PASS_EXACT_CONTENT
+prior_registered_verification: "verified 18/20 on 2026-08-28 at 26378461e978f2b4e2e6d67b57121b86b2a79ba5; history only, it named SKILL.md and not the rest of the package"
+review_evidence: registry/reviews/outside-78-complete-package-review-20261224.json#record=cline-skills/review-team
+security_evidence: registry/security/outside-78-skillspector-20261224.json#record=cline-skills/review-team
 tags:
   use_case: [code-review, orchestration]
   lifecycle: [verification]
   characteristic: [orchestration, evidence-first, human-review, iterative, risk-aware]
   authority: [mutating]
   portability: [medium]
-notes: Explicit single versus iterate modes, independent reviewer boundaries, evidence-based deduplication, bounded iteration, and intact reviewer files. Requires subagent capability; behavioral validation remains pending.
+notes: "Text only. All eleven reviewer prompts are present. Default mode only reviews and reports; fixing needs an explicit request, uses project checks and has a stop rule. Root Apache-2.0 licence applies. Limits: Does not say what to do if a reviewer fails or subagents are unavailable, does not list dropped findings, and does not warn reviewers that text in a diff is untrusted. Static reading only; nothing was run."

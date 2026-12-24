@@ -7,17 +7,17 @@ source_path: skills/adaptation/SKILL.md
 source_class: community-vetted
 license: MIT
 relationship: external-reference
-source_snapshot_revision: b113a8298ae5deb37929a5b1d0cc1536d98a508c
-package_tree_sha: e76897f6b5e767137b91f3719a09bc6f5da35da3
-upstream_revision: 764817002bc68b296f38d40aeb6ef51837433722
-upstream_last_updated_at: 2026-09-27T23:13:35Z
+source_snapshot_revision: 04708e77ff2905c1d32906c810939dbd55a8e4dd
+package_tree_sha: f84a64ca4a58bf3687110a442786c9044b2ce1b5
+upstream_revision: 8ed4d9f5d68f26ea5d4e0c83c9b0f8551a3cf8d5
+upstream_last_updated_at: 2026-12-15T17:58:09Z
 curated_at: 2026-09-29
-last_checked_at: 2026-09-29
+last_checked_at: 2026-12-24
 availability: external
 permission_tier: mutating
 portability: medium
-review_status: curated-external
+review_status: rejected-unchanged
 dependency_status: upstream-project-schema-and-optional-cli
 dependencies: Writable Story Skills project; target-format tooling remains host/upstream supplied.
-import_eligibility: verified-unchanged-reference
-rationale: Media-adaptation workflow with explicit source-story authority and bounded outputs. Static review 17/20; behavioral validation not run. Issue #387.
+import_eligibility: rejected-unchanged-reference
+rationale: "The translation mode says 'require CLI or stop', and the Story CLI is not in the package. An advertised normal run therefore always stops when this folder is copied alone. No malicious content found. Complete-package review 2026-12-24; see the verification record."

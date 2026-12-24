@@ -2,18 +2,30 @@ schema_version: 1
 skill_name: book-marketing
 source_id: jwynia-agent-skills
 source_snapshot_revision: e02ec7e226a6e4f8419fd3b88a1d8e472d421b32
-fingerprint_algorithm: git-blob-sha1
-content_blob_sha: a97c4914f1f51b3f1ffc5df25e3c30669ec6dafc
+source_path: skills/creative/fiction/application/book-marketing/SKILL.md
+fingerprint_algorithm: git-tree-sha1
+content_blob_sha: 94f4f9f3759db121ad313b74489f33771a6db7ad
+skill_md_blob_sha: a97c4914f1f51b3f1ffc5df25e3c30669ec6dafc
+package_tree_sha: 94f4f9f3759db121ad313b74489f33771a6db7ad
 characterized_at: 2026-09-29
-last_verified_at: 2026-09-29
+last_verified_at: 2026-12-24
 verification_status: verified
-verification_basis: individual-structured-static-review
+verification_basis: complete-package-structured-static-review
 validation_status: not-run
-rubric_score: 15/20
+package_security_status: findings-reviewed
+rubric_score: not-scored
+reader_isolation: partial
+independent_readers: 2
+package_file_count: 5
+package_files_inspected: ["SKILL.md", "templates/amazon.md", "templates/blurb.md", "templates/query.md", "templates/taglines.md"]
+disposition: PASS_EXACT_CONTENT
+prior_registered_verification: "verified 15/20 on 2026-09-29 at e02ec7e226a6e4f8419fd3b88a1d8e472d421b32; history only, it named SKILL.md and not the rest of the package"
+review_evidence: registry/reviews/outside-78-complete-package-review-20261224.json#record=jwynia-agent-skills/book-marketing
+security_evidence: registry/security/outside-78-skillspector-20261224.json#record=jwynia-agent-skills/book-marketing
 tags:
   use_case: [writing]
   lifecycle: [planning, implementation]
   characteristic: [human-review, synthesis, iterative]
   authority: [mutating]
   portability: [medium]
-notes: "Rubric 2/2/1/1/1/1/1/2/2/2. Positive: author needs diagnostic/generative marketing copy for a completed or well-defined book. Non-trigger: user wants the agent to publish, submit, buy ads, or contact agents. Pressure: platform metadata or query-market conventions may have changed; current official/platform or market guidance must override static skill text. Amazon KDP HTML premise freshness-checked 2026-09-29. Behavioral validation not run. Reviewed in #388."
+notes: "Plain writing guidance with four bundled templates. No scripts, commands, installs or network use. It asks where to save before writing. Other skills are optional hand-offs. All scanner hits are ordinary fiction or drafting text. Limits: No explicit rule against inventing praise. Does not tell the author to check Amazon's current description rules. Comparable titles may be dated. Where the preference is stored is not said. Licence text missing. Static reading only; nothing was run."

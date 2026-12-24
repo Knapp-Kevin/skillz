@@ -6,18 +6,18 @@ source_repository: https://github.com/cline/sdk-skill
 source_path: skill/cline-sdk/SKILL.md
 source_class: official
 license: Apache-2.0
-relationship: nested-vendored-reference
-source_snapshot_revision: 4174dc764ab4fdc32d22950f1a5bfc0c61886101
-upstream_revision: 1336807078d2dea7cf3b0a5d91560ceb5e5702ca
-upstream_last_updated_at: 2026-05-13T07:53:42Z
+relationship: external-reference
+source_snapshot_revision: c687e680df2cf38826f884cb56c90b68b9c48f66
+upstream_revision: c687e680df2cf38826f884cb56c90b68b9c48f66
+upstream_last_updated_at: 2026-06-17T22:06:14Z
 curated_at: 2026-08-29
-last_checked_at: 2026-08-29
-availability: vendored
-local_path: skills/sources/cline-skills/.vendor/sdk-skill/skill/cline-sdk/SKILL.md
+last_checked_at: 2026-12-24
+availability: external
 permission_tier: mutate-and-execute-on-explicit-user-request
 portability: low
-review_status: verified-structured
+review_status: rejected-unchanged
 dependency_status: nested-source-intact
 dependencies: recursively materialized cline/sdk-skill nested vendor repository; Node.js 22+; @cline/sdk and task-specific provider/runtime configuration; bundled reference tree
-import_eligibility: already-vendored-via-nested-source
-rationale: Comprehensive Cline SDK guide with explicit package/runtime requirements, decision-tree routing, structured error guidance, lifecycle cleanup rules, and intact nested references for tools, providers, production, scheduling, and multi-agent behavior. Built-in execution and automation capabilities make authority highly task-dependent.
+import_eligibility: rejected-unchanged-reference
+rationale: "Reference documentation, nothing malicious and nothing missing. But its production security page teaches a path check that can be bypassed, and another page suggests auto-approving every tool, shell included, for unattended pipelines without any warning. Complete-package review 2026-12-24; see the verification record."
+package_tree_sha: b3f8a10c43cd119c3a4e522e2baf142ca5a30972

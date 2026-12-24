@@ -7,17 +7,17 @@ source_path: skills/research/SKILL.md
 source_class: community-vetted
 license: MIT
 relationship: external-reference
-source_snapshot_revision: b113a8298ae5deb37929a5b1d0cc1536d98a508c
-package_tree_sha: 6892b786abbb13303797be78459511a99ecff6d2
-upstream_revision: 7b61fd4025d98f671f9f46a587ee77ba0a079035
-upstream_last_updated_at: 2026-09-25T17:14:24Z
+source_snapshot_revision: 04708e77ff2905c1d32906c810939dbd55a8e4dd
+package_tree_sha: 6b018ab178c59d896f131b43560d5780eb3fd8d5
+upstream_revision: e0b0aa7ebd39828eb8ffb2081f641e99e18f1c49
+upstream_last_updated_at: 2026-12-15T17:58:09Z
 curated_at: 2026-09-29
-last_checked_at: 2026-09-29
+last_checked_at: 2026-12-24
 availability: external
 permission_tier: mutating
 portability: medium
-review_status: curated-external
+review_status: unverified-review-deferred
 dependency_status: host-source-access-when-needed
 dependencies: Story Skills project; real-world claims may require current host-provided sources or subject-matter expertise. No network client is bundled with the skill.
-import_eligibility: verified-unchanged-reference
-rationale: Source-conscious story research with sensible fictional-lore non-trigger and uncertainty handling. Static review 17/20; validation not run. Issue #387.
+import_eligibility: reference-only
+rationale: "Both readers found the text itself sound. After edits it runs the Story program without asking, from an installed copy or from the neighbouring story-maintenance skill. That program has not been reviewed, so the command cannot be cleared. Complete-package review 2026-12-24; see the verification record."

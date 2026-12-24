@@ -7,17 +7,17 @@ source_path: skills/submission/SKILL.md
 source_class: community-vetted
 license: MIT
 relationship: external-reference
-source_snapshot_revision: b113a8298ae5deb37929a5b1d0cc1536d98a508c
-package_tree_sha: 6ceb2297ce2e883dc49eedaef4e594f7ec5bf44a
-upstream_revision: 2023e985a3ae1a6074c38b6c41e9de2a525930eb
-upstream_last_updated_at: 2026-09-27T23:51:37Z
+source_snapshot_revision: 04708e77ff2905c1d32906c810939dbd55a8e4dd
+package_tree_sha: 92032f58b33a67fa68313384461a80a1e6d60864
+upstream_revision: 48b84b8415a3be3d5d2db67893311e35a1de35c5
+upstream_last_updated_at: 2026-12-15T17:58:09Z
 curated_at: 2026-09-29
-last_checked_at: 2026-09-29
+last_checked_at: 2026-12-24
 availability: external
 permission_tier: mutating
 portability: medium
-review_status: curated-external
+review_status: rejected-unchanged
 dependency_status: upstream-project-schema-and-current-market-verification
 dependencies: Writable Story Skills project for query/synopsis/tracker artifacts; actual submissions and current market requirements remain author-controlled/external.
-import_eligibility: verified-unchanged-reference
-rationale: Submission-package preparation with explicit author-owned sending boundary; volatile market facts require fresh verification. Static review 16/20; validation not run. Issue #387.
+import_eligibility: rejected-unchanged-reference
+rationale: "For every new pitch the skill orders use of story-init's title-logline.md, which is not in the package, with no fallback. The manuscript build also has no manual route without the CLI. Otherwise honest and never sends. Complete-package review 2026-12-24; see the verification record."

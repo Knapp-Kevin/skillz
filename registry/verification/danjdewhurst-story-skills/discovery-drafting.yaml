@@ -1,19 +1,32 @@
 schema_version: 1
 skill_name: discovery-drafting
 source_id: danjdewhurst-story-skills
-source_snapshot_revision: b113a8298ae5deb37929a5b1d0cc1536d98a508c
-fingerprint_algorithm: git-blob-sha1
-content_blob_sha: f4df71552c2a0860ad43bd925c50b287f902395b
+source_snapshot_revision: 04708e77ff2905c1d32906c810939dbd55a8e4dd
+registered_source_pin_unchanged: b113a8298ae5deb37929a5b1d0cc1536d98a508c
+source_path: skills/discovery-drafting/SKILL.md
+fingerprint_algorithm: git-tree-sha1
+content_blob_sha: 5dfa7d5add3981c2b953ea0e0f5e2923d778791d
+skill_md_blob_sha: f24173980a80e6ce4c77f8004128143ea1086526
+package_tree_sha: 5dfa7d5add3981c2b953ea0e0f5e2923d778791d
 characterized_at: 2026-09-29
-last_verified_at: 2026-09-29
-verification_status: verified
-verification_basis: individual-structured-static-review
+last_verified_at: 2026-12-24
+verification_status: rejected
+verification_basis: complete-package-structured-static-review
 validation_status: not-run
-rubric_score: 17/20
+package_security_status: incomplete
+rubric_score: not-scored
+reader_isolation: partial
+independent_readers: 1
+package_file_count: 5
+package_files_inspected: ["SKILL.md", "references/dead-ends.md", "references/drafting-cadence.md", "references/reconcile-loop.md", "references/story-kernel.md"]
+disposition: REJECT_UNCHANGED
+prior_registered_verification: "verified 17/20 on 2026-09-29 at b113a8298ae5deb37929a5b1d0cc1536d98a508c; history only, it named SKILL.md and not the rest of the package"
+review_evidence: registry/reviews/outside-78-complete-package-review-20261224.json#record=danjdewhurst-story-skills/discovery-drafting
+security_evidence: registry/security/outside-78-skillspector-20261224.json#record=danjdewhurst-story-skills/discovery-drafting
 tags:
   use_case: [writing]
   lifecycle: [implementation]
   characteristic: [human-review, iterative, synthesis]
   authority: [mutating]
   portability: [medium]
-notes: "Rubric: trigger precision 2, procedural clarity 2, authority and safety 2, failure handling 2, evidence discipline 2, dependency coherence 1, portability honesty 1, usefulness/differentiation 2, adversarial resilience 1, effectiveness design 2. Complete package tree reviewed; behavioral validation not run. Issue #387."
+notes: "The core drafting step tells the agent to follow chapter-writing/references/writing-guidelines.md and scene-craft, and step 4 needs a revision-continuity pass. All live in other skills, with no fallback. Static reading only; nothing was run."

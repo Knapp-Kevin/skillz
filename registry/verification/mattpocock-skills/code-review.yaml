@@ -1,20 +1,32 @@
 schema_version: 1
 skill_name: code-review
 source_id: mattpocock-skills
-source_snapshot_revision: 6654f6b60cd9d5be8b54c6fafe44346dabeb3b76
-local_path: skills/sources/mattpocock-skills/skills/engineering/code-review/SKILL.md
-fingerprint_algorithm: git-blob-sha1
-content_blob_sha: e28d7acbf7b3bb4d7817b7eb5d9c105af03f6ec4
+source_snapshot_revision: 688f28b1fffc493a91d0d92f4a41ec1a8a853194
+registered_source_pin_unchanged: 6654f6b60cd9d5be8b54c6fafe44346dabeb3b76
+source_path: skills/engineering/code-review/SKILL.md
+fingerprint_algorithm: git-tree-sha1
+content_blob_sha: a9a6c457e738cf5761263878fb5a85c80b464b62
+skill_md_blob_sha: fff8fcd6ef95b61c3d7deaa2b6d65b5be1a71ef5
+package_tree_sha: a9a6c457e738cf5761263878fb5a85c80b464b62
 characterized_at: 2026-08-28
-last_verified_at: 2026-08-29
+last_verified_at: 2026-12-24
 verification_status: verified
-verification_basis: structured-static-review
+verification_basis: complete-package-structured-static-review
 validation_status: not-run
-rubric_score: 17/20
+package_security_status: findings-reviewed
+rubric_score: not-scored
+reader_isolation: partial
+independent_readers: 2
+package_file_count: 2
+package_files_inspected: ["SKILL.md", "agents/openai.yaml"]
+disposition: PASS_EXACT_CONTENT
+prior_registered_verification: "verified 17/20 on 2026-08-29 at 6654f6b60cd9d5be8b54c6fafe44346dabeb3b76; history only, it named SKILL.md and not the rest of the package"
+review_evidence: registry/reviews/outside-78-complete-package-review-20261224.json#record=mattpocock-skills/code-review
+security_evidence: registry/security/outside-78-skillspector-20261224.json#record=mattpocock-skills/code-review
 tags:
   use_case: [code-review, evaluation]
   lifecycle: [verification]
   characteristic: [evidence-first, spec-driven, human-review, orchestration, traceable]
   authority: [read-only]
   portability: [medium]
-notes: "Rubric: trigger precision 2, procedural clarity 2, authority and safety 2, failure handling 2, evidence discipline 2, dependency coherence 2, portability honesty 1, usefulness/differentiation 2, adversarial resilience 1, effectiveness design 1. Strong two-axis Standards/Spec separation, fixed-point validation, explicit no-spec handling, evidence citation, and no cross-axis reranking. Requires subagent orchestration and repository issue-tracker setup, reducing portability, and does not deeply address adversarial instruction content in specs/issues. Exact pinned fingerprint confirmed. Behavioral validation remains pending."
+notes: "Complete in one folder and read-only. It runs git queries and two review sub-agents. The missing tracker setup only affects fetching a linked issue; the skill falls back to a path, a repo search, asking, or skipping that half. Limits: Copied alone, it may send the user to a setup command that does not exist. Issue text is not marked as data for the sub-agent. Untracked files may hold secrets. Static reading only; nothing was run."

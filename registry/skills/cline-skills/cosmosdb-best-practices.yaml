@@ -11,15 +11,16 @@ source_snapshot_revision: 26378461e978f2b4e2e6d67b57121b86b2a79ba5
 upstream_revision: eea673c52904b975d6e568052d42c83ec60bf240
 upstream_last_updated_at: 2026-06-18T23:30:57Z
 curated_at: 2026-08-29
-last_checked_at: 2026-08-29
+last_checked_at: 2026-12-24
 availability: vendored
 local_path: skills/sources/cline-skills/skills/cosmosdb-best-practices/SKILL.md
 permission_tier: generate-only
 portability: medium
-review_status: curated-vendored
+review_status: rejected-unchanged
 dependency_status: source-intact
 dependencies:
   - bundled Cosmos DB rule corpus
   - Azure Cosmos DB domain context
-import_eligibility: already-vendored
-rationale: Large first-party Cosmos DB engineering reference with progressive disclosure across data modeling, partitioning, queries, SDK usage, indexing, throughput, distribution, monitoring, patterns, and vector search.
+import_eligibility: rejected-unchanged-reference
+rationale: "Complete and not malicious, but some samples marked correct can lose data or open a hole: conflict cleanup deletes the losing write unread, .NET settings precedence is stated backwards, ranking code overwrites items with partial copies, and passwords are left exposed to serialization. Complete-package review 2026-12-24; see the verification record."
+package_tree_sha: 7c466b93585dc838c661eabe8ed0d56fd3dedaf9

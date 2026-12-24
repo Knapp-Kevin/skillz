@@ -2,18 +2,30 @@ schema_version: 1
 skill_name: story-sense
 source_id: jwynia-agent-skills
 source_snapshot_revision: e02ec7e226a6e4f8419fd3b88a1d8e472d421b32
-fingerprint_algorithm: git-blob-sha1
-content_blob_sha: ca333d55802ab6e498963bb8e394362eb7fc5d60
+source_path: skills/creative/fiction/core/story-sense/SKILL.md
+fingerprint_algorithm: git-tree-sha1
+content_blob_sha: 23daf0806d97fb1279a23d3e2f46c88e91e679bc
+skill_md_blob_sha: ca333d55802ab6e498963bb8e394362eb7fc5d60
+package_tree_sha: 23daf0806d97fb1279a23d3e2f46c88e91e679bc
 characterized_at: 2026-09-29
-last_verified_at: 2026-09-29
-verification_status: verified
-verification_basis: individual-structured-static-review
+last_verified_at: 2026-12-24
+verification_status: rejected
+verification_basis: complete-package-structured-static-review
 validation_status: not-run
-rubric_score: 17/20
+package_security_status: failed
+rubric_score: not-scored
+reader_isolation: partial
+independent_readers: 1
+package_file_count: 5
+package_files_inspected: ["SKILL.md", "data/functions-forms.json", "data/genre-elements.json", "scripts/entropy.ts", "scripts/functions.ts"]
+disposition: REJECT_UNCHANGED
+prior_registered_verification: "verified 17/20 on 2026-09-29 at e02ec7e226a6e4f8419fd3b88a1d8e472d421b32; history only, it named SKILL.md and not the rest of the package"
+review_evidence: registry/reviews/outside-78-complete-package-review-20261224.json#record=jwynia-agent-skills/story-sense
+security_evidence: registry/security/outside-78-skillspector-20261224.json#record=jwynia-agent-skills/story-sense
 tags:
   use_case: [writing, decision-support]
   lifecycle: [discovery, planning]
   characteristic: [human-review, decomposition, iterative]
   authority: [read-only]
   portability: [high]
-notes: "Strong trigger/non-trigger boundary, compact Assess-Diagnose-Intervene-Reassess model, one-intervention bias, and explicit routing across fiction problem classes. Optional Deno helpers are read-only source-package tools and are not required for the core diagnostic behavior. No credentials, network action, sensitive-data transmission, or mutation required. Source age is visible and should be rechecked on future upgrades. Behavioral validation not run. Reviewed in #384."
+notes: "For all 13 story states the only intervention given is the names of other skills or frameworks not in this package. Copied alone, it can name the problem but holds no intervention to apply, and gives no fallback. Scripts are safe. Static reading only; nothing was run."

@@ -1,19 +1,32 @@
 schema_version: 1
 skill_name: verse-craft
 source_id: danjdewhurst-story-skills
-source_snapshot_revision: b113a8298ae5deb37929a5b1d0cc1536d98a508c
-fingerprint_algorithm: git-blob-sha1
-content_blob_sha: 961835a8bd5ab7a9219bdae419434bcd25ff04e0
+source_snapshot_revision: 04708e77ff2905c1d32906c810939dbd55a8e4dd
+registered_source_pin_unchanged: b113a8298ae5deb37929a5b1d0cc1536d98a508c
+source_path: skills/verse-craft/SKILL.md
+fingerprint_algorithm: git-tree-sha1
+content_blob_sha: 4dfcabc3fd68db8f4b755a7a0c64b7f07532868a
+skill_md_blob_sha: f9c2811aa3a5abd3af1e1e36b4156463366c3149
+package_tree_sha: 4dfcabc3fd68db8f4b755a7a0c64b7f07532868a
 characterized_at: 2026-09-29
-last_verified_at: 2026-09-29
-verification_status: verified
-verification_basis: individual-structured-static-review
+last_verified_at: 2026-12-24
+verification_status: rejected
+verification_basis: complete-package-structured-static-review
 validation_status: not-run
-rubric_score: 17/20
+package_security_status: incomplete
+rubric_score: not-scored
+reader_isolation: partial
+independent_readers: 1
+package_file_count: 4
+package_files_inspected: ["SKILL.md", "references/forms.md", "references/meter-and-scansion.md", "references/rhyme.md"]
+disposition: REJECT_UNCHANGED
+prior_registered_verification: "verified 17/20 on 2026-09-29 at b113a8298ae5deb37929a5b1d0cc1536d98a508c; history only, it named SKILL.md and not the rest of the package"
+review_evidence: registry/reviews/outside-78-complete-package-review-20261224.json#record=danjdewhurst-story-skills/verse-craft
+security_evidence: registry/security/outside-78-skillspector-20261224.json#record=danjdewhurst-story-skills/verse-craft
 tags:
   use_case: [writing]
   lifecycle: [implementation]
   characteristic: [human-review, iterative, synthesis]
   authority: [mutating]
   portability: [medium]
-notes: "Rubric: trigger precision 2, procedural clarity 2, authority and safety 2, failure handling 2, evidence discipline 1, dependency coherence 1, portability honesty 1, usefulness/differentiation 2, adversarial resilience 2, effectiveness design 2. Fact-boundary and form checks are explicit; behavioral validation not run. Issue #387."
+notes: "Poetry collection projects, an advertised use, can only be set up with story init and story add chapter. That CLI lives in another skill, and the stated fallback covers checks, not creation. Nothing unsafe was found. Static reading only; nothing was run."

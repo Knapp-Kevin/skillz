@@ -12,13 +12,14 @@ upstream_revision: fd59a880ed5e4f897660b0372cfb0380859b62d2
 upstream_first_seen_at: 2026-06-18T23:39:25Z
 upstream_last_updated_at: 2026-06-18T23:39:25Z
 curated_at: 2026-08-29
-last_checked_at: 2026-08-29
+last_checked_at: 2026-12-24
 availability: vendored
 local_path: skills/sources/cline-skills/skills/skill-creator/SKILL.md
 permission_tier: workspace-mutation-and-host-subagents
 portability: medium
-review_status: verified-structured
+review_status: rejected-unchanged
 dependency_status: source-intact-host-dependent
 dependencies: Bundled agents, references, assets, Python evaluation/reporting/packaging scripts, filesystem workspace, and optional host subagent/browser capabilities; skill includes reduced-capability Claude.ai fallbacks
-import_eligibility: already-vendored
-rationale: Strong end-to-end skill creation and iterative evaluation method with explicit baseline comparisons, human review, anti-overfitting guidance, quantitative evidence, trigger evaluation, bundled dependencies, and reduced-capability fallbacks. Host assumptions limit portability but are honestly described and do not invalidate the method.
+import_eligibility: rejected-unchanged-reference
+rationale: "The review viewer kills whatever uses port 3117 without asking, and is started in the background without asking. The optimizer can write into the user's home .claude folder and strips Claude Code's nesting guard. The benchmark always claims 3 runs. Complete-package review 2026-12-24; see the verification record."
+package_tree_sha: 2d75bb14c452d79d9b4bc12d67f5e663c31afea5

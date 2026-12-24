@@ -11,16 +11,17 @@ source_snapshot_revision: 26378461e978f2b4e2e6d67b57121b86b2a79ba5
 upstream_revision: 04ed804f3757492f77498734679a8971feceadbc
 upstream_last_updated_at: 2026-06-18T23:33:35Z
 curated_at: 2026-08-29
-last_checked_at: 2026-08-29
+last_checked_at: 2026-12-24
 availability: vendored
 local_path: skills/sources/cline-skills/skills/dsql/SKILL.md
 permission_tier: external-side-effect
 portability: low
-review_status: curated-vendored
+review_status: rejected-unchanged
 dependency_status: source-intact
 dependencies:
   - Aurora DSQL MCP tools and/or AWS CLI/psql/aurora-dsql-loader
   - AWS identity and DSQL access
   - bundled MCP and reference guidance
-import_eligibility: already-vendored
-rationale: Deep DSQL engineering reference with explicit read/write separation, linting, tenant authorization, dry-run, freshness checks for service limits, and confirmation gates for destructive table-recreation workflows.
+import_eligibility: rejected-unchanged-reference
+rationale: "Code work MUST follow example files in an outside GitHub repository that are not in the package. Onboarding installs system packages with sudo and drivers without asking. Some migration, integrity and TLS advice is unsafe. Complete-package review 2026-12-24; see the verification record."
+package_tree_sha: 632bf20055388277f412b74bd2ac373ae49d771c

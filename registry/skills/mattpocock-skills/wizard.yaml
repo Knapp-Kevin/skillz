@@ -6,18 +6,18 @@ source_repository: https://github.com/mattpocock/skills
 source_path: skills/engineering/wizard/SKILL.md
 source_class: community-vetted
 license: MIT
-relationship: vendored-reference
-source_snapshot_revision: 6654f6b60cd9d5be8b54c6fafe44346dabeb3b76
-upstream_revision: 321658273cb1d20b76026717d027d505790106d4
-upstream_last_updated_at: 2026-08-19T10:03:37Z
+relationship: external-reference
+source_snapshot_revision: 688f28b1fffc493a91d0d92f4a41ec1a8a853194
+upstream_revision: 349eb107553f051004ac8fb48323ba4e0e804193
+upstream_last_updated_at: 2026-12-18T14:01:09Z
 curated_at: 2026-08-29
-last_checked_at: 2026-08-29
-availability: vendored
-local_path: skills/sources/mattpocock-skills/skills/engineering/wizard/SKILL.md
+last_checked_at: 2026-12-24
+availability: external
 permission_tier: identity
 portability: medium
-review_status: curated-vendored
+review_status: rejected-unchanged
 dependency_status: source-intact
 dependencies: relies on bundled template.sh, Bash, optional gh/shellcheck, local environment files, browser opening, and exact third-party setup documentation; template.sh is present at the pinned source
-import_eligibility: already-vendored
-rationale: Human-in-the-loop setup automation that scopes manual stages, refuses invented dashboard steps, uses hidden secret input and explicit irreversible-action confirmation, and statically verifies the generated wizard instead of running it autonomously.
+import_eligibility: rejected-unchanged-reference
+rationale: "It tells the agent to read the user's real .env before asking anything, though only variable names are needed, so live secrets enter the conversation without consent. The bundled script itself is sound: hidden entry, no stored text executed, stages confirmed first. Complete-package review 2026-12-24; see the verification record."
+package_tree_sha: 911dd23e736b0e9446790281d29c69e4413c7113

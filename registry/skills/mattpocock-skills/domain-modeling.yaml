@@ -6,18 +6,18 @@ source_repository: https://github.com/mattpocock/skills
 source_path: skills/engineering/domain-modeling/SKILL.md
 source_class: community-vetted
 license: MIT
-relationship: vendored-reference
-source_snapshot_revision: 6654f6b60cd9d5be8b54c6fafe44346dabeb3b76
-upstream_revision: 321658273cb1d20b76026717d027d505790106d4
-upstream_last_updated_at: 2026-08-19T10:03:37Z
+relationship: external-reference
+source_snapshot_revision: 688f28b1fffc493a91d0d92f4a41ec1a8a853194
+upstream_revision: 9ea1c1c10c8cb59cb34d2f9f3c9f20199c144280
+upstream_last_updated_at: 2026-12-23T12:04:23Z
 curated_at: 2026-08-28
-last_checked_at: 2026-08-28
-availability: vendored
-local_path: skills/sources/mattpocock-skills/skills/engineering/domain-modeling/SKILL.md
+last_checked_at: 2026-12-24
+availability: external
 permission_tier: staging-write
 portability: medium
-review_status: curated-vendored
+review_status: rejected-unchanged
 dependency_status: source-intact
 dependencies: uses CONTEXT-FORMAT.md and ADR-FORMAT.md from the intact source and expects repository context files when the workflow activates
-import_eligibility: already-vendored
-rationale: Useful active domain-modeling discipline that distinguishes glossary work from implementation detail, stress-tests terminology against scenarios and code, and keeps ADR creation deliberately sparse.
+import_eligibility: rejected-unchanged-reference
+rationale: "ADR-FORMAT.md orders the agent to delete superseded decision records and also any record that fails the skill's own bar, without asking. It assumes git holds a copy. Many teams keep these records permanently, so users would be surprised. Complete-package review 2026-12-24; see the verification record."
+package_tree_sha: 90d03a77a5adb39531a69455cbf1f9bf7ef4fcd1
