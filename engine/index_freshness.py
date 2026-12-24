@@ -36,6 +36,11 @@ def package_digest(root, tree):
             raise ValueError("unsupported package tree member")
         digest = hashlib.sha256(git(root, "cat-file", "blob", blob)).hexdigest()
         manifest.append([mode, path.decode("utf-8"), digest])
+    return manifest_digest(manifest)
+
+
+def manifest_digest(manifest):
+    """SHA-256 of [mode, package-relative path, content SHA-256] entries in Git tree order."""
     if not manifest:
         raise ValueError("empty package")
     payload = "skillz-package-manifest-v1\n" + json.dumps(manifest, ensure_ascii=False, separators=(",", ":"))

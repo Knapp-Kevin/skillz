@@ -40,7 +40,7 @@ Fingerprinting is bookkeeping for exact-version identity. It is not an executabl
 
 Only `verified` and `validated` exact-version records are eligible for unchanged third-party consideration, and only when:
 
-- the exact version/fingerprint is established when the host can establish it;
+- the SHA-256 of the whole package on offer matches the hash recorded for this review, checked at the moment of use; a changed, missing or uncheckable hash voids the review, as [the content rule](../../docs/canonical-skill-index.md#outside-reviews-are-void-unless-the-content-matches) says;
 - provenance and license obligations are acceptable;
 - required dependencies are intact;
 - authority/side effects fit the current task;

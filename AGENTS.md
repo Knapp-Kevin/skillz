@@ -159,7 +159,7 @@ Unchanged third-party reuse requires an individually reviewed exact version whos
 - `stale`: do not inherit the old review silently.
 - `rejected` / `retired`: exclude from normal unchanged selection.
 
-If exact identity cannot be established, say so and take the conservative path. Root `skillz` MIT licensing applies only to first-party material; inspect controlling third-party package/child license text and preserve required notices before any copying, adaptation, packaging or redistribution. A valid license is not authority to execute, install, disclose information or access user accounts.
+**Reviewed content only:** an outside skill's review is void unless the SHA-256 of the package on offer equals the hash of the package that was reviewed. Check it at the moment of use, on the copy to be used; a changed, missing or uncheckable hash means the skill is unreviewed. See [the rule and the check](docs/canonical-skill-index.md#outside-reviews-are-void-unless-the-content-matches). If exact identity cannot be established, say so and take the conservative path. Root `skillz` MIT licensing applies only to first-party material; inspect controlling third-party package/child license text and preserve required notices before any copying, adaptation, packaging or redistribution. A valid license is not authority to execute, install, disclose information or access user accounts.
 
 ## Core doctrine
 

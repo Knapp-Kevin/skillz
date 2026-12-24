@@ -34,7 +34,7 @@ For an exact third-party skill version:
 - **`rejected`**: unsuitable unchanged, though bounded ideas may still inform adaptation where appropriate.
 - **`retired`**: intentionally removed from new selection.
 
-`verified` and `validated` are the only current unchanged-reuse quality states.
+`verified` and `validated` are the only current unchanged-reuse quality states, and only while the package on offer [matches the hash of the reviewed package](docs/canonical-skill-index.md#outside-reviews-are-void-unless-the-content-matches). [`outside-reviewed-packages.json`](registry/review-freshness/outside-reviewed-packages.json) lists the outside reviews bound to a hash.
 
 ## What becomes governed inventory?
 
