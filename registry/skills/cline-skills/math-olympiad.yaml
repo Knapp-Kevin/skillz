@@ -11,17 +11,18 @@ source_snapshot_revision: 26378461e978f2b4e2e6d67b57121b86b2a79ba5
 upstream_revision: 090a18ace5ca470bb4b8c94b373d96c8a3adf291
 upstream_last_updated_at: 2026-06-18T23:35:38Z
 curated_at: 2026-08-29
-last_checked_at: 2026-08-29
+last_checked_at: 2026-12-24
 availability: vendored
 local_path: skills/sources/cline-skills/skills/math-olympiad/SKILL.md
 permission_tier: generate-only
 portability: medium
-review_status: curated-vendored
+review_status: curated-source-reviewed
 dependency_status: source-intact
 dependencies:
   - host reasoning capability
   - subagent or independent-context execution for full verification workflow
   - bundled adversarial/reasoning references
   - optional local LaTeX tooling for presentation
-import_eligibility: already-vendored
-rationale: Strong reusable reasoning and verification method using independent solution attempts, fresh-context adversarial checks, counterexample search, bounded escalation, and explicit abstention when confidence is insufficient.
+import_eligibility: verified-unchanged-reference
+rationale: "All 11 files read. Prompt-only maths workflow with two short local LaTeX scripts, both read in full. No network, installs, credentials or outside effects. It forbids web lookup and requires honest abstention. Complete-package review 2026-12-24; see the verification record."
+package_tree_sha: 0fab8dec73dbdc12804dbf6d77d6ab407b8742e2

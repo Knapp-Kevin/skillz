@@ -7,17 +7,17 @@ source_path: skills/plot-structure/SKILL.md
 source_class: community-vetted
 license: MIT
 relationship: external-reference
-source_snapshot_revision: b113a8298ae5deb37929a5b1d0cc1536d98a508c
-package_tree_sha: adfc5ba07e49bcd50476237cc614ed763993ced1
-upstream_revision: b56aee1e46680d441ef66e84693c98bc32353bb4
-upstream_last_updated_at: 2026-09-27T20:22:27Z
+source_snapshot_revision: 04708e77ff2905c1d32906c810939dbd55a8e4dd
+package_tree_sha: 6f132d52b5f245f3405fd6e193342fa5af0ed534
+upstream_revision: 8ed4d9f5d68f26ea5d4e0c83c9b0f8551a3cf8d5
+upstream_last_updated_at: 2026-12-15T17:58:09Z
 curated_at: 2026-09-29
-last_checked_at: 2026-09-29
+last_checked_at: 2026-12-24
 availability: external
 permission_tier: mutating
 portability: medium
-review_status: curated-external
+review_status: rejected-unchanged
 dependency_status: upstream-project-schema-and-optional-cli
 dependencies: Writable Story Skills project; package-local structure references and optional story CLI.
-import_eligibility: verified-unchanged-reference
-rationale: Multi-model plot and arc planning with explicit routing and structural maintenance. Static review 18/20; validation not run. Issue #387.
+import_eligibility: rejected-unchanged-reference
+rationale: "Reordering must follow draft-versions.md from revision-continuity and says 'Stop without the guide'. Snowflake planning also uses a logline recipe and scene card format kept in other skills. These files are not in the package. Complete-package review 2026-12-24; see the verification record."

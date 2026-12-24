@@ -12,13 +12,14 @@ upstream_revision: 7c35640e492acda9dfbd18c05d88e32776036b51
 upstream_last_updated_at: 2026-01-29T22:36:17Z
 source_last_pushed_at: 2026-08-29T07:28:04Z
 curated_at: 2026-08-29
-last_checked_at: 2026-08-29
+last_checked_at: 2026-12-24
 availability: vendored
 local_path: skills/sources/knowledge-work-plugins/bio-research/skills/single-cell-rna-qc/SKILL.md
 permission_tier: mutating
 portability: low
-review_status: curated-source-reviewed
+review_status: rejected-unchanged
 dependency_status: scientific-python-and-domain-context-dependent
 dependencies: Python scientific stack, bundled QC scripts/references, compatible single-cell data, species/tissue metadata, and scientific review of filtering choices and outputs
-import_eligibility: already-vendored
-rationale: Strong reproducible QC scaffold with MAD-based filtering, pre/post visualizations, preservation of QC-annotated original data, modular alternatives, dataset/species caveats, and explicit encouragement to inspect biology before accepting filters. Specialized dependencies and scientific judgment limit portability but do not negate the method.
+import_eligibility: rejected-unchanged-reference
+rationale: "The bundled script does not do the log-transformed filtering its guide says it does, and its own help example silently switches off prefix-based mitochondrial detection. Users could get wrongly filtered data described as best practice. Nothing malicious found. Complete-package review 2026-12-24; see the verification record."
+package_tree_sha: b2994c3376994fd02db1a1fe94081f4748a3f544

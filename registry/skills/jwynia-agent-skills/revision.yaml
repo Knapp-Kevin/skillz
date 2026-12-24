@@ -12,7 +12,7 @@ package_tree_sha: 80e98afc0ad2367c1fac6dec26a32bef010760a2
 upstream_revision: 99a879745e03899987cde34b17e66f12a1e32ef5
 upstream_last_updated_at: 2026-02-15T03:24:59Z
 curated_at: 2026-09-29
-last_checked_at: 2026-09-29
+last_checked_at: 2026-12-24
 availability: external
 permission_tier: mutating
 portability: medium
@@ -21,4 +21,4 @@ dependency_status: host-filesystem-required
 relationships: Integrates with scene-sequencing, character-arc, dialogue, prose-style, and endings during focused revision passes.
 dependencies: Exact package includes a local read-only Deno revision-audit helper. Core procedure is self-contained; unchanged workflow requires output persistence.
 import_eligibility: verified-unchanged-reference
-rationale: Clear top-down revision workflow, bounded audit helper, and useful feedback triage. Verified 16/20 with standard host-filesystem portability caveat; behavioral validation not run.
+rationale: "The six revision passes and their checklists are all in the package. The one script was read whole: no imports, no network, no writes; it reads a named manuscript and prints. Saving notes asks for the location first. Other skills are optional. Complete-package review 2026-12-24; see the verification record."

@@ -11,13 +11,14 @@ source_snapshot_revision: 26378461e978f2b4e2e6d67b57121b86b2a79ba5
 upstream_revision: 26378461e978f2b4e2e6d67b57121b86b2a79ba5
 upstream_last_updated_at: 2026-07-15T21:28:15Z
 curated_at: 2026-08-29
-last_checked_at: 2026-08-29
+last_checked_at: 2026-12-24
 availability: vendored
 local_path: skills/sources/cline-skills/skills/cline-session-search/SKILL.md
 permission_tier: read-local-history-and-export-on-explicit-request
 portability: low
-review_status: verified-structured
+review_status: unverified-review-deferred
 dependency_status: source-intact
 dependencies: bundled scripts/search_sessions.py; Python 3 standard library; local Cline session JSON/messages files and optional sessions.db
-import_eligibility: already-vendored
-rationale: Focused local session-history search workflow with explicit user-request triggers, a bundled search/export script, read-only SQLite access, useful filtering, and transcript controls. The frontmatter name is cline-session-history while the physical directory is cline-session-search; catalog quality lookup correctly follows the frontmatter identity. Session transcripts, thinking blocks, tool data, and exports can contain sensitive information, so use should remain narrowly scoped to the user's requested history operation.
+import_eligibility: reference-only
+rationale: "The readers disagreed. The first passed it. The second found that the export step of scripts/search_sessions.py does not check names and paths taken from session records before it writes or copies. Complete-package review 2026-12-24; see the verification record."
+package_tree_sha: ad7cc0f234275e456aafbe7ed9692fbce7bf0988

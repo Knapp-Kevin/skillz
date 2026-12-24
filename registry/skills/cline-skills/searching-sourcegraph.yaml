@@ -11,16 +11,17 @@ source_snapshot_revision: 26378461e978f2b4e2e6d67b57121b86b2a79ba5
 upstream_revision: aa548b994459bc5a4128645e25f8e8464c6b29eb
 upstream_last_updated_at: 2026-06-18T23:37:46Z
 curated_at: 2026-08-29
-last_checked_at: 2026-08-29
+last_checked_at: 2026-12-24
 availability: vendored
 local_path: skills/sources/cline-skills/skills/searching-sourcegraph/SKILL.md
 permission_tier: read-only
 portability: low
-review_status: curated-vendored
+review_status: curated-source-reviewed
 dependency_status: source-intact
 dependencies:
   - Sourcegraph MCP/search tooling
   - accessible indexed repositories
   - bundled query-pattern and workflow references
-import_eligibility: already-vendored
-rationale: Read-only source-search method with narrow-first retrieval, query-mode selection, repository scoping, and explicit search-to-evidence workflows for implementation, debugging, and review.
+import_eligibility: verified-unchanged-reference
+rationale: "Every file read. Only read-only searches through Sourcegraph tools the user asked for; no scripts, installs, sign-in, posting or hidden text. All referenced files are present and the scanner found nothing. Complete-package review 2026-12-24; see the verification record."
+package_tree_sha: b09172952ef08e748719e47305a127649f3d17fe

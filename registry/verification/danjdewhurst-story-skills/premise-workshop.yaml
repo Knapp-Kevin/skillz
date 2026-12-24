@@ -1,19 +1,32 @@
 schema_version: 1
 skill_name: premise-workshop
 source_id: danjdewhurst-story-skills
-source_snapshot_revision: b113a8298ae5deb37929a5b1d0cc1536d98a508c
-fingerprint_algorithm: git-blob-sha1
-content_blob_sha: 45249e44c8d6b54ea5e5c00289c8b3b0583b9f2c
+source_snapshot_revision: 04708e77ff2905c1d32906c810939dbd55a8e4dd
+registered_source_pin_unchanged: b113a8298ae5deb37929a5b1d0cc1536d98a508c
+source_path: skills/premise-workshop/SKILL.md
+fingerprint_algorithm: git-tree-sha1
+content_blob_sha: f13edd3d48e4f3c13d202bab24dffbd74682ad06
+skill_md_blob_sha: 9d251b5df1333ec8167785a2b93eafc117129f3a
+package_tree_sha: f13edd3d48e4f3c13d202bab24dffbd74682ad06
 characterized_at: 2026-09-29
-last_verified_at: 2026-09-29
-verification_status: verified
-verification_basis: individual-structured-static-review
+last_verified_at: 2026-12-24
+verification_status: rejected
+verification_basis: complete-package-structured-static-review
 validation_status: not-run
-rubric_score: 18/20
+package_security_status: incomplete
+rubric_score: not-scored
+reader_isolation: partial
+independent_readers: 1
+package_file_count: 5
+package_files_inspected: ["SKILL.md", "references/form-choice.md", "references/premise-tests.md", "references/title-and-comps.md", "references/what-if-generation.md"]
+disposition: REJECT_UNCHANGED
+prior_registered_verification: "verified 18/20 on 2026-09-29 at b113a8298ae5deb37929a5b1d0cc1536d98a508c; history only, it named SKILL.md and not the rest of the package"
+review_evidence: registry/reviews/outside-78-complete-package-review-20261224.json#record=danjdewhurst-story-skills/premise-workshop
+security_evidence: registry/security/outside-78-skillspector-20261224.json#record=danjdewhurst-story-skills/premise-workshop
 tags:
   use_case: [writing]
   lifecycle: [planning]
   characteristic: [human-review, iterative, synthesis]
   authority: [mutating]
   portability: [medium]
-notes: "Rubric: trigger precision 2, procedural clarity 2, authority and safety 2, failure handling 2, evidence discipline 2, dependency coherence 1, portability honesty 1, usefulness/differentiation 2, adversarial resilience 2, effectiveness design 2. Complete package reviewed; behavioral validation not run. Issue #387."
+notes: "Main steps 2, 3 and 5 apply title-logline.md and controlling-idea.md and follow story-init. All live in other skills and no fallback is given, so even a logline-only request lacks its recipe. Static reading only; nothing was run."

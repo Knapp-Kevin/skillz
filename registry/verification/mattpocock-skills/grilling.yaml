@@ -1,20 +1,32 @@
 schema_version: 1
 skill_name: grilling
 source_id: mattpocock-skills
-source_snapshot_revision: 6654f6b60cd9d5be8b54c6fafe44346dabeb3b76
-local_path: skills/sources/mattpocock-skills/skills/productivity/grilling/SKILL.md
-fingerprint_algorithm: git-blob-sha1
-content_blob_sha: 8ca78c6d8f901aab0c5a1f896034b70e666ff2a3
+source_snapshot_revision: 688f28b1fffc493a91d0d92f4a41ec1a8a853194
+registered_source_pin_unchanged: 6654f6b60cd9d5be8b54c6fafe44346dabeb3b76
+source_path: skills/productivity/grilling/SKILL.md
+fingerprint_algorithm: git-tree-sha1
+content_blob_sha: 0c1baffd5df8c711b6cb2c68948d671fbfa745fb
+skill_md_blob_sha: bfbc297f16d840487f8682b91d40cd8004b1f8ce
+package_tree_sha: 0c1baffd5df8c711b6cb2c68948d671fbfa745fb
 characterized_at: 2026-08-29
-last_verified_at: 2026-08-29
+last_verified_at: 2026-12-24
 verification_status: verified
-verification_basis: structured-static-review
+verification_basis: complete-package-structured-static-review
 validation_status: not-run
-rubric_score: 19/20
+package_security_status: findings-reviewed
+rubric_score: not-scored
+reader_isolation: partial
+independent_readers: 2
+package_file_count: 2
+package_files_inspected: ["SKILL.md", "agents/openai.yaml"]
+disposition: PASS_EXACT_CONTENT
+prior_registered_verification: "verified 19/20 on 2026-08-29 at 6654f6b60cd9d5be8b54c6fafe44346dabeb3b76; history only, it named SKILL.md and not the rest of the package"
+review_evidence: registry/reviews/outside-78-complete-package-review-20261224.json#record=mattpocock-skills/grilling
+security_evidence: registry/security/outside-78-skillspector-20261224.json#record=mattpocock-skills/grilling
 tags:
   use_case: [planning, decision-support]
   lifecycle: [planning, design]
   characteristic: [human-review, progressive-disclosure, evidence-first, decomposition]
   authority: [read-only]
   portability: [high]
-notes: "Rubric: trigger precision 2, procedural clarity 2, authority and safety 2, failure handling 2, evidence discipline 2, dependency coherence 2, portability honesty 2, usefulness/differentiation 2, adversarial resilience 1, effectiveness design 2. The design-tree/frontier model prevents questions from depending on unresolved assumptions, facts are assigned to the agent rather than pushed back onto the user, and execution is explicitly withheld until shared understanding is confirmed. The main limitation is that relentless interviewing can still overrun simple decisions without host/user interruption. Behavioral validation remains pending."
+notes: "A short interview method, complete in one file. It only asks questions, sends a sub-agent to look up facts, leaves every decision to the user and forbids acting until the user confirms. Limits: Long rounds can tire the user, and 'yes accepts my recommendation' can steer answers. Fact lookup has no stated limits on where the sub-agent may read. Static reading only; nothing was run."

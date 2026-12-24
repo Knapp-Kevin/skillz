@@ -1,19 +1,32 @@
 schema_version: 1
 skill_name: line-editing
 source_id: danjdewhurst-story-skills
-source_snapshot_revision: b113a8298ae5deb37929a5b1d0cc1536d98a508c
-fingerprint_algorithm: git-blob-sha1
-content_blob_sha: c2716fdc33d654bb4976d6d6934d3f3ecc044e16
+source_snapshot_revision: 04708e77ff2905c1d32906c810939dbd55a8e4dd
+registered_source_pin_unchanged: b113a8298ae5deb37929a5b1d0cc1536d98a508c
+source_path: skills/line-editing/SKILL.md
+fingerprint_algorithm: git-tree-sha1
+content_blob_sha: a3e4c252460415598db275af5c4abd16cd2e19c1
+skill_md_blob_sha: 2f3d1c25480cad8d87a029afb7d3cf4859a5157a
+package_tree_sha: a3e4c252460415598db275af5c4abd16cd2e19c1
 characterized_at: 2026-09-29
-last_verified_at: 2026-09-29
-verification_status: verified
-verification_basis: individual-structured-static-review
+last_verified_at: 2026-12-24
+verification_status: rejected
+verification_basis: complete-package-structured-static-review
 validation_status: not-run
-rubric_score: 18/20
+package_security_status: incomplete
+rubric_score: not-scored
+reader_isolation: partial
+independent_readers: 1
+package_file_count: 6
+package_files_inspected: ["SKILL.md", "references/copyedit-checklist.md", "references/edit-note-format.md", "references/language-conventions.md", "references/line-edit-checklist.md", "references/read-aloud-guide.md"]
+disposition: REJECT_UNCHANGED
+prior_registered_verification: "verified 18/20 on 2026-09-29 at b113a8298ae5deb37929a5b1d0cc1536d98a508c; history only, it named SKILL.md and not the rest of the package"
+review_evidence: registry/reviews/outside-78-complete-package-review-20261224.json#record=danjdewhurst-story-skills/line-editing
+security_evidence: registry/security/outside-78-skillspector-20261224.json#record=danjdewhurst-story-skills/line-editing
 tags:
   use_case: [writing]
   lifecycle: [verification]
   characteristic: [human-review, iterative, synthesis]
   authority: [mutating]
   portability: [medium]
-notes: "Rubric: trigger precision 2, procedural clarity 2, authority and safety 2, failure handling 2, evidence discipline 2, dependency coherence 1, portability honesty 1, usefulness/differentiation 2, adversarial resilience 2, effectiveness design 2. Complete package reviewed; behavioral validation not run. Issue #387."
+notes: "Editing a loose passage works alone, but project edits need paragraph labels taken only from a Story CLI build, and the proof step needs its HTML and print builds. The CLI is absent and the fallback does not cover either. Static reading only; nothing was run."

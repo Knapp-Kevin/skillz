@@ -2,19 +2,30 @@ schema_version: 1
 skill_name: single-cell-rna-qc
 source_id: anthropic-knowledge-work-plugins
 source_snapshot_revision: ca3e3fb2c4a1d3eea73fc003998faef6daa650b8
-local_path: skills/sources/knowledge-work-plugins/bio-research/skills/single-cell-rna-qc/SKILL.md
-fingerprint_algorithm: git-blob-sha1
-content_blob_sha: 646169dc1b8f1258faf2cc94c463ee33b05f57ea
+source_path: bio-research/skills/single-cell-rna-qc/SKILL.md
+fingerprint_algorithm: git-tree-sha1
+content_blob_sha: b2994c3376994fd02db1a1fe94081f4748a3f544
+skill_md_blob_sha: 646169dc1b8f1258faf2cc94c463ee33b05f57ea
+package_tree_sha: b2994c3376994fd02db1a1fe94081f4748a3f544
 characterized_at: 2026-08-29
-last_verified_at: 2026-08-29
-verification_status: verified
-verification_basis: structured-static-review
+last_verified_at: 2026-12-24
+verification_status: rejected
+verification_basis: complete-package-structured-static-review
 validation_status: not-run
-rubric_score: 16/20
+package_security_status: incomplete
+rubric_score: not-scored
+reader_isolation: partial
+independent_readers: 1
+package_file_count: 6
+package_files_inspected: ["LICENSE.txt", "SKILL.md", "references/scverse_qc_guidelines.md", "scripts/qc_analysis.py", "scripts/qc_core.py", "scripts/qc_plotting.py"]
+disposition: REJECT_UNCHANGED
+prior_registered_verification: "verified 16/20 on 2026-08-29 at ca3e3fb2c4a1d3eea73fc003998faef6daa650b8; history only, it named SKILL.md and not the rest of the package"
+review_evidence: registry/reviews/outside-78-complete-package-review-20261224.json#record=anthropic-knowledge-work-plugins/single-cell-rna-qc
+security_evidence: registry/security/outside-78-skillspector-20261224.json#record=anthropic-knowledge-work-plugins/single-cell-rna-qc
 tags:
   use_case: [research, evaluation]
   lifecycle: [verification]
   characteristic: [tool-assisted, visual-verification, iterative, risk-aware]
   authority: [mutating]
   portability: [low]
-notes: "Rubric: trigger precision 2, procedural clarity 2, authority and safety 2, failure handling 1, evidence discipline 2, dependency coherence 2, portability honesty 2, usefulness/differentiation 2, adversarial resilience 1, effectiveness design 0. Strong reproducible QC workflow with configurable MAD-based filtering, before/after visualizations, preservation of the original dataset with QC annotations, modular non-filtering/custom alternatives, species/tissue caveats, permissive defaults, and explicit instruction to inspect whether filtering makes biological sense. Specialized Python dependencies and bundled scripts limit portability. Scientific review remains necessary for threshold choice, rare-population retention, gene-pattern assumptions, and downstream interpretation. Exact pinned fingerprint confirmed. Behavioral validation not run."
+notes: "The bundled script does not do the log-transformed filtering its guide says it does, and its own help example silently switches off prefix-based mitochondrial detection. Users could get wrongly filtered data described as best practice. Nothing malicious found. Static reading only; nothing was run."

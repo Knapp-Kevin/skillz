@@ -2,19 +2,30 @@ schema_version: 1
 skill_name: writing-for-agents
 source_id: mattpocock-skills
 source_snapshot_revision: 6654f6b60cd9d5be8b54c6fafe44346dabeb3b76
-local_path: skills/sources/mattpocock-skills/skills/productivity/writing-for-agents/SKILL.md
-fingerprint_algorithm: git-blob-sha1
-content_blob_sha: a37608daf6e835e767deecfb498facecaaba82ba
+source_path: skills/productivity/writing-for-agents/SKILL.md
+fingerprint_algorithm: git-tree-sha1
+content_blob_sha: ad2925850efb8973a72d2e666f7a975f9a2d4a9b
+skill_md_blob_sha: a37608daf6e835e767deecfb498facecaaba82ba
+package_tree_sha: ad2925850efb8973a72d2e666f7a975f9a2d4a9b
 characterized_at: 2026-08-28
-last_verified_at: 2026-08-29
+last_verified_at: 2026-12-24
 verification_status: verified
-verification_basis: structured-static-review
+verification_basis: complete-package-structured-static-review
 validation_status: not-run
-rubric_score: 17/20
+package_security_status: findings-reviewed
+rubric_score: not-scored
+reader_isolation: partial
+independent_readers: 2
+package_file_count: 3
+package_files_inspected: ["SKILL-MECHANICS.md", "SKILL.md", "agents/openai.yaml"]
+disposition: PASS_EXACT_CONTENT
+prior_registered_verification: "verified 17/20 on 2026-08-29 at 6654f6b60cd9d5be8b54c6fafe44346dabeb3b76; history only, it named SKILL.md and not the rest of the package"
+review_evidence: registry/reviews/outside-78-complete-package-review-20261224.json#record=mattpocock-skills/writing-for-agents
+security_evidence: registry/security/outside-78-skillspector-20261224.json#record=mattpocock-skills/writing-for-agents
 tags:
   use_case: [skill-authoring, agent-development, writing, documentation, context-management]
   lifecycle: [design, implementation, maintenance]
   characteristic: [context-efficient, progressive-disclosure, maintainability, contract-first]
   authority: [generate-only]
   portability: [high]
-notes: "Rubric: trigger precision 2, procedural clarity 2, authority and safety 2, failure handling 1, evidence discipline 1, dependency coherence 2, portability honesty 2, usefulness/differentiation 2, adversarial resilience 1, effectiveness design 2. Strong context-pointer model, progressive-disclosure hierarchy, completion-criterion design, co-location and single-source-of-truth discipline, and explicit pruning of stale/no-op instructions. Several claims about attention, negation, and pretrained leading words are design hypotheses rather than independently established guarantees, so evidence scoring is conservative. Exact pinned fingerprint confirmed. Behavioral validation remains pending."
+notes: "Pure writing advice in two files, both present and read. It runs nothing, writes nothing by itself, uses no network and has no outside effects or hidden orders. Limits: Its advice to prune and to avoid prohibitions could lead a careless agent to soften safety rules in a user's file. Claims about agent behaviour have no evidence given. Static reading only; nothing was run."

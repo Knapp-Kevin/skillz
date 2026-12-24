@@ -12,13 +12,14 @@ upstream_revision: e7a5e58b7d08dbadf66e4121b06c449e4faa2fb4
 upstream_last_updated_at: 2026-03-18T17:22:45Z
 source_last_pushed_at: 2026-08-29T07:28:04Z
 curated_at: 2026-08-29
-last_checked_at: 2026-08-29
+last_checked_at: 2026-12-24
 availability: vendored
 local_path: skills/sources/knowledge-work-plugins/cowork-plugin-management/skills/create-cowork-plugin/SKILL.md
 permission_tier: mutating
 portability: low
-review_status: curated-source-reviewed
+review_status: unverified-review-deferred
 dependency_status: claude-cowork-environment-dependent
 dependencies: Claude Cowork desktop environment, writable outputs directory, plugin filesystem access, optional Claude plugin validator, and packaging capability
-import_eligibility: already-vendored
-rationale: Well-scoped first-party Cowork authoring workflow with explicit compatibility, minimum-component planning, confirmation gates before implementation, progressive disclosure, least-privilege credential guidance, validation fallback, and deterministic packaging instructions. Low portability is intrinsic and honestly declared rather than a quality defect.
+import_eligibility: reference-only
+rationale: "The readers disagreed. The first passed it. The second found that repackaging adds to an existing archive (SKILL.md line 248), so a file removed from the plugin can still ship. Complete-package review 2026-12-24; see the verification record."
+package_tree_sha: ad9049127766be6681b6c9ce05635f47a68b3dd3

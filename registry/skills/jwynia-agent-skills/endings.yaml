@@ -12,7 +12,7 @@ package_tree_sha: d1457e9ae63acfc3c12caac416aafb4534a80193
 upstream_revision: 99a879745e03899987cde34b17e66f12a1e32ef5
 upstream_last_updated_at: 2026-02-15T03:24:59Z
 curated_at: 2026-09-29
-last_checked_at: 2026-09-29
+last_checked_at: 2026-12-24
 availability: external
 permission_tier: mutating
 portability: medium
@@ -21,4 +21,4 @@ dependency_status: host-runtime-and-filesystem-conditional
 relationships: Complements key-moments, character-arc, scene-sequencing, theme work, and revision for resolution design and setup/payoff checks.
 dependencies: Exact package includes read-only Deno helpers ending-check.ts and setup-payoff.ts; helper outputs are regex heuristics. Unchanged workflow also requires writable project output persistence.
 import_eligibility: verified-unchanged-reference
-rationale: Strong ending-design framework with useful setup/payoff and resolution checks. Verified 15/20 only when helper detections and pacing/type labels are treated as human-review heuristics rather than literary truth; behavioral validation not run.
+rationale: "Both bundled scripts were read whole. They read one named story file or inline text and print a report, with no network, writes or imports. Saving is asked first and other skills are optional hand-offs. Complete-package review 2026-12-24; see the verification record."

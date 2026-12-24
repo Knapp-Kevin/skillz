@@ -12,7 +12,7 @@ package_tree_sha: 94f4f9f3759db121ad313b74489f33771a6db7ad
 upstream_revision: 99a879745e03899987cde34b17e66f12a1e32ef5
 upstream_last_updated_at: 2026-02-15T03:24:59Z
 curated_at: 2026-09-29
-last_checked_at: 2026-09-29
+last_checked_at: 2026-12-24
 availability: external
 permission_tier: mutating
 portability: medium
@@ -21,4 +21,4 @@ dependency_status: host-filesystem-conditional
 relationships: Publishing-copy diagnostic/generative reference for blurbs, descriptions, queries, taglines, and positioning; downstream of manuscript/story work rather than core narrative composition.
 dependencies: Exact package includes Amazon, blurb, query, and tagline templates. Platform and agent-market conventions are volatile and require current external verification before operational use; no external publication/send authority is granted.
 import_eligibility: verified-unchanged-reference
-rationale: Useful bounded copy framework. Amazon KDP description/HTML premise was freshness-checked against current official KDP guidance on 2026-09-29; other publishing-market conventions remain heuristics. Verified 15/20; behavioral validation not run.
+rationale: "Plain writing guidance with four bundled templates. No scripts, commands, installs or network use. It asks where to save before writing. Other skills are optional hand-offs. All scanner hits are ordinary fiction or drafting text. Complete-package review 2026-12-24; see the verification record."

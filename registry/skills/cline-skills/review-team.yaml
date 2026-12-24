@@ -11,13 +11,14 @@ source_snapshot_revision: 26378461e978f2b4e2e6d67b57121b86b2a79ba5
 upstream_revision: 08473edb6a3f41dd0b495b69303cf3d0cd9c670d
 upstream_last_updated_at: 2026-05-17T05:22:26Z
 curated_at: 2026-08-28
-last_checked_at: 2026-08-28
+last_checked_at: 2026-12-24
 availability: vendored
 local_path: skills/sources/cline-skills/skills/review-team/SKILL.md
 permission_tier: mutate-on-explicit-iterate
 portability: medium
-review_status: verified-structured
+review_status: curated-source-reviewed
 dependency_status: source-intact
 dependencies: reviewer prompt set under skills/review-team/reviewers plus host subagent capability
-import_eligibility: already-vendored
-rationale: Strong independent specialist-review orchestration with evidence-based aggregation, explicit single versus iterative authority, bounded reruns, and an intact reviewer dependency set.
+import_eligibility: verified-unchanged-reference
+rationale: "Text only. All eleven reviewer prompts are present. Default mode only reviews and reports; fixing needs an explicit request, uses project checks and has a stop rule. Root Apache-2.0 licence applies. Complete-package review 2026-12-24; see the verification record."
+package_tree_sha: d526a5e16fe51dc552368ecc4eba52d527e8820b

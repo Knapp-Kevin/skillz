@@ -12,7 +12,7 @@ package_tree_sha: ef5d8cd73fdc4efa6379e9b00a6ebeec950728d1
 upstream_revision: 99a879745e03899987cde34b17e66f12a1e32ef5
 upstream_last_updated_at: 2026-02-15T03:24:59Z
 curated_at: 2026-09-29
-last_checked_at: 2026-09-29
+last_checked_at: 2026-12-24
 availability: external
 permission_tier: mutating
 portability: low
@@ -21,4 +21,4 @@ dependency_status: host-runtime-and-filesystem-required
 relationships: Functional-analysis reference for separating structural, character, emotional, thematic, relational, and stylistic functions before adaptation or synthesis.
 dependencies: Exact package includes two data files and three Deno helpers. Genre beat percentages and emotional expectations are heuristic templates; lawful source access, copyright boundaries, and human interpretation remain external requirements.
 import_eligibility: verified-unchanged-reference
-rationale: Strong function-first analysis scaffold with useful form/function separation. Verified 15/20 only when hard-coded genre positions are treated as heuristics and outputs are not represented as objective measurement, originality proof, or adaptation-rights clearance. Behavioral validation not run.
+rationale: "All three scripts and both data files were read whole. Scripts only print templates or check one named JSON file. No network or write calls. Output location is asked when no library exists. One documented batch command does not work. Complete-package review 2026-12-24; see the verification record."

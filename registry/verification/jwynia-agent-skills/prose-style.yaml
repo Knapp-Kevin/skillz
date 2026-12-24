@@ -2,18 +2,30 @@ schema_version: 1
 skill_name: prose-style
 source_id: jwynia-agent-skills
 source_snapshot_revision: e02ec7e226a6e4f8419fd3b88a1d8e472d421b32
-fingerprint_algorithm: git-blob-sha1
-content_blob_sha: 076d4fbd0847ccc1c3f61cf97557a09cc9f71925
+source_path: skills/creative/fiction/craft/prose-style/SKILL.md
+fingerprint_algorithm: git-tree-sha1
+content_blob_sha: dddeec7961592581d54463ea955aefda99761a12
+skill_md_blob_sha: 076d4fbd0847ccc1c3f61cf97557a09cc9f71925
+package_tree_sha: dddeec7961592581d54463ea955aefda99761a12
 characterized_at: 2026-09-29
-last_verified_at: 2026-09-29
+last_verified_at: 2026-12-24
 verification_status: verified
-verification_basis: individual-structured-static-review
+verification_basis: complete-package-structured-static-review
 validation_status: not-run
-rubric_score: 17/20
+package_security_status: findings-reviewed
+rubric_score: not-scored
+reader_isolation: partial
+independent_readers: 2
+package_file_count: 3
+package_files_inspected: ["SKILL.md", "scripts/prose-check.ts", "scripts/rhythm.ts"]
+disposition: PASS_EXACT_CONTENT
+prior_registered_verification: "verified 17/20 on 2026-09-29 at e02ec7e226a6e4f8419fd3b88a1d8e472d421b32; history only, it named SKILL.md and not the rest of the package"
+review_evidence: registry/reviews/outside-78-complete-package-review-20261224.json#record=jwynia-agent-skills/prose-style
+security_evidence: registry/security/outside-78-skillspector-20261224.json#record=jwynia-agent-skills/prose-style
 tags:
   use_case: [writing]
   lifecycle: [implementation, verification]
   characteristic: [human-review, iterative, evidence-first]
   authority: [mutating]
   portability: [medium]
-notes: "Strong last-mile trigger boundary, multi-level prose diagnosis, explicit caveat against mechanical rule-following, and clear handoffs when the problem is structural. Optional source helpers are local/read-only. Persistence requires user-selected destination before writes. Source includes attributed craft quotations/reference material; unchanged use remains subject to ordinary copyright constraints on output. Behavioral validation not run. Reviewed in #384."
+notes: "Everything a normal run needs is in the package. Both scripts were read whole: no imports, no network, no writes; they read one named file or given text and print. Saving notes asks for the location first. Other skills are optional hand-offs. Limits: Rough pattern counts: the adjective-stack check flags ordinary phrases. The file name must be the first argument. Needs Deno, no fallback stated. --allow-read is not limited to one file. Licence text missing. Static reading only; nothing was run."

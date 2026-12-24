@@ -6,18 +6,18 @@ source_repository: https://github.com/mattpocock/skills
 source_path: skills/engineering/code-review/SKILL.md
 source_class: community-vetted
 license: MIT
-relationship: vendored-reference
-source_snapshot_revision: 6654f6b60cd9d5be8b54c6fafe44346dabeb3b76
-upstream_revision: 5c89081d4bbeb3d039a42093653f90bb698d780e
-upstream_last_updated_at: 2026-08-19T13:01:26Z
+relationship: external-reference
+source_snapshot_revision: 688f28b1fffc493a91d0d92f4a41ec1a8a853194
+upstream_revision: 665a2d04a818b88e57e5f535f958794134857c25
+upstream_last_updated_at: 2026-12-14T16:37:26Z
 curated_at: 2026-08-28
-last_checked_at: 2026-08-28
-availability: vendored
-local_path: skills/sources/mattpocock-skills/skills/engineering/code-review/SKILL.md
+last_checked_at: 2026-12-24
+availability: external
 permission_tier: read-only
 portability: medium
-review_status: curated-vendored
+review_status: curated-external
 dependency_status: source-intact
 dependencies: relies on repository standards/spec evidence and docs/agents/issue-tracker.md conventions supplied by the intact source
-import_eligibility: already-vendored
-rationale: Strong two-axis review model keeps standards conformance separate from spec fidelity, reducing the chance that one kind of success masks failure on the other axis.
+import_eligibility: verified-unchanged-reference
+rationale: "Complete in one folder and read-only. It runs git queries and two review sub-agents. The missing tracker setup only affects fetching a linked issue; the skill falls back to a path, a repo search, asking, or skipping that half. Complete-package review 2026-12-24; see the verification record."
+package_tree_sha: a9a6c457e738cf5761263878fb5a85c80b464b62

@@ -10,7 +10,7 @@ relationship: external-reference
 source_snapshot_revision: e02ec7e226a6e4f8419fd3b88a1d8e472d421b32
 package_tree_sha: dddeec7961592581d54463ea955aefda99761a12
 curated_at: 2026-09-29
-last_checked_at: 2026-09-29
+last_checked_at: 2026-12-24
 availability: external
 permission_tier: mutating
 portability: medium
@@ -19,4 +19,4 @@ dependency_status: host-filesystem-required
 relationships: Hands off structural/dialogue issues to revision, dialogue, scene-sequencing, and story-sense; source-owned analysis helpers are optional.
 dependencies: Writable project filesystem for required output persistence; optional local read-only Deno prose/rhythm analyzers; user is asked where to save before writing.
 import_eligibility: verified-unchanged-reference
-rationale: Detailed sentence-level diagnostic with explicit prerequisite that structure be stable, useful anti-patterns, and non-rewrite boundary. Persistence is user-authorized. Exact-version static review passed 17/20; behavioral validation not run.
+rationale: "Everything a normal run needs is in the package. Both scripts were read whole: no imports, no network, no writes; they read one named file or given text and print. Saving notes asks for the location first. Other skills are optional hand-offs. Complete-package review 2026-12-24; see the verification record."

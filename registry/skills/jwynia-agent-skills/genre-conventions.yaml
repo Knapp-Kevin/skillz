@@ -12,13 +12,13 @@ package_tree_sha: e2190832db1d82bcf9c03ac67d736ac6c6aca3d7
 upstream_revision: 99a879745e03899987cde34b17e66f12a1e32ef5
 upstream_last_updated_at: 2026-02-15T03:24:59Z
 curated_at: 2026-09-29
-last_checked_at: 2026-09-29
+last_checked_at: 2026-12-24
 availability: external
 permission_tier: mutating
 portability: medium
-review_status: curated-external
+review_status: rejected-unchanged
 dependency_status: host-runtime-and-filesystem-conditional
 relationships: Routes character, scene, cliché, and worldbuilding problems to sibling fiction skills.
 dependencies: Package includes static genre-elements data and three Deno helpers. Core framework is usable without helpers; helper execution assumes Deno, and genre-elements.ts imports pinned Deno std path utilities remotely. Unchanged workflow also requires output persistence.
-import_eligibility: verified-unchanged-reference
-rationale: Useful genre-promise diagnostic with complete bundled support material. Verified at the 15/20 threshold with explicit caveat that regex scores, blend ratios, and genre requirements are authoring heuristics rather than empirical truth. Behavioral validation not run.
+import_eligibility: rejected-unchanged-reference
+rationale: "genre-elements.ts statically imports a module from deno.land, so its first run downloads and executes outside code. SKILL.md shows it as a local read-only command, never mentions the download and never asks. Offline and uncached, the script cannot start. Complete-package review 2026-12-24; see the verification record."

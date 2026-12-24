@@ -6,18 +6,18 @@ source_repository: https://github.com/cloudflare/skills
 source_path: skills/durable-objects/SKILL.md
 source_class: official
 license: Apache-2.0
-relationship: vendored-reference
-source_snapshot_revision: f96bff754e428838818017f75817f0f9428acd48
-upstream_revision: d3113039790f64e052ff80f351190da65e9b7510
-upstream_last_updated_at: 2026-03-03T15:30:51Z
+relationship: external-reference
+source_snapshot_revision: 632f781b4a1f889050af7dbf70e83375135ba1ad
+upstream_revision: 5e8ada83202d9abd883f2afe79098a123491bdf9
+upstream_last_updated_at: 2026-10-30T02:56:20Z
 curated_at: 2026-08-29
-last_checked_at: 2026-08-29
-availability: vendored
-local_path: skills/sources/cloudflare-skills/skills/durable-objects/SKILL.md
+last_checked_at: 2026-12-24
+availability: external
 permission_tier: mutate-on-explicit-user-request
 portability: medium
-review_status: verified-structured
+review_status: rejected-unchanged
 dependency_status: source-intact-current-docs-required
 dependencies: Bundled Durable Objects rules/testing/Workers references; current Durable Objects docs/API; Wrangler configuration and @cloudflare/vitest-pool-workers for implementation/testing
-import_eligibility: already-vendored
-rationale: Focused Durable Objects authoring and review skill with clear use and non-use boundaries, current-doc retrieval, concurrency/storage anti-patterns, migration/config guidance, and concrete testing patterns. It is Cloudflare-specific and less explicit about approval and recovery than the strongest operational skills.
+import_eligibility: rejected-unchanged-reference
+rationale: "Core class, storage and alarm guidance is included, but for tests, a listed use, the agent is told to follow setup, installation and migration steps on web pages outside the package, without asking. Under the guide that is an open remote-instructions finding. Complete-package review 2026-12-24; see the verification record."
+package_tree_sha: d6a4d7ccb05288d44da0cfc27ce13976bdf44df9

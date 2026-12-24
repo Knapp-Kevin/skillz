@@ -1,19 +1,32 @@
 schema_version: 1
 skill_name: adaptation
 source_id: danjdewhurst-story-skills
-source_snapshot_revision: b113a8298ae5deb37929a5b1d0cc1536d98a508c
-fingerprint_algorithm: git-blob-sha1
-content_blob_sha: fb78773232ae22851ac6bd3ea179bf5dac196de5
+source_snapshot_revision: 04708e77ff2905c1d32906c810939dbd55a8e4dd
+registered_source_pin_unchanged: b113a8298ae5deb37929a5b1d0cc1536d98a508c
+source_path: skills/adaptation/SKILL.md
+fingerprint_algorithm: git-tree-sha1
+content_blob_sha: f84a64ca4a58bf3687110a442786c9044b2ce1b5
+skill_md_blob_sha: c68580a2d9ee1a4c34fc3a4f4af35c351622eb5b
+package_tree_sha: f84a64ca4a58bf3687110a442786c9044b2ce1b5
 characterized_at: 2026-09-29
-last_verified_at: 2026-09-29
-verification_status: verified
-verification_basis: individual-structured-static-review
+last_verified_at: 2026-12-24
+verification_status: rejected
+verification_basis: complete-package-structured-static-review
 validation_status: not-run
-rubric_score: 17/20
+package_security_status: incomplete
+rubric_score: not-scored
+reader_isolation: partial
+independent_readers: 1
+package_file_count: 7
+package_files_inspected: ["SKILL.md", "references/audiobook.md", "references/comics-script.md", "references/fountain.md", "references/interactive-fiction.md", "references/picture-book.md", "references/translation.md"]
+disposition: REJECT_UNCHANGED
+prior_registered_verification: "verified 17/20 on 2026-09-29 at b113a8298ae5deb37929a5b1d0cc1536d98a508c; history only, it named SKILL.md and not the rest of the package"
+review_evidence: registry/reviews/outside-78-complete-package-review-20261224.json#record=danjdewhurst-story-skills/adaptation
+security_evidence: registry/security/outside-78-skillspector-20261224.json#record=danjdewhurst-story-skills/adaptation
 tags:
   use_case: [writing]
   lifecycle: [release]
   characteristic: [human-review, iterative, synthesis]
   authority: [mutating]
   portability: [medium]
-notes: "Rubric: trigger precision 2, procedural clarity 2, authority and safety 1, failure handling 2, evidence discipline 2, dependency coherence 1, portability honesty 1, usefulness/differentiation 2, adversarial resilience 2, effectiveness design 2. Complete package tree reviewed; behavioral validation not run. Issue #387."
+notes: "The translation mode says 'require CLI or stop', and the Story CLI is not in the package. An advertised normal run therefore always stops when this folder is copied alone. No malicious content found. Static reading only; nothing was run."

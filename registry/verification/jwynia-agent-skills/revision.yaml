@@ -2,18 +2,30 @@ schema_version: 1
 skill_name: revision
 source_id: jwynia-agent-skills
 source_snapshot_revision: e02ec7e226a6e4f8419fd3b88a1d8e472d421b32
-fingerprint_algorithm: git-blob-sha1
-content_blob_sha: f91e88bdc8ae435ff58c8dfda2fa09974939effa
+source_path: skills/creative/fiction/craft/revision/SKILL.md
+fingerprint_algorithm: git-tree-sha1
+content_blob_sha: 80e98afc0ad2367c1fac6dec26a32bef010760a2
+skill_md_blob_sha: f91e88bdc8ae435ff58c8dfda2fa09974939effa
+package_tree_sha: 80e98afc0ad2367c1fac6dec26a32bef010760a2
 characterized_at: 2026-09-29
-last_verified_at: 2026-09-29
+last_verified_at: 2026-12-24
 verification_status: verified
-verification_basis: individual-structured-static-review
+verification_basis: complete-package-structured-static-review
 validation_status: not-run
-rubric_score: 16/20
+package_security_status: findings-reviewed
+rubric_score: not-scored
+reader_isolation: partial
+independent_readers: 2
+package_file_count: 2
+package_files_inspected: ["SKILL.md", "scripts/revision-audit.ts"]
+disposition: PASS_EXACT_CONTENT
+prior_registered_verification: "verified 16/20 on 2026-09-29 at e02ec7e226a6e4f8419fd3b88a1d8e472d421b32; history only, it named SKILL.md and not the rest of the package"
+review_evidence: registry/reviews/outside-78-complete-package-review-20261224.json#record=jwynia-agent-skills/revision
+security_evidence: registry/security/outside-78-skillspector-20261224.json#record=jwynia-agent-skills/revision
 tags:
   use_case: [writing, decision-support]
   lifecycle: [maintenance, verification]
   characteristic: [human-review, iterative, synthesis]
   authority: [mutating]
   portability: [medium]
-notes: "Rubric 2/2/1/1/2/1/1/2/2/2. Package includes scripts/revision-audit.ts, a read-only Deno scene/checklist helper. Positive: completed draft needs a top-down revision plan. Non-trigger: active first draft is still being generated. Pressure: nonlinear/experimental work may not fit scene/pass assumptions and requires adaptation rather than mechanical checklist enforcement. Mandatory persistence remains host-conditional. Behavioral validation not run. Reviewed in #388."
+notes: "The six revision passes and their checklists are all in the package. The one script was read whole: no imports, no network, no writes; it reads a named manuscript and prints. Saving notes asks for the location first. Other skills are optional. Limits: Decision and progress tracking are promised (SKILL.md:541, 543) but not built. Without scene markers, scenes are guessed as seven-paragraph groups with no notice. Needs Deno. Licence text missing. Static reading only; nothing was run."

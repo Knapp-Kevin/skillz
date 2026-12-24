@@ -1,19 +1,32 @@
 schema_version: 1
 skill_name: scene-craft
 source_id: danjdewhurst-story-skills
-source_snapshot_revision: b113a8298ae5deb37929a5b1d0cc1536d98a508c
-fingerprint_algorithm: git-blob-sha1
-content_blob_sha: 9052a835ca9d2a73d479a9481deb9c0a13c1165c
+source_snapshot_revision: 04708e77ff2905c1d32906c810939dbd55a8e4dd
+registered_source_pin_unchanged: b113a8298ae5deb37929a5b1d0cc1536d98a508c
+source_path: skills/scene-craft/SKILL.md
+fingerprint_algorithm: git-tree-sha1
+content_blob_sha: 6706465323568f3eba0398f26ce8dc4efd1d9c21
+skill_md_blob_sha: 83ea6c00d6a9b06ec343519e428ad6a53050ee87
+package_tree_sha: 6706465323568f3eba0398f26ce8dc4efd1d9c21
 characterized_at: 2026-09-29
-last_verified_at: 2026-09-29
-verification_status: verified
-verification_basis: individual-structured-static-review
+last_verified_at: 2026-12-24
+verification_status: rejected
+verification_basis: complete-package-structured-static-review
 validation_status: not-run
-rubric_score: 18/20
+package_security_status: incomplete
+rubric_score: not-scored
+reader_isolation: partial
+independent_readers: 1
+package_file_count: 9
+package_files_inspected: ["SKILL.md", "references/deep-pov.md", "references/dialogue-subtext.md", "references/exposition.md", "references/flashbacks-time.md", "references/openings.md", "references/scene-cards.md", "references/scene-sequel.md", "references/try-fail.md"]
+disposition: REJECT_UNCHANGED
+prior_registered_verification: "verified 18/20 on 2026-09-29 at b113a8298ae5deb37929a5b1d0cc1536d98a508c; history only, it named SKILL.md and not the rest of the package"
+review_evidence: registry/reviews/outside-78-complete-package-review-20261224.json#record=danjdewhurst-story-skills/scene-craft
+security_evidence: registry/security/outside-78-skillspector-20261224.json#record=danjdewhurst-story-skills/scene-craft
 tags:
   use_case: [writing]
   lifecycle: [implementation]
   characteristic: [human-review, iterative, synthesis]
   authority: [mutating]
   portability: [medium]
-notes: "Rubric: trigger precision 2, procedural clarity 2, authority and safety 2, failure handling 2, evidence discipline 2, dependency coherence 1, portability honesty 1, usefulness/differentiation 2, adversarial resilience 2, effectiveness design 2. Complete package reviewed; behavioral validation not run. Issue #387."
+notes: "The sequel guide orders the agent to test each decision against theme-craft/references/lie-truth.md, a file in another skill, with no 'if available' and no fallback. Sequels are an advertised use. Nothing unsafe was found. Static reading only; nothing was run."

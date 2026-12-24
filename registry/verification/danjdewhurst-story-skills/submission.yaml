@@ -1,19 +1,32 @@
 schema_version: 1
 skill_name: submission
 source_id: danjdewhurst-story-skills
-source_snapshot_revision: b113a8298ae5deb37929a5b1d0cc1536d98a508c
-fingerprint_algorithm: git-blob-sha1
-content_blob_sha: 77ef29a25a4c95cccb1e17b953536bae31970f4e
+source_snapshot_revision: 04708e77ff2905c1d32906c810939dbd55a8e4dd
+registered_source_pin_unchanged: b113a8298ae5deb37929a5b1d0cc1536d98a508c
+source_path: skills/submission/SKILL.md
+fingerprint_algorithm: git-tree-sha1
+content_blob_sha: 92032f58b33a67fa68313384461a80a1e6d60864
+skill_md_blob_sha: 1844ba9aa6a9a2b4c59e414f1fdd435029c303e5
+package_tree_sha: 92032f58b33a67fa68313384461a80a1e6d60864
 characterized_at: 2026-09-29
-last_verified_at: 2026-09-29
-verification_status: verified
-verification_basis: individual-structured-static-review
+last_verified_at: 2026-12-24
+verification_status: rejected
+verification_basis: complete-package-structured-static-review
 validation_status: not-run
-rubric_score: 16/20
+package_security_status: incomplete
+rubric_score: not-scored
+reader_isolation: partial
+independent_readers: 1
+package_file_count: 8
+package_files_inspected: ["SKILL.md", "references/blurb.md", "references/comp-titles.md", "references/manuscript.md", "references/query-letter.md", "references/short-fiction-markets.md", "references/tracker-template.md", "references/word-count-norms.md"]
+disposition: REJECT_UNCHANGED
+prior_registered_verification: "verified 16/20 on 2026-09-29 at b113a8298ae5deb37929a5b1d0cc1536d98a508c; history only, it named SKILL.md and not the rest of the package"
+review_evidence: registry/reviews/outside-78-complete-package-review-20261224.json#record=danjdewhurst-story-skills/submission
+security_evidence: registry/security/outside-78-skillspector-20261224.json#record=danjdewhurst-story-skills/submission
 tags:
   use_case: [writing]
   lifecycle: [release]
   characteristic: [evidence-first, human-review, risk-aware]
   authority: [mutating]
   portability: [medium]
-notes: "Rubric: trigger precision 2, procedural clarity 2, authority and safety 1, failure handling 1, evidence discipline 2, dependency coherence 1, portability honesty 1, usefulness/differentiation 2, adversarial resilience 2, effectiveness design 2. Skill prepares artifacts but author owns actual submission/send; behavioral validation not run. Issue #387."
+notes: "For every new pitch the skill orders use of story-init's title-logline.md, which is not in the package, with no fallback. The manuscript build also has no manual route without the CLI. Otherwise honest and never sends. Static reading only; nothing was run."

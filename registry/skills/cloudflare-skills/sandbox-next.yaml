@@ -6,18 +6,18 @@ source_repository: https://github.com/cloudflare/skills
 source_path: skills/sandbox-next/SKILL.md
 source_class: official
 license: Apache-2.0
-relationship: vendored-reference
-source_snapshot_revision: f96bff754e428838818017f75817f0f9428acd48
-upstream_revision: f96bff754e428838818017f75817f0f9428acd48
-upstream_last_updated_at: 2026-08-07T17:44:33Z
+relationship: external-reference
+source_snapshot_revision: 632f781b4a1f889050af7dbf70e83375135ba1ad
+upstream_revision: 29de2b2f187f5ddbcbac048d1a480298e76d619a
+upstream_last_updated_at: 2026-10-27T22:27:50Z
 curated_at: 2026-08-29
-last_checked_at: 2026-08-29
-availability: vendored
-local_path: skills/sources/cloudflare-skills/skills/sandbox-next/SKILL.md
+last_checked_at: 2026-12-24
+availability: external
 permission_tier: mutate-on-explicit-user-request
 portability: low
-review_status: verified-structured
+review_status: rejected-unchanged
 dependency_status: external-current-docs-and-types-required
 dependencies: "@cloudflare/sandbox@next and matching preview container image; current Sandbox 1.0 preview docs; installed preview types; bundled quick-reference/examples"
-import_eligibility: already-vendored
-rationale: Strong preview-line Sandbox implementation gate that prevents stable/next API mixing, explains process and terminal lifetime semantics, keeps live credentials out of sandbox environment, retrieves current docs and types, and provides pre-ship checks.
+import_eligibility: rejected-unchanged-reference
+rationale: "Calls itself a retrieval map, not a manual. First-app configuration, Dockerfile, terminal and error guidance are absent, and nearly all preview links use one address that the package also labels as the stable documentation. Complete-package review 2026-12-24; see the verification record."
+package_tree_sha: 9ec0d4a11e188ca3f296d8b7e2944ac5b1bb153f

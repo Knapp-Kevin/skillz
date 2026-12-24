@@ -2,19 +2,30 @@ schema_version: 1
 skill_name: to-questionnaire
 source_id: mattpocock-skills
 source_snapshot_revision: 6654f6b60cd9d5be8b54c6fafe44346dabeb3b76
-local_path: skills/sources/mattpocock-skills/skills/productivity/to-questionnaire/SKILL.md
-fingerprint_algorithm: git-blob-sha1
-content_blob_sha: dadd0c00d6a350acaa15bb9ca1b96b20ead684ca
+source_path: skills/productivity/to-questionnaire/SKILL.md
+fingerprint_algorithm: git-tree-sha1
+content_blob_sha: 46dfbeeba12a9e52eef446676f42e7551023d9a9
+skill_md_blob_sha: dadd0c00d6a350acaa15bb9ca1b96b20ead684ca
+package_tree_sha: 46dfbeeba12a9e52eef446676f42e7551023d9a9
 characterized_at: 2026-08-29
-last_verified_at: 2026-08-29
+last_verified_at: 2026-12-24
 verification_status: verified
-verification_basis: structured-static-review
+verification_basis: complete-package-structured-static-review
 validation_status: not-run
-rubric_score: 18/20
+package_security_status: findings-reviewed
+rubric_score: not-scored
+reader_isolation: partial
+independent_readers: 2
+package_file_count: 2
+package_files_inspected: ["SKILL.md", "agents/openai.yaml"]
+disposition: PASS_EXACT_CONTENT
+prior_registered_verification: "verified 18/20 on 2026-08-29 at 6654f6b60cd9d5be8b54c6fafe44346dabeb3b76; history only, it named SKILL.md and not the rest of the package"
+review_evidence: registry/reviews/outside-78-complete-package-review-20261224.json#record=mattpocock-skills/to-questionnaire
+security_evidence: registry/security/outside-78-skillspector-20261224.json#record=mattpocock-skills/to-questionnaire
 tags:
   use_case: [communication, decision-support, documentation]
   lifecycle: [planning]
   characteristic: [human-review, progressive-disclosure, context-efficient, traceable]
   authority: [mutating]
   portability: [high]
-notes: "Rubric: trigger precision 2, procedural clarity 2, authority and safety 2, failure handling 1, evidence discipline 1, dependency coherence 2, portability honesty 2, usefulness/differentiation 2, adversarial resilience 2, effectiveness design 2. Excellent separation between questions the user can answer and the knowledge gap owned by the recipient, explicit completion criteria for each phase, important-first ordering, and a coverage check before completion. It creates a local Markdown artifact as requested and has modest explicit handling for incomplete user input/file-write failures. Behavioral validation remains pending."
+notes: "Started only by the user, complete in one file. It asks two short sets of questions, writes one Markdown questionnaire in the current folder and reports the path. It does not send it to anyone. Limits: No reminder to check the context paragraph for confidential details before the document goes to someone else. Static reading only; nothing was run."

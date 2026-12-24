@@ -1,19 +1,33 @@
 schema_version: 1
 skill_name: story-maintenance
 source_id: danjdewhurst-story-skills
-source_snapshot_revision: b113a8298ae5deb37929a5b1d0cc1536d98a508c
-fingerprint_algorithm: git-blob-sha1
-content_blob_sha: 32207d075892cd679fc36cb7f1765aa5d8e0e02b
+source_snapshot_revision: 04708e77ff2905c1d32906c810939dbd55a8e4dd
+registered_source_pin_unchanged: b113a8298ae5deb37929a5b1d0cc1536d98a508c
+source_path: skills/story-maintenance/SKILL.md
+fingerprint_algorithm: git-tree-sha1
+content_blob_sha: 763b1de106f838db67cac4a4b8a8a81d1a409afe
+skill_md_blob_sha: 31add2ffe7c742020a83d5143915617d38b732e3
+package_tree_sha: 763b1de106f838db67cac4a4b8a8a81d1a409afe
 characterized_at: 2026-09-29
-last_verified_at: 2026-09-29
-verification_status: verified
-verification_basis: individual-structured-static-review
+last_verified_at: 2026-12-24
+verification_status: unverified
+verification_basis: complete-package-structured-static-review
 validation_status: not-run
-rubric_score: 16/20
+package_security_status: incomplete
+rubric_score: not-scored
+reader_isolation: partial
+independent_readers: 1
+package_file_count: 8
+package_files_inspected: ["SKILL.md", "references/builds.md", "references/commands.md", "references/continuity-checks.md", "references/conventions.md", "references/editing-commands.md", "scripts/package.json"]
+package_files_not_inspected: ["scripts/story.js"]
+disposition: DEFERRED_NO_REVIEW_IN_FORCE
+prior_registered_verification: "verified 16/20 on 2026-09-29 at b113a8298ae5deb37929a5b1d0cc1536d98a508c; history only, it named SKILL.md and not the rest of the package"
+review_evidence: registry/reviews/outside-78-complete-package-review-20261224.json#record=danjdewhurst-story-skills/story-maintenance
+security_evidence: registry/security/outside-78-skillspector-20261224.json#record=danjdewhurst-story-skills/story-maintenance
 tags:
   use_case: [writing]
   lifecycle: [maintenance]
   characteristic: [deterministic, evidence-first, human-review, risk-aware]
   authority: [mutating]
   portability: [medium]
-notes: "Rubric: trigger precision 2, procedural clarity 2, authority and safety 1, failure handling 1, evidence discipline 2, dependency coherence 1, portability honesty 1, usefulness/differentiation 2, adversarial resilience 2, effectiveness design 2. Package review included bundled scripts/story.js and package.json; destructive operations are explicit named maintenance commands. Behavioral validation not run. Issue #387."
+notes: "The other seven files were read and hold no blocking problem. scripts/story.js, a 2 MB generated program that does the work, was not read: it can only be cleared by rebuilding it from readable source, which was not done, and the scanner did not finish on it. Static reading only; nothing was run."

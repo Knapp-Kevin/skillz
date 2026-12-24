@@ -178,7 +178,7 @@
         },
         {
           "id": "vercel-agent-skills/vercel-react-native-skills",
-          "verification_status": "verified",
+          "verification_status": "rejected",
           "validation_status": "not-run",
           "static_score": "16/20",
           "review_evidence_path": "registry/verification/vercel-agent-skills/vercel-react-native-skills.yaml",
@@ -3719,7 +3719,7 @@
       "evidence_preview": [
         {
           "id": "danjdewhurst-story-skills/plot-structure",
-          "verification_status": "verified",
+          "verification_status": "rejected",
           "validation_status": "not-run",
           "static_score": null,
           "review_evidence_path": "registry/verification/danjdewhurst-story-skills/plot-structure.yaml",
@@ -3729,7 +3729,7 @@
         },
         {
           "id": "danjdewhurst-story-skills/chapter-writing",
-          "verification_status": "verified",
+          "verification_status": "rejected",
           "validation_status": "not-run",
           "static_score": "18/20",
           "review_evidence_path": "registry/verification/danjdewhurst-story-skills/chapter-writing.yaml",
@@ -3809,7 +3809,7 @@
         },
         {
           "id": "danjdewhurst-story-skills/premise-workshop",
-          "verification_status": "verified",
+          "verification_status": "rejected",
           "validation_status": "not-run",
           "static_score": "18/20",
           "review_evidence_path": "registry/verification/danjdewhurst-story-skills/premise-workshop.yaml",
@@ -3821,7 +3821,7 @@
         },
         {
           "id": "danjdewhurst-story-skills/discovery-drafting",
-          "verification_status": "verified",
+          "verification_status": "rejected",
           "validation_status": "not-run",
           "static_score": "17/20",
           "review_evidence_path": "registry/verification/danjdewhurst-story-skills/discovery-drafting.yaml",
@@ -3833,7 +3833,7 @@
         },
         {
           "id": "danjdewhurst-story-skills/editorial-review",
-          "verification_status": "verified",
+          "verification_status": "rejected",
           "validation_status": "not-run",
           "static_score": "17/20",
           "review_evidence_path": "registry/verification/danjdewhurst-story-skills/editorial-review.yaml",
@@ -3845,7 +3845,7 @@
         },
         {
           "id": "danjdewhurst-story-skills/line-editing",
-          "verification_status": "verified",
+          "verification_status": "rejected",
           "validation_status": "not-run",
           "static_score": "18/20",
           "review_evidence_path": "registry/verification/danjdewhurst-story-skills/line-editing.yaml",
@@ -3869,7 +3869,7 @@
         },
         {
           "id": "danjdewhurst-story-skills/character-management",
-          "verification_status": "verified",
+          "verification_status": "rejected",
           "validation_status": "not-run",
           "static_score": "18/20",
           "review_evidence_path": "registry/verification/danjdewhurst-story-skills/character-management.yaml",
@@ -3881,7 +3881,7 @@
         },
         {
           "id": "danjdewhurst-story-skills/worldbuilding",
-          "verification_status": "verified",
+          "verification_status": "unverified",
           "validation_status": "not-run",
           "static_score": "18/20",
           "review_evidence_path": "registry/verification/danjdewhurst-story-skills/worldbuilding.yaml",
@@ -3905,7 +3905,7 @@
         },
         {
           "id": "danjdewhurst-story-skills/scene-craft",
-          "verification_status": "verified",
+          "verification_status": "rejected",
           "validation_status": "not-run",
           "static_score": "18/20",
           "review_evidence_path": "registry/verification/danjdewhurst-story-skills/scene-craft.yaml",
@@ -33659,7 +33659,7 @@
       "skill_name": "chapter-writing",
       "content_blob_sha": "300932f320835d353e3fc92cc5c377c3f686667d",
       "source_snapshot_revision": "b113a8298ae5deb37929a5b1d0cc1536d98a508c",
-      "verification_status": "verified",
+      "verification_status": "rejected",
       "validation_status": "not-run",
       "capability_paths": [
         "fiction-narrative-worldbuilding/prose"
@@ -33684,7 +33684,7 @@
       "source_snapshot_revision": "b113a8298ae5deb37929a5b1d0cc1536d98a508c",
       "content_blob_sha": "7c927ca9a3772af6723cb4deb9c80976cd23111e",
       "complete_package_tree_sha": "484fa867f53aa2f0de0849b2812e1457f44e4085",
-      "verification_status": "verified",
+      "verification_status": "rejected",
       "validation_status": "not-run",
       "static_score": "18/20",
       "capability_paths": [
@@ -33707,7 +33707,7 @@
       "source_snapshot_revision": "b113a8298ae5deb37929a5b1d0cc1536d98a508c",
       "content_blob_sha": "f4df71552c2a0860ad43bd925c50b287f902395b",
       "complete_package_tree_sha": "0c26b03b7b2b3f319b62bb5ac5b10e98e4d0580e",
-      "verification_status": "verified",
+      "verification_status": "rejected",
       "validation_status": "not-run",
       "static_score": "17/20",
       "capability_paths": [
@@ -33730,7 +33730,7 @@
       "source_snapshot_revision": "b113a8298ae5deb37929a5b1d0cc1536d98a508c",
       "content_blob_sha": "43c6cd2a68884c7e6430d01010e3aaa316fa4ae1",
       "complete_package_tree_sha": "d07b96fa8a35b782307984a6d69e3f7ab282a442",
-      "verification_status": "verified",
+      "verification_status": "rejected",
       "validation_status": "not-run",
       "static_score": "17/20",
       "capability_paths": [
@@ -33753,7 +33753,7 @@
       "source_snapshot_revision": "b113a8298ae5deb37929a5b1d0cc1536d98a508c",
       "content_blob_sha": "c2716fdc33d654bb4976d6d6934d3f3ecc044e16",
       "complete_package_tree_sha": "e0c1cb107bfe838b72c0e858d20682abd5e50364",
-      "verification_status": "verified",
+      "verification_status": "rejected",
       "validation_status": "not-run",
       "static_score": "18/20",
       "capability_paths": [
@@ -33776,7 +33776,7 @@
       "skill_name": "plot-structure",
       "source_snapshot_revision": "b113a8298ae5deb37929a5b1d0cc1536d98a508c",
       "content_blob_sha": "4523ccc4ecda8b3c60048fc2e65823da82449c9d",
-      "verification_status": "verified",
+      "verification_status": "rejected",
       "validation_status": "not-run",
       "capability_paths": [
         "fiction-narrative-worldbuilding/plotting"
@@ -33795,7 +33795,7 @@
       "source_snapshot_revision": "b113a8298ae5deb37929a5b1d0cc1536d98a508c",
       "content_blob_sha": "45249e44c8d6b54ea5e5c00289c8b3b0583b9f2c",
       "complete_package_tree_sha": "a8f26ca8409ba8bb62555c55c1a27db47189058f",
-      "verification_status": "verified",
+      "verification_status": "rejected",
       "validation_status": "not-run",
       "static_score": "18/20",
       "capability_paths": [
@@ -33842,7 +33842,7 @@
       "source_snapshot_revision": "b113a8298ae5deb37929a5b1d0cc1536d98a508c",
       "content_blob_sha": "9052a835ca9d2a73d479a9481deb9c0a13c1165c",
       "complete_package_tree_sha": "2df7b38e5e07b1f997414d3809626cda79449f16",
-      "verification_status": "verified",
+      "verification_status": "rejected",
       "validation_status": "not-run",
       "static_score": "18/20",
       "capability_paths": [
@@ -33889,7 +33889,7 @@
       "source_snapshot_revision": "b113a8298ae5deb37929a5b1d0cc1536d98a508c",
       "content_blob_sha": "2f8244937e31ff30e640de0623ab0b24f89b6ee3",
       "complete_package_tree_sha": "a40fa9bcbf1670fabe80b2ec851a4aa02d45a494",
-      "verification_status": "verified",
+      "verification_status": "unverified",
       "validation_status": "not-run",
       "static_score": "18/20",
       "capability_paths": [
@@ -36035,7 +36035,7 @@
       "skill_name": "vercel-react-native-skills",
       "source_snapshot_revision": "f8a72b9603728bb92a217a879b7e62e43ad76c81",
       "content_blob_sha": "73401865dd7440a43c5243b107a3763e0d2f4aae",
-      "verification_status": "verified",
+      "verification_status": "rejected",
       "validation_status": "not-run",
       "static_score": "16/20",
       "capability_paths": [
@@ -37723,7 +37723,7 @@
         "provenance_path": "registry/skills/vercel-agent-skills/vercel-react-native-skills.yaml",
         "verification_path": "registry/verification/vercel-agent-skills/vercel-react-native-skills.yaml",
         "review_date": "2026-08-29",
-        "verification_status": "verified",
+        "verification_status": "rejected",
         "validation_status": "not-run",
         "static_score": "16/20",
         "unchanged_use_approved": false

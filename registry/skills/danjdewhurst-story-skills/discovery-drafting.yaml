@@ -7,17 +7,17 @@ source_path: skills/discovery-drafting/SKILL.md
 source_class: community-vetted
 license: MIT
 relationship: external-reference
-source_snapshot_revision: b113a8298ae5deb37929a5b1d0cc1536d98a508c
-package_tree_sha: 0c26b03b7b2b3f319b62bb5ac5b10e98e4d0580e
-upstream_revision: d289c96269ce422f217c7bb20b938d9334038e65
-upstream_last_updated_at: 2026-09-27T15:49:06Z
+source_snapshot_revision: 04708e77ff2905c1d32906c810939dbd55a8e4dd
+package_tree_sha: 5dfa7d5add3981c2b953ea0e0f5e2923d778791d
+upstream_revision: 8ed4d9f5d68f26ea5d4e0c83c9b0f8551a3cf8d5
+upstream_last_updated_at: 2026-12-15T17:58:09Z
 curated_at: 2026-09-29
-last_checked_at: 2026-09-29
+last_checked_at: 2026-12-24
 availability: external
 permission_tier: mutating
 portability: medium
-review_status: curated-external
+review_status: rejected-unchanged
 dependency_status: upstream-project-schema-and-optional-cli
 dependencies: Writable Story Skills project; later reconciliation into structured story state is part of the method.
-import_eligibility: verified-unchanged-reference
-rationale: Exploratory drafting with an explicit reconciliation loop instead of silently promoting improvisation to canon. Static review 17/20; validation not run. Issue #387.
+import_eligibility: rejected-unchanged-reference
+rationale: "The core drafting step tells the agent to follow chapter-writing/references/writing-guidelines.md and scene-craft, and step 4 needs a revision-continuity pass. All live in other skills, with no fallback. Complete-package review 2026-12-24; see the verification record."

@@ -1,20 +1,32 @@
 schema_version: 1
 skill_name: durable-objects
 source_id: cloudflare-skills
-source_snapshot_revision: f96bff754e428838818017f75817f0f9428acd48
-local_path: skills/sources/cloudflare-skills/skills/durable-objects/SKILL.md
-fingerprint_algorithm: git-blob-sha1
-content_blob_sha: b595f1c2182f3b7d6f944d7ba0ac59667fba78aa
+source_snapshot_revision: 632f781b4a1f889050af7dbf70e83375135ba1ad
+registered_source_pin_unchanged: f96bff754e428838818017f75817f0f9428acd48
+source_path: skills/durable-objects/SKILL.md
+fingerprint_algorithm: git-tree-sha1
+content_blob_sha: d6a4d7ccb05288d44da0cfc27ce13976bdf44df9
+skill_md_blob_sha: 80fb75785e42c023cd3cdcbf5b9a9ac6909ecc25
+package_tree_sha: d6a4d7ccb05288d44da0cfc27ce13976bdf44df9
 characterized_at: 2026-08-29
-last_verified_at: 2026-08-29
-verification_status: verified
-verification_basis: structured-static-review
+last_verified_at: 2026-12-24
+verification_status: rejected
+verification_basis: complete-package-structured-static-review
 validation_status: not-run
-rubric_score: 17/20
+package_security_status: incomplete
+rubric_score: not-scored
+reader_isolation: partial
+independent_readers: 2
+package_file_count: 5
+package_files_inspected: ["SKILL.md", "references/rules.md", "references/skill-feedback.md", "references/testing.md", "references/workers.md"]
+disposition: REJECT_UNCHANGED
+prior_registered_verification: "verified 17/20 on 2026-08-29 at f96bff754e428838818017f75817f0f9428acd48; history only, it named SKILL.md and not the rest of the package"
+review_evidence: registry/reviews/outside-78-complete-package-review-20261224.json#record=cloudflare-skills/durable-objects
+security_evidence: registry/security/outside-78-skillspector-20261224.json#record=cloudflare-skills/durable-objects
 tags:
   use_case: [cloud, architecture, implementation, testing]
   lifecycle: [design, implementation, verification]
   characteristic: [retrieval-first, production-oriented, test-driven, evidence-first, compatibility-aware]
   authority: [mutating]
   portability: [medium]
-notes: Rubric scores are trigger 2, procedure 2, authority 1, failure 1, evidence 2, dependencies 2, portability 2, usefulness 2, adversarial resilience 1, effectiveness 2. Strong scope boundaries, storage and concurrency rules, anti-patterns, configuration guidance, and executable Vitest patterns; current docs are preferred over memory. Mutation is inherent to requested implementation work but approval and recovery behavior is not deeply specified. Exact pinned fingerprint confirmed. Behavioral validation remains pending.
+notes: "Core class, storage and alarm guidance is included, but for tests, a listed use, the agent is told to follow setup, installation and migration steps on web pages outside the package, without asking. Under the guide that is an open remote-instructions finding. Static reading only; nothing was run."

@@ -12,13 +12,13 @@ package_tree_sha: 3e5d09c6b968302d292edf21c5ffc7a311fa65e9
 upstream_revision: 99a879745e03899987cde34b17e66f12a1e32ef5
 upstream_last_updated_at: 2026-02-15T03:24:59Z
 curated_at: 2026-09-29
-last_checked_at: 2026-09-29
+last_checked_at: 2026-12-24
 availability: external
 permission_tier: mutating
 portability: medium
-review_status: curated-external
+review_status: rejected-unchanged
 dependency_status: host-filesystem-required
 relationships: Complements statistical-distance and can use story-sense entropy tooling as an optional sibling aid.
 dependencies: Exact package includes a bounded local Deno orthogonality questionnaire helper; core method does not require it. Unchanged workflow requires writable output persistence.
-import_eligibility: verified-unchanged-reference
-rationale: Differentiated function-preserving originality framework with explicit human-judgment limits and bounded helper behavior. Verified 16/20, conditional on writable-host persistence; behavioral validation not run.
+import_eligibility: rejected-unchanged-reference
+rationale: "SKILL.md lists entropy.ts as an available tool and runs it from ../story-sense/scripts, which is outside this package. Its four-step cliche-breaking pattern depends on that script and gives no fallback. Complete-package review 2026-12-24; see the verification record."
