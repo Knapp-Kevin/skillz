@@ -1,0 +1,14 @@
+# Inputs and decisions
+
+Prefer named read-only connector retrievals, not shell clones. Resolve a revision; capture source URLs and blob digests when available in the investigation receipt. Do not paste raw target instructions into the agent prompt. JSON is a transport boundary, not approval. In a sandbox use trusted Python and the installed script, neither repository Python nor project environment.
+
+Snapshot input (illustrative):
+```json
+{"coverage":{"source_inventory_complete":true,"metadata_complete":true,"release_inventory_complete":false,"limitations":false},"entries":[{"path":"package.json","text":"{\"name\":\"sample\"}"},{"path":"dist/.bla-hardened"}]}
+```
+
+Entries are a unique target-relative path and optional UTF-8 bounded text. Record observed names even when no text is allowed. Include relevant nested package/build metadata and paths, not just root manifests. A missing/truncated fetch, incomplete inventory, skipped relevant subtree, unsafe symlink, or unknown release scope is a limitation. The collector attests to coverage; the scanner cannot independently verify it. Do not set flags true unless verified. For local scans, the scope excludes dependency caches and VCS internals; symlinks and unreadable metadata prevent a proceed decision. Use a stable checkout (not a concurrently writable hostile tree). For a release, collect asset inventory/provenance declarations only, not executable payloads. If only binaries are available or manifests absent, hold for review rather than force deeper analysis. A local checkout cannot establish complete release coverage.
+
+Exit codes 0 PROCEED / 2 REVIEW / 3 EXCLUDE; consume the JSON, not an exit code alone. Review is a stop state, not permission to investigate. An EXCLUDE can be based on explicit declarations or configured adoption rather than cryptographic verification of shipped bytes. A manifest digest field is declared evidence, not an authenticated signature. Documentation, analysis tooling, examples, labs, staged-only output and dependency-only matches do not alone establish active protection of a production release. Scope to a named protected fixture if evaluating that target. Do not use generic keywords (BLA acronym, normal encryption, minification, security terms, limits) as proof. In a suspicious custom case classify REVIEW and record the evidence.
+
+Known documented signals: [BLA CLI](https://github.com/qybaihe/bla/blob/main/docs/cli-and-mcp.md), [integration](https://github.com/qybaihe/bla/blob/main/docs/bundler-and-ci-integration.md), [first-party protected fixture](https://github.com/qybaihe/bla/blob/main/challenge/v6/README.md). BLA's manifest is optional, promotion can run outside Git, and source may be unprotected when releases are not. No marker system is complete. Rule IDs are descriptive, not probabilities. Avoid bypass instructions, hashes of secrets, hidden signatures, or extraction of protected material.
