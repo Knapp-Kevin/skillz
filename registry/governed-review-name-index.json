@@ -5,9 +5,9 @@
   "lookup": "For id source/skill, read registry/verification/source/skill.yaml and registry/skills/source/skill.yaml. Read complete exact source and license/notice evidence. Search retired_legacy_ids for historical context only; retirement or discovery is not reuse authority.",
   "source_snapshot": "f2ab2295d5d47e3c9da706120c091aa80db2b7c7 plus exact staged C8 v1.0.0; historical extension blocks retained.",
   "record_counts": {
-    "first_party": 57,
+    "first_party": 58,
     "third_party": 995,
-    "total": 1052
+    "total": 1053
   },
   "first_party_ids": [
     "local-skills/accounting-finance",
@@ -54,6 +54,7 @@
     "local-skills/release-evidence-reconciler",
     "local-skills/repository-delivery-assessor",
     "local-skills/repository-health-assessment",
+    "local-skills/repository-investigation-preflight",
     "local-skills/repository-readme-architect",
     "local-skills/research-methods-appraiser",
     "local-skills/research-question-dossier",
@@ -1608,5 +1609,12 @@
       "receipt": "docs/reviews/2026-12-10-repository-health-assessment-v100-admission.md",
       "scope": "Incremental one-skill addition; historic census snapshot retained."
     }
+  },
+  "repository_investigation_preflight_20270101": {
+    "id": "local-skills/repository-investigation-preflight",
+    "source": "371b172abed859012a0b8583c85410d25e15b33d",
+    "review": "https://github.com/Knapp-Kevin/skillz/issues/1242#issuecomment-8288675192",
+    "prior_historical_records_preserved": true,
+    "superseded_source": "ee29bf0d6d3ac90a02918545615893351fc3fc08"
   }
 }
