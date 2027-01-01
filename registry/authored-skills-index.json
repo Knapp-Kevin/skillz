@@ -1895,6 +1895,37 @@
         "business/risk"
       ],
       "review_note": "Exact v1.0.0 G5 ACCEPT_SCOPE #1078 comment 7642934980; G4 #7642620453. 143 portable and 36 source cases NOT_RUN; ten static host profiles ready, two HOLD. A1-A4 retained; G6 integration and public delivery pending. No native or measured effectiveness claim."
+    },
+    {
+      "id": "repository-investigation-preflight",
+      "display_name": "Repository Investigation Preflight",
+      "source_class": "first-party-authored",
+      "package_path": "skills/authored/repository-investigation-preflight",
+      "entrypoint": "skills/authored/repository-investigation-preflight/SKILL.md",
+      "source_repository": "https://github.com/Knapp-Kevin/skillz",
+      "license_spdx": "MIT",
+      "license_file": "skills/authored/repository-investigation-preflight/LICENSE",
+      "license_inheritance": "Independently authored original instructions, optional scanner and synthetic tests; no imported third-party material.",
+      "copyright_holder": "Kevin Knapp",
+      "license_verified_at": "2027-01-01",
+      "provenance_path": "registry/skills/local-skills/repository-investigation-preflight.yaml",
+      "verification_path": "registry/verification/local-skills/repository-investigation-preflight.yaml",
+      "skill_blob_sha": "396f341da65a28be3e741be4c89a60e03283ecf9",
+      "package_tree_sha": "52bd2c1ef7c3620910929ee7284e69edc3c78581",
+      "package_file_count": 6,
+      "review_status": "needs-re-review",
+      "review_score": "NOT_MEASURED",
+      "behavioral_validation": "not-run",
+      "host_authority": "read-only",
+      "publication_status": "reference-only-not-production-qualified",
+      "rights_note": "Original first-party MIT package; full pinned comparative discovery and exact independent qualification; no claim of open-ecosystem novelty.",
+      "source_issue": "https://github.com/Knapp-Kevin/skillz/issues/1242",
+      "package_version": "1.0.1",
+      "capability_paths": [
+        "security/supply-chain"
+      ],
+      "capability_mapping_ref": "https://github.com/Knapp-Kevin/skillz/issues/1242#issuecomment-8288675192",
+      "review_note": "Exact independent v1.0.1 ACCEPT_SCOPE; both high false-clearance findings repaired, 41/41 frozen cases on each Python 3.12/3.13, 8 additional independent ambiguity cases, 13/13 regression groups each, 10/10 assessed static profiles. Legacy needs-re-review retained; native/field/external scanner/consumer behavior NOT_RUN. v1.0.0 acceptance is historical and superseded."
     }
   ]
 }
