@@ -1288,6 +1288,42 @@
         ]
       },
       "notes": "G5 v1.0.0 candidate. Historical independent ACCEPT_SCOPE exact v0.9.0 tree 75c94c27859a25d7a10d973147b261d2e38e595e: https://github.com/Knapp-Kevin/skillz/issues/1075#issuecomment-7428679619. Only version metadata, preference schema and fictional example changed; final exact-delta review and integration pending. Nonblocking advisories retained, native behavior not-run. No publication authorization."
+    },
+    {
+      "skill_name": "repository-investigation-preflight",
+      "local_path": "skills/authored/repository-investigation-preflight/SKILL.md",
+      "fingerprint_algorithm": "git-blob-sha1",
+      "content_blob_sha": "396f341da65a28be3e741be4c89a60e03283ecf9",
+      "complete_package_tree_sha": "52bd2c1ef7c3620910929ee7284e69edc3c78581",
+      "verification_status": "needs-re-review",
+      "validation_status": "not-run",
+      "rubric_score": "NOT_MEASURED",
+      "reviewed_at": "2027-01-01",
+      "tags": {
+        "use_case": [
+          "security",
+          "research",
+          "evaluation"
+        ],
+        "lifecycle": [
+          "discovery",
+          "verification"
+        ],
+        "characteristic": [
+          "risk-aware",
+          "evidence-first",
+          "safety-bounded",
+          "traceable"
+        ],
+        "authority": [
+          "read-only"
+        ],
+        "portability": [
+          "high"
+        ]
+      },
+      "notes": "Independent exact v1.0.1 static-reference review accepted after both material false-clearance repairs; 13 local groups each Python 3.12/3.13, 41 frozen cases each runtime, eight extra ambiguity tests; 10 assessed static profiles. Native run, field sensitivity, external scanner and consumer validation NOT_RUN. https://github.com/Knapp-Kevin/skillz/issues/1242#issuecomment-8288675192 Legacy verification_status retained by authored feedback QA; behavioral status remains not-run. Offline contract results recorded separately in exact YAML companion.",
+      "verification_companion": "registry/verification/local-skills/repository-investigation-preflight.yaml"
     }
   ],
   "retired_legacy_records": [

@@ -615,11 +615,13 @@
       "outcome_definition_status": "needs-workflow-decomposition",
       "essential_outcomes": [],
       "existing_capability_statements": [
-        "Review MCP tool provenance, data flows, dependencies, and trust boundaries"
+        "Review MCP tool provenance, data flows, dependencies, and trust boundaries",
+        "Screen authorized repository and release metadata for declared anti-analysis protection before investigation; exclude or hold rather than bypass."
       ],
       "governed_review_links": [
         "local-skills/connector-capability-risk-review",
-        "local-skills/release-evidence-reconciler"
+        "local-skills/release-evidence-reconciler",
+        "local-skills/repository-investigation-preflight"
       ],
       "qualified_essential_outcome_count": null,
       "qualification_status": "not-established-from-navigation-links",

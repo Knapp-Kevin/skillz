@@ -2263,7 +2263,7 @@
     {
       "domain": "security",
       "display_name": "Security",
-      "linked_reviewed_examples": 6,
+      "linked_reviewed_examples": 7,
       "subdomains_with_linked_examples": 5,
       "name_only_candidate_count": 7,
       "evidence_preview": [
@@ -2367,6 +2367,19 @@
           "unchanged_use_approved": false,
           "restriction": "REJECT unchanged: persists unredacted source identifiers; prompt-injection filtering is fallible. Not a general privacy-engineering solution.",
           "review_evidence_scope": "Historical pinned source review; current upstream not assessed."
+        },
+        {
+          "id": "local-skills/repository-investigation-preflight",
+          "verification_status": "needs-re-review",
+          "validation_status": "not-run",
+          "static_score": null,
+          "review_evidence_path": "registry/verification/local-skills/repository-investigation-preflight.yaml",
+          "source_class": "local-provenance",
+          "path": "security/supply-chain",
+          "capability_example": "Screen authorized repository and release metadata for declared anti-analysis protection before investigation; exclude or hold rather than bypass.",
+          "unchanged_use_approved": false,
+          "restriction": "Exact static-reference scope only; no native or field validation.",
+          "review_evidence_scope": "Exact G5 static scope accepted; legacy registry status retained. Offline contract tests do not establish native behavior."
         }
       ],
       "name_only_preview": [
@@ -6158,7 +6171,7 @@
     "registry/verification/"
   ],
   "first_party_evidence": "registry/local-verification.json",
-  "governed_identity_denominator": 1052,
+  "governed_identity_denominator": 1053,
   "third_party_identity_denominator": 995,
   "domains": [
     {
@@ -20211,11 +20224,13 @@
           "name": "supply chain",
           "capabilities": [
             "Review MCP tool provenance, data flows, dependencies, and trust boundaries",
-            "Pinned connector tool-effect and data-flow analysis before any independent connection decision."
+            "Pinned connector tool-effect and data-flow analysis before any independent connection decision.",
+            "Screen authorized repository and release metadata for declared anti-analysis protection before investigation; exclude or hold rather than bypass."
           ],
           "matched_skill_ids": [
             "local-skills/connector-capability-risk-review",
-            "local-skills/release-evidence-reconciler"
+            "local-skills/release-evidence-reconciler",
+            "local-skills/repository-investigation-preflight"
           ],
           "coverage_status": "partial-linked-evidence",
           "search_hints": [
@@ -37536,15 +37551,46 @@
       "route_evidence_freshness": "CURRENT_SOURCE_IDENTITY_RECONCILED_NOT_REQUALIFIED",
       "source_snapshot_revision": "eaf208da21fb671c6e5133fc4c0909ba32ddc2a8",
       "verification_companion_blob_sha": "26655ed0441a66503936c93efa385486df7eada4"
+    },
+    {
+      "id": "local-skills/repository-investigation-preflight",
+      "source_id": "local-skills",
+      "skill_name": "repository-investigation-preflight",
+      "content_blob_sha": "396f341da65a28be3e741be4c89a60e03283ecf9",
+      "complete_package_tree_sha": "52bd2c1ef7c3620910929ee7284e69edc3c78581",
+      "verification_status": "needs-re-review",
+      "validation_status": "not-run",
+      "static_score": null,
+      "capability_paths": [
+        "security/supply-chain"
+      ],
+      "evidence_path": "registry/verification/local-skills/repository-investigation-preflight.yaml",
+      "skill_path": "skills/authored/repository-investigation-preflight/SKILL.md",
+      "provenance_path": "registry/skills/local-skills/repository-investigation-preflight.yaml",
+      "source_license": "Original MIT package",
+      "source_role": "first-party",
+      "source_class": "first-party-authored",
+      "authority_tags": [
+        "read-only"
+      ],
+      "link_basis": "Exact v1.0.1 complete package scoped static-reference review, independent G5 ACCEPT_SCOPE after two high false-clearance repairs; business outcome and native execution not established.",
+      "restriction": "Reference/discovery only; no permission to bypass protection, invoke external tools or execute target code.",
+      "unchanged_use_approved": false,
+      "notes": "https://github.com/Knapp-Kevin/skillz/issues/1242#issuecomment-8288675192",
+      "route_evidence_freshness": "CURRENT_EXACT_STATIC_SCOPE_ACCEPTED_LEGACY_REVIEW_REQUIRED",
+      "source_snapshot_revision": "371b172abed859012a0b8583c85410d25e15b33d",
+      "companion_validation_status": "passed-offline-contract-tests",
+      "validation_status_note": "Offline package tests only; agent-host and comparative behavioral runs NOT_RUN.",
+      "verification_companion_blob_sha": "0a6b6b2b4c9e4d4c13a068a11a2b5c346c332fd6"
     }
   ],
-  "identity_level_capability_links_mapped": 153,
+  "identity_level_capability_links_mapped": 154,
   "third_party_identity_links_remaining": 899,
   "population_accounting": {
     "owner_target": "Continuous expansion: discover, index and individually review every distinct eligible skill in each declared snapshot, while adding new sources, skills and revisions",
     "known_persisted_third_party_exact_version_review_records": 995,
-    "known_first_party_skill_records": 57,
-    "known_total_governed_review_records": 1052,
+    "known_first_party_skill_records": 58,
+    "known_total_governed_review_records": 1053,
     "discovered_distinct_skill_denominator": null,
     "eligible_distinct_skill_denominator": null,
     "source_overlap_deduplication_status": "not-reconciled",
@@ -37601,13 +37647,13 @@
     "openai_plugins_capability_index_20261102": "registry/discovery/openai-plugins-capability-index-20261102.json",
     "j4flmao_agent_skills_capability_index_20261102": "registry/discovery/j4flmao-agent-skills-capability-index-20261102.json"
   },
-  "first_party_identity_links_mapped": 57,
+  "first_party_identity_links_mapped": 58,
   "third_party_identity_links_mapped": 96,
   "unmapped_review_identity_count": 899,
   "navigation_population": {
-    "mapped_first_party_distinct": 57,
+    "mapped_first_party_distinct": 58,
     "mapped_third_party_distinct": 96,
-    "mapped_total_distinct": 153,
+    "mapped_total_distinct": 154,
     "subdomains_with_evidence_linked_examples": 106,
     "total_subdomains": 247,
     "status": "Partial identity-level navigation from the dated evidence snapshot; current source freshness and eligibility require exact companion/package inspection.",
@@ -39941,5 +39987,14 @@
     "first_party_mapped_after": 57,
     "mapped_total": 153,
     "linked_subdomains": 106
+  },
+  "repository_investigation_preflight_20270101": {
+    "id": "local-skills/repository-investigation-preflight",
+    "source": "371b172abed859012a0b8583c85410d25e15b33d",
+    "review": "https://github.com/Knapp-Kevin/skillz/issues/1242#issuecomment-8288675192",
+    "current_first_party_count": 58,
+    "current_mapped_count": 154,
+    "linked_subdomains": 106,
+    "superseded_source": "ee29bf0d6d3ac90a02918545615893351fc3fc08"
   }
 }
