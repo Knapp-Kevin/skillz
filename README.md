@@ -100,6 +100,8 @@ Skillz separates *what is documented* from *what has actually been demonstrated*
 
 **Historical review identity reconciliation (2026-12-03):** the [legacy name index](registry/governed-review-name-index.json) reconciled 1,083 paired companion identities: 44 current authored, 995 external governed, 44 historical retired. All are discoverable; actual reuse eligibility is determined from exact companions and rights. The table below preserves earlier snapshot measurements, not the current index denominator.
 
+**Current authored skill packages:** <!-- authored-count -->**55**<!-- /authored-count --> in the [authored index](registry/authored-skills-index.json). This is the only current authored count; [an offline check](scripts/qa/check-authored-count.py) fails CI if the index, `skills/authored/`, the canonical CSV, the name index or a marked count disagree. The published release below can lag it until the next authored release.
+
 <sub>Historical discovery counts checked November 20, 2026; authored download snapshot published November 24, 2026. These are distinct populations, not additive counts or claims of approved installations. For current discovery records, use the canonical CSV. These legacy measures are retained for historical interpretation.</sub>
 
 | Measure | Recorded state | Source |
@@ -107,7 +109,7 @@ Skillz separates *what is documented* from *what has actually been demonstrated*
 | Historical capability domains / subdomains | **33 / 247** | [Capability directory](registry/capability-directory.json) |
 | Governed review identities | **1,049** | [Name index](registry/governed-review-name-index.json) |
 | Identities linked to capability examples | **133** | [Capability directory](registry/capability-directory.json) |
-| Authored skill packages in the published snapshot | **42** | [Published release](https://github.com/Knapp-Kevin/skillz/releases/tag/authored-7cce93c4adf655ce8d0ed176a7ce9e4c7ca5b7db) · [Current authored index](registry/authored-skills-index.json) |
+| Authored skill packages in the November 24 published snapshot | **42** | [Published release](https://github.com/Knapp-Kevin/skillz/releases/tag/authored-7cce93c4adf655ce8d0ed176a7ce9e4c7ca5b7db) · [Current authored index](registry/authored-skills-index.json) |
 | Historical source packages retired | **44 / 44** | [Retirement ledger](registry/migration/frostwulf-independent-replacement-ledger-20261118.json) |
 
 The 44 historical entrypoints were consolidated into 21 independently authored replacement packages under owner-accepted bounded evaluation procedures. Their original source identities remain in Git history. **Independent original-vs-replacement host parity, 1.5× measured quality improvement and historical copyright ownership remain unproven**; retirement does not erase those qualifications. See [issue #738](https://github.com/Knapp-Kevin/skillz/issues/738).
