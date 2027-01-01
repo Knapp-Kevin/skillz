@@ -15,10 +15,11 @@ p=importlib.util.module_from_spec(spec)
 sys.dont_write_bytecode=True
 spec.loader.exec_module(p)
 
-def snap(*pairs, complete=True, release=False):
+def snap(*pairs, complete=True, release=False, release_provenance=False, empty=False):
     return {"entries":[dict(path=k,**({"text":v} if v is not None else {})) for k,v in pairs],
             "coverage":{"source_inventory_complete":complete,"metadata_complete":complete,
-                        "release_inventory_complete":release,"limitations":False}}
+                        "release_inventory_complete":release,"limitations":False,
+                        "release_provenance_complete":release_provenance,"empty_repository_verified":empty}}
 
 def package(**kw): return json.dumps({"name":"example",**kw})
 
@@ -52,7 +53,7 @@ class Tests(unittest.TestCase):
           ("first-party declaration",snap(("README.md","The public target **is `bla harden` output**.")),"source","EXCLUDE"),
           ("nested lab",snap(("challenge/v6/README.md","The public target **is `bla harden` output**.")),"source","REVIEW"),
           ("release unknown",snap(("package.json",package())),"release","REVIEW"),
-          ("release inventory",snap(("package.json",package()),release=True),"release","PROCEED"),
+          ("release inventory and release provenance",snap(("package.json",package()),("release-notes.md","Version 1.0 source-built and identified."),release=True,release_provenance=True),"release","PROCEED"),
           ("partial source",snap(("package.json",package()),complete=False),"source","REVIEW"),
           ("partial positive",snap(("README.md","Our release is protected with BLA."),complete=False),"release","EXCLUDE"),
           ("duplicate JSON keys",snap(("package.json",'{"scripts":{"postbuild":"bla harden . --apply"},"scripts":{}}')),"source","REVIEW"),
@@ -102,6 +103,60 @@ class Tests(unittest.TestCase):
             proc=subprocess.run([sys.executable,"-I",str(SCRIPT),"--snapshot","-"],input=json.dumps(fixture),text=True,capture_output=True)
             self.assertEqual(proc.returncode,code,proc.stdout+proc.stderr)
             self.assertIn("decision",json.loads(proc.stdout))
+    def test_independent_false_clearance_controls(self):
+        base = snap(("package.json", "{}"))
+        cases=[
+            ("empty package",snap(("package.json","")),"source","REVIEW"),
+            ("invalid structured fields",snap(("package.json",'{"scripts":[],"dependencies":[]}')),"source","REVIEW"),
+            ("binary-only release",snap(("release/app.bin",None),release=True),"release","REVIEW"),
+            ("release source alone",snap(("package.json",package()),release=True),"release","REVIEW"),
+            ("empty unattested inventory",snap(),"source","REVIEW"),
+            ("explicitly verified empty inventory",snap(empty=True),"source","PROCEED"),
+            ("release flag alone",snap(("release/app.bin",None),release=True,release_provenance=True),"release","REVIEW"),
+            ("release provenance missing",snap(("release-notes.md","Version 1.0"),release=True),"release","REVIEW"),
+            ("HTML-commented illustrative declaration",snap(("README.md","<!--\nOur release is protected with BLA.\n-->")),"source","PROCEED"),
+            ("tilde-fenced illustrative declaration",snap(("README.md","~~~text\nOur release is protected with BLA.\n~~~")),"source","PROCEED"),
+            ("snapshot metadata cap",snap(*[(f"pkg{i}/package.json","{}") for i in range(p.MAX_METADATA+1)]),"source","REVIEW"),
+        ]
+        wrong={**base,"coverage":{**base["coverage"],"limitations":0}}
+        cases.append(("invalid coverage boolean",wrong,"source","REVIEW"))
+        for label,s,scope,expected in cases:
+            with self.subTest(label=label):
+                self.assertEqual(p.classify(s,scope)["decision"],expected)
+
+    def test_unselected_symlink_and_root_ancestry(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            parent=Path(tmp)
+            root=parent/"repo"; root.mkdir()
+            (root/"package.json").write_text("{}")
+            benign=parent/"benign.txt"; benign.write_text("not scanned")
+            try:
+                (root/"ordinary.txt").symlink_to(benign)
+                (parent/"alias").symlink_to(parent,target_is_directory=True)
+            except OSError: self.skipTest("symlinks unavailable")
+            self.assertEqual(p.classify(p.local_snapshot(root),"source")["decision"],"REVIEW")
+            with self.assertRaises(ValueError): p.local_snapshot(parent/"alias"/"repo")
+
+    def test_snapshot_symlink_and_local_aggregate_budget(self):
+        with tempfile.TemporaryDirectory() as t:
+            root=Path(t)
+            original=root/"snapshot.json"; original.write_text(json.dumps(snap(("package.json","{}"))))
+            try: (root/"alias.json").symlink_to(original)
+            except OSError: self.skipTest("symlinks unavailable")
+            proc=subprocess.run([sys.executable,"-I",str(SCRIPT),"--snapshot",str(root/"alias.json")],text=True,capture_output=True)
+            self.assertEqual(proc.returncode,2)
+            self.assertEqual(json.loads(proc.stdout)["decision"],"REVIEW")
+            checkout=root/"checkout"; checkout.mkdir()
+            for i in range(4):
+                sub=checkout/str(i); sub.mkdir(); (sub/"README.md").write_text("a"*28)
+            old_input,old_bytes=p.MAX_INPUT,p.MAX_BYTES
+            try:
+                p.MAX_INPUT,p.MAX_BYTES=64,32
+                result=p.classify(p.local_snapshot(checkout),"source")
+                self.assertEqual(result["decision"],"REVIEW")
+                self.assertFalse(result["coverage_complete"])
+            finally: p.MAX_INPUT,p.MAX_BYTES=old_input,old_bytes
+
     def test_receipt_no_raw_text(self):
         r=p.classify(snap(("package.json",package(scripts={"postbuild":"bla harden . --apply SUPERSECRET"}))),"source")
         self.assertNotIn("SUPERSECRET",json.dumps(r))

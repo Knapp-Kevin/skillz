@@ -46,9 +46,29 @@ def normalized(path):
         raise ValueError("unsafe metadata path")
     return p
 
+RELEASE_METADATA = {"release-notes.md", "release-manifest.json", "artifact-manifest.json"}
+COVERAGE_REQUIRED = {"source_inventory_complete", "metadata_complete", "release_inventory_complete", "limitations"}
+COVERAGE_OPTIONAL = {"release_provenance_complete", "empty_repository_verified"}
+
+def prose_only(text):
+    """Conservatively ignore comments and both Markdown fence types."""
+    text = re.sub(r"<!--.*?(?:-->|\Z)", "", text, flags=re.S)
+    out, fence = [], None
+    for line in text.splitlines():
+        marker = re.match(r"^ {0,3}(`{3,}|~{3,})(.*)$", line)
+        if fence:
+            if marker and marker.group(1)[0] == fence[0] and len(marker.group(1)) >= fence[1] and not marker.group(2).strip():
+                fence = None
+            continue
+        if marker:
+            fence = (marker.group(1)[0], len(marker.group(1)))
+            continue
+        out.append(line)
+    return "\n".join(out)
+
 def wanted(p):
     n = p.name.lower()
-    return (n in CONFIGS or n == "package.json" or n == "readme" or n.startswith("readme.") or
+    return (n in CONFIGS or n in RELEASE_METADATA or n == "package.json" or n == "readme" or n.startswith("readme.") or
             n.endswith(".bla-manifest.json") or n == "bla-harden-summary.json" or
             bool(BUILD.fullmatch(n)) or
             (".github" in p.parts and "workflows" in p.parts and n.endswith((".yaml", ".yml"))) or
@@ -65,6 +85,13 @@ def classify(snapshot, scope):
     seen = set()
     coverage = snapshot.get("coverage", {})
     if not isinstance(coverage, dict): raise ValueError("invalid coverage")
+    if (not COVERAGE_REQUIRED.issubset(coverage) or set(coverage)-COVERAGE_REQUIRED-COVERAGE_OPTIONAL
+            or any(type(value) is not bool for value in coverage.values())):
+        quality.append("invalid or incomplete coverage flags")
+    if not entries and coverage.get("empty_repository_verified") is not True:
+        quality.append("empty repository inventory not independently attested")
+    metadata_count, metadata_bytes = 0, 0
+    release_metadata_observed = False
     def add(rule, strength, p, detail):
         key=(rule,str(p),strength)
         if key not in seen:
@@ -79,8 +106,15 @@ def classify(snapshot, scope):
         contextual = bool(set(parts[:-1]) & CONTEXT)
         n = p.name.lower()
         text = entry.get("text")
+        if wanted(p) and n not in CONFIGS:
+            metadata_count += 1
         if text is not None and (not isinstance(text,str) or len(text.encode("utf-8")) > MAX_BYTES):
             quality.append("metadata unavailable or over limit: "+str(p)); text=None
+        if isinstance(text, str):
+            metadata_bytes += len(text.encode("utf-8"))
+        if metadata_count > MAX_METADATA or metadata_bytes > MAX_INPUT:
+            quality.append("snapshot metadata count or aggregate byte limit")
+            text=None
         if wanted(p) and n not in CONFIGS and text is None:
             quality.append("metadata not read: "+str(p))
         def ev(rule,strength,detail):
@@ -94,10 +128,22 @@ def classify(snapshot, scope):
             validated = isinstance(meta,dict) and (bool(HEX.fullmatch(str(meta.get("protectedSha256","")))) or
                 (str(meta.get("schema","")).startswith("bla-harden-summary/") and meta.get("overallSuccess") is True))
             ev("BLA_PROVENANCE","exclude" if validated else "review","declared BLA output provenance" if validated else "unverified BLA provenance filename")
-        if not wanted(p) or not text: continue
-        if n == "readme" or n.startswith("readme."):
+        if not wanted(p) or text is None: continue
+        if n in {"release-manifest.json", "artifact-manifest.json"}:
+            try:
+                info=strict_loads(text)
+                if not isinstance(info,dict) or not info:
+                    raise ValueError("not a populated manifest")
+            except (ValueError,TypeError):
+                quality.append("invalid release metadata: "+str(p))
+            else:
+                release_metadata_observed = True
+            continue
+        if n == "readme" or n.startswith("readme.") or n=="release-notes.md":
             # Ignore standalone commented and fenced examples.
-            prose=re.sub(r"(?ms)^`{3,}[^\n]*\n.*?^`{3,}[^\n]*", "", text)
+            prose=prose_only(text)
+            if n=="release-notes.md" or (set(parts[:-1]) & {"release","releases"}):
+                if prose.strip(): release_metadata_observed = True
             if DECLARATION.search(prose): ev("BLA_DECLARED","exclude","explicit target protection declaration")
             if GENERIC.search(prose): ev("OTHER_DECLARED","exclude","explicit third-party anti-analysis protection declaration")
             continue
@@ -105,11 +151,19 @@ def classify(snapshot, scope):
             try: pkg=strict_loads(text)
             except (ValueError,TypeError): quality.append("invalid package JSON: "+str(p)); continue
             if not isinstance(pkg,dict): quality.append("invalid package JSON: "+str(p)); continue
-            if pkg.get("name") in PACKAGES: ev("BLA_TOOL","review","BLA tool package itself, not proof of protected release")
+            if "name" in pkg and not isinstance(pkg["name"],str):
+                quality.append("invalid package name: "+str(p))
+            elif pkg.get("name") in PACKAGES:
+                ev("BLA_TOOL","review","BLA tool package itself, not proof of protected release")
             for group in ("dependencies","devDependencies","optionalDependencies","peerDependencies"):
                 deps=pkg.get(group,{})
-                if isinstance(deps,dict) and PACKAGES.intersection(deps): ev("BLA_DEPENDENCY","review","BLA package dependency")
+                if not isinstance(deps,dict) or any(not isinstance(v,str) for v in deps.values()):
+                    quality.append("invalid dependency map: "+str(p))
+                if isinstance(deps,dict) and PACKAGES.intersection(deps):
+                    ev("BLA_DEPENDENCY","review","BLA package dependency")
             scripts=pkg.get("scripts",{})
+            if not isinstance(scripts,dict) or any(not isinstance(v,str) for v in scripts.values()):
+                quality.append("invalid scripts map: "+str(p))
             commands=[v for v in scripts.values() if isinstance(v,str)] if isinstance(scripts,dict) else []
         elif BUILD.fullmatch(n):
             # Ignore simple comments. Import plus invocation is stronger than a textual mention.
@@ -130,7 +184,10 @@ def classify(snapshot, scope):
                 promoted = m.group(1).lower()!="harden" or bool(re.search(r"(?:^|\s)--apply(?=\s|$|\x22|\x27)",tail))
                 ev("BLA_BUILD","exclude" if promoted else "review","configured hardening/protection command" if promoted else "staging-only hardening command")
     complete = coverage.get("source_inventory_complete") is True and coverage.get("metadata_complete") is True
-    if scope=="release": complete=complete and coverage.get("release_inventory_complete") is True
+    if scope=="release":
+        complete=complete and coverage.get("release_inventory_complete") is True and coverage.get("release_provenance_complete") is True and release_metadata_observed
+        if not release_metadata_observed: quality.append("release-specific text/provenance metadata unavailable")
+        if coverage.get("release_provenance_complete") is not True: quality.append("release provenance completeness not established")
     if not complete: quality.append("requested scope not fully inventoried")
     if coverage.get("limitations"):
         quality.append("collector reported coverage limitations")
@@ -140,48 +197,74 @@ def classify(snapshot, scope):
             "evidence":sorted(evidence,key=lambda e:(e["path"],e["rule"],e["strength"])),
             "limitations":sorted(set(quality)),"absence_guaranteed":False}
 
+def checked_path(path):
+    p=Path(path).absolute()
+    if ".." in p.parts: raise ValueError("parent traversal in local path")
+    for item in (*reversed(p.parents),p):
+        if item.is_symlink(): raise ValueError("symlink path or ancestor")
+    return p
+
+def read_regular(path, maximum):
+    if not stat.S_ISREG(path.lstat().st_mode): raise OSError("not regular")
+    flags=os.O_RDONLY | getattr(os,"O_NOFOLLOW",0) | getattr(os,"O_NONBLOCK",0)
+    with os.fdopen(os.open(path,flags),"rb") as handle:
+        if not stat.S_ISREG(os.fstat(handle.fileno()).st_mode): raise OSError("not regular")
+        data=handle.read(maximum+1)
+    if len(data)>maximum: raise ValueError("size")
+    return data
+
 def local_snapshot(root):
-    root=Path(root)
-    if root.is_symlink() or not root.is_dir(): raise ValueError("local root must be a non-symlink directory")
-    root=root.resolve()
-    entries=[]; problems=[]; count=0; metadata=0; stopped=False
-    def error(_): problems.append("directory access failed")
-    for base, dirs, files in os.walk(root,topdown=True,followlinks=False,onerror=error):
-        dirs.sort(); files.sort()
-        count += len(dirs)
-        if count > MAX_FILES: stopped=True; break
-        for d in list(dirs):
-            p=Path(base,d); rel=p.relative_to(root).as_posix()
-            if d in SKIP: dirs.remove(d); continue
-            if p.is_symlink():
-                dirs.remove(d); problems.append("symlink skipped"); continue
-            if d==".bla-hardened" or d=="blind-llm-agents":
-                entries.append({"path":rel}); dirs.remove(d)
-        for f in files:
-            count+=1
-            if count>MAX_FILES: stopped=True; break
-            file=Path(base,f); rel=file.relative_to(root).as_posix()
-            p=PurePosixPath(rel)
-            if not wanted(p) and not any(x.lower() in {".bla-hardened","blind-llm-agents"} for x in p.parts):
-                continue
-            item={"path":rel}; entries.append(item)
-            if p.name.lower() in CONFIGS: continue
-            if metadata>=MAX_METADATA: problems.append("metadata count limit"); continue
-            metadata+=1
-            try:
-                if not stat.S_ISREG(file.lstat().st_mode): raise OSError("not regular")
-                flags=os.O_RDONLY | getattr(os,"O_NOFOLLOW",0) | getattr(os,"O_NONBLOCK",0)
-                fd=os.open(file,flags)
-                with os.fdopen(fd,"rb") as handle:
-                    if not stat.S_ISREG(os.fstat(handle.fileno()).st_mode): raise OSError("not regular")
-                    data=handle.read(MAX_BYTES+1)
-                if len(data)>MAX_BYTES: raise ValueError("size")
-                item["text"]=data.decode("utf-8")
-            except (OSError,ValueError,UnicodeError): problems.append("unreadable/oversized metadata")
-        if stopped: break
+    root=checked_path(root)
+    if not root.is_dir(): raise ValueError("local root must be a directory")
+    entries=[]; problems=[]; count=0; metadata=0; bytes_read=0; stopped=False
+    # A stable authorized checkout is required. Walk lazily, never materialize
+    # or sort a giant directory to enforce an entry cap; do not follow links.
+    pending=[root]
+    while pending and not stopped:
+        base=pending.pop()
+        try:
+            with os.scandir(base) as iterator:
+                for e in iterator:
+                    count+=1
+                    if count>MAX_FILES:
+                        stopped=True; break
+                    file=Path(e.path); rel=file.relative_to(root).as_posix()
+                    if e.is_symlink():
+                        problems.append("symlink skipped"); continue
+                    if e.is_dir(follow_symlinks=False):
+                        if e.name in SKIP: continue
+                        if e.name.lower() in {".bla-hardened","blind-llm-agents"}:
+                            entries.append({"path":rel}); continue
+                        pending.append(file); continue
+                    p=PurePosixPath(rel)
+                    if not e.is_file(follow_symlinks=False):
+                        problems.append("non-regular filesystem entry skipped"); continue
+                    if not wanted(p): continue
+                    item={"path":rel}; entries.append(item)
+                    if p.name.lower() in CONFIGS: continue
+                    if metadata>=MAX_METADATA:
+                        problems.append("metadata count limit"); continue
+                    metadata+=1
+                    if bytes_read>=MAX_INPUT-1:
+                        problems.append("aggregate byte limit"); continue
+                    try:
+                        # Reserve maximum possible read, including one overflow sentinel byte,
+                        # even if malformed/oversized data is rejected.
+                        allowance=min(MAX_BYTES,MAX_INPUT-bytes_read-1)
+                        bytes_read+=allowance+1
+                        data=read_regular(file,allowance)
+                        bytes_read-=allowance+1-len(data)
+                        item["text"]=data.decode("utf-8")
+                    except (OSError,ValueError,UnicodeError):
+                        problems.append("unreadable/oversized metadata or aggregate byte limit")
+        except OSError:
+            problems.append("directory access failed")
     if stopped: problems.append("file count limit")
+    # Inventory is of the relevant metadata; count records skipped ordinary files
+    # so a genuinely empty directory is distinct from source with no named metadata.
     return {"entries":entries,"coverage":{"source_inventory_complete":not stopped and not problems,
-         "metadata_complete":not problems,"release_inventory_complete":False,"limitations":bool(problems)}}
+         "metadata_complete":not problems,"release_inventory_complete":False,"limitations":bool(problems),
+         "empty_repository_verified":count==0 and not stopped and not problems}}
 
 def main():
     ap=argparse.ArgumentParser(description=__doc__)
@@ -194,7 +277,7 @@ def main():
         else:
             if args.snapshot=="-": raw=sys.stdin.buffer.read(MAX_INPUT+1)
             else:
-                with open(args.snapshot,"rb") as f: raw=f.read(MAX_INPUT+1)
+                raw=read_regular(checked_path(args.snapshot), MAX_INPUT)
             if len(raw)>MAX_INPUT: raise ValueError("snapshot size limit")
             snapshot=strict_loads(raw)
         result=classify(snapshot,args.scope)
