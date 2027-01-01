@@ -66,6 +66,36 @@ def prose_only(text):
         out.append(line)
     return "\n".join(out)
 
+def declaration_prose(text):
+    # Recognize common rendered headings and paired emphasis, not fenced,
+    # commented or blockquoted examples. Do not turn substrings into claims.
+    text = re.sub(r"(?m)^ {0,3}#{1,6}\s+", "", text)
+    for marker in ("**", "__", "*", "_"):
+        escaped = re.escape(marker)
+        text = re.sub(escaped + r"([^\n]+?)" + escaped, r"\1", text)
+    return text
+
+def mask_inert_boundaries(text):
+    # A literal separator inside shell quotes is not a command separator.
+    # This bounded lexer is deliberately not a shell interpreter.
+    out, quote, escaped = [], None, False
+    for c in text:
+        if escaped:
+            out.append("_" if c in ";&|:\n" else c)
+            escaped = False
+        elif c == "\\" and quote != "'":
+            out.append(c); escaped = True
+        elif quote:
+            if c == quote:
+                quote = None; out.append(c)
+            else:
+                out.append("_" if c in ";&|:\n" else c)
+        elif c in ("'", '"'):
+            quote = c; out.append(c)
+        else:
+            out.append(c)
+    return "".join(out), bool(quote or escaped)
+
 def wanted(p):
     n = p.name.lower()
     return (n in CONFIGS or n in RELEASE_METADATA or n == "package.json" or n == "readme" or n.startswith("readme.") or
@@ -149,8 +179,8 @@ def classify(snapshot, scope):
             prose=prose_only(text)
             if n=="release-notes.md" or (set(parts[:-1]) & {"release","releases"}):
                 if prose.strip() and not contextual: release_metadata_observed = True
-            if DECLARATION.search(prose): ev("BLA_DECLARED","exclude","explicit target protection declaration")
-            if GENERIC.search(prose): ev("OTHER_DECLARED","exclude","explicit third-party anti-analysis protection declaration")
+            if DECLARATION.search(prose) or DECLARATION.search(declaration_prose(prose)): ev("BLA_DECLARED","exclude","explicit target protection declaration")
+            if GENERIC.search(declaration_prose(prose)): ev("OTHER_DECLARED","exclude","explicit third-party anti-analysis protection declaration")
             continue
         if n == "package.json":
             try: pkg=strict_loads(text)
@@ -180,9 +210,23 @@ def classify(snapshot, scope):
             commands=[]
         elif n in CONFIGS or n.endswith(".bla-manifest.json") or n=="bla-harden-summary.json":
             commands=[]
-        else: commands=[re.sub(r"(?m)^\s*(?:#|//).*$", "", text)]
+        else:
+            clean=re.sub(r"(?m)^\s*(?:#|//).*$", "", text)
+            if n.endswith((".yaml", ".yml")):
+                # A collector can attest syntax using a trusted non-executing
+                # parser; the standard-library local collector cannot.
+                if entry.get("syntax_validated") is not True:
+                    quality.append("YAML syntax not independently validated: "+str(p))
+                # Unwrap a simple single-line YAML run scalar before masking
+                # nested literal shell separators. Other YAML remains heuristic.
+                clean=re.sub(r"""(?m)^(\s*(?:-\s+)?run:\s*)(["'])([^\n]*?)\2[ \t]*$""",
+                             r"\1\3", clean)
+            commands=[clean]
         for command in commands:
             # Exclude diagnostic-only and restore commands; stage-only harden is review.
+            command, uncertain = mask_inert_boundaries(command)
+            if uncertain:
+                quality.append("unresolved command quoting: "+str(p))
             for m in COMMAND.finditer(command):
                 tail=m.group(2)
                 if re.search(r"(?:^|\s)--(?:dry-run|restore|verify-backups)(?=\s|$|\x22|\x27)",tail): continue

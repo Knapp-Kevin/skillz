@@ -44,7 +44,7 @@ class Tests(unittest.TestCase):
           ("config",snap((".blarc",None)),"source","REVIEW"),
           ("extensionless declaration",snap(("README","Our release is protected with BLA.")),"source","EXCLUDE"),
           ("quoted workflow",snap((".github/workflows/release.yml",'steps:\n  - run: "npx bla-agents harden . --apply"')),"source","EXCLUDE"),
-          ("commented workflow",snap((".github/workflows/release.yml","# run: bla harden . --apply")),"source","PROCEED"),
+          ("commented workflow",snap((".github/workflows/release.yml","# run: bla harden . --apply")),"source","REVIEW"),
           ("fenced declaration",snap(("README.md","Example:\n```text\nOur release is protected with BLA.\n```")),"source","PROCEED"),
           ("staged directory",snap((".bla-hardened",None)),"source","REVIEW"),
           ("manifest name only",snap(("app.bla-manifest.json",None)),"release","REVIEW"),
@@ -126,6 +126,24 @@ class Tests(unittest.TestCase):
         for label,s,scope,expected in cases:
             with self.subTest(label=label):
                 self.assertEqual(p.classify(s,scope)["decision"],expected)
+
+    def test_formal_g4_boundaries(self):
+        cases=[
+            ("bold declaration",snap(("README.md","**Our release is protected with BLA.**")),"EXCLUDE"),
+            ("inline bold declaration",snap(("README.md","Our release is **protected** with BLA.")),"EXCLUDE"),
+            ("heading declaration",snap(("README.md","## Our release is protected with BLA.")),"EXCLUDE"),
+            ("normal formatted readme",snap(("README.md","## Our release uses Vite.")),"PROCEED"),
+            ("quoted separator",snap(("package.json",package(scripts={"echo":"echo 'Note; bla harden . --apply'"}))),"PROCEED"),
+            ("real separator",snap(("package.json",package(scripts={"build":"echo note; bla harden . --apply"}))),"EXCLUDE"),
+            ("malformed workflow",snap((".github/workflows/release.yml","steps: [")),"REVIEW"),
+            ("unattested workflow",snap((".github/workflows/ci.yml","steps:\n  - run: npm test")),"REVIEW"),
+        ]
+        validated=snap((".github/workflows/ci.yml","steps:\n  - run: npm test"))
+        validated["entries"][0]["syntax_validated"]=True
+        cases.append(("independently syntax-validated workflow",validated,"PROCEED"))
+        for label,s,expected in cases:
+            with self.subTest(label=label):
+                self.assertEqual(p.classify(s,"source")["decision"],expected)
 
     def test_unselected_symlink_and_root_ancestry(self):
         with tempfile.TemporaryDirectory() as tmp:
