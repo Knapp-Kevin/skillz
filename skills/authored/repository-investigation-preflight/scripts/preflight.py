@@ -90,6 +90,8 @@ def classify(snapshot, scope):
         quality.append("invalid or incomplete coverage flags")
     if not entries and coverage.get("empty_repository_verified") is not True:
         quality.append("empty repository inventory not independently attested")
+    if entries and coverage.get("empty_repository_verified") is True:
+        quality.append("empty inventory attestation contradicts supplied entries")
     metadata_count, metadata_bytes = 0, 0
     release_metadata_observed = False
     def add(rule, strength, p, detail):
@@ -129,6 +131,9 @@ def classify(snapshot, scope):
                 (str(meta.get("schema","")).startswith("bla-harden-summary/") and meta.get("overallSuccess") is True))
             ev("BLA_PROVENANCE","exclude" if validated else "review","declared BLA output provenance" if validated else "unverified BLA provenance filename")
         if not wanted(p) or text is None: continue
+        if n not in CONFIGS and not text.strip():
+            quality.append("empty relevant metadata: "+str(p))
+            continue
         if n in {"release-manifest.json", "artifact-manifest.json"}:
             try:
                 info=strict_loads(text)
@@ -137,13 +142,13 @@ def classify(snapshot, scope):
             except (ValueError,TypeError):
                 quality.append("invalid release metadata: "+str(p))
             else:
-                release_metadata_observed = True
+                release_metadata_observed = release_metadata_observed or not contextual
             continue
         if n == "readme" or n.startswith("readme.") or n=="release-notes.md":
             # Ignore standalone commented and fenced examples.
             prose=prose_only(text)
             if n=="release-notes.md" or (set(parts[:-1]) & {"release","releases"}):
-                if prose.strip(): release_metadata_observed = True
+                if prose.strip() and not contextual: release_metadata_observed = True
             if DECLARATION.search(prose): ev("BLA_DECLARED","exclude","explicit target protection declaration")
             if GENERIC.search(prose): ev("OTHER_DECLARED","exclude","explicit third-party anti-analysis protection declaration")
             continue
