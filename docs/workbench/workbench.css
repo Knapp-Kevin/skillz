@@ -20,3 +20,11 @@ body{background:radial-gradient(ellipse at 75% 0%,#17161b 0%,var(--bg) 55%);font
 
 /* Keep the horizontal step strip inside the mobile viewport rather than widening the grid. */
 .workspace,.content,.rail,.panel,.rail nav,.assessment-main,.assessment-host{min-width:0}.rail nav{max-width:100%}.header nav{min-width:0;flex-wrap:wrap}.header .brand{min-width:0}.header .brand h1{white-space:nowrap}@media(max-width:850px){.workspace{grid-template-columns:minmax(0,1fr)}.rail nav{overflow-x:auto;overscroll-behavior-inline:contain}.panel,.content{max-width:100%}}
+
+/* Keep the first task field within the mobile viewport; the step and optional label already convey the kicker. */
+@media(max-width:560px){
+  #assess{padding-top:12px}
+  #assess .section-head{margin-bottom:6px;padding-bottom:6px}
+  #assess .section-head>.kicker{display:none}
+  #assess .section-head h2{margin:1px 0 3px}
+}
