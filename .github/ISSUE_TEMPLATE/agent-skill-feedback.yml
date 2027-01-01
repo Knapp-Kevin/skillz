@@ -22,6 +22,7 @@ body:
       options:
         - "accounting-finance"
         - "agent-failure-boundary-analysis"
+        - "repository-investigation-preflight"
         - "agent-workspace-footprint-assessor"
         - "business-presence-observatory"
         - "character-motivation-interview"
