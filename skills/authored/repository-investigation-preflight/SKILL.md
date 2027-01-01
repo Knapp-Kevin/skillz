@@ -6,7 +6,7 @@ metadata:
   author: Skillz Maintainers
   category: Agent Operations
   display-name: Repository Investigation Preflight
-  version: 0.9.0
+  version: 1.0.0
   license: MIT
 ---
 
