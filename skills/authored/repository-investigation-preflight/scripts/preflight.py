@@ -22,8 +22,29 @@ PACKAGE = r"(?:bla-agents|bla-shield)(?:@[\w.\-]+)?"
 COMMAND = re.compile(r"(?:^|[;&|]\s*|\brun:\s*[\x22\x27]?|\n\s*)\s*(?:(?:npx(?:\s+(?:-y|--yes|--offline))*|pnpm\s+exec|bunx|npm\s+exec\s+--|yarn\s+exec)\s+)?(?:bla|"+PACKAGE+r")\s+(harden|defend|protect)\b([^\n;&|]*)", re.I)
 PLUGIN = re.compile(r"\b(?:blaVitePlugin|blaRollupPlugin|blaWebpackPlugin|blaEsbuildPlugin)\s*\(")
 PACKAGE_IMPORT = re.compile(r"""['"](?:bla-agents|bla-shield)/bundler['"]""")
-DECLARATION = re.compile(r"(?im)^\s*(?:[-*]\s+)?(?:the\s+)?(?:public target|release(?:s| artifacts?)?|(?:this|our)\s+(?:app|software|build|artifact|release|project)|build outputs?)\s+(?:is|are|was|were)\s+(?:\*\*|`)*\s*(?:protected|hardened|shielded)\s+(?:with|by|using)\s+(?:BLA(?: Shield)?|bla-agents|bla-shield)\b|^\s*The public target \*\*is `bla harden` output\*\*", re.I)
-GENERIC = re.compile(r"(?im)^\s*(?:[-*]\s+)?(?:the\s+)?(?:release(?:s| artifacts?)?|(?:this|our)\s+(?:app|software|build|artifact|release|project))\s+(?:is|are|was|were)\s+(?:protected|packed|hardened|shielded)\s+(?:with|by|using)\s+(?:VMProtect|Themida|WinLicense)\b")
+# Bounded direct-declaration grammar. Recognized qualifiers are explicit,
+# not a wildcard that would convert fictional/diagnostic examples into adoption.
+TARGET_QUAL = r"(?:(?:production|public|published|distributed|shipping|official|stable|current|latest)[ \t]+){0,2}"
+TARGET_NOUN = r"(?:apps?|applications?|software|build(?:s| outputs?)?|artifacts?|release(?:s| artifacts?)?|projects?)"
+TARGET_SUBJECT = (r"(?im)^\s*(?:[-*]\s+)?(?:the\s+)?(?:public target|"
+                  r"(?:this|our)[ \t]+"+TARGET_QUAL+TARGET_NOUN+r"|"
+                  +TARGET_QUAL+r"(?:release(?:s| artifacts?)?|build outputs?))")
+PREDICATE = r"\s+(?:is|are|was|were)\s+(?:\*\*|`)*\s*(?:protected|hardened|shielded|packed)\s+(?:with|by|using)\s+"
+BLA_NAME = r"(?:BLA(?: Shield)?|bla-agents|bla-shield)\b"
+OTHER_NAME = r"(?:VMProtect|Themida|WinLicense)\b"
+DECLARATION = re.compile(TARGET_SUBJECT+PREDICATE+BLA_NAME+
+                         r"|^\s*The public target \*\*is `bla harden` output\*\*", re.I)
+GENERIC = re.compile(TARGET_SUBJECT+PREDICATE+OTHER_NAME,re.I)
+# An otherwise direct, affirmative target declaration with an unrecognized
+# bounded qualifier is ambiguous, not clearance or proof of active adoption.
+UNCERTAIN_DECLARATION = re.compile(
+    r"(?im)^\s*(?:[-*]\s+)?(?:this|our|the)[ \t]+(?:[\w-]+[ \t]+){1,4}"
+    +TARGET_NOUN+PREDICATE+r"(?:"+BLA_NAME+"|"+OTHER_NAME+")", re.I)
+NEGATED_DECLARATION = re.compile(TARGET_SUBJECT+
+    r"\s+(?:is|are|was|were)\s+(?:not(?:[ \t]+currently)?|no[ \t]+longer)\s+"
+    r"(?:protected|hardened|shielded|packed)\s+(?:with|by|using)\s+"
+    r"(?:"+BLA_NAME+"|"+OTHER_NAME+")", re.I)
+KNOWN_PROTECTORS = {"bla", "bla shield", "bla-agents", "bla-shield", "vmprotect", "themida", "winlicense"}
 HEX = re.compile(r"^[0-9a-f]{64}$", re.I)
 
 def strict_loads(text):
@@ -74,6 +95,29 @@ def declaration_prose(text):
         escaped = re.escape(marker)
         text = re.sub(escaped + r"([^\n]+?)" + escaped, r"\1", text)
     return text
+
+def manifest_protection(info):
+    """Interpret only explicit bounded declaration fields, not an assumed schema."""
+    protection=info.get("protection")
+    tool=protection.get("tool") if isinstance(protection,dict) else protection
+    known=isinstance(tool,str) and tool.strip().casefold() in KNOWN_PROTECTORS
+    enabled=protection.get("enabled") if isinstance(protection,dict) else None
+    flag_present=isinstance(protection,dict) and "enabled" in protection
+    statement=info.get("statement")
+    # A target statement must be a direct single-line declaration, not a
+    # quoted example, arbitrary nested string, or multi-line instructional text.
+    prose=declaration_prose(statement.strip()) if isinstance(statement,str) and not any(x in statement for x in ("\n","\r")) else ""
+    affirmative=bool(DECLARATION.search(prose) or GENERIC.search(prose))
+    uncertain=bool(UNCERTAIN_DECLARATION.search(prose))
+    negative=bool(NEGATED_DECLARATION.search(prose))
+    if known and ((enabled is True and negative) or (enabled is False and affirmative)
+                  or (flag_present and type(enabled) is not bool and affirmative)):
+        return "review","contradictory or ambiguous declared protection in release metadata"
+    if (known and enabled is True) or affirmative:
+        return "exclude","explicit target protection declaration in release metadata"
+    if known or uncertain:
+        return "review","known protector or ambiguous declaration in release metadata"
+    return None
 
 def mask_inert_boundaries(text):
     # A literal separator inside shell quotes is not a command separator.
@@ -173,6 +217,8 @@ def classify(snapshot, scope):
                 quality.append("invalid release metadata: "+str(p))
             else:
                 release_metadata_observed = release_metadata_observed or not contextual
+                declared=manifest_protection(info)
+                if declared: ev("RELEASE_PROTECTION_DECLARED",*declared)
             continue
         if n == "readme" or n.startswith("readme.") or n=="release-notes.md":
             # Ignore standalone commented and fenced examples.
@@ -180,7 +226,11 @@ def classify(snapshot, scope):
             if n=="release-notes.md" or (set(parts[:-1]) & {"release","releases"}):
                 if prose.strip() and not contextual: release_metadata_observed = True
             if DECLARATION.search(prose) or DECLARATION.search(declaration_prose(prose)): ev("BLA_DECLARED","exclude","explicit target protection declaration")
-            if GENERIC.search(declaration_prose(prose)): ev("OTHER_DECLARED","exclude","explicit third-party anti-analysis protection declaration")
+            normalized_prose=declaration_prose(prose)
+            if GENERIC.search(normalized_prose): ev("OTHER_DECLARED","exclude","explicit third-party anti-analysis protection declaration")
+            if (not DECLARATION.search(normalized_prose) and not GENERIC.search(normalized_prose)
+                    and UNCERTAIN_DECLARATION.search(normalized_prose)):
+                ev("QUALIFIED_DECLARATION_REVIEW","review","possible target declaration with unrecognized qualifier")
             continue
         if n == "package.json":
             try: pkg=strict_loads(text)

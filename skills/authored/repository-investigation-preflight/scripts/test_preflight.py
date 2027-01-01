@@ -69,6 +69,52 @@ class Tests(unittest.TestCase):
                 self.assertEqual(r["decision"],expect)
                 self.assertFalse(r["absence_guaranteed"])
         print(f"metadata cases: {len(cases)}")
+    def test_qualified_declarations_and_release_manifests(self):
+        # Fixed expectation contrasts from independent metadata-only challenge.
+        cases = [
+            ("own production release", "README.md", "Our production release is protected with BLA Shield.", "source", "EXCLUDE"),
+            ("definite production release", "README.md", "The production release is hardened with BLA Shield.", "source", "EXCLUDE"),
+            ("root production release", "README.md", "Production release is protected with BLA Shield.", "source", "EXCLUDE"),
+            ("own release artifacts", "README.md", "Our release artifacts are protected with BLA Shield.", "source", "EXCLUDE"),
+            ("neighbor official build", "README.md", "Our official public build is shielded with BLA.", "source", "EXCLUDE"),
+            ("qualified generic protector", "README.md", "Our production release is protected with VMProtect.", "source", "EXCLUDE"),
+            ("unrecognized qualifier", "README.md", "Our platform-specific release is protected with BLA Shield.", "source", "REVIEW"),
+            ("example path", "examples/demo/README.md", "Our production release is protected with BLA Shield.", "source", "REVIEW"),
+            ("blockquote", "README.md", "> Our production release is protected with BLA Shield.", "source", "PROCEED"),
+            ("fenced example", "README.md", "~~~text\nOur production release is protected with BLA Shield.\n~~~", "source", "PROCEED"),
+            ("inline quotation", "README.md", "For example, the phrase is 'Our production release is protected with BLA Shield.'", "source", "PROCEED"),
+            ("negative declaration", "README.md", "Our production release is not protected with BLA Shield.", "source", "PROCEED"),
+            ("generic words", "README.md", "Production releases use ordinary TLS and minification.", "source", "PROCEED"),
+        ]
+        for label, path, text, scope, expect in cases:
+            with self.subTest(label=label):
+                self.assertEqual(p.classify(snap((path,text)),scope)["decision"],expect)
+        positive = "This release is protected with BLA Shield."
+        negative = "This release is not protected with BLA Shield."
+        manifests = [
+            ("enabled", {"protection":{"tool":"BLA Shield","enabled":True}}, "EXCLUDE"),
+            ("disabled", {"protection":{"tool":"BLA Shield","enabled":False}}, "REVIEW"),
+            ("missing flag", {"protection":{"tool":"BLA Shield"}}, "REVIEW"),
+            ("string flag", {"protection":{"tool":"BLA Shield","enabled":"true"}}, "REVIEW"),
+            ("disabled plus positive", {"protection":{"tool":"BLA Shield","enabled":False},"statement":positive}, "REVIEW"),
+            ("enabled plus negative", {"protection":{"tool":"BLA Shield","enabled":True},"statement":negative}, "REVIEW"),
+            ("statement only", {"statement":"Our production release is protected with BLA Shield."}, "EXCLUDE"),
+            ("concordant declaration", {"protection":{"tool":"BLA Shield","enabled":True},"statement":positive}, "EXCLUDE"),
+            ("generic TLS", {"protection":{"tool":"TLS","enabled":True}}, "PROCEED"),
+            ("illustrative statement", {"statement":"For example, a fictional phrase is 'Our production release is protected with BLA Shield.'"}, "PROCEED"),
+            ("generic tool declaration", {"protection":{"tool":"VMProtect","enabled":True}}, "EXCLUDE"),
+        ]
+        for label, value, expect in manifests:
+            with self.subTest(label=label):
+                result=p.classify(snap(("release-manifest.json",json.dumps({"artifact":"fixture.zip",**value})),release=True,release_provenance=True),"release")
+                self.assertEqual(result["decision"],expect)
+                self.assertFalse(result["absence_guaranteed"])
+        fixture=snap(("examples/demo/release-manifest.json",json.dumps({"protection":{"tool":"BLA Shield","enabled":True}})),
+                     ("release-notes.md","Version 1.0 uses ordinary compilation."),release=True,release_provenance=True)
+        self.assertEqual(p.classify(fixture,"release")["decision"],"REVIEW")
+        partial=snap(("README.md","Our production release is protected with BLA Shield."),complete=False)
+        self.assertEqual(p.classify(partial,"source")["decision"],"EXCLUDE")
+
     def test_traversal_rejected(self):
         for name in ("../package.json","/package.json","x\\package.json","x\n/package.json"):
             with self.subTest(name=name),self.assertRaises(ValueError):
